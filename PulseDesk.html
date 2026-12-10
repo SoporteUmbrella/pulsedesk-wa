@@ -7253,6 +7253,318 @@
         }, 50);
       }, true);
     })();
+    // =====================================================================
+    // 32. ADMINISTRACIÓN DE WEBHOOK Y TOKEN DE VERIFICACIÓN PARA META
+    // =====================================================================
+
+    (function initMetaWebhookManager() {
+      if (window.__pdMetaWebhookManagerInstalled) return;
+      window.__pdMetaWebhookManagerInstalled = true;
+
+      const WEBHOOK_CFG_KEY = 'pulsedesk_meta_webhook_cfg_v1';
+
+      const defaultConfig = {
+        verifyToken: 'pulsedesk_verify_token_2026',
+        webhookUrl: `${window.location.origin}/api/webhook`,
+        autoCreateIncident: true,
+        lastVerifiedAt: '',
+        logs: []
+      };
+
+      let cfg = { ...defaultConfig };
+      try {
+        const saved = JSON.parse(localStorage.getItem(WEBHOOK_CFG_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          cfg = { ...defaultConfig, ...saved };
+        }
+      } catch (_) {}
+
+      function saveWebhookCfg() {
+        try {
+          localStorage.setItem(WEBHOOK_CFG_KEY, JSON.stringify(cfg));
+        } catch (_) {}
+      }
+
+      function pushWebhookLog(entry) {
+        if (!Array.isArray(cfg.logs)) cfg.logs = [];
+        cfg.logs.unshift({
+          text: String(entry || '').slice(0, 200),
+          time: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        });
+        if (cfg.logs.length > 20) cfg.logs.length = 20;
+        saveWebhookCfg();
+        renderWebhookLogs();
+      }
+
+      function renderWebhookLogs() {
+        const box = document.getElementById('pdMetaWebhookLogBox');
+        if (!box) return;
+        if (!cfg.logs || cfg.logs.length === 0) {
+          box.innerHTML = '<div style="color:#64748b;">Sin eventos registrados todavía.</div>';
+          return;
+        }
+        box.innerHTML = cfg.logs
+          .slice(0, 6)
+          .map((item) => `<div style="padding:3px 0;border-bottom:1px solid rgba(30,41,59,0.7);">• ${item.text} <span style="color:#64748b;">(${item.time})</span></div>`)
+          .join('');
+      }
+
+      // Procesa un payload de Meta (WhatsApp Cloud API) y lo agrega a una incidencia existente o nueva
+      window.pdIngestMetaWebhookPayload = function(payload) {
+        try {
+          if (!payload || typeof payload !== 'object') return false;
+          const entries = Array.isArray(payload.entry) ? payload.entry : [payload];
+          let processed = 0;
+
+          entries.forEach((entry) => {
+            const changes = Array.isArray(entry.changes) ? entry.changes : [];
+            changes.forEach((ch) => {
+              const val = ch && ch.value ? ch.value : {};
+              const messages = Array.isArray(val.messages) ? val.messages : [];
+              const contacts = Array.isArray(val.contacts) ? val.contacts : [];
+
+              messages.forEach((msg) => {
+                const fromWa = String(msg.from || '').trim();
+                const contactObj = contacts.find((c) => String(c.wa_id || '') === fromWa);
+                const clientName =
+                  (contactObj && contactObj.profile && contactObj.profile.name) ||
+                  fromWa ||
+                  'Cliente Meta';
+                const bodyText =
+                  (msg.text && msg.text.body) ||
+                  (msg.button && msg.button.text) ||
+                  (msg.interactive && msg.interactive.button_reply && msg.interactive.button_reply.title) ||
+                  `[Mensaje ${msg.type || 'meta'}]`;
+
+                if (typeof state !== 'undefined' && Array.isArray(state.cards)) {
+                  let card = state.cards.find((c) =>
+                    String(c.phone || c.wa || c.whatsapp || '').replace(/\D/g, '') === fromWa.replace(/\D/g, '')
+                  );
+
+                  if (!card && cfg.autoCreateIncident) {
+                    const newId = `WA-${fromWa || Date.now()}`;
+                    card = {
+                      id: newId,
+                      title: `Consulta WhatsApp · ${clientName}`,
+                      client: clientName,
+                      phone: fromWa,
+                      channel: 'WhatsApp',
+                      status: 'Pendiente',
+                      priority: 'Media',
+                      category: 'General',
+                      assignedTo: 'Sin asignar',
+                      createdAt: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }),
+                      messages: []
+                    };
+                    state.cards.unshift(card);
+                  }
+
+                  if (card) {
+                    if (!Array.isArray(card.messages)) card.messages = [];
+                    card.messages.push({
+                      id: msg.id || `m_${Date.now()}_${processed}`,
+                      sender: clientName,
+                      text: bodyText,
+                      direction: 'incoming',
+                      channel: 'WhatsApp',
+                      timestamp: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+                    });
+                    card.lastMessage = bodyText;
+                    if (typeof saveCardsToStorage === 'function') {
+                      try { saveCardsToStorage(); } catch (_) {}
+                    }
+                    processed++;
+                  }
+                }
+              });
+            });
+          });
+
+          if (processed > 0) {
+            pushWebhookLog(`Meta webhook: ${processed} mensaje(s) entrante(s) integrado(s).`);
+            if (typeof renderAll === 'function') {
+              const active = document.activeElement;
+              const isTyping = active && active.closest && active.closest('#threadReplyForm, #threadModal, #threadDrawer');
+              if (!isTyping) {
+                try { renderAll(); } catch (_) {}
+              }
+            }
+            return true;
+          }
+          return false;
+        } catch (err) {
+          pushWebhookLog(`Error procesando payload Meta: ${err.message}`);
+          return false;
+        }
+      };
+
+      function ensureMetaWebhookModal() {
+        if (document.getElementById('pdMetaWebhookModal')) return;
+
+        const modal = document.createElement('div');
+        modal.id = 'pdMetaWebhookModal';
+        modal.style.cssText = [
+          'position:fixed',
+          'inset:0',
+          'z-index:9999',
+          'display:none',
+          'align-items:center',
+          'justify-content:center',
+          'padding:16px',
+          'background:rgba(0,0,0,0.75)'
+        ].join(';');
+
+        modal.innerHTML = `
+          <div style="width:100%;max-width:480px;border-radius:16px;background:#0f172a;border:1px solid #334155;color:#f1f5f9;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.7);font-size:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:10px;margin-bottom:14px;">
+              <div>
+                <div style="font-weight:700;font-size:14px;color:#fff;">Webhook de Meta (Token de Verificación)</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Configura tu Verify Token y prueba la conexión con Meta</div>
+              </div>
+              <button id="pdMetaWhCloseBtn" type="button" style="background:#1e293b;color:#cbd5e1;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">URL del Webhook (Callback URL en Meta)</label>
+              <div style="display:flex;gap:6px;">
+                <input id="pdMetaWhUrlInput" type="text" style="flex:1;padding:7px 10px;border-radius:10px;background:#020617;color:#e2e8f0;border:1px solid #334155;font-size:12px;" />
+                <button id="pdMetaWhCopyBtn" type="button" style="padding:7px 10px;border-radius:10px;background:#1e293b;color:#34d399;border:1px solid #334155;cursor:pointer;font-weight:600;">Copiar</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Token de verificación (Verify Token en Meta)</label>
+              <input id="pdMetaWhTokenInput" type="text" style="width:100%;padding:7px 10px;border-radius:10px;background:#020617;color:#fff;border:1px solid #334155;font-size:12px;" placeholder="Ej. mi_token_secreto_meta_123" />
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;cursor:pointer;">
+                <input id="pdMetaWhAutoCardChk" type="checkbox" />
+                Crear tarjeta automática si llega número nuevo
+              </label>
+              <button id="pdMetaWhTestGetBtn" type="button" style="padding:6px 12px;border-radius:10px;background:#1d4ed8;color:#fff;border:none;cursor:pointer;font-weight:600;font-size:11px;">
+                Probar GET challenge
+              </button>
+            </div>
+
+            <div id="pdMetaWebhookLogBox" style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:8px 10px;max-height:96px;overflow-y:auto;font-size:11px;color:#cbd5e1;margin-bottom:14px;"></div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #1e293b;padding-top:12px;">
+              <button id="pdMetaWhCancelBtn" type="button" style="padding:7px 12px;border-radius:10px;background:transparent;color:#94a3b8;border:1px solid #334155;cursor:pointer;">Cerrar</button>
+              <button id="pdMetaWhSaveBtn" type="button" style="padding:7px 16px;border-radius:10px;background:#059669;color:#fff;border:none;cursor:pointer;font-weight:600;">Guardar configuración</button>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(modal);
+        renderWebhookLogs();
+
+        const hideModal = () => {
+          modal.style.display = 'none';
+        };
+
+        document.getElementById('pdMetaWhCloseBtn').addEventListener('click', hideModal);
+        document.getElementById('pdMetaWhCancelBtn').addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) hideModal();
+        });
+
+        document.getElementById('pdMetaWhCopyBtn').addEventListener('click', async () => {
+          const val = document.getElementById('pdMetaWhUrlInput').value || '';
+          try {
+            await navigator.clipboard.writeText(val);
+            pushWebhookLog('URL del webhook copiada al portapapeles.');
+          } catch (_) {
+            pushWebhookLog(`URL: ${val}`);
+          }
+        });
+
+        document.getElementById('pdMetaWhTestGetBtn').addEventListener('click', async () => {
+          const url = (document.getElementById('pdMetaWhUrlInput').value || '').trim();
+          const token = (document.getElementById('pdMetaWhTokenInput').value || '').trim();
+          if (!url || !token) {
+            pushWebhookLog('Completa URL y Verify Token antes de probar.');
+            return;
+          }
+          const challenge = 'TEST_CHALLENGE_12345';
+          const sep = url.includes('?') ? '&' : '?';
+          const testUrl = `${url}${sep}hub.mode=subscribe&hub.verify_token=${encodeURIComponent(token)}&hub.challenge=${encodeURIComponent(challenge)}`;
+          try {
+            const r = await fetch(testUrl);
+            const body = await r.text();
+            if (r.ok && body.trim() === challenge) {
+              cfg.lastVerifiedAt = new Date().toISOString();
+              saveWebhookCfg();
+              pushWebhookLog(`Verificación GET exitosa (challenge devuelto: ${challenge}).`);
+            } else {
+              pushWebhookLog(`Fallo de verificación (${r.status}): respuesta "${body.slice(0, 80)}".`);
+            }
+          } catch (err) {
+            pushWebhookLog(`No se pudo consultar ${testUrl}: ${err.message}`);
+          }
+        });
+
+        document.getElementById('pdMetaWhSaveBtn').addEventListener('click', () => {
+          cfg.webhookUrl = (document.getElementById('pdMetaWhUrlInput').value || `${window.location.origin}/api/webhook`).trim();
+          cfg.verifyToken = (document.getElementById('pdMetaWhTokenInput').value || '').trim();
+          cfg.autoCreateIncident = Boolean(document.getElementById('pdMetaWhAutoCardChk').checked);
+          saveWebhookCfg();
+          pushWebhookLog('Configuración de Verify Token y Webhook guardada.');
+          hideModal();
+          if (typeof showToast === 'function') {
+            try { showToast('Configuración del Webhook de Meta guardada.', 'success'); } catch (_) {}
+          }
+        });
+      }
+
+      window.openMetaWebhookModal = function() {
+        ensureMetaWebhookModal();
+        const modal = document.getElementById('pdMetaWebhookModal');
+        if (!modal) return;
+        document.getElementById('pdMetaWhUrlInput').value = cfg.webhookUrl || `${window.location.origin}/api/webhook`;
+        document.getElementById('pdMetaWhTokenInput').value = cfg.verifyToken || '';
+        document.getElementById('pdMetaWhAutoCardChk').checked = Boolean(cfg.autoCreateIncident);
+        renderWebhookLogs();
+        modal.style.display = 'flex';
+      };
+
+      function ensureMetaWebhookTriggerBtn() {
+        if (document.getElementById('pdOpenMetaWebhookBtn')) return;
+        const btn = document.createElement('button');
+        btn.id = 'pdOpenMetaWebhookBtn';
+        btn.type = 'button';
+        btn.textContent = 'Webhook Meta';
+        btn.style.cssText = [
+          'position:fixed',
+          'bottom:16px',
+          'left:16px',
+          'z-index:9990',
+          'padding:7px 13px',
+          'border-radius:10px',
+          'font-size:12px',
+          'font-weight:600',
+          'background:#1e293b',
+          'color:#93c5fd',
+          'border:1px solid rgba(96,165,250,0.45)',
+          'cursor:pointer',
+          'box-shadow:0 8px 24px rgba(0,0,0,0.45)'
+        ].join(';');
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.openMetaWebhookModal();
+        });
+        document.body.appendChild(btn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureMetaWebhookTriggerBtn, 200);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(ensureMetaWebhookTriggerBtn, 200);
+        });
+      }
+    })();
     init();
     
   </script>
