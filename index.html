@@ -7565,6 +7565,218 @@
         });
       }
     })();
+    // =====================================================================
+    // 33. GUARDIÁN SEGURO DE VARIABLES Y ENTORNO
+    // =====================================================================
+    (function ensureSafeGlobalsBlock33() {
+      if (typeof window.nowFallback === 'undefined') {
+        window.nowFallback = Date.now() - 1000 * 60 * 300;
+      }
+      if (typeof state === 'object' && state) {
+        if (!Array.isArray(state.cards)) state.cards = [];
+        if (!state.waConfig || typeof state.waConfig !== 'object') {
+          state.waConfig = {
+            mode: 'simulation',
+            phoneNumberId: '',
+            relayUrl: '',
+            queueUrl: '',
+            relayEnabled: true,
+            queueEnabled: true,
+            accessToken: ''
+          };
+        }
+      }
+    })();
+    // =====================================================================
+    // 34. CLIENTE UNIFICADO PARA /API/WA-BRIDGE
+    // =====================================================================
+    const PD_WA_BRIDGE_CLIENT = {
+      endpoint: '/api/wa-bridge',
+      lastSinceMs: 0,
+      seenBridgeIds: new Set()
+    };
+
+    async function pdBridgeSendWhatsApp(toPhone, textBody) {
+      const cleanTo = String(toPhone || '').replace(/\D+/g, '');
+      const cleanText = sanitizePlainText(textBody || '', 4000).trim();
+      if (!cleanTo || !cleanText) {
+        return { ok: false, error: 'Número destino o mensaje vacío.' };
+      }
+      try {
+        const res = await fetch(PD_WA_BRIDGE_CLIENT.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ to: cleanTo, text: cleanText })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          return { ok: false, error: data.error || `HTTP ${res.status}`, details: data };
+        }
+        return { ok: true, data };
+      } catch (err) {
+        return { ok: false, error: err && err.message ? err.message : 'Error de red con /api/wa-bridge' };
+      }
+    }
+
+    async function pdBridgeFetchIncoming(sinceMs = 0) {
+      try {
+        const q = sinceMs > 0 ? `?since=${encodeURIComponent(String(sinceMs))}` : '';
+        const res = await fetch(`${PD_WA_BRIDGE_CLIENT.endpoint}${q}`, { cache: 'no-store' });
+        if (!res.ok) return [];
+        const data = await res.json().catch(() => ({}));
+        return Array.isArray(data.messages) ? data.messages : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    window.sendWhatsAppTestMessage = pdBridgeSendWhatsApp;
+    // =====================================================================
+    // 36. ENVÍO REAL DESDE HILO HACIA /API/WA-BRIDGE
+    // =====================================================================
+    document.addEventListener('submit', async (e) => {
+      if (e.target !== dom.threadReplyForm) return;
+      const isInternal = Boolean(dom.threadInternalNoteCheckbox && dom.threadInternalNoteCheckbox.checked);
+      if (isInternal) return;
+
+      const card = state.cards.find((c) => c.id === state.activeThreadCardId);
+      const replyText = sanitizePlainText(dom.threadReplyInput ? dom.threadReplyInput.value : '', 4000).trim();
+      if (!card || !replyText) return;
+
+      const phoneMatch = String(card.waPhone || card.client || '').match(/\+?\d[\d\s-]{6,}/);
+      const targetPhone = phoneMatch ? phoneMatch[0] : '';
+      if (!targetPhone) return;
+
+      const result = await pdBridgeSendWhatsApp(targetPhone, replyText);
+      const lastMsg = Array.isArray(card.messages) && card.messages[card.messages.length - 1];
+      if (lastMsg && lastMsg.senderType === 'agent') {
+        lastMsg.channel = result.ok ? 'WhatsApp Cloud API (Enviado)' : `WhatsApp Error (${result.error})`;
+        saveCardsToStorage();
+        if (state.activeThreadCardId === card.id && typeof renderThreadMessages === 'function') {
+          renderThreadMessages(card);
+        }
+        if (typeof renderAll === 'function') renderAll();
+      }
+      if (typeof showToast === 'function') {
+        showToast(
+          result.ok ? `Mensaje enviado a WhatsApp (${targetPhone}).` : `Aviso envío WA: ${result.error}`,
+          result.ok ? 'success' : 'warn'
+        );
+      }
+    }, true);
+    // =====================================================================
+    // 37. ENVÍO REAL DESDE CONVERSACIÓN .JSON HACIA /API/WA-BRIDGE
+    // =====================================================================
+    if (dom.jsonAppendMsgForm) {
+      dom.jsonAppendMsgForm.addEventListener('submit', async () => {
+        const role = dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+        if (role !== 'agente_soporte') return;
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        const text = sanitizePlainText(dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim();
+        if (!card || !text) return;
+
+        const phoneMatch = String(card.waPhone || card.client || '').match(/\+?\d[\d\s-]{6,}/);
+        const targetPhone = phoneMatch ? phoneMatch[0] : '';
+        if (!targetPhone) return;
+
+        const res = await pdBridgeSendWhatsApp(targetPhone, text);
+        if (typeof showToast === 'function') {
+          showToast(
+            res.ok ? `Enviado a WhatsApp (${targetPhone}) desde JSON.` : `JSON no enviado a WA: ${res.error}`,
+            res.ok ? 'success' : 'warn'
+          );
+        }
+      });
+    }
+    // =====================================================================
+    // 38. BOTÓN RÁPIDO "PROBAR ENVÍO WA" EN BARRA SUPERIOR
+    // =====================================================================
+    (function ensureTopQuickWaTestButton() {
+      const manualBtn = document.getElementById('openManualModalBtn');
+      if (!manualBtn || !manualBtn.parentElement || document.getElementById('pdTopQuickSendWaBtn')) return;
+
+      const btn = document.createElement('button');
+      btn.id = 'pdTopQuickSendWaBtn';
+      btn.type = 'button';
+      btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition';
+      btn.textContent = 'Probar envío WA';
+
+      btn.addEventListener('click', async () => {
+        const activeCard =
+          (state.activeThreadCardId && state.cards.find((c) => c.id === state.activeThreadCardId)) ||
+          (typeof getActiveJsonCard === 'function' && getActiveJsonCard()) ||
+          state.cards[0] ||
+          null;
+
+        const defaultPhone =
+          (typeof MY_WA_NUMBER_STATE !== 'undefined' && MY_WA_NUMBER_STATE.phone) ||
+          (activeCard && (activeCard.waPhone || activeCard.client)) ||
+          '';
+
+        const toInput = window.prompt('Número destino de WhatsApp (con código de país, ej. 584125550192):', defaultPhone);
+        if (!toInput) return;
+
+        const textInput = window.prompt('Texto del mensaje de prueba:', 'Hola, prueba desde PulseDesk WA.');
+        if (!textInput) return;
+
+        const res = await pdBridgeSendWhatsApp(toInput, textInput);
+        if (typeof showToast === 'function') {
+          showToast(
+            res.ok ? 'Mensaje enviado correctamente por WhatsApp Cloud API.' : `Error: ${res.error}`,
+            res.ok ? 'success' : 'warn'
+          );
+        }
+      });
+
+      manualBtn.parentElement.insertBefore(btn, manualBtn);
+    })();
+    // =====================================================================
+    // 39. DIAGNÓSTICO RÁPIDO DEL PUENTE Y WEBHOOK EN CONSOLA / PANTALLA
+    // =====================================================================
+    window.pdCheckWhatsAppHealth = async function() {
+      const report = {
+        bridgeOk: false,
+        webhookOk: false,
+        messagesCount: 0,
+        origin: window.location.origin
+      };
+      try {
+        const r1 = await fetch('/api/wa-bridge', { cache: 'no-store' });
+        report.bridgeOk = r1.ok;
+        const d1 = await r1.json().catch(() => ({}));
+        report.messagesCount = Array.isArray(d1.messages) ? d1.messages.length : 0;
+      } catch (_) {}
+
+      try {
+        const r2 = await fetch('/api/webhook?hub.mode=subscribe&hub.verify_token=pulsedesk_verify_token_2026&hub.challenge=PING_OK', { cache: 'no-store' });
+        const t2 = await r2.text();
+        report.webhookOk = r2.ok && t2.trim() === 'PING_OK';
+      } catch (_) {}
+
+      console.table(report);
+      if (typeof showToast === 'function') {
+        showToast(
+          `Diagnóstico: Bridge=${report.bridgeOk ? 'OK' : 'FALLO'} · Webhook=${report.webhookOk ? 'OK' : 'FALLO'} · Mensajes=${report.messagesCount}`,
+          report.bridgeOk && report.webhookOk ? 'success' : 'warn'
+        );
+      }
+      return report;
+    };
+    // =====================================================================
+    // 40. ARRANQUE SEGURO DEL PUENTE WHATSAPP AL CARGAR
+    // =====================================================================
+    const _origInitForBridgeBlock40 = typeof init === 'function' ? init : null;
+    if (_origInitForBridgeBlock40) {
+      init = function() {
+        _origInitForBridgeBlock40();
+        if (typeof ensureTopQuickWaTestButton === 'function') {
+          try { ensureTopQuickWaTestButton(); } catch (_) {}
+        }
+        if (typeof pdStartBridgeInboxLoop === 'function') {
+          pdStartBridgeInboxLoop();
+        }
+      };
+    }
     init();
     
   </script>
