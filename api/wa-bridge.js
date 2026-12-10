@@ -5,7 +5,7 @@ const store =
     seenIds: new Set()
   });
 
-export function recordIncomingWhatsAppPayload(body) {
+function recordIncomingWhatsAppPayload(body) {
   const entries = Array.isArray(body && body.entry) ? body.entry : [];
   let added = 0;
 
@@ -60,6 +60,11 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST") {
+    if (req.body && req.body.__action === "record_incoming") {
+      const added = recordIncomingWhatsAppPayload(req.body.payload);
+      return res.status(200).json({ ok: true, added });
+    }
+
     const token = process.env.WHATSAPP_ACCESS_TOKEN;
     const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
 
