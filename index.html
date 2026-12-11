@@ -9034,6 +9034,346 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(syncThreadView, 220));
       }
     })();
+    // =====================================================================
+    // 58. CAPTURA ANTICIPADA DE TEXTO Y NÚMERO ANTES DE LIMPIAR EL FORMULARIO
+    // =====================================================================
+    (function initPreSubmitSnapshotForJsonSend() {
+      if (window.__pdPreSubmitSnapshotInstalled) return;
+      window.__pdPreSubmitSnapshotInstalled = true;
+
+      const DEFAULT_WA_TO_KEY = 'pulsedesk_wa_default_recipient_v1';
+
+      function findJsonTextInput() {
+        const ids = [
+          'jsonMsgInput',
+          'jsonMessageInput',
+          'pdJsonMessageInput',
+          'clientJsonMessageInput',
+          'appendJsonMessageInput'
+        ];
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && typeof el.value === 'string') return el;
+        }
+        if (dom && dom.jsonMsgInput && typeof dom.jsonMsgInput.value === 'string') {
+          return dom.jsonMsgInput;
+        }
+        const form = findJsonFormElement();
+        if (form) {
+          const ta = form.querySelector('textarea, input[type="text"]');
+          if (ta && typeof ta.value === 'string') return ta;
+        }
+        return null;
+      }
+
+      function findJsonFormElement() {
+        if (dom && dom.jsonAppendMsgForm) return dom.jsonAppendMsgForm;
+        const candidates = [
+          document.getElementById('jsonAppendMsgForm'),
+          document.getElementById('clientJsonForm'),
+          document.getElementById('pdJsonForm')
+        ];
+        for (const c of candidates) {
+          if (c) return c;
+        }
+        const btn = findJsonSubmitButton();
+        return btn ? btn.closest('form') || btn.parentElement : null;
+      }
+
+      function findJsonSubmitButton() {
+        const candidates = [
+          document.getElementById('jsonAppendMsgBtn'),
+          document.getElementById('grabarJsonBtn'),
+          document.getElementById('pdSaveJsonBtn')
+        ];
+        for (const c of candidates) {
+          if (c) return c;
+        }
+        const allButtons = Array.from(document.querySelectorAll('button, input[type="submit"]'));
+        return allButtons.find((b) => {
+          const txt = String(b.textContent || b.value || '').toLowerCase();
+          return txt.includes('grabar en json') || txt.includes('grabar .json') || txt.includes('guardar en json');
+        }) || null;
+      }
+
+      function getBestPhoneDigits() {
+        const inputsToCheck = [
+          document.getElementById('pdNewConvPhone'),
+          document.getElementById('pdJsonDefaultPhoneInput'),
+          document.getElementById('waTestPhoneInput'),
+          document.getElementById('whatsappPhoneInput')
+        ];
+        for (const inp of inputsToCheck) {
+          if (inp && inp.value) {
+            const d = String(inp.value).replace(/\D+/g, '').trim();
+            if (d.length >= 7) return d;
+          }
+        }
+        try {
+          const saved = String(localStorage.getItem(DEFAULT_WA_TO_KEY) || '').replace(/\D+/g, '').trim();
+          if (saved.length >= 7) return saved;
+        } catch (_) {}
+
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        if (card) {
+          const cardSources = [card.waPhone, card.phone, card.client];
+          for (const src of cardSources) {
+            const d = String(src || '').replace(/\D+/g, '').trim();
+            if (d.length >= 7) return d;
+          }
+        }
+        return '';
+      }
+
+      window.pdJsonHelpers = {
+        findJsonTextInput,
+        findJsonFormElement,
+        findJsonSubmitButton,
+        getBestPhoneDigits
+      };
+
+      window.__pdLastJsonSnapshot = { text: '', phone: '', at: 0 };
+
+      function takeSnapshot() {
+        const inp = findJsonTextInput();
+        const txt = inp ? String(inp.value || '').trim() : '';
+        const ph = getBestPhoneDigits();
+        if (txt || ph) {
+          window.__pdLastJsonSnapshot = {
+            text: txt || window.__pdLastJsonSnapshot.text,
+            phone: ph || window.__pdLastJsonSnapshot.phone,
+            at: Date.now()
+          };
+        }
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        const btn = e.target && e.target.closest
+          ? e.target.closest('button, input[type="submit"]')
+          : null;
+        if (!btn) return;
+        const label = String(btn.textContent || btn.value || '').toLowerCase();
+        if (label.includes('grabar') || label.includes('json') || label.includes('enviar')) {
+          takeSnapshot();
+        }
+      }, true);
+
+      document.addEventListener('submit', () => {
+        takeSnapshot();
+      }, true);
+    })();
+
+    // =====================================================================
+    // 59. DISPARADOR DIRECTO AL CLICAR "GRABAR EN JSON" (SIN DEPENDER DE ID)
+    // =====================================================================
+    (function initDirectClickSenderOnGrabarJson() {
+      if (window.__pdDirectClickGrabarJsonInstalled) return;
+      window.__pdDirectClickGrabarJsonInstalled = true;
+
+      let inflightKey = '';
+      let inflightUntil = 0;
+
+      async function executeDirectWaSend(phone, text) {
+        const cleanPhone = String(phone || '').replace(/\D+/g, '').trim();
+        const cleanText = String(text || '').trim();
+        if (!cleanPhone || !cleanText) return { ok: false, error: 'Falta teléfono o mensaje' };
+
+        const dedupKey = `${cleanPhone}::${cleanText}`;
+        const now = Date.now();
+        if (dedupKey === inflightKey && now < inflightUntil) {
+          return { ok: true, deduped: true };
+        }
+        inflightKey = dedupKey;
+        inflightUntil = now + 1500;
+
+        if (typeof pdBridgeSendWhatsApp === 'function') {
+          return await pdBridgeSendWhatsApp(cleanPhone, cleanText);
+        }
+
+        try {
+          const resp = await fetch('/api/wa-bridge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'send',
+              to: cleanPhone,
+              phone: cleanPhone,
+              message: cleanText,
+              text: cleanText
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          return { ok: resp.ok && data.ok !== false, error: data.error || `HTTP ${resp.status}`, data };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : 'Error de red' };
+        }
+      }
+
+      window.pdExecuteDirectWaSend = executeDirectWaSend;
+
+      document.addEventListener('click', async (e) => {
+        const btn = e.target && e.target.closest
+          ? e.target.closest('button, input[type="submit"]')
+          : null;
+        if (!btn) return;
+
+        const label = String(btn.textContent || btn.value || '').toLowerCase();
+        const isJsonAction = label.includes('grabar en json') || label.includes('grabar .json') || btn.id === 'jsonAppendMsgBtn';
+        if (!isJsonAction) return;
+
+        const helpers = window.pdJsonHelpers || {};
+        const inp = typeof helpers.findJsonTextInput === 'function' ? helpers.findJsonTextInput() : null;
+        const liveText = inp ? String(inp.value || '').trim() : '';
+        const snap = window.__pdLastJsonSnapshot || {};
+        const textToSend = liveText || (Date.now() - (snap.at || 0) < 4000 ? snap.text : '');
+
+        const livePhone = typeof helpers.getBestPhoneDigits === 'function' ? helpers.getBestPhoneDigits() : '';
+        const phoneToSend = livePhone || (Date.now() - (snap.at || 0) < 4000 ? snap.phone : '');
+
+        if (!phoneToSend) {
+          if (typeof showToast === 'function') {
+            showToast('Escribe el número destino con código de país (ej. 58412...) antes de grabar.', 'warn');
+          }
+          return;
+        }
+        if (!textToSend) {
+          if (typeof showToast === 'function') {
+            showToast('Escribe un mensaje antes de pulsar Grabar en JSON.', 'warn');
+          }
+          return;
+        }
+
+        const res = await executeDirectWaSend(phoneToSend, textToSend);
+        if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+          window.pdUpdateJsonDeliveryStatus(
+            res && res.ok
+              ? `Enviado a +${phoneToSend} al pulsar Grabar en JSON`
+              : `Error al enviar a +${phoneToSend}: ${(res && res.error) || 'revisa Meta/Vercel'}`,
+            Boolean(res && res.ok)
+          );
+        }
+        if (typeof showToast === 'function') {
+          showToast(
+            res && res.ok
+              ? `Mensaje enviado a +${phoneToSend}`
+              : `No se envió a +${phoneToSend}: ${(res && res.error) || 'error'}`,
+            res && res.ok ? 'success' : 'warn'
+          );
+        }
+      }, true);
+    })();
+
+    // =====================================================================
+    // 60. RESCATE DEL TEXTO SI EL FORMULARIO LIMPIA EL INPUT ANTES DE ENVIAR
+    // =====================================================================
+    (function initFormResetTextRescueForWaSend() {
+      if (window.__pdFormResetTextRescueInstalled) return;
+      window.__pdFormResetTextRescueInstalled = true;
+
+      document.addEventListener('submit', async (e) => {
+        const form = e.target;
+        if (!form || form.tagName !== 'FORM') return;
+        const hasJsonBtn = Boolean(
+          form.querySelector('#jsonAppendMsgBtn') ||
+          String(form.innerHTML || '').toLowerCase().includes('grabar en json')
+        );
+        if (!hasJsonBtn) return;
+
+        const helpers = window.pdJsonHelpers || {};
+        const inp = typeof helpers.findJsonTextInput === 'function' ? helpers.findJsonTextInput() : null;
+        const snap = window.__pdLastJsonSnapshot || {};
+        const textVal = (inp && String(inp.value || '').trim()) || snap.text || '';
+        const phoneVal = (typeof helpers.getBestPhoneDigits === 'function' ? helpers.getBestPhoneDigits() : '') || snap.phone || '';
+
+        if (phoneVal && textVal && typeof window.pdExecuteDirectWaSend === 'function') {
+          await window.pdExecuteDirectWaSend(phoneVal, textVal);
+        }
+      }, true);
+    })();
+
+    // =====================================================================
+    // 61. BOTÓN DEDICADO "ENVIAR A WHATSAPP AHORA" JUNTO A GRABAR EN JSON
+    // =====================================================================
+    (function initDedicatedSendNowButtonNextToJsonBtn() {
+      if (window.__pdDedicatedSendNowBtnInstalled) return;
+      window.__pdDedicatedSendNowBtnInstalled = true;
+
+      function placeSendNowButton() {
+        const helpers = window.pdJsonHelpers || {};
+        const jsonBtn = typeof helpers.findJsonSubmitButton === 'function' ? helpers.findJsonSubmitButton() : null;
+        if (!jsonBtn || !jsonBtn.parentElement || document.getElementById('pdDirectSendWaNowBtn')) {
+          return;
+        }
+
+        const sendNowBtn = document.createElement('button');
+        sendNowBtn.id = 'pdDirectSendWaNowBtn';
+        sendNowBtn.type = 'button';
+        sendNowBtn.textContent = 'Enviar WA';
+        sendNowBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition shrink-0';
+
+        sendNowBtn.addEventListener('click', async () => {
+          const inp = typeof helpers.findJsonTextInput === 'function' ? helpers.findJsonTextInput() : null;
+          const textVal = inp ? String(inp.value || '').trim() : '';
+          const phoneVal = typeof helpers.getBestPhoneDigits === 'function' ? helpers.getBestPhoneDigits() : '';
+
+          if (!phoneVal) {
+            if (typeof showToast === 'function') showToast('Ingresa un número destino con código de país.', 'warn');
+            return;
+          }
+          const finalText = textVal || `Mensaje de prueba para +${phoneVal}`;
+
+          if (typeof window.pdExecuteDirectWaSend === 'function') {
+            const res = await window.pdExecuteDirectWaSend(phoneVal, finalText);
+            if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+              window.pdUpdateJsonDeliveryStatus(
+                res && res.ok
+                  ? `Enviado directo a +${phoneVal}`
+                  : `Error directo a +${phoneVal}: ${(res && res.error) || 'revisa Meta'}`,
+                Boolean(res && res.ok)
+              );
+            }
+            if (typeof showToast === 'function') {
+              showToast(
+                res && res.ok ? `Enviado a +${phoneVal}` : `Error: ${(res && res.error) || 'revisa Meta'}`,
+                res && res.ok ? 'success' : 'warn'
+              );
+            }
+          }
+        });
+
+        jsonBtn.parentElement.insertBefore(sendNowBtn, jsonBtn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(placeSendNowButton, 220);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(placeSendNowButton, 220));
+      }
+    })();
+
+    // =====================================================================
+    // 62. DIAGNÓSTICO EN PANTALLA SI EL ENVÍO FALLA AL PULSAR GRABAR EN JSON
+    // =====================================================================
+    (function initJsonSendFailureDiagnosticBanner() {
+      if (window.__pdJsonSendDiagnosticInstalled) return;
+      window.__pdJsonSendDiagnosticInstalled = true;
+
+      if (typeof window.pdExecuteDirectWaSend === 'function' && !window.__pdDirectSendWrappedWithDiag) {
+        window.__pdDirectSendWrappedWithDiag = true;
+        const _origExec = window.pdExecuteDirectWaSend;
+        window.pdExecuteDirectWaSend = async function(phone, text) {
+          const cleanPhone = String(phone || '').replace(/\D+/g, '').trim();
+          const res = await _origExec(phone, text);
+          if (!res || !res.ok) {
+            const reason = (res && res.error) || 'Revisa consola (F12 -> Red) o variables en Vercel.';
+            if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+              window.pdUpdateJsonDeliveryStatus(`Fallo envío a +${cleanPhone || '?'}: ${reason}`, false);
+            }
+          }
+          return res;
+        };
+      }
+    })();
     init();
     
   </script>
