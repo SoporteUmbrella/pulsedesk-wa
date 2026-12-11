@@ -7778,93 +7778,489 @@
       };
     }
     // =====================================================================
-    // 41. BUCLE DE LECTURA EN VIVO DESDE /API/WA-BRIDGE HACIA EL TABLERO
+    // 41. NUEVA CONVERSACIÓN Y NÚMERO PREDETERMINADO EN VENTANA .JSON
     // =====================================================================
-    function pdConsumeBridgeMessages(messages) {
-      if (!Array.isArray(messages) || messages.length === 0) return 0;
-      let imported = 0;
+    (function initJsonNewConversationAndDefaultPhone() {
+      if (window.__pdJsonNewConvAndDefaultPhoneInstalled) return;
+      window.__pdJsonNewConvAndDefaultPhoneInstalled = true;
 
-      messages.forEach((m) => {
-        if (!m || typeof m !== 'object') return;
-        const msgId = String(m.id || `${m.from || 'wa'}_${m.receivedAt || Date.now()}`);
-        if (PD_WA_BRIDGE_CLIENT.seenBridgeIds.has(msgId)) return;
-        PD_WA_BRIDGE_CLIENT.seenBridgeIds.add(msgId);
+      const DEFAULT_WA_TO_KEY = 'pulsedesk_wa_default_recipient_v1';
 
-        const ts = Number(m.receivedAt || 0);
-        if (ts > PD_WA_BRIDGE_CLIENT.lastSinceMs) {
-          PD_WA_BRIDGE_CLIENT.lastSinceMs = ts;
+      function getSavedDefaultPhone() {
+        try {
+          return sanitizePlainText(localStorage.getItem(DEFAULT_WA_TO_KEY) || '', 35).trim();
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function setSavedDefaultPhone(rawPhone) {
+        const clean = String(rawPhone || '').replace(/[^\d+]/g, '').trim();
+        try {
+          if (clean) localStorage.setItem(DEFAULT_WA_TO_KEY, clean);
+          else localStorage.removeItem(DEFAULT_WA_TO_KEY);
+        } catch (_) {}
+        return clean;
+      }
+
+      function ensureJsonControlsBar() {
+        if (!dom.jsonAppendMsgForm || document.getElementById('pdJsonNewConvAndDefaultBar')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'pdJsonNewConvAndDefaultBar';
+        bar.className = 'p-3 rounded-xl bg-obsidian-850 border border-slate-800 space-y-2.5';
+
+        const savedDefault = getSavedDefaultPhone();
+
+        bar.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-forest-300">
+              Conversación .JSON · Destino y Nueva Conversación
+            </span>
+            <button id="pdJsonOpenNewConvBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-forest-600 hover:bg-forest-500 text-white transition">
+              + Nueva conversación
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-8">
+              <label for="pdJsonDefaultPhoneInput" class="block text-[11px] font-semibold text-slate-400 mb-1">
+                Número predeterminado para enviar (con código de país, ej. 584125550192)
+              </label>
+              <input
+                id="pdJsonDefaultPhoneInput"
+                type="text"
+                value="${escapeHtml(savedDefault)}"
+                placeholder="Ej. 584125550192"
+                class="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-700 bg-obsidian-900 text-white focus:outline-none focus:border-forest-500"
+              />
+            </div>
+            <div class="sm:col-span-4">
+              <button id="pdJsonSaveDefaultPhoneBtn" type="button" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-900 hover:bg-forest-950 text-forest-300 border border-forest-700/60 transition">
+                Guardar predeterminado
+              </button>
+            </div>
+          </div>
+
+          <div id="pdJsonNewConvPanel" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                id="pdNewConvClientName"
+                type="text"
+                placeholder="Nombre del cliente (ej. Pedro Gómez)"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-obsidian-900 text-white"
+              />
+              <input
+                id="pdNewConvPhone"
+                type="text"
+                placeholder="Número WhatsApp (ej. 584125550192)"
+                class="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-700 bg-obsidian-900 text-white"
+              />
+            </div>
+            <input
+              id="pdNewConvTopic"
+              type="text"
+              placeholder="Asunto o incidencia (opcional)"
+              class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-obsidian-900 text-white"
+            />
+            <div class="flex items-center justify-end gap-2">
+              <button id="pdCancelNewConvBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:bg-obsidian-900">
+                Cancelar
+              </button>
+              <button id="pdCreateNewConvBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">
+                Crear y abrir .json
+              </button>
+            </div>
+          </div>
+        `;
+
+        dom.jsonAppendMsgForm.insertBefore(bar, dom.jsonAppendMsgForm.firstChild);
+
+        const saveDefBtn = document.getElementById('pdJsonSaveDefaultPhoneBtn');
+        const defInput = document.getElementById('pdJsonDefaultPhoneInput');
+        if (saveDefBtn && defInput) {
+          saveDefBtn.addEventListener('click', () => {
+            const saved = setSavedDefaultPhone(defInput.value);
+            defInput.value = saved;
+            if (typeof MY_WA_NUMBER_STATE !== 'undefined') {
+              MY_WA_NUMBER_STATE.phone = saved ? (saved.startsWith('+') ? saved : `+${saved}`) : '';
+            }
+            showToast(saved ? `Número predeterminado guardado: ${saved}` : 'Número predeterminado limpiado.', 'success');
+          });
         }
 
-        const phone = sanitizePlainText(m.from || '', 30).trim();
-        const senderName = sanitizePlainText(m.senderName || phone || 'Cliente WhatsApp', 120).trim();
-        const text = sanitizePlainText(m.text || '', 4000).trim();
-        if (!text) return;
+        const openPanelBtn = document.getElementById('pdJsonOpenNewConvBtn');
+        const cancelPanelBtn = document.getElementById('pdCancelNewConvBtn');
+        const createBtn = document.getElementById('pdCreateNewConvBtn');
+        const panelEl = document.getElementById('pdJsonNewConvPanel');
 
-        const cleanPhoneDigits = phone.replace(/\D+/g, '');
-        let targetCard = cleanPhoneDigits
-          ? state.cards.find((c) => {
-              const cardPhoneDigits = String(c.waPhone || c.phone || c.client || '').replace(/\D+/g, '');
-              return cardPhoneDigits && cardPhoneDigits === cleanPhoneDigits && c.status !== 'Resuelto';
-            })
-          : null;
-
-        const isoTime = ts > 0 ? new Date(ts).toISOString() : new Date().toISOString();
-
-        if (targetCard) {
-          if (!Array.isArray(targetCard.messages)) targetCard.messages = [];
-          targetCard.messages.push({
-            id: msgId,
-            senderType: 'client',
-            senderName,
-            text,
-            channel: 'WhatsApp Entrante (Webhook)',
-            timestamp: isoTime
+        if (openPanelBtn && panelEl) {
+          openPanelBtn.addEventListener('click', () => {
+            panelEl.classList.toggle('hidden');
+            const nameInp = document.getElementById('pdNewConvClientName');
+            if (!panelEl.classList.contains('hidden') && nameInp) nameInp.focus();
           });
-          targetCard.rawMessage = text;
-          targetCard.summary = text.length > 180 ? `${text.slice(0, 175)}...` : text;
-          state.activeJsonCardId = targetCard.id;
-        } else {
-          const label = phone && !senderName.includes(phone) ? `${senderName} · ${phone}` : senderName;
-          const created = createIncidentFromIncomingWhatsApp(text, label, phone);
-          if (created && Array.isArray(created.messages) && created.messages[0]) {
-            created.messages[0].id = msgId;
-            created.messages[0].channel = 'WhatsApp Entrante (Webhook)';
-            created.messages[0].timestamp = isoTime;
-            created.source = 'WhatsApp Cloud API';
+        }
+
+        if (cancelPanelBtn && panelEl) {
+          cancelPanelBtn.addEventListener('click', () => {
+            panelEl.classList.add('hidden');
+          });
+        }
+
+        if (createBtn) {
+          createBtn.addEventListener('click', () => {
+            const rawName = sanitizePlainText(document.getElementById('pdNewConvClientName')?.value || '', 100).trim();
+            const rawPhone = sanitizePlainText(document.getElementById('pdNewConvPhone')?.value || '', 35).trim();
+            const rawTopic = sanitizePlainText(document.getElementById('pdNewConvTopic')?.value || '', 140).trim();
+
+            const cleanDigits = rawPhone.replace(/\D+/g, '');
+            if (!cleanDigits) {
+              showToast('Ingresa un número de WhatsApp válido con código de país.', 'warn');
+              return;
+            }
+
+            const clientName = rawName || `Cliente ${cleanDigits}`;
+            const clientLabel = `${clientName} · +${cleanDigits}`;
+            const newId = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+            const agencyData = typeof resolveAgencyForCard === 'function'
+              ? resolveAgencyForCard({ client: clientLabel, title: rawTopic })
+              : { nombre: 'Acrux', com_id: 'C2828', suc_id: 'SUC3451', estado: 'Activo' };
+
+            const newCard = {
+              id: newId,
+              archivo_json: slugifyFilename(clientName, newId),
+              title: rawTopic || `Conversación WhatsApp · ${clientName}`,
+              client: clientLabel,
+              agencia_viajes: agencyData.nombre,
+              waPhone: cleanDigits,
+              category: 'General',
+              priority: 'Media',
+              status: 'Pendiente',
+              assignee: state.activeAgent || SUPPORT_AGENTS[0],
+              summary: rawTopic || `Conversación directa iniciada con ${clientLabel}.`,
+              rawMessage: '',
+              source: 'Conversación .JSON',
+              createdAt: new Date().toISOString(),
+              messages: []
+            };
+
+            state.cards.unshift(newCard);
+            state.activeJsonCardId = newId;
+            setSavedDefaultPhone(cleanDigits);
+            if (defInput) defInput.value = cleanDigits;
+
+            saveCardsToStorage();
+            renderAll();
+            if (panelEl) panelEl.classList.add('hidden');
+            if (dom.jsonMsgInput) dom.jsonMsgInput.focus();
+            showToast(`Nueva conversación creada: ${newCard.archivo_json}`, 'success');
+          });
+        }
+      }
+
+      // Al enviar desde la ventana .json, usa el número predeterminado guardado si existe o el del cliente
+      if (dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', async () => {
+          const role = dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+          if (role !== 'agente_soporte') return;
+
+          const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+          const text = sanitizePlainText(dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim();
+          if (!card || !text) return;
+
+          const defInputPhone = String(document.getElementById('pdJsonDefaultPhoneInput')?.value || '').replace(/\D+/g, '');
+          const savedDefPhone = getSavedDefaultPhone().replace(/\D+/g, '');
+          const cardPhone = String(card.waPhone || card.client || '').replace(/\D+/g, '');
+          const chosenPhone = defInputPhone || savedDefPhone || cardPhone;
+
+          if (!chosenPhone) return;
+
+          if (typeof pdBridgeSendWhatsApp === 'function') {
+            const res = await pdBridgeSendWhatsApp(chosenPhone, text);
+            if (typeof showToast === 'function') {
+              showToast(
+                res.ok ? `Enviado a WhatsApp (${chosenPhone}) desde .JSON.` : `Error enviando a ${chosenPhone}: ${res.error}`,
+                res.ok ? 'success' : 'warn'
+              );
+            }
+          }
+        }, true);
+      }
+
+      const _origRenderClientJsonSection = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRenderClientJsonSection) {
+        renderClientJsonSection = function() {
+          _origRenderClientJsonSection();
+          ensureJsonControlsBar();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureJsonControlsBar, 120);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(ensureJsonControlsBar, 120));
+      }
+    })();
+    // =====================================================================
+    // 42. BOTÓN "PROBAR ENVÍO WA" DENTRO DE NUEVA CONVERSACIÓN (.JSON)
+    // =====================================================================
+    (function initTestWaButtonInNewConversation() {
+      if (window.__pdTestWaInNewConvInstalled) return;
+      window.__pdTestWaInNewConvInstalled = true;
+
+      function getTargetPhoneFromNewConvOrJson() {
+        const newConvPhoneEl = document.getElementById('pdNewConvPhone');
+        const defPhoneEl = document.getElementById('pdJsonDefaultPhoneInput');
+        const activeCard = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+
+        const candidates = [
+          newConvPhoneEl && newConvPhoneEl.value,
+          defPhoneEl && defPhoneEl.value,
+          activeCard && activeCard.waPhone,
+          activeCard && activeCard.phone,
+          activeCard && activeCard.client
+        ];
+
+        for (const cand of candidates) {
+          const digits = String(cand || '').replace(/\D+/g, '');
+          if (digits.length >= 7) return digits;
+        }
+        return '';
+      }
+
+      function attachTestButtonToNewConvPanel() {
+        const createBtn = document.getElementById('pdCreateNewConvBtn');
+        if (!createBtn || !createBtn.parentElement || document.getElementById('pdTestWaInsideNewConvBtn')) {
+          return;
+        }
+
+        const testBtn = document.createElement('button');
+        testBtn.id = 'pdTestWaInsideNewConvBtn';
+        testBtn.type = 'button';
+        testBtn.textContent = 'Probar envío WA';
+        testBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-600 text-white transition';
+
+        testBtn.addEventListener('click', async () => {
+          const phoneDigits = getTargetPhoneFromNewConvOrJson();
+          if (!phoneDigits) {
+            if (typeof showToast === 'function') {
+              showToast('Escribe primero un número destino con código de país para probar WA.', 'warn');
+            }
+            return;
+          }
+
+          const topicInput = document.getElementById('pdNewConvTopic');
+          const msgInput = dom && dom.jsonMsgInput;
+          const testText =
+            (msgInput && String(msgInput.value || '').trim()) ||
+            (topicInput && String(topicInput.value || '').trim()) ||
+            `Hola, prueba de WhatsApp desde nueva conversación (${phoneDigits}).`;
+
+          if (typeof pdBridgeSendWhatsApp === 'function') {
+            const res = await pdBridgeSendWhatsApp(phoneDigits, testText);
+            if (typeof showToast === 'function') {
+              showToast(
+                res.ok
+                  ? `Mensaje de prueba enviado a WhatsApp (${phoneDigits}).`
+                  : `Error al probar envío a ${phoneDigits}: ${res.error}`,
+                res.ok ? 'success' : 'warn'
+              );
+            }
+          }
+        });
+
+        createBtn.parentElement.insertBefore(testBtn, createBtn);
+      }
+
+      const _origRenderJsonForTestBtn = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRenderJsonForTestBtn) {
+        renderClientJsonSection = function() {
+          _origRenderJsonForTestBtn();
+          attachTestButtonToNewConvPanel();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachTestButtonToNewConvPanel, 150);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachTestButtonToNewConvPanel, 150));
+      }
+    })();
+
+    // =====================================================================
+    // 43. SINCRONIZACIÓN INMEDIATA DEL NÚMERO NUEVO COMO DESTINO ACTIVO
+    // =====================================================================
+    (function initImmediateNewPhoneSync() {
+      if (window.__pdImmediateNewPhoneSyncInstalled) return;
+      window.__pdImmediateNewPhoneSyncInstalled = true;
+
+      function applyPhoneToAllTargets(rawVal) {
+        const cleanDigits = String(rawVal || '').replace(/\D+/g, '').trim();
+        if (!cleanDigits) return;
+
+        try {
+          localStorage.setItem('pulsedesk_wa_default_recipient_v1', cleanDigits);
+          localStorage.setItem('pulsedesk_wa_my_number_v1', `+${cleanDigits}`);
+        } catch (_) {}
+
+        if (typeof MY_WA_NUMBER_STATE !== 'undefined') {
+          MY_WA_NUMBER_STATE.phone = `+${cleanDigits}`;
+        }
+
+        const defInput = document.getElementById('pdJsonDefaultPhoneInput');
+        if (defInput && defInput.value !== cleanDigits) {
+          defInput.value = cleanDigits;
+        }
+
+        const activeCard = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        if (activeCard) {
+          activeCard.waPhone = cleanDigits;
+          activeCard.phone = cleanDigits;
+          if (typeof saveCardsToStorage === 'function') {
+            saveCardsToStorage();
           }
         }
-        imported += 1;
+      }
+
+      document.addEventListener('input', (e) => {
+        const target = e.target;
+        if (!target || !target.id) return;
+        if (target.id === 'pdNewConvPhone' || target.id === 'pdJsonDefaultPhoneInput') {
+          applyPhoneToAllTargets(target.value);
+        }
       });
 
-      if (imported > 0) {
-        saveCardsToStorage();
-        const active = document.activeElement;
-        const isTyping = active && active.closest && active.closest('#threadReplyForm, #threadModal, #jsonAppendMsgForm');
-        if (!isTyping && typeof renderAll === 'function') {
-          renderAll();
+      document.addEventListener('change', (e) => {
+        const target = e.target;
+        if (!target || !target.id) return;
+        if (target.id === 'pdNewConvPhone' || target.id === 'pdJsonDefaultPhoneInput') {
+          applyPhoneToAllTargets(target.value);
         }
-        if (state.activeThreadCardId && typeof renderThreadMessages === 'function') {
-          const openCard = state.cards.find((c) => c.id === state.activeThreadCardId);
-          if (openCard && !isTyping) renderThreadMessages(openCard);
-        }
-        if (typeof showToast === 'function') {
-          showToast(`Llegaron ${imported} ${imported === 1 ? 'mensaje nuevo' : 'mensajes nuevos'} de WhatsApp.`, 'success');
-        }
-      }
-      return imported;
-    }
+      });
+    })();
 
-    function pdStartBridgeInboxLoop() {
-      if (PD_WA_BRIDGE_CLIENT._timer) {
-        clearInterval(PD_WA_BRIDGE_CLIENT._timer);
+    // =====================================================================
+    // 44. ENVÍO DIRECTO AL NUEVO NÚMERO DESDE NUEVA CONVERSACIÓN O .JSON
+    // =====================================================================
+    (function initDirectSendToEnteredNumber() {
+      if (window.__pdDirectSendToEnteredNumberInstalled) return;
+      window.__pdDirectSendToEnteredNumberInstalled = true;
+
+      async function sendToNumberWithFeedback(phoneDigits, messageText, sourceLabel = 'WhatsApp') {
+        const cleanPhone = String(phoneDigits || '').replace(/\D+/g, '').trim();
+        const cleanMsg = sanitizePlainText(messageText || '', 4000).trim();
+        if (!cleanPhone || !cleanMsg) return { ok: false, error: 'Número o mensaje faltante.' };
+
+        const result = typeof pdBridgeSendWhatsApp === 'function'
+          ? await pdBridgeSendWhatsApp(cleanPhone, cleanMsg)
+          : { ok: false, error: 'Puente WA no disponible.' };
+
+        const activeCard = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        if (activeCard) {
+          activeCard.waPhone = cleanPhone;
+          activeCard.phone = cleanPhone;
+          if (!Array.isArray(activeCard.messages)) activeCard.messages = [];
+          activeCard.messages.push({
+            id: `m-out-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            senderType: 'agent',
+            senderName: (typeof state !== 'undefined' && state.activeAgent) || 'Agente de soporte',
+            text: cleanMsg,
+            channel: result.ok
+              ? `WhatsApp Saliente (${sourceLabel} -> +${cleanPhone})`
+              : `WhatsApp Error (${result.error})`,
+            timestamp: new Date().toISOString()
+          });
+          if (typeof saveCardsToStorage === 'function') saveCardsToStorage();
+          if (typeof renderClientJsonSection === 'function') renderClientJsonSection();
+        }
+
+        if (typeof showToast === 'function') {
+          showToast(
+            result.ok
+              ? `Mensaje enviado a +${cleanPhone}.`
+              : `No se pudo entregar a +${cleanPhone}: ${result.error}`,
+            result.ok ? 'success' : 'warn'
+          );
+        }
+        return result;
       }
-      const tick = async () => {
-        const msgs = await pdBridgeFetchIncoming(0);
-        pdConsumeBridgeMessages(msgs);
-      };
-      tick();
-      PD_WA_BRIDGE_CLIENT._timer = setInterval(tick, 3000);
-    }
+
+      document.addEventListener('click', async (e) => {
+        const createBtn = e.target && e.target.closest && e.target.closest('#pdCreateNewConvBtn');
+        if (!createBtn) return;
+
+        const phoneRaw = document.getElementById('pdNewConvPhone')?.value || '';
+        const phoneDigits = String(phoneRaw).replace(/\D+/g, '').trim();
+        const topicRaw = document.getElementById('pdNewConvTopic')?.value || '';
+        const draftMsg = dom && dom.jsonMsgInput ? String(dom.jsonMsgInput.value || '').trim() : '';
+
+        if (phoneDigits && draftMsg) {
+          setTimeout(() => {
+            sendToNumberWithFeedback(phoneDigits, draftMsg, 'Nueva conversación');
+          }, 120);
+        } else if (phoneDigits && topicRaw) {
+          setTimeout(() => {
+            sendToNumberWithFeedback(phoneDigits, topicRaw, 'Nueva conversación');
+          }, 120);
+        }
+      });
+
+      window.pdSendToNewNumber = sendToNumberWithFeedback;
+    })();
+
+    // =====================================================================
+    // 45. VERIFICACIÓN DE RECEPCIÓN Y DESTINO EN CONVERSACIÓN .JSON
+    // =====================================================================
+    (function initNewNumberReceptionCheck() {
+      if (window.__pdNewNumberReceptionCheckInstalled) return;
+      window.__pdNewNumberReceptionCheckInstalled = true;
+
+      function renderActiveTargetIndicator() {
+        const formEl = dom && dom.jsonAppendMsgForm;
+        if (!formEl) return;
+
+        let badge = document.getElementById('pdActiveTargetNumberBadge');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.id = 'pdActiveTargetNumberBadge';
+          badge.className = 'text-[11px] font-mono text-emerald-300 bg-emerald-950/50 border border-emerald-800/60 rounded-lg px-3 py-1.5';
+          formEl.insertBefore(badge, formEl.firstChild);
+        }
+
+        const newPhone = String(document.getElementById('pdNewConvPhone')?.value || '').replace(/\D+/g, '');
+        const defPhone = String(document.getElementById('pdJsonDefaultPhoneInput')?.value || '').replace(/\D+/g, '');
+        const activeCard = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        const cardPhone = String((activeCard && (activeCard.waPhone || activeCard.phone || activeCard.client)) || '').replace(/\D+/g, '');
+
+        const chosen = newPhone || defPhone || cardPhone || 'No definido';
+        badge.textContent = chosen !== 'No definido'
+          ? `Destino activo para envío: +${chosen} (listo para recibir en ese número si está permitido en Meta)`
+          : 'Destino activo para envío: No definido — ingresa un número con código de país';
+      }
+
+      document.addEventListener('input', () => {
+        setTimeout(renderActiveTargetIndicator, 30);
+      });
+
+      document.addEventListener('click', () => {
+        setTimeout(renderActiveTargetIndicator, 60);
+      });
+
+      const _origRenderAll45 = typeof renderAll === 'function' ? renderAll : null;
+      if (_origRenderAll45) {
+        renderAll = function() {
+          _origRenderAll45();
+          renderActiveTargetIndicator();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(renderActiveTargetIndicator, 180);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(renderActiveTargetIndicator, 180));
+      }
+    })();
     init();
     
   </script>
