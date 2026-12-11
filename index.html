@@ -8887,6 +8887,153 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(highlightLastBubble, 260));
       }
     })();
+    // =====================================================================
+    // 56. BOTÓN ".JSON" ("GRABAR EN JSON") CON MISMA EJECUCIÓN DE PROBAR WA
+    // =====================================================================
+    (function initJsonButtonSameAsTestWa() {
+      if (window.__pdJsonBtnSameAsTestWaInstalled) return;
+      window.__pdJsonBtnSameAsTestWaInstalled = true;
+
+      const DEFAULT_WA_TO_KEY = 'pulsedesk_wa_default_recipient_v1';
+
+      function resolveJsonTargetPhone(card) {
+        const newConvPhoneEl = document.getElementById('pdNewConvPhone');
+        const defPhoneEl = document.getElementById('pdJsonDefaultPhoneInput');
+        let savedDef = '';
+        try {
+          savedDef = String(localStorage.getItem(DEFAULT_WA_TO_KEY) || '');
+        } catch (_) {}
+
+        const rawCandidates = [
+          newConvPhoneEl && newConvPhoneEl.value,
+          defPhoneEl && defPhoneEl.value,
+          savedDef,
+          card && card.waPhone,
+          card && card.phone,
+          card && card.client,
+          typeof MY_WA_NUMBER_STATE !== 'undefined' && MY_WA_NUMBER_STATE.phone
+        ];
+
+        for (const cand of rawCandidates) {
+          const digits = String(cand || '').replace(/\D+/g, '').trim();
+          if (digits.length >= 7) {
+            return typeof window.pdNormalizeMetaPhone === 'function'
+              ? window.pdNormalizeMetaPhone(digits)
+              : digits;
+          }
+        }
+        return '';
+      }
+
+      async function triggerJsonWaSend(explicitText) {
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        const rawInputText = explicitText !== undefined
+          ? explicitText
+          : (dom && dom.jsonMsgInput ? dom.jsonMsgInput.value : '');
+        const cleanText = typeof sanitizePlainText === 'function'
+          ? sanitizePlainText(rawInputText || '', 4000).trim()
+          : String(rawInputText || '').trim();
+
+        const targetPhone = resolveJsonTargetPhone(card);
+        if (!targetPhone) {
+          if (typeof showToast === 'function') {
+            showToast('Indica un número con código de país (ej. 58412...) para enviar por WhatsApp.', 'warn');
+          }
+          return { ok: false, error: 'Número no definido' };
+        }
+
+        const messageToSend = cleanText || `Prueba de WhatsApp desde .JSON hacia +${targetPhone}`;
+
+        if (typeof window.pdShouldSkipDuplicateSend === 'function' &&
+            window.pdShouldSkipDuplicateSend(targetPhone, messageToSend)) {
+          return { ok: true, skippedDuplicate: true };
+        }
+
+        if (typeof pdBridgeSendWhatsApp === 'function') {
+          const res = await pdBridgeSendWhatsApp(targetPhone, messageToSend);
+          if (typeof showToast === 'function') {
+            showToast(
+              res && res.ok
+                ? `Enviado a +${targetPhone} desde .JSON (misma vía Probar WA).`
+                : `Error al enviar a +${targetPhone}: ${(res && res.error) || 'revisa Meta'}`,
+              res && res.ok ? 'success' : 'warn'
+            );
+          }
+          if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+            window.pdUpdateJsonDeliveryStatus(
+              res && res.ok
+                ? `Enviado a +${targetPhone} desde botón .JSON`
+                : `Fallo en +${targetPhone}: ${(res && res.error) || 'error de envío'}`,
+              Boolean(res && res.ok)
+            );
+          }
+          return res;
+        }
+
+        return { ok: false, error: 'pdBridgeSendWhatsApp no disponible' };
+      }
+
+      window.pdTriggerJsonWaSend = triggerJsonWaSend;
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', async () => {
+          const role = dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+          if (role !== 'agente_soporte') return;
+          const currentText = dom.jsonMsgInput ? String(dom.jsonMsgInput.value || '').trim() : '';
+          if (!currentText) return;
+          await triggerJsonWaSend(currentText);
+        }, true);
+      }
+
+      document.addEventListener('click', async (e) => {
+        const target = e.target && e.target.closest
+          ? e.target.closest('#jsonAppendMsgBtn, button[type="submit"]')
+          : null;
+        if (!target || !dom || !dom.jsonAppendMsgForm || !dom.jsonAppendMsgForm.contains(target)) {
+          return;
+        }
+        const role = dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+        if (role !== 'agente_soporte') return;
+        const currentText = dom.jsonMsgInput ? String(dom.jsonMsgInput.value || '').trim() : '';
+        if (!currentText) return;
+        setTimeout(() => {
+          triggerJsonWaSend(currentText);
+        }, 40);
+      }, true);
+    })();
+
+    // =====================================================================
+    // 57. SINCRONIZACIÓN VISUAL INMEDIATA DEL HILO TRAS ENVIAR DESDE .JSON
+    // =====================================================================
+    (function initImmediateThreadSyncAfterJsonButton() {
+      if (window.__pdImmediateThreadSyncAfterJsonInstalled) return;
+      window.__pdImmediateThreadSyncAfterJsonInstalled = true;
+
+      function syncThreadView() {
+        if (typeof window.pdRenderClientChatBubbles === 'function') {
+          window.pdRenderClientChatBubbles();
+        }
+        if (typeof window.pdGetClientChatContainer === 'function') {
+          const threadEl = window.pdGetClientChatContainer();
+          if (threadEl) {
+            threadEl.scrollTop = threadEl.scrollHeight;
+          }
+        }
+      }
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          setTimeout(syncThreadView, 120);
+          setTimeout(syncThreadView, 450);
+        });
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(syncThreadView, 220);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(syncThreadView, 220));
+      }
+    })();
     init();
     
   </script>
