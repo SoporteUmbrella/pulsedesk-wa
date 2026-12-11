@@ -8573,6 +8573,320 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(ensureStatusBanner, 220));
       }
     })();
+    // =====================================================================
+    // 51. RESTAURACIÓN GARANTIZADA DEL CONTENEDOR DE CHAT CON EL CLIENTE
+    // =====================================================================
+    (function initGuaranteedClientChatContainer() {
+      if (window.__pdGuaranteedClientChatInstalled) return;
+      window.__pdGuaranteedClientChatInstalled = true;
+
+      function findChatThreadContainer() {
+        const candidates = [
+          document.getElementById('jsonConversationThread'),
+          document.getElementById('clientJsonThread'),
+          document.getElementById('pdJsonChatThread'),
+          dom && dom.jsonThread,
+          dom && dom.jsonMessagesContainer
+        ];
+        for (const el of candidates) {
+          if (el && el.nodeType === 1) return el;
+        }
+
+        if (dom && dom.jsonAppendMsgForm && dom.jsonAppendMsgForm.parentElement) {
+          const parent = dom.jsonAppendMsgForm.parentElement;
+          let threadEl = parent.querySelector('[data-pd-client-chat-thread="true"]');
+          if (!threadEl) {
+            threadEl = document.createElement('div');
+            threadEl.id = 'pdGuaranteedClientChatThread';
+            threadEl.setAttribute('data-pd-client-chat-thread', 'true');
+            parent.insertBefore(threadEl, dom.jsonAppendMsgForm);
+          }
+          return threadEl;
+        }
+        return null;
+      }
+
+      window.pdGetClientChatContainer = findChatThreadContainer;
+
+      function ensureVisibleChatLayout() {
+        const threadEl = findChatThreadContainer();
+        if (!threadEl) return;
+        threadEl.classList.remove('hidden');
+        threadEl.style.display = 'flex';
+        threadEl.style.flexDirection = 'column';
+        threadEl.style.gap = '10px';
+        threadEl.style.maxHeight = '420px';
+        threadEl.style.overflowY = 'auto';
+        threadEl.style.padding = '14px';
+        threadEl.style.borderRadius = '14px';
+        threadEl.style.background = 'linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(9, 13, 22, 0.96) 100%)';
+        threadEl.style.border = '1px solid rgba(51, 65, 85, 0.75)';
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureVisibleChatLayout, 120);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(ensureVisibleChatLayout, 120));
+      }
+    })();
+
+    // =====================================================================
+    // 52. RENDERIZADO VISUAL DE BURBUJAS (CLIENTE VS AGENTE) EN EL HILO .JSON
+    // =====================================================================
+    (function initRichClientChatBubblesRenderer() {
+      if (window.__pdRichChatBubblesInstalled) return;
+      window.__pdRichChatBubblesInstalled = true;
+
+      function formatShortTime(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return String(isoStr);
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function renderClientChatBubbles() {
+        if (typeof window.pdGetClientChatContainer !== 'function') return;
+        const threadEl = window.pdGetClientChatContainer();
+        if (!threadEl) return;
+
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        const messages = card && Array.isArray(card.messages) ? card.messages : [];
+
+        threadEl.innerHTML = '';
+
+        if (!card) {
+          threadEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-700/80 text-slate-400 text-xs">
+              Selecciona o crea una conversación de cliente para ver y responder el chat aquí.
+            </div>
+          `;
+          return;
+        }
+
+        if (messages.length === 0) {
+          const fallbackText = card.rawMessage || card.summary || '';
+          if (fallbackText) {
+            threadEl.innerHTML = `
+              <div class="max-w-[85%] self-start rounded-2xl rounded-tl-sm px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 text-slate-100 shadow-sm">
+                <div class="flex items-center justify-between gap-3 mb-1">
+                  <span class="text-[11px] font-bold text-emerald-300">${escapeHtml(card.client || 'Cliente')}</span>
+                  <span class="text-[10px] font-mono text-slate-400">Inicial</span>
+                </div>
+                <p class="text-xs leading-relaxed whitespace-pre-wrap">${escapeHtml(fallbackText)}</p>
+              </div>
+            `;
+          } else {
+            threadEl.innerHTML = `
+              <div class="text-center py-7 px-4 rounded-xl border border-dashed border-emerald-800/50 bg-emerald-950/15 text-emerald-200/80 text-xs">
+                Aún no hay mensajes en esta conversación. Escribe abajo para enviar el primer mensaje.
+              </div>
+            `;
+          }
+          return;
+        }
+
+        messages.forEach((msg) => {
+          const isAgent = msg.senderType === 'agent' || msg.senderType === 'agente_soporte' || msg.senderType === 'system';
+          const row = document.createElement('div');
+          row.className = `flex flex-col ${isAgent ? 'items-end' : 'items-start'} w-full`;
+
+          const bubble = document.createElement('div');
+          bubble.className = isAgent
+            ? 'max-w-[82%] rounded-2xl rounded-br-sm px-3.5 py-2.5 bg-emerald-900/55 border border-emerald-600/50 text-emerald-50 shadow-md'
+            : 'max-w-[82%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 bg-slate-800/95 border border-slate-700 text-slate-100 shadow-md';
+
+          const senderLabel = escapeHtml(
+            msg.senderName || (isAgent ? 'Agente de soporte' : (card.client || 'Cliente'))
+          );
+          const channelLabel = msg.channel ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-black/25 text-slate-300">${escapeHtml(msg.channel)}</span>` : '';
+          const timeLabel = formatShortTime(msg.timestamp);
+
+          bubble.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-bold ${isAgent ? 'text-emerald-300' : 'text-sky-300'}">${senderLabel}</span>
+                ${channelLabel}
+              </div>
+              <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(timeLabel)}</span>
+            </div>
+            <p class="text-xs leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>
+          `;
+
+          row.appendChild(bubble);
+          threadEl.appendChild(row);
+        });
+
+        threadEl.scrollTop = threadEl.scrollHeight;
+      }
+
+      window.pdRenderClientChatBubbles = renderClientChatBubbles;
+
+      const _origRenderClientJson52 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRenderClientJson52) {
+        renderClientJsonSection = function() {
+          _origRenderClientJson52();
+          renderClientChatBubbles();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(renderClientChatBubbles, 160);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(renderClientChatBubbles, 160));
+      }
+    })();
+
+    // =====================================================================
+    // 53. CABECERA VISUAL DEL CLIENTE ACTIVO SOBRE EL CHAT
+    // =====================================================================
+    (function initActiveClientChatHeaderBar() {
+      if (window.__pdActiveClientChatHeaderInstalled) return;
+      window.__pdActiveClientChatHeaderInstalled = true;
+
+      function ensureClientChatHeader() {
+        if (typeof window.pdGetClientChatContainer !== 'function') return;
+        const threadEl = window.pdGetClientChatContainer();
+        if (!threadEl || !threadEl.parentElement) return;
+
+        const parent = threadEl.parentElement;
+        let headerEl = document.getElementById('pdActiveClientChatHeader');
+        if (!headerEl) {
+          headerEl = document.createElement('div');
+          headerEl.id = 'pdActiveClientChatHeader';
+          headerEl.className = 'mb-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700/80 flex items-center justify-between gap-3 flex-wrap';
+          parent.insertBefore(headerEl, threadEl);
+        }
+
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        if (!card) {
+          headerEl.innerHTML = `<span class="text-xs text-slate-400">Sin cliente seleccionado</span>`;
+          return;
+        }
+
+        const phoneDigits = String(card.waPhone || card.phone || card.client || '').replace(/\D+/g, '');
+        const msgCount = Array.isArray(card.messages) ? card.messages.length : 0;
+
+        headerEl.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(card.client || 'Cliente')}</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800/60">
+                ${phoneDigits ? `+${phoneDigits}` : 'Sin número'}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate mt-0.5">
+              ${escapeHtml(card.title || card.summary || 'Conversación activa')} · <span class="font-mono text-slate-300">${escapeHtml(card.archivo_json || '')}</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
+              ${msgCount} ${msgCount === 1 ? 'mensaje' : 'mensajes'}
+            </span>
+          </div>
+        `;
+      }
+
+      const _origRenderClientJson53 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRenderClientJson53) {
+        renderClientJsonSection = function() {
+          _origRenderClientJson53();
+          ensureClientChatHeader();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureClientChatHeader, 190);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(ensureClientChatHeader, 190));
+      }
+    })();
+
+    // =====================================================================
+    // 54. ACTUALIZACIÓN INSTANTÁNEA DE BURBUJAS AL ENVIAR O RECIBIR
+    // =====================================================================
+    (function initInstantChatBubbleRefreshOnSendOrReceive() {
+      if (window.__pdInstantChatRefreshInstalled) return;
+      window.__pdInstantChatRefreshInstalled = true;
+
+      function refreshChatNow() {
+        if (typeof window.pdRenderClientChatBubbles === 'function') {
+          window.pdRenderClientChatBubbles();
+        }
+        const headerEl = document.getElementById('pdActiveClientChatHeader');
+        if (headerEl && typeof renderClientJsonSection === 'function') {
+          const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+          if (card) {
+            const countBadge = headerEl.querySelector('span.font-mono.bg-slate-800');
+            const n = Array.isArray(card.messages) ? card.messages.length : 0;
+            if (countBadge) countBadge.textContent = `${n} ${n === 1 ? 'mensaje' : 'mensajes'}`;
+          }
+        }
+      }
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          setTimeout(refreshChatNow, 80);
+          setTimeout(refreshChatNow, 350);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target) return;
+        if (e.target.closest('#pdCreateNewConvBtn') || e.target.closest('#pdTestWaInsideNewConvBtn')) {
+          setTimeout(refreshChatNow, 150);
+        }
+      });
+
+      const _origRenderAll54 = typeof renderAll === 'function' ? renderAll : null;
+      if (_origRenderAll54) {
+        renderAll = function() {
+          _origRenderAll54();
+          refreshChatNow();
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 55. SCROLL SUAVE Y RESALTADO VISUAL DEL ÚLTIMO MENSAJE EN EL CHAT
+    // =====================================================================
+    (function initLatestMessageHighlightInChat() {
+      if (window.__pdLatestMessageHighlightInstalled) return;
+      window.__pdLatestMessageHighlightInstalled = true;
+
+      function highlightLastBubble() {
+        if (typeof window.pdGetClientChatContainer !== 'function') return;
+        const threadEl = window.pdGetClientChatContainer();
+        if (!threadEl) return;
+
+        const rows = threadEl.querySelectorAll(':scope > div.flex.flex-col');
+        if (!rows.length) return;
+
+        const lastRow = rows[rows.length - 1];
+        const bubble = lastRow.querySelector('div.rounded-2xl');
+        if (!bubble) return;
+
+        bubble.style.transition = 'box-shadow 0.25s ease, transform 0.25s ease';
+        bubble.style.boxShadow = '0 0 0 2px rgba(52, 211, 153, 0.55)';
+        lastRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        setTimeout(() => {
+          bubble.style.boxShadow = '';
+        }, 1200);
+      }
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          setTimeout(highlightLastBubble, 120);
+        });
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(highlightLastBubble, 260);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(highlightLastBubble, 260));
+      }
+    })();
     init();
     
   </script>
