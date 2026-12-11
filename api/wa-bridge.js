@@ -5,7 +5,7 @@ const store =
     seenIds: new Set()
   });
 
-function recordIncomingWhatsAppPayload(body) {
+export function recordIncomingWhatsAppPayload(body) {
   const entries = Array.isArray(body && body.entry) ? body.entry : [];
   let added = 0;
 
@@ -49,6 +49,7 @@ function recordIncomingWhatsAppPayload(body) {
   if (store.incoming.length > 200) {
     store.incoming = store.incoming.slice(-200);
   }
+
   return added;
 }
 
