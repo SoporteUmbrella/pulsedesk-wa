@@ -8261,6 +8261,318 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(renderActiveTargetIndicator, 180));
       }
     })();
+    // =====================================================================
+    // 46. ENVÍO CONTINUO AL NÚMERO REGISTRADO SIN CREAR NUEVA CONVERSACIÓN
+    // =====================================================================
+    (function initContinuousSendToRegisteredNumber() {
+      if (window.__pdContinuousSendToRegisteredInstalled) return;
+      window.__pdContinuousSendToRegisteredInstalled = true;
+
+      const DEFAULT_WA_TO_KEY = 'pulsedesk_wa_default_recipient_v1';
+
+      function extractRegisteredDigits(card) {
+        const defInputEl = document.getElementById('pdJsonDefaultPhoneInput');
+        let savedDef = '';
+        try {
+          savedDef = String(localStorage.getItem(DEFAULT_WA_TO_KEY) || '');
+        } catch (_) {}
+
+        const sources = [
+          defInputEl && defInputEl.value,
+          savedDef,
+          card && card.waPhone,
+          card && card.phone,
+          card && card.client,
+          typeof MY_WA_NUMBER_STATE !== 'undefined' && MY_WA_NUMBER_STATE.phone
+        ];
+
+        for (const src of sources) {
+          const digits = String(src || '').replace(/\D+/g, '').trim();
+          if (digits.length >= 7) return digits;
+        }
+        return '';
+      }
+
+      function keepTargetSyncedInCard(card, digits) {
+        if (!card || !digits) return;
+        card.waPhone = digits;
+        card.phone = digits;
+        try {
+          localStorage.setItem(DEFAULT_WA_TO_KEY, digits);
+        } catch (_) {}
+      }
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', async () => {
+          const role = dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+          if (role !== 'agente_soporte') return;
+
+          const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+          const text = sanitizePlainText(dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim();
+          if (!text) return;
+
+          const digits = extractRegisteredDigits(card);
+          if (!digits) return;
+
+          keepTargetSyncedInCard(card, digits);
+
+          if (typeof pdBridgeSendWhatsApp === 'function') {
+            const res = await pdBridgeSendWhatsApp(digits, text);
+            if (typeof showToast === 'function') {
+              showToast(
+                res.ok ? `Enviado a +${digits}` : `Error enviando a +${digits}: ${res.error}`,
+                res.ok ? 'success' : 'warn'
+              );
+            }
+          }
+        }, true);
+      }
+
+      document.addEventListener('click', () => {
+        setTimeout(() => {
+          const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+          const digits = extractRegisteredDigits(card);
+          const badge = document.getElementById('pdActiveTargetNumberBadge');
+          if (badge && digits) {
+            badge.textContent = `Destino activo para envío: +${digits} (listo para envío continuo en cualquier chat)`;
+          }
+        }, 70);
+      });
+    })();
+    // =====================================================================
+    // 47. NORMALIZACIÓN Y VALIDACIÓN AUTOMÁTICA DEL NÚMERO PARA META
+    // =====================================================================
+    (function initMetaPhoneNormalizerAndGuard() {
+      if (window.__pdMetaPhoneNormalizerInstalled) return;
+      window.__pdMetaPhoneNormalizerInstalled = true;
+
+      const DEFAULT_WA_TO_KEY = 'pulsedesk_wa_default_recipient_v1';
+
+      function normalizeMetaDigits(raw) {
+        let digits = String(raw || '').replace(/\D+/g, '').trim();
+        if (!digits) return '';
+        // Si empieza con 00 (prefijo internacional), lo limpia
+        if (digits.startsWith('00') && digits.length > 9) {
+          digits = digits.slice(2);
+        }
+        return digits;
+      }
+
+      window.pdNormalizeMetaPhone = normalizeMetaDigits;
+
+      function syncInputsWithNormalizedDigits() {
+        const defInput = document.getElementById('pdJsonDefaultPhoneInput');
+        const newPhoneInput = document.getElementById('pdNewConvPhone');
+
+        [defInput, newPhoneInput].forEach((inp) => {
+          if (!inp) return;
+          const clean = normalizeMetaDigits(inp.value);
+          if (clean && inp.value !== clean) {
+            inp.value = clean;
+          }
+          if (clean) {
+            try {
+              localStorage.setItem(DEFAULT_WA_TO_KEY, clean);
+            } catch (_) {}
+          }
+        });
+      }
+
+      document.addEventListener('blur', (e) => {
+        if (!e.target || !e.target.id) return;
+        if (e.target.id === 'pdJsonDefaultPhoneInput' || e.target.id === 'pdNewConvPhone') {
+          syncInputsWithNormalizedDigits();
+        }
+      }, true);
+
+      if (typeof pdBridgeSendWhatsApp === 'function' && !window.__pdBridgeWrappedWithNormalizer) {
+        window.__pdBridgeWrappedWithNormalizer = true;
+        const _origBridgeSend = pdBridgeSendWhatsApp;
+        pdBridgeSendWhatsApp = async function(toPhone, messageText) {
+          const cleanTo = normalizeMetaDigits(toPhone);
+          if (!cleanTo || cleanTo.length < 7) {
+            return {
+              ok: false,
+              error: 'Número de destino inválido: incluye el código de país (solo dígitos).'
+            };
+          }
+          try {
+            localStorage.setItem(DEFAULT_WA_TO_KEY, cleanTo);
+          } catch (_) {}
+          return await _origBridgeSend(cleanTo, messageText);
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 48. EVITAR DUPLICADOS Y ASEGURAR PERSISTENCIA AL ENVIAR DESDE .JSON
+    // =====================================================================
+    (function initJsonSendDeduplicationAndPersistence() {
+      if (window.__pdJsonSendDedupInstalled) return;
+      window.__pdJsonSendDedupInstalled = true;
+
+      let lastSendSignature = '';
+      let lastSendTimestamp = 0;
+
+      window.pdShouldSkipDuplicateSend = function(phoneDigits, text) {
+        const sig = `${String(phoneDigits || '').replace(/\D+/g, '')}::${String(text || '').trim()}`;
+        const now = Date.now();
+        if (sig && sig === lastSendSignature && now - lastSendTimestamp < 1200) {
+          return true;
+        }
+        lastSendSignature = sig;
+        lastSendTimestamp = now;
+        return false;
+      };
+
+      const _origSaveCards = typeof saveCardsToStorage === 'function' ? saveCardsToStorage : null;
+      if (_origSaveCards && !window.__pdSaveCardsWrapped) {
+        window.__pdSaveCardsWrapped = true;
+        saveCardsToStorage = function() {
+          _origSaveCards();
+          try {
+            if (typeof state !== 'undefined' && Array.isArray(state.cards)) {
+              localStorage.setItem('pulsedesk_wa_cards_backup_v1', JSON.stringify(state.cards));
+            }
+          } catch (_) {}
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 49. INYECCIÓN AUTOMÁTICA DE MENSAJES ENTRANTES DEL WEBHOOK EN EL .JSON
+    // =====================================================================
+    (function initInboundWebhookToJsonThreadSync() {
+      if (window.__pdInboundWebhookJsonSyncInstalled) return;
+      window.__pdInboundWebhookJsonSyncInstalled = true;
+
+      const seenInboundIds = new Set();
+
+      function appendInboundMessageToMatchingJson(msgObj) {
+        if (!msgObj || typeof state === 'undefined' || !Array.isArray(state.cards)) return;
+        const msgId = String(msgObj.id || msgObj.wa_id || msgObj.timestamp || '').trim();
+        const rawText = sanitizePlainText(
+          msgObj.text || (msgObj.text && msgObj.text.body) || msgObj.body || '',
+          4000
+        ).trim();
+        if (!rawText) return;
+
+        const dedupKey = msgId || `${msgObj.from || ''}::${rawText}`;
+        if (seenInboundIds.has(dedupKey)) return;
+        seenInboundIds.add(dedupKey);
+
+        const senderDigits = String(msgObj.from || msgObj.waPhone || '').replace(/\D+/g, '');
+        let targetCard = state.cards.find((c) => {
+          const cardDigits = String(c.waPhone || c.phone || c.client || '').replace(/\D+/g, '');
+          return senderDigits && cardDigits && (cardDigits.endsWith(senderDigits) || senderDigits.endsWith(cardDigits));
+        });
+
+        if (!targetCard && typeof getActiveJsonCard === 'function') {
+          targetCard = getActiveJsonCard();
+        }
+        if (!targetCard) return;
+
+        if (!Array.isArray(targetCard.messages)) targetCard.messages = [];
+        const alreadyExists = targetCard.messages.some(
+          (m) => String(m.text || '').trim() === rawText && m.senderType === 'client'
+        );
+        if (alreadyExists) return;
+
+        targetCard.messages.push({
+          id: msgId || `m-in-${Date.now()}`,
+          senderType: 'client',
+          senderName: msgObj.contactName || msgObj.fromName || (senderDigits ? `+${senderDigits}` : 'Cliente WhatsApp'),
+          text: rawText,
+          channel: `WhatsApp Entrante${senderDigits ? ` (+${senderDigits})` : ''}`,
+          timestamp: msgObj.timestamp || new Date().toISOString()
+        });
+
+        if (typeof saveCardsToStorage === 'function') saveCardsToStorage();
+        if (typeof renderAll === 'function') renderAll();
+      }
+
+      async function pollBridgeForInboundMessages() {
+        try {
+          const resp = await fetch('/api/wa-bridge', { cache: 'no-store' });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const list = Array.isArray(data)
+            ? data
+            : Array.isArray(data.messages)
+              ? data.messages
+              : Array.isArray(data.items)
+                ? data.items
+                : [];
+          list.forEach(appendInboundMessageToMatchingJson);
+        } catch (_) {}
+      }
+
+      setInterval(pollBridgeForInboundMessages, 6000);
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(pollBridgeForInboundMessages, 1500);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(pollBridgeForInboundMessages, 1500));
+      }
+    })();
+
+    // =====================================================================
+    // 50. ESTADO VISIBLE DE ÚLTIMO ENVÍO / RECEPCIÓN EN LA VENTANA .JSON
+    // =====================================================================
+    (function initJsonLiveDeliveryStatusBar() {
+      if (window.__pdJsonLiveStatusBarInstalled) return;
+      window.__pdJsonLiveStatusBarInstalled = true;
+
+      function ensureStatusBanner() {
+        const formEl = dom && dom.jsonAppendMsgForm;
+        if (!formEl || document.getElementById('pdJsonLiveDeliveryBanner')) return;
+
+        const banner = document.createElement('div');
+        banner.id = 'pdJsonLiveDeliveryBanner';
+        banner.className = 'text-[11px] rounded-lg px-3 py-1.5 bg-obsidian-900 border border-slate-800 text-slate-300 flex items-center justify-between gap-2';
+        banner.innerHTML = `
+          <span id="pdJsonDeliveryStatusText">Canal WA listo para envío y recepción continua en .JSON</span>
+          <span id="pdJsonDeliveryLastTime" class="font-mono text-[10px] text-slate-500"></span>
+        `;
+        formEl.appendChild(banner);
+      }
+
+      window.pdUpdateJsonDeliveryStatus = function(text, isSuccess = true) {
+        ensureStatusBanner();
+        const txtEl = document.getElementById('pdJsonDeliveryStatusText');
+        const timeEl = document.getElementById('pdJsonDeliveryLastTime');
+        if (txtEl) {
+          txtEl.textContent = text;
+          txtEl.className = isSuccess ? 'text-emerald-300 font-medium' : 'text-amber-300 font-medium';
+        }
+        if (timeEl) {
+          timeEl.textContent = new Date().toLocaleTimeString();
+        }
+      };
+
+      if (typeof pdBridgeSendWhatsApp === 'function' && !window.__pdBridgeWrappedWithStatus) {
+        window.__pdBridgeWrappedWithStatus = true;
+        const _origBridgeSendStatus = pdBridgeSendWhatsApp;
+        pdBridgeSendWhatsApp = async function(toPhone, messageText) {
+          const res = await _origBridgeSendStatus(toPhone, messageText);
+          const cleanTo = String(toPhone || '').replace(/\D+/g, '');
+          if (res && res.ok) {
+            window.pdUpdateJsonDeliveryStatus(`Enviado a +${cleanTo} vía WhatsApp Cloud API`, true);
+          } else {
+            window.pdUpdateJsonDeliveryStatus(
+              `Error en +${cleanTo || 'destino'}: ${(res && res.error) || 'revisar configuración en Meta'}`,
+              false
+            );
+          }
+          return res;
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureStatusBanner, 220);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(ensureStatusBanner, 220));
+      }
+    })();
     init();
     
   </script>
