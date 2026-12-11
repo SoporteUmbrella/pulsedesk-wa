@@ -7777,6 +7777,94 @@
         }
       };
     }
+    // =====================================================================
+    // 41. BUCLE DE LECTURA EN VIVO DESDE /API/WA-BRIDGE HACIA EL TABLERO
+    // =====================================================================
+    function pdConsumeBridgeMessages(messages) {
+      if (!Array.isArray(messages) || messages.length === 0) return 0;
+      let imported = 0;
+
+      messages.forEach((m) => {
+        if (!m || typeof m !== 'object') return;
+        const msgId = String(m.id || `${m.from || 'wa'}_${m.receivedAt || Date.now()}`);
+        if (PD_WA_BRIDGE_CLIENT.seenBridgeIds.has(msgId)) return;
+        PD_WA_BRIDGE_CLIENT.seenBridgeIds.add(msgId);
+
+        const ts = Number(m.receivedAt || 0);
+        if (ts > PD_WA_BRIDGE_CLIENT.lastSinceMs) {
+          PD_WA_BRIDGE_CLIENT.lastSinceMs = ts;
+        }
+
+        const phone = sanitizePlainText(m.from || '', 30).trim();
+        const senderName = sanitizePlainText(m.senderName || phone || 'Cliente WhatsApp', 120).trim();
+        const text = sanitizePlainText(m.text || '', 4000).trim();
+        if (!text) return;
+
+        const cleanPhoneDigits = phone.replace(/\D+/g, '');
+        let targetCard = cleanPhoneDigits
+          ? state.cards.find((c) => {
+              const cardPhoneDigits = String(c.waPhone || c.phone || c.client || '').replace(/\D+/g, '');
+              return cardPhoneDigits && cardPhoneDigits === cleanPhoneDigits && c.status !== 'Resuelto';
+            })
+          : null;
+
+        const isoTime = ts > 0 ? new Date(ts).toISOString() : new Date().toISOString();
+
+        if (targetCard) {
+          if (!Array.isArray(targetCard.messages)) targetCard.messages = [];
+          targetCard.messages.push({
+            id: msgId,
+            senderType: 'client',
+            senderName,
+            text,
+            channel: 'WhatsApp Entrante (Webhook)',
+            timestamp: isoTime
+          });
+          targetCard.rawMessage = text;
+          targetCard.summary = text.length > 180 ? `${text.slice(0, 175)}...` : text;
+          state.activeJsonCardId = targetCard.id;
+        } else {
+          const label = phone && !senderName.includes(phone) ? `${senderName} · ${phone}` : senderName;
+          const created = createIncidentFromIncomingWhatsApp(text, label, phone);
+          if (created && Array.isArray(created.messages) && created.messages[0]) {
+            created.messages[0].id = msgId;
+            created.messages[0].channel = 'WhatsApp Entrante (Webhook)';
+            created.messages[0].timestamp = isoTime;
+            created.source = 'WhatsApp Cloud API';
+          }
+        }
+        imported += 1;
+      });
+
+      if (imported > 0) {
+        saveCardsToStorage();
+        const active = document.activeElement;
+        const isTyping = active && active.closest && active.closest('#threadReplyForm, #threadModal, #jsonAppendMsgForm');
+        if (!isTyping && typeof renderAll === 'function') {
+          renderAll();
+        }
+        if (state.activeThreadCardId && typeof renderThreadMessages === 'function') {
+          const openCard = state.cards.find((c) => c.id === state.activeThreadCardId);
+          if (openCard && !isTyping) renderThreadMessages(openCard);
+        }
+        if (typeof showToast === 'function') {
+          showToast(`Llegaron ${imported} ${imported === 1 ? 'mensaje nuevo' : 'mensajes nuevos'} de WhatsApp.`, 'success');
+        }
+      }
+      return imported;
+    }
+
+    function pdStartBridgeInboxLoop() {
+      if (PD_WA_BRIDGE_CLIENT._timer) {
+        clearInterval(PD_WA_BRIDGE_CLIENT._timer);
+      }
+      const tick = async () => {
+        const msgs = await pdBridgeFetchIncoming(0);
+        pdConsumeBridgeMessages(msgs);
+      };
+      tick();
+      PD_WA_BRIDGE_CLIENT._timer = setInterval(tick, 3000);
+    }
     init();
     
   </script>
