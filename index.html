@@ -10635,6 +10635,61 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(hideDuplicateLowerThread, 350));
       }
     })();
+    // =====================================================================
+    // 108. OCULTAR EL RECUADRO DUPLICADO DE "WHATSAPP ENTRANTE" Y DEJAR 1 CHAT
+    // =====================================================================
+    (function initForceSingleChatBoxOnly() {
+      if (window.__pdForceSingleChatBoxInstalled) return;
+      window.__pdForceSingleChatBoxInstalled = true;
+
+      function hideDuplicateChatBox() {
+        const allEls = Array.from(document.querySelectorAll('span, div'));
+        allEls.forEach((badge) => {
+          const t = (badge.textContent || '').trim();
+          if (t !== 'WhatsApp Entrante' && t !== 'WhatsApp Saliente') return;
+
+          // Subir hasta el contenedor del hilo/recuadro duplicado (sin ocultar la barra superior ni el formulario)
+          let box = badge.parentElement;
+          for (let i = 0; i < 6 && box; i++) {
+            const boxTxt = (box.textContent || '').trim();
+            const isWholeMainPanel = box.id === 'app' || box.tagName === 'BODY' || box.tagName === 'MAIN';
+            if (isWholeMainPanel) break;
+
+            const hasFormInside = box.querySelector && (box.querySelector('form') || box.querySelector('textarea'));
+            const hasTopHeader = boxTxt.includes('Copiar JSON') || boxTxt.includes('Descargar .json');
+            if (!hasFormInside && !hasTopHeader && box.offsetHeight > 80 && box.offsetHeight < 650) {
+              box.style.display = 'none';
+              break;
+            }
+            box = box.parentElement;
+          }
+        });
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderSingleChat108Wrapped) {
+        window.__pdRenderSingleChat108Wrapped = true;
+        const _orig108 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig108();
+          setTimeout(hideDuplicateChatBox, 50);
+          setTimeout(hideDuplicateChatBox, 250);
+        };
+      }
+
+      const observer = new MutationObserver(() => {
+        hideDuplicateChatBox();
+      });
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(hideDuplicateChatBox, 300);
+        if (document.body) observer.observe(document.body, { childList: true, subtree: true });
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(hideDuplicateChatBox, 300);
+          if (document.body) observer.observe(document.body, { childList: true, subtree: true });
+        });
+      }
+    })();
     init();
     
   </script>
