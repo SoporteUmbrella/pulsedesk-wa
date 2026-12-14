@@ -10805,6 +10805,52 @@
         });
       }
     })();
+    // =====================================================================
+    // 111. SINCRONIZAR NÚMERO DESTINO AL CAMBIAR DE CONVERSACIÓN EXISTENTE
+    // =====================================================================
+    (function initSyncSelectedConversationPhone() {
+      if (window.__pdSyncSelectedConvPhoneInstalled) return;
+      window.__pdSyncSelectedConvPhoneInstalled = true;
+
+      function extractPhoneDigits(text) {
+        const matches = String(text || '').match(/\+?\d[\d\s\-()]{6,18}\d/g);
+        if (!matches) return '';
+        for (let i = 0; i < matches.length; i++) {
+          const digits = matches[i].replace(/\D+/g, '');
+          if (digits.length >= 8 && digits.length <= 15) return digits;
+        }
+        return '';
+      }
+
+      function applyPhoneToInputs(digits) {
+        if (!digits) return;
+        const defInp = dom && dom.jsonDefaultPhoneInput
+          ? dom.jsonDefaultPhoneInput
+          : document.getElementById('pdJsonDefaultPhoneInput');
+        if (defInp && defInp.value.replace(/\D+/g, '') !== digits) {
+          defInp.value = digits;
+          defInp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const customInp = document.getElementById('pdAnyCustomPhoneInput');
+        if (customInp && customInp.value.replace(/\D+/g, '') !== digits) {
+          customInp.value = digits;
+        }
+        try {
+          localStorage.setItem('pulsedesk_wa_default_recipient_v1', digits);
+        } catch (_) {}
+      }
+
+      document.addEventListener('click', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('[data-client-id], .client-item, .conversation-item, button, div') : null;
+        if (!card) return;
+        const txt = card.innerText || card.textContent || '';
+        if (!txt.includes('cliente_') && !/\+?\d{8,15}/.test(txt)) return;
+        const phone = extractPhoneDigits(txt);
+        if (phone) {
+          setTimeout(() => applyPhoneToInputs(phone), 80);
+        }
+      }, true);
+    })();
     init();
     
   </script>
