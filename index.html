@@ -10690,6 +10690,64 @@
         });
       }
     })();
+    // =====================================================================
+    // 109. OCULTAR RECUADRO INFERIOR DUPLICADO ("2 mensajes" / WHATSAPP ENTRANTE)
+    // =====================================================================
+    (function initHideLowerDuplicateChatCard() {
+      if (window.__pdHideLowerDuplicateChatInstalled) return;
+      window.__pdHideLowerDuplicateChatInstalled = true;
+
+      function hideLowerDuplicate() {
+        const nodes = Array.from(document.querySelectorAll('div, section, article'));
+        nodes.forEach((el) => {
+          if (
+            el.id === 'pdAnyNumberDirectBox' ||
+            el.id === 'pdColleaguesQuickBar' ||
+            el.id === 'pdToggleCleanChatBtn' ||
+            el.tagName === 'MAIN' ||
+            el.tagName === 'BODY'
+          ) {
+            return;
+          }
+
+          const rawText = (el.innerText || el.textContent || '').trim();
+          const hasEntrante = rawText.includes('WhatsApp Entrante');
+          const hasMsgCounter = /\b\d+\s+mensajes?\b/i.test(rawText);
+          const hasTopToolbar = rawText.includes('Copiar JSON') || rawText.includes('Descargar .json');
+          const hasFormControls = Boolean(el.querySelector && el.querySelector('textarea, button, select, input'));
+
+          // Apunta específicamente al bloque inferior del hilo, nunca al contenedor general ni al formulario
+          if (hasEntrante && hasMsgCounter && !hasTopToolbar && !hasFormControls) {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderLowerDup109Wrapped) {
+        window.__pdRenderLowerDup109Wrapped = true;
+        const _orig109 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig109();
+          setTimeout(hideLowerDuplicate, 40);
+          setTimeout(hideLowerDuplicate, 200);
+          setTimeout(hideLowerDuplicate, 600);
+        };
+      }
+
+      const mo109 = new MutationObserver(() => {
+        hideLowerDuplicate();
+      });
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(hideLowerDuplicate, 250);
+        if (document.body) mo109.observe(document.body, { childList: true, subtree: true });
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(hideLowerDuplicate, 250);
+          if (document.body) mo109.observe(document.body, { childList: true, subtree: true });
+        });
+      }
+    })();
     init();
     
   </script>
