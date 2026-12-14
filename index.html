@@ -9688,6 +9688,410 @@
         document.addEventListener('DOMContentLoaded', () => setTimeout(attachCopyDiagBtn, 340));
       }
     })();
+    // =====================================================================
+    // 87. LECTURA EN VIVO DEL NÚMERO DESTINO ESCRITO EN CUALQUIER CAMPO
+    // =====================================================================
+    (function initLiveAnyTargetPhoneResolver() {
+      if (window.__pdLiveAnyTargetPhoneInstalled) return;
+      window.__pdLiveAnyTargetPhoneInstalled = true;
+
+      function cleanDigits(val) {
+        let d = String(val || '').replace(/\D+/g, '').trim();
+        if (d.startsWith('00') && d.length > 9) d = d.slice(2);
+        return d;
+      }
+
+      window.pdResolveAnyTargetPhoneNow = function() {
+        const candidates = [
+          document.getElementById('pdColleaguePhoneInput')?.value,
+          dom && dom.jsonDefaultPhoneInput ? dom.jsonDefaultPhoneInput.value : '',
+          document.getElementById('pdJsonDefaultPhoneInput')?.value
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          const d = cleanDigits(candidates[i]);
+          if (d.length >= 7) return d;
+        }
+        if (typeof window.pdGetActiveColleaguePhone === 'function') {
+          const d = cleanDigits(window.pdGetActiveColleaguePhone());
+          if (d.length >= 7) return d;
+        }
+        try {
+          const stored = cleanDigits(localStorage.getItem('pulsedesk_wa_default_recipient_v1'));
+          if (stored.length >= 7) return stored;
+        } catch (_) {}
+        return '';
+      };
+    })();
+
+    // =====================================================================
+    // 88. DETECTOR DE WAMID REAL VS RESPUESTA SIN CONFIRMACIÓN DE META
+    // =====================================================================
+    (function initRealWaMessageIdVerifier() {
+      if (window.__pdRealWaIdVerifierInstalled) return;
+      window.__pdRealWaIdVerifierInstalled = true;
+
+      window.pdInspectBridgeDeliveryTruth = function(resObj) {
+        if (!resObj || typeof resObj !== 'object') {
+          return { deliveredToApi: false, wamid: '', summary: 'Sin respuesta válida del servidor' };
+        }
+        const msgId =
+          (resObj.data && Array.isArray(resObj.data.messages) && resObj.data.messages[0] && resObj.data.messages[0].id) ||
+          (resObj.details && Array.isArray(resObj.details.messages) && resObj.details.messages[0] && resObj.details.messages[0].id) ||
+          (resObj.data && resObj.data.id) ||
+          '';
+
+        if (resObj.ok && msgId) {
+          return {
+            deliveredToApi: true,
+            wamid: String(msgId),
+            summary: `Meta aceptó el envío · ID: ${msgId}`
+          };
+        }
+
+        const errText =
+          resObj.error ||
+          (resObj.details && resObj.details.error && resObj.details.error.message) ||
+          (resObj.ok ? 'Aceptado por puente sin wamid explícito' : 'Rechazado por servidor/Meta');
+
+        return {
+          deliveredToApi: Boolean(resObj.ok && !resObj.error),
+          wamid: String(msgId || ''),
+          summary: String(errText)
+        };
+      };
+    })();
+
+    // =====================================================================
+    // 89. ENVÍO DIRECTO A CUALQUIER NÚMERO INGRESADO SIN DEPENDER DE AGENDA
+    // =====================================================================
+    (function initDirectAnyNumberSenderPanel() {
+      if (window.__pdDirectAnyNumberSenderInstalled) return;
+      window.__pdDirectAnyNumberSenderInstalled = true;
+
+      function mountDirectAnyNumberBox() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form || document.getElementById('pdAnyNumberDirectBox')) return;
+
+        const box = document.createElement('div');
+        box.id = 'pdAnyNumberDirectBox';
+        box.className = 'p-3 rounded-xl bg-obsidian-900 border border-emerald-800/60 space-y-2';
+
+        box.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+            Envío directo a cualquier número (sin guardar)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="pdAnyCustomPhoneInput" type="text" placeholder="Número destino (ej. 584241578225)" class="sm:col-span-6 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-black text-white border border-slate-700" />
+            <button id="pdSendAnyCustomPhoneBtn" type="button" class="sm:col-span-6 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              Probar envío real a este número
+            </button>
+          </div>
+          <div id="pdAnyCustomPhoneStatus" class="text-[11px] font-mono text-slate-300 break-words">
+            Escribe el número completo con código de país y pulsa "Probar envío real a este número".
+          </div>
+        `;
+
+        form.insertBefore(box, form.firstChild);
+
+        const inp = document.getElementById('pdAnyCustomPhoneInput');
+        const btn = document.getElementById('pdSendAnyCustomPhoneBtn');
+        const st = document.getElementById('pdAnyCustomPhoneStatus');
+
+        if (btn) {
+          btn.addEventListener('click', async () => {
+            const digits = String(inp ? inp.value : '').replace(/\D+/g, '').trim();
+            if (!digits || digits.length < 7) {
+              if (st) st.textContent = 'Ingresa un número válido con código de país (mínimo 7 dígitos).';
+              if (typeof showToast === 'function') showToast('Ingresa un número destino válido.', 'warn');
+              return;
+            }
+
+            const typedMsg = sanitizePlainText(dom && dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim();
+            const textToSend = typedMsg || `Prueba de llegada a +${digits} desde PulseDesk WA`;
+
+            if (st) st.textContent = `Enviando a +${digits} mediante /api/wa-bridge...`;
+
+            if (typeof pdBridgeSendWhatsApp === 'function') {
+              const res = await pdBridgeSendWhatsApp(digits, textToSend);
+              const truth = typeof window.pdInspectBridgeDeliveryTruth === 'function'
+                ? window.pdInspectBridgeDeliveryTruth(res)
+                : { deliveredToApi: Boolean(res && res.ok), summary: (res && res.error) || 'Sin detalle' };
+
+              if (st) {
+                st.textContent = `[${new Date().toLocaleTimeString()}] +${digits} -> ${truth.summary}`;
+                st.style.color = truth.deliveredToApi ? '#6ee7b7' : '#fca5a5';
+              }
+              if (typeof window.pdShowBridgeDiagnostic === 'function') {
+                window.pdShowBridgeDiagnostic(digits, res);
+              }
+            }
+          });
+        }
+      }
+
+      const _origRender89 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender89) {
+        renderClientJsonSection = function() {
+          _origRender89();
+          mountDirectAnyNumberBox();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(mountDirectAnyNumberBox, 180);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(mountDirectAnyNumberBox, 180));
+      }
+    })();
+
+    // =====================================================================
+    // 90. SINCRONIZACIÓN AUTOMÁTICA DEL NÚMERO LIBRE HACIA EL DESTINO ACTIVO
+    // =====================================================================
+    (function initSyncCustomPhoneToActiveTarget() {
+      if (window.__pdSyncCustomPhoneActiveInstalled) return;
+      window.__pdSyncCustomPhoneActiveInstalled = true;
+
+      document.addEventListener('input', (e) => {
+        if (!e.target || e.target.id !== 'pdAnyCustomPhoneInput') return;
+        const digits = String(e.target.value || '').replace(/\D+/g, '').trim();
+        if (digits.length < 7) return;
+
+        if (dom && dom.jsonDefaultPhoneInput) {
+          dom.jsonDefaultPhoneInput.value = digits;
+        }
+        const colInp = document.getElementById('pdColleaguePhoneInput');
+        if (colInp) colInp.value = digits;
+        try {
+          localStorage.setItem('pulsedesk_wa_default_recipient_v1', digits);
+        } catch (_) {}
+      });
+    })();
+
+    // =====================================================================
+    // 91. AVISO CLARO SI EL ENVÍO NO TIENE WAMID O FUE RECHAZADO POR META
+    // =====================================================================
+    (function initWarnWhenNoRealMetaConfirmation() {
+      if (window.__pdWarnNoMetaConfirmationInstalled) return;
+      window.__pdWarnNoMetaConfirmationInstalled = true;
+
+      if (typeof window.pdShowBridgeDiagnostic === 'function' && !window.__pdBridgeDiagWrapped91) {
+        window.__pdBridgeDiagWrapped91 = true;
+        const _orig91 = window.pdShowBridgeDiagnostic;
+        window.pdShowBridgeDiagnostic = function(phone, resObj) {
+          _orig91(phone, resObj);
+          if (!phone || phone === 'BRIDGE-GET') return;
+          const truth = typeof window.pdInspectBridgeDeliveryTruth === 'function'
+            ? window.pdInspectBridgeDeliveryTruth(resObj)
+            : { deliveredToApi: Boolean(resObj && resObj.ok), wamid: '', summary: '' };
+
+          const box = document.getElementById('pdBridgeDetailBox');
+          if (!box) return;
+
+          const note = document.createElement('div');
+          note.className = 'mt-1 text-[10px]';
+          if (!truth.deliveredToApi) {
+            note.style.color = '#fca5a5';
+            note.textContent = 'No llegó a Meta: el servidor/Meta rechazó el envío o no devolvió ID de mensaje.';
+          } else if (!truth.wamid) {
+            note.style.color = '#fcd34d';
+            note.textContent = 'Aviso: respuesta sin wamid de Meta; verifica en /api/wa-bridge y en el teléfono destino.';
+          } else {
+            note.style.color = '#6ee7b7';
+            note.textContent = `ID de WhatsApp confirmado (${truth.wamid}). Si no se ve en el teléfono, revisa destinatarios permitidos y ventana de 24h en Meta.`;
+          }
+          box.appendChild(note);
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 92. CONSULTA RÁPIDA DE MENSAJES RECIBIDOS EN /API/WA-BRIDGE
+    // =====================================================================
+    (function initQuickCheckIncomingBridgeQueueBtn() {
+      if (window.__pdQuickCheckIncomingQueueInstalled) return;
+      window.__pdQuickCheckIncomingQueueInstalled = true;
+
+      function attachCheckIncomingBtn() {
+        const box = document.getElementById('pdAnyCustomPhoneBox') || document.getElementById('pdAnyCustomPhoneStatus');
+        if (!box || !box.parentElement || document.getElementById('pdCheckIncomingQueueBtn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdCheckIncomingQueueBtn';
+        btn.type = 'button';
+        btn.textContent = 'Revisar cola entrante (/api/wa-bridge)';
+        btn.className = 'px-3 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-200 border border-slate-600 transition';
+
+        btn.addEventListener('click', async () => {
+          try {
+            const r = await fetch('/api/wa-bridge', { cache: 'no-store' });
+            const raw = await r.text();
+            let parsed = null;
+            try { parsed = JSON.parse(raw); } catch (_) {}
+            const count =
+              (parsed && Array.isArray(parsed.messages) && parsed.messages.length) ||
+              (parsed && Array.isArray(parsed.items) && parsed.items.length) ||
+              0;
+
+            if (typeof window.pdShowBridgeDiagnostic === 'function') {
+              window.pdShowBridgeDiagnostic('BRIDGE-GET', {
+                ok: r.ok,
+                error: r.ok ? undefined : `HTTP ${r.status}`,
+                data: { id: `Cola entrante: ${count} registros · HTTP ${r.status}` }
+              });
+            }
+          } catch (err) {
+            if (typeof window.pdShowBridgeDiagnostic === 'function') {
+              window.pdShowBridgeDiagnostic('BRIDGE-GET', {
+                ok: false,
+                error: err && err.message ? err.message : 'Error al consultar /api/wa-bridge'
+              });
+            }
+          }
+        });
+
+        box.parentElement.appendChild(btn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachCheckIncomingBtn, 320);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachCheckIncomingBtn, 320));
+      }
+    })();
+
+    // =====================================================================
+    // 93. BOTÓN DE PRUEBA RÁPIDA CON PLANTILLA O SALUDO A CUALQUIER NÚMERO
+    // =====================================================================
+    (function initQuickPingAnyPhoneBtn() {
+      if (window.__pdQuickPingAnyPhoneInstalled) return;
+      window.__pdQuickPingAnyPhoneInstalled = true;
+
+      function attachPingPhoneBtn() {
+        const sendBtn = document.getElementById('pdSendAnyCustomPhoneBtn');
+        if (!sendBtn || !sendBtn.parentElement || document.getElementById('pdPingAnyCustomPhoneBtn')) return;
+
+        const pingBtn = document.createElement('button');
+        pingBtn.id = 'pdPingAnyCustomPhoneBtn';
+        pingBtn.type = 'button';
+        pingBtn.textContent = 'Enviar saludo de prueba';
+        pingBtn.className = 'sm:col-span-12 px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-850 hover:bg-slate-800 text-emerald-300 border border-emerald-700/60 transition';
+
+        pingBtn.addEventListener('click', async () => {
+          const inp = document.getElementById('pdAnyCustomPhoneInput');
+          const st = document.getElementById('pdAnyCustomPhoneStatus');
+          const digits = String(inp ? inp.value : '').replace(/\D+/g, '').trim();
+          if (!digits || digits.length < 7) {
+            if (typeof showToast === 'function') showToast('Escribe primero el número destino.', 'warn');
+            return;
+          }
+          const msg = `Hola, prueba directa de recepción a +${digits}.`;
+          if (typeof pdBridgeSendWhatsApp === 'function') {
+            const res = await pdBridgeSendWhatsApp(digits, msg);
+            const truth = typeof window.pdInspectBridgeDeliveryTruth === 'function'
+              ? window.pdInspectBridgeDeliveryTruth(res)
+              : { deliveredToApi: Boolean(res && res.ok), summary: (res && res.error) || 'Sin detalle' };
+            if (st) {
+              st.textContent = `[${new Date().toLocaleTimeString()}] Saludo a +${digits} -> ${truth.summary}`;
+              st.style.color = truth.deliveredToApi ? '#6ee7b7' : '#fca5a5';
+            }
+            if (typeof window.pdShowBridgeDiagnostic === 'function') {
+              window.pdShowBridgeDiagnostic(digits, res);
+            }
+          }
+        });
+
+        sendBtn.parentElement.appendChild(pingBtn);
+      }
+
+      const _origRender93 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender93) {
+        renderClientJsonSection = function() {
+          _origRender93();
+          attachPingPhoneBtn();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachPingPhoneBtn, 350);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachPingPhoneBtn, 350));
+      }
+    })();
+
+    // =====================================================================
+    // 94. COPIAR EL ÚLTIMO WAMID O ERROR DE ENVÍO AL PORTAPAPELES
+    // =====================================================================
+    (function initCopyLastWaIdOrErrorBtn() {
+      if (window.__pdCopyLastWaIdOrErrorInstalled) return;
+      window.__pdCopyLastWaIdOrErrorInstalled = true;
+
+      function attachCopyStatusBtn() {
+        const st = document.getElementById('pdAnyCustomPhoneStatus');
+        if (!st || !st.parentElement || document.getElementById('pdCopyCustomPhoneStatusBtn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdCopyCustomPhoneStatusBtn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar estado de envío';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-obsidian-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition';
+
+        btn.addEventListener('click', async () => {
+          const txt = String(st.textContent || '').trim();
+          if (!txt) return;
+          try {
+            await navigator.clipboard.writeText(txt);
+            if (typeof showToast === 'function') showToast('Estado de envío copiado.', 'success');
+          } catch (_) {
+            if (typeof showToast === 'function') showToast('No se pudo copiar.', 'warn');
+          }
+        });
+
+        st.parentElement.appendChild(btn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachCopyStatusBtn, 370);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachCopyStatusBtn, 370));
+      }
+    })();
+
+    // =====================================================================
+    // 95. LIMPIAR RÁPIDO EL CAMPO DE NÚMERO LIBRE Y SU ESTADO
+    // =====================================================================
+    (function initClearCustomPhoneBoxBtn() {
+      if (window.__pdClearCustomPhoneBoxInstalled) return;
+      window.__pdClearCustomPhoneBoxInstalled = true;
+
+      function attachClearCustomBtn() {
+        const copyBtn = document.getElementById('pdCopyCustomPhoneStatusBtn');
+        const inp = document.getElementById('pdAnyCustomPhoneInput');
+        const st = document.getElementById('pdAnyCustomPhoneStatus');
+        if (!copyBtn || !copyBtn.parentElement || !inp || document.getElementById('pdClearCustomPhoneBtn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdClearCustomPhoneBtn';
+        btn.type = 'button';
+        btn.textContent = 'Limpiar número';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-obsidian-900 hover:bg-slate-800 text-slate-400 border border-slate-800 transition';
+
+        btn.addEventListener('click', () => {
+          inp.value = '';
+          if (st) {
+            st.textContent = 'Escribe el número completo con código de país y pulsa "Probar envío real a este número".';
+            st.style.color = '#cbd5e1';
+          }
+        });
+
+        copyBtn.parentElement.appendChild(btn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachClearCustomBtn, 390);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachClearCustomBtn, 390));
+      }
+    })();
     init();
     
   </script>
