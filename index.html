@@ -9374,6 +9374,56 @@
         };
       }
     })();
+    // =====================================================================
+    // DEDUPLICACIÓN ESTRICTA DE MENSAJES Y CONSOLIDACIÓN DE RENDER
+    // =====================================================================
+    (function initStrictMessageDeduplicator() {
+      if (window.__pdStrictMessageDeduplicatorInstalled) return;
+      window.__pdStrictMessageDeduplicatorInstalled = true;
+
+      let renderTimer = null;
+      const origRenderAll = typeof renderAll === 'function' ? renderAll : null;
+      if (origRenderAll) {
+        renderAll = function() {
+          if (renderTimer) clearTimeout(renderTimer);
+          renderTimer = setTimeout(() => {
+            renderTimer = null;
+            origRenderAll.apply(this, arguments);
+          }, 50);
+        };
+      }
+
+      function dedupeCardMessages(card) {
+        if (!card || !Array.isArray(card.messages)) return;
+        const seen = new Set();
+        const unique = [];
+        for (const m of card.messages) {
+          if (!m) continue;
+          const normText = String(m.text || '')
+            .replace(/^\[Recibido en [^\]]+\]\s*/i, '')
+            .trim();
+          const role = m.senderType || (m.quien_escribe && m.quien_escribe.rol) || '';
+          const tsSec = m.timestamp ? Math.floor(new Date(m.timestamp).getTime() / 4000) : 0;
+          const key = m.id ? `id:${m.id}` : `msg:${role}:${normText}:${tsSec}`;
+          const contentKey = `txt:${role}:${normText}:${tsSec}`;
+          if (seen.has(key) || (normText && seen.has(contentKey))) continue;
+          seen.add(key);
+          if (normText) seen.add(contentKey);
+          unique.push(m);
+        }
+        card.messages = unique;
+      }
+
+      const origSave = typeof saveCardsToStorage === 'function' ? saveCardsToStorage : null;
+      if (origSave) {
+        saveCardsToStorage = function() {
+          if (typeof state !== 'undefined' && Array.isArray(state.cards)) {
+            state.cards.forEach(dedupeCardMessages);
+          }
+          return origSave.apply(this, arguments);
+        };
+      }
+    })();
     init();
     
   </script>
