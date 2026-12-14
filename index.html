@@ -10502,6 +10502,102 @@
         }
       });
     })();
+    // =====================================================================
+    // 106. MODO CHAT LIMPIO: OCULTAR PANELES DE PRUEBA PARA VER LA CONVERSACIÓN
+    // =====================================================================
+    (function initCleanChatViewToggle() {
+      if (window.__pdCleanChatViewToggleInstalled) return;
+      window.__pdCleanChatViewToggleInstalled = true;
+
+      const CLEAN_MODE_KEY = 'pulsedesk_clean_chat_view_v1';
+
+      const EXTRA_IDS = [
+        'pdAnyNumberDirectBox',
+        'pdColleaguesQuickBar',
+        'pdBridgeDetailBox',
+        'pdSessionSendLogBox',
+        'pdRawBridgeResponseBox',
+        'pdCheckIncomingQueueBtn',
+        'pdCopyCustomPhoneStatusBtn',
+        'pdClearCustomPhoneBtn',
+        'pdGetBridgeJsonBtn',
+        'pdTestWebhookGetBtn',
+        'pdCopyRawBridgeBtn',
+        'pdRetryLastNumberBtn',
+        'pdPingBridgeBtn',
+        'pdCopyBridgeDiagBtn',
+        'pdExportColleaguesJsonBtn'
+      ];
+
+      function isCleanEnabled() {
+        try {
+          const v = localStorage.getItem(CLEAN_MODE_KEY);
+          return v === null ? true : v === '1';
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function setCleanEnabled(val) {
+        try {
+          localStorage.setItem(CLEAN_MODE_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function applyCleanView() {
+        const clean = isCleanEnabled();
+        EXTRA_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.display = clean ? 'none' : '';
+        });
+
+        const btn = document.getElementById('pdToggleCleanChatBtn');
+        if (btn) {
+          btn.textContent = clean ? 'Mostrar herramientas de prueba' : 'Ocultar herramientas (Chat limpio)';
+        }
+      }
+
+      function mountToggleBtn() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form || document.getElementById('pdToggleCleanChatBtn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdToggleCleanChatBtn';
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition';
+
+        btn.addEventListener('click', () => {
+          setCleanEnabled(!isCleanEnabled());
+          applyCleanView();
+        });
+
+        form.insertBefore(btn, form.firstChild);
+        applyCleanView();
+      }
+
+      const _origRender106 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender106) {
+        renderClientJsonSection = function() {
+          _origRender106();
+          mountToggleBtn();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(() => {
+          mountToggleBtn();
+          applyCleanView();
+        }, 450);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+            mountToggleBtn();
+            applyCleanView();
+          }, 450);
+        });
+      }
+    })();
     init();
     
   </script>
