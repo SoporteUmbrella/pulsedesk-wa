@@ -10851,6 +10851,266 @@
         }
       }, true);
     })();
+    // =====================================================================
+    // 112. MAPA DE CONVERSACIONES POR NÚMERO PARA NO PISAR DESTINOS
+    // =====================================================================
+    (function initConversationPhoneMapRegistry() {
+      if (window.__pdConvPhoneMapInstalled) return;
+      window.__pdConvPhoneMapInstalled = true;
+
+      const MAP_KEY = 'pulsedesk_wa_conv_phone_map_v1';
+
+      function readMap() {
+        try {
+          return JSON.parse(localStorage.getItem(MAP_KEY) || '{}') || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function writeMap(map) {
+        try {
+          localStorage.setItem(MAP_KEY, JSON.stringify(map));
+        } catch (_) {}
+      }
+
+      window.pdBindConversationPhone = function(convKey, phoneDigits) {
+        const cleanKey = String(convKey || '').trim();
+        const cleanPhone = String(phoneDigits || '').replace(/\D+/g, '').trim();
+        if (!cleanKey || cleanPhone.length < 7) return;
+        const map = readMap();
+        map[cleanKey] = cleanPhone;
+        writeMap(map);
+      };
+
+      window.pdGetBoundConversationPhone = function(convKey) {
+        const cleanKey = String(convKey || '').trim();
+        if (!cleanKey) return '';
+        const map = readMap();
+        return String(map[cleanKey] || '').replace(/\D+/g, '').trim();
+      };
+    })();
+
+    // =====================================================================
+    // 113. DETECTOR DE CONVERSACIÓN ACTIVA DESDE DOM O ESTADO GLOBAL
+    // =====================================================================
+    (function initActiveConversationKeyResolver() {
+      if (window.__pdActiveConvKeyResolverInstalled) return;
+      window.__pdActiveConvKeyResolverInstalled = true;
+
+      window.pdGetActiveConversationKey = function() {
+        try {
+          if (typeof state === 'object' && state) {
+            if (state.activeClientId) return String(state.activeClientId);
+            if (state.selectedClientId) return String(state.selectedClientId);
+            if (state.currentFileName) return String(state.currentFileName);
+          }
+        } catch (_) {}
+
+        const activeCard = document.querySelector('[aria-selected="true"], .active-client, .selected-client, [data-active="true"]');
+        if (activeCard) {
+          const txt = activeCard.innerText || activeCard.textContent || '';
+          const jsonMatch = txt.match(/cliente_[a-zA-Z0-9_\-]+\.json/);
+          if (jsonMatch) return jsonMatch[0];
+        }
+        return 'default_chat';
+      };
+    })();
+
+    // =====================================================================
+    // 114. GUARDAR AUTOMÁTICAMENTE EL TELÉFONO ASOCIADO AL CHAT ACTUAL
+    // =====================================================================
+    (function initAutoSavePhonePerChat() {
+      if (window.__pdAutoSavePhonePerChatInstalled) return;
+      window.__pdAutoSavePhonePerChatInstalled = true;
+
+      document.addEventListener('input', (e) => {
+        if (!e.target) return;
+        const id = e.target.id || '';
+        if (
+          id === 'pdAnyCustomPhoneInput' ||
+          id === 'pdJsonDefaultPhoneInput' ||
+          e.target === (dom && dom.jsonDefaultPhoneInput)
+        ) {
+          const digits = String(e.target.value || '').replace(/\D+/g, '').trim();
+          if (digits.length < 7) return;
+          const convKey = typeof window.pdGetActiveConversationKey === 'function'
+            ? window.pdGetActiveConversationKey()
+            : 'default_chat';
+          if (typeof window.pdBindConversationPhone === 'function') {
+            window.pdBindConversationPhone(convKey, digits);
+          }
+          try {
+            localStorage.setItem('pulsedesk_wa_default_recipient_v1', digits);
+          } catch (_) {}
+        }
+      });
+    })();
+
+    // =====================================================================
+    // 115. RESTAURAR TELÉFONO DEL CHAT AL CAMBIAR DE TARJETA SIN BORRARLO
+    // =====================================================================
+    (function initRestoreChatPhoneOnSwitch() {
+      if (window.__pdRestoreChatPhoneOnSwitchInstalled) return;
+      window.__pdRestoreChatPhoneOnSwitchInstalled = true;
+
+      function syncForCurrentChat() {
+        const convKey = typeof window.pdGetActiveConversationKey === 'function'
+          ? window.pdGetActiveConversationKey()
+          : '';
+        const bound = typeof window.pdGetBoundConversationPhone === 'function'
+          ? window.pdGetBoundConversationPhone(convKey)
+          : '';
+        if (!bound) return;
+
+        const defInp = dom && dom.jsonDefaultPhoneInput
+          ? dom.jsonDefaultPhoneInput
+          : document.getElementById('pdJsonDefaultPhoneInput');
+        if (defInp) defInp.value = bound;
+
+        const customInp = document.getElementById('pdAnyCustomPhoneInput');
+        if (customInp) customInp.value = bound;
+
+        try {
+          localStorage.setItem('pulsedesk_wa_default_recipient_v1', bound);
+        } catch (_) {}
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderRestore115Wrapped) {
+        window.__pdRenderRestore115Wrapped = true;
+        const _orig115 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig115();
+          setTimeout(syncForCurrentChat, 70);
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 116. EVITAR QUE UN ENVÍO A UN NÚMERO SOBREESCRIBA OTRO CHAT
+    // =====================================================================
+    (function initIsolateTargetPhonePerSend() {
+      if (window.__pdIsolateTargetPhoneInstalled) return;
+      window.__pdIsolateTargetPhoneInstalled = true;
+
+      if (typeof pdBridgeSendWhatsApp === 'function' && !window.__pdBridgeSend116Wrapped) {
+        window.__pdBridgeSend116Wrapped = true;
+        const _origSend116 = pdBridgeSendWhatsApp;
+        pdBridgeSendWhatsApp = async function(phone, text, extraOpts) {
+          const cleanPhone = String(phone || '').replace(/\D+/g, '').trim();
+          const convKey = typeof window.pdGetActiveConversationKey === 'function'
+            ? window.pdGetActiveConversationKey()
+            : '';
+          if (cleanPhone.length >= 7 && convKey && typeof window.pdBindConversationPhone === 'function') {
+            window.pdBindConversationPhone(convKey, cleanPhone);
+          }
+          return await _origSend116(cleanPhone || phone, text, extraOpts);
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 117. RESPALDO LOCAL DE MENSAJES ENVIADOS POR CONVERSACIÓN
+    // =====================================================================
+    (function initLocalSentMessagesBackupPerChat() {
+      if (window.__pdLocalSentBackupInstalled) return;
+      window.__pdLocalSentBackupInstalled = true;
+
+      const BACKUP_KEY = 'pulsedesk_wa_sent_backup_v1';
+
+      window.pdSaveSentMessageBackup = function(convKey, phone, text, wamid) {
+        try {
+          const all = JSON.parse(localStorage.getItem(BACKUP_KEY) || '{}') || {};
+          const key = String(convKey || phone || 'general');
+          if (!Array.isArray(all[key])) all[key] = [];
+          all[key].push({
+            at: new Date().toISOString(),
+            phone: String(phone || ''),
+            text: String(text || ''),
+            wamid: String(wamid || '')
+          });
+          if (all[key].length > 100) all[key] = all[key].slice(-100);
+          localStorage.setItem(BACKUP_KEY, JSON.stringify(all));
+        } catch (_) {}
+      };
+    })();
+
+    // =====================================================================
+    // 118. REGISTRO AUTOMÁTICO DEL WAMID TRAS CADA ENVÍO EXITOSO
+    // =====================================================================
+    (function initAutoRecordWamidOnSend() {
+      if (window.__pdAutoRecordWamidInstalled) return;
+      window.__pdAutoRecordWamidInstalled = true;
+
+      if (typeof window.pdInspectBridgeDeliveryTruth === 'function' && !window.__pdInspect118Wrapped) {
+        window.__pdInspect118Wrapped = true;
+        const _origInspect118 = window.pdInspectBridgeDeliveryTruth;
+        window.pdInspectBridgeDeliveryTruth = function(resObj) {
+          const out = _origInspect118(resObj);
+          if (out && out.wamid && typeof window.pdSaveSentMessageBackup === 'function') {
+            const convKey = typeof window.pdGetActiveConversationKey === 'function'
+              ? window.pdGetActiveConversationKey()
+              : '';
+            const phone = typeof window.pdResolveAnyTargetPhoneNow === 'function'
+              ? window.pdResolveAnyTargetPhoneNow()
+              : '';
+            window.pdSaveSentMessageBackup(convKey, phone, '', out.wamid);
+          }
+          return out;
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 119. REFUERZO DE VISTA ÚNICA DE CONVERSACIÓN TRAS RE-RENDERS
+    // =====================================================================
+    (function initReinforceSingleChatAfterRenders() {
+      if (window.__pdReinforceSingleChatInstalled) return;
+      window.__pdReinforceSingleChatInstalled = true;
+
+      function cleanDuplicateBadges() {
+        const badges = Array.from(document.querySelectorAll('span, div'));
+        badges.forEach((el) => {
+          const txt = (el.textContent || '').trim();
+          if (txt === 'WhatsApp Entrante' || txt === 'WhatsApp Saliente') {
+            const card = el.closest('[class*="rounded"]');
+            if (card && !card.querySelector('form, textarea, input') && card.offsetHeight < 500) {
+              const parent = card.parentElement;
+              if (parent && parent.textContent && parent.textContent.includes('2 mensajes')) {
+                parent.style.setProperty('display', 'none', 'important');
+              }
+            }
+          }
+        });
+      }
+
+      setInterval(cleanDuplicateBadges, 1500);
+    })();
+
+    // =====================================================================
+    // 120. VERIFICADOR DE FLUJO COMPLETO (CHAT + NÚMERO + TOKEN)
+    // =====================================================================
+    (function initFlowHealthSnapshotHelper() {
+      if (window.__pdFlowHealthHelperInstalled) return;
+      window.__pdFlowHealthHelperInstalled = true;
+
+      window.pdGetFlowHealthSnapshot = function() {
+        const convKey = typeof window.pdGetActiveConversationKey === 'function'
+          ? window.pdGetActiveConversationKey()
+          : 'unknown';
+        const phone = typeof window.pdResolveAnyTargetPhoneNow === 'function'
+          ? window.pdResolveAnyTargetPhoneNow()
+          : '';
+        const tokenMeta = typeof window.pdGetTokenAgentStatus === 'function'
+          ? window.pdGetTokenAgentStatus()
+          : { hasOverrideToken: false, lastErrorCode: '' };
+        return {
+          conversationKey: convKey,
+          targetPhone: phone || 'no_detectado',
+          tokenAgent: tokenMeta
+        };
+      };
+    })();
     init();
     
   </script>
