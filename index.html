@@ -10598,6 +10598,43 @@
         });
       }
     })();
+    // =====================================================================
+    // 107. DEJAR UNA SOLA VENTANA DE CONVERSACIÓN (OCULTAR BLOQUE DUPLICADO)
+    // =====================================================================
+    (function initSingleConversationWindowOnly() {
+      if (window.__pdSingleConvWindowInstalled) return;
+      window.__pdSingleConvWindowInstalled = true;
+
+      function hideDuplicateLowerThread() {
+        const candidates = Array.from(document.querySelectorAll('div, section, article'));
+        candidates.forEach((el) => {
+          if (el.id === 'pdAnyNumberDirectBox' || el.id === 'pdColleaguesQuickBar') return;
+          const txt = (el.textContent || '').trim();
+          const hasEntranteBadge = txt.includes('WhatsApp Entrante');
+          const hasConvHeader = txt.includes('Conversación WhatsApp ·');
+          const childDivs = el.querySelectorAll('div').length;
+
+          if (hasEntranteBadge && hasConvHeader && childDivs >= 2 && childDivs <= 25 && el.offsetHeight < 520) {
+            el.style.display = 'none';
+          }
+        });
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderSingleConvWrapped) {
+        window.__pdRenderSingleConvWrapped = true;
+        const _origRender107 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _origRender107();
+          setTimeout(hideDuplicateLowerThread, 60);
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(hideDuplicateLowerThread, 350);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(hideDuplicateLowerThread, 350));
+      }
+    })();
     init();
     
   </script>
