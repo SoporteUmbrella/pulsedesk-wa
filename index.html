@@ -11111,6 +11111,133 @@
         };
       };
     })();
+    // =====================================================================
+    // 129. POLLING DE MENSAJES ENTRANTE DESDE /API/WA-BRIDGE Y RESPALDO LOCAL
+    // =====================================================================
+    (function initIncomingMessagesBridgePoller() {
+      if (window.__pdIncomingBridgePollerInstalled) return;
+      window.__pdIncomingBridgePollerInstalled = true;
+
+      const SEEN_KEY = 'pulsedesk_wa_seen_incoming_ids_v1';
+      const INBOX_KEY = 'pulsedesk_wa_incoming_cache_v1';
+
+      function readSeen() {
+        try {
+          return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]') || []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function writeSeen(setObj) {
+        try {
+          const arr = Array.from(setObj).slice(-400);
+          localStorage.setItem(SEEN_KEY, JSON.stringify(arr));
+        } catch (_) {}
+      }
+
+      function appendIncomingCache(item) {
+        try {
+          const list = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]') || [];
+          list.push(item);
+          localStorage.setItem(INBOX_KEY, JSON.stringify(list.slice(-200)));
+        } catch (_) {}
+      }
+
+      function extractMessagesFromBridgePayload(payload) {
+        const found = [];
+        if (!payload || typeof payload !== 'object') return found;
+
+        const directLists = [
+          payload.messages,
+          payload.items,
+          payload.incoming,
+          payload.events,
+          payload.data && payload.data.messages
+        ];
+
+        directLists.forEach((arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((m) => {
+            if (!m || typeof m !== 'object') return;
+            const from = String(m.from || m.phone || m.wa_id || '').replace(/\D+/g, '');
+            const body =
+              m.text_body ||
+              (m.text && m.text.body) ||
+              m.body ||
+              m.message ||
+              '';
+            const id = String(m.id || m.wamid || `${from}_${body}_${m.timestamp || ''}`);
+            if (body) found.push({ id, from, body: String(body), at: m.timestamp || new Date().toISOString() });
+          });
+        });
+
+        // También soporta payloads crudos de webhook de Meta ({ entry: [...] })
+        if (Array.isArray(payload.entry)) {
+          payload.entry.forEach((entry) => {
+            const changes = Array.isArray(entry.changes) ? entry.changes : [];
+            changes.forEach((ch) => {
+              const val = ch && ch.value ? ch.value : {};
+              const msgs = Array.isArray(val.messages) ? val.messages : [];
+              msgs.forEach((m) => {
+                const from = String(m.from || '').replace(/\D+/g, '');
+                const body = (m.text && m.text.body) || m.body || '';
+                const id = String(m.id || `${from}_${body}_${m.timestamp || ''}`);
+                if (body) found.push({ id, from, body: String(body), at: m.timestamp || new Date().toISOString() });
+              });
+            });
+          });
+        }
+
+        return found;
+      }
+
+      window.pdPollIncomingWhatsAppNow = async function() {
+        try {
+          const r = await fetch('/api/wa-bridge', { cache: 'no-store' });
+          if (!r.ok) return;
+          const txt = await r.text();
+          let data = null;
+          try { data = JSON.parse(txt); } catch (_) { return; }
+
+          const incoming = extractMessagesFromBridgePayload(data);
+          if (!incoming.length) return;
+
+          const seen = readSeen();
+          let hasNew = false;
+
+          incoming.forEach((msg) => {
+            if (seen.has(msg.id)) return;
+            seen.add(msg.id);
+            hasNew = true;
+            appendIncomingCache(msg);
+
+            if (typeof showToast === 'function') {
+              showToast(`Mensaje entrante de +${msg.from || 'cliente'}: ${msg.body.slice(0, 45)}`, 'info');
+            }
+          });
+
+          if (hasNew) {
+            writeSeen(seen);
+            if (typeof renderClientJsonSection === 'function') {
+              renderClientJsonSection();
+            }
+          }
+        } catch (_) {}
+      };
+
+      setInterval(() => {
+        if (typeof window.pdPollIncomingWhatsAppNow === 'function') {
+          window.pdPollIncomingWhatsAppNow();
+        }
+      }, 5000);
+
+      setTimeout(() => {
+        if (typeof window.pdPollIncomingWhatsAppNow === 'function') {
+          window.pdPollIncomingWhatsAppNow();
+        }
+      }, 1500);
+    })();
     init();
     
   </script>
