@@ -11238,6 +11238,645 @@
         }
       }, 1500);
     })();
+    // =====================================================================
+    // 130. NORMALIZADOR UNIVERSAL DE MENSAJES ENTRANTE DE WHATSAPP CLOUD API
+    // =====================================================================
+    (function initUniversalIncomingWhatsAppNormalizer() {
+      if (window.__pdUniversalIncomingNormalizerInstalled) return;
+      window.__pdUniversalIncomingNormalizerInstalled = true;
+
+      function normalizeDigits(val) {
+        let d = String(val || '').replace(/\D+/g, '').trim();
+        if (d.startsWith('00') && d.length > 9) d = d.slice(2);
+        return d;
+      }
+
+      window.pdNormalizeIncomingWaItem = function(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+
+        const from = normalizeDigits(
+          raw.from ||
+          raw.phone ||
+          raw.wa_id ||
+          raw.sender ||
+          (raw.contacts && raw.contacts[0] && raw.contacts[0].wa_id) ||
+          ''
+        );
+
+        const textBody =
+          raw.text_body ||
+          raw.body ||
+          raw.message ||
+          raw.content ||
+          (raw.text && typeof raw.text === 'object' && raw.text.body) ||
+          (raw.interactive && raw.interactive.button_reply && raw.interactive.button_reply.title) ||
+          (raw.button && raw.button.text) ||
+          '';
+
+        const cleanBody = String(textBody || '').trim();
+        if (!cleanBody && !from) return null;
+
+        const tsRaw = raw.timestamp || raw.ts || raw.at || raw.createdAt || Date.now();
+        const tsNum = Number(tsRaw);
+        const isoTime = !Number.isNaN(tsNum) && tsNum > 0
+          ? new Date(tsNum < 2e10 ? tsNum * 1000 : tsNum).toISOString()
+          : String(tsRaw);
+
+        const msgId = String(
+          raw.id ||
+          raw.wamid ||
+          raw.message_id ||
+          `in_${from}_${cleanBody.slice(0, 20)}_${isoTime}`
+        );
+
+        return {
+          id: msgId,
+          from,
+          body: cleanBody || '[Mensaje sin texto / multimedia]',
+          at: isoTime,
+          direction: 'incoming'
+        };
+      };
+    })();
+
+    // =====================================================================
+    // 131. EXTRACTOR DE PAYLOADS ENTRANTE DESDE ESTRUCTURAS VARIADAS DE BRIDGE
+    // =====================================================================
+    (function initMultiShapeBridgeIncomingExtractor() {
+      if (window.__pdMultiShapeIncomingExtractorInstalled) return;
+      window.__pdMultiShapeIncomingExtractorInstalled = true;
+
+      window.pdExtractIncomingFromBridgeData = function(payload) {
+        const out = [];
+        if (!payload || typeof payload !== 'object') return out;
+        const norm = typeof window.pdNormalizeIncomingWaItem === 'function'
+          ? window.pdNormalizeIncomingWaItem
+          : null;
+        if (!norm) return out;
+
+        const collections = [
+          payload.messages,
+          payload.incoming,
+          payload.incomingMessages,
+          payload.items,
+          payload.events,
+          payload.queue,
+          payload.data && payload.data.messages,
+          payload.data && payload.data.items
+        ];
+
+        collections.forEach((arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((item) => {
+            if (item && (item.direction === 'outgoing' || item.out === true)) return;
+            const n = norm(item);
+            if (n) out.push(n);
+          });
+        });
+
+        if (Array.isArray(payload.entry)) {
+          payload.entry.forEach((entry) => {
+            const changes = Array.isArray(entry.changes) ? entry.changes : [];
+            changes.forEach((ch) => {
+              const value = ch && ch.value ? ch.value : {};
+              const msgs = Array.isArray(value.messages) ? value.messages : [];
+              const contacts = Array.isArray(value.contacts) ? value.contacts : [];
+              const defaultWaId = contacts[0] && contacts[0].wa_id ? contacts[0].wa_id : '';
+              msgs.forEach((m) => {
+                const n = norm(Object.assign({}, m, { wa_id: m.from || defaultWaId }));
+                if (n) out.push(n);
+              });
+            });
+          });
+        }
+
+        const dedup = new Map();
+        out.forEach((item) => {
+          if (!dedup.has(item.id)) dedup.set(item.id, item);
+        });
+        return Array.from(dedup.values());
+      };
+    })();
+
+    // =====================================================================
+    // 132. ALMACÉN DEDUPLICADO DE MENSAJES ENTRANTE POR REMITENTE
+    // =====================================================================
+    (function initIncomingSenderStore() {
+      if (window.__pdIncomingSenderStoreInstalled) return;
+      window.__pdIncomingSenderStoreInstalled = true;
+
+      const STORE_KEY = 'pulsedesk_wa_incoming_by_phone_v1';
+
+      function readStore() {
+        try {
+          return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function writeStore(s) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(s));
+        } catch (_) {}
+      }
+
+      window.pdStoreIncomingMessage = function(msg) {
+        if (!msg || !msg.body) return false;
+        const phoneKey = String(msg.from || 'unknown').replace(/\D+/g, '') || 'unknown';
+        const store = readStore();
+        if (!Array.isArray(store[phoneKey])) store[phoneKey] = [];
+
+        const exists = store[phoneKey].some((m) => m.id === msg.id);
+        if (exists) return false;
+
+        store[phoneKey].push(msg);
+        if (store[phoneKey].length > 150) {
+          store[phoneKey] = store[phoneKey].slice(-150);
+        }
+        writeStore(store);
+        return true;
+      };
+
+      window.pdGetIncomingByPhone = function(phone) {
+        const clean = String(phone || '').replace(/\D+/g, '');
+        const store = readStore();
+        return Array.isArray(store[clean]) ? store[clean] : [];
+      };
+    })();
+
+    // =====================================================================
+    // 133. EMPAREJADOR DE REMITENTE CON CONVERSACIÓN EXISTENTE
+    // =====================================================================
+    (function initMatchIncomingPhoneToClientState() {
+      if (window.__pdMatchIncomingToClientInstalled) return;
+      window.__pdMatchIncomingToClientInstalled = true;
+
+      window.pdFindClientByPhoneDigits = function(digits) {
+        const target = String(digits || '').replace(/\D+/g, '').trim();
+        if (!target || target.length < 7) return null;
+        try {
+          if (typeof state === 'object' && state && Array.isArray(state.clients)) {
+            return state.clients.find((c) => {
+              const blob = JSON.stringify(c || '').replace(/\D+/g, '');
+              return blob.includes(target);
+            }) || null;
+          }
+        } catch (_) {}
+        return null;
+      };
+    })();
+
+    // =====================================================================
+    // 134. INYECCIÓN SEGURA DEL MENSAJE ENTRANTE EN EL HISTORIAL DE LA APP
+    // =====================================================================
+    (function initInjectIncomingMessageIntoClientHistory() {
+      if (window.__pdInjectIncomingIntoHistoryInstalled) return;
+      window.__pdInjectIncomingIntoHistoryInstalled = true;
+
+      window.pdAppendIncomingToClientRecord = function(msg) {
+        if (!msg || !msg.body) return false;
+        const client = typeof window.pdFindClientByPhoneDigits === 'function'
+          ? window.pdFindClientByPhoneDigits(msg.from)
+          : null;
+
+        if (!client) return false;
+
+        const targetArr =
+          (Array.isArray(client.messages) && client.messages) ||
+          (Array.isArray(client.conversation) && client.conversation) ||
+          (Array.isArray(client.history) && client.history) ||
+          null;
+
+        if (!targetArr) return false;
+
+        const alreadyThere = targetArr.some((m) => m && (m.id === msg.id || (m.text === msg.body && m.at === msg.at)));
+        if (alreadyThere) return false;
+
+        targetArr.push({
+          id: msg.id,
+          sender: `+${msg.from || 'Cliente'}`,
+          role: 'Cliente',
+          channel: 'WhatsApp Entrante',
+          text: msg.body,
+          at: msg.at
+        });
+
+        if (typeof saveState === 'function') {
+          try { saveState(); } catch (_) {}
+        }
+        return true;
+      };
+    })();
+
+    // =====================================================================
+    // 135. SINCRONIZADOR ACTIVO DE RECEPCIÓN CON RETROALIMENTACIÓN REAL
+    // =====================================================================
+    (function initActiveIncomingSyncEngine() {
+      if (window.__pdActiveIncomingSyncEngineInstalled) return;
+      window.__pdActiveIncomingSyncEngineInstalled = true;
+
+      window.pdRunIncomingSyncCycle = async function(options) {
+        const opts = options || {};
+        try {
+          const resp = await fetch('/api/wa-bridge', { cache: 'no-store' });
+          const rawText = await resp.text();
+          let parsed = null;
+          try { parsed = JSON.parse(rawText); } catch (_) { parsed = { raw: rawText }; }
+
+          if (typeof window.pdSetRawBridgeResponse === 'function') {
+            window.pdSetRawBridgeResponse(Object.assign({ httpStatus: resp.status }, parsed));
+          }
+
+          const items = typeof window.pdExtractIncomingFromBridgeData === 'function'
+            ? window.pdExtractIncomingFromBridgeData(parsed)
+            : [];
+
+          let newlyStored = 0;
+          items.forEach((m) => {
+            const added = typeof window.pdStoreIncomingMessage === 'function'
+              ? window.pdStoreIncomingMessage(m)
+              : false;
+            if (added) {
+              newlyStored++;
+              if (typeof window.pdAppendIncomingToClientRecord === 'function') {
+                window.pdAppendIncomingToClientRecord(m);
+              }
+            }
+          });
+
+          if (typeof window.pdUpdateIncomingDiagnosticsBar === 'function') {
+            window.pdUpdateIncomingDiagnosticsBar({
+              httpStatus: resp.status,
+              totalParsed: items.length,
+              newlyStored,
+              lastCheckedAt: new Date().toLocaleTimeString(),
+              lastSender: items.length ? items[items.length - 1].from : ''
+            });
+          }
+
+          if (newlyStored > 0) {
+            if (typeof showToast === 'function') {
+              showToast(`Recibiste ${newlyStored} mensaje(s) nuevo(s) por WhatsApp.`, 'success');
+            }
+            if (typeof renderClientJsonSection === 'function') {
+              renderClientJsonSection();
+            }
+          } else if (opts.manual && typeof showToast === 'function') {
+            showToast(
+              items.length > 0
+                ? 'Sin mensajes nuevos; los recibidos ya están registrados.'
+                : 'No hay mensajes entrantes en /api/wa-bridge todavía.',
+              'info'
+            );
+          }
+
+          return { ok: resp.ok, totalParsed: items.length, newlyStored };
+        } catch (err) {
+          if (opts.manual && typeof showToast === 'function') {
+            showToast('Error al consultar /api/wa-bridge para recibir mensajes.', 'warn');
+          }
+          return { ok: false, error: err && err.message ? err.message : 'Error de red' };
+        }
+      };
+    })();
+
+    // =====================================================================
+    // 136. CICLO DE ESCUCHA INTELIGENTE (PAUSA SI LA PESTAÑA ESTÁ OCULTA)
+    // =====================================================================
+    (function initSmartVisibilityIncomingListener() {
+      if (window.__pdSmartVisibilityListenerInstalled) return;
+      window.__pdSmartVisibilityListenerInstalled = true;
+
+      let timerId = null;
+
+      function startLoop() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (document.hidden) return;
+          if (typeof window.pdRunIncomingSyncCycle === 'function') {
+            window.pdRunIncomingSyncCycle({ manual: false });
+          }
+        }, 4000);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && typeof window.pdRunIncomingSyncCycle === 'function') {
+          window.pdRunIncomingSyncCycle({ manual: false });
+        }
+      });
+
+      startLoop();
+      setTimeout(() => {
+        if (typeof window.pdRunIncomingSyncCycle === 'function') {
+          window.pdRunIncomingSyncCycle({ manual: false });
+        }
+      }, 1200);
+    })();
+
+    // =====================================================================
+    // 137. BOTÓN DE "BUSCAR RESPUESTAS AHORA" CON INDICADOR DE ÚLTIMA REVISIÓN
+    // =====================================================================
+    (function initManualCheckRepliesNowControl() {
+      if (window.__pdManualCheckRepliesNowInstalled) return;
+      window.__pdManualCheckRepliesNowInstalled = true;
+
+      function mountSyncButton() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form || document.getElementById('pdSyncIncomingNowBtn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdSyncIncomingNowBtn';
+        btn.type = 'button';
+        btn.textContent = 'Buscar respuestas ahora';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition';
+
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const prevTxt = btn.textContent;
+          btn.textContent = 'Buscando...';
+          if (typeof window.pdRunIncomingSyncCycle === 'function') {
+            await window.pdRunIncomingSyncCycle({ manual: true });
+          }
+          btn.disabled = false;
+          btn.textContent = prevTxt;
+        });
+
+        form.insertBefore(btn, form.firstChild);
+      }
+
+      const _origRender137 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender137) {
+        renderClientJsonSection = function() {
+          _origRender137();
+          mountSyncButton();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(mountSyncButton, 200);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(mountSyncButton, 200));
+      }
+    })();
+
+    // =====================================================================
+    // 138. DIAGNÓSTICO CLARO DE POR QUÉ NO LLEGAN RESPUESTAS A LA WEB
+    // =====================================================================
+    (function initIncomingDiagnosticsBanner() {
+      if (window.__pdIncomingDiagnosticsBannerInstalled) return;
+      window.__pdIncomingDiagnosticsBannerInstalled = true;
+
+      function ensureDiagBar() {
+        const syncBtn = document.getElementById('pdSyncIncomingNowBtn');
+        if (!syncBtn || !syncBtn.parentElement || document.getElementById('pdIncomingDiagBar')) return null;
+
+        const bar = document.createElement('div');
+        bar.id = 'pdIncomingDiagBar';
+        bar.className = 'text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-slate-800 text-slate-300';
+        bar.textContent = 'Recepción: esperando consulta a /api/wa-bridge...';
+        syncBtn.parentElement.insertBefore(bar, syncBtn.nextSibling);
+        return bar;
+      }
+
+      window.pdUpdateIncomingDiagnosticsBar = function(info) {
+        const bar = ensureDiagBar();
+        if (!bar || !info) return;
+        const senderNote = info.lastSender ? ` · Último remitente: +${info.lastSender}` : ' · Cola vacía (revisa Webhook en Meta y persistencia en /api/wa-bridge)';
+        bar.textContent = `[${info.lastCheckedAt}] HTTP ${info.httpStatus} · Detectados: ${info.totalParsed} · Nuevos: ${info.newlyStored}${senderNote}`;
+        bar.style.color = info.newlyStored > 0 ? '#6ee7b7' : '#cbd5e1';
+      };
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(ensureDiagBar, 260);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(ensureDiagBar, 260));
+      }
+    })();
+
+    // =====================================================================
+    // 139. VISOR DE ÚLTIMOS MENSAJES ENTRANTE CAPTURADOS EN LOCALSTORAGE
+    // =====================================================================
+    (function initRecentIncomingCapturedDrawer() {
+      if (window.__pdRecentIncomingDrawerInstalled) return;
+      window.__pdRecentIncomingDrawerInstalled = true;
+
+      window.pdGetAllCapturedIncoming = function() {
+        try {
+          const store = JSON.parse(localStorage.getItem('pulsedesk_wa_incoming_by_phone_v1') || '{}') || {};
+          const all = [];
+          Object.keys(store).forEach((k) => {
+            if (Array.isArray(store[k])) {
+              store[k].forEach((m) => all.push(m));
+            }
+          });
+          return all.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+        } catch (_) {
+          return [];
+        }
+      };
+    })();
+    // =====================================================================
+    // 140. GUARDIA ANTI-DUPLICACIÓN DE RENDERIZADOS CONSECUTIVOS
+    // =====================================================================
+    (function initRenderDebounceGuard() {
+      if (window.__pdRenderDebounceGuardInstalled) return;
+      window.__pdRenderDebounceGuardInstalled = true;
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderDebounced140) {
+        window.__pdRenderDebounced140 = true;
+        const _origRender140 = renderClientJsonSection;
+        let rafId = null;
+
+        renderClientJsonSection = function() {
+          if (rafId) return;
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            _origRender140();
+          });
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 141. LIMPIEZA DE ESTILOS INLINE QUE BLOQUEEN EL SCROLL PRINCIPAL
+    // =====================================================================
+    (function initEnsurePageScrollAccessible() {
+      if (window.__pdEnsurePageScrollInstalled) return;
+      window.__pdEnsurePageScrollInstalled = true;
+
+      function restoreScroll() {
+        if (document.body && document.body.style.overflow === 'hidden') {
+          document.body.style.overflow = '';
+        }
+        if (document.documentElement && document.documentElement.style.overflow === 'hidden') {
+          document.documentElement.style.overflow = '';
+        }
+      }
+
+      setInterval(restoreScroll, 2000);
+    })();
+
+    // =====================================================================
+    // 142. PREVENCION DE DOBLE ENVÍO ACCIDENTAL AL PULSAR RÁPIDO
+    // =====================================================================
+    (function initPreventDoubleSendLock() {
+      if (window.__pdPreventDoubleSendLockInstalled) return;
+      window.__pdPreventDoubleSendLockInstalled = true;
+
+      if (typeof pdBridgeSendWhatsApp === 'function' && !window.__pdBridgeSend142Wrapped) {
+        window.__pdBridgeSend142Wrapped = true;
+        const _origSend142 = pdBridgeSendWhatsApp;
+        let inFlight = false;
+
+        pdBridgeSendWhatsApp = async function(phone, text, extraOpts) {
+          if (inFlight) {
+            if (typeof showToast === 'function') {
+              showToast('Ya hay un envío en curso, espera un instante.', 'warn');
+            }
+            return { ok: false, error: 'Envío en curso' };
+          }
+          inFlight = true;
+          try {
+            return await _origSend142(phone, text, extraOpts);
+          } finally {
+            setTimeout(() => { inFlight = false; }, 350);
+          }
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 143. SANITIZADOR DE NÚMEROS PARA EVITAR ESPACIOS, PLUS O GUIONES
+    // =====================================================================
+    (function initGlobalPhoneDigitsSanitizer() {
+      if (window.__pdGlobalPhoneSanitizerInstalled) return;
+      window.__pdGlobalPhoneSanitizerInstalled = true;
+
+      window.pdSanitizeWaPhone = function(input) {
+        let d = String(input || '').replace(/\D+/g, '').trim();
+        if (d.startsWith('00') && d.length > 9) d = d.slice(2);
+        return d;
+      };
+    })();
+
+    // =====================================================================
+    // 144. CONTENEDOR ORDENADO DE HERRAMIENTAS PARA NO DESBORDAR LA UI
+    // =====================================================================
+    (function initCompactToolsLayoutWrapper() {
+      if (window.__pdCompactToolsLayoutInstalled) return;
+      window.__pdCompactToolsLayoutInstalled = true;
+
+      function tidyToolButtons() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form) return;
+        const buttons = Array.from(form.querySelectorAll('button'));
+        buttons.forEach((b) => {
+          b.style.maxWidth = '100%';
+          b.style.whiteSpace = 'nowrap';
+        });
+      }
+
+      setTimeout(tidyToolButtons, 600);
+    })();
+
+    // =====================================================================
+    // 145. OCULTAR MENSAJES DE DIAGNÓSTICO CUANDO EL MODO CHAT LIMPIO ESTÁ ACTIVO
+    // =====================================================================
+    (function initHideDiagBarInCleanMode() {
+      if (window.__pdHideDiagInCleanModeInstalled) return;
+      window.__pdHideDiagInCleanModeInstalled = true;
+
+      function syncDiagVisibility() {
+        const diag = document.getElementById('pdIncomingDiagBar');
+        const toggleBtn = document.getElementById('pdToggleCleanChatBtn');
+        if (!diag || !toggleBtn) return;
+        const toolsVisible = toggleBtn.textContent && toggleBtn.textContent.includes('Ocultar herramientas');
+        diag.style.display = toolsVisible ? '' : 'none';
+      }
+
+      setInterval(syncDiagVisibility, 900);
+    })();
+
+    // =====================================================================
+    // 146. PROTECCIÓN DE LA VENTANA PRINCIPAL DE CONVERSACIÓN DEL CLIENTE
+    // =====================================================================
+    (function initProtectPrimaryConversationCard() {
+      if (window.__pdProtectPrimaryConvCardInstalled) return;
+      window.__pdProtectPrimaryConvCardInstalled = true;
+
+      function ensurePrimaryChatVisible() {
+        const els = Array.from(document.querySelectorAll('div, section, article'));
+        els.forEach((el) => {
+          if (el.id === 'pdAnyNumberDirectBox' || el.id === 'pdColleaguesQuickBar') return;
+          const txt = (el.innerText || '').trim();
+          if (txt.includes('Copiar JSON') && txt.includes('Descargar .json')) {
+            if (el.style.display === 'none') {
+              el.style.display = '';
+            }
+          }
+        });
+      }
+
+      setInterval(ensurePrimaryChatVisible, 1200);
+    })();
+
+    // =====================================================================
+    // 147. RESUMEN RÁPIDO DE ESTADO DEL SISTEMA EN CONSOLA PARA SOPORTE
+    // =====================================================================
+    (function initSystemDiagnosticConsoleHelper() {
+      if (window.__pdSystemDiagConsoleInstalled) return;
+      window.__pdSystemDiagConsoleInstalled = true;
+
+      window.pdPrintPulseDeskStatus = function() {
+        const flow = typeof window.pdGetFlowHealthSnapshot === 'function'
+          ? window.pdGetFlowHealthSnapshot()
+          : {};
+        const incomingCount = typeof window.pdGetAllCapturedIncoming === 'function'
+          ? window.pdGetAllCapturedIncoming().length
+          : 0;
+        const summary = {
+          flow,
+          capturedIncomingMessages: incomingCount,
+          url: window.location.href
+        };
+        console.log('[PulseDesk Status]', summary);
+        return summary;
+      };
+    })();
+
+    // =====================================================================
+    // 148. RECUPERACIÓN SUAVE ANTE ERRORES NO CAPTURADOS DE UI
+    // =====================================================================
+    (function initSoftUiErrorBoundaryGuard() {
+      if (window.__pdSoftUiErrorGuardInstalled) return;
+      window.__pdSoftUiErrorGuardInstalled = true;
+
+      window.addEventListener('error', (ev) => {
+        if (!ev || !ev.message) return;
+        if (/ResizeObserver loop/i.test(ev.message)) return;
+        console.warn('[PulseDesk UI Guard]', ev.message);
+      });
+    })();
+
+    // =====================================================================
+    // 149. SINCRONIZACIÓN FINAL TRAS CARGA COMPLETA DE LA PÁGINA
+    // =====================================================================
+    (function initFinalPostLoadSyncHook() {
+      if (window.__pdFinalPostLoadSyncInstalled) return;
+      window.__pdFinalPostLoadSyncInstalled = true;
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (typeof window.pdRefreshTokenAgentWidget === 'function') {
+            window.pdRefreshTokenAgentWidget();
+          }
+          if (typeof window.pdRunIncomingSyncCycle === 'function') {
+            window.pdRunIncomingSyncCycle({ manual: false });
+          }
+        }, 500);
+      });
+    })();
     init();
     
   </script>
