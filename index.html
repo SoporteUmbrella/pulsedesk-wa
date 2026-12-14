@@ -9424,6 +9424,270 @@
         };
       }
     })();
+    // =====================================================================
+    // 75. COPIAR CON UN CLIC EL PAYLOAD DE PRUEBA PARA UN COMPAÑERO
+    // =====================================================================
+    (function initCopyColleagueTestPayload() {
+      if (window.__pdCopyColleaguePayloadInstalled) return;
+      window.__pdCopyColleaguePayloadInstalled = true;
+
+      function attachCopyPayloadBtn() {
+        const greetBtn = document.getElementById('pdSendGreetingColleagueBtn');
+        if (!greetBtn || !greetBtn.parentElement || document.getElementById('pdCopyColleaguePayloadBtn')) {
+          return;
+        }
+
+        const btn = document.createElement('button');
+        btn.id = 'pdCopyColleaguePayloadBtn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar JSON de envío';
+        btn.className = 'sm:col-span-12 px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition';
+
+        btn.addEventListener('click', async () => {
+          const phone = typeof window.pdGetActiveColleaguePhone === 'function'
+            ? window.pdGetActiveColleaguePhone()
+            : String(document.getElementById('pdColleaguePhoneInput')?.value || '').replace(/\D+/g, '').trim();
+          const msgVal = sanitizePlainText(dom && dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim()
+            || `Prueba de WhatsApp para +${phone || 'compañero'}`;
+
+          const payloadText = JSON.stringify({ to: phone || '584125550192', text: msgVal }, null, 2);
+          try {
+            await navigator.clipboard.writeText(payloadText);
+            if (typeof showToast === 'function') showToast('JSON de envío copiado al portapapeles.', 'success');
+          } catch (_) {
+            if (typeof showToast === 'function') showToast('No se pudo copiar automáticamente.', 'warn');
+          }
+        });
+
+        greetBtn.parentElement.appendChild(btn);
+      }
+
+      const _origRender75 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender75) {
+        renderClientJsonSection = function() {
+          _origRender75();
+          attachCopyPayloadBtn();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachCopyPayloadBtn, 260);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachCopyPayloadBtn, 260));
+      }
+    })();
+
+    // =====================================================================
+    // 76. BOTÓN PARA ELIMINAR UN COMPAÑERO GUARDADO DE LA AGENDA RÁPIDA
+    // =====================================================================
+    (function initDeleteSavedColleagueAction() {
+      if (window.__pdDeleteSavedColleagueInstalled) return;
+      window.__pdDeleteSavedColleagueInstalled = true;
+
+      function attachDeleteBtn() {
+        const clrBtn = document.getElementById('pdClearColleagueBtn');
+        const sel = document.getElementById('pdColleagueSelect');
+        if (!clrBtn || !clrBtn.parentElement || !sel || document.getElementById('pdDeleteColleagueBtn')) {
+          return;
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.id = 'pdDeleteColleagueBtn';
+        delBtn.type = 'button';
+        delBtn.textContent = 'Quitar seleccionado';
+        delBtn.className = 'sm:col-span-12 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-obsidian-900 hover:bg-rose-950/50 text-rose-300 border border-rose-900/50 transition';
+
+        delBtn.addEventListener('click', () => {
+          const idx = Number(sel.value);
+          if (sel.value === '' || Number.isNaN(idx)) {
+            if (typeof showToast === 'function') showToast('Elige un compañero en la lista para quitarlo.', 'warn');
+            return;
+          }
+          try {
+            const raw = localStorage.getItem('pulsedesk_wa_colleagues_list_v1');
+            const arr = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(arr) && arr[idx]) {
+              const removed = arr[idx];
+              arr.splice(idx, 1);
+              localStorage.setItem('pulsedesk_wa_colleagues_list_v1', JSON.stringify(arr));
+              sel.innerHTML = '<option value="">-- Elegir compañero guardado --</option>';
+              arr.forEach((item, i) => {
+                const opt = document.createElement('option');
+                opt.value = String(i);
+                opt.textContent = `${item.name} (+${item.phone})`;
+                sel.appendChild(opt);
+              });
+              if (typeof showToast === 'function') showToast(`Quitado: ${removed.name}`, 'info');
+            }
+          } catch (_) {}
+        });
+
+        clrBtn.parentElement.appendChild(delBtn);
+      }
+
+      const _origRender76 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender76) {
+        renderClientJsonSection = function() {
+          _origRender76();
+          attachDeleteBtn();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachDeleteBtn, 280);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachDeleteBtn, 280));
+      }
+    })();
+
+    // =====================================================================
+    // 77. NORMALIZACIÓN AL ESCRIBIR EN EL CAMPO DE TELÉFONO DEL COMPAÑERO
+    // =====================================================================
+    (function initAutoCleanColleaguePhoneOnBlur() {
+      if (window.__pdAutoCleanColleagueOnBlurInstalled) return;
+      window.__pdAutoCleanColleagueOnBlurInstalled = true;
+
+      document.addEventListener('blur', (e) => {
+        if (!e.target || e.target.id !== 'pdColleaguePhoneInput') return;
+        let digits = String(e.target.value || '').replace(/\D+/g, '').trim();
+        if (digits.startsWith('00') && digits.length > 9) digits = digits.slice(2);
+        if (digits && e.target.value !== digits) {
+          e.target.value = digits;
+          e.target.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, true);
+    })();
+
+    // =====================================================================
+    // 78. RELLENAR RÁPIDO UN TEXTO DE PRUEBA EN EL CUADRO DE MENSAJE
+    // =====================================================================
+    (function initFillSampleTestMessageBtn() {
+      if (window.__pdFillSampleTestMsgInstalled) return;
+      window.__pdFillSampleTestMsgInstalled = true;
+
+      function attachSampleBtn() {
+        const copyBtn = document.getElementById('pdCopyColleaguePayloadBtn');
+        if (!copyBtn || !copyBtn.parentElement || document.getElementById('pdFillSampleTestMsgBtn')) {
+          return;
+        }
+
+        const btn = document.createElement('button');
+        btn.id = 'pdFillSampleTestMsgBtn';
+        btn.type = 'button';
+        btn.textContent = 'Cargar texto de prueba';
+        btn.className = 'sm:col-span-12 px-3 py-1.5 rounded-lg text-xs font-medium bg-obsidian-900 hover:bg-slate-800 text-forest-300 border border-slate-800 transition';
+
+        btn.addEventListener('click', () => {
+          const phone = typeof window.pdGetActiveColleaguePhone === 'function'
+            ? window.pdGetActiveColleaguePhone()
+            : 'compañero';
+          if (dom && dom.jsonMsgInput) {
+            dom.jsonMsgInput.value = `Hola, prueba de envío desde PulseDesk WA hacia ${phone || 'tu número'}.`;
+            dom.jsonMsgInput.focus();
+            if (typeof showToast === 'function') showToast('Texto de prueba cargado en el cuadro.', 'info');
+          }
+        });
+
+        copyBtn.parentElement.appendChild(btn);
+      }
+
+      const _origRender78 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender78) {
+        renderClientJsonSection = function() {
+          _origRender78();
+          attachSampleBtn();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachSampleBtn, 300);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachSampleBtn, 300));
+      }
+    })();
+
+    // =====================================================================
+    // 79. INDICADOR DE CANTIDAD DE COMPAÑEROS GUARDADOS EN LA AGENDA
+    // =====================================================================
+    (function initColleaguesCounterBadge() {
+      if (window.__pdColleaguesCounterInstalled) return;
+      window.__pdColleaguesCounterInstalled = true;
+
+      function refreshCounter() {
+        const bar = document.getElementById('pdColleaguesQuickBar');
+        if (!bar) return;
+
+        let badge = document.getElementById('pdColleaguesCountBadge');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.id = 'pdColleaguesCountBadge';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-obsidian-900 text-emerald-300 border border-emerald-800/60';
+          const headerRow = bar.querySelector('div');
+          if (headerRow) headerRow.appendChild(badge);
+        }
+
+        const count = typeof window.pdGetSavedColleagues === 'function'
+          ? window.pdGetSavedColleagues().length
+          : 0;
+        badge.textContent = `${count} guardados`;
+      }
+
+      document.addEventListener('click', () => setTimeout(refreshCounter, 80));
+
+      const _origRender79 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender79) {
+        renderClientJsonSection = function() {
+          _origRender79();
+          refreshCounter();
+        };
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(refreshCounter, 320);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(refreshCounter, 320));
+      }
+    })();
+
+    // =====================================================================
+    // 80. COPIAR EL ÚLTIMO DIAGNÓSTICO DE ENVÍO PARA REVISARLO O COMPARTIRLO
+    // =====================================================================
+    (function initCopyLastBridgeDiagnosticBtn() {
+      if (window.__pdCopyLastDiagInstalled) return;
+      window.__pdCopyLastDiagInstalled = true;
+
+      function attachCopyDiagBtn() {
+        const diagBox = document.getElementById('pdBridgeDetailBox');
+        if (!diagBox || !diagBox.parentElement || document.getElementById('pdCopyBridgeDiagBtn')) {
+          return;
+        }
+
+        const btn = document.createElement('button');
+        btn.id = 'pdCopyBridgeDiagBtn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar diagnóstico';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-obsidian-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition';
+
+        btn.addEventListener('click', async () => {
+          const text = String(diagBox.textContent || '').trim();
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            if (typeof showToast === 'function') showToast('Diagnóstico copiado.', 'success');
+          } catch (_) {
+            if (typeof showToast === 'function') showToast('No se pudo copiar el diagnóstico.', 'warn');
+          }
+        });
+
+        diagBox.parentElement.insertBefore(btn, diagBox.nextSibling);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(attachCopyDiagBtn, 340);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(attachCopyDiagBtn, 340));
+      }
+    })();
     init();
     
   </script>
