@@ -12597,6 +12597,267 @@
       window.addEventListener('resize', runMobileCleanup);
       setInterval(runMobileCleanup, 1200);
     })();
+    // =====================================================================
+    // 163. ELIMINAR POSICIÓN FLOTANTE INVASIVA DE "WEBHOOK META" EN MÓVIL
+    // =====================================================================
+    (function initRemoveFixedWebhookBadgeOnMobile() {
+      if (window.__pdRemoveFixedWebhookBadge163Installed) return;
+      window.__pdRemoveFixedWebhookBadge163Installed = true;
+
+      function hideFixedWebhookOverlays() {
+        if (window.innerWidth > 768) return;
+        const els = Array.from(document.querySelectorAll('button, a, div, span'));
+        els.forEach((el) => {
+          if (!el || !el.textContent) return;
+          const label = el.textContent.trim();
+          if (label !== 'Webhook Meta') return;
+          const cs = window.getComputedStyle(el);
+          if (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute') {
+            el.style.setProperty('display', 'none', 'important');
+            el.style.setProperty('pointer-events', 'none', 'important');
+          }
+        });
+      }
+
+      setInterval(hideFixedWebhookOverlays, 800);
+      setTimeout(hideFixedWebhookOverlays, 250);
+    })();
+
+    // =====================================================================
+    // 164. COMPACTAR PANEL DE SIMULACIÓN / ESTADO WHATSAPP EN CELULAR
+    // =====================================================================
+    (function initCompactSimPanelOnMobile() {
+      if (window.__pdCompactSimPanel164Installed) return;
+      window.__pdCompactSimPanel164Installed = true;
+
+      function compactSimulationBoxes() {
+        if (window.innerWidth > 768) return;
+        const boxes = Array.from(document.querySelectorAll('div, section'));
+        boxes.forEach((box) => {
+          if (!box || box.tagName === 'BODY' || box.id === 'pdCleanActionToolbar') return;
+          const txt = (box.innerText || '').trim();
+          const isSimCard =
+            txt.includes('ESTADO WHATSAPP:') ||
+            txt.includes('Simular / Analizar Mensaje de WhatsApp');
+          if (isSimCard && box.offsetHeight > 120 && !box.querySelector('textarea')) {
+            box.style.setProperty('padding', '10px', 'important');
+            box.style.setProperty('margin-bottom', '10px', 'important');
+          }
+        });
+      }
+
+      setInterval(compactSimulationBoxes, 1200);
+      setTimeout(compactSimulationBoxes, 400);
+    })();
+
+    // =====================================================================
+    // 165. REDUCIR ALTURA Y ESPACIADO DE TARJETAS DE INCIDENCIAS EN MÓVIL
+    // =====================================================================
+    (function initCompactIncidentCardsOnMobile() {
+      if (window.__pdCompactIncidentCards165Installed) return;
+      window.__pdCompactIncidentCards165Installed = true;
+
+      const STYLE_ID = 'pd-mobile-compact-cards-v165';
+
+      function injectCompactCardsCss() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          @media (max-width: 768px) {
+            /* Hace las tarjetas más compactas y fáciles de recorrer con el pulgar */
+            article, [class*="inc-card"], [class*="ticket-card"] {
+              padding: 12px !important;
+              margin-bottom: 10px !important;
+            }
+            /* Evita que las barras de estado administrativas ocupen bloques altos */
+            div {
+              --pd-mobile-gap: 8px;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      injectCompactCardsCss();
+    })();
+
+    // =====================================================================
+    // 166. ORDENAR BOTONES DE ACCIÓN EN TARJETAS PARA NO AMONTONARLOS
+    // =====================================================================
+    (function initCleanCardActionRowMobile() {
+      if (window.__pdCleanCardActionRow166Installed) return;
+      window.__pdCleanCardActionRow166Installed = true;
+
+      function arrangeCardActions() {
+        if (window.innerWidth > 768) return;
+        const containers = Array.from(document.querySelectorAll('div'));
+        containers.forEach((c) => {
+          const txt = c.textContent || '';
+          if (txt.includes('Hilo y responder') && (txt.includes('Editar') || txt.includes('Borrar'))) {
+            c.style.setProperty('display', 'flex', 'important');
+            c.style.setProperty('flex-wrap', 'wrap', 'important');
+            c.style.setProperty('gap', '8px', 'important');
+            c.style.setProperty('align-items', 'center', 'important');
+          }
+        });
+      }
+
+      setInterval(arrangeCardActions, 1300);
+      setTimeout(arrangeCardActions, 450);
+    })();
+
+    // =====================================================================
+    // 167. PLEGAR FILTROS EXTENSOS EN CELULAR CON BOTÓN RÁPIDO "FILTROS"
+    // =====================================================================
+    (function initCollapsibleMobileFiltersBar() {
+      if (window.__pdCollapsibleMobileFilters167Installed) return;
+      window.__pdCollapsibleMobileFilters167Installed = true;
+
+      const KEY = 'pulsedesk_mobile_filters_open_v167';
+
+      function isOpen() {
+        try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; }
+      }
+
+      function setOpen(v) {
+        try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (_) {}
+      }
+
+      function findFilterPanel() {
+        const selects = Array.from(document.querySelectorAll('select'));
+        const filterSel = selects.find((s) =>
+          (s.textContent || '').includes('Todos los estados') ||
+          (s.textContent || '').includes('Todas las categorías')
+        );
+        if (!filterSel) return null;
+        let p = filterSel.parentElement;
+        for (let i = 0; i < 4 && p; i++) {
+          if ((p.textContent || '').includes('Todos los agentes') || (p.textContent || '').includes('Kanban')) {
+            return p;
+          }
+          p = p.parentElement;
+        }
+        return filterSel.parentElement;
+      }
+
+      function syncFiltersMobile() {
+        const panel = findFilterPanel();
+        if (!panel) return;
+
+        if (window.innerWidth > 768) {
+          panel.style.display = '';
+          return;
+        }
+
+        if (!document.getElementById('pdMobileToggleFiltersBtn') && panel.parentElement) {
+          const btn = document.createElement('button');
+          btn.id = 'pdMobileToggleFiltersBtn';
+          btn.type = 'button';
+          btn.className = 'w-full mb-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition';
+          btn.addEventListener('click', () => {
+            setOpen(!isOpen());
+            syncFiltersMobile();
+          });
+          panel.parentElement.insertBefore(btn, panel);
+        }
+
+        const open = isOpen();
+        panel.style.display = open ? '' : 'none';
+        const btn = document.getElementById('pdMobileToggleFiltersBtn');
+        if (btn) btn.textContent = open ? 'Ocultar filtros y vista' : 'Mostrar filtros y vista (Kanban / Cuadrícula)';
+      }
+
+      window.addEventListener('resize', syncFiltersMobile);
+      setInterval(syncFiltersMobile, 1400);
+      setTimeout(syncFiltersMobile, 500);
+    })();
+
+    // =====================================================================
+    // 168. EVITAR TEXTOS CORTADOS O SUPERPUESTOS EN ETIQUETAS PEQUEÑAS
+    // =====================================================================
+    (function initPreventClippedMobileLabels() {
+      if (window.__pdPreventClippedLabels168Installed) return;
+      window.__pdPreventClippedLabels168Installed = true;
+
+      function fixClippedLabels() {
+        if (window.innerWidth > 768) return;
+        const els = Array.from(document.querySelectorAll('span, button, select, p'));
+        els.forEach((el) => {
+          const cs = window.getComputedStyle(el);
+          if (cs.position === 'fixed' && (el.textContent || '').trim() === 'Webhook Meta') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+          if (cs.textOverflow === 'ellipsis' && el.offsetWidth < 90) {
+            el.style.textOverflow = 'clip';
+          }
+        });
+      }
+
+      setInterval(fixClippedLabels, 1500);
+    })();
+
+    // =====================================================================
+    // 169. ACCESO RÁPIDO DIRECTO AL CHAT ACTIVO DESDE EL CELULAR
+    // =====================================================================
+    (function initQuickJumpToChatFormMobile() {
+      if (window.__pdQuickJumpToChat169Installed) return;
+      window.__pdQuickJumpToChat169Installed = true;
+
+      function ensureJumpButton() {
+        if (window.innerWidth > 768) {
+          const existing = document.getElementById('pdJumpToChatBtn');
+          if (existing) existing.style.display = 'none';
+          return;
+        }
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form) return;
+
+        let btn = document.getElementById('pdJumpToChatBtn');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.id = 'pdJumpToChatBtn';
+          btn.type = 'button';
+          btn.textContent = 'Ir a escribir mensaje';
+          btn.className = 'w-full mb-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition';
+          btn.addEventListener('click', () => {
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const ta = form.querySelector('textarea');
+            if (ta) setTimeout(() => ta.focus(), 300);
+          });
+          if (form.parentElement) {
+            form.parentElement.insertBefore(btn, form);
+          }
+        } else {
+          btn.style.display = '';
+        }
+      }
+
+      window.addEventListener('resize', ensureJumpButton);
+      setInterval(ensureJumpButton, 1500);
+      setTimeout(ensureJumpButton, 500);
+    })();
+
+    // =====================================================================
+    // 170. LIMPIEZA FINAL DE CAPAS SUPERPUESTAS AL CARGAR O CAMBIAR TAMAÑO
+    // =====================================================================
+    (function initFinalMobileLayoutSanitizer() {
+      if (window.__pdFinalMobileLayoutSanitizer170Installed) return;
+      window.__pdFinalMobileLayoutSanitizer170Installed = true;
+
+      function sanitizeMobileScreen() {
+        if (window.innerWidth > 768) return;
+        document.documentElement.style.overflowX = 'hidden';
+        if (document.body) {
+          document.body.style.overflowX = 'hidden';
+          document.body.style.maxWidth = '100vw';
+        }
+      }
+
+      window.addEventListener('orientationchange', () => setTimeout(sanitizeMobileScreen, 250));
+      window.addEventListener('resize', sanitizeMobileScreen);
+      setTimeout(sanitizeMobileScreen, 300);
+    })();
     init();
     
   </script>
