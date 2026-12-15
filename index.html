@@ -13681,6 +13681,97 @@
         }
       }, 700);
     })();
+    // =====================================================================
+    // 189. CORTE DEFINITIVO DE BUCLES VISUALES EN CONFLICTO Y VISTA ESTABLE
+    // =====================================================================
+    (function initFinalBugKillSwitch189() {
+      if (window.__pdFinalBugKillSwitch189Installed) return;
+      window.__pdFinalBugKillSwitch189Installed = true;
+
+      const CLEAN_VIEW_KEY = 'pulsedesk_clean_locked_v189';
+      let appliedOnce = false;
+
+      function getCleanLocked() {
+        try {
+          const saved = localStorage.getItem(CLEAN_VIEW_KEY);
+          return saved === null ? true : saved === '1';
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function setCleanLocked(val) {
+        try {
+          localStorage.setItem(CLEAN_VIEW_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function applyStaticViewOnce() {
+        const locked = getCleanLocked();
+        const hideIds = [
+          'pdTokenAgentBox',
+          'pdIncomingDiagBar',
+          'pdAnyNumberDirectBox',
+          'pdColleaguesQuickBar',
+          'pdBridgeDetailBox',
+          'pdSessionSendLogBox',
+          'pdRawBridgeResponseBox',
+          'pdMobileQuickBar',
+          'pdJumpToChatBtn',
+          'pdMobileToggleFiltersBtn'
+        ];
+
+        hideIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.setProperty('display', locked ? 'none' : 'block', 'important');
+        });
+
+        // Oculta cualquier badge o botón flotante "Webhook Meta" que tape la pantalla
+        document.querySelectorAll('button, a, div, span').forEach((el) => {
+          if (!el || !el.textContent) return;
+          if (el.textContent.trim() === 'Webhook Meta') {
+            const pos = window.getComputedStyle(el).position;
+            if (pos === 'fixed' || pos === 'sticky' || pos === 'absolute') {
+              el.style.setProperty('display', 'none', 'important');
+            }
+          }
+        });
+
+        const btn = document.getElementById('pdSingleModeLockBtn189');
+        if (btn) {
+          btn.textContent = locked ? 'Modo Limpio (Sin parpadeo)' : 'Ver Paneles Extra';
+        }
+      }
+
+      function mountSingleButton() {
+        if (document.getElementById('pdSingleModeLockBtn189')) return;
+        const form = typeof dom !== 'undefined' && dom && dom.jsonAppendMsgForm
+          ? dom.jsonAppendMsgForm
+          : document.querySelector('form');
+        if (!form) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'pdSingleModeLockBtn189';
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700';
+        btn.addEventListener('click', () => {
+          setCleanLocked(!getCleanLocked());
+          applyStaticViewOnce();
+        });
+        form.insertBefore(btn, form.firstChild);
+        applyStaticViewOnce();
+      }
+
+      window.addEventListener('load', () => {
+        if (appliedOnce) return;
+        appliedOnce = true;
+        setTimeout(() => {
+          mountSingleButton();
+          applyStaticViewOnce();
+        }, 500);
+      });
+    })();
     init();
     
   </script>
