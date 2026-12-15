@@ -12159,6 +12159,55 @@
       setTimeout(hideIncomingBannerNow, 900);
       setTimeout(hideIncomingBannerNow, 2000);
     })();
+    // =====================================================================
+    // 193. OCULTAR VENTANA DUPLICADA DEL CHAT (#pdGuaranteedClientChatThread)
+    // =====================================================================
+    (function initHideDuplicateGuaranteedChatThread193() {
+      if (window.__pdHideDupGuaranteedChat193Installed) return;
+      window.__pdHideDupGuaranteedChat193Installed = true;
+
+      function hideSecondDuplicateThread() {
+        const dupThread = document.getElementById('pdGuaranteedClientChatThread');
+        if (dupThread) {
+          dupThread.style.setProperty('display', 'none', 'important');
+        }
+
+        const dupHeader = document.getElementById('pdActiveClientChatHeader');
+        if (dupHeader) {
+          dupHeader.style.setProperty('display', 'none', 'important');
+        }
+
+        // Oculta también la barra intermedia duplicada "3 mensajes" / "Conversación WhatsApp ·"
+        const all = document.querySelectorAll('div, section');
+        for (let i = 0; i < all.length; i++) {
+          const el = all[i];
+          if (!el || el.tagName === 'BODY' || el.tagName === 'MAIN' || el.id === 'jsonChatWindow') continue;
+          const txt = (el.innerText || el.textContent || '').trim();
+          const hasCounter = /\b\d+\s+mensajes?\b/i.test(txt);
+          const hasSub = txt.includes('Conversación WhatsApp ·');
+          const hasFormOrMain = Boolean(
+            (el.querySelector && (el.querySelector('form') || el.querySelector('textarea'))) ||
+            txt.includes('Copiar JSON') ||
+            txt.includes('Descargar .json')
+          );
+          if (hasCounter && hasSub && !hasFormOrMain && el.offsetHeight < 220) {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender193Wrapped) {
+        window.__pdRender193Wrapped = true;
+        const _orig193 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig193();
+          setTimeout(hideSecondDuplicateThread, 80);
+        };
+      }
+
+      setTimeout(hideSecondDuplicateThread, 350);
+      setTimeout(hideSecondDuplicateThread, 1100);
+    })();
     init();
     
   </script>
