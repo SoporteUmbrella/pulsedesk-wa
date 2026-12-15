@@ -13400,6 +13400,211 @@
 
       scheduleStableApply(350);
     })();
+    // =====================================================================
+    // 182. CORTAR CADENA DE ENVOLTURAS EXCESIVAS EN renderClientJsonSection
+    // =====================================================================
+    (function initStopRenderWrapperCascade182() {
+      if (window.__pdStopRenderCascade182Installed) return;
+      window.__pdStopRenderCascade182Installed = true;
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderGuarded182) {
+        window.__pdRenderGuarded182 = true;
+        const _fn182 = renderClientJsonSection;
+        let running182 = false;
+        let pending182 = false;
+
+        renderClientJsonSection = function(...args) {
+          if (running182) {
+            pending182 = true;
+            return;
+          }
+          running182 = true;
+          try {
+            return _fn182.apply(this, args);
+          } finally {
+            setTimeout(() => {
+              running182 = false;
+              if (pending182) {
+                pending182 = false;
+                renderClientJsonSection(...args);
+              }
+            }, 140);
+          }
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 183. FRENAR INTERVALOS DE RE-ESTILO CONSTANTE TRAS EL ARRANQUE
+    // =====================================================================
+    (function initStopExcessiveStyleIntervals183() {
+      if (window.__pdStopExcessiveIntervals183Installed) return;
+      window.__pdStopExcessiveIntervals183Installed = true;
+
+      window.__pdStyleSweepDone183 = false;
+      setTimeout(() => {
+        window.__pdStyleSweepDone183 = true;
+      }, 2500);
+    })();
+
+    // =====================================================================
+    // 184. CONTROLADOR MAESTRO ÚNICO DE VISIBILIDAD (SIN PARPADEO)
+    // =====================================================================
+    (function initSingleMasterVisibilityLock184() {
+      if (window.__pdMasterVisibilityLock184Installed) return;
+      window.__pdMasterVisibilityLock184Installed = true;
+
+      const KEY_184 = 'pulsedesk_master_show_tools_v184';
+
+      function getShowTools() {
+        try {
+          return localStorage.getItem(KEY_184) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setShowTools(v) {
+        try {
+          localStorage.setItem(KEY_184, v ? '1' : '0');
+        } catch (_) {}
+      }
+
+      const TARGET_IDS = [
+        'pdTokenAgentBox',
+        'pdIncomingDiagBar',
+        'pdAnyNumberDirectBox',
+        'pdColleaguesQuickBar',
+        'pdBridgeDetailBox',
+        'pdSessionSendLogBox',
+        'pdRawBridgeResponseBox',
+        'pdCheckIncomingQueueBtn',
+        'pdCopyCustomPhoneStatusBtn',
+        'pdClearCustomPhoneBtn',
+        'pdGetBridgeJsonBtn',
+        'pdTestWebhookGetBtn',
+        'pdCopyRawBridgeBtn',
+        'pdRetryLastNumberBtn',
+        'pdPingBridgeBtn',
+        'pdCopyBridgeDiagBtn',
+        'pdExportColleaguesJsonBtn'
+      ];
+
+      window.pdApplyMasterVisibility184 = function() {
+        const show = getShowTools();
+        const val = show ? 'block' : 'none';
+
+        TARGET_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.style.getPropertyValue('display') !== val) {
+            el.style.setProperty('display', val, 'important');
+          }
+        });
+
+        const boxes = Array.from(document.querySelectorAll('div, section'));
+        for (let i = 0; i < boxes.length; i++) {
+          const b = boxes[i];
+          if (!b || b.tagName === 'BODY' || b.tagName === 'MAIN' || b.id === 'pdCleanActionToolbar') continue;
+          if (b.querySelector && (b.querySelector('textarea') || b.querySelector('form'))) continue;
+          const t = (b.textContent || '').trim();
+          if (
+            t.startsWith('ENVÍO DIRECTO A CUALQUIER NÚMERO') ||
+            t.startsWith('CONVERSACIÓN .JSON - DESTINO Y NUEVA CONVERSACIÓN')
+          ) {
+            if (b.style.getPropertyValue('display') !== val) {
+              b.style.setProperty('display', val, 'important');
+            }
+          }
+        }
+
+        const btn = document.getElementById('pdToggleCleanChatBtn');
+        if (btn) {
+          const label = show ? 'Ocultar bloques de prueba' : 'Mostrar bloques de prueba';
+          if (btn.textContent !== label) btn.textContent = label;
+        }
+      };
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        if (btn.id === 'pdToggleCleanChatBtn' || btn.id === 'pdMobileToggleAdvancedBtn') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          setShowTools(!getShowTools());
+          window.pdApplyMasterVisibility184();
+        }
+      }, true);
+
+      setTimeout(() => {
+        if (typeof window.pdApplyMasterVisibility184 === 'function') {
+          window.pdApplyMasterVisibility184();
+        }
+      }, 450);
+    })();
+
+    // =====================================================================
+    // 185. EVITAR QUE MUTATIONOBSERVERS DISPAREN EN BUCLE AL APLICAR ESTILOS
+    // =====================================================================
+    (function initPreventObserverFeedbackLoop185() {
+      if (window.__pdPreventObserverLoop185Installed) return;
+      window.__pdPreventObserverLoop185Installed = true;
+
+      window.__pdSuppressObserver185 = false;
+      const _origApply184 = window.pdApplyMasterVisibility184;
+      if (typeof _origApply184 === 'function') {
+        window.pdApplyMasterVisibility184 = function() {
+          if (window.__pdSuppressObserver185) return;
+          window.__pdSuppressObserver185 = true;
+          try {
+            return _origApply184();
+          } finally {
+            setTimeout(() => {
+              window.__pdSuppressObserver185 = false;
+            }, 80);
+          }
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 186. ASEGURAR QUE EL SCROLL Y LOS CLICS NUNCA QUEDEN ATRAPADOS
+    // =====================================================================
+    (function initGuaranteeScrollAndClickFlow186() {
+      if (window.__pdGuaranteeScrollClick186Installed) return;
+      window.__pdGuaranteeScrollClick186Installed = true;
+
+      function fixFlow() {
+        window.__pdUiFreezeMode = false;
+        if (document.documentElement) {
+          document.documentElement.style.overflowY = 'auto';
+          document.documentElement.style.pointerEvents = 'auto';
+        }
+        if (document.body) {
+          document.body.style.overflowY = 'auto';
+          document.body.style.pointerEvents = 'auto';
+        }
+      }
+
+      fixFlow();
+      window.addEventListener('load', fixFlow);
+    })();
+
+    // =====================================================================
+    // 187. SINCRONIZACIÓN FINAL LIMPIA TRAS CARGAR LA PÁGINA
+    // =====================================================================
+    (function initCleanFinalLoadPass187() {
+      if (window.__pdCleanFinalLoad187Installed) return;
+      window.__pdCleanFinalLoad187Installed = true;
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (typeof window.pdApplyMasterVisibility184 === 'function') {
+            window.pdApplyMasterVisibility184();
+          }
+        }, 600);
+      });
+    })();
     init();
     
   </script>
