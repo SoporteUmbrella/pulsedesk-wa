@@ -12351,6 +12351,160 @@
         }
       }, 1000);
     })();
+    // =====================================================================
+    // 161. DISEÑO MÓVIL CLARO, ORDENADO Y FÁCIL DE ENTENDER EN CELULAR
+    // =====================================================================
+    (function initMobileFirstClearLayout() {
+      if (window.__pdMobileFirstClearLayoutInstalled) return;
+      window.__pdMobileFirstClearLayoutInstalled = true;
+
+      const STYLE_ID = 'pd-mobile-clear-ux-style';
+      const EXPAND_KEY = 'pulsedesk_mobile_show_advanced_v1';
+
+      function isMobile() {
+        return window.innerWidth <= 768;
+      }
+
+      function wantsAdvancedOnMobile() {
+        try {
+          return localStorage.getItem(EXPAND_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setAdvancedOnMobile(val) {
+        try {
+          localStorage.setItem(EXPAND_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function injectMobileCss() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          @media (max-width: 768px) {
+            html, body {
+              overflow-x: hidden !important;
+              max-width: 100vw !important;
+            }
+            #pdCleanActionToolbar {
+              padding: 12px !important;
+              border-radius: 14px !important;
+              gap: 10px !important;
+            }
+            #pdCleanToolbarSlots {
+              display: flex !important;
+              flex-direction: column !important;
+              width: 100% !important;
+              gap: 8px !important;
+            }
+            #pdCleanToolbarSlots > button {
+              width: 100% !important;
+              min-height: 44px !important;
+              font-size: 14px !important;
+              border-radius: 10px !important;
+              justify-content: center !important;
+            }
+            #pdMobileSimpleHelp {
+              display: block !important;
+            }
+          }
+          @media (min-width: 769px) {
+            #pdMobileSimpleHelp {
+              display: none !important;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function ensureSimpleMobileGuideAndToggle() {
+        const toolbar = document.getElementById('pdCleanActionToolbar');
+        if (!toolbar) return;
+
+        if (!document.getElementById('pdMobileSimpleHelp')) {
+          const help = document.createElement('div');
+          help.id = 'pdMobileSimpleHelp';
+          help.className = 'text-xs text-slate-300 bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 leading-relaxed';
+          help.innerHTML = `
+            <strong class="text-emerald-400">Cómo usarlo desde el celular:</strong><br>
+            1. Revisa arriba <strong>Destino</strong> (el número con código de país).<br>
+            2. Escribe tu mensaje y pulsa <strong>Enviar WA</strong>.<br>
+            3. Pulsa <strong>Buscar respuestas ahora</strong> para ver si llegó respuesta.
+          `;
+          toolbar.appendChild(help);
+        }
+
+        const slots = document.getElementById('pdCleanToolbarSlots');
+        if (slots && !document.getElementById('pdMobileToggleAdvancedBtn')) {
+          const advBtn = document.createElement('button');
+          advBtn.id = 'pdMobileToggleAdvancedBtn';
+          advBtn.type = 'button';
+          advBtn.className = 'px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition';
+          advBtn.addEventListener('click', () => {
+            setAdvancedOnMobile(!wantsAdvancedOnMobile());
+            applyMobileClarity();
+          });
+          slots.appendChild(advBtn);
+        }
+      }
+
+      function applyMobileClarity() {
+        injectMobileCss();
+        ensureSimpleMobileGuideAndToggle();
+
+        const mobile = isMobile();
+        const showAdv = !mobile || wantsAdvancedOnMobile();
+
+        const advIds = [
+          'pdTokenAgentBox',
+          'pdIncomingDiagBar',
+          'pdAnyNumberDirectBox',
+          'pdColleaguesQuickBar',
+          'pdBridgeDetailBox',
+          'pdSessionSendLogBox',
+          'pdRawBridgeResponseBox',
+          'pdCheckIncomingQueueBtn',
+          'pdCopyCustomPhoneStatusBtn',
+          'pdClearCustomPhoneBtn',
+          'pdGetBridgeJsonBtn',
+          'pdTestWebhookGetBtn',
+          'pdCopyRawBridgeBtn',
+          'pdRetryLastNumberBtn',
+          'pdPingBridgeBtn',
+          'pdCopyBridgeDiagBtn',
+          'pdExportColleaguesJsonBtn'
+        ];
+
+        advIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.setProperty('display', showAdv ? '' : 'none', 'important');
+        });
+
+        const advBtn = document.getElementById('pdMobileToggleAdvancedBtn');
+        if (advBtn) {
+          advBtn.textContent = showAdv
+            ? 'Ocultar opciones avanzadas'
+            : 'Opciones avanzadas (Token / Pruebas)';
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRenderMobile161Wrapped) {
+        window.__pdRenderMobile161Wrapped = true;
+        const _orig161 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig161();
+          setTimeout(applyMobileClarity, 120);
+        };
+      }
+
+      window.addEventListener('resize', applyMobileClarity);
+      setInterval(applyMobileClarity, 1400);
+      setTimeout(applyMobileClarity, 400);
+    })();
     init();
     
   </script>
