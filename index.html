@@ -12608,6 +12608,46 @@
       hideSearchDiagBanner();
       setTimeout(hideSearchDiagBanner, 500);
     })();
+    // =====================================================================
+    // 192. OCULTAR DE FORMA FIRME EL AVISO "SIN RESPUESTAS AÚN · REVISADO..."
+    // =====================================================================
+    (function initKillIncomingStatusBannerForever192() {
+      if (window.__pdKillIncomingBanner192Installed) return;
+      window.__pdKillIncomingBanner192Installed = true;
+
+      function hideIncomingBannerNow() {
+        const bar = document.getElementById('pdIncomingDiagBar');
+        if (bar) {
+          bar.style.setProperty('display', 'none', 'important');
+          bar.style.setProperty('visibility', 'hidden', 'important');
+          bar.style.setProperty('opacity', '0', 'important');
+          bar.style.setProperty('height', '0', 'important');
+          bar.style.setProperty('padding', '0', 'important');
+          bar.style.setProperty('margin', '0', 'important');
+          bar.style.setProperty('overflow', 'hidden', 'important');
+        }
+
+        const chatBar = document.getElementById('pdCleanActionToolbar');
+        if (chatBar) {
+          chatBar.querySelectorAll('div, span, p').forEach((el) => {
+            if (el.id === 'pdIncomingDiagBar') return;
+            const txt = (el.textContent || '').trim();
+            if (/^Sin respuestas aún\s*·\s*Revisado a las/i.test(txt)) {
+              el.style.setProperty('display', 'none', 'important');
+            }
+          });
+        }
+      }
+
+      window.pdUpdateIncomingDiagnosticsBar = function() {
+        hideIncomingBannerNow();
+      };
+
+      hideIncomingBannerNow();
+      setTimeout(hideIncomingBannerNow, 250);
+      setTimeout(hideIncomingBannerNow, 900);
+      setTimeout(hideIncomingBannerNow, 2000);
+    })();
     init();
     
   </script>
