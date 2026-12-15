@@ -12858,6 +12858,193 @@
       window.addEventListener('resize', sanitizeMobileScreen);
       setTimeout(sanitizeMobileScreen, 300);
     })();
+    // =====================================================================
+    // 171. VISTA LIMPIA DE CONVERSACIÓN EN NAVEGADOR + LLENAR PANEL DE CHATS
+    // =====================================================================
+    (function initCleanDesktopChatAndFillSidebar() {
+      if (window.__pdCleanDesktopChatAndSidebar171Installed) return;
+      window.__pdCleanDesktopChatAndSidebar171Installed = true;
+
+      const STYLE_ID = 'pd-desktop-clean-chat-sidebar-v171';
+      const SHOW_ADV_KEY = 'pulsedesk_desktop_show_tools_v171';
+
+      function wantsToolsVisible() {
+        try {
+          return localStorage.getItem(SHOW_ADV_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setToolsVisible(val) {
+        try {
+          localStorage.setItem(SHOW_ADV_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function injectCleanLayoutCss() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          @media (min-width: 769px) {
+            /* Hace el hilo de mensajes más cómodo y visible */
+            [class*="overflow-y-auto"] {
+              max-height: 460px;
+            }
+          }
+          /* Aprovecha mejor la columna derecha de chats guardados sin huecos secos */
+          [id*="clientList"], [id*="clientsList"], [id*="fileList"], [class*="clients-list"] {
+            min-height: 520px !important;
+            max-height: 76vh !important;
+            overflow-y: auto !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function hideClutterAndDuplicateSummary() {
+        const showTools = wantsToolsVisible();
+
+        // 1. Oculta bloques de prueba/diagnóstico y barra duplicada inferior
+        const allBoxes = Array.from(document.querySelectorAll('div, section, article'));
+        allBoxes.forEach((el) => {
+          if (!el || el.tagName === 'BODY' || el.tagName === 'MAIN' || el.id === 'pdCleanActionToolbar') return;
+          const hasForm = Boolean(el.querySelector && (el.querySelector('textarea') || el.querySelector('form')));
+          if (hasForm) return;
+
+          const txt = (el.innerText || el.textContent || '').trim();
+          const isDirectAnyBox = txt.startsWith('ENVÍO DIRECTO A CUALQUIER NÚMERO');
+          const isDestConvBox = txt.startsWith('CONVERSACIÓN .JSON - DESTINO Y NUEVA CONVERSACIÓN');
+          const isDupSummaryBar =
+            /\b\d+\s+mensajes?\b/i.test(txt) &&
+            txt.includes('cliente_') &&
+            txt.length < 220 &&
+            !txt.includes('Copiar JSON');
+
+          if (isDupSummaryBar) {
+            el.style.setProperty('display', 'none', 'important');
+            return;
+          }
+
+          if (isDirectAnyBox || isDestConvBox) {
+            el.style.setProperty('display', showTools ? '' : 'none', 'important');
+          }
+        });
+
+        // 2. Oculta o muestra controles técnicos extra según el interruptor
+        const extraIds = [
+          'pdTokenAgentBox',
+          'pdIncomingDiagBar',
+          'pdAnyNumberDirectBox',
+          'pdColleaguesQuickBar',
+          'pdBridgeDetailBox',
+          'pdSessionSendLogBox',
+          'pdRawBridgeResponseBox',
+          'pdCheckIncomingQueueBtn',
+          'pdCopyCustomPhoneStatusBtn',
+          'pdClearCustomPhoneBtn',
+          'pdGetBridgeJsonBtn',
+          'pdTestWebhookGetBtn',
+          'pdCopyRawBridgeBtn',
+          'pdRetryLastNumberBtn',
+          'pdPingBridgeBtn',
+          'pdCopyBridgeDiagBtn',
+          'pdExportColleaguesJsonBtn'
+        ];
+
+        extraIds.forEach((id) => {
+          const node = document.getElementById(id);
+          if (!node) return;
+          node.style.setProperty('display', showTools ? '' : 'none', 'important');
+        });
+
+        // 3. Ajusta el botón de alternar herramientas para que refleje el estado real
+        const cleanBtn = document.getElementById('pdToggleCleanChatBtn');
+        if (cleanBtn) {
+          cleanBtn.textContent = showTools
+            ? 'Ocultar bloques de prueba'
+            : 'Mostrar bloques de prueba';
+        }
+      }
+
+      function fillSidebarChatsSpace() {
+        const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, div, span'));
+        const sidebarHeader = headings.find((h) => (h.textContent || '').trim().toUpperCase().startsWith('ARCHIVOS DE CLIENTES'));
+        if (!sidebarHeader) return;
+
+        let panel = sidebarHeader.parentElement;
+        for (let i = 0; i < 4 && panel; i++) {
+          if (panel.offsetHeight > 300) break;
+          panel = panel.parentElement;
+        }
+        if (!panel) return;
+
+        panel.style.setProperty('display', 'flex', 'important');
+        panel.style.setProperty('flex-direction', 'column', 'important');
+        panel.style.setProperty('min-height', '72vh', 'important');
+
+        // Busca el contenedor de tarjetas dentro del panel y haz que ocupe el espacio restante
+        const listContainer = Array.from(panel.querySelectorAll('div')).find((d) => {
+          const cards = d.querySelectorAll('[class*="rounded-xl"], [class*="rounded-lg"]');
+          return cards.length >= 2 && d.offsetHeight > 180;
+        });
+
+        if (listContainer) {
+          listContainer.style.setProperty('flex', '1 1 auto', 'important');
+          listContainer.style.setProperty('max-height', '68vh', 'important');
+          listContainer.style.setProperty('overflow-y', 'auto', 'important');
+          listContainer.style.setProperty('padding-bottom', '12px', 'important');
+        }
+      }
+
+      function ensureDesktopToggleHook() {
+        const cleanBtn = document.getElementById('pdToggleCleanChatBtn');
+        if (!cleanBtn || cleanBtn.dataset.pd171Bound === '1') return;
+        cleanBtn.dataset.pd171Bound = '1';
+
+        cleanBtn.addEventListener('click', (ev) => {
+          ev.stopImmediatePropagation();
+          setToolsVisible(!wantsToolsVisible());
+          hideClutterAndDuplicateSummary();
+        }, true);
+      }
+
+      function runAll171() {
+        injectCleanLayoutCss();
+        ensureDesktopToggleHook();
+        hideClutterAndDuplicateSummary();
+        fillSidebarChatsSpace();
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender171Wrapped) {
+        window.__pdRender171Wrapped = true;
+        const _orig171 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig171();
+          setTimeout(runAll171, 80);
+          setTimeout(runAll171, 260);
+        };
+      }
+
+      const mo171 = new MutationObserver(() => {
+        hideClutterAndDuplicateSummary();
+        fillSidebarChatsSpace();
+      });
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(runAll171, 250);
+        if (document.body) mo171.observe(document.body, { childList: true, subtree: true });
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(runAll171, 250);
+          if (document.body) mo171.observe(document.body, { childList: true, subtree: true });
+        });
+      }
+
+      window.addEventListener('resize', runAll171);
+      setInterval(runAll171, 1500);
+    })();
     init();
     
   </script>
