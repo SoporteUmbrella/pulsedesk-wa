@@ -11877,6 +11877,182 @@
         }, 500);
       });
     })();
+    // =====================================================================
+    // 150. MODO VÍA CELULAR EFICIENTE (RED MÓVIL, TÁCTIL Y ACCESOS DIRECTOS)
+    // =====================================================================
+    (function initMobileConnectionEfficiencyBlock() {
+      if (window.__pdMobileConnectionEfficiencyInstalled) return;
+      window.__pdMobileConnectionEfficiencyInstalled = true;
+
+      const MOBILE_PREF_KEY = 'pulsedesk_mobile_data_saver_v1';
+
+      function isMobileViewport() {
+        return window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+      }
+
+      function getConnectionType() {
+        try {
+          const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (!conn) return 'unknown';
+          return String(conn.effectiveType || conn.type || 'unknown');
+        } catch (_) {
+          return 'unknown';
+        }
+      }
+
+      function isDataSaverActive() {
+        try {
+          const saved = localStorage.getItem(MOBILE_PREF_KEY);
+          if (saved !== null) return saved === '1';
+          const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (conn && conn.saveData) return true;
+          const eff = getConnectionType();
+          return eff === '2g' || eff === 'slow-2g' || eff === '3g';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setDataSaverActive(enabled) {
+        try {
+          localStorage.setItem(MOBILE_PREF_KEY, enabled ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function applyMobileEfficiencyStyles() {
+        const mobile = isMobileViewport();
+        const saver = isDataSaverActive();
+        const eff = getConnectionType();
+
+        // Mejora áreas táctiles y evita zoom accidental en inputs en celulares
+        const inputs = Array.from(document.querySelectorAll('input, textarea, select'));
+        inputs.forEach((inp) => {
+          if (mobile) {
+            inp.style.fontSize = '16px';
+            inp.style.minHeight = '42px';
+          }
+        });
+
+        const buttons = Array.from(document.querySelectorAll('button'));
+        buttons.forEach((btn) => {
+          if (mobile) {
+            btn.style.minHeight = '40px';
+            btn.style.touchAction = 'manipulation';
+          }
+        });
+
+        const badge = document.getElementById('pdMobileConnBadge');
+        const saverBtn = document.getElementById('pdMobileSaverToggleBtn');
+        if (badge) {
+          badge.textContent = `Red: ${eff} · ${saver ? 'Ahorro datos ON' : 'Tiempo real'}`;
+          badge.style.color = saver ? '#fcd34d' : '#6ee7b7';
+        }
+        if (saverBtn) {
+          saverBtn.textContent = saver ? 'Ahorro datos: ACTIVADO' : 'Ahorro datos: APAGADO';
+        }
+      }
+
+      // Ajusta el ritmo de consulta de mensajes entrantes según tipo de conexión celular
+      if (typeof window.pdRunIncomingSyncCycle === 'function' && !window.__pdMobileSyncThrottled150) {
+        window.__pdMobileSyncThrottled150 = true;
+        const _origSync150 = window.pdRunIncomingSyncCycle;
+        let lastRunTs = 0;
+
+        window.pdRunIncomingSyncCycle = async function(options) {
+          const opts = options || {};
+          const saver = isDataSaverActive();
+          const minGapMs = opts.manual ? 0 : (saver ? 12000 : 4000);
+          const now = Date.now();
+
+          if (!opts.manual && now - lastRunTs < minGapMs) {
+            return { ok: true, skippedForDataSaver: true };
+          }
+          lastRunTs = now;
+          return await _origSync150(opts);
+        };
+      }
+
+      function mountMobileQuickControls() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form || document.getElementById('pdMobileQuickBar')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'pdMobileQuickBar';
+        bar.className = 'p-2.5 rounded-xl bg-obsidian-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+
+        bar.innerHTML = `
+          <span id="pdMobileConnBadge" class="text-[11px] font-mono text-emerald-300"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="pdMobileSaverToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"></button>
+            <button id="pdOpenWaMeMobileBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition">Abrir en WhatsApp</button>
+          </div>
+        `;
+
+        form.insertBefore(bar, form.firstChild);
+
+        const saverBtn = document.getElementById('pdMobileSaverToggleBtn');
+        if (saverBtn) {
+          saverBtn.addEventListener('click', () => {
+            setDataSaverActive(!isDataSaverActive());
+            applyMobileEfficiencyStyles();
+            if (typeof showToast === 'function') {
+              showToast(
+                isDataSaverActive()
+                  ? 'Modo ahorro de datos activado para conexión celular.'
+                  : 'Modo tiempo real activado.',
+                'info'
+              );
+            }
+          });
+        }
+
+        const waMeBtn = document.getElementById('pdOpenWaMeMobileBtn');
+        if (waMeBtn) {
+          waMeBtn.addEventListener('click', () => {
+            const digits = typeof window.pdResolveAnyTargetPhoneNow === 'function'
+              ? String(window.pdResolveAnyTargetPhoneNow() || '').replace(/\D+/g, '')
+              : '';
+            if (!digits || digits.length < 7) {
+              if (typeof showToast === 'function') showToast('Selecciona o escribe un número destino primero.', 'warn');
+              return;
+            }
+            window.open(`https://wa.me/${digits}`, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        applyMobileEfficiencyStyles();
+      }
+
+      const _origRender150 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender150) {
+        renderClientJsonSection = function() {
+          _origRender150();
+          mountMobileQuickControls();
+        };
+      }
+
+      window.addEventListener('resize', applyMobileEfficiencyStyles);
+      try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn && typeof conn.addEventListener === 'function') {
+          conn.addEventListener('change', applyMobileEfficiencyStyles);
+        }
+      } catch (_) {}
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(() => {
+          mountMobileQuickControls();
+          applyMobileEfficiencyStyles();
+        }, 300);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+            mountMobileQuickControls();
+            applyMobileEfficiencyStyles();
+          }, 300);
+        });
+      }
+    })();
     init();
     
   </script>
