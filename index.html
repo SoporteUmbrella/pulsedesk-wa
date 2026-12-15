@@ -12899,6 +12899,42 @@
         }
       }, true);
     })();
+    // =====================================================================
+    // 221. PRIORIZAR ENTER PARA ENVIAR MENSAJE Y SHIFT+ENTER PARA SALTO DE LÍNEA
+    // =====================================================================
+    (function initEnterSendsMessagePriority221() {
+      if (window.__pdEnterSendsPriority221Installed) return;
+      window.__pdEnterSendsPriority221Installed = true;
+
+      document.addEventListener('keydown', (e) => {
+        const ta = dom && dom.jsonMsgInput;
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!ta || !form || e.target !== ta) return;
+
+        if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const rawText = String(ta.value || '');
+          const cleanText = typeof window.pdFormatOutgoingText === 'function'
+            ? window.pdFormatOutgoingText(rawText)
+            : rawText.trim();
+
+          if (!cleanText) {
+            if (typeof showToast === 'function') {
+              showToast('Escribe un mensaje antes de presionar Enter.', 'warn');
+            }
+            return;
+          }
+
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        }
+      }, true);
+    })();
     init();
     
   </script>
