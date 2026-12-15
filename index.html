@@ -12975,6 +12975,202 @@
         }
       }, true);
     })();
+    // =====================================================================
+    // 223. ESTILO WHATSAPP REAL: RESPUESTAS DE SOPORTE A LA DERECHA + CLIENTE A LA IZQUIERDA
+    // =====================================================================
+    (function initWhatsAppRightAlignedAgentReplies223() {
+      if (window.__pdWaRightAlignedAgentReplies223Installed) return;
+      window.__pdWaRightAlignedAgentReplies223Installed = true;
+
+      const STYLE_ID = 'pd-wa-chat-style-v223';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          #jsonChatWindow {
+            background-color: #050807 !important;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px) !important;
+            background-size: 16px 16px !important;
+            padding: 18px 16px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            max-height: 430px !important;
+          }
+          .pd-wa-msg-row-agent {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-end !important;
+            align-self: flex-end !important;
+            width: 100% !important;
+            max-width: 82% !important;
+            margin-left: auto !important;
+          }
+          .pd-wa-msg-row-client {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            align-self: flex-start !important;
+            width: 100% !important;
+            max-width: 82% !important;
+            margin-right: auto !important;
+          }
+          .pd-wa-bubble-agent {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.45) !important;
+            color: #ecfdf5 !important;
+            border-radius: 16px 16px 4px 16px !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+            width: 100% !important;
+          }
+          .pd-wa-bubble-client {
+            background: #111816 !important;
+            border: 1px solid #26332e !important;
+            color: #f1f5f9 !important;
+            border-radius: 16px 16px 16px 4px !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+            width: 100% !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function isSupportAuthorName(nameStr) {
+        const clean = String(nameStr || '').toLowerCase().trim();
+        if (!clean) return false;
+        if (/soporte|agente|admin|ventas|desarrollo|luis|gregorio|jhonny|joel|rui|carlos|mateo|sof[ií]a castro|laura m[eé]ndez/.test(clean)) {
+          return true;
+        }
+        if (typeof SUPPORT_AGENTS !== 'undefined' && Array.isArray(SUPPORT_AGENTS)) {
+          return SUPPORT_AGENTS.some((ag) => String(ag).toLowerCase() === clean);
+        }
+        return false;
+      }
+
+      function normalizeAgentMessagesInActiveCard() {
+        if (typeof getActiveJsonCard !== 'function') return;
+        const card = getActiveJsonCard();
+        if (!card || !Array.isArray(card.messages) || card.messages.length === 0) return;
+
+        const roleSel = dom && dom.jsonAuthorRole ? dom.jsonAuthorRole.value : 'agente_soporte';
+        const authorInpName = dom && dom.jsonAuthorName ? String(dom.jsonAuthorName.value || '').trim() : '';
+        const activeAg = (typeof state !== 'undefined' && state.activeAgent) ? String(state.activeAgent).trim() : '';
+
+        let changed = false;
+        card.messages.forEach((m, idx) => {
+          if (!m) return;
+          const sName = String(m.senderName || '').trim();
+          const isLast = idx === card.messages.length - 1;
+          const looksAgentByName = isSupportAuthorName(sName);
+          const looksAgentByActive = activeAg && sName.toLowerCase() === activeAg.toLowerCase();
+          const looksAgentByLastSubmit = isLast && roleSel === 'agente_soporte' && authorInpName && sName.toLowerCase() === authorInpName.toLowerCase();
+
+          if ((looksAgentByName || looksAgentByActive || looksAgentByLastSubmit) && m.senderType !== 'agent' && m.senderType !== 'note') {
+            m.senderType = 'agent';
+            m.channel = m.channel && !String(m.channel).toLowerCase().includes('entrante')
+              ? m.channel
+              : 'WhatsApp Saliente';
+            changed = true;
+          }
+        });
+
+        if (changed && typeof saveCardsToStorage === 'function') {
+          try { saveCardsToStorage(); } catch (_) {}
+        }
+      }
+
+      function applyWhatsAppBubblesLayout() {
+        const win = dom && dom.jsonChatWindow ? dom.jsonChatWindow : document.getElementById('jsonChatWindow');
+        if (!win) return;
+
+        normalizeAgentMessagesInActiveCard();
+
+        const rows = Array.from(win.children || []);
+        rows.forEach((row) => {
+          if (!row || row.tagName !== 'DIV') return;
+          const bubble = row.firstElementChild;
+          if (!bubble) return;
+
+          const rowText = String(row.textContent || '');
+          const nameEl = bubble.querySelector('span.font-bold');
+          const senderName = nameEl ? String(nameEl.textContent || '').trim() : '';
+
+          const isAgentBubble =
+            row.classList.contains('items-end') ||
+            row.classList.contains('ml-auto') ||
+            isSupportAuthorName(senderName) ||
+            (!/whatsapp entrante/i.test(rowText) && /whatsapp saliente/i.test(rowText));
+
+          row.classList.remove('items-start', 'items-end', 'ml-auto', 'pd-wa-msg-row-agent', 'pd-wa-msg-row-client');
+          bubble.classList.remove('pd-wa-bubble-agent', 'pd-wa-bubble-client');
+
+          if (isAgentBubble) {
+            row.classList.add('pd-wa-msg-row-agent');
+            bubble.classList.add('pd-wa-bubble-agent');
+
+            const badges = Array.from(bubble.querySelectorAll('span'));
+            const roleBadge = badges.find((sp) => {
+              const t = String(sp.textContent || '').trim().toLowerCase();
+              return t === 'cliente' || t === 'agente de soporte' || t === 'tú · soporte';
+            });
+            if (roleBadge) {
+              roleBadge.textContent = 'Tú · Soporte';
+              roleBadge.style.background = 'rgba(16, 185, 129, 0.25)';
+              roleBadge.style.color = '#d1fae5';
+              roleBadge.style.borderColor = 'rgba(110, 231, 183, 0.45)';
+            }
+          } else {
+            row.classList.add('pd-wa-msg-row-client');
+            bubble.classList.add('pd-wa-bubble-client');
+
+            const badges = Array.from(bubble.querySelectorAll('span'));
+            const roleBadge = badges.find((sp) => {
+              const t = String(sp.textContent || '').trim().toLowerCase();
+              return t === 'cliente' || t === 'agente de soporte' || t === 'tú · soporte';
+            });
+            if (roleBadge) {
+              roleBadge.textContent = 'Cliente';
+            }
+          }
+        });
+
+        win.scrollTop = win.scrollHeight;
+      }
+
+      // Al enviar desde el chat JSON, fuerza que el mensaje salga como agente_soporte y se alinee a la derecha
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          const roleEl = dom.jsonAuthorRole;
+          const nameEl = dom.jsonAuthorName;
+          const activeAgent = (typeof state !== 'undefined' && state.activeAgent) || 'Agente de soporte';
+
+          if (roleEl && (!roleEl.value || roleEl.value === 'cliente')) {
+            roleEl.value = 'agente_soporte';
+          }
+          if (nameEl && (!String(nameEl.value || '').trim() || roleEl?.value === 'agente_soporte')) {
+            const clientCard = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+            const clientOnly = clientCard ? String(clientCard.client || '').split('·')[0].trim().toLowerCase() : '';
+            if (!String(nameEl.value || '').trim() || String(nameEl.value || '').trim().toLowerCase() === clientOnly) {
+              nameEl.value = activeAgent;
+            }
+          }
+
+          setTimeout(applyWhatsAppBubblesLayout, 80);
+          setTimeout(applyWhatsAppBubblesLayout, 280);
+        }, true);
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender223Wrapped) {
+        window.__pdRender223Wrapped = true;
+        const _orig223 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig223();
+          setTimeout(applyWhatsAppBubblesLayout, 40);
+        };
+      }
+
+      setTimeout(applyWhatsAppBubblesLayout, 250);
+    })();
     init();
     
   </script>
