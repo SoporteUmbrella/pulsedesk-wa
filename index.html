@@ -13605,6 +13605,82 @@
         }, 600);
       });
     })();
+    // =====================================================================
+    // 188. CIERRE FIRME DE BLOQUES DE PRUEBA Y DIAGNÓSTICO EN VISTA NORMAL
+    // =====================================================================
+    (function initForceHideTestPanelsWhenCollapsed188() {
+      if (window.__pdForceHideTestPanels188Installed) return;
+      window.__pdForceHideTestPanels188Installed = true;
+
+      const EXPAND_KEYS = [
+        'pulsedesk_master_show_tools_v184',
+        'pulsedesk_panels_expanded_v181',
+        'pulsedesk_desktop_show_tools_v171',
+        'pulsedesk_mobile_show_advanced_v1'
+      ];
+
+      function isCollapsedMode() {
+        try {
+          return !EXPAND_KEYS.some((k) => localStorage.getItem(k) === '1');
+        } catch (_) {
+          return true;
+        }
+      }
+
+      const HIDE_IDS_188 = [
+        'pdTokenAgentBox',
+        'pdIncomingDiagBar',
+        'pdAnyNumberDirectBox',
+        'pdColleaguesQuickBar',
+        'pdBridgeDetailBox',
+        'pdSessionSendLogBox',
+        'pdRawBridgeResponseBox',
+        'pdCheckIncomingQueueBtn',
+        'pdCopyCustomPhoneStatusBtn',
+        'pdClearCustomPhoneBtn',
+        'pdGetBridgeJsonBtn',
+        'pdTestWebhookGetBtn',
+        'pdCopyRawBridgeBtn',
+        'pdRetryLastNumberBtn',
+        'pdPingBridgeBtn',
+        'pdCopyBridgeDiagBtn',
+        'pdExportColleaguesJsonBtn'
+      ];
+
+      window.pdEnforceCollapsedPanels188 = function() {
+        if (!isCollapsedMode()) return;
+
+        HIDE_IDS_188.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.style.display !== 'none') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+
+        const blocks = document.querySelectorAll('div, section, article');
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          if (!b || b.tagName === 'BODY' || b.tagName === 'MAIN' || b.id === 'pdCleanActionToolbar') continue;
+          if (b.querySelector && (b.querySelector('textarea') || b.querySelector('form'))) continue;
+
+          const txt = (b.textContent || '').trim();
+          if (
+            txt.startsWith('ENVÍO DIRECTO A CUALQUIER NÚMERO') ||
+            txt.startsWith('CONVERSACIÓN .JSON - DESTINO Y NUEVA CONVERSACIÓN')
+          ) {
+            if (b.style.display !== 'none') {
+              b.style.setProperty('display', 'none', 'important');
+            }
+          }
+        }
+      };
+
+      setTimeout(() => {
+        if (typeof window.pdEnforceCollapsedPanels188 === 'function') {
+          window.pdEnforceCollapsedPanels188();
+        }
+      }, 700);
+    })();
     init();
     
   </script>
