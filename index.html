@@ -12569,6 +12569,45 @@
         lockTimer = setTimeout(applyCalmLayoutOnce, 600);
       });
     })();
+    // =====================================================================
+    // 191. SILENCIAR AVISO DE BÚSQUEDA REPETITIVA (SOLO BUSCAR AL PULSAR BOTÓN)
+    // =====================================================================
+    (function initSilenceSearchNoticeSpam191() {
+      if (window.__pdSilenceSearchNotice191Installed) return;
+      window.__pdSilenceSearchNotice191Installed = true;
+
+      function hideSearchDiagBanner() {
+        const bar = document.getElementById('pdIncomingDiagBar');
+        if (bar) {
+          bar.style.setProperty('display', 'none', 'important');
+        }
+      }
+
+      // Evita que la barra de diagnóstico de búsqueda se muestre automáticamente cada ciclo
+      window.pdUpdateIncomingDiagnosticsBar = function() {
+        hideSearchDiagBanner();
+      };
+
+      // Filtra toasts repetitivos de búsqueda/sin respuestas para que no estresen
+      if (typeof showToast === 'function' && !window.__pdQuietSearchToast191) {
+        window.__pdQuietSearchToast191 = true;
+        const _origToast191 = showToast;
+        showToast = function(msg, type) {
+          const text = String(msg || '').toLowerCase();
+          if (
+            text.includes('no hay mensajes entrantes en /api/wa-bridge') ||
+            text.includes('sin mensajes nuevos') ||
+            text.includes('error al consultar /api/wa-bridge para recibir mensajes')
+          ) {
+            return;
+          }
+          return _origToast191(msg, type);
+        };
+      }
+
+      hideSearchDiagBanner();
+      setTimeout(hideSearchDiagBanner, 500);
+    })();
     init();
     
   </script>
