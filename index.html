@@ -12053,6 +12053,304 @@
         });
       }
     })();
+    // =====================================================================
+    // 151. REPARACIÓN DE ESTILOS FORZADOS QUE ROMPEN EL DISEÑO EN CELULAR
+    // =====================================================================
+    (function initFixBrokenMobileInlineStyles() {
+      if (window.__pdFixBrokenMobileStylesInstalled) return;
+      window.__pdFixBrokenMobileStylesInstalled = true;
+
+      function cleanBrokenInlineStyles() {
+        const buttons = Array.from(document.querySelectorAll('button'));
+        buttons.forEach((btn) => {
+          if (btn.style.whiteSpace === 'nowrap') {
+            btn.style.whiteSpace = '';
+          }
+          if (window.innerWidth <= 640) {
+            btn.style.maxWidth = '100%';
+            btn.style.minHeight = '38px';
+          } else {
+            btn.style.minHeight = '';
+          }
+        });
+
+        const fields = Array.from(document.querySelectorAll('input, textarea, select'));
+        fields.forEach((el) => {
+          if (window.innerWidth > 768) {
+            el.style.fontSize = '';
+            el.style.minHeight = '';
+          } else {
+            el.style.minHeight = '40px';
+          }
+        });
+      }
+
+      window.addEventListener('resize', cleanBrokenInlineStyles);
+      setInterval(cleanBrokenInlineStyles, 1500);
+      setTimeout(cleanBrokenInlineStyles, 350);
+    })();
+
+    // =====================================================================
+    // 152. BARRA DE ACCIONES CLARAS Y ORDENADAS PARA TELÉFONO Y ESCRITORIO
+    // =====================================================================
+    (function initCleanActionToolbarLayout() {
+      if (window.__pdCleanActionToolbarInstalled) return;
+      window.__pdCleanActionToolbarInstalled = true;
+
+      function buildCleanToolbar() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form || document.getElementById('pdCleanActionToolbar')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'pdCleanActionToolbar';
+        bar.className = 'p-2.5 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+
+        bar.innerHTML = `
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <span class="text-xs font-semibold text-slate-200">Chat WhatsApp</span>
+            <span id="pdCleanActivePhonePill" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800/60">Sin número</span>
+          </div>
+          <div id="pdCleanToolbarSlots" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto"></div>
+        `;
+
+        form.insertBefore(bar, form.firstChild);
+
+        const slots = document.getElementById('pdCleanToolbarSlots');
+        const moveIds = ['pdSyncIncomingNowBtn', 'pdToggleCleanChatBtn', 'pdOpenWaMeMobileBtn'];
+        moveIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && slots && el.parentElement !== slots) {
+            el.classList.add('w-full', 'sm:w-auto', 'text-center');
+            slots.appendChild(el);
+          }
+        });
+
+        // Oculta la barra duplicada extra de móvil si ya está el toolbar limpio
+        const oldMobileBar = document.getElementById('pdMobileQuickBar');
+        if (oldMobileBar) oldMobileBar.style.display = 'none';
+      }
+
+      const _origRender152 = typeof renderClientJsonSection === 'function' ? renderClientJsonSection : null;
+      if (_origRender152) {
+        renderClientJsonSection = function() {
+          _origRender152();
+          setTimeout(buildCleanToolbar, 80);
+        };
+      }
+
+      setTimeout(buildCleanToolbar, 450);
+    })();
+
+    // =====================================================================
+    // 153. INDICADOR VISIBLE Y LEGIBLE DEL NÚMERO DESTINO ACTUAL
+    // =====================================================================
+    (function initActiveDestinationPhoneBadge() {
+      if (window.__pdActiveDestBadgeInstalled) return;
+      window.__pdActiveDestBadgeInstalled = true;
+
+      function refreshPhonePill() {
+        const pill = document.getElementById('pdCleanActivePhonePill');
+        if (!pill) return;
+
+        let digits = '';
+        if (typeof window.pdResolveAnyTargetPhoneNow === 'function') {
+          digits = String(window.pdResolveAnyTargetPhoneNow() || '').replace(/\D+/g, '');
+        }
+        if (!digits) {
+          const defInp = dom && dom.jsonDefaultPhoneInput
+            ? dom.jsonDefaultPhoneInput
+            : document.getElementById('pdJsonDefaultPhoneInput');
+          if (defInp) digits = String(defInp.value || '').replace(/\D+/g, '');
+        }
+
+        pill.textContent = digits ? `Destino: +${digits}` : 'Sin destino';
+      }
+
+      setInterval(refreshPhonePill, 1000);
+      setTimeout(refreshPhonePill, 500);
+    })();
+
+    // =====================================================================
+    // 154. EVITAR DESBORDAMIENTO HORIZONTAL EN PANTALLAS PEQUEÑAS
+    // =====================================================================
+    (function initPreventHorizontalOverflowMobile() {
+      if (window.__pdPreventHorizontalOverflowInstalled) return;
+      window.__pdPreventHorizontalOverflowInstalled = true;
+
+      function fixOverflow() {
+        document.documentElement.style.overflowX = 'hidden';
+        if (document.body) {
+          document.body.style.overflowX = 'hidden';
+          document.body.style.maxWidth = '100vw';
+        }
+        const form = dom && dom.jsonAppendMsgForm;
+        if (form) {
+          form.style.maxWidth = '100%';
+          form.style.overflowX = 'hidden';
+        }
+      }
+
+      window.addEventListener('resize', fixOverflow);
+      setInterval(fixOverflow, 2000);
+      fixOverflow();
+    })();
+
+    // =====================================================================
+    // 155. MENSAJES DE ESTADO CORTOS Y ENTENDIBLES PARA EL USUARIO
+    // =====================================================================
+    (function initFriendlyStatusSummaryFormatter() {
+      if (window.__pdFriendlyStatusFormatterInstalled) return;
+      window.__pdFriendlyStatusFormatterInstalled = true;
+
+      const _origDiag155 = typeof window.pdUpdateIncomingDiagnosticsBar === 'function'
+        ? window.pdUpdateIncomingDiagnosticsBar
+        : null;
+
+      window.pdUpdateIncomingDiagnosticsBar = function(info) {
+        if (_origDiag155) _origDiag155(info);
+        const bar = document.getElementById('pdIncomingDiagBar');
+        if (!bar || !info) return;
+
+        if (info.newlyStored > 0) {
+          bar.textContent = `Listo: llegaron ${info.newlyStored} respuesta(s) nuevas (${info.lastCheckedAt}).`;
+          bar.style.color = '#6ee7b7';
+        } else if (info.totalParsed > 0) {
+          bar.textContent = `Sin respuestas nuevas · Revisado a las ${info.lastCheckedAt}.`;
+          bar.style.color = '#93c5fd';
+        } else {
+          bar.textContent = `Sin respuestas aún · Revisado a las ${info.lastCheckedAt}.`;
+          bar.style.color = '#cbd5e1';
+        }
+      };
+    })();
+
+    // =====================================================================
+    // 156. RELLENADO AUTOMÁTICO DE NÚMERO VACÍO DESDE EL ÚLTIMO USADO
+    // =====================================================================
+    (function initAutoFillEmptyPhoneFromLastKnown() {
+      if (window.__pdAutoFillEmptyPhoneInstalled) return;
+      window.__pdAutoFillEmptyPhoneInstalled = true;
+
+      function ensurePhoneNotBlank() {
+        const defInp = dom && dom.jsonDefaultPhoneInput
+          ? dom.jsonDefaultPhoneInput
+          : document.getElementById('pdJsonDefaultPhoneInput');
+        if (!defInp) return;
+
+        const current = String(defInp.value || '').replace(/\D+/g, '');
+        if (current.length >= 7) return;
+
+        let fallback = '';
+        try {
+          fallback = String(localStorage.getItem('pulsedesk_wa_default_recipient_v1') || '').replace(/\D+/g, '');
+        } catch (_) {}
+
+        if (fallback.length >= 7) {
+          defInp.value = fallback;
+          defInp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+
+      setInterval(ensurePhoneNotBlank, 1500);
+    })();
+
+    // =====================================================================
+    // 157. LIMPIEZA DE ESPACIOS EN TOKEN AL PEGAR EN EL AGENTE DE TOKEN
+    // =====================================================================
+    (function initTrimTokenOnPasteHelper() {
+      if (window.__pdTrimTokenOnPasteInstalled) return;
+      window.__pdTrimTokenOnPasteInstalled = true;
+
+      document.addEventListener('paste', (e) => {
+        if (!e.target || e.target.id !== 'pdTokenAgentInput') return;
+        setTimeout(() => {
+          e.target.value = String(e.target.value || '').trim();
+        }, 10);
+      });
+    })();
+
+    // =====================================================================
+    // 158. ENVÍO RÁPIDO CON BOTÓN DE TEXTO CLARO EN EL FORMULARIO
+    // =====================================================================
+    (function initClearSendButtonLabelHelper() {
+      if (window.__pdClearSendButtonLabelInstalled) return;
+      window.__pdClearSendButtonLabelInstalled = true;
+
+      function clarifySendButtons() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form) return;
+        const btns = Array.from(form.querySelectorAll('button'));
+        btns.forEach((b) => {
+          const t = (b.textContent || '').trim();
+          if (t === 'Enviar WA') {
+            b.title = 'Enviar mensaje por WhatsApp al destino activo';
+          } else if (t === 'Grabar en JSON') {
+            b.title = 'Guardar mensaje en el historial de la conversación';
+          }
+        });
+      }
+
+      setTimeout(clarifySendButtons, 600);
+    })();
+
+    // =====================================================================
+    // 159. GUARDADO DE BORRADOR DEL MENSAJE AL CAMBIAR DE PESTAÑA EN MÓVIL
+    // =====================================================================
+    (function initDraftMessageAutosaveMobile() {
+      if (window.__pdDraftMessageAutosaveInstalled) return;
+      window.__pdDraftMessageAutosaveInstalled = true;
+
+      const DRAFT_KEY = 'pulsedesk_wa_msg_draft_v1';
+
+      function findMessageTextarea() {
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!form) return null;
+        return form.querySelector('textarea');
+      }
+
+      document.addEventListener('input', (e) => {
+        const ta = findMessageTextarea();
+        if (!ta || e.target !== ta) return;
+        try {
+          localStorage.setItem(DRAFT_KEY, String(ta.value || ''));
+        } catch (_) {}
+      });
+
+      function restoreDraftIfEmpty() {
+        const ta = findMessageTextarea();
+        if (!ta || String(ta.value || '').trim() !== '') return;
+        try {
+          const saved = localStorage.getItem(DRAFT_KEY) || '';
+          if (saved) ta.value = saved;
+        } catch (_) {}
+      }
+
+      setTimeout(restoreDraftIfEmpty, 700);
+    })();
+
+    // =====================================================================
+    // 160. ESTABILIZADOR FINAL DE INTERFAZ Y SINCRONIZACIÓN TRAS CAMBIOS
+    // =====================================================================
+    (function initFinalUiStabilityController() {
+      if (window.__pdFinalUiStabilityControllerInstalled) return;
+      window.__pdFinalUiStabilityControllerInstalled = true;
+
+      window.pdStabilizePulseDeskUi = function() {
+        const cleanBtn = document.getElementById('pdToggleCleanChatBtn');
+        const tokenBox = document.getElementById('pdTokenAgentBox');
+        const diagBar = document.getElementById('pdIncomingDiagBar');
+        const toolsOpen = Boolean(cleanBtn && cleanBtn.textContent && cleanBtn.textContent.includes('Ocultar herramientas'));
+
+        if (tokenBox) tokenBox.style.display = toolsOpen ? '' : 'none';
+        if (diagBar) diagBar.style.display = toolsOpen ? '' : 'none';
+      };
+
+      setInterval(() => {
+        if (typeof window.pdStabilizePulseDeskUi === 'function') {
+          window.pdStabilizePulseDeskUi();
+        }
+      }, 1000);
+    })();
     init();
     
   </script>
