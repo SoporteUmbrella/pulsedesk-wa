@@ -13045,6 +13045,234 @@
       window.addEventListener('resize', runAll171);
       setInterval(runAll171, 1500);
     })();
+    // =====================================================================
+    // 172. FRENO DE SEGURIDAD CONTRA BUCLES Y CARGA EXCESIVA DEL HILO PRINCIPAL
+    // =====================================================================
+    (function initMainThreadFreezeGuard() {
+      if (window.__pdMainThreadFreezeGuard172Installed) return;
+      window.__pdMainThreadFreezeGuard172Installed = true;
+
+      window.__pdUiFreezeMode = false;
+      let lastTick = Date.now();
+      let stallCount = 0;
+
+      setInterval(() => {
+        const now = Date.now();
+        const drift = now - lastTick - 1000;
+        lastTick = now;
+
+        if (drift > 1800) {
+          stallCount++;
+          if (stallCount >= 2) {
+            window.__pdUiFreezeMode = true;
+          }
+        } else {
+          stallCount = 0;
+          if (drift < 400) {
+            window.__pdUiFreezeMode = false;
+          }
+        }
+      }, 1000);
+    })();
+
+    // =====================================================================
+    // 173. DESACTIVACIÓN DE MUTATIONOBSERVERS PESADOS QUE RE-DISPARAN EN CADENA
+    // =====================================================================
+    (function initDisconnectHeavyObserversSafely() {
+      if (window.__pdDisconnectHeavyObservers173Installed) return;
+      window.__pdDisconnectHeavyObservers173Installed = true;
+
+      const origObserve = MutationObserver.prototype.observe;
+      let activeObservers = 0;
+      const MAX_OBSERVERS = 2;
+
+      MutationObserver.prototype.observe = function(target, options) {
+        if (activeObservers >= MAX_OBSERVERS) {
+          return;
+        }
+        activeObservers++;
+        const safeOpts = Object.assign({}, options || {}, {
+          attributes: false,
+          characterData: false
+        });
+        return origObserve.call(this, target, safeOpts);
+      };
+    })();
+
+    // =====================================================================
+    // 174. LIMITADOR GLOBAL DE INTERVALOS LENTOS PARA NO CONGELAR LA UI
+    // =====================================================================
+    (function initSafeIntervalThrottleWrapper() {
+      if (window.__pdSafeIntervalThrottle174Installed) return;
+      window.__pdSafeIntervalThrottle174Installed = true;
+
+      const origSetInterval = window.setInterval.bind(window);
+      window.setInterval = function(handler, delay, ...args) {
+        const safeDelay = Math.max(Number(delay) || 1000, 3500);
+        return origSetInterval(function() {
+          if (window.__pdUiFreezeMode) return;
+          if (typeof handler === 'function') {
+            try { handler(...args); } catch (_) {}
+          }
+        }, safeDelay);
+      };
+    })();
+
+    // =====================================================================
+    // 175. DESBLOQUEO DE INTERACCIÓN, CLICS Y SELECCIÓN DE TEXTO EN PANTALLA
+    // =====================================================================
+    (function initEnsurePointerEventsAndClicksUnlocked() {
+      if (window.__pdUnlockClicks175Installed) return;
+      window.__pdUnlockClicks175Installed = true;
+
+      function unlockInteraction() {
+        if (document.body) {
+          document.body.style.pointerEvents = 'auto';
+          document.body.style.userSelect = 'auto';
+        }
+        if (document.documentElement) {
+          document.documentElement.style.pointerEvents = 'auto';
+        }
+      }
+
+      unlockInteraction();
+      window.addEventListener('DOMContentLoaded', unlockInteraction);
+      window.addEventListener('load', unlockInteraction);
+    })();
+
+    // =====================================================================
+    // 176. REPARACIÓN DE SCROLL TÁCTIL Y DE RATÓN SI ALGÚN CONTENEDOR SE TRABA
+    // =====================================================================
+    (function initRestoreSmoothScrollEverywhere() {
+      if (window.__pdRestoreScroll176Installed) return;
+      window.__pdRestoreScroll176Installed = true;
+
+      function fixScrollLocks() {
+        const html = document.documentElement;
+        const body = document.body;
+        if (html && getComputedStyle(html).overflowY === 'hidden') {
+          html.style.overflowY = 'auto';
+        }
+        if (body && getComputedStyle(body).overflowY === 'hidden') {
+          body.style.overflowY = 'auto';
+        }
+      }
+
+      setTimeout(fixScrollLocks, 300);
+      window.addEventListener('load', fixScrollLocks);
+    })();
+
+    // =====================================================================
+    // 177. PROTECCIÓN DE BOTONES Y FORMULARIOS PARA QUE SIEMPRE RESPONDAN AL TOQUE
+    // =====================================================================
+    (function initEnsureFormsAndButtonsResponsive() {
+      if (window.__pdFormsResponsive177Installed) return;
+      window.__pdFormsResponsive177Installed = true;
+
+      document.addEventListener('click', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('button, a, input, textarea, select') : null;
+        if (!target) return;
+        if (target.disabled && target.dataset.pdLocked !== '1') {
+          target.disabled = false;
+        }
+      }, true);
+    })();
+
+    // =====================================================================
+    // 178. EJECUCIÓN DIFERIDA (IDLE) DE TAREAS NO CRÍTICAS TRAS ABRIR LA APP
+    // =====================================================================
+    (function initDeferNonCriticalUiWorkToIdle() {
+      if (window.__pdDeferToIdle178Installed) return;
+      window.__pdDeferToIdle178Installed = true;
+
+      window.pdRunWhenIdle = function(fn, timeoutMs) {
+        if (typeof fn !== 'function') return;
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => {
+            if (!window.__pdUiFreezeMode) {
+              try { fn(); } catch (_) {}
+            }
+          }, { timeout: timeoutMs || 1500 });
+        } else {
+          setTimeout(() => {
+            if (!window.__pdUiFreezeMode) {
+              try { fn(); } catch (_) {}
+            }
+          }, Math.min(timeoutMs || 400, 800));
+        }
+      };
+    })();
+
+    // =====================================================================
+    // 179. BOTÓN DE EMERGENCIA "DESTRABAR VISTA" POR SI SE QUEDA CONGELADA
+    // =====================================================================
+    (function initEmergencyUnfreezeButton() {
+      if (window.__pdEmergencyUnfreeze179Installed) return;
+      window.__pdEmergencyUnfreeze179Installed = true;
+
+      function mountUnfreezeHelper() {
+        if (document.getElementById('pdEmergencyUnfreezeBtn')) return;
+        const btn = document.createElement('button');
+        btn.id = 'pdEmergencyUnfreezeBtn';
+        btn.type = 'button';
+        btn.textContent = 'Destrabar vista';
+        btn.style.cssText = [
+          'position:fixed',
+          'right:12px',
+          'bottom:12px',
+          'z-index:9999',
+          'padding:8px 12px',
+          'border-radius:10px',
+          'font-size:12px',
+          'font-weight:600',
+          'background:#0f172a',
+          'color:#6ee7b7',
+          'border:1px solid #334155',
+          'cursor:pointer'
+        ].join(';');
+
+        btn.addEventListener('click', () => {
+          window.__pdUiFreezeMode = false;
+          document.querySelectorAll('*').forEach((el) => {
+            if (el.style && el.style.pointerEvents === 'none') {
+              el.style.pointerEvents = 'auto';
+            }
+          });
+          if (document.body) document.body.style.overflow = 'auto';
+          if (document.documentElement) document.documentElement.style.overflow = 'auto';
+          if (typeof showToast === 'function') {
+            showToast('Vista destrabada y lista para usar.', 'success');
+          }
+        });
+
+        if (document.body) document.body.appendChild(btn);
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(mountUnfreezeHelper, 300);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(mountUnfreezeHelper, 300));
+      }
+    })();
+
+    // =====================================================================
+    // 180. ARRANQUE LIMPIO Y SEGURO SIN BLOQUEAR INIT()
+    // =====================================================================
+    (function initSafeStartupCompletion180() {
+      if (window.__pdSafeStartup180Installed) return;
+      window.__pdSafeStartup180Installed = true;
+
+      window.addEventListener('load', () => {
+        window.__pdUiFreezeMode = false;
+        if (typeof window.pdRunWhenIdle === 'function') {
+          window.pdRunWhenIdle(() => {
+            if (typeof window.pdRefreshTokenAgentWidget === 'function') {
+              window.pdRefreshTokenAgentWidget();
+            }
+          }, 1200);
+        }
+      });
+    })();
     init();
     
   </script>
