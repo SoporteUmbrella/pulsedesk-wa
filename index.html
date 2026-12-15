@@ -13352,6 +13352,105 @@
 
       setTimeout(polishBubblesAndSidebar, 260);
     })();
+    // =====================================================================
+    // 225. BURBUJAS COMPACTAS EN CHAT + LLENADO COMPLETO DEL PANEL DE CHATS
+    // =====================================================================
+    (function initCompactChatAndFullHeightSidebar225() {
+      if (window.__pdCompactChatAndFullSidebar225Installed) return;
+      window.__pdCompactChatAndFullSidebar225Installed = true;
+
+      const STYLE_ID = 'pd-compact-chat-full-sidebar-v225';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          /* Burbujas más compactas y limpias para no ocupar tanto espacio */
+          #jsonChatWindow {
+            padding: 12px 14px !important;
+            gap: 7px !important;
+            max-height: 490px !important;
+          }
+
+          #jsonChatWindow .pd-wa-msg-row-agent,
+          #jsonChatWindow .pd-wa-msg-row-client {
+            max-width: 72% !important;
+            margin-top: 2px !important;
+          }
+
+          #jsonChatWindow .pd-wa-bubble-agent,
+          #jsonChatWindow .pd-wa-bubble-client {
+            padding: 7px 11px !important;
+            border-radius: 13px !important;
+          }
+
+          #jsonChatWindow .pd-wa-bubble-agent {
+            border-bottom-right-radius: 4px !important;
+          }
+
+          #jsonChatWindow .pd-wa-bubble-client {
+            border-bottom-left-radius: 4px !important;
+          }
+
+          #jsonChatWindow .pd-wa-bubble-agent p,
+          #jsonChatWindow .pd-wa-bubble-client p {
+            font-size: 12.5px !important;
+            line-height: 1.38 !important;
+            margin-top: 2px !important;
+          }
+
+          /* Compacta un poco el bloque inferior de destino/plantillas para dar más aire al chat */
+          #pdJsonNewConvAndDefaultBar {
+            padding: 9px 11px !important;
+            gap: 6px !important;
+          }
+
+          /* Rellena el espacio vacío inferior del panel derecho de chats guardados */
+          @media (min-width: 1024px) {
+            aside:has(#clientJsonFilesList) {
+              display: flex !important;
+              flex-direction: column !important;
+              height: 100% !important;
+              min-height: 760px !important;
+            }
+
+            #clientJsonFilesList {
+              flex: 1 1 auto !important;
+              max-height: none !important;
+              min-height: 680px !important;
+              height: 100% !important;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function syncSidebarFillHeight() {
+        const list = document.getElementById('clientJsonFilesList');
+        const mainCol = document.getElementById('jsonChatWindow')?.closest('.lg\\:col-span-8');
+        if (!list) return;
+
+        const aside = list.closest('aside');
+        if (aside && window.innerWidth >= 1024) {
+          const targetH = mainCol && mainCol.offsetHeight > 500
+            ? Math.max(mainCol.offsetHeight, 720)
+            : 760;
+          aside.style.minHeight = `${targetH}px`;
+          list.style.maxHeight = `${Math.max(targetH - 72, 620)}px`;
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender225Wrapped) {
+        window.__pdRender225Wrapped = true;
+        const _orig225 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig225();
+          setTimeout(syncSidebarFillHeight, 60);
+        };
+      }
+
+      window.addEventListener('resize', syncSidebarFillHeight);
+      setTimeout(syncSidebarFillHeight, 300);
+    })();
     init();
     
   </script>
