@@ -13451,6 +13451,85 @@
       window.addEventListener('resize', syncSidebarFillHeight);
       setTimeout(syncSidebarFillHeight, 300);
     })();
+    // =====================================================================
+    // 226. LIMITAR PANEL DE CHATS AL ALTO DEL BLOQUE JSON + SCROLL CON RUEDA
+    // =====================================================================
+    (function initMatchSidebarHeightToJsonViewer226() {
+      if (window.__pdMatchSidebarToJson226Installed) return;
+      window.__pdMatchSidebarToJson226Installed = true;
+
+      const STYLE_ID = 'pd-match-sidebar-to-json-v226';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          @media (min-width: 1024px) {
+            aside:has(#clientJsonFilesList) {
+              height: auto !important;
+              min-height: 0 !important;
+              display: flex !important;
+              flex-direction: column !important;
+              overflow: hidden !important;
+            }
+            #clientJsonFilesList {
+              flex: 1 1 auto !important;
+              min-height: 0 !important;
+              height: auto !important;
+              overflow-y: auto !important;
+              overscroll-behavior: contain !important;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function syncSidebarToLeftColumnBottom() {
+        const list = document.getElementById('clientJsonFilesList');
+        const jsonViewer = document.getElementById('jsonViewerCode');
+        const leftViewerCard = jsonViewer ? jsonViewer.closest('.rounded-2xl') : null;
+        const leftCol = document.getElementById('jsonChatWindow')?.closest('.lg\\:col-span-8');
+        if (!list) return;
+
+        const aside = list.closest('aside');
+        if (!aside) return;
+
+        if (window.innerWidth < 1024) {
+          aside.style.height = '';
+          aside.style.maxHeight = '';
+          list.style.maxHeight = '420px';
+          return;
+        }
+
+        const headerEl = aside.firstElementChild;
+        const headerH = headerEl ? headerEl.getBoundingClientRect().height : 44;
+        const asideRect = aside.getBoundingClientRect();
+        const leftBottom = leftViewerCard
+          ? leftViewerCard.getBoundingClientRect().bottom
+          : (leftCol ? leftCol.getBoundingClientRect().bottom : 0);
+
+        if (leftBottom > asideRect.top + 200) {
+          const totalAsideH = Math.max(360, Math.round(leftBottom - asideRect.top));
+          aside.style.height = `${totalAsideH}px`;
+          aside.style.maxHeight = `${totalAsideH}px`;
+          const innerListH = Math.max(240, totalAsideH - Math.round(headerH) - 42);
+          list.style.maxHeight = `${innerListH}px`;
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender226Wrapped) {
+        window.__pdRender226Wrapped = true;
+        const _orig226 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig226();
+          setTimeout(syncSidebarToLeftColumnBottom, 70);
+          setTimeout(syncSidebarToLeftColumnBottom, 240);
+        };
+      }
+
+      window.addEventListener('resize', syncSidebarToLeftColumnBottom);
+      setTimeout(syncSidebarToLeftColumnBottom, 300);
+      setTimeout(syncSidebarToLeftColumnBottom, 800);
+    })();
     init();
     
   </script>
