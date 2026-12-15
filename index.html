@@ -14035,6 +14035,62 @@
         }, 400);
       });
     })();
+    // =====================================================================
+    // 235. RESPALDO DE ENVÍO DE AUDIO SI /API/WA-BRIDGE NO ACEPTA MULTIMEDIA
+    // =====================================================================
+    (function initAudioBridgeFallbackAndStatus235() {
+      if (window.__pdAudioBridgeFallback235Installed) return;
+      window.__pdAudioBridgeFallback235Installed = true;
+
+      if (typeof window.pdDispatchVoiceNoteOutbound === 'function' && !window.__pdVoiceDispatch235Wrapped) {
+        window.__pdVoiceDispatch235Wrapped = true;
+        const _origVoiceDispatch235 = window.pdDispatchVoiceNoteOutbound;
+
+        window.pdDispatchVoiceNoteOutbound = async function(card, voicePayload) {
+          const phone =
+            (typeof window.pdResolveAnyTargetPhoneNow === 'function' && window.pdResolveAnyTargetPhoneNow()) ||
+            String((card && (card.waPhone || card.phone || card.client)) || '').replace(/\D+/g, '').trim();
+
+          const res = await _origVoiceDispatch235(card, voicePayload);
+          if (res && res.ok) {
+            if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+              window.pdUpdateJsonDeliveryStatus(`Nota de voz enviada a +${phone}`, true);
+            }
+            return res;
+          }
+
+          // Si el backend no soporta audio directo, envía al menos el aviso de nota de voz por el puente de texto
+          const fallbackText = voicePayload && voicePayload.caption
+            ? `[Nota de voz ${voicePayload.durationSec || 1}s] ${voicePayload.caption}`
+            : `[Nota de voz de ${voicePayload.durationSec || 1}s enviada desde PulseDesk]`;
+
+          if (phone && phone.length >= 7 && typeof pdBridgeSendWhatsApp === 'function') {
+            const textFallbackRes = await pdBridgeSendWhatsApp(phone, fallbackText);
+            if (textFallbackRes && textFallbackRes.ok) {
+              if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+                window.pdUpdateJsonDeliveryStatus(
+                  `Tu backend no envió el archivo de audio; se envió aviso por texto a +${phone}`,
+                  false
+                );
+              }
+              return {
+                ok: true,
+                fallbackTextSent: true,
+                error: res && res.error ? res.error : 'Audio no soportado por /api/wa-bridge'
+              };
+            }
+          }
+
+          if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+            window.pdUpdateJsonDeliveryStatus(
+              `No llegó el audio a +${phone || 'destino'}: revisa /api/wa-bridge en Vercel`,
+              false
+            );
+          }
+          return res;
+        };
+      }
+    })();
     init();
     
   </script>
