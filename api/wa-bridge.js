@@ -53,6 +53,87 @@ export function recordIncomingWhatsAppPayload(body) {
   return added;
 }
 
+async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataUrl, mimeType }) {
+  const rawStr = String(audioDataUrl || "").trim();
+  const match = rawStr.match(/^data:([^;]+);base64,(.+)$/);
+  const resolvedMime = (match && match[1]) || String(mimeType || "audio/ogg").split(";")[0].trim() || "audio/ogg";
+  const base64Data = match ? match[2] : rawStr;
+
+  const audioBuffer = Buffer.from(base64Data, "base64");
+  const ext = resolvedMime.includes("mp4")
+    ? "m4a"
+    : resolvedMime.includes("mpeg") || resolvedMime.includes("mp3")
+      ? "mp3"
+      : resolvedMime.includes("aac")
+        ? "aac"
+        : "ogg";
+
+  const formData = new FormData();
+  formData.append("messaging_product", "whatsapp");
+  formData.append(
+    "file",
+    new Blob([audioBuffer], { type: resolvedMime }),
+    `nota_de_voz.${ext}`
+  );
+
+  const uploadResp = await fetch(
+    `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/media`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: formData
+    }
+  );
+
+  const uploadData = await uploadResp.json().catch(() => ({}));
+  if (!uploadResp.ok || !uploadData.id) {
+    return {
+      ok: false,
+      status: uploadResp.status,
+      error:
+        (uploadData.error && uploadData.error.message) ||
+        "Error al subir el audio a WhatsApp Media",
+      details: uploadData
+    };
+  }
+
+  const sendResp = await fetch(
+    `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: cleanTo,
+        type: "audio",
+        audio: {
+          id: uploadData.id
+        }
+      })
+    }
+  );
+
+  const sendData = await sendResp.json().catch(() => ({}));
+  if (!sendResp.ok) {
+    return {
+      ok: false,
+      status: sendResp.status,
+      error:
+        (sendData.error && sendData.error.message) ||
+        "Error al enviar el audio por WhatsApp",
+      details: sendData
+    };
+  }
+
+  return { ok: true, status: 200, data: sendData };
+}
+
 export default async function handler(req, res) {
   if (req.method === "GET") {
     const since = Number((req.query && req.query.since) || 0);
@@ -77,8 +158,36 @@ export default async function handler(req, res) {
     }
 
     try {
-      const { to, text } = req.body || {};
+      const { to, text, type, audioDataUrl, mimeType } = req.body || {};
       const cleanTo = String(to || "").replace(/\D/g, "");
+
+      if (type === "audio" || audioDataUrl) {
+        if (!cleanTo || !audioDataUrl) {
+          return res.status(400).json({
+            ok: false,
+            error: "Falta el número destino (to) o el audio (audioDataUrl)"
+          });
+        }
+
+        const audioResult = await sendWhatsAppAudioNote({
+          token,
+          phoneNumberId,
+          cleanTo,
+          audioDataUrl,
+          mimeType
+        });
+
+        if (!audioResult.ok) {
+          return res.status(audioResult.status || 500).json({
+            ok: false,
+            error: audioResult.error,
+            details: audioResult.details
+          });
+        }
+
+        return res.status(200).json({ ok: true, data: audioResult.data });
+      }
+
       const cleanText = String(text || "").trim();
 
       if (!cleanTo || !cleanText) {
