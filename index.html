@@ -12208,6 +12208,30 @@
       setTimeout(hideSecondDuplicateThread, 350);
       setTimeout(hideSecondDuplicateThread, 1100);
     })();
+    // =====================================================================
+    // 194. OCULTAR Y ELIMINAR EL BOTÓN FLOTANTE "DESTRABAR VISTA"
+    // =====================================================================
+    (function initHideEmergencyUnfreezeButton194() {
+      if (window.__pdHideEmergencyUnfreeze194Installed) return;
+      window.__pdHideEmergencyUnfreeze194Installed = true;
+
+      function removeUnfreezeButton() {
+        const btn = document.getElementById('pdEmergencyUnfreezeBtn');
+        if (btn) {
+          btn.remove();
+        }
+        document.querySelectorAll('button').forEach((el) => {
+          if (el && (el.textContent || '').trim() === 'Destrabar vista') {
+            el.style.setProperty('display', 'none', 'important');
+            el.remove();
+          }
+        });
+      }
+
+      removeUnfreezeButton();
+      setTimeout(removeUnfreezeButton, 350);
+      setTimeout(removeUnfreezeButton, 1000);
+    })();
     init();
     
   </script>
