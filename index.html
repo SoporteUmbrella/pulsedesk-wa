@@ -14091,6 +14091,49 @@
         };
       }
     })();
+    // =====================================================================
+    // 236. MOSTRAR ERROR REAL DE /API/WA-BRIDGE AL ENVIAR AUDIO Y FORMATO COMPATIBLE
+    // =====================================================================
+    (function initAudioErrorVisibilityAndFormat236() {
+      if (window.__pdAudioErrorVis236Installed) return;
+      window.__pdAudioErrorVis236Installed = true;
+
+      // Prioriza formatos compatibles con WhatsApp Cloud API al iniciar grabación
+      const _origToggleVoice236 = typeof window.pdToggleVoiceRecording === 'function'
+        ? window.pdToggleVoiceRecording
+        : null;
+
+      if (_origToggleVoice236 && !window.__pdVoiceFormatHook236) {
+        window.__pdVoiceFormatHook236 = true;
+        const _origIsType = typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function'
+          ? MediaRecorder.isTypeSupported.bind(MediaRecorder)
+          : null;
+
+        if (_origIsType) {
+          MediaRecorder.isTypeSupported = function(mimeType) {
+            const m = String(mimeType || '').toLowerCase();
+            if (m.includes('webm')) return false;
+            return _origIsType(mimeType);
+          };
+        }
+      }
+
+      // Muestra el error real si el envío directo de audio no fue aceptado
+      if (typeof window.pdDispatchVoiceNoteOutbound === 'function' && !window.__pdVoiceDispatch236Wrapped) {
+        window.__pdVoiceDispatch236Wrapped = true;
+        const _origDispatch236 = window.pdDispatchVoiceNoteOutbound;
+
+        window.pdDispatchVoiceNoteOutbound = async function(card, voicePayload) {
+          const res = await _origDispatch236(card, voicePayload);
+          if (res && res.fallbackTextSent && res.error) {
+            if (typeof showToast === 'function') {
+              showToast(`Audio rechazado por bridge/Meta: ${res.error}`, 'warn');
+            }
+          }
+          return res;
+        };
+      }
+    })();
     init();
     
   </script>
