@@ -13530,6 +13530,511 @@
       setTimeout(syncSidebarToLeftColumnBottom, 300);
       setTimeout(syncSidebarToLeftColumnBottom, 800);
     })();
+    // =====================================================================
+    // 227. ESTILOS Y CONTROLES VISUALES PARA NOTAS DE VOZ EN EL CHAT .JSON
+    // =====================================================================
+    (function initVoiceNoteUiControls227() {
+      if (window.__pdVoiceNoteUi227Installed) return;
+      window.__pdVoiceNoteUi227Installed = true;
+
+      const STYLE_ID = 'pd-voice-note-ui-v227';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          #pdVoiceNoteComposerBar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 8px 11px;
+            border-radius: 12px;
+            background: rgba(15, 23, 21, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            font-size: 11.5px;
+          }
+          .pd-voice-rec-pulse {
+            animation: pdVoicePulse 1s infinite;
+          }
+          @keyframes pdVoicePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+          }
+          .pd-voice-audio-player {
+            width: 100%;
+            max-width: 280px;
+            height: 32px;
+            margin-top: 6px;
+            border-radius: 8px;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function mountVoiceComposerBar() {
+        const form = dom && dom.jsonAppendMsgForm ? dom.jsonAppendMsgForm : document.getElementById('jsonAppendMsgForm');
+        const msgInput = dom && dom.jsonMsgInput ? dom.jsonMsgInput : document.getElementById('jsonMsgInput');
+        if (!form || !msgInput || document.getElementById('pdVoiceNoteComposerBar')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'pdVoiceNoteComposerBar';
+        bar.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="pdVoiceRecordToggleBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/70 hover:bg-emerald-700 text-emerald-100 border border-emerald-600/50 transition">
+              Grabar nota de voz
+            </button>
+            <span id="pdVoiceTimerBadge" class="font-mono text-[11px] text-slate-400">00:00</span>
+            <span id="pdVoiceStatusLabel" class="text-[11px] text-slate-400">Listo para grabar audio</span>
+          </div>
+          <div id="pdVoiceDraftActions" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
+            <audio id="pdVoicePreviewAudio" controls preload="metadata" style="height:28px;max-width:190px;"></audio>
+            <button id="pdVoiceSendBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              Enviar audio
+            </button>
+            <button id="pdVoiceDiscardBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian-900 hover:bg-rose-950/60 text-rose-300 border border-rose-900/50 transition">
+              Descartar
+            </button>
+          </div>
+        `;
+
+        const rowContainer = msgInput.closest('.flex.items-end') || msgInput.parentElement;
+        if (rowContainer && rowContainer.parentElement) {
+          rowContainer.parentElement.insertBefore(bar, rowContainer);
+        } else {
+          form.insertBefore(bar, form.firstChild);
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender227Wrapped) {
+        window.__pdRender227Wrapped = true;
+        const _orig227 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig227();
+          setTimeout(mountVoiceComposerBar, 50);
+        };
+      }
+
+      setTimeout(mountVoiceComposerBar, 260);
+    })();
+
+    // =====================================================================
+    // 228. MOTOR DE GRABACIÓN DE AUDIO CON MEDIARECORDER Y CRONÓMETRO
+    // =====================================================================
+    (function initVoiceMediaRecorderEngine228() {
+      if (window.__pdVoiceRecorderEngine228Installed) return;
+      window.__pdVoiceRecorderEngine228Installed = true;
+
+      window.PD_VOICE_STATE = {
+        mediaRecorder: null,
+        chunks: [],
+        recording: false,
+        seconds: 0,
+        timerId: null,
+        stream: null,
+        draftDataUrl: '',
+        draftMimeType: 'audio/webm',
+        draftDurationSec: 0
+      };
+
+      function formatSec(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function updateVoiceUiState() {
+        const st = window.PD_VOICE_STATE;
+        const recBtn = document.getElementById('pdVoiceRecordToggleBtn');
+        const timerEl = document.getElementById('pdVoiceTimerBadge');
+        const statusEl = document.getElementById('pdVoiceStatusLabel');
+        const draftBox = document.getElementById('pdVoiceDraftActions');
+        const audioEl = document.getElementById('pdVoicePreviewAudio');
+
+        if (timerEl) {
+          timerEl.textContent = formatSec(st.recording ? st.seconds : st.draftDurationSec);
+        }
+
+        if (recBtn) {
+          if (st.recording) {
+            recBtn.textContent = 'Detener grabación';
+            recBtn.className = 'pd-voice-rec-pulse px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white border border-rose-500 transition';
+          } else {
+            recBtn.textContent = 'Grabar nota de voz';
+            recBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800/70 hover:bg-emerald-700 text-emerald-100 border border-emerald-600/50 transition';
+          }
+        }
+
+        if (statusEl) {
+          if (st.recording) {
+            statusEl.textContent = 'Grabando audio desde micrófono...';
+            statusEl.style.color = '#fca5a5';
+          } else if (st.draftDataUrl) {
+            statusEl.textContent = `Nota de voz lista (${formatSec(st.draftDurationSec)})`;
+            statusEl.style.color = '#6ee7b7';
+          } else {
+            statusEl.textContent = 'Listo para grabar audio';
+            statusEl.style.color = '#94a3b8';
+          }
+        }
+
+        if (draftBox) {
+          draftBox.style.display = !st.recording && st.draftDataUrl ? 'flex' : 'none';
+        }
+        if (audioEl && st.draftDataUrl && audioEl.src !== st.draftDataUrl) {
+          audioEl.src = st.draftDataUrl;
+        }
+      }
+
+      window.pdDiscardVoiceDraft = function() {
+        const st = window.PD_VOICE_STATE;
+        st.draftDataUrl = '';
+        st.draftDurationSec = 0;
+        st.chunks = [];
+        const audioEl = document.getElementById('pdVoicePreviewAudio');
+        if (audioEl) {
+          audioEl.pause();
+          audioEl.removeAttribute('src');
+        }
+        updateVoiceUiState();
+      };
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      window.pdToggleVoiceRecording = async function() {
+        const st = window.PD_VOICE_STATE;
+
+        if (st.recording && st.mediaRecorder) {
+          try { st.mediaRecorder.stop(); } catch (_) {}
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          if (typeof showToast === 'function') {
+            showToast('Tu navegador no soporta grabación de audio con micrófono.', 'warn');
+          }
+          return;
+        }
+
+        try {
+          window.pdDiscardVoiceDraft();
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          st.stream = stream;
+
+          const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+          const chosenMime = preferredTypes.find((t) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t)) || '';
+          const recorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+
+          st.mediaRecorder = recorder;
+          st.chunks = [];
+          st.seconds = 0;
+          st.recording = true;
+          st.draftMimeType = recorder.mimeType || chosenMime || 'audio/webm';
+
+          recorder.ondataavailable = (ev) => {
+            if (ev && ev.data && ev.data.size > 0) {
+              st.chunks.push(ev.data);
+            }
+          };
+
+          recorder.onstop = async () => {
+            clearInterval(st.timerId);
+            st.timerId = null;
+            st.recording = false;
+            st.draftDurationSec = Math.max(1, st.seconds);
+
+            if (st.stream) {
+              st.stream.getTracks().forEach((tr) => {
+                try { tr.stop(); } catch (_) {}
+              });
+              st.stream = null;
+            }
+
+            const blob = new Blob(st.chunks, { type: st.draftMimeType });
+            if (blob.size > 0) {
+              st.draftDataUrl = await blobToDataUrl(blob);
+            }
+            updateVoiceUiState();
+          };
+
+          recorder.start(250);
+          st.timerId = setInterval(() => {
+            st.seconds += 1;
+            updateVoiceUiState();
+          }, 1000);
+          updateVoiceUiState();
+        } catch (err) {
+          st.recording = false;
+          clearInterval(st.timerId);
+          if (typeof showToast === 'function') {
+            showToast('Permiso de micrófono denegado o no disponible.', 'warn');
+          }
+          updateVoiceUiState();
+        }
+      };
+
+      document.addEventListener('click', (e) => {
+        if (!e.target) return;
+        if (e.target.closest('#pdVoiceRecordToggleBtn')) {
+          e.preventDefault();
+          window.pdToggleVoiceRecording();
+        } else if (e.target.closest('#pdVoiceDiscardBtn')) {
+          e.preventDefault();
+          window.pdDiscardVoiceDraft();
+        }
+      });
+    })();
+
+    // =====================================================================
+    // 229. ADJUNTAR NOTA DE VOZ AL HISTORIAL DE LA TARJETA Y AL JSON
+    // =====================================================================
+    (function initAttachVoiceNoteToCardAndJson229() {
+      if (window.__pdAttachVoiceToCard229Installed) return;
+      window.__pdAttachVoiceToCard229Installed = true;
+
+      window.pdAppendVoiceNoteToActiveCard = function(dataUrl, mimeType, durationSec, captionText) {
+        if (!dataUrl || typeof state === 'undefined' || !Array.isArray(state.cards)) return null;
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : state.cards[0];
+        if (!card) return null;
+
+        const agencyData = typeof resolveAgencyForCard === 'function'
+          ? resolveAgencyForCard(card)
+          : { nombre: card.agencia_viajes || 'Acrux' };
+
+        const senderName =
+          (dom && dom.jsonAuthorName && String(dom.jsonAuthorName.value || '').trim()) ||
+          state.activeAgent ||
+          'Agente de soporte';
+
+        const cleanCaption = sanitizePlainText(captionText || '', 1500).trim();
+        const durLabel = `${Math.max(1, Number(durationSec) || 1)}s`;
+        const displayMsg = cleanCaption
+          ? `Nota de voz (${durLabel}): ${cleanCaption}`
+          : `Nota de voz (${durLabel})`;
+
+        if (!Array.isArray(card.messages)) card.messages = [];
+        const msgObj = {
+          id: `m-voice-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          senderType: 'agent',
+          senderName,
+          agencia_viajes: agencyData.nombre,
+          text: displayMsg,
+          channel: 'WhatsApp Nota de Voz',
+          timestamp: new Date().toISOString(),
+          voiceNote: {
+            audioDataUrl: dataUrl,
+            mimeType: mimeType || 'audio/webm',
+            durationSec: Math.max(1, Number(durationSec) || 1),
+            caption: cleanCaption
+          }
+        };
+
+        card.messages.push(msgObj);
+        state.activeJsonCardId = card.id;
+        if (typeof saveCardsToStorage === 'function') saveCardsToStorage();
+        if (typeof renderAll === 'function') renderAll();
+        return { card, message: msgObj };
+      };
+    })();
+
+    // =====================================================================
+    // 230. ENVÍO DE NOTA DE VOZ HACIA /API/WA-BRIDGE O PUENTE CONFIGURADO
+    // =====================================================================
+    (function initSendVoiceNoteOverBridge230() {
+      if (window.__pdSendVoiceOverBridge230Installed) return;
+      window.__pdSendVoiceOverBridge230Installed = true;
+
+      window.pdDispatchVoiceNoteOutbound = async function(card, voicePayload) {
+        const phone =
+          (typeof window.pdResolveAnyTargetPhoneNow === 'function' && window.pdResolveAnyTargetPhoneNow()) ||
+          String((card && (card.waPhone || card.phone || card.client)) || '').replace(/\D+/g, '').trim();
+
+        if (!phone || phone.length < 7) {
+          return { ok: false, error: 'Sin número destino válido' };
+        }
+
+        try {
+          const res = await fetch('/api/wa-bridge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'audio',
+              to: phone,
+              phone,
+              text: voicePayload.caption || `Nota de voz (${voicePayload.durationSec}s)`,
+              audioDataUrl: voicePayload.audioDataUrl,
+              mimeType: voicePayload.mimeType,
+              durationSec: voicePayload.durationSec
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          return { ok: res.ok && data.ok !== false, data, error: data.error };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : 'Error de red' };
+        }
+      };
+
+      document.addEventListener('click', async (e) => {
+        if (!e.target || !e.target.closest('#pdVoiceSendBtn')) return;
+        e.preventDefault();
+
+        const st = window.PD_VOICE_STATE;
+        if (!st || !st.draftDataUrl) {
+          if (typeof showToast === 'function') showToast('Graba una nota de voz primero.', 'warn');
+          return;
+        }
+
+        const caption = dom && dom.jsonMsgInput ? String(dom.jsonMsgInput.value || '').trim() : '';
+        const appended = typeof window.pdAppendVoiceNoteToActiveCard === 'function'
+          ? window.pdAppendVoiceNoteToActiveCard(st.draftDataUrl, st.draftMimeType, st.draftDurationSec, caption)
+          : null;
+
+        if (!appended) return;
+
+        const outRes = await window.pdDispatchVoiceNoteOutbound(appended.card, appended.message.voiceNote);
+        if (dom && dom.jsonMsgInput) dom.jsonMsgInput.value = '';
+        if (typeof window.pdDiscardVoiceDraft === 'function') window.pdDiscardVoiceDraft();
+
+        if (typeof showToast === 'function') {
+          showToast(
+            outRes.ok
+              ? 'Nota de voz enviada y guardada en el historial.'
+              : 'Nota de voz guardada en el historial (revisa el puente para envío externo).',
+            outRes.ok ? 'success' : 'info'
+          );
+        }
+      });
+    })();
+
+    // =====================================================================
+    // 231. REPRODUCTOR DE AUDIO DENTRO DE LAS BURBUJAS DE #jsonChatWindow
+    // =====================================================================
+    (function initRenderVoicePlayersInsideChat231() {
+      if (window.__pdRenderVoicePlayers231Installed) return;
+      window.__pdRenderVoicePlayers231Installed = true;
+
+      function injectAudioPlayersIntoChatBubbles() {
+        const win = dom && dom.jsonChatWindow ? dom.jsonChatWindow : document.getElementById('jsonChatWindow');
+        const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+        if (!win || !card || !Array.isArray(card.messages)) return;
+
+        const voiceMsgs = card.messages.filter((m) => m && m.voiceNote && m.voiceNote.audioDataUrl);
+        if (!voiceMsgs.length) return;
+
+        const rows = Array.from(win.children || []);
+        rows.forEach((row) => {
+          if (!row || row.querySelector('audio.pd-voice-audio-player')) return;
+          const pEl = row.querySelector('p');
+          if (!pEl) return;
+          const pText = String(pEl.textContent || '').trim();
+          const match = voiceMsgs.find((vm) => pText.includes(String(vm.text || '').trim()) || pText.startsWith('Nota de voz'));
+          if (!match) return;
+
+          const player = document.createElement('audio');
+          player.className = 'pd-voice-audio-player';
+          player.controls = true;
+          player.preload = 'metadata';
+          player.src = match.voiceNote.audioDataUrl;
+          pEl.parentElement.appendChild(player);
+        });
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender231Wrapped) {
+        window.__pdRender231Wrapped = true;
+        const _orig231 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig231();
+          setTimeout(injectAudioPlayersIntoChatBubbles, 65);
+        };
+      }
+
+      setTimeout(injectAudioPlayersIntoChatBubbles, 320);
+    })();
+
+    // =====================================================================
+    // 232. INCLUIR METADATOS DE NOTA DE VOZ EN EL VISOR JSON DEL CLIENTE
+    // =====================================================================
+    (function initIncludeVoiceMetadataInClientJson232() {
+      if (window.__pdVoiceInClientJson232Installed) return;
+      window.__pdVoiceInClientJson232Installed = true;
+
+      if (typeof buildClientJsonDocument === 'function' && !window.__pdBuildJson232Wrapped) {
+        window.__pdBuildJson232Wrapped = true;
+        const _origBuild232 = buildClientJsonDocument;
+        buildClientJsonDocument = function(card) {
+          const doc = _origBuild232(card);
+          if (card && Array.isArray(card.messages) && Array.isArray(doc.historial_conversacion)) {
+            doc.historial_conversacion = doc.historial_conversacion.map((item, idx) => {
+              const origMsg = card.messages[idx];
+              if (origMsg && origMsg.voiceNote && origMsg.voiceNote.audioDataUrl) {
+                return Object.assign({}, item, {
+                  tipo_mensaje: 'nota_de_voz',
+                  nota_de_voz: {
+                    duracion_segundos: origMsg.voiceNote.durationSec || 1,
+                    mime_type: origMsg.voiceNote.mimeType || 'audio/webm',
+                    transcripcion_o_nota: origMsg.voiceNote.caption || '',
+                    adjunto_base64: origMsg.voiceNote.audioDataUrl
+                  }
+                });
+              }
+              return item;
+            });
+          }
+          return doc;
+        };
+      }
+    })();
+
+    // =====================================================================
+    // 233. LIMPIEZA AUTOMÁTICA DEL MICRÓFONO SI SE CIERRA O CAMBIA DE CHAT
+    // =====================================================================
+    (function initStopMicOnChatSwitchOrUnload233() {
+      if (window.__pdStopMicOnSwitch233Installed) return;
+      window.__pdStopMicOnSwitch233Installed = true;
+
+      function stopActiveStreamIfAny() {
+        const st = window.PD_VOICE_STATE;
+        if (!st) return;
+        if (st.recording && st.mediaRecorder) {
+          try { st.mediaRecorder.stop(); } catch (_) {}
+        }
+        if (st.stream) {
+          st.stream.getTracks().forEach((tr) => {
+            try { tr.stop(); } catch (_) {}
+          });
+          st.stream = null;
+        }
+      }
+
+      if (dom && dom.clientJsonFilesList) {
+        dom.clientJsonFilesList.addEventListener('click', stopActiveStreamIfAny);
+      }
+      window.addEventListener('beforeunload', stopActiveStreamIfAny);
+    })();
+
+    // =====================================================================
+    // 234. SINCRONIZACIÓN FINAL DE CONTROLES DE VOZ AL CARGAR LA PÁGINA
+    // =====================================================================
+    (function initFinalVoiceControlsBootstrap234() {
+      if (window.__pdFinalVoiceBootstrap234Installed) return;
+      window.__pdFinalVoiceBootstrap234Installed = true;
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (typeof renderClientJsonSection === 'function') {
+            renderClientJsonSection();
+          }
+        }, 400);
+      });
+    })();
     init();
     
   </script>
