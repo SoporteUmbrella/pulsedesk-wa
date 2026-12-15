@@ -12868,6 +12868,37 @@
         }, 700);
       });
     })();
+    // =====================================================================
+    // 220. AJUSTAR TECLA ENTER: SALTO DE LÍNEA POR DEFECTO Y ENVÍO CON BOTÓN / CTRL+ENTER
+    // =====================================================================
+    (function initEnterNewlineAndCtrlEnterSend220() {
+      if (window.__pdEnterNewlineCtrlEnter220Installed) return;
+      window.__pdEnterNewlineCtrlEnter220Installed = true;
+
+      document.addEventListener('keydown', (e) => {
+        const ta = dom && dom.jsonMsgInput;
+        const form = dom && dom.jsonAppendMsgForm;
+        if (!ta || !form || e.target !== ta) return;
+
+        // Evita que el Bloque 201 envíe al pulsar Enter sin Ctrl/Cmd
+        if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+          e.stopImmediatePropagation();
+          return;
+        }
+
+        // Permite enviar con Ctrl + Enter o Cmd + Enter
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (!String(ta.value || '').trim()) return;
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        }
+      }, true);
+    })();
     init();
     
   </script>
