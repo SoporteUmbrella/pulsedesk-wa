@@ -13273,6 +13273,133 @@
         }
       });
     })();
+    // =====================================================================
+    // 181. ANTI-PARPADEO: ESTADO ÚNICO Y ESTABLE SIN CAMBIOS INNECESARIOS
+    // =====================================================================
+    (function initAntiFlickerUnifiedVisibilityController() {
+      if (window.__pdAntiFlicker181Installed) return;
+      window.__pdAntiFlicker181Installed = true;
+
+      const STATE_KEY = 'pulsedesk_panels_expanded_v181';
+      let scheduledTimer = null;
+
+      function isExpanded() {
+        try {
+          return localStorage.getItem(STATE_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setExpanded(val) {
+        try {
+          localStorage.setItem(STATE_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function setDisplayIfDifferent(el, targetDisplay) {
+        if (!el || !el.style) return;
+        const current = el.style.display || '';
+        if (current !== targetDisplay) {
+          el.style.display = targetDisplay;
+        }
+      }
+
+      function applyStableVisibilityOnce() {
+        const expanded = isExpanded();
+        const target = expanded ? '' : 'none';
+
+        const knownIds = [
+          'pdTokenAgentBox',
+          'pdIncomingDiagBar',
+          'pdAnyNumberDirectBox',
+          'pdColleaguesQuickBar',
+          'pdBridgeDetailBox',
+          'pdSessionSendLogBox',
+          'pdRawBridgeResponseBox',
+          'pdCheckIncomingQueueBtn',
+          'pdCopyCustomPhoneStatusBtn',
+          'pdClearCustomPhoneBtn',
+          'pdGetBridgeJsonBtn',
+          'pdTestWebhookGetBtn',
+          'pdCopyRawBridgeBtn',
+          'pdRetryLastNumberBtn',
+          'pdPingBridgeBtn',
+          'pdCopyBridgeDiagBtn',
+          'pdExportColleaguesJsonBtn'
+        ];
+
+        knownIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) setDisplayIfDifferent(el, target);
+        });
+
+        // Cajas grandes de prueba sin formulario interno
+        const boxes = Array.from(document.querySelectorAll('div, section'));
+        for (let i = 0; i < boxes.length; i++) {
+          const el = boxes[i];
+          if (!el || el.tagName === 'BODY' || el.tagName === 'MAIN' || el.id === 'pdCleanActionToolbar') continue;
+          if (el.querySelector && (el.querySelector('textarea') || el.querySelector('form'))) continue;
+
+          const txt = (el.textContent || '').trim();
+          if (
+            txt.startsWith('ENVÍO DIRECTO A CUALQUIER NÚMERO') ||
+            txt.startsWith('CONVERSACIÓN .JSON - DESTINO Y NUEVA CONVERSACIÓN')
+          ) {
+            setDisplayIfDifferent(el, target);
+          }
+        }
+
+        // Unifica etiquetas de los botones para que no confundan
+        const cleanBtn = document.getElementById('pdToggleCleanChatBtn');
+        if (cleanBtn) {
+          const nextLabel = expanded ? 'Ocultar bloques de prueba' : 'Mostrar bloques de prueba';
+          if (cleanBtn.textContent !== nextLabel) cleanBtn.textContent = nextLabel;
+        }
+
+        const advBtn = document.getElementById('pdMobileToggleAdvancedBtn');
+        if (advBtn) {
+          const nextAdvLabel = expanded ? 'Ocultar opciones avanzadas' : 'Opciones avanzadas';
+          if (advBtn.textContent !== nextAdvLabel) advBtn.textContent = nextAdvLabel;
+        }
+      }
+
+      function scheduleStableApply(delayMs) {
+        if (scheduledTimer) clearTimeout(scheduledTimer);
+        scheduledTimer = setTimeout(() => {
+          scheduledTimer = null;
+          if (window.__pdUiFreezeMode) return;
+          if (typeof window.pdRunWhenIdle === 'function') {
+            window.pdRunWhenIdle(applyStableVisibilityOnce, 600);
+          } else {
+            applyStableVisibilityOnce();
+          }
+        }, delayMs || 180);
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        const id = btn.id || '';
+        if (id === 'pdToggleCleanChatBtn' || id === 'pdMobileToggleAdvancedBtn') {
+          e.preventDefault();
+          e.stopPropagation();
+          setExpanded(!isExpanded());
+          applyStableVisibilityOnce();
+        }
+      }, true);
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender181Wrapped) {
+        window.__pdRender181Wrapped = true;
+        const _orig181 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig181();
+          scheduleStableApply(220);
+        };
+      }
+
+      scheduleStableApply(350);
+    })();
     init();
     
   </script>
