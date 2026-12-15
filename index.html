@@ -12505,6 +12505,98 @@
       setInterval(applyMobileClarity, 1400);
       setTimeout(applyMobileClarity, 400);
     })();
+    // =====================================================================
+    // 162. CORREGIR BOTÓN FLOTANTE "WEBHOOK META" Y LIMPIAR TARJETAS EN MÓVIL
+    // =====================================================================
+    (function initFixMobileFloatingBadgeAndCardClutter() {
+      if (window.__pdFixMobileFloatingAndCardsInstalled) return;
+      window.__pdFixMobileFloatingAndCardsInstalled = true;
+
+      const STYLE_ID = 'pd-mobile-anti-overlap-fix-v162';
+
+      function injectFixStyles() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          @media (max-width: 768px) {
+            body {
+              padding-bottom: 68px !important;
+            }
+            /* Evita que badges o botones flotantes tapen selectores y textos */
+            button, a, div, span {
+              max-width: 100vw;
+            }
+            /* Compacta el espacio inferior de tarjetas para que se lea mejor */
+            [class*="rounded-2xl"], [class*="rounded-xl"] {
+              scroll-margin-top: 16px;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function repositionOrHideBlockingWebhookBadge() {
+        const isMobile = window.innerWidth <= 768;
+        const all = Array.from(document.querySelectorAll('button, a, div, span'));
+
+        all.forEach((el) => {
+          if (!el || !el.textContent) return;
+          const txt = el.textContent.trim();
+          if (txt !== 'Webhook Meta') return;
+          // Evita ocultar contenedores grandes
+          if (el.children.length > 2 || txt.length > 20) return;
+
+          const cs = window.getComputedStyle(el);
+          const isFloating = cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute';
+
+          if (isMobile && isFloating) {
+            // En móvil lo movemos arriba o lo ocultamos para que no tape tarjetas ni botones
+            el.style.setProperty('display', 'none', 'important');
+          } else if (isFloating) {
+            el.style.setProperty('bottom', '12px', 'important');
+            el.style.setProperty('left', '12px', 'important');
+            el.style.setProperty('z-index', '20', 'important');
+          }
+        });
+      }
+
+      function compactMobileActionRows() {
+        if (window.innerWidth > 768) return;
+        const rows = Array.from(document.querySelectorAll('div'));
+        rows.forEach((row) => {
+          const t = (row.textContent || '');
+          if (t.includes('Editar') && t.includes('Borrar') && row.children.length >= 2 && row.children.length <= 5) {
+            row.style.setProperty('position', 'relative', 'important');
+            row.style.setProperty('z-index', '5', 'important');
+            row.style.setProperty('padding-bottom', '6px', 'important');
+          }
+        });
+      }
+
+      function runMobileCleanup() {
+        injectFixStyles();
+        repositionOrHideBlockingWebhookBadge();
+        compactMobileActionRows();
+      }
+
+      const mo162 = new MutationObserver(() => {
+        runMobileCleanup();
+      });
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(runMobileCleanup, 200);
+        if (document.body) mo162.observe(document.body, { childList: true, subtree: true });
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(runMobileCleanup, 200);
+          if (document.body) mo162.observe(document.body, { childList: true, subtree: true });
+        });
+      }
+
+      window.addEventListener('resize', runMobileCleanup);
+      setInterval(runMobileCleanup, 1200);
+    })();
     init();
     
   </script>
