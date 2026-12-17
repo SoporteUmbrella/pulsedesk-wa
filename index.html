@@ -13952,6 +13952,84 @@
       setTimeout(deduplicateChatWindows, 200);
       setTimeout(deduplicateChatWindows, 600);
     })();
+    // =====================================================================
+    // 246. ARRANQUE LIMPIO INSTANTÁNEO (SIN PARPADEOS NI VISTA DESFIGURADA)
+    // =====================================================================
+    (function initInstantCleanBoot246() {
+      if (window.__pdInstantCleanBoot246Installed) return;
+      window.__pdInstantCleanBoot246Installed = true;
+
+      const INSTANT_STYLE_ID = 'pd-instant-clean-boot-v246';
+      if (!document.getElementById(INSTANT_STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = INSTANT_STYLE_ID;
+        style.textContent = `
+          /* Evita que se vean duplicados o desbordes durante el primer pintado */
+          #jsonChatWindow ~ #jsonChatWindow,
+          [id*="ChatWindow"] ~ [id*="ChatWindow"],
+          #pdUmbrellaChatStudioStrip ~ #pdUmbrellaChatStudioStrip {
+            display: none !important;
+          }
+          #pdToastContainer {
+            max-height: 160px !important;
+            overflow: hidden !important;
+          }
+          @media (min-width: 1024px) {
+            aside:has(#clientJsonFilesList) {
+              max-height: 920px;
+              overflow: hidden !important;
+            }
+            #clientJsonFilesList {
+              overflow-y: auto !important;
+              overscroll-behavior: contain !important;
+            }
+          }
+        `;
+        (document.head || document.documentElement).appendChild(style);
+      }
+
+      function runImmediateLayoutCleanup() {
+        // 1. Elimina ventanas de chat duplicadas al instante
+        const wins = Array.from(document.querySelectorAll('#jsonChatWindow'));
+        if (wins.length > 1) {
+          wins.slice(1).forEach((w) => w.remove());
+        }
+
+        // 2. Limpia toasts de "envío en curso" existentes al instante
+        const toastBox = document.getElementById('pdToastContainer');
+        if (toastBox) {
+          Array.from(toastBox.children || []).forEach((el) => {
+            const t = String(el.textContent || '').toLowerCase();
+            if (t.includes('envío en curso') || t.includes('envio en curso') || t.includes('espera un instante')) {
+              el.remove();
+            }
+          });
+        }
+
+        // 3. Igualar alto de la columna de chats con el bloque JSON de forma síncrona
+        const list = document.getElementById('clientJsonFilesList');
+        const jsonViewer = document.getElementById('jsonViewerCode');
+        const leftViewerCard = jsonViewer ? jsonViewer.closest('.rounded-2xl') : null;
+        if (list && leftViewerCard && window.innerWidth >= 1024) {
+          const aside = list.closest('aside');
+          if (aside) {
+            const asideRect = aside.getBoundingClientRect();
+            const leftBottom = leftViewerCard.getBoundingClientRect().bottom;
+            if (leftBottom > asideRect.top + 200) {
+              const totalH = Math.max(360, Math.round(leftBottom - asideRect.top));
+              aside.style.height = `${totalH}px`;
+              aside.style.maxHeight = `${totalH}px`;
+              const headerH = aside.firstElementChild ? aside.firstElementChild.getBoundingClientRect().height : 44;
+              list.style.maxHeight = `${Math.max(240, totalH - Math.round(headerH) - 42)}px`;
+            }
+          }
+        }
+      }
+
+      runImmediateLayoutCleanup();
+      document.addEventListener('DOMContentLoaded', runImmediateLayoutCleanup, { once: true });
+      requestAnimationFrame(runImmediateLayoutCleanup);
+    })();
     init();
     
   </script>
