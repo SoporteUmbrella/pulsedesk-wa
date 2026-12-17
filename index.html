@@ -14030,6 +14030,147 @@
       document.addEventListener('DOMContentLoaded', runImmediateLayoutCleanup, { once: true });
       requestAnimationFrame(runImmediateLayoutCleanup);
     })();
+    // =====================================================================
+    // 247. ESTABILIZADOR DE PRIMER PINTADO CON SEGURO DE TIEMPO (ANTI-FLASH)
+    // =====================================================================
+    (function initFirstPaintStabilizer247() {
+      if (window.__pdFirstPaintStabilizer247Installed) return;
+      window.__pdFirstPaintStabilizer247Installed = true;
+
+      const STYLE_ID = 'pd-first-paint-stabilizer-v247';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          html.pd-booting-ui body {
+            opacity: 0 !important;
+          }
+          body {
+            transition: opacity 0.14s ease-out;
+          }
+          .pd-dup-hidden-247 {
+            display: none !important;
+            visibility: hidden !important;
+          }
+        `;
+        (document.head || document.documentElement).appendChild(style);
+      }
+
+      document.documentElement.classList.add('pd-booting-ui');
+
+      function revealUiSafely() {
+        document.documentElement.classList.remove('pd-booting-ui');
+        if (document.body) {
+          document.body.style.opacity = '1';
+        }
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(revealUiSafely);
+      });
+      setTimeout(revealUiSafely, 350);
+      window.addEventListener('load', revealUiSafely, { once: true });
+    })();
+
+    // =====================================================================
+    // 248. LIMPIEZA PROFUNDA DE DUPLICADOS EN CHATS, LISTAS Y TOASTS
+    // =====================================================================
+    (function initDeepDuplicatePurge248() {
+      if (window.__pdDeepDuplicatePurge248Installed) return;
+      window.__pdDeepDuplicatePurge248Installed = true;
+
+      function purgeAllDuplicates() {
+        // 1. Deja solo la primera ventana #jsonChatWindow visible y limpia clones
+        const chatWins = Array.from(document.querySelectorAll('#jsonChatWindow'));
+        if (chatWins.length > 1) {
+          chatWins.slice(1).forEach((el) => {
+            el.classList.add('pd-dup-hidden-247');
+            if (el.parentElement) el.parentElement.removeChild(el);
+          });
+        }
+
+        // 2. Evita tarjetas de conversación repetidas por el mismo id en la lista lateral
+        const listEl = document.getElementById('clientJsonFilesList');
+        if (listEl) {
+          const seenIds = new Set();
+          listEl.querySelectorAll('button[data-json-card-id]').forEach((btn) => {
+            const cid = String(btn.getAttribute('data-json-card-id') || '');
+            if (!cid) return;
+            if (seenIds.has(cid)) {
+              btn.classList.add('pd-dup-hidden-247');
+              btn.remove();
+            } else {
+              seenIds.add(cid);
+            }
+          });
+        }
+
+        // 3. Limpia avisos amarillos o repetitivos de envío en curso
+        const toastBox = document.getElementById('pdToastContainer');
+        if (toastBox) {
+          const seenTexts = new Set();
+          Array.from(toastBox.children || []).forEach((tEl) => {
+            const raw = String(tEl.textContent || '').trim();
+            const low = raw.toLowerCase();
+            if (
+              low.includes('envío en curso') ||
+              low.includes('envio en curso') ||
+              low.includes('espera un instante') ||
+              seenTexts.has(low)
+            ) {
+              tEl.remove();
+            } else {
+              seenTexts.add(low);
+            }
+          });
+        }
+      }
+
+      purgeAllDuplicates();
+      document.addEventListener('DOMContentLoaded', purgeAllDuplicates, { once: true });
+      window.addEventListener('load', purgeAllDuplicates, { once: true });
+    })();
+
+    // =====================================================================
+    // 249. AJUSTE CONTINUO DE ALTURA Y ORDEN DEL PANEL DE CHATS EN ESCRITORIO
+    // =====================================================================
+    (function initDesktopSidebarSync249() {
+      if (window.__pdDesktopSidebarSync249Installed) return;
+      window.__pdDesktopSidebarSync249Installed = true;
+
+      function syncSidebarGeometry() {
+        const list = document.getElementById('clientJsonFilesList');
+        if (!list) return;
+        const aside = list.closest('aside');
+        const jsonViewer = document.getElementById('jsonViewerCode');
+        const leftCard = jsonViewer ? jsonViewer.closest('.rounded-2xl') : null;
+
+        if (window.innerWidth >= 1024 && aside && leftCard) {
+          const asideRect = aside.getBoundingClientRect();
+          const leftBottom = leftCard.getBoundingClientRect().bottom;
+          if (leftBottom > asideRect.top + 220) {
+            const targetH = Math.max(360, Math.round(leftBottom - asideRect.top));
+            aside.style.height = `${targetH}px`;
+            aside.style.maxHeight = `${targetH}px`;
+            const headEl = aside.firstElementChild;
+            const headH = headEl ? Math.round(headEl.getBoundingClientRect().height) : 44;
+            list.style.maxHeight = `${Math.max(240, targetH - headH - 42)}px`;
+            list.style.overflowY = 'auto';
+          }
+        } else if (aside) {
+          aside.style.height = '';
+          aside.style.maxHeight = '';
+          list.style.maxHeight = '';
+        }
+      }
+
+      syncSidebarGeometry();
+      window.addEventListener('resize', syncSidebarGeometry);
+      window.addEventListener('load', () => {
+        syncSidebarGeometry();
+        setTimeout(syncSidebarGeometry, 120);
+      });
+    })();
     init();
     
   </script>
