@@ -14670,6 +14670,632 @@
       `;
       document.head.appendChild(s);
     })();
+    // =====================================================================
+    // 275. NORMALIZADOR UNIVERSAL DE MENSAJES ENTRANTES DE WHATSAPP
+    // =====================================================================
+    (function initNormalizeIncomingWa275() {
+      if (window.__pdNormIncoming275Installed) return;
+      window.__pdNormIncoming275Installed = true;
+
+      function normalizeDigits(val) {
+        return String(val || '').replace(/\D+/g, '');
+      }
+
+      function extractFromCloudPayload(payload) {
+        const out = [];
+        const entries = Array.isArray(payload?.entry) ? payload.entry : [];
+        entries.forEach((entry) => {
+          const changes = Array.isArray(entry?.changes) ? entry.changes : [];
+          changes.forEach((ch) => {
+            const val = ch?.value || {};
+            const contacts = Array.isArray(val.contacts) ? val.contacts : [];
+            const contactMap = {};
+            contacts.forEach((c) => {
+              const waId = normalizeDigits(c?.wa_id);
+              if (waId) contactMap[waId] = c?.profile?.name || waId;
+            });
+
+            const msgs = Array.isArray(val.messages) ? val.messages : [];
+            msgs.forEach((m) => {
+              const fromDigits = normalizeDigits(m?.from);
+              if (!fromDigits) return;
+              const type = m?.type || 'text';
+              let text = '';
+              if (type === 'text') text = m?.text?.body || '';
+              else if (type === 'button') text = m?.button?.text || '[Botón]';
+              else if (type === 'interactive') {
+                text =
+                  m?.interactive?.button_reply?.title ||
+                  m?.interactive?.list_reply?.title ||
+                  '[Respuesta interactiva]';
+              } else if (type === 'image') text = m?.image?.caption || '[Imagen recibida]';
+              else if (type === 'audio') text = '[Nota de voz recibida]';
+              else if (type === 'document') text = m?.document?.filename || '[Documento recibido]';
+              else text = `[Mensaje ${type}]`;
+
+              const tsNum = Number(m?.timestamp);
+              const ts = Number.isFinite(tsNum) && tsNum > 0 ? tsNum * 1000 : Date.now();
+
+              out.push({
+                id: String(m?.id || `${fromDigits}_${ts}_${text.slice(0, 12)}`),
+                phone: fromDigits,
+                contactName: contactMap[fromDigits] || fromDigits,
+                direction: 'inbound',
+                text: String(text || ''),
+                timestamp: ts,
+              });
+            });
+          });
+        });
+        return out;
+      }
+
+      window.__pdExtractInboundMessages275 = function (data) {
+        const items = [];
+        const walk = (node) => {
+          if (!node) return;
+          if (Array.isArray(node)) {
+            node.forEach(walk);
+            return;
+          }
+          if (typeof node !== 'object') return;
+
+          if (Array.isArray(node.entry)) {
+            items.push(...extractFromCloudPayload(node));
+          }
+
+          const phone = normalizeDigits(
+            node.phone || node.wa_id || node.from || node.sender || node.clientPhone
+          );
+          const dir = String(node.direction || node.dir || node.role || '').toLowerCase();
+          const body =
+            node.text || node.body || node.message || node.content || node.caption || '';
+          const isInbound =
+            dir === 'inbound' ||
+            dir === 'incoming' ||
+            dir === 'client' ||
+            dir === 'user' ||
+            node.fromMe === false;
+
+          if (phone && typeof body === 'string' && body.trim() && isInbound && !Array.isArray(node.entry)) {
+            const rawTs = node.timestamp || node.createdAt || node.time || Date.now();
+            const parsedTs = typeof rawTs === 'number' ? (rawTs < 1e12 ? rawTs * 1000 : rawTs) : Date.parse(rawTs) || Date.now();
+            items.push({
+              id: String(node.id || node.wamid || `${phone}_${parsedTs}_${body.trim().slice(0, 14)}`),
+              phone,
+              contactName: String(node.contactName || node.name || node.pushName || phone),
+              direction: 'inbound',
+              text: body.trim(),
+              timestamp: parsedTs,
+            });
+          }
+
+          Object.values(node).forEach((v) => {
+            if (v && typeof v === 'object') walk(v);
+          });
+        };
+
+        walk(data);
+        const dedup = new Map();
+        items.forEach((m) => dedup.set(m.id, m));
+        return Array.from(dedup.values()).sort((a, b) => a.timestamp - b.timestamp);
+      };
+    })();
+
+    // =====================================================================
+    // 276. ALMACÉN LOCAL DE MENSAJES ENTRANTES Y SINCRONIZACIÓN DE ESTADO
+    // =====================================================================
+    (function initInboundStore276() {
+      if (window.__pdInboundStore276Installed) return;
+      window.__pdInboundStore276Installed = true;
+
+      window.__pdInboundMap276 = window.__pdInboundMap276 || new Map();
+      window.__pdActiveWaPhone276 = window.__pdActiveWaPhone276 || '';
+
+      function digitsOnly(v) {
+        return String(v || '').replace(/\D+/g, '');
+      }
+
+      document.addEventListener('click', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('button[data-json-card-id]') : null;
+        if (!card) return;
+        const phoneAttr = digitsOnly(
+          card.getAttribute('data-phone') ||
+            card.getAttribute('data-wa-id') ||
+            card.getAttribute('data-json-card-id')
+        );
+        if (phoneAttr) {
+          window.__pdActiveWaPhone276 = phoneAttr;
+          if (typeof window.__pdRenderInboundToUi278 === 'function') {
+            window.__pdRenderInboundToUi278();
+          }
+        }
+      });
+
+      window.__pdMergeInbound276 = function (msgs) {
+        if (!Array.isArray(msgs) || !msgs.length) return false;
+        let added = false;
+        msgs.forEach((m) => {
+          if (!m || !m.id || !m.phone) return;
+          if (!window.__pdInboundMap276.has(m.id)) {
+            window.__pdInboundMap276.set(m.id, m);
+            added = true;
+          }
+        });
+        if (!window.__pdActiveWaPhone276 && window.__pdInboundMap276.size > 0) {
+          const last = Array.from(window.__pdInboundMap276.values()).pop();
+          window.__pdActiveWaPhone276 = digitsOnly(last.phone);
+        }
+        return added;
+      };
+    })();
+
+    // =====================================================================
+    // 277. POLLING DIRECTO A /api/wa-bridge PARA CAPTURAR ENTRADAS
+    // =====================================================================
+    (function initWaBridgePoller277() {
+      if (window.__pdBridgePoller277Installed) return;
+      window.__pdBridgePoller277Installed = true;
+
+      async function pollBridge() {
+        if (typeof window.__pdExtractInboundMessages275 !== 'function') return;
+        if (typeof window.__pdMergeInbound276 !== 'function') return;
+
+        try {
+          const res = await fetch('/api/wa-bridge?_ts=' + Date.now(), {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) return;
+          const json = await res.json();
+          const extracted = window.__pdExtractInboundMessages275(json);
+          const hasNew = window.__pdMergeInbound276(extracted);
+          if (hasNew && typeof window.__pdRenderInboundToUi278 === 'function') {
+            window.__pdRenderInboundToUi278();
+          }
+        } catch (_) {
+          // Silencioso para no ensuciar la UI ni la consola en cortes transitorios
+        }
+      }
+
+      pollBridge();
+      setInterval(pollBridge, 2500);
+    })();
+
+    // =====================================================================
+    // 278. PINTAR MENSAJES DE CLIENTES EN #jsonChatWindow Y #clientJsonFilesList
+    // =====================================================================
+    (function initRenderInboundToUi278() {
+      if (window.__pdRenderInbound278Installed) return;
+      window.__pdRenderInbound278Installed = true;
+
+      function digits(v) {
+        return String(v || '').replace(/\D+/g, '');
+      }
+
+      function ensureSidebarCard(phone, name, lastText) {
+        const list = document.getElementById('clientJsonFilesList');
+        if (!list) return;
+        const cleanPhone = digits(phone);
+        if (!cleanPhone) return;
+
+        let btn = list.querySelector(`button[data-pd-inbound-phone="${cleanPhone}"]`);
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-json-card-id', `wa_${cleanPhone}`);
+          btn.setAttribute('data-pd-inbound-phone', cleanPhone);
+          btn.className = 'w-full text-left rounded-xl border border-slate-700/70 bg-slate-900/70 p-3 mb-2 text-slate-100';
+          list.prepend(btn);
+        }
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-xs text-emerald-300 truncate">${name || ('+' + cleanPhone)}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200">WA</span>
+          </div>
+          <div class="text-[11px] text-slate-400 truncate mt-0.5">+${cleanPhone}</div>
+          <div class="text-xs text-slate-200 truncate mt-1">${String(lastText || '').replace(/</g, '&lt;')}</div>
+        `;
+      }
+
+      window.__pdRenderInboundToUi278 = function () {
+        const all = Array.from((window.__pdInboundMap276 || new Map()).values()).sort(
+          (a, b) => a.timestamp - b.timestamp
+        );
+        if (!all.length) return;
+
+        const byPhone = new Map();
+        all.forEach((m) => {
+          const p = digits(m.phone);
+          if (!p) return;
+          if (!byPhone.has(p)) byPhone.set(p, []);
+          byPhone.get(p).push(m);
+        });
+
+        byPhone.forEach((msgs, p) => {
+          const last = msgs[msgs.length - 1];
+          ensureSidebarCard(p, last.contactName, last.text);
+        });
+
+        const chatWin = document.getElementById('jsonChatWindow');
+        if (!chatWin) return;
+
+        const activePhone = digits(window.__pdActiveWaPhone276) || Array.from(byPhone.keys())[0];
+        const activeMsgs = byPhone.get(activePhone) || [];
+
+        activeMsgs.forEach((m) => {
+          const domId = `pd-inb-msg-${CSS.escape(m.id)}`;
+          if (chatWin.querySelector(`[data-pd-inb-id="${m.id}"]`) || document.getElementById(domId)) {
+            return;
+          }
+
+          const row = document.createElement('div');
+          row.id = domId;
+          row.setAttribute('data-pd-inb-id', m.id);
+          row.className = 'pd-wa-msg-row-client flex justify-start';
+
+          const hora = new Date(m.timestamp).toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+
+          row.innerHTML = `
+            <div class="pd-wa-bubble-client max-w-[82%] rounded-xl border border-slate-700/60 bg-slate-900/90 px-3 py-2 text-slate-100">
+              <div class="text-[11px] text-emerald-300 font-medium mb-0.5">${String(m.contactName || ('+' + activePhone)).replace(/</g, '&lt;')}</div>
+              <div class="text-sm whitespace-pre-wrap">${String(m.text || '').replace(/</g, '&lt;')}</div>
+              <div class="text-[10px] text-slate-400 mt-1 text-right">${hora}</div>
+            </div>
+          `;
+          chatWin.appendChild(row);
+        });
+
+        chatWin.scrollTop = chatWin.scrollHeight;
+      };
+
+      window.__pdRenderInboundToUi278();
+      setInterval(() => window.__pdRenderInboundToUi278(), 1200);
+    })();
+
+    // =====================================================================
+    // 279. RELLENAR DESTINATARIO AUTOMÁTICAMENTE AL SELECCIONAR CHAT DE WA
+    // =====================================================================
+    (function initAutofillWaRecipient279() {
+      if (window.__pdAutofillWa279Installed) return;
+      window.__pdAutofillWa279Installed = true;
+
+      document.addEventListener('click', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('button[data-pd-inbound-phone]') : null;
+        if (!card) return;
+        const phone = card.getAttribute('data-pd-inbound-phone') || '';
+        if (!phone) return;
+
+        const form = document.getElementById('jsonAppendMsgForm');
+        if (!form) return;
+        const inputs = Array.from(form.querySelectorAll('input[type="text"], input[type="tel"]'));
+        const phoneInput = inputs.find((el) => {
+          const idOrName = `${el.id || ''} ${el.name || ''} ${el.placeholder || ''}`.toLowerCase();
+          return idOrName.includes('tel') || idOrName.includes('phone') || idOrName.includes('dest') || idOrName.includes('wa') || idOrName.includes('num');
+        });
+        if (phoneInput && !phoneInput.value.trim()) {
+          phoneInput.value = '+' + phone;
+          phoneInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    })();
+    // =====================================================================
+    // 280. RECEPTOR DIRECTO DE MENSAJES DE CLIENTES DESDE /API/WA-BRIDGE
+    // =====================================================================
+    (function initDirectCustomerMessageReceiver280() {
+      if (window.__pdDirectCustomerReceiver280Installed) return;
+      window.__pdDirectCustomerReceiver280Installed = true;
+
+      window.__pdSeenCustomerMsgIds280 = window.__pdSeenCustomerMsgIds280 || new Set();
+
+      function onlyDigits(v) {
+        return String(v || '').replace(/\D+/g, '').trim();
+      }
+
+      function normalizeCustomerIncoming(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (raw.direction === 'outgoing' || raw.fromMe === true || raw.senderType === 'agent') {
+          return null;
+        }
+
+        const fromDigits = onlyDigits(
+          raw.from ||
+          raw.phone ||
+          raw.waPhone ||
+          raw.wa_id ||
+          raw.sender ||
+          (raw.contacts && raw.contacts[0] && raw.contacts[0].wa_id) ||
+          ''
+        );
+
+        const body = sanitizePlainText(
+          raw.text_body ||
+          raw.body ||
+          raw.message ||
+          raw.content ||
+          (raw.text && typeof raw.text === 'object' ? raw.text.body : raw.text) ||
+          (raw.button && raw.button.text) ||
+          (raw.interactive && raw.interactive.button_reply && raw.interactive.button_reply.title) ||
+          (raw.interactive && raw.interactive.list_reply && raw.interactive.list_reply.title) ||
+          '',
+          4000
+        ).trim();
+
+        if (!body) return null;
+
+        const tsRaw = raw.timestamp || raw.at || raw.createdAt || Date.now();
+        const tsNum = Number(tsRaw);
+        const isoAt = !Number.isNaN(tsNum) && tsNum > 0
+          ? new Date(tsNum < 2e10 ? tsNum * 1000 : tsNum).toISOString()
+          : (String(tsRaw) || new Date().toISOString());
+
+        const senderName = sanitizePlainText(
+          raw.contactName ||
+          raw.senderName ||
+          raw.name ||
+          raw.pushName ||
+          (fromDigits ? `+${fromDigits}` : 'Cliente WhatsApp'),
+          120
+        ).trim();
+
+        const msgId = String(
+          raw.id ||
+          raw.wamid ||
+          raw.message_id ||
+          `wa_in_${fromDigits}_${isoAt}_${body.slice(0, 24)}`
+        );
+
+        return {
+          id: msgId,
+          fromDigits,
+          senderName: senderName || (fromDigits ? `+${fromDigits}` : 'Cliente WhatsApp'),
+          text: body,
+          timestamp: isoAt
+        };
+      }
+
+      window.__pdExtractCustomerIncomingList280 = function(payload) {
+        const list = [];
+        if (!payload) return list;
+
+        const pushCandidate = (item) => {
+          const norm = normalizeCustomerIncoming(item);
+          if (norm) list.push(norm);
+        };
+
+        if (Array.isArray(payload)) {
+          payload.forEach(pushCandidate);
+          return list;
+        }
+
+        if (typeof payload === 'object') {
+          const buckets = [
+            payload.messages,
+            payload.incoming,
+            payload.items,
+            payload.events,
+            payload.data && payload.data.messages
+          ];
+          buckets.forEach((arr) => {
+            if (Array.isArray(arr)) arr.forEach(pushCandidate);
+          });
+
+          if (Array.isArray(payload.entry)) {
+            payload.entry.forEach((entry) => {
+              const changes = Array.isArray(entry.changes) ? entry.changes : [];
+              changes.forEach((ch) => {
+                const val = ch && ch.value ? ch.value : {};
+                const contacts = Array.isArray(val.contacts) ? val.contacts : [];
+                const nameByWa = {};
+                contacts.forEach((c) => {
+                  const w = onlyDigits(c && c.wa_id);
+                  const n = c && c.profile && c.profile.name ? c.profile.name : '';
+                  if (w && n) nameByWa[w] = n;
+                });
+                const msgs = Array.isArray(val.messages) ? val.messages : [];
+                msgs.forEach((m) => {
+                  const w = onlyDigits(m && m.from);
+                  pushCandidate(Object.assign({}, m, {
+                    contactName: (m && m.contactName) || nameByWa[w] || ''
+                  }));
+                });
+              });
+            });
+          }
+        }
+
+        return list;
+      };
+    })();
+
+    // =====================================================================
+    // 281. ASOCIAR O CREAR TARJETA EN STATE.CARDS PARA CADA CLIENTE
+    // =====================================================================
+    (function initAttachCustomerMessageToCard281() {
+      if (window.__pdAttachCustomerMsg281Installed) return;
+      window.__pdAttachCustomerMsg281Installed = true;
+
+      function digits(v) {
+        return String(v || '').replace(/\D+/g, '').trim();
+      }
+
+      function findMatchingCard(fromDigits) {
+        if (!fromDigits || typeof state === 'undefined' || !Array.isArray(state.cards)) return null;
+        const tail8 = fromDigits.length >= 8 ? fromDigits.slice(-8) : fromDigits;
+
+        return state.cards.find((c) => {
+          const cardDigits = digits(c.waPhone || c.phone || c.client);
+          if (!cardDigits) return false;
+          return cardDigits === fromDigits ||
+            (tail8.length >= 7 && cardDigits.endsWith(tail8));
+        }) || null;
+      }
+
+      window.__pdDeliverCustomerMessageToApp281 = function(msg) {
+        if (!msg || !msg.text || typeof state === 'undefined' || !Array.isArray(state.cards)) {
+          return false;
+        }
+        if (window.__pdSeenCustomerMsgIds280.has(msg.id)) {
+          return false;
+        }
+
+        let card = findMatchingCard(msg.fromDigits);
+        let createdNew = false;
+
+        if (!card) {
+          const newId = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+          const clientLabel = msg.fromDigits
+            ? `${msg.senderName} · +${msg.fromDigits}`
+            : msg.senderName;
+          const fileName = typeof slugifyFilename === 'function'
+            ? slugifyFilename(msg.senderName, newId)
+            : `cliente_${newId}.json`;
+
+          card = {
+            id: newId,
+            archivo_json: fileName,
+            title: `WhatsApp · ${msg.senderName}`,
+            client: clientLabel,
+            waPhone: msg.fromDigits ? `+${msg.fromDigits}` : '',
+            category: 'General',
+            priority: 'Media',
+            status: 'Pendiente',
+            assignee: state.activeAgent || SUPPORT_AGENTS[0] || 'Sin asignar',
+            summary: msg.text.slice(0, 180),
+            rawMessage: msg.text,
+            source: 'WhatsApp Entrante',
+            createdAt: msg.timestamp,
+            messages: []
+          };
+          state.cards.unshift(card);
+          createdNew = true;
+        }
+
+        if (!Array.isArray(card.messages)) card.messages = [];
+
+        const duplicateInCard = card.messages.some((m) => {
+          if (!m) return false;
+          if (m.id === msg.id) return true;
+          const sameText = String(m.text || '').trim() === msg.text;
+          const isClientMsg = m.senderType === 'client';
+          const dt = Math.abs(new Date(m.timestamp || 0).getTime() - new Date(msg.timestamp || 0).getTime());
+          return sameText && isClientMsg && dt < 10000;
+        });
+
+        window.__pdSeenCustomerMsgIds280.add(msg.id);
+        if (duplicateInCard) return false;
+
+        card.messages.push({
+          id: msg.id,
+          senderType: 'client',
+          senderName: msg.senderName,
+          text: msg.text,
+          channel: 'WhatsApp Entrante',
+          timestamp: msg.timestamp
+        });
+
+        card.rawMessage = msg.text;
+        if (!state.activeJsonCardId || createdNew) {
+          state.activeJsonCardId = card.id;
+        }
+
+        return true;
+      };
+    })();
+
+    // =====================================================================
+    // 282. SINCRONIZACIÓN LIMPIA DE LA VISTA AL RECIBIR MENSAJES
+    // =====================================================================
+    (function initRefreshViewOnCustomerIncoming282() {
+      if (window.__pdRefreshOnCustomerIncoming282Installed) return;
+      window.__pdRefreshOnCustomerIncoming282Installed = true;
+
+      window.__pdFlushCustomerIncomingUi282 = function(addedCount) {
+        if (!addedCount) return;
+        if (typeof saveCardsToStorage === 'function') {
+          try { saveCardsToStorage(); } catch (_) {}
+        }
+        if (typeof renderBoard === 'function') {
+          try { renderBoard(); } catch (_) {}
+        }
+        if (typeof renderClientJsonSection === 'function') {
+          try { renderClientJsonSection(); } catch (_) {}
+        }
+        const win = document.getElementById('jsonChatWindow');
+        if (win) {
+          setTimeout(() => {
+            win.scrollTop = win.scrollHeight;
+          }, 80);
+        }
+      };
+    })();
+
+    // =====================================================================
+    // 283. CONSULTA PERIÓDICA A /API/WA-BRIDGE PARA MENSAJES DE CLIENTES
+    // =====================================================================
+    (function initPollCustomerMessagesLoop283() {
+      if (window.__pdPollCustomerLoop283Installed) return;
+      window.__pdPollCustomerLoop283Installed = true;
+
+      async function checkIncomingFromBridge() {
+        if (typeof window.__pdExtractCustomerIncomingList280 !== 'function') return;
+        if (typeof window.__pdDeliverCustomerMessageToApp281 !== 'function') return;
+
+        try {
+          const resp = await fetch(`/api/wa-bridge?_t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' }
+          });
+          if (!resp.ok) return;
+          const data = await resp.json().catch(() => null);
+          const list = window.__pdExtractCustomerIncomingList280(data);
+          if (!list.length) return;
+
+          let added = 0;
+          let lastSender = '';
+          list.forEach((item) => {
+            if (window.__pdDeliverCustomerMessageToApp281(item)) {
+              added += 1;
+              lastSender = item.senderName;
+            }
+          });
+
+          if (added > 0 && typeof window.__pdFlushCustomerIncomingUi282 === 'function') {
+            window.__pdFlushCustomerIncomingUi282(added);
+            if (typeof showToast === 'function') {
+              showToast(
+                added === 1
+                  ? `Nuevo mensaje de cliente (${lastSender})`
+                  : `${added} mensajes nuevos de clientes recibidos`,
+                'info'
+              );
+            }
+          }
+        } catch (_) {}
+      }
+
+      window.addEventListener('message', (event) => {
+        const d = event && event.data;
+        if (!d || typeof d !== 'object') return;
+        const candidate = d.payload || d.data || d;
+        const list = window.__pdExtractCustomerIncomingList280(candidate);
+        if (!list.length) return;
+        let added = 0;
+        list.forEach((item) => {
+          if (window.__pdDeliverCustomerMessageToApp281(item)) added += 1;
+        });
+        if (added > 0 && typeof window.__pdFlushCustomerIncomingUi282 === 'function') {
+          window.__pdFlushCustomerIncomingUi282(added);
+        }
+      });
+
+      setTimeout(checkIncomingFromBridge, 800);
+      setInterval(checkIncomingFromBridge, 3500);
+    })();
     init();
     
   </script>
