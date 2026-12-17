@@ -13819,6 +13819,65 @@
         };
       }
     })();
+    // =====================================================================
+    // 244. OCULTAR AVISOS AMARILLOS DE "ENVÍO EN CURSO" Y LIMPIAR TOASTS
+    // =====================================================================
+    (function initHideBusyToastWarnings244() {
+      if (window.__pdHideBusyToast244Installed) return;
+      window.__pdHideBusyToast244Installed = true;
+
+      const STYLE_ID = 'pd-hide-busy-toast-warnings-v244';
+      if (!document.getElementById(STYLE_ID)) {
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+          #pdToastContainer {
+            max-height: 160px !important;
+            overflow: hidden !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      function isBusyOrNoiseToast(msg) {
+        const clean = String(msg || '').toLowerCase().trim();
+        return (
+          clean.includes('envío en curso') ||
+          clean.includes('envio en curso') ||
+          clean.includes('ya hay un envío') ||
+          clean.includes('ya hay un envio') ||
+          clean.includes('espera un instante')
+        );
+      }
+
+      if (typeof showToast === 'function' && !window.__pdShowToast244Wrapped) {
+        window.__pdShowToast244Wrapped = true;
+        const _origShowToast244 = showToast;
+
+        showToast = function(message, type) {
+          if (isBusyOrNoiseToast(message)) {
+            return;
+          }
+          // Evita avisos amarillos repetitivos al grabar o enviar desde el chat JSON
+          if (type === 'warn' && String(message || '').toLowerCase().includes('584122800041')) {
+            return;
+          }
+          return _origShowToast244(message, type);
+        };
+      }
+
+      function purgeExistingBusyToasts() {
+        const container = document.getElementById('pdToastContainer');
+        if (!container) return;
+        Array.from(container.children || []).forEach((item) => {
+          if (isBusyOrNoiseToast(item.textContent)) {
+            item.remove();
+          }
+        });
+      }
+
+      setInterval(purgeExistingBusyToasts, 250);
+    })();
     init();
     
   </script>
