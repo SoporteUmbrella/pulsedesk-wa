@@ -13746,6 +13746,47 @@
         });
       }
     })();
+    // =====================================================================
+    // 242. FORZAR EL NÚMERO ESCRITO POR EL USUARIO COMO DESTINO PRIORITARIO
+    // =====================================================================
+    (function initPrioritizeUserTypedTargetPhone242() {
+      if (window.__pdPrioritizeUserPhone242Installed) return;
+      window.__pdPrioritizeUserPhone242Installed = true;
+
+      const DEFAULT_KEY = 'pulsedesk_wa_default_recipient_v1';
+
+      function cleanDigits(val) {
+        let d = String(val || '').replace(/\D+/g, '').trim();
+        if (d.startsWith('00') && d.length > 9) d = d.slice(2);
+        return d;
+      }
+
+      function getExplicitUserPhone() {
+        const ids = ['pdAnyCustomPhoneInput', 'pdJsonDefaultPhoneInput', 'pdNewConvPhone'];
+        for (let i = 0; i < ids.length; i++) {
+          const el = document.getElementById(ids[i]);
+          if (el && String(el.value || '').trim() !== '') {
+            const d = cleanDigits(el.value);
+            if (d.length >= 7) return d;
+          }
+        }
+        return '';
+      }
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          const userPhone = getExplicitUserPhone();
+          if (!userPhone) return;
+          try {
+            localStorage.setItem(DEFAULT_KEY, userPhone);
+          } catch (_) {}
+          const defInp = document.getElementById('pdJsonDefaultPhoneInput');
+          if (defInp) defInp.value = userPhone;
+          const customInp = document.getElementById('pdAnyCustomPhoneInput');
+          if (customInp) customInp.value = userPhone;
+        }, true);
+      }
+    })();
     init();
     
   </script>
