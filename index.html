@@ -14134,6 +14134,221 @@
         };
       }
     })();
+    // =====================================================================
+    // 237. ESTILOS INTERACTIVOS DE CRM WHATSAPP PARA BURBUJAS Y CONTROLES
+    // =====================================================================
+    (function initCrmInteractiveStyles237() {
+      if (window.__pdCrmInteractiveStyles237Installed) return;
+      window.__pdCrmInteractiveStyles237Installed = true;
+
+      const STYLE_ID = 'pd-crm-interactive-styles-v237';
+      if (document.getElementById(STYLE_ID)) return;
+
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        #jsonChatWindow .pd-wa-bubble-agent,
+        #jsonChatWindow .pd-wa-bubble-client {
+          transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        #jsonChatWindow .pd-wa-bubble-agent:hover {
+          border-color: rgba(167, 243, 208, 0.7) !important;
+          box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.28) !important;
+        }
+        #jsonChatWindow .pd-wa-bubble-client:hover {
+          border-color: rgba(148, 163, 184, 0.35) !important;
+        }
+        .pd-crm-quick-filter-chip {
+          padding: 4px 10px;
+          border-radius: 999px;
+          font-size: 11px;
+          font-weight: 600;
+          border: 1px solid rgba(51, 65, 85, 0.85);
+          background: rgba(13, 17, 16, 0.9);
+          color: #cbd5e1;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        .pd-crm-quick-filter-chip:hover {
+          border-color: rgba(52, 211, 153, 0.55);
+          color: #ecfdf5;
+        }
+        .pd-crm-quick-filter-chip.is-active {
+          background: rgba(6, 95, 70, 0.75);
+          border-color: rgba(52, 211, 153, 0.7);
+          color: #d1fae5;
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+
+    // =====================================================================
+    // 238. CHIPS DE FILTRO RÁPIDO POR ESTADO EN EL PANEL DE CHATS
+    // =====================================================================
+    (function initQuickStatusFilterChips238() {
+      if (window.__pdQuickStatusChips238Installed) return;
+      window.__pdQuickStatusChips238Installed = true;
+
+      let activeChipFilter = 'ALL';
+
+      function applyChipFilterToClientList() {
+        const list = dom && dom.clientJsonFilesList ? dom.clientJsonFilesList : document.getElementById('clientJsonFilesList');
+        if (!list || typeof state === 'undefined' || !Array.isArray(state.cards)) return;
+
+        list.querySelectorAll('button[data-json-card-id]').forEach((btn) => {
+          const id = btn.getAttribute('data-json-card-id');
+          const card = state.cards.find((c) => String(c.id) === String(id));
+          if (!card) return;
+          const matches = activeChipFilter === 'ALL' || String(card.status || '') === activeChipFilter;
+          btn.style.display = matches ? '' : 'none';
+        });
+      }
+
+      function mountFilterChips() {
+        const list = dom && dom.clientJsonFilesList ? dom.clientJsonFilesList : document.getElementById('clientJsonFilesList');
+        if (!list || !list.parentElement || document.getElementById('pdCrmQuickFilterRow')) return;
+
+        const row = document.createElement('div');
+        row.id = 'pdCrmQuickFilterRow';
+        row.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;';
+
+        const options = [
+          { key: 'ALL', label: 'Todos' },
+          { key: 'Pendiente', label: 'Pendientes' },
+          { key: 'En Proceso', label: 'En Proceso' },
+          { key: 'Resuelto', label: 'Resueltos' }
+        ];
+
+        options.forEach((opt) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `pd-crm-quick-filter-chip${activeChipFilter === opt.key ? ' is-active' : ''}`;
+          chip.dataset.crmFilter = opt.key;
+          chip.textContent = opt.label;
+          chip.addEventListener('click', () => {
+            activeChipFilter = opt.key;
+            row.querySelectorAll('.pd-crm-quick-filter-chip').forEach((c) => {
+              c.classList.toggle('is-active', c.dataset.crmFilter === activeChipFilter);
+            });
+            applyChipFilterToClientList();
+          });
+          row.appendChild(chip);
+        });
+
+        list.parentElement.insertBefore(row, list);
+        applyChipFilterToClientList();
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender238Wrapped) {
+        window.__pdRender238Wrapped = true;
+        const _orig238 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig238();
+          setTimeout(() => {
+            mountFilterChips();
+            applyChipFilterToClientList();
+          }, 50);
+        };
+      }
+
+      setTimeout(mountFilterChips, 300);
+    })();
+
+    // =====================================================================
+    // 239. INDICADOR DE ESTADO DE ENVÍO EN BURBUJAS DE SOPORTE
+    // =====================================================================
+    (function initBubbleDeliveryStatusTag239() {
+      if (window.__pdBubbleDeliveryStatus239Installed) return;
+      window.__pdBubbleDeliveryStatus239Installed = true;
+
+      function addDeliveryTags() {
+        const win = dom && dom.jsonChatWindow ? dom.jsonChatWindow : document.getElementById('jsonChatWindow');
+        if (!win) return;
+
+        win.querySelectorAll('.pd-wa-msg-row-agent').forEach((row) => {
+          const bubble = row.querySelector('.pd-wa-bubble-agent');
+          if (!bubble || bubble.querySelector('.pd-crm-delivery-tag')) return;
+
+          const txt = String(bubble.textContent || '').toLowerCase();
+          const hasError = txt.includes('error') || txt.includes('fallo');
+
+          const tag = document.createElement('span');
+          tag.className = 'pd-crm-delivery-tag';
+          tag.style.cssText = [
+            'display:inline-flex',
+            'align-items:center',
+            'gap:4px',
+            'margin-left:6px',
+            'font-size:10px',
+            'font-family:"JetBrains Mono",monospace',
+            hasError ? 'color:#fca5a5;' : 'color:#a7f3d0;'
+          ].join(';');
+          tag.textContent = hasError ? '· Revisar envío' : '· ✓✓ Enviado';
+
+          const footer = bubble.querySelector('div.text-right');
+          if (footer) {
+            footer.appendChild(tag);
+          } else {
+            bubble.appendChild(tag);
+          }
+        });
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender239Wrapped) {
+        window.__pdRender239Wrapped = true;
+        const _orig239 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig239();
+          setTimeout(addDeliveryTags, 75);
+        };
+      }
+
+      setTimeout(addDeliveryTags, 350);
+    })();
+
+    // =====================================================================
+    // 240. COPIAR TEXTO DE UNA BURBUJA AL HACER DOBLE CLIC EN EL MENSAJE
+    // =====================================================================
+    (function initDoubleClickCopyBubbleText240() {
+      if (window.__pdDoubleClickCopyBubble240Installed) return;
+      window.__pdDoubleClickCopyBubble240Installed = true;
+
+      const win = dom && dom.jsonChatWindow ? dom.jsonChatWindow : document.getElementById('jsonChatWindow');
+      if (!win) return;
+
+      win.addEventListener('dblclick', async (e) => {
+        const bubble = e.target && e.target.closest ? e.target.closest('.pd-wa-bubble-agent, .pd-wa-bubble-client') : null;
+        if (!bubble) return;
+        const p = bubble.querySelector('p');
+        const content = p ? String(p.textContent || '').trim() : '';
+        if (!content) return;
+
+        try {
+          await navigator.clipboard.writeText(content);
+          if (typeof showToast === 'function') {
+            showToast('Texto del mensaje copiado.', 'info');
+          }
+        } catch (_) {}
+      });
+    })();
+
+    // =====================================================================
+    // 241. SINCRONIZACIÓN DE CONTADORES DE MENSAJES TRAS ACTUALIZAR EL HILO
+    // =====================================================================
+    (function initRefreshCountersAfterThreadUpdate241() {
+      if (window.__pdRefreshCounters241Installed) return;
+      window.__pdRefreshCounters241Installed = true;
+
+      if (dom && dom.jsonAppendMsgForm) {
+        dom.jsonAppendMsgForm.addEventListener('submit', () => {
+          setTimeout(() => {
+            if (typeof renderClientJsonSection === 'function') {
+              renderClientJsonSection();
+            }
+          }, 220);
+        });
+      }
+    })();
     init();
     
   </script>
