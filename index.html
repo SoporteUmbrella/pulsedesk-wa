@@ -13878,6 +13878,80 @@
 
       setInterval(purgeExistingBusyToasts, 250);
     })();
+    // =====================================================================
+    // 245. EVITAR DOBLE VENTANA DE CONVERSACIÓN ANTES DE ENVIAR UN MENSAJE
+    // =====================================================================
+    (function initPreventDuplicateChatWindow245() {
+      if (window.__pdPreventDuplicateChatWindow245Installed) return;
+      window.__pdPreventDuplicateChatWindow245Installed = true;
+
+      function deduplicateChatWindows() {
+        const allWindows = Array.from(document.querySelectorAll('#jsonChatWindow'));
+        if (allWindows.length > 1) {
+          allWindows.slice(1).forEach((dupWin) => {
+            const wrapper = dupWin.closest('.rounded-2xl, .border, .bg-obsidian-950, .bg-slate-900') || dupWin;
+            if (wrapper && wrapper !== allWindows[0].closest('.rounded-2xl, .border, .bg-obsidian-950, .bg-slate-900')) {
+              wrapper.remove();
+            } else {
+              dupWin.remove();
+            }
+          });
+        }
+
+        const primaryWin = document.getElementById('jsonChatWindow');
+        if (!primaryWin) return;
+
+        // Oculta cualquier bloque hermano duplicado que contenga otra lista de burbujas de chat
+        const parentCard = primaryWin.closest('.rounded-2xl') || primaryWin.parentElement;
+        if (parentCard && parentCard.parentElement) {
+          const siblings = Array.from(parentCard.parentElement.children || []);
+          const chatContainers = siblings.filter((el) => el.querySelector && el.querySelector('#jsonChatWindow, [id*="ChatWindow"], [id*="chatWindow"]'));
+          if (chatContainers.length > 1) {
+            chatContainers.slice(1).forEach((extraBox) => {
+              extraBox.style.display = 'none';
+            });
+          }
+        }
+
+        // Evita franjas duplicadas de estudio encima de la ventana de chat
+        const strips = Array.from(document.querySelectorAll('#pdUmbrellaChatStudioStrip'));
+        if (strips.length > 1) {
+          strips.slice(1).forEach((s) => s.remove());
+        }
+      }
+
+      if (typeof renderClientJsonSection === 'function' && !window.__pdRender245Wrapped) {
+        window.__pdRender245Wrapped = true;
+        const _orig245 = renderClientJsonSection;
+        renderClientJsonSection = function() {
+          _orig245();
+          deduplicateChatWindows();
+          setTimeout(deduplicateChatWindows, 50);
+        };
+      }
+
+      if (typeof renderAll === 'function' && !window.__pdRenderAll245Wrapped) {
+        window.__pdRenderAll245Wrapped = true;
+        const _origAll245 = renderAll;
+        renderAll = function() {
+          _origAll245();
+          deduplicateChatWindows();
+          setTimeout(deduplicateChatWindows, 60);
+        };
+      }
+
+      const observer = new MutationObserver(() => {
+        deduplicateChatWindows();
+      });
+      observer.observe(document.body || document.documentElement, {
+        childList: true,
+        subtree: true
+      });
+
+      deduplicateChatWindows();
+      setTimeout(deduplicateChatWindows, 200);
+      setTimeout(deduplicateChatWindows, 600);
+    })();
     init();
     
   </script>
