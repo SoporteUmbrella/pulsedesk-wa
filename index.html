@@ -13787,6 +13787,38 @@
         }, true);
       }
     })();
+    // =====================================================================
+    // 243. MOSTRAR WAMID O RESPUESTA REAL DEL POST /API/WA-BRIDGE AL ENVIAR
+    // =====================================================================
+    (function initShowRealPostBridgeResponse243() {
+      if (window.__pdShowRealPostBridge243Installed) return;
+      window.__pdShowRealPostBridge243Installed = true;
+
+      if (typeof window.pdSendDirectToWaBridge === 'function' && !window.__pdSendDirect243Wrapped) {
+        window.__pdSendDirect243Wrapped = true;
+        const _origSendDirect243 = window.pdSendDirectToWaBridge;
+
+        window.pdSendDirectToWaBridge = async function(phone, text) {
+          const res = await _origSendDirect243(phone, text);
+          const wamid =
+            (res && res.data && Array.isArray(res.data.messages) && res.data.messages[0] && res.data.messages[0].id) ||
+            (res && Array.isArray(res.messages) && res.messages[0] && res.messages[0].id) ||
+            '';
+          const cleanTo = String(phone || '').replace(/\D+/g, '').trim();
+
+          if (typeof window.pdUpdateJsonDeliveryStatus === 'function') {
+            if (res && res.ok && wamid) {
+              window.pdUpdateJsonDeliveryStatus(`Meta ID (${wamid}) -> +${cleanTo}`, true);
+            } else if (res && res.ok) {
+              window.pdUpdateJsonDeliveryStatus(`Bridge 200 sin wamid -> +${cleanTo}`, false);
+            } else {
+              window.pdUpdateJsonDeliveryStatus(`Error envío +${cleanTo}: ${(res && res.error) || 'sin detalle'}`, false);
+            }
+          }
+          return res;
+        };
+      }
+    })();
     init();
     
   </script>
