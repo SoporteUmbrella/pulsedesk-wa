@@ -5,8 +5,31 @@ const store =
     seenIds: new Set()
   });
 
+function parseRequestBody(rawBody) {
+  if (!rawBody) return {};
+  if (typeof rawBody === "string") {
+    try {
+      return JSON.parse(rawBody);
+    } catch (_) {
+      return {};
+    }
+  }
+  return typeof rawBody === "object" ? rawBody : {};
+}
+
+function resolveAudioExtension(mimeType) {
+  const m = String(mimeType || "").toLowerCase();
+  if (m.includes("mp4") || m.includes("m4a")) return { ext: "m4a", type: "audio/mp4" };
+  if (m.includes("mpeg") || m.includes("mp3")) return { ext: "mp3", type: "audio/mpeg" };
+  if (m.includes("aac")) return { ext: "aac", type: "audio/aac" };
+  if (m.includes("amr")) return { ext: "amr", type: "audio/amr" };
+  if (m.includes("ogg") || m.includes("opus")) return { ext: "ogg", type: "audio/ogg" };
+  return { ext: "ogg", type: "audio/ogg" };
+}
+
 export function recordIncomingWhatsAppPayload(body) {
-  const entries = Array.isArray(body && body.entry) ? body.entry : [];
+  const parsedBody = parseRequestBody(body);
+  const entries = Array.isArray(parsedBody && parsedBody.entry) ? parsedBody.entry : [];
   let added = 0;
 
   entries.forEach((entry) => {
@@ -56,25 +79,39 @@ export function recordIncomingWhatsAppPayload(body) {
 async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataUrl, mimeType }) {
   const rawStr = String(audioDataUrl || "").trim();
   const match = rawStr.match(/^data:([^;]+);base64,(.+)$/);
-  const resolvedMime = (match && match[1]) || String(mimeType || "audio/ogg").split(";")[0].trim() || "audio/ogg";
-  const base64Data = match ? match[2] : rawStr;
+  const rawMime = (match && match[1]) || String(mimeType || "audio/ogg").split(";")[0].trim();
+  const base64Data = (match ? match[2] : rawStr).replace(/\s+/g, "");
+
+  if (!base64Data) {
+    return {
+      ok: false,
+      status: 400,
+      error: "El contenido de audio base64 está vacío"
+    };
+  }
 
   const audioBuffer = Buffer.from(base64Data, "base64");
-  const ext = resolvedMime.includes("mp4")
-    ? "m4a"
-    : resolvedMime.includes("mpeg") || resolvedMime.includes("mp3")
-      ? "mp3"
-      : resolvedMime.includes("aac")
-        ? "aac"
-        : "ogg";
+  if (!audioBuffer || audioBuffer.length === 0) {
+    return {
+      ok: false,
+      status: 400,
+      error: "No se pudo decodificar el archivo de audio"
+    };
+  }
+
+  const { ext, type: normalizedMime } = resolveAudioExtension(rawMime);
+  const fileName = `nota_de_voz.${ext}`;
 
   const formData = new FormData();
   formData.append("messaging_product", "whatsapp");
-  formData.append(
-    "file",
-    new Blob([audioBuffer], { type: resolvedMime }),
-    `nota_de_voz.${ext}`
-  );
+
+  if (typeof File !== "undefined") {
+    const fileObj = new File([audioBuffer], fileName, { type: normalizedMime });
+    formData.append("file", fileObj, fileName);
+  } else {
+    const blobObj = new Blob([audioBuffer], { type: normalizedMime });
+    formData.append("file", blobObj, fileName);
+  }
 
   const uploadResp = await fetch(
     `https://graph.facebook.com/v21.0/${encodeURIComponent(phoneNumberId)}/media`,
@@ -91,10 +128,10 @@ async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataU
   if (!uploadResp.ok || !uploadData.id) {
     return {
       ok: false,
-      status: uploadResp.status,
+      status: uploadResp.status || 400,
       error:
         (uploadData.error && uploadData.error.message) ||
-        "Error al subir el audio a WhatsApp Media",
+        `Error al subir el audio a WhatsApp Media (${rawMime || normalizedMime})`,
       details: uploadData
     };
   }
@@ -123,7 +160,7 @@ async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataU
   if (!sendResp.ok) {
     return {
       ok: false,
-      status: sendResp.status,
+      status: sendResp.status || 400,
       error:
         (sendData.error && sendData.error.message) ||
         "Error al enviar el audio por WhatsApp",
@@ -142,8 +179,10 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST") {
-    if (req.body && req.body.__action === "record_incoming") {
-      const added = recordIncomingWhatsAppPayload(req.body.payload);
+    const body = parseRequestBody(req.body);
+
+    if (body && body.__action === "record_incoming") {
+      const added = recordIncomingWhatsAppPayload(body.payload);
       return res.status(200).json({ ok: true, added });
     }
 
@@ -158,7 +197,7 @@ export default async function handler(req, res) {
     }
 
     try {
-      const { to, text, type, audioDataUrl, mimeType } = req.body || {};
+      const { to, text, type, audioDataUrl, mimeType } = body;
       const cleanTo = String(to || "").replace(/\D/g, "");
 
       if (type === "audio" || audioDataUrl) {
