@@ -27,6 +27,57 @@ function resolveAudioExtension(mimeType) {
   return { ext: "ogg", type: "audio/ogg" };
 }
 
+function extractIncomingMessageText(msg) {
+  if (!msg || typeof msg !== "object") return "[Mensaje vacío]";
+  if (msg.text && msg.text.body) return String(msg.text.body);
+  if (msg.button && msg.button.text) return String(msg.button.text);
+  if (msg.interactive) {
+    if (msg.interactive.button_reply && msg.interactive.button_reply.title) {
+      return String(msg.interactive.button_reply.title);
+    }
+    if (msg.interactive.list_reply && msg.interactive.list_reply.title) {
+      return String(msg.interactive.list_reply.title);
+    }
+  }
+  if (msg.image) return msg.image.caption ? `[Imagen] ${msg.image.caption}` : "[Imagen recibida]";
+  if (msg.audio) return msg.audio.voice ? "[Nota de voz recibida]" : "[Audio recibido]";
+  if (msg.video) return msg.video.caption ? `[Video] ${msg.video.caption}` : "[Video recibido]";
+  if (msg.document) return msg.document.caption ? `[Documento] ${msg.document.caption}` : `[Documento: ${msg.document.filename || "archivo"}]`;
+  if (msg.location) return `[Ubicación: ${msg.location.latitude}, ${msg.location.longitude}]`;
+  if (msg.reaction && msg.reaction.emoji) return `[Reacción: ${msg.reaction.emoji}]`;
+  return `[Mensaje tipo ${msg.type || "desconocido"}]`;
+}
+
+function pushIncomingRecord({ id, from, senderName, text, timestamp }) {
+  const safeId = String(id || `${from || "wa"}_${Date.now()}_${Math.random()}`);
+  if (store.seenIds.has(safeId)) return false;
+  store.seenIds.add(safeId);
+
+  const cleanFrom = String(from || "").replace(/\D/g, "");
+  const cleanName = String(senderName || cleanFrom || "WhatsApp").trim();
+  const cleanText = String(text || "").trim();
+  if (!cleanText) return false;
+
+  const parsedTs = Number(timestamp);
+  const receivedAt =
+    Number.isFinite(parsedTs) && parsedTs > 0
+      ? (parsedTs < 2e10 ? parsedTs * 1000 : parsedTs)
+      : Date.now();
+
+  store.incoming.push({
+    id: safeId,
+    from: cleanFrom,
+    senderName: cleanName,
+    text: cleanText,
+    receivedAt
+  });
+
+  if (store.incoming.length > 200) {
+    store.incoming = store.incoming.slice(-200);
+  }
+  return true;
+}
+
 export function recordIncomingWhatsAppPayload(body) {
   const parsedBody = parseRequestBody(body);
   const entries = Array.isArray(parsedBody && parsedBody.entry) ? parsedBody.entry : [];
@@ -41,37 +92,54 @@ export function recordIncomingWhatsAppPayload(body) {
 
       messages.forEach((msg) => {
         const id = String(msg.id || `${msg.from || "wa"}_${Date.now()}_${Math.random()}`);
-        if (store.seenIds.has(id)) return;
-        store.seenIds.add(id);
-
         const from = String(msg.from || "").replace(/\D/g, "");
         const contact = contacts.find((c) => String(c.wa_id || "") === from);
         const senderName =
           (contact && contact.profile && contact.profile.name) || from || "WhatsApp";
+        const text = extractIncomingMessageText(msg);
 
-        const text =
-          (msg.text && msg.text.body) ||
-          (msg.button && msg.button.text) ||
-          (msg.interactive &&
-            ((msg.interactive.button_reply && msg.interactive.button_reply.title) ||
-              (msg.interactive.list_reply && msg.interactive.list_reply.title))) ||
-          `[Mensaje tipo ${msg.type || "desconocido"}]`;
-
-        store.incoming.push({
-          id,
-          from,
-          senderName,
-          text,
-          receivedAt: Date.now()
-        });
-        added += 1;
+        if (pushIncomingRecord({ id, from, senderName, text, timestamp: msg.timestamp })) {
+          added += 1;
+        }
       });
     });
   });
 
-  if (store.incoming.length > 200) {
-    store.incoming = store.incoming.slice(-200);
-  }
+  return added;
+}
+
+function recordDirectIncomingObject(body) {
+  if (!body || typeof body !== "object") return 0;
+
+  const list = Array.isArray(body.incomingMessages)
+    ? body.incomingMessages
+    : Array.isArray(body.incoming)
+      ? body.incoming
+      : [body];
+
+  let added = 0;
+  list.forEach((item) => {
+    if (!item || typeof item !== "object") return;
+    const rawFrom = item.from || item.phone || item.waPhone || item.wa_id || "";
+    const rawText =
+      item.text_body ||
+      item.body ||
+      (item.text && typeof item.text === "object" ? item.text.body : item.text) ||
+      item.message ||
+      "";
+    const senderName = item.senderName || item.contactName || item.name || "";
+
+    if (rawFrom && rawText) {
+      const ok = pushIncomingRecord({
+        id: item.id || item.wamid,
+        from: rawFrom,
+        senderName,
+        text: rawText,
+        timestamp: item.timestamp || item.receivedAt
+      });
+      if (ok) added += 1;
+    }
+  });
 
   return added;
 }
@@ -184,6 +252,26 @@ export default async function handler(req, res) {
     if (body && body.__action === "record_incoming") {
       const added = recordIncomingWhatsAppPayload(body.payload);
       return res.status(200).json({ ok: true, added });
+    }
+
+    // Recepción directa de payload de Webhook de Meta ({ object, entry: [...] })
+    if (body && Array.isArray(body.entry)) {
+      const added = recordIncomingWhatsAppPayload(body);
+      return res.status(200).json({ ok: true, added, mode: "meta_webhook" });
+    }
+
+    // Recepción directa de mensaje entrante simplificado ({ incoming: true, from, text }) o ({ from, text } sin `to`)
+    const isExplicitIncoming =
+      body &&
+      (body.incoming === true ||
+        body.direction === "inbound" ||
+        body.direction === "incoming" ||
+        body.event === "incoming_message" ||
+        (body.from && !body.to && !body.audioDataUrl));
+
+    if (isExplicitIncoming) {
+      const added = recordDirectIncomingObject(body);
+      return res.status(200).json({ ok: true, added, mode: "direct_incoming" });
     }
 
     const token = process.env.WHATSAPP_ACCESS_TOKEN;
