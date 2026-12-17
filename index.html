@@ -15296,6 +15296,523 @@
       setTimeout(checkIncomingFromBridge, 800);
       setInterval(checkIncomingFromBridge, 3500);
     })();
+    // =====================================================================
+    // 284. IDENTIFICAR RESPUESTAS DE CLIENTE EN PAYLOADS DE /API/WA-BRIDGE
+    // =====================================================================
+    (function initDetectClientReplyPayloads284() {
+      if (window.__pdDetectClientReply284Installed) return;
+      window.__pdDetectClientReply284Installed = true;
+
+      function onlyDigits(v) {
+        return String(v || '').replace(/\D+/g, '').trim();
+      }
+
+      window.__pdParseClientReplyList284 = function(data) {
+        const out = [];
+        if (!data) return out;
+
+        const addItem = (raw, fallbackPhone = '', fallbackName = '') => {
+          if (!raw || typeof raw !== 'object') return;
+          if (raw.fromMe === true || raw.direction === 'outgoing' || raw.out === true) return;
+
+          const phone = onlyDigits(
+            raw.from || raw.phone || raw.waPhone || raw.wa_id || raw.sender || fallbackPhone
+          );
+          const text = sanitizePlainText(
+            raw.text_body ||
+            raw.body ||
+            raw.message ||
+            raw.content ||
+            (raw.text && typeof raw.text === 'object' ? raw.text.body : raw.text) ||
+            (raw.button && raw.button.text) ||
+            (raw.interactive && raw.interactive.button_reply && raw.interactive.button_reply.title) ||
+            '',
+            4000
+          ).trim();
+
+          if (!text) return;
+
+          const name = sanitizePlainText(
+            raw.contactName || raw.senderName || raw.name || raw.pushName || fallbackName || (phone ? `+${phone}` : 'Cliente'),
+            120
+          ).trim();
+
+          const rawTs = raw.timestamp || raw.at || raw.createdAt || Date.now();
+          const numTs = Number(rawTs);
+          const isoTs = !Number.isNaN(numTs) && numTs > 0
+            ? new Date(numTs < 2e10 ? numTs * 1000 : numTs).toISOString()
+            : (String(rawTs) || new Date().toISOString());
+
+          const id = String(raw.id || raw.wamid || `cli_reply_${phone}_${isoTs}_${text.slice(0, 20)}`);
+          out.push({ id, phone, senderName: name, text, timestamp: isoTs, isClientReply: true });
+        };
+
+        if (Array.isArray(data)) {
+          data.forEach((x) => addItem(x));
+          return out;
+        }
+
+        if (typeof data === 'object') {
+          [data.messages, data.incoming, data.replies, data.items, data.data && data.data.messages].forEach((arr) => {
+            if (Array.isArray(arr)) arr.forEach((x) => addItem(x));
+          });
+
+          if (Array.isArray(data.entry)) {
+            data.entry.forEach((entry) => {
+              (entry.changes || []).forEach((ch) => {
+                const val = ch && ch.value ? ch.value : {};
+                const names = {};
+                (val.contacts || []).forEach((c) => {
+                  const w = onlyDigits(c && c.wa_id);
+                  const n = c && c.profile && c.profile.name ? c.profile.name : '';
+                  if (w && n) names[w] = n;
+                });
+                (val.messages || []).forEach((m) => {
+                  const w = onlyDigits(m && m.from);
+                  addItem(m, w, names[w] || '');
+                });
+              });
+            });
+          }
+        }
+        return out;
+      };
+    })();
+
+    // =====================================================================
+    // 285. EMPAREJAR RESPUESTA DEL CLIENTE CON SU CONVERSACIÓN ACTIVA O POR TELÉFONO
+    // =====================================================================
+    (function initMatchClientReplyToConversation285() {
+      if (window.__pdMatchClientReply285Installed) return;
+      window.__pdMatchClientReply285Installed = true;
+
+      function digits(v) {
+        return String(v || '').replace(/\D+/g, '').trim();
+      }
+
+      window.__pdResolveCardForClientReply285 = function(phone) {
+        if (typeof state === 'undefined' || !Array.isArray(state.cards)) return null;
+        const p = digits(phone);
+        const tail8 = p.length >= 8 ? p.slice(-8) : p;
+
+        if (p) {
+          const byPhone = state.cards.find((c) => {
+            const cd = digits(c.waPhone || c.phone || c.client);
+            return cd && (cd === p || (tail8.length >= 7 && cd.endsWith(tail8)));
+          });
+          if (byPhone) return byPhone;
+        }
+
+        if (state.activeJsonCardId) {
+          const active = state.cards.find((c) => String(c.id) === String(state.activeJsonCardId));
+          if (active) return active;
+        }
+
+        return state.cards[0] || null;
+      };
+    })();
+
+    // =====================================================================
+    // 286. INSERTAR MENSAJE CON MARCA EXPLÍCITA DE RESPUESTA DEL CLIENTE
+    // =====================================================================
+    (function initInsertClientReplyIntoCard286() {
+      if (window.__pdInsertClientReply286Installed) return;
+      window.__pdInsertClientReply286Installed = true;
+
+      window.__pdSeenClientReplies286 = window.__pdSeenClientReplies286 || new Set();
+
+      window.__pdAppendClientReply286 = function(replyObj) {
+        if (!replyObj || !replyObj.text || typeof window.__pdResolveCardForClientReply285 !== 'function') {
+          return false;
+        }
+        if (window.__pdSeenClientReplies286.has(replyObj.id)) return false;
+
+        const card = window.__pdResolveCardForClientReply285(replyObj.phone);
+        if (!card) return false;
+
+        if (!Array.isArray(card.messages)) card.messages = [];
+
+        const exists = card.messages.some((m) => {
+          if (!m) return false;
+          if (m.id === replyObj.id) return true;
+          const sameText = String(m.text || '').trim() === replyObj.text;
+          const dt = Math.abs(new Date(m.timestamp || 0).getTime() - new Date(replyObj.timestamp || 0).getTime());
+          return sameText && m.senderType === 'client' && dt < 8000;
+        });
+
+        window.__pdSeenClientReplies286.add(replyObj.id);
+        if (exists) return false;
+
+        card.messages.push({
+          id: replyObj.id,
+          senderType: 'client',
+          senderName: replyObj.senderName || (replyObj.phone ? `+${replyObj.phone}` : 'Cliente'),
+          text: replyObj.text,
+          channel: 'Respuesta de Cliente (WA)',
+          isClientReply: true,
+          timestamp: replyObj.timestamp || new Date().toISOString()
+        });
+
+        card.rawMessage = replyObj.text;
+        state.activeJsonCardId = card.id;
+        return true;
+      };
+    })();
+
+    // =====================================================================
+    // 287. ESCUCHAR CONTINUAMENTE /API/WA-BRIDGE POR RESPUESTAS DE CLIENTES
+    // =====================================================================
+    (function initPollClientRepliesFromBridge287() {
+      if (window.__pdPollClientReplies287Installed) return;
+      window.__pdPollClientReplies287Installed = true;
+
+      async function pollReplies() {
+        if (typeof window.__pdParseClientReplyList284 !== 'function') return;
+        if (typeof window.__pdAppendClientReply286 !== 'function') return;
+
+        try {
+          const res = await fetch(`/api/wa-bridge?_r=${Date.now()}`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) return;
+          const json = await res.json().catch(() => null);
+          const replies = window.__pdParseClientReplyList284(json);
+          if (!replies.length) return;
+
+          let added = 0;
+          let lastName = '';
+          replies.forEach((rep) => {
+            if (window.__pdAppendClientReply286(rep)) {
+              added += 1;
+              lastName = rep.senderName;
+            }
+          });
+
+          if (added > 0) {
+            if (typeof saveCardsToStorage === 'function') {
+              try { saveCardsToStorage(); } catch (_) {}
+            }
+            if (typeof window.__pdRenderClientRepliesInWindow288 === 'function') {
+              window.__pdRenderClientRepliesInWindow288();
+            }
+            if (typeof showToast === 'function') {
+              showToast(`El cliente ${lastName || ''} respondió en la conversación.`, 'info');
+            }
+          }
+        } catch (_) {}
+      }
+
+      setTimeout(pollReplies, 600);
+      setInterval(pollReplies, 3000);
+    })();
+
+    // =====================================================================
+    // 288. DIBUJAR BURBUJAS DE RESPUESTA DEL CLIENTE EN #jsonChatWindow
+    // =====================================================================
+    (function initRenderClientRepliesInWindow288() {
+      if (window.__pdRenderClientReplies288Installed) return;
+      window.__pdRenderClientReplies288Installed = true;
+
+      window.__pdRenderClientRepliesInWindow288 = function() {
+        const win = document.getElementById('jsonChatWindow');
+        if (!win || typeof getActiveJsonCard !== 'function') return;
+        const card = getActiveJsonCard();
+        if (!card || !Array.isArray(card.messages)) return;
+
+        card.messages.forEach((m) => {
+          if (!m || m.senderType !== 'client') return;
+          const safeId = String(m.id || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+          const domId = `pd-cli-reply-${safeId}`;
+          if (document.getElementById(domId)) return;
+
+          const existingMatch = Array.from(win.querySelectorAll('p')).some(
+            (p) => String(p.textContent || '').trim() === String(m.text || '').trim()
+          );
+          if (existingMatch) return;
+
+          const row = document.createElement('div');
+          row.id = domId;
+          row.className = 'pd-wa-msg-row-client';
+
+          const hora = new Date(m.timestamp || Date.now()).toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+
+          row.innerHTML = `
+            <div class="pd-wa-bubble-client">
+              <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                <span class="font-bold text-sky-300">${escapeHtml(m.senderName || 'Cliente')}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-950/80 text-sky-200 border border-sky-700/60">Cliente respondió</span>
+              </div>
+              <p class="text-sm text-slate-100 whitespace-pre-line leading-relaxed">${escapeHtml(m.text || '')}</p>
+              <div class="text-[10px] text-slate-400 text-right mt-1">${hora} · ${escapeHtml(m.channel || 'WhatsApp')}</div>
+            </div>
+          `;
+          win.appendChild(row);
+        });
+
+        win.scrollTop = win.scrollHeight;
+      };
+    })();
+
+    // =====================================================================
+    // 289. GARANTIZAR ALINEACIÓN IZQUIERDA EN TODAS LAS BURBUJAS DE CLIENTE
+    // =====================================================================
+    (function initForceClientBubbleLeftAlignment289() {
+      if (window.__pdForceClientLeft289Installed) return;
+      window.__pdForceClientLeft289Installed = true;
+
+      function alignClientBubblesLeft() {
+        const win = document.getElementById('jsonChatWindow');
+        if (!win) return;
+        win.querySelectorAll('.pd-wa-msg-row-client').forEach((row) => {
+          row.style.alignSelf = 'flex-start';
+          row.style.marginLeft = '0';
+          row.style.marginRight = 'auto';
+        });
+      }
+
+      alignClientBubblesLeft();
+      setInterval(alignClientBubblesLeft, 1200);
+    })();
+
+    // =====================================================================
+    // 290. ETIQUETA CLARA "CLIENTE RESPONDIÓ" EN MENSAJES ENTRANTES
+    // =====================================================================
+    (function initBadgeClientResponded290() {
+      if (window.__pdBadgeClientResponded290Installed) return;
+      window.__pdBadgeClientResponded290Installed = true;
+
+      function labelClientMessages() {
+        const win = document.getElementById('jsonChatWindow');
+        if (!win) return;
+        win.querySelectorAll('.pd-wa-msg-row-client').forEach((row) => {
+          const spans = Array.from(row.querySelectorAll('span'));
+          const badge = spans.find((s) => /^(cliente|cliente respondió)$/i.test(String(s.textContent || '').trim()));
+          if (badge) {
+            badge.textContent = 'Cliente respondió';
+          }
+        });
+      }
+
+      labelClientMessages();
+      setInterval(labelClientMessages, 1200);
+    })();
+
+    // =====================================================================
+    // 291. INDICADOR EN CABECERA DE CONVERSACIÓN CUANDO HAY RESPUESTA NUEVA
+    // =====================================================================
+    (function initHeaderNewClientReplyIndicator291() {
+      if (window.__pdHeaderNewReply291Installed) return;
+      window.__pdHeaderNewReply291Installed = true;
+
+      function updateHeaderReplyBadge() {
+        const heading = document.getElementById('selectedClientHeading');
+        if (!heading || typeof getActiveJsonCard !== 'function') return;
+        const card = getActiveJsonCard();
+        if (!card || !Array.isArray(card.messages) || !card.messages.length) return;
+        const last = card.messages[card.messages.length - 1];
+        const isClientLast = last && last.senderType === 'client';
+
+        let tag = document.getElementById('pdClientRespondedHeaderPill');
+        if (!tag) {
+          tag = document.createElement('span');
+          tag.id = 'pdClientRespondedHeaderPill';
+          tag.style.cssText = 'margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;vertical-align:middle;';
+          heading.parentElement && heading.parentElement.appendChild(tag);
+        }
+
+        if (isClientLast) {
+          tag.textContent = 'Cliente respondió';
+          tag.style.background = 'rgba(14, 165, 233, 0.2)';
+          tag.style.color = '#7dd3fc';
+          tag.style.border = '1px solid rgba(56, 189, 248, 0.45)';
+          tag.style.display = 'inline-block';
+        } else {
+          tag.style.display = 'none';
+        }
+      }
+
+      setInterval(updateHeaderReplyBadge, 1000);
+    })();
+
+    // =====================================================================
+    // 292. ACTUALIZAR TARJETA LATERAL CON ÚLTIMA RESPUESTA DEL CLIENTE
+    // =====================================================================
+    (function initSidebarPreviewLastClientReply292() {
+      if (window.__pdSidebarLastReply292Installed) return;
+      window.__pdSidebarLastReply292Installed = true;
+
+      function syncSidebarSnippet() {
+        const list = document.getElementById('clientJsonFilesList');
+        if (!list || typeof state === 'undefined' || !Array.isArray(state.cards)) return;
+
+        list.querySelectorAll('button[data-json-card-id]').forEach((btn) => {
+          const cid = btn.getAttribute('data-json-card-id');
+          const card = state.cards.find((c) => String(c.id) === String(cid));
+          if (!card || !Array.isArray(card.messages) || !card.messages.length) return;
+          const last = card.messages[card.messages.length - 1];
+          const pEls = btn.querySelectorAll('p');
+          const subP = pEls[pEls.length - 1];
+          if (subP && last && last.text) {
+            const prefix = last.senderType === 'client' ? 'Cliente: ' : 'Soporte: ';
+            subP.textContent = `${prefix}${String(last.text).trim()}`;
+          }
+        });
+      }
+
+      setInterval(syncSidebarSnippet, 1400);
+    })();
+
+    // =====================================================================
+    // 293. RESALTAR Borde DE CONVERSACIÓN EN LISTA SI EL CLIENTE RESPONDIÓ
+    // =====================================================================
+    (function initHighlightCardWhenClientReplied293() {
+      if (window.__pdHighlightClientReplied293Installed) return;
+      window.__pdHighlightClientReplied293Installed = true;
+
+      function markCardsWithClientReply() {
+        const list = document.getElementById('clientJsonFilesList');
+        if (!list || typeof state === 'undefined' || !Array.isArray(state.cards)) return;
+
+        list.querySelectorAll('button[data-json-card-id]').forEach((btn) => {
+          const cid = btn.getAttribute('data-json-card-id');
+          const card = state.cards.find((c) => String(c.id) === String(cid));
+          const last = card && Array.isArray(card.messages) && card.messages.length
+            ? card.messages[card.messages.length - 1]
+            : null;
+          if (last && last.senderType === 'client') {
+            btn.style.boxShadow = 'inset 3px 0 0 #38bdf8';
+          } else {
+            btn.style.boxShadow = '';
+          }
+        });
+      }
+
+      setInterval(markCardsWithClientReply, 1400);
+    })();
+
+    // =====================================================================
+    // 294. REFLEJAR RESPUESTA DEL CLIENTE EN EL VISOR JSON EN TIEMPO REAL
+    // =====================================================================
+    (function initLiveJsonViewerClientReplySync294() {
+      if (window.__pdLiveJsonViewerClient294Installed) return;
+      window.__pdLiveJsonViewerClient294Installed = true;
+
+      function refreshJsonCodeBox() {
+        const codeEl = document.getElementById('jsonViewerCode');
+        if (!codeEl || typeof getActiveJsonCard !== 'function' || typeof buildClientJsonDocument !== 'function') return;
+        const card = getActiveJsonCard();
+        if (!card) return;
+        const nextText = JSON.stringify(buildClientJsonDocument(card), null, 2);
+        if (codeEl.textContent !== nextText) {
+          codeEl.textContent = nextText;
+        }
+      }
+
+      setInterval(refreshJsonCodeBox, 1500);
+    })();
+
+    // =====================================================================
+    // 295. SOPORTE PARA REGISTRAR RESPUESTA DE CLIENTE DESDE EL FORMULARIO
+    // =====================================================================
+    (function initAllowClientRoleInComposer295() {
+      if (window.__pdAllowClientRole295Installed) return;
+      window.__pdAllowClientRole295Installed = true;
+
+      const roleSel = document.getElementById('jsonAuthorRole');
+      if (roleSel && !roleSel.dataset.boundClientRole295) {
+        roleSel.dataset.boundClientRole295 = 'true';
+        roleSel.addEventListener('change', () => {
+          if (roleSel.value === 'cliente') {
+            const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+            const nameInp = document.getElementById('jsonAuthorName');
+            if (nameInp && card) {
+              nameInp.value = String(card.client || 'Cliente').split('·')[0].trim();
+            }
+          }
+        });
+      }
+    })();
+
+    // =====================================================================
+    // 296. MARCAR COMO RESPUESTA DE CLIENTE CUANDO EL ROL SELECCIONADO ES CLIENTE
+    // =====================================================================
+    (function initMarkClientRoleSubmission296() {
+      if (window.__pdMarkClientSubmit296Installed) return;
+      window.__pdMarkClientSubmit296Installed = true;
+
+      const form = document.getElementById('jsonAppendMsgForm');
+      if (!form || form.dataset.boundClientSubmit296) return;
+      form.dataset.boundClientSubmit296 = 'true';
+
+      form.addEventListener('submit', () => {
+        const roleSel = document.getElementById('jsonAuthorRole');
+        if (!roleSel || roleSel.value !== 'cliente') return;
+        setTimeout(() => {
+          const card = typeof getActiveJsonCard === 'function' ? getActiveJsonCard() : null;
+          if (!card || !Array.isArray(card.messages) || !card.messages.length) return;
+          const last = card.messages[card.messages.length - 1];
+          last.senderType = 'client';
+          last.channel = 'Respuesta de Cliente';
+          if (typeof saveCardsToStorage === 'function') {
+            try { saveCardsToStorage(); } catch (_) {}
+          }
+          if (typeof window.__pdRenderClientRepliesInWindow288 === 'function') {
+            window.__pdRenderClientRepliesInWindow288();
+          }
+        }, 70);
+      }, true);
+    })();
+
+    // =====================================================================
+    // 297. EVITAR QUE EL ENFORZADOR DE AGENTE SOBREESCRIBA MENSAJES DE CLIENTE
+    // =====================================================================
+    (function initProtectClientMessagesFromAgentOverride297() {
+      if (window.__pdProtectClientMsgs297Installed) return;
+      window.__pdProtectClientMsgs297Installed = true;
+
+      function restoreClientSenderIfMarked() {
+        if (typeof state === 'undefined' || !Array.isArray(state.cards)) return;
+        state.cards.forEach((c) => {
+          if (!c || !Array.isArray(c.messages)) return;
+          c.messages.forEach((m) => {
+            if (!m) return;
+            const ch = String(m.channel || '').toLowerCase();
+            if (m.isClientReply || ch.includes('entrante') || ch.includes('respuesta de cliente')) {
+              m.senderType = 'client';
+            }
+          });
+        });
+      }
+
+      restoreClientSenderIfMarked();
+      setInterval(restoreClientSenderIfMarked, 1500);
+    })();
+
+    // =====================================================================
+    // 298. BAJAR SCROLL AUTOMÁTICAMENTE CUANDO RESPONDE UN CLIENTE
+    // =====================================================================
+    (function initScrollOnClientReply298() {
+      if (window.__pdScrollOnClientReply298Installed) return;
+      window.__pdScrollOnClientReply298Installed = true;
+
+      let prevClientCount = 0;
+
+      function checkNewClientBubbleAndScroll() {
+        const win = document.getElementById('jsonChatWindow');
+        if (!win) return;
+        const clientRows = win.querySelectorAll('.pd-wa-msg-row-client').length;
+        if (clientRows > prevClientCount) {
+          win.scrollTop = win.scrollHeight;
+        }
+        prevClientCount = clientRows;
+      }
+
+      setInterval(checkNewClientBubbleAndScroll, 800);
+    })();
     init();
     
   </script>
