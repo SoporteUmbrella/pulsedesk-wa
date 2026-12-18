@@ -2006,8 +2006,8 @@
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Intervalo de lectura automática</label>
                         <select id="wb-interval" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                            <option value="3" selected>Cada 3 segundos</option>
-                            <option value="5">Cada 5 segundos</option>
+                            <option value="3">Cada 3 segundos</option>
+                            <option value="5" selected>Cada 5 segundos</option>
                             <option value="10">Cada 10 segundos</option>
                             <option value="20">Cada 20 segundos</option>
                             <option value="30">Cada 30 segundos</option>
@@ -2094,6 +2094,9 @@
                     </button>
                     <button id="wb-reload-history-btn" type="button" onclick="reloadAllWaBridgeHistory()" title="Borra la caché local de IDs vistos y vuelve a leer todos los mensajes guardados en el servidor" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
                         <i class="fa-solid fa-clock-rotate-left mr-1"></i>Recargar historial
+                    </button>
+                    <button id="wb-roundtrip-btn" type="button" onclick="testWaBridgeRoundtripRedis()" title="Envía un mensaje de prueba al backend, lo guarda en Redis y confirma que llega a la Bandeja Omnicanal" class="px-3 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-200 border border-emerald-500/35 font-semibold transition">
+                        <i class="fa-solid fa-vial mr-1"></i>Probar recepción real
                     </button>
                     <button id="wb-notif-btn" type="button" onclick="requestWaDesktopNotifications()" title="Activar notificaciones del navegador al recibir mensajes con la pestaña oculta" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">
                         <i class="fa-solid fa-bell mr-1"></i>Alertas PC
@@ -2789,8 +2792,9 @@
         // BANDEJA OMNICANAL + API-WABRIDGE & WEBHOOK (META / VERCEL / GITHUB)
         // =====================================================================
         const PF_STATE_KEY = 'pulseflow_tenants_state_v2';
-        const PF_WB_KEY = 'pulseflow_wabridge_config_v6';
-        const PF_WB_SEEN_KEY = 'pulseflow_wabridge_seen_ids_v6';
+        const PF_WB_KEY = 'pulseflow_wabridge_config_v7';
+        const PF_WB_KEY_PREV = 'pulseflow_wabridge_config_v6';
+        const PF_WB_SEEN_KEY = 'pulseflow_wabridge_seen_ids_v7';
         const PF_SOUND_KEY = 'pulseflow_wa_sound_v1';
         const PF_PROD_FALLBACK = 'https://pulsedesk-wa.vercel.app';
         const PF_IS_FILE_OR_LOCAL = (location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
@@ -2811,7 +2815,7 @@
             webhookUrl: `${PF_DEFAULT_BASE}/api/webhook`,
             verifyToken: 'pulsedesk_verify_token_2026',
             apiKey: '',
-            pollIntervalSec: 3,
+            pollIntervalSec: 5,
             autoCreateChats: true,
             autoReplyAi: false
         };
@@ -3076,13 +3080,32 @@
 
         function pfLoadWaBridgeConfig() {
             try {
-                const raw = localStorage.getItem(PF_WB_KEY);
+                const raw = localStorage.getItem(PF_WB_KEY) || localStorage.getItem(PF_WB_KEY_PREV);
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && typeof parsed === 'object') {
                         waBridgeConfig = Object.assign({}, waBridgeConfig, parsed);
                     }
                 }
+                // Auto-reparar URLs vacías o rotas y garantizar polling unificado razonable
+                if (!String(waBridgeConfig.sendUrl || '').trim()) {
+                    waBridgeConfig.sendUrl = `${PF_DEFAULT_BASE}/api/wa-bridge`;
+                }
+                if (!String(waBridgeConfig.receiveUrl || '').trim()) {
+                    waBridgeConfig.receiveUrl = `${PF_DEFAULT_BASE}/api/wa-bridge`;
+                }
+                if (!String(waBridgeConfig.webhookUrl || '').trim()) {
+                    waBridgeConfig.webhookUrl = `${PF_DEFAULT_BASE}/api/webhook`;
+                }
+                if (!waBridgeConfig.pollIntervalSec || Number(waBridgeConfig.pollIntervalSec) < 3) {
+                    waBridgeConfig.pollIntervalSec = 5;
+                }
+                waBridgeConfig.sendUrlEnabled = true;
+                waBridgeConfig.receiveUrlEnabled = true;
+                waBridgeConfig.webhookUrlEnabled = true;
+                waBridgeConfig.enabled = true;
+                pfSaveWaBridgeConfig();
+
                 const seenRaw = localStorage.getItem(PF_WB_SEEN_KEY);
                 if (seenRaw) {
                     const arr = JSON.parse(seenRaw);
@@ -3486,7 +3509,9 @@
                 pfSetWbLog({ action: 'POST', url: sendUrl, httpStatus: resp.status, response: data });
 
                 if (!resp.ok || data.ok === false) {
-                    const friendly = pfExplainMetaError(errCode, data.error || `HTTP ${resp.status}`);
+                    const friendly = data.hint
+                        ? `${errCode ? '[Meta ' + errCode + '] ' : ''}${data.hint}`
+                        : pfExplainMetaError(errCode, data.error || `HTTP ${resp.status}`);
                     waBridgeRuntime.hasError = true;
                     waBridgeRuntime.lastStatus = `Error envío (HTTP ${resp.status})`;
                     updateWaBridgeIndicators();
@@ -3676,7 +3701,7 @@
             }
         });
 
-        function openWaBridgeModal() {
+        function openWaBridgeModal(runHealthCheck = false) {
             document.getElementById('wb-base-url').value = waBridgeConfig.baseUrl || PF_DEFAULT_BASE || '';
             document.getElementById('wb-mode').value = waBridgeConfig.mode || 'wabridge';
             document.getElementById('wb-interval').value = String(waBridgeConfig.pollIntervalSec ?? 5);
@@ -3699,6 +3724,7 @@
             syncWbUrlInputsDisabledState();
             updateWaBridgeIndicators();
             openModal('modal-wabridge');
+            if (runHealthCheck) setTimeout(() => testWaBridgeHealth(), 150);
         }
 
         function saveWaBridgeSettings() {
@@ -3734,15 +3760,17 @@
             };
             pfSaveWaBridgeConfig();
             try {
+                // Mantener queueEnabled:false en el almacenamiento legado de PulseDesk para evitar doble polling
                 localStorage.setItem('pulsedesk_wa_connection_v1', JSON.stringify({
                     mode: waBridgeConfig.mode === 'cloud_api' ? 'cloud_api' : 'simulation',
                     phoneNumberId: '',
                     relayUrl: waBridgeConfig.sendUrl,
-                    queueUrl: waBridgeConfig.receiveUrl,
-                    relayEnabled: Boolean(sendUrlEnabled && sendUrl),
-                    queueEnabled: Boolean(receiveUrlEnabled && receiveUrl),
-                    accessToken: waBridgeConfig.apiKey
+                    queueUrl: '',
+                    relayEnabled: false,
+                    queueEnabled: false,
+                    accessToken: ''
                 }));
+                if (typeof window.stopAutoInboxPolling === 'function') window.stopAutoInboxPolling();
             } catch (_) {}
 
             waBridgeRuntime.connected = false;
@@ -3771,28 +3799,44 @@
                 return;
             }
             const sep = urlBase.includes('?') ? '&' : '?';
-            const healthUrl = `${urlBase}${sep}action=health&_t=${Date.now()}`;
-            pfSetWbLog(`Ejecutando diagnóstico GET ${healthUrl} ...`);
+            const healthUrl = `${urlBase}${sep}action=health&checkMeta=1&_t=${Date.now()}`;
+            pfSetWbLog(`Validando Vercel, Redis y Meta Graph API (${healthUrl}) ...`);
             try {
                 const r = await fetch(healthUrl, { cache: 'no-store' });
                 const data = await r.json().catch(() => ({}));
                 if (data && data.persistence) waBridgeRuntime.persistence = data.persistence;
+                const metaOk = !data.metaCheck || Boolean(data.metaCheck.ok);
                 waBridgeRuntime.connected = r.ok && Boolean(data.ok);
-                waBridgeRuntime.hasError = !waBridgeRuntime.connected;
+                waBridgeRuntime.hasError = !waBridgeRuntime.connected || !metaOk;
                 const missing = [];
                 if (data.configured) {
                     if (!data.configured.hasToken) missing.push('WHATSAPP_ACCESS_TOKEN');
                     if (!data.configured.hasPhoneNumberId) missing.push('WHATSAPP_PHONE_NUMBER_ID');
                 }
-                waBridgeRuntime.lastStatus = missing.length
-                    ? `Faltan vars en Vercel: ${missing.join(', ')}`
-                    : (waBridgeRuntime.connected ? `Online · ${data.persistence || 'ok'} · ${data.graphVersion || ''}` : `HTTP ${r.status}`);
-                pfSetWbLog({ test: 'HEALTH', httpStatus: r.status, response: data });
+                if (missing.length) {
+                    waBridgeRuntime.lastStatus = `Faltan vars en Vercel: ${missing.join(', ')}`;
+                } else if (!metaOk) {
+                    const mc = data.metaCheck;
+                    waBridgeRuntime.lastStatus = `Meta error ${mc.code || ''}: ${mc.hint || mc.error}`;
+                } else if (waBridgeRuntime.connected) {
+                    const phoneDisp = data.metaCheck && data.metaCheck.displayPhoneNumber ? ` · ${data.metaCheck.displayPhoneNumber}` : '';
+                    waBridgeRuntime.lastStatus = `Online · ${data.persistence || 'ok'}${phoneDisp}`;
+                } else {
+                    waBridgeRuntime.lastStatus = `HTTP ${r.status}`;
+                }
+                pfSetWbLog({ test: 'HEALTH + META', httpStatus: r.status, response: data });
                 updateWaBridgeIndicators();
-                showToast(
-                    missing.length ? `Faltan variables en Vercel: ${missing.join(', ')}` : (r.ok ? `Backend OK (${data.persistence || 'ok'})` : `Diagnóstico HTTP ${r.status}`),
-                    missing.length ? 'warning' : (r.ok ? 'success' : 'error')
-                );
+                if (missing.length) {
+                    showToast(`Faltan variables en Vercel: ${missing.join(', ')}`, 'warning');
+                } else if (!metaOk) {
+                    const mc = data.metaCheck;
+                    showToast(`[Meta ${mc.code || 'ERR'}] ${mc.hint || mc.error}`, 'error');
+                } else if (r.ok) {
+                    const pn = data.metaCheck && data.metaCheck.displayPhoneNumber ? ` (${data.metaCheck.displayPhoneNumber})` : '';
+                    showToast(`Todo OK: ${data.persistence || 'ok'}${pn}`, 'success');
+                } else {
+                    showToast(`Diagnóstico HTTP ${r.status}`, 'error');
+                }
             } catch (err) {
                 waBridgeRuntime.connected = false;
                 waBridgeRuntime.hasError = true;
@@ -3829,6 +3873,73 @@
             try { localStorage.removeItem(PF_WB_SEEN_KEY); } catch (_) {}
             pfSetWbLog('Caché de IDs vistos limpiada. Releyendo historial desde el servidor...');
             await pollWaBridgeNow(true);
+        }
+
+        async function testWaBridgeRoundtripRedis() {
+            const urlBase = (document.getElementById('wb-send-url')?.value || waBridgeConfig.sendUrl || '').trim();
+            if (!urlBase || pfIsRelativeOnFile(urlBase)) {
+                showToast('Configura primero la URL https:// de tu backend Vercel.', 'warning');
+                return;
+            }
+            const active = getChat();
+            const phone = pfOnlyDigits(document.getElementById('wb-quick-to')?.value || (active && active.channel === 'whatsapp' ? (active.waPhone || active.phone) : '')) || '584122800041';
+            const testMsg = {
+                id: `test-rt-${Date.now()}`,
+                incoming: true,
+                from: phone,
+                senderName: (active && active.channel === 'whatsapp' && active.name) || 'Prueba Recepción Redis',
+                text: `Prueba recepción real OK (${new Date().toLocaleTimeString('es-VE')})`
+            };
+            pfSetWbLog(`1) Enviando POST entrante a ${urlBase} ...`);
+            try {
+                const r = await fetch(urlBase, {
+                    method: 'POST',
+                    headers: pfBuildBridgeHeaders(true),
+                    cache: 'no-store',
+                    body: JSON.stringify(testMsg)
+                });
+                const d = await r.json().catch(() => ({}));
+                pfSetWbLog({ step: 'POST_INCOMING', httpStatus: r.status, response: d });
+                if (!r.ok || d.ok === false) {
+                    showToast(`Falló prueba de recepción: ${d.error || 'HTTP ' + r.status}`, 'error');
+                    return;
+                }
+                showToast(`Guardado en ${d.persistence || 'servidor'}. Leyendo en bandeja...`, 'info');
+                setTimeout(() => pollWaBridgeNow(true), 350);
+            } catch (err) {
+                pfSetWbLog({ step: 'POST_INCOMING', ok: false, error: err && err.message ? err.message : 'Error de red' });
+                showToast('Error de red al probar recepción real.', 'error');
+            }
+        }
+
+        async function pfRetryChatWithTemplate(chatId) {
+            const t = getTenant();
+            const c = (t.chats || []).find(x => x.id === chatId);
+            if (!c) return;
+            const targetPhone = c.waPhone || c.phone;
+            const msgObj = {
+                sender: 'agent',
+                text: '[Plantilla Meta: hello_world (en_US)]',
+                time: getTime(),
+                status: 'sending'
+            };
+            c.lastActivityMs = Date.now();
+            c.messages.push(msgObj);
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+            const res = await pfSendViaWaBridge(targetPhone, '', { type: 'template', templateName: 'hello_world', languageCode: 'en_US' });
+            if (res.ok) {
+                msgObj.status = res.wamid ? 'sent_api' : 'sent_bridge';
+                msgObj.statusDetail = res.wamid ? `Meta ID: ${res.wamid}` : 'OK';
+                msgObj.wamid = res.wamid || '';
+                msgObj.errorCode = null;
+                showToast('Plantilla hello_world enviada por WhatsApp', 'success');
+            } else {
+                msgObj.status = 'failed';
+                msgObj.errorCode = res.code || null;
+                msgObj.statusDetail = res.reason;
+                showToast(`No se pudo enviar plantilla: ${res.reason}`, 'error');
+            }
+            renderActiveChat(); renderChatList(); pfSaveAppState();
         }
 
         async function testWaBridgeWebhookVerify() {
@@ -4060,6 +4171,7 @@
                         ? await pfSendViaWaBridge(formattedPhone, '', { type: 'template', templateName: tplName, languageCode: tplLang })
                         : await pfSendViaWaBridge(formattedPhone, initialMsg);
                     msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                    msgObj.errorCode = res.ok ? null : (res.code || null);
                     msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'HTTP 200 Bridge') : res.reason;
                     msgObj.wamid = res.wamid || '';
                     showToast(res.ok ? `Chat creado y enviado a ${formattedPhone}` : `No enviado: ${res.reason}`, res.ok ? 'success' : 'error');
@@ -4372,9 +4484,17 @@
                     if (m.sender === 'passenger') {
                         return `<div class="flex justify-start"><div class="max-w-[78%] pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm"><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-2 mt-1"><span class="text-[10px] text-slate-400">${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div></div>`;
                     }
-                    const failNote = (m.status === 'failed' || m.status === 'error') && m.statusDetail
-                        ? `<p class="text-[10px] text-rose-200/95 bg-black/25 rounded-lg px-2 py-1 mt-1.5 leading-snug"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</p>`
-                        : '';
+                    let failNote = '';
+                    if ((m.status === 'failed' || m.status === 'error') && m.statusDetail) {
+                        const codeNum = Number(m.errorCode || 0);
+                        let actionBtn = '';
+                        if (codeNum === 131047 || String(m.statusDetail).includes('131047')) {
+                            actionBtn = `<button type="button" onclick="pfRetryChatWithTemplate('${escapeHtml(c.id)}')" class="mt-1.5 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar plantilla hello_world</button>`;
+                        } else if (codeNum === 131005 || codeNum === 190 || codeNum === 100 || /131005|190/.test(String(m.statusDetail))) {
+                            actionBtn = `<button type="button" onclick="openWaBridgeModal(true)" class="mt-1.5 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Revisar y probar API</button>`;
+                        }
+                        failNote = `<div class="text-[10px] text-rose-200/95 bg-black/30 rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"><div><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</div>${actionBtn}</div>`;
+                    }
                     if (m.sender === 'ai') {
                         return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
                     }
@@ -4444,6 +4564,7 @@
                         showToast(res.wamid ? 'Mensaje enviado por WhatsApp' : 'Enviado al bridge de WhatsApp', 'success');
                     } else {
                         msgObj.status = 'failed';
+                        msgObj.errorCode = res.code || null;
                         msgObj.statusDetail = res.reason || 'Sin respuesta de api-wabridge';
                         showToast(`No se pudo enviar: ${msgObj.statusDetail}`, 'error');
                     }
@@ -4983,7 +5104,7 @@
             restartWaBridgeTimer();
             updateWaBridgeIndicators();
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 300);
+                setTimeout(() => pollWaBridgeNow(false), 250);
             }
             openAuthOverlay();
         };
@@ -7399,6 +7520,7 @@
     }
 
     async function runAutoQueueTick() {
+      if (!window.pfUseLegacyBridgePollers) return;
       if (state.waConfig?.queueEnabled === false) return;
       const safeQueueUrl = sanitizeUrlForRequest(state.waConfig?.queueUrl || '');
       if (!safeQueueUrl) return;
@@ -7439,6 +7561,10 @@
     }
 
     function startAutoInboxPolling() {
+      if (!window.pfUseLegacyBridgePollers) {
+        stopAutoInboxPolling();
+        return;
+      }
       if (AUTO_INBOX_CONFIG.pollTimer) {
         clearInterval(AUTO_INBOX_CONFIG.pollTimer);
       }
@@ -7454,6 +7580,7 @@
         AUTO_INBOX_CONFIG.pollTimer = null;
       }
     }
+    window.stopAutoInboxPolling = stopAutoInboxPolling;
 
     window.addEventListener('message', (event) => {
       const payload = event?.data;
@@ -7737,7 +7864,7 @@
       ensureAutoStagingBar();
       updateAutoStagingBar();
       renderAll();
-      if (state.waConfig?.queueUrl && state.waConfig?.queueEnabled !== false) {
+      if (window.pfUseLegacyBridgePollers && state.waConfig?.queueUrl && state.waConfig?.queueEnabled !== false) {
         startAutoInboxPolling();
       }
     }
@@ -11753,8 +11880,11 @@
     async function pdBridgeFetchIncoming(sinceMs = 0) {
       if (typeof window.pfIsWaReceiveEnabled === 'function' && !window.pfIsWaReceiveEnabled()) return [];
       try {
-        const q = sinceMs > 0 ? `?since=${encodeURIComponent(String(sinceMs))}` : '';
-        const res = await fetch(`${PD_WA_BRIDGE_CLIENT.endpoint}${q}`, { cache: 'no-store' });
+        const recvEndpoint = (typeof window.pfGetWaReceiveUrl === 'function' && window.pfGetWaReceiveUrl()) || PD_WA_BRIDGE_CLIENT.endpoint;
+        const reqHeaders = (typeof window.pfGetWaAuthHeaders === 'function') ? window.pfGetWaAuthHeaders(false) : {};
+        const sep = recvEndpoint.includes('?') ? '&' : '?';
+        const q = sinceMs > 0 ? `${sep}since=${encodeURIComponent(String(sinceMs))}` : '';
+        const res = await fetch(`${recvEndpoint}${q}`, { headers: reqHeaders, cache: 'no-store' });
         if (!res.ok) return [];
         const data = await res.json().catch(() => ({}));
         return Array.isArray(data.messages) ? data.messages : [];
@@ -11889,7 +12019,7 @@
 
       if (typeof window.pfIsWaWebhookEnabled === 'function' && window.pfIsWaWebhookEnabled()) try {
         const baseOrig = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl().replace(/\/api\/wa-bridge.*$/i, '')) || '';
-        const r2 = await fetch(`${baseOrig}/api/webhook?hub.mode=subscribe&hub.verify_token=pulsedesk_verify_token_2026&hub.challenge=PING_OK`, { cache: 'no-store' });
+        const r2 = await fetch(`${baseOrig}/api/webhook?hub.mode=subscribe&hub.verify_token=${encodeURIComponent(waBridgeConfig.verifyToken || 'pulsedesk_verify_token_2026')}&hub.challenge=PING_OK`, { cache: 'no-store' });
         const t2 = await r2.text();
         report.webhookOk = r2.ok && t2.trim() === 'PING_OK';
       } catch (_) {}
@@ -14308,9 +14438,11 @@
         };
 
         try {
-          const resp = await fetch('/api/wa-bridge', {
+          const sendEndpoint = (typeof window.pfGetWaSendUrl === 'function' && window.pfGetWaSendUrl()) || '/api/wa-bridge';
+          const reqHeaders = (typeof window.pfGetWaAuthHeaders === 'function') ? window.pfGetWaAuthHeaders(true) : { 'Content-Type': 'application/json' };
+          const resp = await fetch(sendEndpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: reqHeaders,
             cache: 'no-store',
             body: JSON.stringify(payload)
           });
