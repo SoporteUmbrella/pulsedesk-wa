@@ -483,11 +483,27 @@
                 <div class="p-3 border-b border-slate-800 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-white tracking-tight truncate">Chats Omnicanal</span>
-                        <button type="button" onclick="openNewChatModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition shrink-0">
-                            <i class="fa-solid fa-plus text-[10px]"></i>
-                            <span>Nuevo Chat</span>
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
+                                <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
+                            </button>
+                            <button type="button" id="inbox-sync-btn" onclick="pollWaBridgeNow(true)" title="Sincronizar mensajes entrantes ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
+                                <i id="inbox-sync-icon" class="fa-solid fa-rotate"></i>
+                            </button>
+                            <button type="button" onclick="openNewChatModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition shrink-0">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                <span>Nuevo Chat</span>
+                            </button>
+                        </div>
                     </div>
+                    <!-- Estado en vivo de recepción WhatsApp -->
+                    <button type="button" onclick="openWaBridgeModal()" id="inbox-wa-live-bar" class="w-full px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-2 text-[10px] transition text-left">
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <span id="inbox-wa-live-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                            <span id="inbox-wa-live-text" class="font-semibold text-slate-300 truncate">WA: conectando...</span>
+                        </span>
+                        <span id="inbox-wa-live-count" class="font-mono text-emerald-400 shrink-0"></span>
+                    </button>
                     <!-- Búsqueda -->
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
@@ -1970,7 +1986,7 @@
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-emerald-500/25 space-y-2">
                     <label for="wb-base-url" class="block font-bold text-emerald-300 text-[11px]">URL Base de tu backend Vercel (atajo rápido)</label>
                     <div class="flex flex-col sm:flex-row gap-2">
-                        <input id="wb-base-url" type="text" placeholder="Ej. https://tu-proyecto.vercel.app (dejar vacío para mismo dominio)" class="flex-1 rounded-xl px-3 py-2 text-xs font-mono">
+                        <input id="wb-base-url" type="text" placeholder="Ej. https://pulsedesk-wa.vercel.app" class="flex-1 rounded-xl px-3 py-2 text-xs font-mono">
                         <button type="button" onclick="applyWbBaseUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold shrink-0 transition">
                             <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Autocompletar URLs
                         </button>
@@ -1990,8 +2006,8 @@
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Intervalo de lectura automática</label>
                         <select id="wb-interval" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                            <option value="3">Cada 3 segundos</option>
-                            <option value="5" selected>Cada 5 segundos</option>
+                            <option value="3" selected>Cada 3 segundos</option>
+                            <option value="5">Cada 5 segundos</option>
                             <option value="10">Cada 10 segundos</option>
                             <option value="20">Cada 20 segundos</option>
                             <option value="30">Cada 30 segundos</option>
@@ -2075,6 +2091,12 @@
                     </button>
                     <button id="wb-sync-now-btn" type="button" onclick="pollWaBridgeNow(true)" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-500/35 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-rotate mr-1"></i>Sincronizar ahora
+                    </button>
+                    <button id="wb-reload-history-btn" type="button" onclick="reloadAllWaBridgeHistory()" title="Borra la caché local de IDs vistos y vuelve a leer todos los mensajes guardados en el servidor" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i>Recargar historial
+                    </button>
+                    <button id="wb-notif-btn" type="button" onclick="requestWaDesktopNotifications()" title="Activar notificaciones del navegador al recibir mensajes con la pestaña oculta" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">
+                        <i class="fa-solid fa-bell mr-1"></i>Alertas PC
                     </button>
                 </div>
 
@@ -2466,15 +2488,23 @@
             if (appState.currentView === 'audit') renderAuditLog();
         }
 
-        function showToast(msg, type = 'info') {
+        function showToast(msg, type = 'info', onClick = null) {
             const c = document.getElementById('toast-container');
+            if (!c) return;
             const bg = { success: 'bg-emerald-600', error: 'bg-rose-600', warning: 'bg-amber-600', ai: 'gemini-gradient', info: 'bg-slate-900' }[type] || 'bg-slate-900';
             const el = document.createElement('div');
-            el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all transform translate-y-2 opacity-0`;
+            const clickable = typeof onClick === 'function' ? 'pointer-events-auto cursor-pointer hover:brightness-110 ring-1 ring-white/20' : '';
+            el.className = `${bg} ${clickable} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all transform translate-y-2 opacity-0`;
             el.textContent = msg;
+            if (typeof onClick === 'function') {
+                el.addEventListener('click', () => {
+                    try { onClick(); } catch (_) {}
+                    el.remove();
+                });
+            }
             c.appendChild(el);
             requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 3500);
+            setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, typeof onClick === 'function' ? 6000 : 3500);
         }
 
         function downloadBlob(content, filename, mime) {
@@ -2575,6 +2605,9 @@
             logAudit('Seguridad/Auth', 'Info', `Inicio de sesión exitoso de ${u.name} (${u.email}).`);
             renderAll();
             switchView('inbox');
+            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+                setTimeout(() => pollWaBridgeNow(false), 200);
+            }
             showToast(`Bienvenido, ${u.name}`, 'success');
         }
 
@@ -2585,6 +2618,9 @@
             logAudit('Seguridad/Auth', 'Info', `Cambio rápido de sesión a ${u.name} (${u.role}).`);
             renderAll();
             switchView('inbox');
+            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+                setTimeout(() => pollWaBridgeNow(false), 200);
+            }
             showToast(`Sesión activa: ${u.name} (${u.role})`, 'info');
         }
 
@@ -2753,10 +2789,12 @@
         // BANDEJA OMNICANAL + API-WABRIDGE & WEBHOOK (META / VERCEL / GITHUB)
         // =====================================================================
         const PF_STATE_KEY = 'pulseflow_tenants_state_v2';
-        const PF_WB_KEY = 'pulseflow_wabridge_config_v5';
-        const PF_WB_SEEN_KEY = 'pulseflow_wabridge_seen_ids_v2';
+        const PF_WB_KEY = 'pulseflow_wabridge_config_v6';
+        const PF_WB_SEEN_KEY = 'pulseflow_wabridge_seen_ids_v6';
+        const PF_SOUND_KEY = 'pulseflow_wa_sound_v1';
+        const PF_PROD_FALLBACK = 'https://pulsedesk-wa.vercel.app';
         const PF_IS_FILE_OR_LOCAL = (location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
-        const PF_DEFAULT_BASE = PF_IS_FILE_OR_LOCAL ? '' : location.origin;
+        const PF_DEFAULT_BASE = PF_IS_FILE_OR_LOCAL ? PF_PROD_FALLBACK : location.origin;
 
         // Poller unificado: desactiva los 6 bucles duplicados heredados de PulseDesk
         window.pfUseLegacyBridgePollers = false;
@@ -2768,12 +2806,12 @@
             sendUrlEnabled: true,
             receiveUrlEnabled: true,
             webhookUrlEnabled: true,
-            sendUrl: PF_DEFAULT_BASE ? `${PF_DEFAULT_BASE}/api/wa-bridge` : '/api/wa-bridge',
-            receiveUrl: PF_DEFAULT_BASE ? `${PF_DEFAULT_BASE}/api/wa-bridge` : '/api/wa-bridge',
-            webhookUrl: PF_DEFAULT_BASE ? `${PF_DEFAULT_BASE}/api/webhook` : '/api/webhook',
+            sendUrl: `${PF_DEFAULT_BASE}/api/wa-bridge`,
+            receiveUrl: `${PF_DEFAULT_BASE}/api/wa-bridge`,
+            webhookUrl: `${PF_DEFAULT_BASE}/api/webhook`,
             verifyToken: 'pulsedesk_verify_token_2026',
             apiKey: '',
-            pollIntervalSec: 5,
+            pollIntervalSec: 3,
             autoCreateChats: true,
             autoReplyAi: false
         };
@@ -2781,16 +2819,103 @@
         let waBridgeRuntime = {
             timer: null,
             polling: false,
-            lastSinceMs: 0,
+            firstPollDone: false,
             lastSyncAt: null,
-            lastStatus: PF_IS_FILE_OR_LOCAL ? 'Ingresa tu URL de Vercel en Conectar WhatsApp' : 'Listo para conectar',
+            lastStatus: 'Conectando con API WhatsApp...',
             connected: false,
             hasError: false,
             persistence: '—',
             receivedCount: 0,
             sentCount: 0,
+            soundEnabled: true,
+            baseTitle: document.title || 'PulseFlow Enterprise',
             seenIds: new Set()
         };
+
+        function pfLoadSoundPref() {
+            try {
+                const v = localStorage.getItem(PF_SOUND_KEY);
+                waBridgeRuntime.soundEnabled = v !== '0';
+            } catch (_) { waBridgeRuntime.soundEnabled = true; }
+            pfRenderSoundIcon();
+        }
+
+        function pfRenderSoundIcon() {
+            const ic = document.getElementById('inbox-sound-icon');
+            const btn = document.getElementById('inbox-sound-btn');
+            if (ic) ic.className = waBridgeRuntime.soundEnabled ? 'fa-solid fa-bell' : 'fa-solid fa-bell-slash';
+            if (btn) btn.className = waBridgeRuntime.soundEnabled
+                ? 'w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition'
+                : 'w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-500 border border-slate-800 flex items-center justify-center text-[11px] transition';
+        }
+
+        function toggleWaSound() {
+            waBridgeRuntime.soundEnabled = !waBridgeRuntime.soundEnabled;
+            try { localStorage.setItem(PF_SOUND_KEY, waBridgeRuntime.soundEnabled ? '1' : '0'); } catch (_) {}
+            pfRenderSoundIcon();
+            showToast(waBridgeRuntime.soundEnabled ? 'Sonido de mensajes nuevos activado' : 'Sonido silenciado', 'info');
+            if (waBridgeRuntime.soundEnabled) pfPlayIncomingChime();
+        }
+
+        function pfPlayIncomingChime() {
+            if (!waBridgeRuntime.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.26);
+                setTimeout(() => { try { ctx.close(); } catch (_) {} }, 400);
+            } catch (_) {}
+        }
+
+        function requestWaDesktopNotifications() {
+            if (!('Notification' in window)) {
+                showToast('Tu navegador no soporta notificaciones de escritorio.', 'warning');
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                showToast('Las alertas de escritorio ya están activas.', 'success');
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                showToast(
+                    perm === 'granted' ? 'Alertas de escritorio activadas' : 'Permiso de alertas denegado',
+                    perm === 'granted' ? 'success' : 'info'
+                );
+            }).catch(() => {});
+        }
+
+        function pfNotifyDesktop(senderName, textBody, chatId) {
+            if (!('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
+            try {
+                const n = new Notification(`WhatsApp · ${senderName}`, { body: String(textBody || '').slice(0, 140) });
+                n.onclick = () => {
+                    window.focus();
+                    if (chatId) { switchView('inbox'); selectChat(chatId); }
+                    n.close();
+                };
+            } catch (_) {}
+        }
+
+        function pfUpdateTabUnreadTitle() {
+            try {
+                const t = getTenant();
+                const total = (t.chats || []).reduce((a, c) => a + Number(c.unread || 0), 0);
+                document.title = total > 0 ? `(${total}) ${waBridgeRuntime.baseTitle}` : waBridgeRuntime.baseTitle;
+            } catch (_) {}
+        }
 
         function pfIsRelativeOnFile(url) {
             return location.protocol === 'file:' && String(url || '').trim().startsWith('/');
@@ -2807,7 +2932,9 @@
 
         function pfExplainMetaError(code, fallbackMsg) {
             const map = {
-                190: 'Token expirado o inválido (WHATSAPP_ACCESS_TOKEN). Genera un System User Token permanente en Meta.',
+                190: 'Token expirado o inválido (WHATSAPP_ACCESS_TOKEN). Genera uno nuevo o un System User Token permanente en Meta.',
+                131005: 'Acceso denegado en Meta: el token no tiene permiso sobre ese Phone Number ID (revisa WHATSAPP_ACCESS_TOKEN y WHATSAPP_PHONE_NUMBER_ID en Vercel).',
+                131026: 'Meta no pudo entregar el mensaje a este número (puede no tener WhatsApp o tener bloqueados mensajes de empresa).',
                 131030: 'Número no autorizado en la lista de pruebas de Meta. Agrégalo en "Para" (Recipients) en Meta Developers.',
                 131047: 'Fuera de la ventana de 24 h: el cliente no ha escrito recientemente. Envía una plantilla aprobada (ej. hello_world).',
                 132000: 'Parámetros de plantilla incorrectos o no coinciden con la plantilla aprobada en Meta.',
@@ -2937,6 +3064,12 @@
                     if (saved.selectedChatId) {
                         appState.selectedChatId = saved.selectedChatId;
                     }
+                    // Migración: reactivar escucha en chats de WhatsApp que hayan quedado en false desde v4
+                    Object.values(appState.tenants).forEach(tenant => {
+                        (tenant.chats || []).forEach(c => {
+                            if (c && c.channel === 'whatsapp') c.waBridgeListen = true;
+                        });
+                    });
                 }
             } catch (_) {}
         }
@@ -2986,6 +3119,9 @@
             const sideDot = document.getElementById('dot-ch-whatsapp');
             const modDot = document.getElementById('wb-modal-status-dot');
             const modTxt = document.getElementById('wb-modal-status-text');
+            const barDot = document.getElementById('inbox-wa-live-dot');
+            const barTxt = document.getElementById('inbox-wa-live-text');
+            const barCnt = document.getElementById('inbox-wa-live-count');
             const statStore = document.getElementById('wb-stat-store');
             const statIn = document.getElementById('wb-stat-in');
             const statOut = document.getElementById('wb-stat-out');
@@ -3005,6 +3141,17 @@
             }
             if (modDot) modDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`;
             if (modTxt) modTxt.textContent = statusLabel;
+            if (barDot) barDot.className = `w-2 h-2 rounded-full shrink-0 ${dotClass}`;
+            if (barTxt) {
+                barTxt.textContent = !anyEnabled
+                    ? 'WA: deshabilitado (toca para activar)'
+                    : (isLive
+                        ? `WA en vivo${waBridgeRuntime.persistence === 'redis' ? ' · Redis' : (waBridgeRuntime.persistence === 'memory' ? ' · Mem' : '')}`
+                        : `WA: ${statusLabel}`);
+            }
+            if (barCnt) {
+                barCnt.textContent = waBridgeRuntime.lastSyncAt ? waBridgeRuntime.lastSyncAt : '';
+            }
             if (statStore) {
                 statStore.textContent = waBridgeRuntime.persistence === 'redis'
                     ? 'Redis (persistente)'
@@ -3024,7 +3171,10 @@
                 if (c.channel !== 'whatsapp') return false;
                 const cd = pfOnlyDigits(c.waPhone || c.phone);
                 if (!cd) return false;
-                return cd === clean || (tail8.length >= 7 && cd.endsWith(tail8));
+                const cdTail8 = cd.slice(-8);
+                return cd === clean ||
+                    (tail8.length >= 7 && cd.endsWith(tail8)) ||
+                    (cdTail8.length >= 7 && clean.endsWith(cdTail8));
             }) || null;
         }
 
@@ -3049,7 +3199,7 @@
             const cleanText = String(textBody || '').trim();
             if (!cleanText) return null;
 
-            const rawTs = item.receivedAt || item.timestamp || item.createdAt || item.date || item.fecha_hora || Date.now();
+            const rawTs = item.sentAt || item.timestamp || item.receivedAt || item.createdAt || item.date || item.fecha_hora || Date.now();
             let ms = Number(rawTs);
             if (!isNaN(ms) && ms > 0 && ms < 1e12) ms *= 1000;
             const dt = !isNaN(ms) && ms > 0 ? new Date(ms) : new Date(rawTs);
@@ -3129,10 +3279,6 @@
                 const statusName = String(st && st.status || '').trim().toLowerCase();
                 if (!wamid || !statusName) return;
 
-                if (st.receivedAt && Number(st.receivedAt) > waBridgeRuntime.lastSinceMs) {
-                    waBridgeRuntime.lastSinceMs = Number(st.receivedAt);
-                }
-
                 Object.values(appState.tenants || {}).forEach(tenant => {
                     (tenant.chats || []).forEach(chat => {
                         (chat.messages || []).forEach(m => {
@@ -3187,22 +3333,24 @@
                 };
                 t.chats.unshift(chat);
                 created = true;
-            } else if (chat.waBridgeListen === false) {
-                waBridgeRuntime.seenIds.add(msg.id);
-                pfPersistSeenIds();
-                return false;
+            } else {
+                chat.waBridgeListen = true;
+                if (msg.senderName && !msg.senderName.startsWith('WhatsApp +') && (chat.name || '').startsWith('WhatsApp +')) {
+                    chat.name = msg.senderName;
+                }
             }
 
+            const hasStrongId = Boolean(msg.id && !String(msg.id).startsWith('wb-'));
             const isDup = (chat.messages || []).some(m =>
-                m.externalId === msg.id || (m.sender === 'passenger' && m.text === msg.text && m.time === msg.timeLabel)
+                m.externalId === msg.id ||
+                (!hasStrongId && m.sender === 'passenger' && m.text === msg.text && m.time === msg.timeLabel)
             );
             waBridgeRuntime.seenIds.add(msg.id);
             pfPersistSeenIds();
-            if (msg.receivedAtMs && msg.receivedAtMs > waBridgeRuntime.lastSinceMs) {
-                waBridgeRuntime.lastSinceMs = msg.receivedAtMs;
-            }
             if (isDup) return false;
 
+            const actMs = Number(msg.receivedAtMs || Date.now());
+            chat.lastActivityMs = Math.max(Number(chat.lastActivityMs || 0), actMs);
             chat.messages.push({
                 sender: 'passenger',
                 text: msg.text,
@@ -3215,7 +3363,8 @@
                 source: sourceLabel
             });
 
-            if (chat.id !== appState.selectedChatId || appState.currentView !== 'inbox') {
+            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
+            if (chat.id !== appState.selectedChatId || appState.currentView !== 'inbox' || !authHidden) {
                 chat.unread = (chat.unread || 0) + 1;
             }
             waBridgeRuntime.receivedCount += 1;
@@ -3388,10 +3537,12 @@
             }
 
             waBridgeRuntime.polling = true;
+            const syncIcon = document.getElementById('inbox-sync-icon');
+            if (syncIcon) syncIcon.classList.add('fa-spin');
             try {
                 const sep = urlBase.includes('?') ? '&' : '?';
-                const sinceParam = showFeedback ? 0 : Math.max(0, waBridgeRuntime.lastSinceMs - 1000);
-                const fullUrl = `${urlBase}${sep}since=${encodeURIComponent(String(sinceParam))}&_t=${Date.now()}`;
+                // Always read full rolling window (<=200 items) and deduplicate strictly by seenIds so delayed Meta webhooks are NEVER skipped
+                const fullUrl = `${urlBase}${sep}since=0&_t=${Date.now()}`;
 
                 const resp = await fetch(fullUrl, { method: 'GET', headers: pfBuildBridgeHeaders(false), cache: 'no-store' });
                 const rawText = await resp.text();
@@ -3419,26 +3570,60 @@
 
                 const incoming = pfExtractIncomingList(data);
                 let added = 0;
+                let pdAdded = 0;
+                let lastChatId = null;
                 let lastSender = '';
+                let lastPreview = '';
                 incoming.forEach(item => {
                     const res = pfIngestIncomingWhatsAppMessage(item, 'WhatsApp API');
                     if (res) {
                         added += 1;
+                        lastChatId = res.chat.id;
                         lastSender = res.chat.name;
+                        lastPreview = item.text;
                     }
                     // Espejar a PulseDesk (Centro de Incidencias) si está cargado, sin bucles
                     try {
                         if (typeof window.__pdDeliverCustomerMessageToApp281 === 'function') {
                             window.__pfMirroringFromUnifiedPoller = true;
-                            window.__pdDeliverCustomerMessageToApp281(item);
+                            if (window.__pdDeliverCustomerMessageToApp281(item)) pdAdded += 1;
                             window.__pfMirroringFromUnifiedPoller = false;
                         }
                     } catch (_) { window.__pfMirroringFromUnifiedPoller = false; }
                 });
 
+                if (pdAdded > 0 && typeof window.__pdFlushCustomerIncomingUi282 === 'function') {
+                    try { window.__pdFlushCustomerIncomingUi282(pdAdded); } catch (_) {}
+                }
+                if (pdAdded > 0 && typeof window.pdRefreshView === 'function' && appState.currentView === 'pulsedesk') {
+                    try { window.pdRefreshView(); } catch (_) {}
+                }
+
                 const statusChanged = pfApplyStatusesFromBridge(data && data.statuses);
                 const storeTag = waBridgeRuntime.persistence === 'redis' ? 'Redis' : (waBridgeRuntime.persistence === 'memory' ? 'Mem' : '');
                 waBridgeRuntime.lastStatus = `Conectado${storeTag ? ' · ' + storeTag : ''} · sync ${waBridgeRuntime.lastSyncAt}`;
+
+                if (added > 0) {
+                    const openLatest = () => {
+                        if (lastChatId) {
+                            switchView('inbox');
+                            selectChat(lastChatId);
+                        }
+                    };
+                    if (waBridgeRuntime.firstPollDone) {
+                        pfPlayIncomingChime();
+                        pfNotifyDesktop(lastSender, lastPreview, lastChatId);
+                    }
+                    showToast(
+                        added === 1
+                            ? `WhatsApp · ${lastSender}: ${String(lastPreview).slice(0, 60)}`
+                            : `${added} mensajes nuevos de WhatsApp (${lastSender})`,
+                        'success',
+                        openLatest
+                    );
+                } else if (showFeedback) {
+                    showToast(`Sincronizado (${incoming.length} revisados, sin nuevos)`, 'info');
+                }
 
                 if (showFeedback) {
                     pfSetWbLog({
@@ -3446,21 +3631,18 @@
                         url: urlBase,
                         httpStatus: resp.status,
                         persistence: waBridgeRuntime.persistence,
-                        leidos: incoming.length,
+                        leidos_del_servidor: incoming.length,
                         nuevos_en_bandeja: added,
+                        nuevos_en_incidencias: pdAdded,
                         estados_actualizados: (data && Array.isArray(data.statuses)) ? data.statuses.length : 0
                     });
-                    showToast(
-                        added > 0 ? `${added} mensaje(s) nuevo(s) de ${lastSender}` : `Sincronizado (${incoming.length} revisados, sin nuevos)`,
-                        added > 0 ? 'success' : 'info'
-                    );
-                } else if (added > 0) {
-                    showToast(`Nuevo mensaje WA de ${lastSender}`, 'success');
                 }
 
+                waBridgeRuntime.firstPollDone = true;
                 if (added > 0 || statusChanged) {
                     renderChatList();
                     renderActiveChat();
+                    pfUpdateTabUnreadTitle();
                 }
             } catch (err) {
                 waBridgeRuntime.connected = false;
@@ -3472,6 +3654,7 @@
                 }
             } finally {
                 waBridgeRuntime.polling = false;
+                if (syncIcon) syncIcon.classList.remove('fa-spin');
                 updateWaBridgeIndicators();
             }
         }
@@ -3500,9 +3683,9 @@
             document.getElementById('wb-send-enabled').checked = Boolean(waBridgeConfig.sendUrlEnabled);
             document.getElementById('wb-receive-enabled').checked = Boolean(waBridgeConfig.receiveUrlEnabled);
             document.getElementById('wb-webhook-enabled').checked = Boolean(waBridgeConfig.webhookUrlEnabled);
-            document.getElementById('wb-send-url').value = waBridgeConfig.sendUrl || '/api/wa-bridge';
-            document.getElementById('wb-receive-url').value = waBridgeConfig.receiveUrl || '/api/wa-bridge';
-            document.getElementById('wb-webhook-url').value = waBridgeConfig.webhookUrl || '/api/webhook';
+            document.getElementById('wb-send-url').value = waBridgeConfig.sendUrl || `${PF_DEFAULT_BASE}/api/wa-bridge`;
+            document.getElementById('wb-receive-url').value = waBridgeConfig.receiveUrl || `${PF_DEFAULT_BASE}/api/wa-bridge`;
+            document.getElementById('wb-webhook-url').value = waBridgeConfig.webhookUrl || `${PF_DEFAULT_BASE}/api/webhook`;
             document.getElementById('wb-verify-token').value = waBridgeConfig.verifyToken || 'pulsedesk_verify_token_2026';
             document.getElementById('wb-api-key').value = waBridgeConfig.apiKey || '';
             document.getElementById('wb-enabled').checked = Boolean(waBridgeConfig.enabled && waBridgeConfig.receiveUrlEnabled);
@@ -3641,19 +3824,46 @@
             }
         }
 
+        async function reloadAllWaBridgeHistory() {
+            waBridgeRuntime.seenIds.clear();
+            try { localStorage.removeItem(PF_WB_SEEN_KEY); } catch (_) {}
+            pfSetWbLog('Caché de IDs vistos limpiada. Releyendo historial desde el servidor...');
+            await pollWaBridgeNow(true);
+        }
+
         async function testWaBridgeWebhookVerify() {
             const base = (document.getElementById('wb-webhook-url')?.value || '').trim();
             if (!base) { showToast('Ingresa una URL de webhook válida.', 'warning'); return; }
             const tok = encodeURIComponent((document.getElementById('wb-verify-token')?.value || 'pulsedesk_verify_token_2026').trim());
-            const sep = base.includes('?') ? '&' : '?';
-            const url = `${base}${sep}hub.mode=subscribe&hub.verify_token=${tok}&hub.challenge=PULSEFLOW_OK`;
-            pfSetWbLog(`Probando verificación webhook GET ${url} ...`);
-            try {
+            const check = async (endpoint) => {
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const url = `${endpoint}${sep}hub.mode=subscribe&hub.verify_token=${tok}&hub.challenge=PULSEFLOW_OK`;
                 const r = await fetch(url, { cache: 'no-store' });
                 const txt = await r.text();
-                const okChallenge = r.ok && txt.trim() === 'PULSEFLOW_OK';
-                pfSetWbLog({ test: 'WEBHOOK VERIFY', url: base, httpStatus: r.status, challengeOk: okChallenge, body: txt.slice(0, 300) });
-                showToast(okChallenge ? 'Webhook verificado (PULSEFLOW_OK)' : `Webhook GET → HTTP ${r.status}`, okChallenge ? 'success' : 'warning');
+                return { endpoint, status: r.status, ok: r.ok, challengeOk: r.ok && txt.trim() === 'PULSEFLOW_OK', body: txt.slice(0, 300) };
+            };
+            pfSetWbLog(`Probando verificación webhook GET ${base} ...`);
+            try {
+                let res = await check(base);
+                let altInfo = null;
+                if (res.status === 404 && /\/api\/webhooks?$/i.test(base)) {
+                    const altBase = base.endsWith('s') ? base.slice(0, -1) : `${base}s`;
+                    try {
+                        const altRes = await check(altBase);
+                        altInfo = altRes;
+                        if (altRes.challengeOk) {
+                            document.getElementById('wb-webhook-url').value = altBase;
+                            waBridgeConfig.webhookUrl = altBase;
+                            pfSaveWaBridgeConfig();
+                            res = altRes;
+                            showToast(`Detectado y actualizado automáticamente a ${altBase}`, 'success');
+                        }
+                    } catch (_) {}
+                }
+                pfSetWbLog({ test: 'WEBHOOK VERIFY', result: res, alternateChecked: altInfo || undefined });
+                if (!altInfo || !altInfo.challengeOk) {
+                    showToast(res.challengeOk ? 'Webhook verificado (PULSEFLOW_OK)' : `Webhook GET → HTTP ${res.status}`, res.challengeOk ? 'success' : 'warning');
+                }
             } catch (err) {
                 pfSetWbLog({ test: 'WEBHOOK VERIFY', url: base, ok: false, error: err && err.message ? err.message : 'Error de red' });
                 showToast('No se pudo verificar el webhook (CORS / ruta)', 'warning');
@@ -3766,7 +3976,15 @@
         function updateNewChatPhonePreview() {
             const digits = pfOnlyDigits(document.getElementById('nc-phone').value);
             const p = document.getElementById('nc-phone-preview');
-            if (p) p.textContent = digits ? `Se vinculará como: +${digits} (JID: ${digits}@s.whatsapp.net)` : 'Se vinculará como: —';
+            if (!p) return;
+            if (!digits) { p.textContent = 'Se vinculará como: —'; return; }
+            const isLocalVE = /^0?(412|414|416|424|426)\d{7}$/.test(digits);
+            if (isLocalVE) {
+                const suggested = '58' + digits.replace(/^0/, '');
+                p.innerHTML = `<span class="text-amber-300">Tip: agrega código de país (+${suggested}) para que Meta API entregue sin error.</span>`;
+                return;
+            }
+            p.textContent = `Se vinculará como: +${digits} (JID: ${digits}@s.whatsapp.net)`;
         }
 
         async function createNewChat(e) {
@@ -4047,11 +4265,15 @@
             const scb = document.getElementById('sidebar-cards-badge');
             if (scb) scb.textContent = t.cards.length;
 
-            const filtered = t.chats.filter(c =>
-                (appState.channelFilter === 'all' || c.channel === appState.channelFilter) &&
-                (area === 'all' || c.area === area) &&
-                (c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || c.messages.some(m => (m.text || '').toLowerCase().includes(q)))
-            );
+            pfUpdateTabUnreadTitle();
+            const filtered = t.chats
+                .filter(c =>
+                    (appState.channelFilter === 'all' || c.channel === appState.channelFilter) &&
+                    (area === 'all' || c.area === area) &&
+                    (c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || c.messages.some(m => (m.text || '').toLowerCase().includes(q)))
+                )
+                .slice()
+                .sort((a, b) => Number(b.lastActivityMs || 0) - Number(a.lastActivityMs || 0));
             const box = document.getElementById('chat-list-container');
             if (!box) return;
             if (!filtered.length) {
@@ -4085,6 +4307,7 @@
             appState.selectedChatId = id;
             const c = getChat(); if (c) c.unread = 0;
             pfSaveAppState();
+            pfUpdateTabUnreadTitle();
             if (window.innerWidth < 768) {
                 document.getElementById('inbox-list-panel').classList.add('hidden');
                 document.getElementById('inbox-chat-panel').classList.remove('hidden');
@@ -4208,6 +4431,7 @@
                     time: getTime(),
                     status: isWa ? 'sending' : 'local_only'
                 };
+                c.lastActivityMs = Date.now();
                 c.messages.push(msgObj);
                 renderActiveChat(); renderChatList(); pfSaveAppState();
 
@@ -4753,12 +4977,13 @@
         window.onload = function() {
             pfLoadAppState();
             pfLoadWaBridgeConfig();
+            pfLoadSoundPref();
             renderAll();
             switchView('inbox');
             restartWaBridgeTimer();
             updateWaBridgeIndicators();
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 800);
+                setTimeout(() => pollWaBridgeNow(false), 300);
             }
             openAuthOverlay();
         };
@@ -11654,14 +11879,17 @@
         return report;
       }
       try {
-        const r1 = await fetch('/api/wa-bridge', { cache: 'no-store' });
+        const recvUrl = (typeof window.pfGetWaReceiveUrl === 'function' && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
+        const hdrs = (typeof window.pfGetWaAuthHeaders === 'function') ? window.pfGetWaAuthHeaders(false) : {};
+        const r1 = await fetch(recvUrl, { headers: hdrs, cache: 'no-store' });
         report.bridgeOk = r1.ok;
         const d1 = await r1.json().catch(() => ({}));
         report.messagesCount = Array.isArray(d1.messages) ? d1.messages.length : 0;
       } catch (_) {}
 
       if (typeof window.pfIsWaWebhookEnabled === 'function' && window.pfIsWaWebhookEnabled()) try {
-        const r2 = await fetch('/api/webhook?hub.mode=subscribe&hub.verify_token=pulsedesk_verify_token_2026&hub.challenge=PING_OK', { cache: 'no-store' });
+        const baseOrig = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl().replace(/\/api\/wa-bridge.*$/i, '')) || '';
+        const r2 = await fetch(`${baseOrig}/api/webhook?hub.mode=subscribe&hub.verify_token=pulsedesk_verify_token_2026&hub.challenge=PING_OK`, { cache: 'no-store' });
         const t2 = await r2.text();
         report.webhookOk = r2.ok && t2.trim() === 'PING_OK';
       } catch (_) {}
