@@ -102,7 +102,7 @@ export function applyCors(req, res) {
   }
 
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, Cache-Control, Pragma");
   res.setHeader("Access-Control-Max-Age", "86400");
 }
 
@@ -144,6 +144,15 @@ function normalizeTs(rawTs) {
     return parsedTs < 2e10 ? parsedTs * 1000 : parsedTs;
   }
   return Date.now();
+}
+
+// Garantiza orden monótono según llegada al servidor (evita perder webhooks retrasados de Meta con ?since=)
+function nextMonotonicReceivedAt(existingList) {
+  const now = Date.now();
+  const last = Array.isArray(existingList) && existingList.length > 0
+    ? Number(existingList[existingList.length - 1].receivedAt || 0)
+    : 0;
+  return now > last ? now : last + 1;
 }
 
 function resolveAudioExtension(mimeType) {
@@ -292,7 +301,8 @@ export async function recordIncomingWhatsAppPayload(body) {
           mediaId: details.mediaId,
           mimeType: details.mimeType,
           filename: details.filename,
-          receivedAt: normalizeTs(msg.timestamp)
+          sentAt: normalizeTs(msg.timestamp),
+          receivedAt: nextMonotonicReceivedAt(incoming)
         });
         added += 1;
       });
@@ -302,8 +312,8 @@ export async function recordIncomingWhatsAppPayload(body) {
         const statusName = String(st.status || "").trim().toLowerCase();
         if (!wamid || !statusName) return;
 
-        const receivedAt = normalizeTs(st.timestamp);
-        const dedupKey = `st:${wamid}:${statusName}:${Math.floor(receivedAt / 1000)}`;
+        const sentAt = normalizeTs(st.timestamp);
+        const dedupKey = `st:${wamid}:${statusName}:${Math.floor(sentAt / 1000)}`;
         if (seenSet.has(dedupKey)) return;
 
         const firstErr = Array.isArray(st.errors) && st.errors[0] ? st.errors[0] : null;
@@ -325,7 +335,8 @@ export async function recordIncomingWhatsAppPayload(body) {
                 )
               }
             : null,
-          receivedAt
+          sentAt,
+          receivedAt: nextMonotonicReceivedAt(statuses)
         });
         statusesAdded += 1;
       });
@@ -393,7 +404,8 @@ async function recordDirectIncomingObject(body) {
       mediaId: String(item.mediaId || ""),
       mimeType: String(item.mimeType || ""),
       filename: String(item.filename || ""),
-      receivedAt: normalizeTs(item.timestamp || item.receivedAt)
+      sentAt: normalizeTs(item.timestamp || item.receivedAt),
+      receivedAt: nextMonotonicReceivedAt(incoming)
     });
     added += 1;
   });
