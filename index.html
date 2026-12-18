@@ -1,122 +1,793 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https: http://localhost:3000; img-src 'self' data: blob:;" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-  <title>PulseDesk WA — Incidencias WhatsApp con IA &amp; Conversaciones JSON</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#000000',
-              900: '#070908',
-              850: '#0d1110',
-              800: '#172033',
-              750: '#1e293b',
-            },
-            forest: {
-              300: '#6ee7b7',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniFlow CRM Enterprise — Multiempresa, IA & Gobernanza</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+                        whatsapp: '#25D366',
+                        telegram: '#0088cc',
+                        messenger: '#0084FF',
+                        obsidian: { 950: '#f8fafc', 900: '#ffffff', 850: '#f8fafc', 800: '#eef2ff', 750: '#e0e7ff' },
+                        forest: { 200: '#a7f3d0', 300: '#047857', 400: '#059669', 500: '#10b981', 600: '#4f46e5', 700: '#4338ca', 800: '#c7d2fe', 900: '#e0e7ff', 950: '#eef2ff' }
+                    }
+                }
             }
-          },
-          boxShadow: {
-            card: '0 2px 8px rgba(0, 0, 0, 0.35)',
-            cardHover: '0 12px 24px rgba(0, 0, 0, 0.5)',
-            emeraldGlow: '0 0 0 1px rgba(16, 185, 129, 0.35), 0 8px 22px -4px rgba(4, 120, 87, 0.42)',
-          }
         }
-      }
-    };
-  </script>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #000000;
-      color: #f1f5f9;
-      overflow-x: hidden;
-    }
-
-    pre, code {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    /* Scrollbars oscuros con acento naranja oscuro */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #000000;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #10b981;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
-
-    .drag-over-col {
-      outline: 2px dashed #10b981;
-      outline-offset: -4px;
-      background-color: rgba(16, 185, 129, 0.08);
-    }
-
-    .chat-surface-dark {
-      background-color: #020403;
-      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-  </style>
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .chat-bg {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .ig-gradient { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .gemini-gradient { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #10b981 100%); }
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        .json-key { color: #93c5fd; }
+        .json-string { color: #86efac; }
+        .json-number { color: #fcd34d; }
+        .json-boolean { color: #f472b6; }
+        .json-null { color: #94a3b8; }
+    
+        /* ===== PulseDesk integrado: tema claro sobre la base de OmniFlow ===== */
+        #pulsedeskRoot { color: #0f172a; }
+        #pulsedeskRoot .pd-topbar { position: relative; border-radius: 0; }
+        #pulsedeskRoot .bg-black { background-color: #f8fafc !important; }
+        #pulsedeskRoot .bg-obsidian-900, #pulsedeskRoot .bg-obsidian-900\/95 { background-color: #ffffff !important; }
+        #pulsedeskRoot .bg-obsidian-850, #pulsedeskRoot .bg-obsidian-850\/80, #pulsedeskRoot .bg-obsidian-850\/90 { background-color: #f8fafc !important; }
+        #pulsedeskRoot .bg-obsidian-800 { background-color: #eef2ff !important; }
+        #pulsedeskRoot .border-slate-800, #pulsedeskRoot .border-slate-800\/90, #pulsedeskRoot .border-slate-800\/80 { border-color: #e2e8f0 !important; }
+        #pulsedeskRoot .border-slate-700, #pulsedeskRoot .border-slate-700\/90, #pulsedeskRoot .border-slate-700\/80 { border-color: #cbd5e1 !important; }
+        #pulsedeskRoot .text-white, #pulsedeskRoot .text-slate-100 { color: #0f172a !important; }
+        #pulsedeskRoot .text-slate-200 { color: #1e293b !important; }
+        #pulsedeskRoot .text-slate-300 { color: #334155 !important; }
+        #pulsedeskRoot .text-slate-400, #pulsedeskRoot .text-slate-500 { color: #64748b !important; }
+        #pulsedeskRoot .bg-forest-600 { background-color: #4f46e5 !important; color: #ffffff !important; }
+        #pulsedeskRoot .bg-forest-600.text-white, #pulsedeskRoot .bg-emerald-600.text-white { color: #ffffff !important; }
+        #pulsedeskRoot .pd-master-checkbox, #pulsedeskRoot .pd-card-checkbox { width: 15px; height: 15px; accent-color: #4f46e5; cursor: pointer; }
+        #view-pulsedesk { background: #f8fafc; }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col bg-black text-slate-100">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
 
-  <!-- ===================================================================== -->
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA DE LOGIN Y RECUPERACIÓN DE CONTRASEÑA (3 PASOS)              -->
+    <!-- ===================================================================== -->
+    <div id="auth-overlay" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 relative overflow-hidden">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-2xl gemini-gradient text-white flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-layer-group text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="font-extrabold text-slate-900 text-lg leading-tight">OmniFlow <span class="text-brand-600">Enterprise</span></h2>
+                    <p class="text-xs text-slate-500">Acceso Seguro Multiempresa • RBAC</p>
+                </div>
+            </div>
+
+            <!-- Formulario Login -->
+            <div id="auth-login-view" class="space-y-4">
+                <form onsubmit="handleLogin(event)" class="space-y-3.5 text-xs">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Correo Corporativo</label>
+                        <input id="login-email" type="email" required value="admin@margaritasky.ve" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="font-bold text-slate-700">Contraseña</label>
+                            <button type="button" onclick="openRecoveryFlow()" class="text-brand-600 hover:underline font-semibold">¿Olvidaste tu contraseña?</button>
+                        </div>
+                        <input id="login-password" type="password" required value="Enterprise2026!" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm shadow-md transition">
+                        Iniciar Sesión
+                    </button>
+                </form>
+                <div class="pt-3 border-t border-slate-100">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase mb-2">Acceso rápido (Usuarios de prueba)</p>
+                    <div id="quick-login-users" class="grid grid-cols-2 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Flujo Recuperación de Contraseña en 3 Pasos -->
+            <div id="auth-recovery-view" class="hidden space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <h3 class="font-bold text-slate-900 text-sm">Recuperar Contraseña</h3>
+                    <span id="recovery-step-badge" class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Paso 1 de 3</span>
+                </div>
+
+                <!-- Paso 1: Ingresar Correo -->
+                <form id="rec-step-1" onsubmit="recoveryStep1(event)" class="space-y-3 text-xs">
+                    <p class="text-slate-500">Ingresa tu correo corporativo para enviarte un código OTP de verificación.</p>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Correo electrónico</label>
+                        <input id="rec-email" type="email" required value="admin@margaritasky.ve" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm">Enviar Código OTP</button>
+                </form>
+
+                <!-- Paso 2: Validar OTP -->
+                <form id="rec-step-2" onsubmit="recoveryStep2(event)" class="hidden space-y-3 text-xs">
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-center justify-between">
+                        <span><i class="fa-solid fa-key mr-1.5"></i>Código OTP simulado:</span>
+                        <strong id="rec-otp-display" class="font-mono text-sm tracking-widest">000000</strong>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Ingresa el código de 6 dígitos</label>
+                        <input id="rec-otp-input" type="text" required maxlength="6" placeholder="Ej. 482910" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-widest text-center">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm">Verificar Código</button>
+                </form>
+
+                <!-- Paso 3: Nueva Contraseña -->
+                <form id="rec-step-3" onsubmit="recoveryStep3(event)" class="hidden space-y-3 text-xs">
+                    <p class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Identidad verificada. Establece tu nueva contraseña.</p>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nueva Contraseña</label>
+                        <input id="rec-new-pass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Confirmar Contraseña</label>
+                        <input id="rec-confirm-pass" type="password" required minlength="6" placeholder="Repite la contraseña" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm">Guardar y Volver al Login</button>
+                </form>
+
+                <button type="button" onclick="backToLogin()" class="w-full text-center text-xs font-semibold text-slate-500 hover:text-slate-800 pt-1">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Volver a Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SIDEBAR OSCURO ELEGANTE                                               -->
+    <!-- ===================================================================== -->
+    <aside class="hidden lg:flex flex-col w-20 xl:w-64 bg-slate-900 text-slate-300 shrink-0 z-30 border-r border-slate-800">
+        <!-- Marca -->
+        <div class="h-16 px-4 flex items-center gap-3 border-b border-slate-800">
+            <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-lg shrink-0">
+                <i class="fa-solid fa-layer-group text-sm"></i>
+            </div>
+            <div class="hidden xl:block min-w-0">
+                <h1 class="font-extrabold text-white text-sm tracking-tight truncate">OmniFlow <span class="text-emerald-400">Enterprise</span></h1>
+                <p class="text-[10px] text-slate-400 font-medium">CRM Multiempresa • IA Gemini</p>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            <p class="hidden xl:block px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operación CRM</p>
+            <button onclick="switchView('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
+                <i class="fa-solid fa-inbox w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Bandeja Omnicanal</span>
+                <span id="sidebar-unread-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('kanban')" id="nav-kanban" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-table-columns w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Tarjetas Kanban</span>
+                <span id="sidebar-cards-badge" class="hidden xl:inline-flex ml-auto bg-slate-800 text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('json')" id="nav-json" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-file-code w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Centro JSON</span>
+            </button>
+
+            <button onclick="switchView('pulsedesk')" id="nav-pulsedesk" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-headset w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">PulseDesk · Incidencias</span>
+                <span id="sidebar-pd-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin & IA</p>
+            <button onclick="switchView('ai-training')" id="nav-ai-training" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-brain w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Entrenamiento IA</span>
+            </button>
+            <button onclick="switchView('users')" id="nav-users" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-users-gear w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Usuarios & Revocación</span>
+            </button>
+            <button onclick="switchView('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-shield-halved w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Historial Auditoría</span>
+            </button>
+            <button onclick="switchView('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-chart-column w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Reportes por Área</span>
+            </button>
+        </nav>
+
+        <!-- Usuario Activo en Sidebar -->
+        <div class="p-3 border-t border-slate-800">
+            <div class="bg-slate-800/80 rounded-xl p-2.5 flex items-center gap-2.5">
+                <div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0">AD</div>
+                <div class="hidden xl:block min-w-0 flex-1">
+                    <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Carlos Mendoza</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">SuperAdmin</p>
+                </div>
+                <button onclick="openAuthOverlay()" title="Cerrar Sesión / Cambiar Usuario" class="hidden xl:flex p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-nav-overlay" class="hidden fixed inset-0 bg-slate-950/60 z-50 lg:hidden" onclick="toggleMobileNav()">
+        <div class="w-64 bg-slate-900 text-slate-200 h-full p-4 flex flex-col gap-1.5" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-800">
+                <span class="font-bold text-white text-sm">OmniFlow Enterprise</span>
+                <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
+            <button onclick="switchView('kanban'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-table-columns w-5"></i> Tarjetas Kanban</button>
+            <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
+            <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
+            <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
+            <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
+            <button onclick="switchView('reports'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
+            <button onclick="toggleMobileNav(); openAuthOverlay();" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ÁREA PRINCIPAL                                                        -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+        <!-- Header Superior -->
+        <header class="h-16 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0 z-20 gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-bars"></i></button>
+                <!-- Selector Multiempresa -->
+                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 min-w-0">
+                    <span class="hidden md:inline-flex items-center px-2 text-[11px] font-bold text-slate-500 uppercase">
+                        <i class="fa-solid fa-building mr-1.5 text-brand-600"></i>Empresa:
+                    </span>
+                    <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2.5 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[220px] sm:max-w-xs truncate"></select>
+                    <button onclick="openModal('modal-new-tenant')" class="ml-1.5 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0">
+                        <i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Nueva Empresa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controles de Usuario / Sesión -->
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden md:flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                    <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
+                    <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
+                </div>
+                <button onclick="switchView('pulsedesk')" title="Ir a PulseDesk · Incidencias" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-xl border border-emerald-200 transition">
+                    <i class="fa-solid fa-headset"></i>
+                    <span>Incidencias:</span>
+                    <span id="of-pd-kpi">0</span>
+                </button>
+                <button onclick="openAuthOverlay()" class="px-3 py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Cerrar Sesión</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: BANDEJA OMNICANAL CON IA                                 -->
+        <!-- ================================================================= -->
+        <main id="view-inbox" class="flex-1 flex overflow-hidden">
+            <!-- Lista de Conversaciones -->
+            <section id="inbox-list-panel" class="w-full md:w-80 lg:w-96 bg-white border-r border-slate-200 flex flex-col shrink-0">
+                <div class="p-3 border-b border-slate-200 space-y-2">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="chat-search" type="text" oninput="renderChatList()" placeholder="Buscar cliente o mensaje..." class="w-full pl-8 pr-3 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-brand-500 rounded-xl text-xs focus:outline-none">
+                    </div>
+                    <!-- Filtro Canal -->
+                    <div class="flex gap-1 overflow-x-auto pb-0.5">
+                        <button onclick="setChannelFilter('all')" id="f-ch-all" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white shrink-0">Todos</button>
+                        <button onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0"><i class="fa-brands fa-whatsapp text-whatsapp mr-1"></i>WA</button>
+                        <button onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0"><i class="fa-brands fa-instagram text-pink-600 mr-1"></i>IG</button>
+                        <button onclick="setChannelFilter('tiktok')" id="f-ch-tiktok" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0"><i class="fa-brands fa-tiktok text-black mr-1"></i>TikTok</button>
+                        <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0"><i class="fa-brands fa-telegram text-telegram mr-1"></i>TG</button>
+                        <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0"><i class="fa-brands fa-facebook-messenger text-messenger mr-1"></i>MSG</button>
+                    </div>
+                    <!-- Filtro Área -->
+                    <select id="area-filter" onchange="renderChatList()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">
+                        <option value="all">Área: Todas las áreas</option>
+                        <option value="Ventas">💼 Ventas</option>
+                        <option value="Soporte">🛠️ Soporte</option>
+                        <option value="Operaciones">⚙️ Operaciones</option>
+                        <option value="Facturación">💳 Facturación</option>
+                    </select>
+                </div>
+                <div id="chat-list-container" class="flex-1 overflow-y-auto divide-y divide-slate-100"></div>
+            </section>
+
+            <!-- Chat Activo -->
+            <section id="inbox-chat-panel" class="hidden md:flex flex-1 flex-col bg-slate-50 min-w-0">
+                <div class="h-16 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0 gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button onclick="closeMobileChat()" class="md:hidden p-2 -ml-2 text-slate-500"><i class="fa-solid fa-arrow-left"></i></button>
+                        <div id="active-chat-avatar" class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center shrink-0 text-xs">--</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h2 id="active-chat-name" class="font-bold text-slate-900 text-sm truncate">--</h2>
+                                <span id="active-chat-channel-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                                <span id="active-chat-area-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"></span>
+                            </div>
+                            <p id="active-chat-sub" class="text-xs text-slate-500 truncate">--</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label class="flex items-center gap-1.5 cursor-pointer bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-600 text-xs"></i>
+                            <span class="hidden sm:inline text-xs font-bold text-brand-700">Piloto IA</span>
+                            <input type="checkbox" id="ai-autopilot-toggle" onchange="toggleChatAI(this.checked)" class="accent-brand-600 w-3.5 h-3.5 cursor-pointer">
+                        </label>
+                        <button onclick="createCardFromActiveChat()" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle"></i><span class="hidden xl:inline">Crear Tarjeta CRM</span>
+                        </button>
+                        <button onclick="downloadActiveChatJSON()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs" title="Descargar JSON"><i class="fa-solid fa-file-code"></i></button>
+                    </div>
+                </div>
+
+                <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg"></div>
+
+                <div id="ai-typing-indicator" class="hidden px-4 py-2 bg-indigo-50 border-t border-indigo-100 flex items-center gap-2 text-xs font-semibold text-brand-700">
+                    <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                    <span>Agente IA (Gemini) consultando Base de Conocimiento y respondiendo</span>
+                    <span class="flex gap-1 ml-1">
+                        <span class="w-1.5 h-1.5 bg-brand-600 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-brand-600 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-brand-600 rounded-full typing-dot"></span>
+                    </span>
+                </div>
+
+                <div class="bg-white border-t border-slate-200 p-3 shrink-0 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                            <button id="mode-agent-btn" onclick="setComposerMode('agent')" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-brand-700 shadow-xs"><i class="fa-solid fa-headset mr-1"></i>Agente</button>
+                            <button id="mode-passenger-btn" onclick="setComposerMode('passenger')" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600"><i class="fa-solid fa-user mr-1"></i>Simular mensaje de cliente</button>
+                        </div>
+                        <button onclick="suggestAIReply()" id="btn-suggest-ai" class="text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir respuesta IA
+                        </button>
+                    </div>
+                    <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2">
+                        <textarea id="message-input" rows="2" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleSendMessage(event);}" placeholder="Escribe un mensaje..." class="flex-1 resize-none bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl px-3.5 py-2 text-sm focus:outline-none"></textarea>
+                        <button type="submit" class="h-11 px-4 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-bold text-sm transition flex items-center gap-2 shrink-0">
+                            <span>Enviar</span><i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Lead y Asignación -->
+            <aside class="hidden xl:flex flex-col w-72 bg-white border-l border-slate-200 overflow-y-auto shrink-0 p-4 space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                    <div id="detail-avatar" class="w-11 h-11 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">--</div>
+                    <div class="min-w-0">
+                        <h4 id="detail-name" class="font-bold text-slate-900 text-sm truncate">--</h4>
+                        <p id="detail-phone" class="text-xs text-slate-500 truncate">--</p>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Área Asignada</label>
+                    <select id="detail-area" onchange="updateChatArea(this.value)" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                        <option value="Ventas">Ventas</option>
+                        <option value="Soporte">Soporte</option>
+                        <option value="Operaciones">Operaciones</option>
+                        <option value="Facturación">Facturación</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Agente Asignado</label>
+                    <select id="detail-assignee" onchange="updateChatAssignee(this.value)" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></select>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+                    <div class="flex justify-between"><span class="text-slate-400">Ciudad:</span><span id="detail-city" class="font-semibold">--</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Modelo:</span><span id="detail-model" class="font-semibold text-brand-600 truncate max-w-[130px]">--</span></div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Notas Internas</label>
+                    <textarea id="detail-notes" onchange="saveContactNotes(this.value)" rows="4" class="w-full text-xs bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 text-slate-700 focus:outline-none"></textarea>
+                </div>
+            </aside>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: TABLERO KANBAN DE TARJETAS CRM                           -->
+        <!-- ================================================================= -->
+        <main id="view-kanban" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-100/70">
+            <div class="p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Tarjetas CRM — Pipeline Multiempresa</h2>
+                    <p class="text-xs text-slate-500">Oportunidades de <span id="kanban-tenant-name" class="font-bold text-brand-600">--</span></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadPipelineJSON()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-download text-brand-600"></i>Exportar JSON</button>
+                    <button onclick="openCardModal()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-plus"></i>Nueva Tarjeta</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-x-auto p-4">
+                <div id="kanban-board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 min-h-full"></div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: CENTRO JSON                                              -->
+        <!-- ================================================================= -->
+        <main id="view-json" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Centro JSON & Exportación</h2>
+                        <p class="text-xs text-slate-500">Inspecciona y descarga archivos <code class="bg-slate-200 px-1 rounded">.json</code> reales de conversaciones, tarjetas, entrenamiento IA y reportes.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyCurrentJSON()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+                        <button onclick="downloadCurrentJSON()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-download mr-1"></i>Descargar .JSON</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button onclick="selectJsonType('pipeline')" id="json-tab-pipeline" class="p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left"><h4 class="font-bold text-xs">Tarjetas Kanban</h4><p class="text-[11px] text-slate-500">Pipeline y montos</p></button>
+                    <button onclick="selectJsonType('ai')" id="json-tab-ai" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Configuración IA & RAG</h4><p class="text-[11px] text-slate-500">Prompt y Knowledge Base</p></button>
+                    <button onclick="selectJsonType('chats')" id="json-tab-chats" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Conversaciones</h4><p class="text-[11px] text-slate-500">Chats omnicanal</p></button>
+                    <button onclick="selectJsonType('reports')" id="json-tab-reports" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Reportes & Auditoría</h4><p class="text-[11px] text-slate-500">Métricas y logs</p></button>
+                </div>
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                        <span id="json-filename-label" class="font-mono text-xs text-emerald-400 font-semibold">pipeline.json</span>
+                        <span class="text-[11px] text-slate-400">application/json</span>
+                    </div>
+                    <pre id="json-preview-code" class="p-4 text-xs font-mono overflow-auto max-h-[55vh] leading-relaxed text-slate-200"></pre>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: PANEL ADMIN — ENTRENAMIENTO IA POR MODELO DE NEGOCIO     -->
+        <!-- ================================================================= -->
+        <main id="view-ai-training" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Entrenamiento del Agente IA (Google Gemini)</h2>
+                        <p class="text-xs text-slate-500">Configura el modelo de negocio, reglas y Base de Conocimiento (RAG) para <span id="ai-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <button onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Columna Izquierda: Configuración y Base de Conocimiento -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Modelo de Negocio -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <div class="flex flex-wrap items-end gap-3">
+                                <div class="flex-1 min-w-[200px]">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Modelo de Negocio</label>
+                                    <select id="ai-business-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
+                                        <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
+                                        <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
+                                        <option value="Inmobiliaria">Inmobiliaria</option>
+                                        <option value="Personalizado">Personalizado</option>
+                                    </select>
+                                </div>
+                                <button onclick="loadBusinessModelTemplate()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
+                                    <i class="fa-solid fa-wand-sparkles mr-1"></i> Cargar Plantilla de Modelo
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">System Prompt (Instrucciones Maestras)</label>
+                                <textarea id="ai-system-prompt" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-brand-500"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Tono de Voz</label>
+                                    <select id="ai-tone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
+                                        <option value="Formal">Formal</option>
+                                        <option value="Cercano/Venezolano">Cercano/Venezolano</option>
+                                        <option value="Ejecutivo">Ejecutivo</option>
+                                        <option value="Técnico">Técnico</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Creatividad (Temp: <span id="ai-temp-val">0.4</span>)</label>
+                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="document.getElementById('ai-temp-val').textContent=this.value" class="w-full accent-brand-600 mt-2">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Horario de Atención</label>
+                                    <input id="ai-hours" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Reglas de Escalamiento a Humano</label>
+                                <input id="ai-escalation" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                            </div>
+                        </div>
+
+                        <!-- Base de Conocimiento (RAG Simulado) -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Base de Conocimiento (Knowledge Base / RAG)</h3>
+                                    <p class="text-[11px] text-slate-500">Se inyecta directamente en el contexto de Gemini API al responder.</p>
+                                </div>
+                                <button onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                                        <tr>
+                                            <th class="p-2.5 rounded-l-lg">Tema / Pregunta</th>
+                                            <th class="p-2.5">Información / Tarifas / Políticas</th>
+                                            <th class="p-2.5 rounded-r-lg text-right">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kb-table-body" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Simulador Sandbox en Vivo -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[620px] sticky top-4 overflow-hidden">
+                            <div class="p-4 gemini-gradient text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-flask text-lg"></i>
+                                    <div>
+                                        <h3 class="font-bold text-sm">Simulador de Entrenamiento (Sandbox)</h3>
+                                        <p class="text-[11px] text-indigo-100">Prueba en vivo contra Google Gemini API</p>
+                                    </div>
+                                </div>
+                                <button onclick="clearSandbox()" class="text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
+                            </div>
+                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
+                                <div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">
+                                    👋 Escribe una pregunta de prueba (ej. tarifas, métodos de pago, horarios o políticas) para validar cómo responde tu Agente IA con el entrenamiento actual.
+                                </div>
+                            </div>
+                            <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+                                <input id="sandbox-input" type="text" placeholder="Prueba una pregunta al Agente IA..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
+                                <button type="submit" id="sandbox-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl">Probar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: PANEL ADMIN — USUARIOS, ROLES (RBAC) Y REVOCACIÓN        -->
+        <!-- ================================================================= -->
+        <main id="view-users" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios, Roles (RBAC) y Revocación</h2>
+                        <p class="text-xs text-slate-500">Control de acceso, sesiones activas y API Keys para <span id="users-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <button onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
+                    </button>
+                </div>
+
+                <!-- Tabla de Usuarios -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5">Usuario</th>
+                                    <th class="p-3.5">Rol (RBAC)</th>
+                                    <th class="p-3.5">Área</th>
+                                    <th class="p-3.5">Estado</th>
+                                    <th class="p-3.5">Sesiones / Último Acceso</th>
+                                    <th class="p-3.5 text-right">Acciones de Seguridad</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- API Keys de la Empresa con Rotación / Revocación -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Canales Omnicanal (Revocación y Rotación)</h3>
+                        <p class="text-xs text-slate-500">Invalida y rota inmediatamente cualquier credencial comprometida.</p>
+                    </div>
+                    <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 6: HISTORIAL DE AUDITORÍA (AUDIT LOG)                       -->
+        <!-- ================================================================= -->
+        <main id="view-audit" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Historial de Auditoría (Audit Log)</h2>
+                        <p class="text-xs text-slate-500">Registro inmutable de seguridad, entrenamiento IA, usuarios y CRM.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="exportAuditCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>Exportar CSV</button>
+                        <button onclick="exportAuditJSON()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>Exportar JSON</button>
+                    </div>
+                </div>
+
+                <!-- Filtros Auditoría -->
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center">
+                    <input id="audit-search" type="text" oninput="renderAuditLog()" placeholder="Buscar acción, usuario o detalle..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                    <select id="audit-module-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="all">Módulo: Todos</option>
+                        <option value="Seguridad/Auth">Seguridad/Auth</option>
+                        <option value="Entrenamiento IA">Entrenamiento IA</option>
+                        <option value="CRM">CRM</option>
+                        <option value="Usuarios">Usuarios</option>
+                    </select>
+                    <select id="audit-sev-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="all">Severidad: Todas</option>
+                        <option value="Info">Info</option>
+                        <option value="Advertencia">Advertencia</option>
+                        <option value="Crítico">Crítico</option>
+                    </select>
+                </div>
+
+                <!-- Tabla Auditoría -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Fecha / Hora</th>
+                                    <th class="p-3">Usuario</th>
+                                    <th class="p-3">Módulo</th>
+                                    <th class="p-3">Severidad</th>
+                                    <th class="p-3">Acción y Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 7: REPORTES POR ÁREA PARA ANÁLISIS                          -->
+        <!-- ================================================================= -->
+        <main id="view-reports" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Reportes por Área para Análisis</h2>
+                        <p class="text-xs text-slate-500">Desempeño operativo y comercial de <span id="reports-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="report-area-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                            <option value="all">Todas las áreas</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Facturación">Facturación</option>
+                        </select>
+                        <select id="report-period-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                            <option value="1">Hoy</option>
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30" selected>Últimos 30 días</option>
+                            <option value="90">Trimestre</option>
+                        </select>
+                        <button onclick="exportReportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
+                        <button onclick="exportReportJSON()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
+                    </div>
+                </div>
+
+                <!-- KPIs Dinámicos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Conversaciones Totales</span>
+                        <p id="rep-kpi-conv" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Tiempo 1ra Respuesta (FRT)</span>
+                        <p id="rep-kpi-frt" class="text-2xl font-extrabold text-brand-600 mt-1">0s</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Tasa Resolución IA</span>
+                        <p id="rep-kpi-ai" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">SLA Cumplido</span>
+                        <p id="rep-kpi-sla" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Ingresos Estimados</span>
+                        <p id="rep-kpi-rev" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</p>
+                    </div>
+                </div>
+
+                <!-- Gráficos Chart.js -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                        <h3 class="font-bold text-slate-900 text-sm mb-3">Volumen y Conversiones por Área</h3>
+                        <div class="h-64 relative"><canvas id="chart-area-vol"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                        <h3 class="font-bold text-slate-900 text-sm mb-3">Distribución por Canal Omnicanal</h3>
+                        <div class="h-64 relative"><canvas id="chart-channel-dist"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <h3 class="font-bold text-slate-900 text-sm mb-3">Cumplimiento de SLA (%) y Resolución IA (%) por Área</h3>
+                    <div class="h-56 relative"><canvas id="chart-sla-area"></canvas></div>
+                </div>
+
+                <!-- Tabla Detallada por Área -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5">Área</th>
+                                    <th class="p-3.5">Conversaciones</th>
+                                    <th class="p-3.5">Conversiones</th>
+                                    <th class="p-3.5">FRT Promedio</th>
+                                    <th class="p-3.5">Resolución IA</th>
+                                    <th class="p-3.5">SLA Cumplido</th>
+                                    <th class="p-3.5 text-right">Ingresos Est.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+        <!-- ================================================================= -->
+        <!-- VISTA 8: PULSEDESK — INCIDENCIAS WHATSAPP, IA Y JSON POR CLIENTE  -->
+        <!-- ================================================================= -->
+        <section id="view-pulsedesk" class="hidden flex-1 overflow-y-auto bg-slate-50">
+            <div id="pulsedeskRoot" class="min-h-full">
+<!-- ===================================================================== -->
   <!-- 1. BARRA SUPERIOR DE NAVEGACIÓN Y ACCIONES RÁPIDAS                    -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-obsidian-900/95 backdrop-blur border-b border-slate-800/90">
+  <div class="pd-topbar bg-obsidian-900/95 border-b border-slate-800/90">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Marca, título y estado de conexión -->
       <div class="flex items-center gap-3 min-w-0">
@@ -189,7 +860,7 @@
         </button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- Notificaciones Toast -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
@@ -197,7 +868,7 @@
   <!-- ===================================================================== -->
   <!-- 2. CONTENIDO PRINCIPAL (ORDEN VISUAL: CONVERSACIÓN/CHAT + JSON PRIMERO) -->
   <!-- ===================================================================== -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main id="pulsedeskMain" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- PRIMERO: Ventana de Conversación / Chat y Archivos JSON por Cliente -->
     <section aria-label="Archivos JSON de conversación por cliente" class="space-y-4">
@@ -917,7 +1588,1149 @@
   <!-- ===================================================================== -->
   <!-- 4. LÓGICA JAVASCRIPT ORGANIZADA POR MÓDULOS                           -->
   <!-- ===================================================================== -->
-  <script>
+            </div>
+        </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES                                                               -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal Nueva Empresa -->
+    <div id="modal-new-tenant" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Nueva Empresa (Multi-Tenant)</h3><button onclick="closeModal('modal-new-tenant')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="createNewTenant(event)" class="space-y-3 text-xs">
+                <div><label class="block font-semibold mb-1">Nombre de la Empresa</label><input id="nt-name" type="text" required placeholder="Ej. Inmobiliaria Costa Azul" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div><label class="block font-semibold mb-1">Modelo de Negocio</label>
+                    <select id="nt-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
+                        <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
+                        <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
+                        <option value="Inmobiliaria">Inmobiliaria</option>
+                        <option value="Personalizado">Personalizado</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-new-tenant')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-brand-600 text-white rounded-xl font-bold">Crear Empresa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tarjeta Kanban -->
+    <div id="modal-card" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Tarjeta CRM</h3><button onclick="closeModal('modal-card')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="saveCardForm(event)" class="space-y-3 text-xs">
+                <div><label class="block font-semibold mb-1">Título / Cliente</label><input id="card-title" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block font-semibold mb-1">Canal</label><select id="card-channel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="telegram">Telegram</option><option value="messenger">Messenger</option></select></div>
+                    <div><label class="block font-semibold mb-1">Monto ($ USD)</label><input id="card-amount" type="number" required value="250" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block font-semibold mb-1">Etapa</label><select id="card-stage" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="lead">Nuevo Lead</option><option value="quoting">Cotización/Atención</option><option value="process">En Proceso</option><option value="closed">Cerrado Ganado</option></select></div>
+                    <div><label class="block font-semibold mb-1">Área</label><select id="card-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="Ventas">Ventas</option><option value="Soporte">Soporte</option><option value="Operaciones">Operaciones</option><option value="Facturación">Facturación</option></select></div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-card')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-brand-600 text-white rounded-xl font-bold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Base de Conocimiento (KB) -->
+    <div id="modal-kb" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Dato de Base de Conocimiento (RAG)</h3><button onclick="closeModal('modal-kb')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="saveKBItem(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="kb-edit-idx">
+                <div><label class="block font-semibold mb-1">Tema / Pregunta</label><input id="kb-topic" type="text" required placeholder="Ej. Métodos de Pago y Tasa BCV" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div><label class="block font-semibold mb-1">Información / Tarifas / Políticas</label><textarea id="kb-content" rows="4" required placeholder="Aceptamos Zelle, Pago Móvil a tasa oficial BCV y Binance USDT." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3"></textarea></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-kb')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold">Guardar en KB</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Usuario (RBAC) -->
+    <div id="modal-user" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between"><h3 id="modal-user-title" class="font-bold text-slate-900">Nuevo Usuario</h3><button onclick="closeModal('modal-user')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+            <form onsubmit="saveUserForm(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="usr-edit-id">
+                <div><label class="block font-semibold mb-1">Nombre Completo</label><input id="usr-name" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div><label class="block font-semibold mb-1">Correo Corporativo</label><input id="usr-email" type="email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block font-semibold mb-1">Rol (RBAC)</label>
+                        <select id="usr-role" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                            <option value="SuperAdmin">SuperAdmin</option>
+                            <option value="Admin Empresa">Admin Empresa</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="Agente Ventas">Agente Ventas</option>
+                            <option value="Agente Soporte">Agente Soporte</option>
+                            <option value="Analista">Analista</option>
+                        </select>
+                    </div>
+                    <div><label class="block font-semibold mb-1">Área</label>
+                        <select id="usr-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                            <option value="Ventas">Ventas</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Facturación">Facturación</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-user')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-brand-600 text-white rounded-xl font-bold">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        const STAGES = [
+            { id: 'lead', name: 'Nuevo Lead', color: 'border-slate-400', badge: 'bg-slate-200 text-slate-700' },
+            { id: 'quoting', name: 'Cotización / Atención', color: 'border-brand-500', badge: 'bg-brand-100 text-brand-700' },
+            { id: 'process', name: 'En Proceso', color: 'border-amber-500', badge: 'bg-amber-100 text-amber-800' },
+            { id: 'closed', name: 'Cerrado Ganado', color: 'border-emerald-500', badge: 'bg-emerald-100 text-emerald-800' }
+        ];
+
+        const CHANNEL_META = {
+            whatsapp: { name: 'WhatsApp', icon: 'fa-brands fa-whatsapp', bg: 'bg-whatsapp', pill: 'bg-emerald-100 text-emerald-700' },
+            instagram: { name: 'Instagram', icon: 'fa-brands fa-instagram', bg: 'ig-gradient', pill: 'bg-pink-100 text-pink-700' },
+            tiktok: { name: 'TikTok', icon: 'fa-brands fa-tiktok', bg: 'bg-black', pill: 'bg-slate-900 text-white' },
+            telegram: { name: 'Telegram', icon: 'fa-brands fa-telegram', bg: 'bg-telegram', pill: 'bg-sky-100 text-sky-700' },
+            messenger: { name: 'Messenger', icon: 'fa-brands fa-facebook-messenger', bg: 'bg-messenger', pill: 'bg-blue-100 text-blue-700' }
+        };
+
+        const MODEL_TEMPLATES = {
+            'Agencia de Viajes Venezuela': {
+                prompt: 'Eres el Agente IA experto en boletos aéreos y paquetes turísticos en Venezuela. Ayudas a cotizar rutas nacionales (CCS, PMV, MAR, VLN) e internacionales (Madrid, Panamá, Bogotá), equipaje y pagos en Zelle, Pago Móvil (BCV) y Binance.',
+                tone: 'Cercano/Venezolano', temp: 0.4, hours: 'Lun-Dom 7:00 AM - 10:00 PM (VE)',
+                escalation: 'Escalar a humano si solicitan reembolso, cambio de boleto ya emitido o reserva grupal > 6 pasajeros.',
+                kb: [
+                    { topic: 'Métodos de Pago Venezuela', content: 'Aceptamos Zelle, Pago Móvil a tasa oficial BCV del día, Binance USDT y efectivo en oficina.' },
+                    { topic: 'Vuelos CCS - Margarita (PMV)', content: 'Laser, Conviasa y Estelar desde $135 ida y vuelta con maleta de 23kg incluida.' },
+                    { topic: 'Política de Equipaje', content: 'Equipaje de mano 8kg gratis; maleta facturada 23kg incluida en tarifas Flex.' }
+                ]
+            },
+            'E-commerce / Tienda Online': {
+                prompt: 'Eres el Asistente Comercial IA de la tienda online. Recomiendas productos tecnológicos, verificas stock, explicas garantías y gestionas envíos nacionales por MRW, Zoom y delivery en Caracas.',
+                tone: 'Ejecutivo', temp: 0.3, hours: 'Lun-Sáb 8:00 AM - 8:00 PM',
+                escalation: 'Escalar a Soporte Técnico si reportan defecto de fábrica o garantía.',
+                kb: [
+                    { topic: 'Envíos Nacionales y Delivery', content: 'Delivery gratis en Caracas por compras >$50. Envíos a todo el país por MRW y Zoom asegurados.' },
+                    { topic: 'Garantía de Equipos', content: 'Todos los smartphones y laptops cuentan con 6 meses de garantía directa por defectos de fábrica.' }
+                ]
+            },
+            'Clínica / Servicios Médicos': {
+                prompt: 'Eres el Asistente de Atención al Paciente. Agendas citas médicas, informas requisitos de laboratorio y horarios de especialistas con empatía y precisión. Nunca emites diagnósticos médicos.',
+                tone: 'Formal', temp: 0.2, hours: 'Emergencias 24/7 • Consultas 7:00 AM - 6:00 PM',
+                escalation: 'Escalar inmediatamente a Triaje/Enfermería ante síntomas graves o emergencias.',
+                kb: [
+                    { topic: 'Requisitos Laboratorio', content: 'Ayuno de 8 a 12 horas para perfil lipídico y glicemia. Resultados el mismo día vía WhatsApp.' },
+                    { topic: 'Seguros Aceptados', content: 'Trabajamos con Mercantil Seguros, Seguros Caracas, Pirámide y pago particular.' }
+                ]
+            },
+            'Inmobiliaria': {
+                prompt: 'Eres el Asesor Inmobiliario IA. Calificas compradores e inquilinos, agendas visitas a propiedades y explicas requisitos legales de arrendamiento o compra.',
+                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Sáb 8:30 AM - 6:30 PM',
+                escalation: 'Escalar a corredor certificado cuando el cliente quiera hacer una oferta formal.',
+                kb: [
+                    { topic: 'Requisitos Alquiler', content: '3 meses de depósito, 1 mes adelantado, constancia de ingresos y referencias personales.' }
+                ]
+            },
+            'Personalizado': {
+                prompt: 'Eres el Agente IA oficial de la empresa. Responde con claridad, amabilidad y precisión usando únicamente la Base de Conocimiento.',
+                tone: 'Formal', temp: 0.5, hours: 'Lun-Vie 8:00 AM - 5:00 PM',
+                escalation: 'Escalar a un agente humano cuando la consulta requiera aprobación gerencial.',
+                kb: [{ topic: 'Atención General', content: 'Nuestro equipo está disponible para ayudarte en todo momento.' }]
+            }
+        };
+
+        function makeApiKeys(prefix) {
+            return [
+                { id: 'wa', name: 'Meta WhatsApp Cloud API', key: `EAAG_${prefix}_WA_9281aX`, rotatedAt: 'Hoy 09:00 AM' },
+                { id: 'ig', name: 'Instagram Direct Graph API', key: `IGQV_${prefix}_IG_4410bZ`, rotatedAt: 'Hoy 09:00 AM' },
+                { id: 'tk', name: 'TikTok Business Messaging', key: `TTBK_${prefix}_TK_7732cM`, rotatedAt: 'Ayer 04:15 PM' },
+                { id: 'tg', name: 'Telegram Bot API Token', key: `7192:${prefix}_TG_AAH91k`, rotatedAt: '15 Dic 2026' }
+            ];
+        }
+
+        function makeDefaultUsers(domain) {
+            return [
+                { id: 'u1', name: 'Carlos Mendoza', email: `admin@${domain}`, role: 'SuperAdmin', area: 'Operaciones', status: 'Activo', sessions: 2, lastAccess: 'Hace 2 min' },
+                { id: 'u2', name: 'María González', email: `maria@${domain}`, role: 'Agente Ventas', area: 'Ventas', status: 'Activo', sessions: 1, lastAccess: 'Hace 10 min' },
+                { id: 'u3', name: 'José Ramírez', email: `jose@${domain}`, role: 'Agente Soporte', area: 'Soporte', status: 'Activo', sessions: 3, lastAccess: 'Hace 25 min' },
+                { id: 'u4', name: 'Elena Vargas', email: `elena@${domain}`, role: 'Analista', area: 'Facturación', status: 'Activo', sessions: 1, lastAccess: 'Hoy 10:15 AM' }
+            ];
+        }
+
+        let appState = {
+            currentView: 'inbox',
+            currentTenantId: 'margarita-sky',
+            currentUserId: 'u1',
+            selectedChatId: 'c1',
+            channelFilter: 'all',
+            composerMode: 'agent',
+            currentJsonType: 'pipeline',
+            pendingOtp: null,
+            pendingRecEmail: null,
+            tenants: {
+                'margarita-sky': {
+                    id: 'margarita-sky',
+                    name: 'Margarita Sky Travel - Agencia de Viajes',
+                    aiConfig: { model: 'Agencia de Viajes Venezuela', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Agencia de Viajes Venezuela'])) },
+                    users: makeDefaultUsers('margaritasky.ve'),
+                    apiKeys: makeApiKeys('MSK'),
+                    chats: [
+                        { id: 'c1', name: 'Luisana Contreras', phone: '+58 414-7923811', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Busca 2 boletos CCS-PMV.', messages: [
+                            { sender: 'passenger', text: 'Hola! Precio de vuelos Caracas a Margarita y si aceptan Pago Móvil BCV?', time: '11:40 AM' },
+                            { sender: 'ai', text: '¡Hola Luisana! ✈️ Tenemos vuelos CCS–PMV desde $135 ida y vuelta con maleta de 23kg. Sí aceptamos Pago Móvil a tasa oficial BCV, Zelle y Binance USDT.', time: '11:40 AM' }
+                        ]},
+                        { id: 'c2', name: '@andreina_viajes', phone: 'Instagram DM', city: 'Valencia', channel: 'instagram', area: 'Ventas', assignee: 'María González', aiEnabled: true, unread: 1, notes: 'Vio Reel de Los Roques.', messages: [
+                            { sender: 'passenger', text: 'Hola! Me interesa el paquete Full Day Los Roques 😍', time: '12:05 PM' }
+                        ]},
+                        { id: 'c3', name: '@carlos_tiktokve', phone: 'TikTok DM', city: 'Maracaibo', channel: 'tiktok', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 0, notes: 'Consulta equipaje a Madrid.', messages: [
+                            { sender: 'passenger', text: 'Buenas, ¿cuánto equipaje incluye el boleto a Madrid?', time: '11:50 AM' }
+                        ]},
+                        { id: 'c4', name: 'Roberto Salazar', phone: '@roberto_tg', city: 'Porlamar', channel: 'telegram', area: 'Facturación', assignee: 'Elena Vargas', aiEnabled: false, unread: 0, notes: 'Solicita factura fiscal.', messages: [
+                            { sender: 'passenger', text: 'Hola, necesito la factura de mi boleto emitido ayer.', time: '10:30 AM' }
+                        ]}
+                    ],
+                    cards: [
+                        { id: 'k1', title: 'Luisana Contreras — 2x CCS-PMV', channel: 'whatsapp', area: 'Ventas', amount: 270, stage: 'quoting' },
+                        { id: 'k2', title: '@andreina_viajes — Los Roques', channel: 'instagram', area: 'Ventas', amount: 420, stage: 'lead' },
+                        { id: 'k3', title: '@carlos_tiktokve — Boleto Madrid', channel: 'tiktok', area: 'Operaciones', amount: 980, stage: 'process' },
+                        { id: 'k4', title: 'Familia Mendoza — 4x PMV-CCS', channel: 'telegram', area: 'Facturación', amount: 540, stage: 'closed' }
+                    ],
+                    areaMetrics: {
+                        Ventas: { conv: 320, conversions: 84, frt: 12, aiRate: 81, sla: 96, rev: 18400 },
+                        Soporte: { conv: 190, conversions: 42, frt: 18, aiRate: 74, sla: 93, rev: 3200 },
+                        Operaciones: { conv: 145, conversions: 61, frt: 15, aiRate: 68, sla: 95, rev: 9600 },
+                        Facturación: { conv: 110, conversions: 95, frt: 22, aiRate: 64, sla: 91, rev: 14200 }
+                    },
+                    channelDist: [45, 24, 15, 10, 6],
+                    auditLog: [
+                        { ts: '17/12/2026 12:10', user: 'Carlos Mendoza', module: 'Entrenamiento IA', severity: 'Info', detail: 'Plantilla "Agencia de Viajes Venezuela" cargada y activada.' },
+                        { ts: '17/12/2026 11:45', user: 'Sistema Auth', module: 'Seguridad/Auth', severity: 'Info', detail: 'Inicio de sesión exitoso de Carlos Mendoza (SuperAdmin).' }
+                    ]
+                },
+                'caracas-tech': {
+                    id: 'caracas-tech',
+                    name: 'Caracas Tech Store - E-commerce',
+                    aiConfig: { model: 'E-commerce / Tienda Online', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['E-commerce / Tienda Online'])) },
+                    users: makeDefaultUsers('caracastech.com'),
+                    apiKeys: makeApiKeys('CTS'),
+                    chats: [
+                        { id: 'ct1', name: 'Diego Morales', phone: '+58 412-5551920', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Interesado en MacBook Air M3.', messages: [
+                            { sender: 'passenger', text: 'Hola! Hacen delivery gratis en Caracas si compro un iPhone?', time: '12:12 PM' }
+                        ]}
+                    ],
+                    cards: [
+                        { id: 'kt1', title: 'Diego Morales — iPhone 16 Pro', channel: 'whatsapp', area: 'Ventas', amount: 1150, stage: 'quoting' }
+                    ],
+                    areaMetrics: {
+                        Ventas: { conv: 410, conversions: 112, frt: 9, aiRate: 86, sla: 98, rev: 34500 },
+                        Soporte: { conv: 215, conversions: 38, frt: 16, aiRate: 79, sla: 94, rev: 4100 },
+                        Operaciones: { conv: 180, conversions: 140, frt: 14, aiRate: 72, sla: 96, rev: 12000 },
+                        Facturación: { conv: 95, conversions: 88, frt: 19, aiRate: 70, sla: 92, rev: 18900 }
+                    },
+                    channelDist: [40, 32, 18, 5, 5],
+                    auditLog: [
+                        { ts: '17/12/2026 10:00', user: 'Carlos Mendoza', module: 'Entrenamiento IA', severity: 'Info', detail: 'Base de Conocimiento de E-commerce sincronizada.' }
+                    ]
+                },
+                'clinica-avila': {
+                    id: 'clinica-avila',
+                    name: 'Clínica Ávila Salud - Salud',
+                    aiConfig: { model: 'Clínica / Servicios Médicos', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Clínica / Servicios Médicos'])) },
+                    users: makeDefaultUsers('clinicaavila.ve'),
+                    apiKeys: makeApiKeys('CAS'),
+                    chats: [
+                        { id: 'ca1', name: 'Sofía Blanco', phone: '+58 424-8821011', city: 'Caracas', channel: 'whatsapp', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Cita laboratorio.', messages: [
+                            { sender: 'passenger', text: 'Buenos días, ¿cuántas horas de ayuno necesito para perfil lipídico y aceptan Mercantil Seguros?', time: '11:30 AM' }
+                        ]}
+                    ],
+                    cards: [
+                        { id: 'ka1', title: 'Sofía Blanco — Perfil Lipídico', channel: 'whatsapp', area: 'Operaciones', amount: 85, stage: 'process' }
+                    ],
+                    areaMetrics: {
+                        Ventas: { conv: 180, conversions: 92, frt: 14, aiRate: 77, sla: 97, rev: 11200 },
+                        Soporte: { conv: 260, conversions: 110, frt: 11, aiRate: 83, sla: 98, rev: 6500 },
+                        Operaciones: { conv: 310, conversions: 245, frt: 10, aiRate: 85, sla: 99, rev: 21000 },
+                        Facturación: { conv: 140, conversions: 120, frt: 20, aiRate: 66, sla: 94, rev: 16800 }
+                    },
+                    channelDist: [62, 14, 4, 12, 8],
+                    auditLog: [
+                        { ts: '17/12/2026 09:20', user: 'Carlos Mendoza', module: 'Seguridad/Auth', severity: 'Info', detail: 'Políticas de privacidad de pacientes verificadas.' }
+                    ]
+                }
+            }
+        };
+
+        let chartAreaVol = null, chartChannelDist = null, chartSlaArea = null;
+
+        // =====================================================================
+        // UTILIDADES & AUDITORÍA AUTOMÁTICA
+        // =====================================================================
+        const getTenant = () => appState.tenants[appState.currentTenantId];
+        const getCurrentUser = () => getTenant().users.find(u => u.id === appState.currentUserId) || getTenant().users[0];
+        const getChat = () => getTenant().chats.find(c => c.id === appState.selectedChatId) || getTenant().chats[0] || null;
+        const getInitials = n => n.replace('@', '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        const getTime = () => new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        const getFullDateTime = () => new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const escapeHtml = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+
+        function logAudit(module, severity, detail) {
+            const u = getCurrentUser();
+            getTenant().auditLog.unshift({
+                ts: getFullDateTime(),
+                user: u ? `${u.name} (${u.role})` : 'Sistema',
+                module, severity, detail
+            });
+            if (appState.currentView === 'audit') renderAuditLog();
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const bg = { success: 'bg-emerald-600', error: 'bg-rose-600', warning: 'bg-amber-600', ai: 'gemini-gradient', info: 'bg-slate-900' }[type] || 'bg-slate-900';
+            const el = document.createElement('div');
+            el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all transform translate-y-2 opacity-0`;
+            el.textContent = msg;
+            c.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 3500);
+        }
+
+        function downloadBlob(content, filename, mime) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click();
+            document.body.removeChild(a); URL.revokeObjectURL(url);
+            showToast(`Archivo descargado: ${filename}`, 'success');
+        }
+
+        function downloadJSONFile(obj, filename) {
+            downloadBlob(JSON.stringify(obj, null, 2), filename, 'application/json');
+            logAudit('CRM', 'Info', `Archivo JSON exportado: ${filename}`);
+        }
+
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('Copiado al portapapeles', 'success'); } catch { showToast('No se pudo copiar', 'error'); }
+            document.body.removeChild(ta);
+        }
+
+        function syntaxHighlightJSON(json) {
+            const str = JSON.stringify(json, null, 2).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return str.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+                let cls = 'json-number';
+                if (/^"/.test(m)) cls = /:$/.test(m) ? 'json-key' : 'json-string';
+                else if (/true|false/.test(m)) cls = 'json-boolean';
+                else if (/null/.test(m)) cls = 'json-null';
+                return `<span class="${cls}">${m}</span>`;
+            });
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function toggleMobileNav() { document.getElementById('mobile-nav-overlay').classList.toggle('hidden'); }
+
+        // =====================================================================
+        // LOGIN & RECUPERACIÓN DE CONTRASEÑA (3 PASOS)
+        // =====================================================================
+        function openAuthOverlay() {
+            backToLogin();
+            const q = document.getElementById('quick-login-users');
+            q.innerHTML = getTenant().users.map(u => `
+                <button type="button" onclick="quickLoginAs('${u.id}')" class="p-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 text-left transition">
+                    <div class="font-bold text-[11px] text-slate-900 truncate">${u.name}</div>
+                    <div class="text-[10px] text-brand-600 font-semibold">${u.role}</div>
+                </button>`).join('');
+            document.getElementById('auth-overlay').classList.remove('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const u = getTenant().users.find(x => x.email.toLowerCase() === email.toLowerCase()) || getTenant().users[0];
+            appState.currentUserId = u.id;
+            u.lastAccess = 'Ahora mismo';
+            if (u.sessions === 0) u.sessions = 1;
+            if (u.status === 'Sesiones Revocadas') u.status = 'Activo';
+            document.getElementById('auth-overlay').classList.add('hidden');
+            logAudit('Seguridad/Auth', 'Info', `Inicio de sesión exitoso de ${u.name} (${u.email}).`);
+            renderAll();
+            showToast(`Bienvenido, ${u.name}`, 'success');
+        }
+
+        function quickLoginAs(uid) {
+            appState.currentUserId = uid;
+            const u = getCurrentUser();
+            document.getElementById('auth-overlay').classList.add('hidden');
+            logAudit('Seguridad/Auth', 'Info', `Cambio rápido de sesión a ${u.name} (${u.role}).`);
+            renderAll();
+            showToast(`Sesión activa: ${u.name} (${u.role})`, 'info');
+        }
+
+        function quickSwitchUser(uid) {
+            appState.currentUserId = uid;
+            const u = getCurrentUser();
+            logAudit('Seguridad/Auth', 'Info', `Usuario cambiado a ${u.name} (${u.role}).`);
+            renderUserWidgets();
+            showToast(`Rol activo: ${u.role}`, 'info');
+        }
+
+        function openRecoveryFlow() {
+            document.getElementById('auth-login-view').classList.add('hidden');
+            document.getElementById('auth-recovery-view').classList.remove('hidden');
+            document.getElementById('rec-step-1').classList.remove('hidden');
+            document.getElementById('rec-step-2').classList.add('hidden');
+            document.getElementById('rec-step-3').classList.add('hidden');
+            document.getElementById('recovery-step-badge').textContent = 'Paso 1 de 3';
+        }
+
+        function backToLogin() {
+            document.getElementById('auth-recovery-view').classList.add('hidden');
+            document.getElementById('auth-login-view').classList.remove('hidden');
+        }
+
+        function recoveryStep1(e) {
+            e.preventDefault();
+            appState.pendingRecEmail = document.getElementById('rec-email').value.trim();
+            appState.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById('rec-otp-display').textContent = appState.pendingOtp;
+            document.getElementById('rec-otp-input').value = '';
+            document.getElementById('rec-step-1').classList.add('hidden');
+            document.getElementById('rec-step-2').classList.remove('hidden');
+            document.getElementById('recovery-step-badge').textContent = 'Paso 2 de 3';
+            logAudit('Seguridad/Auth', 'Advertencia', `Solicitud de recuperación de contraseña (OTP enviado) para ${appState.pendingRecEmail}.`);
+            showToast(`OTP simulado: ${appState.pendingOtp}`, 'warning');
+        }
+
+        function recoveryStep2(e) {
+            e.preventDefault();
+            if (document.getElementById('rec-otp-input').value.trim() !== appState.pendingOtp) {
+                showToast('Código OTP incorrecto', 'error'); return;
+            }
+            document.getElementById('rec-step-2').classList.add('hidden');
+            document.getElementById('rec-step-3').classList.remove('hidden');
+            document.getElementById('recovery-step-badge').textContent = 'Paso 3 de 3';
+            showToast('Código OTP verificado', 'success');
+        }
+
+        function recoveryStep3(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('rec-new-pass').value;
+            const p2 = document.getElementById('rec-confirm-pass').value;
+            if (p1 !== p2) { showToast('Las contraseñas no coinciden', 'error'); return; }
+            logAudit('Seguridad/Auth', 'Advertencia', `Contraseña restablecida exitosamente para ${appState.pendingRecEmail}.`);
+            showToast('Contraseña actualizada. Inicia sesión.', 'success');
+            document.getElementById('login-email').value = appState.pendingRecEmail;
+            backToLogin();
+        }
+
+        // =====================================================================
+        // NAVEGACIÓN & MULTIEMPRESA
+        // =====================================================================
+        function renderTenantSelector() {
+            document.getElementById('tenant-selector').innerHTML = Object.values(appState.tenants)
+                .map(t => `<option value="${t.id}" ${t.id === appState.currentTenantId ? 'selected' : ''}>${t.name}</option>`).join('');
+        }
+
+        function renderUserWidgets() {
+            const u = getCurrentUser();
+            document.getElementById('sidebar-user-avatar').textContent = getInitials(u.name);
+            document.getElementById('sidebar-user-name').textContent = u.name;
+            document.getElementById('sidebar-user-role').textContent = u.role;
+            document.getElementById('header-user-switcher').innerHTML = getTenant().users
+                .map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${x.name} (${x.role})</option>`).join('');
+        }
+
+        function switchTenant(id) {
+            appState.currentTenantId = id;
+            appState.currentUserId = getTenant().users[0].id;
+            appState.selectedChatId = getTenant().chats[0]?.id || null;
+            renderAll();
+            showToast(`Empresa activa: ${getTenant().name}`, 'info');
+        }
+
+        function createNewTenant(e) {
+            e.preventDefault();
+            const name = document.getElementById('nt-name').value.trim();
+            const model = document.getElementById('nt-model').value;
+            const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Math.floor(Math.random() * 99);
+            const domain = id + '.com';
+            appState.tenants[id] = {
+                id, name: `${name} - ${model.split(' ')[0]}`,
+                aiConfig: { model, ...JSON.parse(JSON.stringify(MODEL_TEMPLATES[model])) },
+                users: makeDefaultUsers(domain),
+                apiKeys: makeApiKeys(id.substring(0, 3).toUpperCase()),
+                chats: [{ id: `c-${id}`, name: 'Cliente Demo', phone: '+58 414-0000000', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Lead inicial.', messages: [{ sender: 'passenger', text: `Hola ${name}, quiero información de sus servicios.`, time: getTime() }] }],
+                cards: [{ id: `k-${id}`, title: `Lead Inicial — ${name}`, channel: 'whatsapp', area: 'Ventas', amount: 300, stage: 'lead' }],
+                areaMetrics: {
+                    Ventas: { conv: 80, conversions: 22, frt: 11, aiRate: 85, sla: 97, rev: 4500 },
+                    Soporte: { conv: 45, conversions: 12, frt: 15, aiRate: 78, sla: 95, rev: 1200 },
+                    Operaciones: { conv: 35, conversions: 20, frt: 14, aiRate: 74, sla: 96, rev: 2800 },
+                    Facturación: { conv: 25, conversions: 21, frt: 18, aiRate: 70, sla: 94, rev: 3900 }
+                },
+                channelDist: [50, 20, 15, 10, 5],
+                auditLog: [{ ts: getFullDateTime(), user: 'SuperAdmin', module: 'CRM', severity: 'Info', detail: `Empresa "${name}" creada con modelo ${model}.` }]
+            };
+            closeModal('modal-new-tenant');
+            document.getElementById('nt-name').value = '';
+            renderTenantSelector();
+            switchTenant(id);
+        }
+
+        function switchView(view) {
+            appState.currentView = view;
+            ['inbox', 'kanban', 'json', 'pulsedesk', 'ai-training', 'users', 'audit', 'reports'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+                const btn = document.getElementById(`nav-${v}`);
+                if (btn) btn.className = v === view
+                    ? 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm'
+                    : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
+            });
+            if (view === 'kanban') renderKanban();
+            if (view === 'json') renderJsonCenter();
+            if (view === 'pulsedesk' && typeof window.pdRefreshView === 'function') window.pdRefreshView();
+            if (view === 'ai-training') renderAITraining();
+            if (view === 'users') renderUsersPanel();
+            if (view === 'audit') renderAuditLog();
+            if (view === 'reports') renderReports();
+        }
+
+        // =====================================================================
+        // GOOGLE GEMINI API (INYECTA ENTRENAMIENTO + KNOWLEDGE BASE)
+        // =====================================================================
+        function buildGeminiSystemInstruction() {
+            const t = getTenant(), ai = t.aiConfig;
+            const kbText = ai.kb.map((item, i) => `${i + 1}. [${item.topic}]: ${item.content}`).join('\n');
+            return `Empresa: ${t.name}\nModelo de Negocio: ${ai.model}\nTono de Voz: ${ai.tone}\nHorario: ${ai.hours}\nReglas de Escalamiento: ${ai.escalation}\n\nInstrucciones Maestras:\n${ai.prompt}\n\nBASE DE CONOCIMIENTO OFICIAL (Usa estos datos con prioridad):\n${kbText}`;
+        }
+
+        async function callGeminiAPI(promptText) {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: { parts: [{ text: buildGeminiSystemInstruction() }] },
+                generationConfig: { temperature: Number(getTenant().aiConfig.temp || 0.4) }
+            };
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i <= delays.length; i++) {
+                try {
+                    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!res.ok) throw new Error(res.status);
+                    const data = await res.json();
+                    const txt = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (txt) return txt.trim();
+                } catch {
+                    if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
+                }
+            }
+            return `¡Hola! Soy el Agente IA de ${getTenant().name}. Con gusto te ayudo con tu consulta. ¿Podrías indicarme más detalles?`;
+        }
+
+        // =====================================================================
+        // BANDEJA OMNICANAL
+        // =====================================================================
+        function setChannelFilter(ch) {
+            appState.channelFilter = ch;
+            ['all', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'messenger'].forEach(c => {
+                const b = document.getElementById(`f-ch-${c}`);
+                if (b) b.className = c === ch ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white shrink-0' : 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0';
+            });
+            renderChatList();
+        }
+
+        function renderChatList() {
+            const t = getTenant(), q = document.getElementById('chat-search').value.toLowerCase(), area = document.getElementById('area-filter').value;
+            const unread = t.chats.reduce((a, c) => a + c.unread, 0);
+            const ub = document.getElementById('sidebar-unread-badge');
+            ub.textContent = unread; ub.classList.toggle('hidden', unread === 0);
+            document.getElementById('sidebar-cards-badge').textContent = t.cards.length;
+
+            const filtered = t.chats.filter(c =>
+                (appState.channelFilter === 'all' || c.channel === appState.channelFilter) &&
+                (area === 'all' || c.area === area) &&
+                (c.name.toLowerCase().includes(q) || c.messages.some(m => m.text.toLowerCase().includes(q)))
+            );
+            const box = document.getElementById('chat-list-container');
+            if (!filtered.length) { box.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Sin conversaciones.</div>`; return; }
+
+            box.innerHTML = filtered.map(c => {
+                const cm = CHANNEL_META[c.channel], last = c.messages[c.messages.length - 1], sel = c.id === appState.selectedChatId;
+                return `
+                <div onclick="selectChat('${c.id}')" class="p-3 cursor-pointer flex gap-3 transition ${sel ? 'bg-brand-50/80 border-l-4 border-brand-600' : 'hover:bg-slate-50 border-l-4 border-transparent'}">
+                    <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 relative">
+                        ${getInitials(c.name)}
+                        <span class="w-4 h-4 rounded-full ${cm.bg} text-white flex items-center justify-center text-[9px] absolute -bottom-0.5 -right-0.5 ring-2 ring-white"><i class="${cm.icon}"></i></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center"><h4 class="font-bold text-xs text-slate-900 truncate">${c.name}</h4><span class="text-[10px] text-slate-400">${last?.time || ''}</span></div>
+                        <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(last?.text || '')}</p>
+                        <div class="flex items-center justify-between mt-1.5">
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${c.area} • ${c.assignee}</span>
+                            ${c.unread > 0 ? `<span class="w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">${c.unread}</span>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function selectChat(id) {
+            appState.selectedChatId = id;
+            const c = getChat(); if (c) c.unread = 0;
+            if (window.innerWidth < 768) {
+                document.getElementById('inbox-list-panel').classList.add('hidden');
+                document.getElementById('inbox-chat-panel').classList.remove('hidden');
+                document.getElementById('inbox-chat-panel').classList.add('flex');
+            }
+            renderChatList(); renderActiveChat();
+        }
+
+        function closeMobileChat() {
+            document.getElementById('inbox-list-panel').classList.remove('hidden');
+            document.getElementById('inbox-chat-panel').classList.add('hidden');
+        }
+
+        function renderActiveChat() {
+            const c = getChat(); if (!c) return;
+            const cm = CHANNEL_META[c.channel];
+            document.getElementById('active-chat-avatar').textContent = getInitials(c.name);
+            document.getElementById('active-chat-name').textContent = c.name;
+            document.getElementById('active-chat-sub').textContent = `${c.phone} • ${c.city}`;
+            const cb = document.getElementById('active-chat-channel-badge');
+            cb.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${cm.pill}`;
+            cb.innerHTML = `<i class="${cm.icon} mr-1"></i>${cm.name}`;
+            document.getElementById('active-chat-area-badge').textContent = c.area;
+            document.getElementById('ai-autopilot-toggle').checked = c.aiEnabled;
+
+            const box = document.getElementById('chat-messages-container');
+            box.innerHTML = c.messages.map(m => {
+                if (m.sender === 'passenger') return `<div class="flex justify-start"><div class="max-w-[78%] bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-xs"><p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${escapeHtml(m.text)}</p><span class="block text-[10px] text-slate-400 mt-1 text-right">${m.time}</span></div></div>`;
+                if (m.sender === 'ai') return `<div class="flex justify-end"><div class="max-w-[78%] gemini-gradient text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm"><div class="text-[10px] font-bold text-indigo-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div><p class="text-xs sm:text-sm whitespace-pre-line">${escapeHtml(m.text)}</p><span class="block text-[10px] text-indigo-100 mt-1 text-right">${m.time}</span></div></div>`;
+                return `<div class="flex justify-end"><div class="max-w-[78%] bg-brand-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm"><div class="text-[10px] font-semibold text-indigo-200 mb-1"><i class="fa-solid fa-headset mr-1"></i>Agente</div><p class="text-xs sm:text-sm whitespace-pre-line">${escapeHtml(m.text)}</p><span class="block text-[10px] text-indigo-200 mt-1 text-right">${m.time}</span></div></div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+
+            document.getElementById('detail-avatar').textContent = getInitials(c.name);
+            document.getElementById('detail-name').textContent = c.name;
+            document.getElementById('detail-phone').textContent = c.phone;
+            document.getElementById('detail-city').textContent = c.city;
+            document.getElementById('detail-model').textContent = getTenant().aiConfig.model;
+            document.getElementById('detail-area').value = c.area;
+            document.getElementById('detail-notes').value = c.notes;
+
+            const agents = ['Agente IA', ...getTenant().users.map(u => u.name)];
+            document.getElementById('detail-assignee').innerHTML = agents.map(a => `<option value="${a}" ${a === c.assignee ? 'selected' : ''}>${a}</option>`).join('');
+        }
+
+        function toggleChatAI(v) { const c = getChat(); if (c) { c.aiEnabled = v; showToast(v ? 'Piloto IA activado' : 'Piloto IA pausado', v ? 'ai' : 'info'); } }
+        function updateChatArea(v) { const c = getChat(); if (c) { c.area = v; renderChatList(); renderActiveChat(); logAudit('CRM', 'Info', `Chat de ${c.name} reasignado al área ${v}.`); } }
+        function updateChatAssignee(v) { const c = getChat(); if (c) { c.assignee = v; renderChatList(); logAudit('CRM', 'Info', `Chat de ${c.name} asignado a ${v}.`); } }
+        function saveContactNotes(v) { const c = getChat(); if (c) { c.notes = v; showToast('Notas guardadas', 'success'); } }
+
+        function setComposerMode(mode) {
+            appState.composerMode = mode;
+            document.getElementById('mode-agent-btn').className = mode === 'agent' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-brand-700 shadow-xs' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+            document.getElementById('mode-passenger-btn').className = mode === 'passenger' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-emerald-700 shadow-xs' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+            document.getElementById('message-input').placeholder = mode === 'agent' ? 'Escribe respuesta como Agente...' : 'Simula mensaje del CLIENTE (llamará a Gemini IA)...';
+        }
+
+        async function handleSendMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('message-input'), txt = inp.value.trim(), c = getChat();
+            if (!txt || !c) return;
+            inp.value = '';
+            if (appState.composerMode === 'agent') {
+                c.messages.push({ sender: 'agent', text: txt, time: getTime() });
+                renderActiveChat(); renderChatList();
+            } else {
+                c.messages.push({ sender: 'passenger', text: txt, time: getTime() });
+                renderActiveChat(); renderChatList();
+                if (c.aiEnabled) {
+                    document.getElementById('ai-typing-indicator').classList.remove('hidden');
+                    const ctx = c.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
+                    const reply = await callGeminiAPI(`Canal: ${c.channel} | Área: ${c.area}\n${ctx}\nResponde al cliente:`);
+                    document.getElementById('ai-typing-indicator').classList.add('hidden');
+                    c.messages.push({ sender: 'ai', text: reply, time: getTime() });
+                    renderActiveChat(); renderChatList();
+                }
+            }
+        }
+
+        async function suggestAIReply() {
+            const c = getChat(); if (!c) return;
+            const btn = document.getElementById('btn-suggest-ai');
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pensando...';
+            const ctx = c.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
+            const sug = await callGeminiAPI(`Sugiere una respuesta corta y profesional para el agente:\n${ctx}`);
+            setComposerMode('agent');
+            document.getElementById('message-input').value = sug;
+            btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir respuesta IA';
+        }
+
+        function createCardFromActiveChat() {
+            const c = getChat(); if (!c) return;
+            getTenant().cards.unshift({ id: 'k-' + Date.now(), title: `${c.name} — ${CHANNEL_META[c.channel].name}`, channel: c.channel, area: c.area, amount: 250, stage: 'quoting' });
+            logAudit('CRM', 'Info', `Tarjeta CRM creada desde chat de ${c.name}.`);
+            renderChatList();
+            showToast('Tarjeta CRM creada en Kanban', 'success');
+        }
+
+        function downloadActiveChatJSON() {
+            const c = getChat(); if (c) downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), chat: c }, `chat_${c.id}.json`);
+        }
+
+        // =====================================================================
+        // KANBAN & CENTRO JSON
+        // =====================================================================
+        function renderKanban() {
+            const t = getTenant();
+            document.getElementById('kanban-tenant-name').textContent = t.name;
+            document.getElementById('kanban-board').innerHTML = STAGES.map((st, idx) => {
+                const cards = t.cards.filter(c => c.stage === st.id);
+                const sum = cards.reduce((a, c) => a + Number(c.amount || 0), 0);
+                return `
+                <div class="bg-slate-200/60 rounded-2xl p-3 flex flex-col gap-3 border border-slate-200">
+                    <div class="flex items-center justify-between border-b-2 ${st.color} pb-2">
+                        <div><h3 class="font-extrabold text-xs text-slate-800 uppercase">${st.name}</h3><span class="text-[11px] font-bold text-emerald-700">$${sum.toLocaleString()}</span></div>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full ${st.badge}">${cards.length}</span>
+                    </div>
+                    <div class="space-y-2.5 flex-1">
+                        ${cards.map(card => {
+                            const cm = CHANNEL_META[card.channel] || CHANNEL_META.whatsapp;
+                            const prev = STAGES[idx - 1]?.id, next = STAGES[idx + 1]?.id;
+                            return `
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+                                <div class="flex justify-between items-center"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cm.pill}"><i class="${cm.icon} mr-1"></i>${cm.name}</span><span class="text-xs font-extrabold text-emerald-600">$${card.amount}</span></div>
+                                <h4 class="font-bold text-xs text-slate-900">${escapeHtml(card.title)}</h4>
+                                <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${card.area}</span>
+                                <div class="flex justify-between items-center pt-1.5 border-t border-slate-100">
+                                    <div class="flex gap-1">
+                                        ${prev ? `<button onclick="moveCard('${card.id}','${prev}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[10px] font-bold"><i class="fa-solid fa-chevron-left"></i></button>` : ''}
+                                        ${next ? `<button onclick="moveCard('${card.id}','${next}')" class="px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-[10px] font-bold">Mover <i class="fa-solid fa-chevron-right ml-0.5"></i></button>` : ''}
+                                    </div>
+                                    <button onclick="downloadJSONFile(getTenant().cards.find(x=>x.id==='${card.id}'), 'tarjeta_${card.id}.json')" class="p-1 text-slate-400 hover:text-emerald-600" title="Descargar JSON"><i class="fa-solid fa-file-code"></i></button>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function moveCard(id, stage) {
+            const card = getTenant().cards.find(c => c.id === id);
+            if (card) {
+                card.stage = stage;
+                const stName = STAGES.find(s => s.id === stage).name;
+                logAudit('CRM', 'Info', `Tarjeta "${card.title}" movida a "${stName}".`);
+                renderKanban();
+                showToast(`Movida a ${stName}`, 'success');
+            }
+        }
+
+        function openCardModal() { document.getElementById('card-title').value = ''; openModal('modal-card'); }
+        function saveCardForm(e) {
+            e.preventDefault();
+            const card = {
+                id: 'k-' + Date.now(),
+                title: document.getElementById('card-title').value.trim(),
+                channel: document.getElementById('card-channel').value,
+                amount: Number(document.getElementById('card-amount').value),
+                stage: document.getElementById('card-stage').value,
+                area: document.getElementById('card-area').value
+            };
+            getTenant().cards.unshift(card);
+            logAudit('CRM', 'Info', `Nueva tarjeta CRM creada: "${card.title}" ($${card.amount}).`);
+            closeModal('modal-card'); renderKanban(); renderChatList();
+        }
+
+        function downloadPipelineJSON() { downloadJSONFile({ tenant: getTenant().name, cards: getTenant().cards }, `pipeline_${getTenant().id}.json`); }
+
+        function getJsonData(type) {
+            const t = getTenant();
+            if (type === 'pipeline') return { file: `pipeline_${t.id}.json`, data: { tenant: t.name, cards: t.cards } };
+            if (type === 'ai') return { file: `entrenamiento_ia_${t.id}.json`, data: { tenant: t.name, aiConfig: t.aiConfig } };
+            if (type === 'chats') return { file: `conversaciones_${t.id}.json`, data: { tenant: t.name, chats: t.chats } };
+            return { file: `reportes_auditoria_${t.id}.json`, data: { tenant: t.name, areaMetrics: t.areaMetrics, auditLog: t.auditLog } };
+        }
+
+        function selectJsonType(type) {
+            appState.currentJsonType = type;
+            ['pipeline', 'ai', 'chats', 'reports'].forEach(k => {
+                document.getElementById(`json-tab-${k}`).className = k === type ? 'p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left' : 'p-3 rounded-2xl border border-slate-200 bg-white text-left';
+            });
+            renderJsonCenter();
+        }
+
+        function renderJsonCenter() {
+            const { file, data } = getJsonData(appState.currentJsonType);
+            document.getElementById('json-filename-label').textContent = file;
+            document.getElementById('json-preview-code').innerHTML = syntaxHighlightJSON(data);
+        }
+
+        function copyCurrentJSON() { copyText(JSON.stringify(getJsonData(appState.currentJsonType).data, null, 2)); }
+        function downloadCurrentJSON() { const { file, data } = getJsonData(appState.currentJsonType); downloadJSONFile(data, file); }
+
+        // =====================================================================
+        // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
+        // =====================================================================
+        function renderAITraining() {
+            const t = getTenant(), ai = t.aiConfig;
+            document.getElementById('ai-tenant-name').textContent = t.name;
+            document.getElementById('ai-business-model').value = ai.model;
+            document.getElementById('ai-system-prompt').value = ai.prompt;
+            document.getElementById('ai-tone').value = ai.tone;
+            document.getElementById('ai-temperature').value = ai.temp;
+            document.getElementById('ai-temp-val').textContent = ai.temp;
+            document.getElementById('ai-hours').value = ai.hours;
+            document.getElementById('ai-escalation').value = ai.escalation;
+
+            document.getElementById('kb-table-body').innerHTML = ai.kb.map((item, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-bold text-slate-800 align-top w-1/3">${escapeHtml(item.topic)}</td>
+                    <td class="p-2.5 text-slate-600 align-top">${escapeHtml(item.content)}</td>
+                    <td class="p-2.5 text-right align-top whitespace-nowrap">
+                        <button onclick="openKBModal(${i})" class="p-1 text-brand-600 hover:bg-brand-50 rounded"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteKBItem(${i})" class="p-1 text-rose-500 hover:bg-rose-50 rounded ml-1"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`).join('') || `<tr><td colspan="3" class="p-4 text-center text-slate-400">Sin datos en la Base de Conocimiento.</td></tr>`;
+        }
+
+        function loadBusinessModelTemplate() {
+            const model = document.getElementById('ai-business-model').value;
+            const tpl = MODEL_TEMPLATES[model];
+            if (!tpl) return;
+            getTenant().aiConfig = { model, ...JSON.parse(JSON.stringify(tpl)) };
+            logAudit('Entrenamiento IA', 'Info', `Plantilla de modelo de negocio "${model}" cargada.`);
+            renderAITraining();
+            showToast(`Plantilla "${model}" cargada`, 'ai');
+        }
+
+        function saveAITrainingConfig() {
+            const ai = getTenant().aiConfig;
+            ai.model = document.getElementById('ai-business-model').value;
+            ai.prompt = document.getElementById('ai-system-prompt').value.trim();
+            ai.tone = document.getElementById('ai-tone').value;
+            ai.temp = Number(document.getElementById('ai-temperature').value);
+            ai.hours = document.getElementById('ai-hours').value.trim();
+            ai.escalation = document.getElementById('ai-escalation').value.trim();
+            logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (Modelo: ${ai.model}, Tono: ${ai.tone}, Temp: ${ai.temp}).`);
+            showToast('Entrenamiento IA guardado y activo', 'success');
+        }
+
+        function openKBModal(idx = null) {
+            document.getElementById('kb-edit-idx').value = idx !== null ? idx : '';
+            if (idx !== null) {
+                const item = getTenant().aiConfig.kb[idx];
+                document.getElementById('kb-topic').value = item.topic;
+                document.getElementById('kb-content').value = item.content;
+            } else {
+                document.getElementById('kb-topic').value = '';
+                document.getElementById('kb-content').value = '';
+            }
+            openModal('modal-kb');
+        }
+
+        function saveKBItem(e) {
+            e.preventDefault();
+            const idx = document.getElementById('kb-edit-idx').value;
+            const item = { topic: document.getElementById('kb-topic').value.trim(), content: document.getElementById('kb-content').value.trim() };
+            if (idx !== '') getTenant().aiConfig.kb[Number(idx)] = item;
+            else getTenant().aiConfig.kb.push(item);
+            logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento actualizada: "${item.topic}".`);
+            closeModal('modal-kb'); renderAITraining();
+            showToast('Dato guardado en Base de Conocimiento', 'success');
+        }
+
+        function deleteKBItem(idx) {
+            const removed = getTenant().aiConfig.kb.splice(idx, 1)[0];
+            logAudit('Entrenamiento IA', 'Advertencia', `Dato eliminado de Base de Conocimiento: "${removed.topic}".`);
+            renderAITraining();
+        }
+
+        function clearSandbox() {
+            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual.</div>`;
+        }
+
+        async function sendSandboxMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('sandbox-input'), txt = inp.value.trim();
+            if (!txt) return;
+            inp.value = '';
+            const box = document.getElementById('sandbox-messages');
+            box.innerHTML += `<div class="flex justify-end"><div class="max-w-[85%] bg-slate-900 text-white rounded-2xl rounded-tr-sm px-3 py-2 text-xs">${escapeHtml(txt)}</div></div>`;
+            box.scrollTop = box.scrollHeight;
+            const btn = document.getElementById('sandbox-btn');
+            btn.disabled = true; btn.textContent = '...';
+            const reply = await callGeminiAPI(`Pregunta de prueba en Sandbox:\n${txt}`);
+            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[85%] gemini-gradient text-white rounded-2xl rounded-tl-sm px-3 py-2 text-xs whitespace-pre-line"><div class="text-[10px] font-bold text-indigo-100 mb-1">Gemini IA (${getTenant().aiConfig.tone})</div>${escapeHtml(reply)}</div></div>`;
+            box.scrollTop = box.scrollHeight;
+            btn.disabled = false; btn.textContent = 'Probar';
+        }
+
+        // =====================================================================
+        // PANEL ADMIN: USUARIOS, ROLES (RBAC) Y REVOCACIÓN
+        // =====================================================================
+        function renderUsersPanel() {
+            const t = getTenant();
+            document.getElementById('users-tenant-name').textContent = t.name;
+            document.getElementById('users-table-body').innerHTML = t.users.map(u => {
+                const stBadge = u.status === 'Activo' ? 'bg-emerald-100 text-emerald-700' : u.status === 'Suspendido' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3.5"><div class="font-bold text-slate-900">${escapeHtml(u.name)}</div><div class="text-[11px] text-slate-500">${escapeHtml(u.email)}</div></td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px]">${u.role}</span></td>
+                    <td class="p-3.5 font-semibold text-slate-700">${u.area}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${stBadge}">${u.status}</span></td>
+                    <td class="p-3.5"><div class="font-bold text-slate-800">${u.sessions} sesiones activas</div><div class="text-[10px] text-slate-400">${u.lastAccess}</div></td>
+                    <td class="p-3.5 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="openUserModal('${u.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-semibold" title="Editar Rol/Área"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="adminResetPassword('${u.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-brand-700 rounded-lg text-[11px] font-bold" title="Recuperar Contraseña"><i class="fa-solid fa-key"></i></button>
+                        <button onclick="revokeUserSessions('${u.id}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[11px] font-bold" title="Revocar Sesiones / Tokens">Revocar</button>
+                        <button onclick="toggleSuspendUser('${u.id}')" class="px-2 py-1 ${u.status === 'Suspendido' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'} rounded-lg text-[11px] font-bold">${u.status === 'Suspendido' ? 'Reactivar' : 'Suspender'}</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('api-keys-grid').innerHTML = t.apiKeys.map(k => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h4 class="font-bold text-xs text-slate-900">${k.name}</h4>
+                        <p class="font-mono text-[11px] text-slate-600 truncate mt-0.5">${k.key}</p>
+                        <span class="text-[10px] text-slate-400">Última rotación: ${k.rotatedAt}</span>
+                    </div>
+                    <button onclick="rotateApiKey('${k.id}')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold rounded-xl shrink-0">Revocar y Rotar</button>
+                </div>`).join('');
+        }
+
+        function openUserModal(uid = null) {
+            document.getElementById('usr-edit-id').value = uid || '';
+            if (uid) {
+                const u = getTenant().users.find(x => x.id === uid);
+                document.getElementById('modal-user-title').textContent = 'Editar Usuario';
+                document.getElementById('usr-name').value = u.name;
+                document.getElementById('usr-email').value = u.email;
+                document.getElementById('usr-role').value = u.role;
+                document.getElementById('usr-area').value = u.area;
+            } else {
+                document.getElementById('modal-user-title').textContent = 'Nuevo Usuario';
+                document.getElementById('usr-name').value = '';
+                document.getElementById('usr-email').value = '';
+            }
+            openModal('modal-user');
+        }
+
+        function saveUserForm(e) {
+            e.preventDefault();
+            const uid = document.getElementById('usr-edit-id').value;
+            const data = { name: document.getElementById('usr-name').value.trim(), email: document.getElementById('usr-email').value.trim(), role: document.getElementById('usr-role').value, area: document.getElementById('usr-area').value };
+            if (uid) {
+                const u = getTenant().users.find(x => x.id === uid);
+                Object.assign(u, data);
+                logAudit('Usuarios', 'Info', `Rol/Área actualizado para ${u.name} (${u.role} - ${u.area}).`);
+            } else {
+                getTenant().users.push({ id: 'u-' + Date.now(), ...data, status: 'Activo', sessions: 1, lastAccess: 'Recién creado' });
+                logAudit('Usuarios', 'Info', `Nuevo usuario creado: ${data.name} (${data.role}).`);
+            }
+            closeModal('modal-user'); renderUsersPanel(); renderUserWidgets();
+            showToast('Usuario guardado', 'success');
+        }
+
+        function adminResetPassword(uid) {
+            const u = getTenant().users.find(x => x.id === uid);
+            const token = 'RST-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            logAudit('Seguridad/Auth', 'Advertencia', `Enlace/Token de recuperación (${token}) generado para ${u.email}.`);
+            showToast(`Token de reseteo enviado a ${u.email}: ${token}`, 'warning');
+        }
+
+        function revokeUserSessions(uid) {
+            const u = getTenant().users.find(x => x.id === uid);
+            u.sessions = 0; u.status = 'Sesiones Revocadas';
+            logAudit('Seguridad/Auth', 'Crítico', `Sesiones y tokens revocados para ${u.name} (${u.email}).`);
+            renderUsersPanel();
+            showToast(`Sesiones revocadas para ${u.name}`, 'warning');
+        }
+
+        function toggleSuspendUser(uid) {
+            const u = getTenant().users.find(x => x.id === uid);
+            u.status = u.status === 'Suspendido' ? 'Activo' : 'Suspendido';
+            if (u.status === 'Suspendido') u.sessions = 0;
+            logAudit('Usuarios', u.status === 'Suspendido' ? 'Crítico' : 'Info', `Usuario ${u.name} marcado como ${u.status}.`);
+            renderUsersPanel();
+            showToast(`Usuario ${u.status}`, 'info');
+        }
+
+        function rotateApiKey(kid) {
+            const k = getTenant().apiKeys.find(x => x.id === kid);
+            k.key = `${kid.toUpperCase()}_LIVE_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+            k.rotatedAt = 'Ahora mismo';
+            logAudit('Seguridad/Auth', 'Crítico', `API Key revocada y rotada para ${k.name}.`);
+            renderUsersPanel();
+            showToast(`Clave rotada: ${k.name}`, 'warning');
+        }
+
+        // =====================================================================
+        // HISTORIAL DE AUDITORÍA
+        // =====================================================================
+        function renderAuditLog() {
+            const q = document.getElementById('audit-search').value.toLowerCase();
+            const mod = document.getElementById('audit-module-filter').value;
+            const sev = document.getElementById('audit-sev-filter').value;
+            const logs = getTenant().auditLog.filter(l =>
+                (mod === 'all' || l.module === mod) && (sev === 'all' || l.severity === sev) &&
+                (l.detail.toLowerCase().includes(q) || l.user.toLowerCase().includes(q))
+            );
+            document.getElementById('audit-table-body').innerHTML = logs.map(l => {
+                const sb = l.severity === 'Crítico' ? 'bg-rose-100 text-rose-700' : l.severity === 'Advertencia' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700';
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">${l.ts}</td>
+                    <td class="p-3 font-bold text-slate-800">${escapeHtml(l.user)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">${l.module}</span></td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${sb}">${l.severity}</span></td>
+                    <td class="p-3 text-slate-700">${escapeHtml(l.detail)}</td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Sin registros que coincidan.</td></tr>`;
+        }
+
+        function exportAuditJSON() { downloadJSONFile({ tenant: getTenant().name, auditLog: getTenant().auditLog }, `auditoria_${getTenant().id}.json`); }
+        function exportAuditCSV() {
+            const rows = [['Fecha', 'Usuario', 'Modulo', 'Severidad', 'Detalle'], ...getTenant().auditLog.map(l => [l.ts, l.user, l.module, l.severity, `"${l.detail.replace(/"/g, '""')}"`])];
+            downloadBlob(rows.map(r => r.join(',')).join('\n'), `auditoria_${getTenant().id}.csv`, 'text/csv');
+        }
+
+        // =====================================================================
+        // REPORTES POR ÁREA
+        // =====================================================================
+        function getScaledAreaRows() {
+            const areaSel = document.getElementById('report-area-select').value;
+            const mult = Number(document.getElementById('report-period-select').value) / 30;
+            const m = getTenant().areaMetrics;
+            return Object.entries(m)
+                .filter(([k]) => areaSel === 'all' || k === areaSel)
+                .map(([area, d]) => ({
+                    area,
+                    conv: Math.max(1, Math.round(d.conv * mult)),
+                    conversions: Math.max(1, Math.round(d.conversions * mult)),
+                    frt: d.frt, aiRate: d.aiRate, sla: d.sla,
+                    rev: Math.round(d.rev * mult)
+                }));
+        }
+
+        function renderReports() {
+            const t = getTenant(), rows = getScaledAreaRows();
+            document.getElementById('reports-tenant-name').textContent = t.name;
+
+            const totConv = rows.reduce((a, r) => a + r.conv, 0);
+            const avgFrt = Math.round(rows.reduce((a, r) => a + r.frt, 0) / rows.length);
+            const avgAi = Math.round(rows.reduce((a, r) => a + r.aiRate, 0) / rows.length);
+            const avgSla = Math.round(rows.reduce((a, r) => a + r.sla, 0) / rows.length);
+            const totRev = rows.reduce((a, r) => a + r.rev, 0);
+
+            document.getElementById('rep-kpi-conv').textContent = totConv.toLocaleString();
+            document.getElementById('rep-kpi-frt').textContent = `${avgFrt}s`;
+            document.getElementById('rep-kpi-ai').textContent = `${avgAi}%`;
+            document.getElementById('rep-kpi-sla').textContent = `${avgSla}%`;
+            document.getElementById('rep-kpi-rev').textContent = `$${totRev.toLocaleString()}`;
+
+            document.getElementById('reports-table-body').innerHTML = rows.map(r => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3.5 font-bold text-slate-900">${r.area}</td>
+                    <td class="p-3.5">${r.conv}</td>
+                    <td class="p-3.5 font-semibold text-brand-600">${r.conversions}</td>
+                    <td class="p-3.5">${r.frt}s</td>
+                    <td class="p-3.5 font-semibold text-emerald-600">${r.aiRate}%</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">${r.sla}%</span></td>
+                    <td class="p-3.5 text-right font-extrabold text-slate-900">$${r.rev.toLocaleString()}</td>
+                </tr>`).join('');
+
+            if (chartAreaVol) chartAreaVol.destroy();
+            if (chartChannelDist) chartChannelDist.destroy();
+            if (chartSlaArea) chartSlaArea.destroy();
+
+            chartAreaVol = new Chart(document.getElementById('chart-area-vol'), {
+                type: 'bar',
+                data: {
+                    labels: rows.map(r => r.area),
+                    datasets: [
+                        { label: 'Conversaciones', data: rows.map(r => r.conv), backgroundColor: '#6366f1', borderRadius: 6 },
+                        { label: 'Conversiones', data: rows.map(r => r.conversions), backgroundColor: '#10b981', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            chartChannelDist = new Chart(document.getElementById('chart-channel-dist'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['WhatsApp', 'Instagram', 'TikTok', 'Telegram', 'Messenger'],
+                    datasets: [{ data: t.channelDist, backgroundColor: ['#25D366', '#e1306c', '#0f172a', '#0088cc', '#0084FF'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '62%' }
+            });
+
+            chartSlaArea = new Chart(document.getElementById('chart-sla-area'), {
+                type: 'bar',
+                data: {
+                    labels: rows.map(r => r.area),
+                    datasets: [
+                        { label: 'SLA Cumplido (%)', data: rows.map(r => r.sla), backgroundColor: '#0f172a', borderRadius: 6 },
+                        { label: 'Resolución IA (%)', data: rows.map(r => r.aiRate), backgroundColor: '#7c3aed', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } } }
+            });
+        }
+
+        function exportReportJSON() { downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), report: getScaledAreaRows() }, `reporte_areas_${getTenant().id}.json`); }
+        function exportReportCSV() {
+            const rows = [['Area', 'Conversaciones', 'Conversiones', 'FRT_seg', 'Resolucion_IA_%', 'SLA_%', 'Ingresos_USD'], ...getScaledAreaRows().map(r => [r.area, r.conv, r.conversions, r.frt, r.aiRate, r.sla, r.rev])];
+            downloadBlob(rows.map(r => r.join(',')).join('\n'), `reporte_areas_${getTenant().id}.csv`, 'text/csv');
+        }
+
+        function renderAll() {
+            renderTenantSelector();
+            renderUserWidgets();
+            renderChatList();
+            renderActiveChat();
+            if (appState.currentView === 'kanban') renderKanban();
+            if (appState.currentView === 'json') renderJsonCenter();
+            if (appState.currentView === 'ai-training') renderAITraining();
+            if (appState.currentView === 'users') renderUsersPanel();
+            if (appState.currentView === 'audit') renderAuditLog();
+            if (appState.currentView === 'reports') renderReports();
+        }
+
+        window.onload = renderAll;
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- PULSEDESK: LÓGICA COMPLETA AISLADA EN IIFE                            -->
+    <!-- ===================================================================== -->
+    <script>
+    (function () {
+      'use strict';
+      var nowFallback;
+
     const STORAGE_KEYS = {
       CARDS: 'pulsedesk_wa_cards_v1',
       API_KEY: 'pulsedesk_wa_gemini_key_v1',
@@ -4029,7 +5842,7 @@
     }
 
     function ensureResolvedTodayAndHistorySections() {
-      const mainEl = document.querySelector('main');
+      const mainEl = document.getElementById('pulsedeskMain');
       if (!mainEl) return;
 
       let resolvedTodaySec = document.getElementById('resolvedTodaySection');
@@ -4378,7 +6191,7 @@
       let notice = document.getElementById('liveIncidentResolvedNoticeBox');
       if (notice) return notice;
 
-      const mainEl = document.querySelector('main');
+      const mainEl = document.getElementById('pulsedeskMain');
       if (!mainEl) return null;
 
       notice = document.createElement('div');
@@ -15815,6 +17628,205 @@
     })();
     init();
     
-  </script>
+  
+
+    // =====================================================================
+    // SELECCIÓN MASIVA DE INCIDENCIAS (CASILLA MAESTRA + ABRIR TODAS)
+    // =====================================================================
+    if (!state.selectedCardIds) {
+      state.selectedCardIds = new Set();
+    }
+
+    function pdGetSelectedCards() {
+      const ids = state.selectedCardIds || new Set();
+      return (state.cards || []).filter(c => ids.has(String(c.id)));
+    }
+
+    function pdUpdateBulkBar() {
+      const bar = document.getElementById('pdBulkBar');
+      const countEl = document.getElementById('pdBulkCount');
+      const master = document.getElementById('pdSelectAllCheckbox');
+      if (!bar || !countEl) return;
+      const selected = pdGetSelectedCards();
+      const visible = typeof getFilteredCards === 'function' ? getFilteredCards() : (state.cards || []);
+      countEl.textContent = String(selected.length);
+      bar.classList.toggle('hidden', selected.length === 0);
+      if (master) {
+        const allVisibleSelected = visible.length > 0 && visible.every(c => state.selectedCardIds.has(String(c.id)));
+        master.checked = allVisibleSelected;
+        master.indeterminate = !allVisibleSelected && selected.length > 0;
+      }
+      document.querySelectorAll('#pulsedeskRoot input[data-action="select-card"]').forEach(cb => {
+        cb.checked = state.selectedCardIds.has(String(cb.getAttribute('data-id')));
+      });
+    }
+
+    function pdEnsureBulkBar() {
+      if (document.getElementById('pdBulkBar')) return;
+      const board = document.getElementById('boardContainer');
+      if (!board || !board.parentElement) return;
+      const bar = document.createElement('div');
+      bar.id = 'pdBulkBar';
+      bar.className = 'hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-forest-950/60 border border-forest-800/70 text-xs text-forest-200';
+      bar.innerHTML = `
+        <span class="font-semibold">Incidencias seleccionadas: <strong id="pdBulkCount" class="text-white">0</strong></span>
+        <div class="flex items-center gap-2">
+          <button id="pdBulkOpenBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 hover:bg-forest-500 text-white transition">Abrir todas</button>
+          <button id="pdBulkClearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-800 transition">Quitar selección</button>
+        </div>
+      `;
+      board.parentElement.insertBefore(bar, board);
+      document.getElementById('pdBulkOpenBtn').addEventListener('click', () => pdOpenAllSelectedThreads());
+      document.getElementById('pdBulkClearBtn').addEventListener('click', () => {
+        state.selectedCardIds.clear();
+        pdUpdateBulkBar();
+      });
+    }
+
+    function pdEnsureSelectAllCheckbox() {
+      if (document.getElementById('pdSelectAllCheckbox')) return;
+      const board = document.getElementById('boardContainer');
+      if (!board || !board.parentElement) return;
+      const wrap = document.createElement('div');
+      wrap.id = 'pdSelectAllWrap';
+      wrap.className = 'flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-obsidian-900 border border-slate-800 shadow-card';
+      wrap.innerHTML = `
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer select-none">
+          <input id="pdSelectAllCheckbox" type="checkbox" class="pd-master-checkbox" />
+          <span>Seleccionar todas las incidencias y abrirlas</span>
+        </label>
+        <span class="text-[11px] text-slate-400">Marca la casilla para entrar a todas las tarjetas de incidencias visibles.</span>
+      `;
+      board.parentElement.insertBefore(wrap, board);
+      const master = document.getElementById('pdSelectAllCheckbox');
+      master.addEventListener('change', () => {
+        const visible = typeof getFilteredCards === 'function' ? getFilteredCards() : (state.cards || []);
+        if (master.checked) {
+          visible.forEach(c => state.selectedCardIds.add(String(c.id)));
+          pdUpdateBulkBar();
+          if (visible.length > 0) pdOpenAllSelectedThreads();
+        } else {
+          state.selectedCardIds.clear();
+          pdUpdateBulkBar();
+        }
+      });
+    }
+
+    function pdOpenAllSelectedThreads() {
+      const cards = pdGetSelectedCards();
+      if (cards.length === 0) {
+        if (typeof showToast === 'function') showToast('No hay incidencias seleccionadas.', 'warn');
+        return;
+      }
+      let modal = document.getElementById('pdBulkThreadsModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'pdBulkThreadsModal';
+        modal.className = 'fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-2xs';
+        modal.innerHTML = `
+          <div class="bg-obsidian-900 rounded-2xl border border-slate-800 shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800">
+              <div>
+                <h3 class="text-base font-bold text-white">Todas las incidencias seleccionadas</h3>
+                <p id="pdBulkModalSubtitle" class="text-xs text-slate-400 mt-0.5"></p>
+              </div>
+              <button id="pdBulkModalCloseBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-800">Cerrar</button>
+            </div>
+            <div id="pdBulkThreadsList" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('pdBulkModalCloseBtn').addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      }
+      const list = document.getElementById('pdBulkThreadsList');
+      const subtitle = document.getElementById('pdBulkModalSubtitle');
+      subtitle.textContent = `${cards.length} incidencia(s) seleccionada(s) · hilos completos`;
+      list.innerHTML = cards.map(card => {
+        const msgs = (card.messages || []).map(m => {
+          const isClient = m.senderType === 'client';
+          const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+          return `
+            <div class="flex flex-col ${isClient ? 'items-start' : 'items-end ml-auto'} max-w-[92%]">
+              <div class="rounded-2xl px-3.5 py-2 border ${isClient ? 'bg-obsidian-850 border-slate-700/90' : 'bg-forest-950/80 border-forest-700/70'}">
+                <div class="flex items-center gap-2 text-[11px] flex-wrap">
+                  <span class="font-bold ${isClient ? 'text-white' : 'text-forest-300'}">${escapeHtml(m.senderName || (isClient ? 'Cliente' : 'Agente'))}</span>
+                  <span class="text-[10px] text-slate-400">${escapeHtml(timeStr)}</span>
+                </div>
+                <p class="text-xs text-slate-100 whitespace-pre-line leading-relaxed mt-1">${escapeHtml(m.text || '')}</p>
+              </div>
+            </div>`;
+        }).join('') || '<p class="text-xs text-slate-500">Sin mensajes registrados.</p>';
+        return `
+          <section class="rounded-2xl border border-slate-800 bg-obsidian-850/60 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white truncate">${escapeHtml(card.title || 'Incidencia')}</h4>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(card.client || '')} · ${escapeHtml(card.category || '')} · ${escapeHtml(card.status || '')}</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-bulk-open="${escapeHtml(card.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-forest-600 hover:bg-forest-500 text-white">Abrir hilo</button>
+              </div>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto pr-1">${msgs}</div>
+          </section>`;
+      }).join('');
+      list.querySelectorAll('[data-bulk-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-bulk-open');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          if (typeof openThreadModal === 'function') openThreadModal(id);
+        });
+      });
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function pdInitSelectionUI() {
+      pdEnsureSelectAllCheckbox();
+      pdEnsureBulkBar();
+      pdUpdateBulkBar();
+    }
+
+    window.pdRefreshView = function () {
+      try { if (typeof renderAll === 'function') renderAll(); pdInitSelectionUI(); } catch (e) {}
+      try {
+        const n = (state.cards || []).length;
+        const kpi = document.getElementById('of-pd-kpi');
+        const badge = document.getElementById('sidebar-pd-badge');
+        if (kpi) kpi.textContent = String(n);
+        if (badge) badge.textContent = String(n);
+      } catch (e) {}
+    };
+
+    function pdBoot() {
+      try { if (typeof init === 'function') init(); } catch (e) { console.error('PulseDesk init:', e); }
+      pdInitSelectionUI();
+      try {
+        const n = (state.cards || []).length;
+        const kpi = document.getElementById('of-pd-kpi');
+        const badge = document.getElementById('sidebar-pd-badge');
+        if (kpi) kpi.textContent = String(n);
+        if (badge) badge.textContent = String(n);
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', pdBoot);
+    } else {
+      pdBoot();
+    }
+
+    })();
+    </script>
 </body>
 </html>
