@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PulseFlow Enterprise — Plataforma Omnicanal, Incidencias &amp; IA</title>
+    <link id="pf-dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047857'/%3E%3Cpath d='M32 14L50 22L32 30L14 22Z' fill='%23fff'/%3E%3Cpath d='M32 25L50 33L32 41L14 33Z' fill='%23fff' opacity='.84'/%3E%3Cpath d='M32 36L50 44L32 52L14 44Z' fill='%23fff' opacity='.64'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -441,6 +442,21 @@
             outline: none;
             box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
         }
+        .pf-wn-msg-box {
+            max-height: 11rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .pf-wn-msg-box.pf-wn-expanded {
+            max-height: 20rem;
+        }
+        .pf-notif-perm-pill {
+            animation: pfPermGlow 2.4s ease-in-out infinite;
+        }
+        @keyframes pfPermGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+            50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -727,6 +743,10 @@
                     <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
                     <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
                 </div>
+                <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0">
+                    <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
+                    <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Activar alertas PC</span>
+                </button>
                 <div id="pf-notif-center-wrap" class="relative shrink-0">
                     <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones de Clientes" class="relative w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
                         <i id="pf-notif-bell-icon" class="fa-solid fa-bell text-xs"></i>
@@ -750,6 +770,13 @@
                                 </button>
                             </div>
                         </div>
+                        <div id="pf-pop-perm-banner" class="hidden px-3.5 py-2.5 bg-amber-950/40 border-b border-amber-500/35 flex items-center justify-between gap-2 text-[10.5px]">
+                            <div class="min-w-0">
+                                <p id="pf-pop-perm-title" class="font-bold text-amber-200 leading-tight">Alertas fuera de la página desactivadas</p>
+                                <p id="pf-pop-perm-desc" class="text-[10px] text-amber-100/80 mt-0.5 leading-snug">Actívalas para recibir avisos en YouTube u otras pestañas.</p>
+                            </div>
+                            <button type="button" id="pf-pop-perm-btn" onclick="requestWaDesktopNotifications()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] shrink-0 transition">Activar</button>
+                        </div>
                         <div id="pf-notif-center-list" class="max-h-72 overflow-y-auto divide-y divide-slate-800/70">
                             <div class="p-6 text-center text-slate-500 space-y-1.5">
                                 <i class="fa-regular fa-bell text-lg text-emerald-500/40"></i>
@@ -757,8 +784,9 @@
                             </div>
                         </div>
                         <div class="px-3.5 py-2 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 text-[10px]">
-                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar todo leído</button>
-                            <button type="button" onclick="openNotifSettingsModal()" class="text-slate-300 hover:text-white font-semibold"><i class="fa-solid fa-gear mr-1"></i>Configurar alertas</button>
+                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar leído</button>
+                            <button type="button" onclick="pfScheduleOutsideTabTest(5)" class="text-sky-300 hover:text-white font-bold" title="Cambia a YouTube u otra pestaña después de pulsar"><i class="fa-solid fa-clock mr-1"></i>Probar en 5s</button>
+                            <button type="button" onclick="openNotifSettingsModal()" class="text-slate-300 hover:text-white font-semibold"><i class="fa-solid fa-gear mr-1"></i>Ajustes</button>
                         </div>
                     </div>
                 </div>
@@ -2783,8 +2811,15 @@
                     </label>
                     <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
                         <div>
+                            <p class="font-bold text-white">Mantener alerta visible en PC hasta hacer clic</p>
+                            <p class="text-[10px] text-slate-400">Evita que la notificación desaparezca mientras miras un video en YouTube</p>
+                        </div>
+                        <input id="pf-ns-sticky" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
                             <p class="font-bold text-white">Mostrar tarjeta aunque ya esté en ese chat</p>
-                            <p class="text-[10px] text-slate-400">Útil si deseas confirmar visualmente cada respuesta entrante</p>
+                            <p class="text-[10px] text-slate-400">Despliega la notificación cada vez que llega un mensaje nuevo</p>
                         </div>
                         <input id="pf-ns-samechat" type="checkbox" class="w-4 h-4 rounded shrink-0">
                     </label>
@@ -2819,9 +2854,14 @@
             </div>
 
             <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1110] flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onclick="pfTestCustomNotification()" class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-paper-plane"></i><span>Probar notificación en vivo</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="pfTestCustomNotification()" class="px-3 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-paper-plane"></i><span>Probar ahora</span>
+                    </button>
+                    <button type="button" id="pf-ns-test-5s-btn" onclick="pfScheduleOutsideTabTest(5)" title="Pulsa y cambia rápidamente a YouTube para comprobar la alerta en navegador" class="px-3 py-2 rounded-xl bg-sky-950/75 hover:bg-sky-900/85 text-sky-300 border border-sky-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Probar en YouTube (5 s)</span>
+                    </button>
+                </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="closeModal('modal-notif-settings')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
                     <button type="button" onclick="saveNotifSettingsFromModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
@@ -3500,22 +3540,31 @@
             seenIds: new Set()
         };
 
-        const PF_NOTIF_PREFS_KEY = 'pulseflow_wa_notif_prefs_v1';
+        const PF_NOTIF_PREFS_KEY = 'pulseflow_wa_notif_prefs_v2';
         let pfNotifPrefs = {
             inApp: true,
             desktop: true,
             onlyWhenHiddenDesktop: true,
             showPreview: true,
-            notifyEvenInActiveChat: false,
+            notifyEvenInActiveChat: true,
+            requireInteraction: true,
             soundStyle: 'signature',
-            durationMs: 9000
+            durationMs: 11000
         };
         const pfNotifState = {
             activeCards: new Map(),
             history: [],
             unreadCount: 0,
+            notifiedMsgIds: new Set(),
             iconCache: {},
-            sharedAudioCtx: null
+            sharedAudioCtx: null,
+            titleBlinkTimer: null,
+            titleBlinkFlip: false,
+            lastBlinkSender: '',
+            faviconCache: {},
+            bgTestTimer: null,
+            bgTestCountdown: 0,
+            workerTimer: null
         };
 
         function pfLoadNotifPrefs() {
@@ -3682,81 +3731,317 @@
             }
         }
 
+        function pfIsOutsidePageNow() {
+            return Boolean(document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus()));
+        }
+
+        function pfUpdateDynamicFavicon(unreadCount) {
+            const link = document.getElementById('pf-dynamic-favicon');
+            if (!link) return;
+            const n = Math.max(0, Math.min(99, Number(unreadCount || 0)));
+            const key = n > 0 ? String(n) : '0';
+            if (pfNotifState.faviconCache[key]) {
+                link.href = pfNotifState.faviconCache[key];
+                return;
+            }
+            try {
+                const cv = document.createElement('canvas');
+                cv.width = 64; cv.height = 64;
+                const g = cv.getContext('2d');
+                // Fondo redondeado PulseFlow
+                g.fillStyle = '#047857';
+                g.beginPath();
+                g.roundRect ? g.roundRect(0, 0, 64, 64, 15) : g.rect(0, 0, 64, 64);
+                g.fill();
+                // Rombos de marca
+                g.fillStyle = '#ffffff';
+                [21, 32, 43].forEach((cy, idx) => {
+                    g.globalAlpha = idx === 0 ? 1 : (idx === 1 ? 0.85 : 0.65);
+                    g.beginPath();
+                    g.moveTo(32, cy - 7); g.lineTo(48, cy); g.lineTo(32, cy + 7); g.lineTo(16, cy);
+                    g.closePath(); g.fill();
+                });
+                g.globalAlpha = 1;
+                if (n > 0) {
+                    g.beginPath(); g.arc(48, 16, 15, 0, Math.PI * 2);
+                    g.fillStyle = '#070908'; g.fill();
+                    g.beginPath(); g.arc(48, 16, 12.5, 0, Math.PI * 2);
+                    g.fillStyle = '#10b981'; g.fill();
+                    g.fillStyle = '#022c22';
+                    g.font = n > 9 ? 'bold 13px Inter, sans-serif' : 'bold 15px Inter, sans-serif';
+                    g.textAlign = 'center'; g.textBaseline = 'middle';
+                    g.fillText(n > 9 ? '9+' : String(n), 48, 16.5);
+                }
+                const url = cv.toDataURL('image/png');
+                pfNotifState.faviconCache[key] = url;
+                link.href = url;
+            } catch (_) {}
+        }
+
+        function pfStartTabTitleBlink(senderName) {
+            if (senderName) pfNotifState.lastBlinkSender = senderName;
+            if (pfNotifState.titleBlinkTimer) return;
+            pfNotifState.titleBlinkFlip = false;
+            pfNotifState.titleBlinkTimer = setInterval(() => {
+                if (!pfIsOutsidePageNow()) {
+                    pfStopTabTitleBlink();
+                    return;
+                }
+                const t = getTenant();
+                const unreadTotal = (t.chats || []).reduce((a, c) => a + Number(c.unread || 0), 0);
+                if (unreadTotal <= 0 && !pfNotifState.lastBlinkSender) {
+                    pfStopTabTitleBlink();
+                    return;
+                }
+                pfNotifState.titleBlinkFlip = !pfNotifState.titleBlinkFlip;
+                document.title = pfNotifState.titleBlinkFlip
+                    ? `🟢 Nuevo mensaje · ${pfNotifState.lastBlinkSender || 'Cliente'} | PulseFlow`
+                    : `(${unreadTotal || 1}) ${waBridgeRuntime.baseTitle}`;
+            }, 1500);
+        }
+
+        function pfStopTabTitleBlink() {
+            if (pfNotifState.titleBlinkTimer) {
+                clearInterval(pfNotifState.titleBlinkTimer);
+                pfNotifState.titleBlinkTimer = null;
+            }
+            pfNotifState.lastBlinkSender = '';
+            pfUpdateTabUnreadTitle();
+        }
+
         function pfUpdateNotifPermStatusUI() {
             const dot = document.getElementById('pf-ns-perm-dot');
             const desc = document.getElementById('pf-ns-perm-desc');
             const btn = document.getElementById('pf-ns-perm-btn');
+            const hdrPill = document.getElementById('pf-header-enable-notif-pill');
+            const hdrLbl = document.getElementById('pf-header-enable-notif-label');
+            const popBanner = document.getElementById('pf-pop-perm-banner');
+            const popTitle = document.getElementById('pf-pop-perm-title');
+            const popDesc = document.getElementById('pf-pop-perm-desc');
+            const popBtn = document.getElementById('pf-pop-perm-btn');
+
+            const isFile = location.protocol === 'file:';
+            const supported = ('Notification' in window);
+            const perm = supported ? Notification.permission : 'unsupported';
+
+            if (hdrPill) {
+                if (!supported || perm === 'granted') {
+                    hdrPill.classList.add('hidden');
+                    hdrPill.classList.remove('sm:inline-flex');
+                } else {
+                    hdrPill.classList.remove('hidden');
+                    hdrPill.classList.add('sm:inline-flex');
+                    if (hdrLbl) hdrLbl.textContent = perm === 'denied' ? 'Alertas bloqueadas' : 'Activar alertas PC';
+                    hdrPill.className = perm === 'denied'
+                        ? 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/80 text-rose-300 border border-rose-500/45 text-[11px] font-bold transition shrink-0'
+                        : 'hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0';
+                }
+            }
+
+            if (popBanner) {
+                if (!supported || perm === 'granted') {
+                    popBanner.classList.add('hidden');
+                } else {
+                    popBanner.classList.remove('hidden');
+                    if (perm === 'denied') {
+                        if (popTitle) popTitle.textContent = 'Alertas bloqueadas en el navegador';
+                        if (popDesc) popDesc.textContent = 'Pulsa el candado junto a la URL → Notificaciones → Permitir.';
+                        if (popBtn) popBtn.textContent = 'Cómo activar';
+                    } else if (isFile) {
+                        if (popTitle) popTitle.textContent = 'Archivo local (file://) detectado';
+                        if (popDesc) popDesc.textContent = 'Para alertas fuera de la página, abre https://pulsedesk-wa.vercel.app/';
+                        if (popBtn) popBtn.textContent = 'Probar';
+                    } else {
+                        if (popTitle) popTitle.textContent = 'Alertas fuera de la página desactivadas';
+                        if (popDesc) popDesc.textContent = 'Actívalas para recibir avisos aunque estés en YouTube u otra pestaña.';
+                        if (popBtn) popBtn.textContent = 'Activar';
+                    }
+                }
+            }
+
             if (!dot || !desc || !btn) return;
-            if (!('Notification' in window)) {
+            if (!supported) {
                 dot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
                 desc.textContent = 'Este navegador no soporta alertas nativas del sistema; las tarjetas en la página sí funcionarán.';
                 btn.classList.add('hidden');
                 return;
             }
-            const perm = Notification.permission;
+            btn.classList.remove('hidden');
             if (perm === 'granted') {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-                desc.textContent = 'Alertas del sistema autorizadas con logo de PulseFlow Enterprise.';
-                btn.textContent = 'Activas ✓';
-                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] shrink-0 cursor-default';
+                desc.textContent = 'Alertas del navegador autorizadas con logo de PulseFlow Enterprise. Pulsa para enviar una prueba al PC.';
+                btn.textContent = 'Activas ✓ · Probar';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/45 font-bold text-[11px] shrink-0 transition cursor-pointer';
             } else if (perm === 'denied') {
                 dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
-                desc.textContent = 'Bloqueadas en el navegador. Habilita Notificaciones en el candado de la barra de dirección.';
-                btn.textContent = 'Bloqueadas';
-                btn.className = 'px-3 py-1.5 rounded-lg bg-rose-950/60 text-rose-300 border border-rose-500/40 font-bold text-[11px] shrink-0 cursor-default';
+                desc.textContent = 'Bloqueadas en el navegador. Haz clic en el candado/icono de la URL → Notificaciones → Permitir y recarga.';
+                btn.textContent = 'Ver cómo activar';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/45 font-bold text-[11px] shrink-0 transition cursor-pointer';
+            } else if (isFile) {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                desc.textContent = 'Están en modo local (file://). Para alertas reales en Windows/Chrome/YouTube súbelo a HTTPS (Vercel).';
+                btn.textContent = 'Intentar activar';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] shrink-0 transition cursor-pointer';
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-                desc.textContent = 'Pulsa el botón para recibir alertas de escritorio con la marca PulseFlow Enterprise.';
+                desc.textContent = 'Pulsa el botón para recibir alertas de PulseFlow en tu navegador aunque estés viendo YouTube.';
                 btn.textContent = 'Activar alertas PC';
-                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition cursor-pointer';
             }
         }
 
         function requestWaDesktopNotifications() {
+            pfUnlockAudioCtx();
             if (!('Notification' in window)) {
-                showToast('Tu navegador no soporta notificaciones de escritorio.', 'warning');
+                showToast('Tu navegador no soporta alertas de escritorio.', 'warning');
                 return;
+            }
+            if (location.protocol === 'file:') {
+                showToast('Para alertas fuera de la página (YouTube), abre tu URL HTTPS en Vercel (pulsedesk-wa.vercel.app).', 'warning');
             }
             if (Notification.permission === 'granted') {
-                showToast('Las alertas de escritorio ya están activas.', 'success');
                 pfUpdateNotifPermStatusUI();
+                pfPlayIncomingChime();
+                pfNotifyDesktop(
+                    'PulseFlow activo',
+                    '¡Listo! Así se verán las notificaciones de tus clientes en el navegador aunque estés en YouTube.',
+                    'pf-welcome-check',
+                    { channel: 'whatsapp', phone: 'Sistema verificado', isTest: true, forceDesktop: true }
+                );
+                showToast('Alertas activas ✓ Se envió una notificación real de prueba al navegador.', 'success');
                 return;
             }
-            Notification.requestPermission().then(perm => {
+            if (Notification.permission === 'denied') {
                 pfUpdateNotifPermStatusUI();
-                showToast(
-                    perm === 'granted' ? 'Alertas PC de PulseFlow activadas' : 'Permiso de alertas denegado',
-                    perm === 'granted' ? 'success' : 'info'
-                );
-            }).catch(() => {});
+                showToast('Notificaciones bloqueadas: pulsa el icono de información/candado junto a la URL → Notificaciones → Permitir → Recarga.', 'warning');
+                return;
+            }
+            const handlePerm = (perm) => {
+                pfUpdateNotifPermStatusUI();
+                if (perm === 'granted') {
+                    pfNotifPrefs.desktop = true;
+                    pfSaveNotifPrefs();
+                    pfPlayIncomingChime();
+                    pfNotifyDesktop(
+                        '¡Alertas activadas!',
+                        'Ahora recibirás los mensajes de tus clientes de PulseFlow aunque estés en YouTube u otra pestaña.',
+                        'pf-welcome-ok',
+                        { channel: 'whatsapp', phone: 'Listo en navegador', isTest: true, forceDesktop: true }
+                    );
+                    showToast('✅ Alertas del navegador activadas. Mira la notificación de confirmación.', 'success');
+                } else if (perm === 'denied') {
+                    showToast('Permiso bloqueado. Puedes activarlo desde el candado de la barra de dirección.', 'warning');
+                } else {
+                    showToast('Permiso cerrado sin elegir. Vuelve a pulsar "Activar alertas PC".', 'info');
+                }
+            };
+            try {
+                const res = Notification.requestPermission(handlePerm);
+                if (res && typeof res.then === 'function') {
+                    res.then(handlePerm).catch(() => showToast('No se pudo solicitar el permiso de notificaciones.', 'warning'));
+                }
+            } catch (_) {
+                showToast('El navegador no permitió abrir el diálogo de notificaciones.', 'warning');
+            }
         }
 
         function pfNotifyDesktop(senderName, textBody, chatId, meta = {}) {
-            if (!pfNotifPrefs.desktop) return;
+            if (!pfNotifPrefs.desktop && !meta.forceDesktop) return;
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
-            if (pfNotifPrefs.onlyWhenHiddenDesktop && !document.hidden && !meta.forceDesktop) return;
+            const outside = pfIsOutsidePageNow();
+            if (pfNotifPrefs.onlyWhenHiddenDesktop && !outside && !meta.forceDesktop) return;
+
+            const chKey = meta.channel || 'whatsapp';
+            const chName = (CHANNEL_META[chKey] && CHANNEL_META[chKey].name) || 'WhatsApp';
+            const tenantName = (getTenant() && getTenant().name) ? getTenant().name.split('-')[0].trim() : 'PulseFlow';
+            const iconUrl = pfBuildBrandedNotifIcon(chKey);
+            const cleanBody = pfNotifPrefs.showPreview
+                ? `${String(textBody || '').slice(0, 220)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName} • ${tenantName} — Clic para abrir`
+                : `Nuevo mensaje recibido en ${chName} • ${tenantName} — Clic para abrir`;
+            const title = `PulseFlow Enterprise · ${senderName}`;
+            const audioLive = Boolean(pfNotifState.sharedAudioCtx && pfNotifState.sharedAudioCtx.state === 'running');
+            const options = {
+                body: cleanBody,
+                icon: iconUrl,
+                badge: iconUrl,
+                tag: meta.isTest ? `pf-test-${Date.now()}` : `pf-chat-${chatId || 'general'}`,
+                renotify: true,
+                requireInteraction: Boolean(pfNotifPrefs.requireInteraction),
+                silent: audioLive && pfNotifPrefs.soundStyle !== 'mute'
+            };
+
             try {
-                const chKey = meta.channel || 'whatsapp';
-                const chName = (CHANNEL_META[chKey] && CHANNEL_META[chKey].name) || 'WhatsApp';
-                const tenantName = (getTenant() && getTenant().name) ? getTenant().name.split('-')[0].trim() : 'PulseFlow';
-                const iconUrl = pfBuildBrandedNotifIcon(chKey);
-                const cleanBody = pfNotifPrefs.showPreview
-                    ? `${String(textBody || '').slice(0, 140)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName} • ${tenantName}`
-                    : `Nuevo mensaje recibido en ${chName} • ${tenantName}`;
-                const n = new Notification(`PulseFlow Enterprise · ${senderName}`, {
-                    body: cleanBody,
-                    icon: iconUrl,
-                    badge: iconUrl,
-                    tag: `pf-chat-${chatId || 'general'}`,
-                    renotify: true,
-                    silent: pfNotifPrefs.soundStyle !== 'mute'
-                });
+                const n = new Notification(title, options);
                 n.onclick = () => {
-                    window.focus();
+                    try { window.focus(); } catch (_) {}
                     if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
                     n.close();
                 };
-            } catch (_) {}
+            } catch (_) {
+                // Fallback para Android Chrome / entornos móviles donde new Notification() requiere Service Worker activo
+                try {
+                    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+                        navigator.serviceWorker.getRegistration().then(reg => {
+                            if (reg && reg.showNotification) reg.showNotification(title, options);
+                        }).catch(() => {});
+                    }
+                } catch (_2) {}
+            }
+        }
+
+        function pfScheduleOutsideTabTest(seconds = 5) {
+            pfUnlockAudioCtx();
+            document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+            if ('Notification' in window && Notification.permission === 'default') {
+                showToast('Primero pulsa "Activar alertas PC" para permitir avisos fuera de la página.', 'warning');
+                requestWaDesktopNotifications();
+                return;
+            }
+            if ('Notification' in window && Notification.permission === 'denied') {
+                showToast('Alertas bloqueadas en el navegador. Habilítalas en el candado junto a la URL → Permitir.', 'warning');
+                return;
+            }
+            if (pfNotifState.bgTestTimer) {
+                clearInterval(pfNotifState.bgTestTimer);
+                pfNotifState.bgTestTimer = null;
+            }
+            pfNotifState.bgTestCountdown = Math.max(2, Number(seconds || 5));
+            const btn5 = document.getElementById('pf-ns-test-5s-btn');
+            const updateLbl = (txt) => { if (btn5) btn5.innerHTML = txt; };
+            updateLbl(`<i class="fa-solid fa-hourglass-half"></i><span>Cambia a YouTube (${pfNotifState.bgTestCountdown} s)...</span>`);
+            showToast(`Cambia ahora a YouTube u otra pestaña: la notificación llegará en ${pfNotifState.bgTestCountdown} s.`, 'info');
+
+            pfNotifState.bgTestTimer = setInterval(() => {
+                pfNotifState.bgTestCountdown -= 1;
+                if (pfNotifState.bgTestCountdown > 0) {
+                    updateLbl(`<i class="fa-solid fa-hourglass-half"></i><span>Cambia a YouTube (${pfNotifState.bgTestCountdown} s)...</span>`);
+                    return;
+                }
+                clearInterval(pfNotifState.bgTestTimer);
+                pfNotifState.bgTestTimer = null;
+                updateLbl(`<i class="fa-solid fa-arrow-up-right-from-square"></i><span>Probar en YouTube (5 s)</span>`);
+                const sample = {
+                    chatId: 'pf-demo-yt',
+                    senderName: 'Sofía Mendoza',
+                    phone: '+58 412-5550192',
+                    channel: 'whatsapp',
+                    area: 'Ventas',
+                    type: 'text',
+                    text: '¡Hola! Esto te confirma que los mensajes de PulseFlow Enterprise llegan aunque estés en YouTube.',
+                    timeLabel: getTime(),
+                    isTest: true,
+                    forceShow: true
+                };
+                pfPlayIncomingChime();
+                pfShowIncomingNotificationCard(sample);
+                pfNotifyDesktop(sample.senderName, sample.text, sample.chatId, {
+                    channel: 'whatsapp',
+                    phone: sample.phone,
+                    isTest: true,
+                    forceDesktop: true
+                });
+                pfStartTabTitleBlink(sample.senderName);
+            }, 1000);
         }
 
         function pfDescribeMsgPreview(text, type) {
@@ -3898,6 +4183,8 @@
             document.getElementById('pf-ns-desktop').checked = Boolean(pfNotifPrefs.desktop);
             document.getElementById('pf-ns-onlyhidden').checked = Boolean(pfNotifPrefs.onlyWhenHiddenDesktop);
             document.getElementById('pf-ns-preview').checked = Boolean(pfNotifPrefs.showPreview);
+            const stickyEl = document.getElementById('pf-ns-sticky');
+            if (stickyEl) stickyEl.checked = Boolean(pfNotifPrefs.requireInteraction);
             document.getElementById('pf-ns-samechat').checked = Boolean(pfNotifPrefs.notifyEvenInActiveChat);
             document.getElementById('pf-ns-sound').value = pfNotifPrefs.soundStyle || 'signature';
             document.getElementById('pf-ns-duration').value = String(pfNotifPrefs.durationMs ?? 9000);
@@ -3911,6 +4198,7 @@
                 desktop: Boolean(document.getElementById('pf-ns-desktop')?.checked),
                 onlyWhenHiddenDesktop: Boolean(document.getElementById('pf-ns-onlyhidden')?.checked),
                 showPreview: Boolean(document.getElementById('pf-ns-preview')?.checked),
+                requireInteraction: Boolean(document.getElementById('pf-ns-sticky')?.checked),
                 notifyEvenInActiveChat: Boolean(document.getElementById('pf-ns-samechat')?.checked),
                 soundStyle: document.getElementById('pf-ns-sound')?.value || 'signature',
                 durationMs: Number(document.getElementById('pf-ns-duration')?.value ?? 9000)
@@ -3953,7 +4241,16 @@
 
             // Evitar interrumpir si ya está leyendo exactamente ese chat abierto (salvo opción activa o prueba)
             const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
-            const alreadyViewingChat = authHidden && !document.hidden && appState.currentView === 'inbox' && appState.selectedChatId === chatId;
+            // Evitar duplicar la misma notificación si entró por dos rutas con el mismo ID
+            if (opts.msgId && !isTest) {
+                if (pfNotifState.notifiedMsgIds.has(opts.msgId)) return;
+                pfNotifState.notifiedMsgIds.add(opts.msgId);
+                if (pfNotifState.notifiedMsgIds.size > 400) {
+                    const first = pfNotifState.notifiedMsgIds.values().next().value;
+                    pfNotifState.notifiedMsgIds.delete(first);
+                }
+            }
+            const alreadyViewingChat = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && appState.selectedChatId === chatId;
             if (alreadyViewingChat && !pfNotifPrefs.notifyEvenInActiveChat && !forceShow) return;
 
             const stack = document.getElementById('pf-wa-notif-stack');
@@ -4027,7 +4324,7 @@
                             <span class="truncate">${escapeHtml(area)}</span>
                             <span class="pf-wn-count ${countInit > 1 ? '' : 'hidden'} ml-auto px-1.5 py-0.2 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold shrink-0">${countInit} nuevos</span>
                         </div>
-                        <p class="pf-wn-msg text-[12px] text-slate-100 leading-snug pt-1 line-clamp-3 break-words">${displayPreview}</p>
+                        <div class="pf-wn-msg-box pt-1"><p class="pf-wn-msg text-[12px] text-slate-100 leading-relaxed whitespace-pre-line break-words">${displayPreview}</p></div>
                     </div>
                 </div>
                 <div class="pf-wn-reply-box hidden px-3.5 pb-2.5">
@@ -4066,6 +4363,7 @@
                 pfClearInboxFilters();
                 switchView('inbox');
                 selectChat(chatId);
+                setTimeout(() => document.getElementById('message-input')?.focus(), 80);
             });
             card.querySelector('.pf-wn-json')?.addEventListener('click', () => {
                 pfDismissNotifCard(chatId);
@@ -4143,14 +4441,22 @@
                 ? document.getElementById('pf-ns-sound').value
                 : pfNotifPrefs.soundStyle);
             pfShowIncomingNotificationCard(sample);
-            pfNotifyDesktop(sample.senderName, sample.text, sample.chatId, { channel: 'whatsapp', phone: sample.phone, isTest: true, forceDesktop: true });
+            if ('Notification' in window && Notification.permission === 'granted') {
+                pfNotifyDesktop(sample.senderName, sample.text, sample.chatId, { channel: 'whatsapp', phone: sample.phone, isTest: true, forceDesktop: true });
+                showToast('Prueba lanzada en pantalla y en el navegador.', 'success');
+            } else {
+                showToast('Tarjeta mostrada. Para alertas fuera de la página (YouTube), pulsa "Activar alertas PC".', 'info');
+            }
         }
 
         function pfUpdateTabUnreadTitle() {
             try {
                 const t = getTenant();
                 const total = (t.chats || []).reduce((a, c) => a + Number(c.unread || 0), 0);
-                document.title = total > 0 ? `(${total}) ${waBridgeRuntime.baseTitle}` : waBridgeRuntime.baseTitle;
+                if (!pfNotifState.titleBlinkTimer) {
+                    document.title = total > 0 ? `(${total}) ${waBridgeRuntime.baseTitle}` : waBridgeRuntime.baseTitle;
+                }
+                if (typeof pfUpdateDynamicFavicon === 'function') pfUpdateDynamicFavicon(total);
             } catch (_) {}
         }
 
@@ -4725,6 +5031,7 @@
                 if (normMsg.direction !== 'outbound_echo') {
                     pfPlayIncomingChime();
                     pfShowIncomingNotificationCard({
+                        msgId: normMsg.id,
                         chatId: res.chat.id,
                         senderName: res.chat.name,
                         phone: res.chat.waPhone || res.chat.phone || '',
@@ -4738,6 +5045,7 @@
                         channel: res.chat.channel || 'whatsapp',
                         phone: res.chat.waPhone || res.chat.phone || ''
                     });
+                    if (pfIsOutsidePageNow()) pfStartTabTitleBlink(res.chat.name);
                 }
             }
             return Boolean(res);
@@ -4857,7 +5165,7 @@
 
         async function pollWaBridgeNow(showFeedback = false) {
             if (waBridgeRuntime.polling) return;
-            if (document.hidden && !showFeedback) return;
+            // Mantener sondeo activo incluso en segundo plano (ej. viendo YouTube) para que lleguen notificaciones al navegador
             if (!waBridgeConfig.receiveUrlEnabled) {
                 waBridgeRuntime.connected = false;
                 waBridgeRuntime.hasError = false;
@@ -4933,6 +5241,8 @@
                         lastSender = res.chat.name;
                         lastPreview = item.text;
                         newNotifBatch.push({
+                            msgId: item.id,
+                            receivedAtMs: Number(item.receivedAtMs || Date.now()),
                             chatId: res.chat.id,
                             senderName: res.chat.name,
                             phone: res.chat.waPhone || res.chat.phone || '',
@@ -4967,21 +5277,16 @@
                 waBridgeRuntime.lastStatus = `Conectado${storeTag ? ' · ' + storeTag : ''} · sync ${waBridgeRuntime.lastSyncAt}`;
 
                 if (added > 0) {
-                    if (waBridgeRuntime.firstPollDone || showFeedback) {
-                        pfPlayIncomingChime();
-                        const latestItem = newNotifBatch[newNotifBatch.length - 1];
-                        if (latestItem) {
-                            pfNotifyDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
-                                channel: latestItem.channel,
-                                phone: latestItem.phone
-                            });
-                        }
-                        newNotifBatch.slice(-4).forEach(nItem => {
-                            pfShowIncomingNotificationCard(nItem);
-                        });
-                    } else {
-                        // Primera carga: solo registrar en historial de la campana sin saturar con alertas viejas
-                        newNotifBatch.slice(-10).forEach(nItem => {
+                    const nowMs = Date.now();
+                    const freshBatch = (waBridgeRuntime.firstPollDone || showFeedback)
+                        ? newNotifBatch
+                        : newNotifBatch.filter(it => (nowMs - Number(it.receivedAtMs || 0)) <= 5 * 60 * 1000);
+                    const oldBatch = (waBridgeRuntime.firstPollDone || showFeedback)
+                        ? []
+                        : newNotifBatch.filter(it => (nowMs - Number(it.receivedAtMs || 0)) > 5 * 60 * 1000);
+
+                    if (oldBatch.length > 0) {
+                        oldBatch.slice(-10).forEach(nItem => {
                             pfNotifState.history.unshift({
                                 id: `n-init-${Date.now()}-${Math.floor(Math.random() * 999)}`,
                                 chatId: nItem.chatId, senderName: nItem.senderName, phone: nItem.phone,
@@ -4991,6 +5296,23 @@
                         });
                         if (pfNotifState.history.length > 20) pfNotifState.history = pfNotifState.history.slice(0, 20);
                         pfUpdateNotifBellUI(false);
+                    }
+
+                    if (freshBatch.length > 0) {
+                        pfPlayIncomingChime();
+                        const latestItem = freshBatch[freshBatch.length - 1];
+                        if (latestItem) {
+                            pfNotifyDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
+                                channel: latestItem.channel,
+                                phone: latestItem.phone
+                            });
+                            if (pfIsOutsidePageNow()) {
+                                pfStartTabTitleBlink(latestItem.senderName);
+                            }
+                        }
+                        freshBatch.slice(-4).forEach(nItem => {
+                            pfShowIncomingNotificationCard(nItem);
+                        });
                     }
                 } else if (showFeedback) {
                     showToast(`Sincronizado (${incoming.length} revisados, sin nuevos)`, 'info');
@@ -5035,9 +5357,35 @@
                 clearInterval(waBridgeRuntime.timer);
                 waBridgeRuntime.timer = null;
             }
+            if (pfNotifState.workerTimer) {
+                try { pfNotifState.workerTimer.terminate(); } catch (_) {}
+                pfNotifState.workerTimer = null;
+            }
             const sec = Number(waBridgeConfig.pollIntervalSec || 0);
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled() && sec > 0) {
-                waBridgeRuntime.timer = setInterval(() => pollWaBridgeNow(false), sec * 1000);
+                // Web Worker inline: evita que Chrome/Edge suspendan el polling al ver YouTube en otra pestaña
+                let workerOk = false;
+                try {
+                    if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && URL && URL.createObjectURL) {
+                        const code = `let t=null; self.onmessage=e=>{ if(e.data==='stop'){clearInterval(t);t=null;} else if(e.data&&e.data.ms){clearInterval(t);t=setInterval(()=>self.postMessage('tick'),e.data.ms);} };`;
+                        const blob = new Blob([code], { type: 'application/javascript' });
+                        const w = new Worker(URL.createObjectURL(blob));
+                        w.onmessage = () => pollWaBridgeNow(false);
+                        w.onerror = () => {
+                            try { w.terminate(); } catch (_) {}
+                            pfNotifState.workerTimer = null;
+                            if (!waBridgeRuntime.timer) {
+                                waBridgeRuntime.timer = setInterval(() => pollWaBridgeNow(false), sec * 1000);
+                            }
+                        };
+                        w.postMessage({ ms: sec * 1000 });
+                        pfNotifState.workerTimer = w;
+                        workerOk = true;
+                    }
+                } catch (_) { workerOk = false; }
+                if (!workerOk) {
+                    waBridgeRuntime.timer = setInterval(() => pollWaBridgeNow(false), sec * 1000);
+                }
             }
         }
 
@@ -5046,12 +5394,16 @@
         });
 
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                pollWaBridgeNow(false);
+            if (!document.hidden) {
+                pfStopTabTitleBlink();
+                if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+                    pollWaBridgeNow(false);
+                }
             }
         });
 
         window.addEventListener('focus', () => {
+            pfStopTabTitleBlink();
             const now = Date.now();
             if (now - waBridgeRuntime.lastFocusPollAt > 2000 && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 waBridgeRuntime.lastFocusPollAt = now;
