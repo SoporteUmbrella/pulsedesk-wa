@@ -79,33 +79,112 @@
         #pulsedeskRoot .shadow-emeraldGlow { box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 8px 22px -4px rgba(4, 120, 87, 0.42); }
         #view-pulsedesk { background-color: #000000; }
     
-        /* ===== MEJORAS PROFESIONALES PULSEDESK × OMNIFLOW (INCIDENCIAS) ===== */
+        /* ===== CENTRO DE INCIDENCIAS UNIFICADO (PULSEFLOW ENTERPRISE v9) ===== */
         #pdInternalHeader {
-            background: linear-gradient(90deg, rgba(6, 78, 59, 0.28) 0%, #070908 55%, #0d1110 100%) !important;
+            background: #070908 !important;
             border-bottom: 1px solid #1e293b !important;
+            padding: 0.65rem 1.25rem !important;
         }
-        #pdInternalHeader h1 { font-size: 0.95rem !important; }
-        /* Ocultar el tablero duplicado de tarjetas dentro de Incidencias para evitar confusión con Tarjetas Kanban */
-        section[aria-label="Filtros y controles del tablero"],
-        #boardContainer,
-        #pdSelectAllWrap,
-        #pdBulkBar {
-            display: none !important;
+        #pdInternalHeader > div {
+            height: auto !important;
+            min-height: 3.25rem;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            flex-wrap: wrap;
         }
-
-        /* Ocultar el segundo chat dentro de Centro de Incidencias (ya existe Bandeja Omnicanal) */
+        #pdInternalHeader h1 {
+            font-size: 1.15rem !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.015em;
+        }
+        /* Ocultar solo elementos legados / duplicados (mantenemos botones y IDs funcionales intactos) */
+        #headerWaStatusBadge,
+        #pdTopQuickSendWaBtn,
+        section[aria-label="Conexión rápida de WhatsApp"],
         section[aria-label="Archivos JSON de conversación por cliente"] {
             display: none !important;
         }
+        /* Reactivar tablero interactivo, filtros y selección masiva dentro de Incidencias */
+        section[aria-label="Filtros y controles del tablero"],
+        #boardContainer {
+            display: block !important;
+        }
+        #pdSelectAllWrap {
+            display: flex !important;
+        }
+        #view-pulsedesk .pf-inc-tab-hidden,
+        .pf-inc-tab-hidden {
+            display: none !important;
+        }
         #pulsedeskMain {
-            padding-top: 1.25rem !important;
-            padding-bottom: 2.5rem !important;
+            padding: 1.25rem 1.5rem 2.5rem !important;
+            max-width: 80rem !important;
+        }
+        @media (max-width: 640px) {
+            #pulsedeskMain { padding: 1rem 1rem 2rem !important; }
         }
         #pulsedeskMain > section {
+            border-radius: 1rem !important;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         #pulsedeskMain > section:hover {
             border-color: rgba(16, 185, 129, 0.35);
+        }
+        /* Tarjetas KPI clicables */
+        .pf-inc-kpi-btn {
+            transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+            cursor: pointer;
+        }
+        .pf-inc-kpi-btn:hover {
+            border-color: rgba(16, 185, 129, 0.5) !important;
+            transform: translateY(-1px);
+        }
+        .pf-inc-kpi-active {
+            border-color: rgba(16, 185, 129, 0.75) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 8px 20px -10px rgba(16, 185, 129, 0.35) !important;
+        }
+        /* Kanban drag-and-drop highlight */
+        [data-drop-status].drag-over-col {
+            border-color: #10b981 !important;
+            background-color: rgba(6, 78, 59, 0.22) !important;
+            box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
+        }
+        #boardContainer article[data-card-id] {
+            border-radius: 0.9rem !important;
+            transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+        }
+        #boardContainer article[data-card-id]:hover {
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            box-shadow: 0 8px 22px -12px rgba(16, 185, 129, 0.28);
+        }
+        /* Tabla de Incidencias consistente con Usuarios, Auditoría y Reportes */
+        .pf-inc-table-wrap table { border-collapse: collapse; }
+        .pf-inc-table-wrap tbody tr { transition: background-color 0.14s ease; }
+        .pf-inc-table-wrap tbody tr:hover { background-color: #0d1110 !important; }
+        /* Unificar modales de Incidencias con el diseño Obsidian Dark de PulseFlow */
+        #cardModal > div,
+        #threadModal > div,
+        #settingsModal > div,
+        #confirmModal > div,
+        #pdAdminCardActionModal > div,
+        #pdBulkThreadsModal > div {
+            background-color: #070908 !important;
+            border: 1px solid #1e293b !important;
+            border-radius: 1rem !important;
+        }
+        #cardModal input, #cardModal select, #cardModal textarea,
+        #threadModal input, #threadModal select, #threadModal textarea,
+        #settingsModal input, #pdBulkBar select {
+            background-color: #0d1110 !important;
+            border: 1px solid #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        #cardModal input:focus, #cardModal select:focus, #cardModal textarea:focus,
+        #threadModal input:focus, #threadModal select:focus, #threadModal textarea:focus,
+        #settingsModal input:focus, #pdBulkBar select:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
         }
     
         /* ===== PULIDO VISUAL PREMIUM (PULSEFLOW ENTERPRISE v2) ===== */
@@ -428,6 +507,7 @@
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('kanban'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-table-columns w-5"></i> Tarjetas Kanban</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
+            <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
@@ -1017,85 +1097,77 @@
 <!-- ===================================================================== -->
   <!-- 1. BARRA SUPERIOR DE NAVEGACIÓN Y ACCIONES RÁPIDAS                    -->
   <!-- ===================================================================== -->
-  <div id="pdInternalHeader" class="bg-obsidian-900/95 border-b border-slate-800/90 px-4 py-2.5">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Marca, título y estado de conexión -->
+  <div id="pdInternalHeader" class="bg-[#070908] border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Título unificado con PulseFlow -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-forest-600 to-forest-800 flex items-center justify-center text-white shadow-emeraldGlow shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-          </svg>
+        <div class="w-9 h-9 rounded-xl gemini-gradient flex items-center justify-center text-white shadow-sm shrink-0">
+          <i class="fa-solid fa-ticket text-sm"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Centro de Incidencias &amp; Analizador IA</h1>
-            <span id="headerWaStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-forest-900/50 text-forest-400 border border-forest-700/60">
-              <span id="headerWaStatusDot" class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>
-              <span id="headerWaStatusText">WA Simulación</span>
+            <h1 class="text-white truncate">Centro de Incidencias &amp; Analizador IA</h1>
+            <span id="headerWaStatusBadge" class="hidden">
+              <span id="headerWaStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="headerWaStatusText">WA</span>
             </span>
           </div>
           <p class="text-xs text-slate-400 truncate hidden md:block">
-            Métricas en tiempo real, analizador IA de mensajes entrantes, cierre diario e historial de incidencias
+            Gestión de tickets en tiempo real, analizador IA, cierre diario e historial consolidado
           </p>
         </div>
       </div>
 
       <!-- Selector de agente activo y controles principales -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-850 border border-slate-800 text-xs">
-          <span class="text-slate-400 font-medium">Agente:</span>
-          <select id="activeAgentSelect" aria-label="Seleccionar agente activo" class="font-semibold text-forest-400 bg-transparent focus:outline-none cursor-pointer"></select>
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] border border-slate-800 text-xs">
+          <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
+          <span class="text-slate-400 font-semibold">Agente:</span>
+          <select id="activeAgentSelect" aria-label="Seleccionar agente activo" class="font-bold text-emerald-300 bg-transparent border-0 focus:outline-none cursor-pointer"></select>
         </div>
 
         <button
           id="openWaConnectBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-forest-900/40 hover:bg-forest-900/65 text-forest-400 border border-forest-700/60 transition"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 transition"
         >
-          <svg class="w-4 h-4 text-forest-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-          <span class="hidden sm:inline">Conectar WhatsApp</span>
-          <span class="sm:hidden">WA</span>
+          <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i>
+          <span class="hidden sm:inline">WhatsApp API</span>
         </button>
 
-        <div id="headerCounterBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian-850 text-slate-300 text-xs font-medium border border-slate-800">
-          <span>Total:</span>
-          <span id="totalCountHeader" class="font-bold text-white">0</span>
+        <div id="headerCounterBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0d1110] text-slate-300 text-xs font-semibold border border-slate-800">
+          <span>Tickets:</span>
+          <span id="totalCountHeader" class="font-extrabold text-white">0</span>
         </div>
 
         <button
           type="button"
           onclick="switchView('kanban')"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/60 transition"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
+          title="Ir al Pipeline Comercial Kanban"
         >
-          <i class="fa-solid fa-table-columns text-xs"></i>
-          <span>Ver Tarjetas Kanban</span>
+          <i class="fa-solid fa-table-columns text-emerald-400"></i>
+          <span class="hidden md:inline">Kanban CRM</span>
         </button>
 
         <button
           id="openManualModalBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-600 hover:bg-forest-500 active:scale-[0.99] text-white transition shadow-emeraldGlow"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white transition shadow-sm"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>Nueva tarjeta</span>
+          <i class="fa-solid fa-plus"></i>
+          <span>Nueva Incidencia</span>
         </button>
 
         <button
           id="openSettingsBtn"
           type="button"
           title="Ajustes de IA (Gemini API)"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-800 transition"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
         >
-          <svg class="w-4 h-4 text-forest-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+          <i class="fa-solid fa-sliders text-emerald-400"></i>
           <span class="hidden md:inline">Ajustes IA</span>
-          <span id="aiModeDot" class="w-2 h-2 rounded-full bg-forest-500" title="Parser inteligente local listo"></span>
+          <span id="aiModeDot" class="w-2 h-2 rounded-full bg-emerald-500" title="Parser inteligente local listo"></span>
         </button>
       </div>
     </div>
@@ -1235,46 +1307,56 @@
     </section>
 
     <!-- DESPUÉS: Métricas de Estado -->
-    <section aria-label="Resumen de incidencias" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-obsidian-900 rounded-xl border border-slate-800 p-4 shadow-card flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">Incidencias Totales</p>
-          <p id="statTotal" class="text-2xl font-bold text-white mt-1">0</p>
+    <section aria-label="Resumen de incidencias" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <button type="button" data-kpi-filter="ALL" class="pf-inc-kpi-btn text-left bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-slate-400 truncate">Incidencias Totales</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-white mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-lg bg-obsidian-850 border border-slate-800 text-forest-400 flex items-center justify-center font-mono text-xs font-bold">
-          ALL
+        <div class="w-10 h-10 rounded-xl bg-[#0d1110] border border-slate-800 text-emerald-400 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-solid fa-ticket"></i>
         </div>
-      </div>
+      </button>
 
-      <div class="bg-obsidian-900 rounded-xl border border-slate-800 p-4 shadow-card flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-forest-400">Pendientes</p>
-          <p id="statPending" class="text-2xl font-bold text-white mt-1">0</p>
+      <button type="button" data-kpi-filter="Pendiente" class="pf-inc-kpi-btn text-left bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-sky-400 truncate">Pendientes</p>
+          <p id="statPending" class="text-2xl font-extrabold text-white mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-lg bg-forest-900/40 border border-forest-800/60 text-forest-400 flex items-center justify-center font-mono text-xs font-bold">
-          PEN
+        <div class="w-10 h-10 rounded-xl bg-sky-950/60 border border-sky-700/50 text-sky-300 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-regular fa-clock"></i>
         </div>
-      </div>
+      </button>
 
-      <div class="bg-obsidian-900 rounded-xl border border-slate-800 p-4 shadow-card flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-amber-400">En Proceso</p>
-          <p id="statInProgress" class="text-2xl font-bold text-white mt-1">0</p>
+      <button type="button" data-kpi-filter="En Proceso" class="pf-inc-kpi-btn text-left bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-amber-400 truncate">En Proceso</p>
+          <p id="statInProgress" class="text-2xl font-extrabold text-white mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-lg bg-amber-950/60 border border-amber-800/50 text-amber-400 flex items-center justify-center font-mono text-xs font-bold">
-          PRO
+        <div class="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-700/50 text-amber-300 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-solid fa-bars-progress"></i>
         </div>
-      </div>
+      </button>
 
-      <div class="bg-obsidian-900 rounded-xl border border-slate-800 p-4 shadow-card flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-emerald-400">Resueltas</p>
-          <p id="statResolved" class="text-2xl font-bold text-white mt-1">0</p>
+      <button type="button" data-kpi-filter="Resuelto" class="pf-inc-kpi-btn text-left bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-emerald-400 truncate">Resueltas</p>
+          <p id="statResolved" class="text-2xl font-extrabold text-white mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-lg bg-emerald-950/60 border border-emerald-800/50 text-emerald-400 flex items-center justify-center font-mono text-xs font-bold">
-          OK
+        <div class="w-10 h-10 rounded-xl bg-emerald-950/65 border border-emerald-700/50 text-emerald-300 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-solid fa-circle-check"></i>
         </div>
-      </div>
+      </button>
+
+      <button type="button" data-kpi-filter="URGENT" class="pf-inc-kpi-btn col-span-2 lg:col-span-1 text-left bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold text-rose-400 truncate">Críticas / Altas</p>
+          <p id="pf-inc-kpi-urgent" class="text-2xl font-extrabold text-rose-300 mt-1">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-950/60 border border-rose-700/50 text-rose-300 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </button>
     </section>
 
     <!-- Barra Rápida de Conexión WhatsApp -->
@@ -1328,10 +1410,8 @@
     <section aria-label="Simulador y analizador de WhatsApp" class="bg-obsidian-900 rounded-2xl border border-slate-800 shadow-card overflow-hidden">
       <div class="bg-gradient-to-r from-forest-950/80 via-obsidian-900 to-obsidian-850 px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-forest-900/50 text-forest-400 border border-forest-700/60 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-            </svg>
+          <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
           </div>
           <div>
             <h2 class="text-sm sm:text-base font-semibold text-white">Simular / Analizar Mensaje de WhatsApp</h2>
@@ -1424,13 +1504,8 @@
                 type="button"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-600 hover:bg-forest-500 active:scale-[0.99] text-white shadow-emeraldGlow transition disabled:opacity-60"
               >
-                <svg id="analyzeSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <svg id="analyzeSparkIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
+                <i id="analyzeSpinner" class="hidden fa-solid fa-spinner fa-spin"></i>
+                <i id="analyzeSparkIcon" class="fa-solid fa-wand-magic-sparkles"></i>
                 <span>Analizar con IA y Crear Tarjeta</span>
               </button>
             </div>
@@ -1484,80 +1559,85 @@
     </section>
 
     <!-- Barra de Filtros, Búsqueda y Controles del Tablero -->
-    <section aria-label="Filtros y controles del tablero" class="bg-obsidian-900 rounded-2xl border border-slate-800 p-4 shadow-card">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 flex-1">
+    <section aria-label="Filtros y controles del tablero" class="bg-[#070908] rounded-2xl border border-slate-800 p-4 shadow-card space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+        <div class="relative lg:col-span-4">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
           <input
             id="searchInput"
             type="text"
             placeholder="Buscar por título, cliente, texto..."
-            class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-slate-100 placeholder-slate-500 focus:bg-obsidian-800 focus:outline-none focus:ring-2 focus:ring-forest-500/30 focus:border-forest-600 transition"
+            class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-800 bg-[#0d1110] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
           />
-
-          <select id="filterStatus" aria-label="Filtrar por estado" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-slate-200 focus:outline-none">
-            <option value="ALL">Todos los estados</option>
-            <option value="Pendiente">Pendiente</option>
-            <option value="En Proceso">En Proceso</option>
-            <option value="Resuelto">Resuelto</option>
-          </select>
-
-          <select id="filterCategory" aria-label="Filtrar por categoría" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-slate-200 focus:outline-none">
-            <option value="ALL">Todas las categorías</option>
-            <option value="Facturación">Facturación</option>
-            <option value="Soporte Técnico">Soporte Técnico</option>
-            <option value="Envío/Entrega">Envío/Entrega</option>
-            <option value="Cuenta/Acceso">Cuenta/Acceso</option>
-            <option value="General">General</option>
-          </select>
-
-          <select id="filterPriority" aria-label="Filtrar por prioridad" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-slate-200 focus:outline-none">
-            <option value="ALL">Todas las prioridades</option>
-            <option value="Crítica">Crítica</option>
-            <option value="Alta">Alta</option>
-            <option value="Media">Media</option>
-            <option value="Baja">Baja</option>
-          </select>
-
-          <select id="filterAssignee" aria-label="Filtrar por agente asignado" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-slate-200 focus:outline-none">
-            <option value="ALL">Todos los agentes</option>
-            <option value="Sin asignar">Sin asignar</option>
-          </select>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800 flex-wrap">
-          <div class="inline-flex rounded-xl bg-obsidian-850 p-1 border border-slate-800">
-            <button id="viewKanbanBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 text-white transition">
-              Kanban
-            </button>
-            <button id="viewGridBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
-              Cuadrícula
-            </button>
-          </div>
+        <select id="filterStatus" aria-label="Filtrar por estado" class="lg:col-span-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-800 bg-[#0d1110] text-slate-200 focus:outline-none focus:border-emerald-500">
+          <option value="ALL">Estado: Todos</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En Proceso">En Proceso</option>
+          <option value="Resuelto">Resuelto</option>
+        </select>
 
-          <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-obsidian-850 bg-obsidian-900 border border-slate-800 transition">
-            Exportar
-          </button>
+        <select id="filterCategory" aria-label="Filtrar por categoría" class="lg:col-span-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-800 bg-[#0d1110] text-slate-200 focus:outline-none focus:border-emerald-500">
+          <option value="ALL">Categoría: Todas</option>
+          <option value="Facturación">Facturación</option>
+          <option value="Soporte Técnico">Soporte Técnico</option>
+          <option value="Envío/Entrega">Envío/Entrega</option>
+          <option value="Cuenta/Acceso">Cuenta/Acceso</option>
+          <option value="General">General</option>
+        </select>
 
-          <button id="importJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-obsidian-850 bg-obsidian-900 border border-slate-800 transition">
-            Importar
-          </button>
-          <input id="importJsonFileInput" type="file" accept="application/json,.json" class="hidden" />
+        <select id="filterPriority" aria-label="Filtrar por prioridad" class="lg:col-span-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-800 bg-[#0d1110] text-slate-200 focus:outline-none focus:border-emerald-500">
+          <option value="ALL">Prioridad: Todas</option>
+          <option value="Crítica">Crítica</option>
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
 
-          <button id="restoreSamplesBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-obsidian-850 bg-obsidian-900 border border-slate-800 transition">
-            Restaurar
-          </button>
-
-          <button id="clearAllBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-950/50 border border-rose-900/60 transition">
-            Limpiar
-          </button>
-        </div>
+        <select id="filterAssignee" aria-label="Filtrar por agente asignado" class="lg:col-span-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-800 bg-[#0d1110] text-slate-200 focus:outline-none focus:border-emerald-500">
+          <option value="ALL">Agente: Todos</option>
+          <option value="Sin asignar">Sin asignar</option>
+        </select>
       </div>
 
-      <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-        <span id="filteredCountLabel">Mostrando 0 incidencias</span>
-        <button id="resetFiltersBtn" type="button" class="hidden text-forest-400 hover:underline font-medium">
-          Limpiar filtros activos
-        </button>
+      <div class="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="inline-flex rounded-xl bg-[#0d1110] p-1 border border-slate-800 gap-0.5">
+            <button id="viewKanbanBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-table-columns"></i><span>Kanban</span>
+            </button>
+            <button id="viewGridBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-grip"></i><span>Cuadrícula</span>
+            </button>
+            <button id="pf-inc-view-table-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-table-list"></i><span>Tabla</span>
+            </button>
+          </div>
+          <span id="filteredCountLabel" class="text-xs text-slate-400 font-medium">Mostrando 0 incidencias</span>
+          <button id="resetFiltersBtn" type="button" class="hidden text-xs text-emerald-400 hover:underline font-bold">
+            <i class="fa-solid fa-rotate-left mr-1"></i>Limpiar filtros
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="pf-inc-export-csv" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-file-csv"></i><span>CSV</span>
+          </button>
+          <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800 bg-[#0d1110] border border-slate-800 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-file-code text-emerald-400"></i><span>JSON</span>
+          </button>
+          <button id="importJsonBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800 bg-[#0d1110] border border-slate-800 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-upload text-sky-400"></i><span>Importar</span>
+          </button>
+          <input id="importJsonFileInput" type="file" accept="application/json,.json" class="hidden" />
+          <button id="restoreSamplesBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800 bg-[#0d1110] border border-slate-800 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate text-amber-400"></i><span>Restaurar</span>
+          </button>
+          <button id="clearAllBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-950/50 bg-[#0d1110] border border-rose-900/50 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-trash"></i><span>Limpiar</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -5940,7 +6020,8 @@
         status: 'ALL',
         category: 'ALL',
         priority: 'ALL',
-        assignee: 'ALL'
+        assignee: 'ALL',
+        urgentOnly: false
       },
       jsonSearch: '',
       geminiApiKey: '',
@@ -6190,7 +6271,7 @@
     function loadFromStorage() {
       try {
         const savedView = localStorage.getItem(STORAGE_KEYS.VIEW_MODE);
-        if (savedView === 'kanban' || savedView === 'grid') state.viewMode = savedView;
+        if (savedView === 'kanban' || savedView === 'grid' || savedView === 'table') state.viewMode = savedView;
         const savedAgent = localStorage.getItem(STORAGE_KEYS.ACTIVE_AGENT);
         if (savedAgent && SUPPORT_AGENTS.includes(savedAgent)) state.activeAgent = savedAgent;
         const WA_DISABLE_FLAG = 'pulsedesk_wa_urls_enabled_v5';
@@ -6490,6 +6571,7 @@
     function getFilteredCards() {
       const q = state.filters.search.trim().toLowerCase();
       return state.cards.filter(card => {
+        if (state.filters.urgentOnly && (card.status === 'Resuelto' || (card.priority !== 'Crítica' && card.priority !== 'Alta'))) return false;
         if (state.filters.status !== 'ALL' && card.status !== state.filters.status) return false;
         if (state.filters.category !== 'ALL' && card.category !== state.filters.category) return false;
         if (state.filters.priority !== 'ALL' && card.priority !== state.filters.priority) return false;
@@ -6509,53 +6591,90 @@
         state.filters.status !== 'ALL' ||
         state.filters.category !== 'ALL' ||
         state.filters.priority !== 'ALL' ||
-        state.filters.assignee !== 'ALL'
+        state.filters.assignee !== 'ALL' ||
+        Boolean(state.filters.urgentOnly)
       );
     }
 
     function updateStats(filtered) {
-      dom.totalCountHeader.textContent = state.cards.length;
-      dom.statTotal.textContent = state.cards.length;
-      dom.statPending.textContent = state.cards.filter(c => c.status === 'Pendiente').length;
-      dom.statInProgress.textContent = state.cards.filter(c => c.status === 'En Proceso').length;
-      dom.statResolved.textContent = state.cards.filter(c => c.status === 'Resuelto').length;
+      const total = state.cards.length;
+      const pending = state.cards.filter(c => c.status === 'Pendiente').length;
+      const inProg = state.cards.filter(c => c.status === 'En Proceso').length;
+      const resolved = state.cards.filter(c => c.status === 'Resuelto').length;
+      const urgent = state.cards.filter(c => c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')).length;
+      const todayKey = typeof getLocalDayKey === 'function' ? getLocalDayKey() : '';
+      const todayResolved = state.cards.filter(c => c.status === 'Resuelto' && (c.resolvedToday === true || (todayKey && c.resolvedDateKey === todayKey))).length;
+      const histCount = (typeof DAILY_RESOLUTION_STATE !== 'undefined' && Array.isArray(DAILY_RESOLUTION_STATE.history)) ? DAILY_RESOLUTION_STATE.history.length : 0;
+
+      dom.totalCountHeader.textContent = total;
+      dom.statTotal.textContent = total;
+      dom.statPending.textContent = pending;
+      dom.statInProgress.textContent = inProg;
+      dom.statResolved.textContent = resolved;
+      const urgEl = document.getElementById('pf-inc-kpi-urgent');
+      if (urgEl) urgEl.textContent = urgent;
+      const ofKpi = document.getElementById('of-pd-kpi');
+      const sideBadge = document.getElementById('sidebar-pd-badge');
+      if (ofKpi) ofKpi.textContent = String(total);
+      if (sideBadge) sideBadge.textContent = String(total);
+      const tBadge = document.getElementById('pf-inc-tab-today-badge');
+      if (tBadge) { tBadge.textContent = String(todayResolved); tBadge.classList.toggle('hidden', todayResolved === 0); }
+      const hBadge = document.getElementById('pf-inc-tab-hist-badge');
+      if (hBadge) { hBadge.textContent = String(histCount); hBadge.classList.toggle('hidden', histCount === 0); }
+
       const hasF = hasActiveFilters();
       dom.resetFiltersBtn.classList.toggle('hidden', !hasF);
-      dom.filteredCountLabel.textContent = hasF ? `Mostrando ${filtered.length} de ${state.cards.length} incidencias` : `Mostrando ${filtered.length} incidencias`;
+      dom.filteredCountLabel.textContent = state.filters.urgentOnly
+        ? `Mostrando ${filtered.length} urgente(s) (Crítica / Alta sin resolver)`
+        : (hasF ? `Mostrando ${filtered.length} de ${total} incidencias` : `Mostrando ${filtered.length} incidencias`);
+      if (typeof window.__pfIncRefreshCharts === 'function') window.__pfIncRefreshCharts();
     }
 
     function renderCardHtml(card, draggable = false) {
       const statusOpts = STATUSES.map(st => `<option value="${st}" ${card.status === st ? 'selected' : ''}>${st}</option>`).join('');
       const msgCount = (card.messages || []).length;
       const agencyData = resolveAgencyForCard(card);
+      const isChecked = state.selectedCardIds && state.selectedCardIds.has(String(card.id));
+      const hasPhone = Boolean(String(card.waPhone || card.client || '').replace(/\D+/g, '').length >= 7);
+      const stripe = card.priority === 'Crítica'
+        ? 'border-l-[3px] border-l-rose-500'
+        : card.priority === 'Alta'
+          ? 'border-l-[3px] border-l-emerald-500'
+          : card.priority === 'Media'
+            ? 'border-l-[3px] border-l-amber-400'
+            : 'border-l-[3px] border-l-slate-600';
       return `
-        <article data-card-id="${escapeHtml(card.id)}" ${draggable ? 'draggable="true"' : ''} class="bg-obsidian-900 rounded-xl border border-slate-800 p-4 shadow-card hover:shadow-cardHover hover:border-forest-800/70 transition flex flex-col justify-between gap-3 animate-fade-in ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${getPriorityBadgeClass(card.priority)}">${escapeHtml(card.priority)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${getCategoryBadgeClass(card.category)}">${escapeHtml(card.category)}</span>
+        <article data-card-id="${escapeHtml(card.id)}" ${draggable ? 'draggable="true"' : ''} class="bg-[#070908] rounded-xl border border-slate-800 ${stripe} p-3.5 shadow-card flex flex-col justify-between gap-3 ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                <input type="checkbox" data-action="select-card" data-id="${escapeHtml(card.id)}" ${isChecked ? 'checked' : ''} title="Seleccionar incidencia" class="pd-card-checkbox shrink-0" />
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${getPriorityBadgeClass(card.priority)}">${escapeHtml(card.priority)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${getCategoryBadgeClass(card.category)}">${escapeHtml(card.category)}</span>
               </div>
-              <button type="button" data-action="inspect-json" data-id="${escapeHtml(card.id)}" class="text-[11px] font-mono text-forest-400 hover:underline truncate max-w-[140px]">${escapeHtml(card.archivo_json)}</button>
+              <span class="text-[10px] text-slate-500 whitespace-nowrap shrink-0">${formatRelativeTime(card.createdAt)}</span>
             </div>
-            <h4 class="text-sm font-bold text-white leading-snug">${escapeHtml(card.title)}</h4>
-            <div class="text-xs text-slate-300 font-medium truncate">${escapeHtml(card.client)}</div>
-            <div class="text-[11px] text-forest-300 font-semibold truncate">Agencia: <strong class="text-white">${escapeHtml(agencyData.nombre)}</strong> <span class="font-mono text-slate-400">(${escapeHtml(agencyData.com_id)})</span></div>
-            <div class="text-[11px] text-slate-400 truncate">Asignado: <strong class="text-slate-200">${escapeHtml(card.assignee || 'Sin asignar')}</strong></div>
-            <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(card.summary)}</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
-              <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-300 hover:text-white bg-forest-950/60 hover:bg-forest-900/70 px-2.5 py-1 rounded-lg border border-forest-800/60 transition">
-                <span>Hilo y responder (${msgCount})</span>
-              </button>
-              <span class="text-[11px] text-slate-500">${formatRelativeTime(card.createdAt)}</span>
+            <h4 class="text-xs font-extrabold text-white leading-snug">${escapeHtml(card.title)}</h4>
+            <div class="text-[11px] text-slate-300 font-medium truncate"><i class="fa-regular fa-user text-slate-500 mr-1"></i>${escapeHtml(card.client)}</div>
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
+              <span class="px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-emerald-300 font-semibold truncate">${escapeHtml(agencyData.nombre)}</span>
+              <span class="truncate"><i class="fa-solid fa-headset mr-1 text-slate-500"></i>${escapeHtml(card.assignee || 'Sin asignar')}</span>
             </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(card.summary)}</p>
           </div>
-          <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
-            <select aria-label="Cambiar estado de incidencia" data-action="status" data-id="${escapeHtml(card.id)}" class="text-xs font-semibold text-slate-200 bg-obsidian-850 border border-slate-800 rounded-lg px-2.5 py-1.5">${statusOpts}</select>
-            <div class="flex items-center gap-1">
-              <button type="button" data-action="edit" data-id="${escapeHtml(card.id)}" class="px-2 py-1 rounded-lg text-xs text-slate-300 hover:bg-obsidian-850">Editar</button>
-              <button type="button" data-action="delete" data-id="${escapeHtml(card.id)}" class="px-2 py-1 rounded-lg text-xs text-rose-400 hover:bg-rose-950/50">Borrar</button>
+          <div class="pt-2.5 border-t border-slate-800/80 space-y-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 hover:text-white bg-emerald-950/60 hover:bg-emerald-900/80 px-2.5 py-1 rounded-lg border border-emerald-500/35 transition">
+                <i class="fa-regular fa-comments"></i><span>Hilo (${msgCount})</span>
+              </button>
+              <div class="flex items-center gap-1">
+                ${hasPhone ? `<button type="button" data-action="open-wa-chat" data-id="${escapeHtml(card.id)}" title="Abrir conversación en Bandeja Omnicanal" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-whatsapp border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
+                ${card.status === 'Resuelto' ? `<button type="button" data-action="archive" data-id="${escapeHtml(card.id)}" title="Archivar en Historial" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-sky-950/70 text-sky-300 border border-slate-800 flex items-center justify-center text-[11px] transition"><i class="fa-solid fa-box-archive"></i></button>` : ''}
+                <button type="button" data-action="edit" data-id="${escapeHtml(card.id)}" title="Editar incidencia" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(card.id)}" title="Eliminar incidencia" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-rose-950/60 text-rose-400 border border-slate-800 flex items-center justify-center text-[11px] transition"><i class="fa-solid fa-trash"></i></button>
+              </div>
             </div>
+            <select aria-label="Cambiar estado de incidencia" data-action="status" data-id="${escapeHtml(card.id)}" class="w-full text-[11px] font-bold text-slate-200 bg-[#0d1110] border border-slate-800 rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-500">${statusOpts}</select>
           </div>
         </article>
       `;
@@ -6585,54 +6704,127 @@
           const id = draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
           const card = state.cards.find(c => c.id === id);
           if (card && STATUSES.includes(status) && card.status !== status) {
-            card.status = status;
-            saveCardsToStorage();
+            if (status === 'Resuelto' && typeof moveCardToResolvedToday === 'function') {
+              moveCardToResolvedToday(card.id, state.activeAgent);
+            } else {
+              card.status = status;
+              if (status !== 'Resuelto') card.resolvedToday = false;
+              saveCardsToStorage();
+            }
             renderAll();
-            showToast(`Tarjeta movida a "${status}"`, 'info');
+            showToast(`Incidencia movida a "${status}"`, 'info');
           }
         });
       });
     }
 
+    function renderIncidentsTableHtml(filtered) {
+      const agentsList = ['Sin asignar', ...SUPPORT_AGENTS];
+      const rows = filtered.map(card => {
+        const isChecked = state.selectedCardIds && state.selectedCardIds.has(String(card.id));
+        const msgCount = (card.messages || []).length;
+        const hasPhone = Boolean(String(card.waPhone || card.client || '').replace(/\D+/g, '').length >= 7);
+        const statusOpts = STATUSES.map(st => `<option value="${st}" ${card.status === st ? 'selected' : ''}>${st}</option>`).join('');
+        const prioOpts = PRIORITIES.map(pr => `<option value="${pr}" ${card.priority === pr ? 'selected' : ''}>${pr}</option>`).join('');
+        const agentOpts = agentsList.map(ag => `<option value="${escapeHtml(ag)}" ${(card.assignee || 'Sin asignar') === ag ? 'selected' : ''}>${escapeHtml(ag)}</option>`).join('');
+        return `
+          <tr data-card-id="${escapeHtml(card.id)}" class="border-b border-slate-800/80 last:border-b-0">
+            <td class="p-3 w-9 align-middle">
+              <input type="checkbox" data-action="select-card" data-id="${escapeHtml(card.id)}" ${isChecked ? 'checked' : ''} class="pd-card-checkbox" />
+            </td>
+            <td class="p-3 min-w-[210px] align-middle">
+              <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" class="text-left font-bold text-xs text-white hover:text-emerald-300 transition block leading-snug">${escapeHtml(card.title)}</button>
+              <div class="text-[11px] text-slate-400 truncate max-w-[260px] mt-0.5">${escapeHtml(card.client)}</div>
+            </td>
+            <td class="p-3 align-middle whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${getCategoryBadgeClass(card.category)}">${escapeHtml(card.category)}</span>
+            </td>
+            <td class="p-3 align-middle whitespace-nowrap">
+              <select data-action="priority" data-id="${escapeHtml(card.id)}" class="text-[11px] font-bold rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-100">${prioOpts}</select>
+            </td>
+            <td class="p-3 align-middle whitespace-nowrap">
+              <select data-action="status" data-id="${escapeHtml(card.id)}" class="text-[11px] font-bold rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-100">${statusOpts}</select>
+            </td>
+            <td class="p-3 align-middle whitespace-nowrap">
+              <select data-action="assignee" data-id="${escapeHtml(card.id)}" class="text-[11px] font-medium rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-200 max-w-[165px]">${agentOpts}</select>
+            </td>
+            <td class="p-3 align-middle text-[11px] text-slate-400 whitespace-nowrap">${formatRelativeTime(card.createdAt)}</td>
+            <td class="p-3 align-middle text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" title="Abrir hilo" class="px-2 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition"><i class="fa-regular fa-comments mr-1"></i>${msgCount}</button>
+                ${hasPhone ? `<button type="button" data-action="open-wa-chat" data-id="${escapeHtml(card.id)}" title="Ver chat WA" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-whatsapp border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
+                ${card.status === 'Resuelto' ? `<button type="button" data-action="archive" data-id="${escapeHtml(card.id)}" title="Archivar en Historial" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-sky-950/70 text-sky-300 border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-solid fa-box-archive"></i></button>` : ''}
+                <button type="button" data-action="edit" data-id="${escapeHtml(card.id)}" title="Editar" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(card.id)}" title="Eliminar" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-rose-950/60 text-rose-400 border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+      return `
+        <div class="pf-inc-table-wrap bg-[#070908] rounded-2xl border border-slate-800 shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                <tr>
+                  <th class="p-3 w-9"></th>
+                  <th class="p-3">Incidencia / Cliente</th>
+                  <th class="p-3">Categoría</th>
+                  <th class="p-3">Prioridad</th>
+                  <th class="p-3">Estado</th>
+                  <th class="p-3">Responsable</th>
+                  <th class="p-3">Creada</th>
+                  <th class="p-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
     function renderBoard() {
       const filtered = getFilteredCards();
       updateStats(filtered);
-      dom.viewKanbanBtn.className = state.viewMode === 'kanban'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
-      dom.viewGridBtn.className = state.viewMode === 'grid'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition inline-flex items-center gap-1.5';
+      const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition inline-flex items-center gap-1.5';
+      dom.viewKanbanBtn.className = state.viewMode === 'kanban' ? activeCls : idleCls;
+      dom.viewGridBtn.className = state.viewMode === 'grid' ? activeCls : idleCls;
+      const tblBtn = document.getElementById('pf-inc-view-table-btn');
+      if (tblBtn) tblBtn.className = state.viewMode === 'table' ? activeCls : idleCls;
 
       if (filtered.length === 0) {
-        dom.boardContainer.innerHTML = `<div class="bg-obsidian-900 rounded-2xl border border-dashed border-slate-800 p-10 text-center text-xs text-slate-400">No hay tarjetas para mostrar con los filtros actuales.</div>`;
+        dom.boardContainer.innerHTML = `<div class="bg-[#070908] rounded-2xl border border-dashed border-slate-800 p-10 text-center space-y-3"><i class="fa-solid fa-ticket text-3xl text-emerald-500/40"></i><p class="text-xs text-slate-400">No hay incidencias que coincidan con los filtros actuales.</p><button type="button" data-action="create-empty" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Crear nueva incidencia</button></div>`;
+        if (typeof pdUpdateBulkBar === 'function') pdUpdateBulkBar();
         return;
       }
 
       if (state.viewMode === 'kanban') {
         const meta = {
-          'Pendiente': { dot: 'bg-forest-500', pill: 'bg-forest-950/70 text-forest-300 border border-forest-800/60' },
-          'En Proceso': { dot: 'bg-amber-400', pill: 'bg-amber-950/70 text-amber-300 border border-amber-800/60' },
-          'Resuelto': { dot: 'bg-emerald-400', pill: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60' }
+          'Pendiente': { dot: 'bg-sky-400', border: 'border-sky-500/70', pill: 'bg-sky-950/70 text-sky-300 border border-sky-700/60' },
+          'En Proceso': { dot: 'bg-amber-400', border: 'border-amber-500/70', pill: 'bg-amber-950/70 text-amber-300 border border-amber-700/60' },
+          'Resuelto': { dot: 'bg-emerald-400', border: 'border-emerald-500/70', pill: 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60' }
         };
         dom.boardContainer.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">${
           STATUSES.map(st => {
             const colCards = filtered.filter(c => c.status === st);
             return `
-              <div data-drop-status="${escapeHtml(st)}" class="bg-obsidian-900/70 rounded-2xl border border-slate-800 p-3.5 flex flex-col gap-3 min-h-[240px] transition">
-                <div class="flex items-center justify-between px-1">
-                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ${meta[st].dot}"></span><h3 class="text-sm font-bold text-white">${escapeHtml(st)}</h3></div>
-                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${meta[st].pill}">${colCards.length}</span>
+              <div data-drop-status="${escapeHtml(st)}" class="bg-[#0d1110]/85 rounded-2xl border border-slate-800 p-3 flex flex-col gap-3 min-h-[260px] transition">
+                <div class="flex items-center justify-between px-1 pb-2 border-b-2 ${meta[st].border}">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ${meta[st].dot}"></span><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-200">${escapeHtml(st)}</h3></div>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${meta[st].pill}">${colCards.length}</span>
                 </div>
-                <div class="space-y-3 flex-1">${colCards.map(c => renderCardHtml(c, true)).join('')}</div>
+                <div class="space-y-2.5 flex-1">${colCards.length ? colCards.map(c => renderCardHtml(c, true)).join('') : `<div class="rounded-xl border border-dashed border-slate-800/90 p-5 text-center text-[11px] text-slate-500">Arrastra una tarjeta aquí</div>`}</div>
               </div>
             `;
           }).join('')
         }</div>`;
         bindKanbanDragAndDrop();
+      } else if (state.viewMode === 'table') {
+        dom.boardContainer.innerHTML = renderIncidentsTableHtml(filtered);
       } else {
         dom.boardContainer.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${filtered.map(c => renderCardHtml(c, false)).join('')}</div>`;
       }
+      if (typeof pdUpdateBulkBar === 'function') pdUpdateBulkBar();
     }
 
     function getActiveJsonCard() {
@@ -6725,27 +6917,54 @@
     }
 
     function resetFilters() {
-      state.filters = { search: '', status: 'ALL', category: 'ALL', priority: 'ALL', assignee: 'ALL' };
+      state.filters = { search: '', status: 'ALL', category: 'ALL', priority: 'ALL', assignee: 'ALL', urgentOnly: false };
       dom.searchInput.value = '';
       dom.filterStatus.value = 'ALL';
       dom.filterCategory.value = 'ALL';
       dom.filterPriority.value = 'ALL';
       dom.filterAssignee.value = 'ALL';
+      document.querySelectorAll('#view-pulsedesk button[data-kpi-filter]').forEach(x => x.classList.remove('pf-inc-kpi-active'));
       renderAll();
     }
 
     dom.boardContainer.addEventListener('change', (e) => {
       const target = e.target;
+      const id = target.getAttribute && target.getAttribute('data-id');
+      if (target.matches('input[data-action="select-card"]')) {
+        if (!state.selectedCardIds) state.selectedCardIds = new Set();
+        if (target.checked) state.selectedCardIds.add(String(id));
+        else state.selectedCardIds.delete(String(id));
+        if (typeof pdUpdateBulkBar === 'function') pdUpdateBulkBar();
+        return;
+      }
+      const card = state.cards.find(c => c.id === id);
+      if (!card) return;
       if (target.matches('select[data-action="status"]')) {
-        const id = target.getAttribute('data-id');
         const newStatus = target.value;
-        const card = state.cards.find(c => c.id === id);
-        if (card && STATUSES.includes(newStatus)) {
-          card.status = newStatus;
-          saveCardsToStorage();
+        if (STATUSES.includes(newStatus)) {
+          if (newStatus === 'Resuelto' && typeof moveCardToResolvedToday === 'function') {
+            moveCardToResolvedToday(card.id, state.activeAgent);
+          } else {
+            card.status = newStatus;
+            if (newStatus !== 'Resuelto') card.resolvedToday = false;
+            saveCardsToStorage();
+          }
           renderAll();
           showToast(`Estado actualizado a "${newStatus}"`, 'info');
         }
+      } else if (target.matches('select[data-action="priority"]')) {
+        const newPrio = target.value;
+        if (PRIORITIES.includes(newPrio)) {
+          card.priority = newPrio;
+          saveCardsToStorage();
+          renderAll();
+          showToast(`Prioridad actualizada a "${newPrio}"`, 'info');
+        }
+      } else if (target.matches('select[data-action="assignee"]')) {
+        card.assignee = sanitizePlainText(target.value, 120) || 'Sin asignar';
+        saveCardsToStorage();
+        renderAll();
+        showToast(`Asignada a ${card.assignee}`, 'info');
       }
     });
 
@@ -6754,11 +6973,29 @@
       if (!btn) return;
       const action = btn.getAttribute('data-action');
       const id = btn.getAttribute('data-id');
+      if (action === 'create-empty') {
+        openCreateModal();
+        return;
+      }
       const card = state.cards.find(c => c.id === id);
       if (!card) return;
 
       if (action === 'thread') {
         openThreadModal(card.id);
+      } else if (action === 'open-wa-chat') {
+        const digits = String(card.waPhone || card.client || '').replace(/\D+/g, '');
+        if (typeof window.__pfOpenWaChatFromIncident === 'function') {
+          window.__pfOpenWaChatFromIncident(digits);
+        }
+      } else if (action === 'archive') {
+        if (typeof recordCardInIncidentHistory === 'function') {
+          recordCardInIncidentHistory(card, card.resolvedBy || card.assignee || state.activeAgent);
+        }
+        state.cards = state.cards.filter(c => c.id !== id);
+        if (state.selectedCardIds) state.selectedCardIds.delete(String(id));
+        saveCardsToStorage();
+        renderAll();
+        showToast(`"${card.title}" archivada en Historial.`, 'info');
       } else if (action === 'inspect-json') {
         state.activeJsonCardId = card.id;
         renderClientJsonSection();
@@ -7546,9 +7783,11 @@
     });
 
     dom.searchInput.addEventListener('input', (e) => { state.filters.search = sanitizePlainText(e.target.value, 160); renderBoard(); });
-    dom.filterStatus.addEventListener('change', (e) => { state.filters.status = e.target.value; renderBoard(); });
+    dom.filterStatus.addEventListener('change', (e) => {
+      state.filters.urgentOnly = false; state.filters.status = e.target.value; renderBoard(); });
     dom.filterCategory.addEventListener('change', (e) => { state.filters.category = e.target.value; renderBoard(); });
-    dom.filterPriority.addEventListener('change', (e) => { state.filters.priority = e.target.value; renderBoard(); });
+    dom.filterPriority.addEventListener('change', (e) => {
+      state.filters.urgentOnly = false; state.filters.priority = e.target.value; renderBoard(); });
     dom.filterAssignee.addEventListener('change', (e) => { state.filters.assignee = e.target.value; renderBoard(); });
 
     dom.activeAgentSelect.addEventListener('change', (e) => {
@@ -8819,6 +9058,33 @@
 
         mainEl.appendChild(resolvedTodaySec);
 
+        const todayListBind = document.getElementById('resolvedTodayCardsList');
+        if (todayListBind) {
+          todayListBind.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-today-action]');
+            if (!btn) return;
+            const act = btn.getAttribute('data-today-action');
+            const cid = btn.getAttribute('data-today-id');
+            const card = state.cards.find((x) => x.id === cid);
+            if (!card) return;
+            if (act === 'thread') {
+              openThreadModal(cid);
+            } else if (act === 'reopen') {
+              card.status = 'En Proceso';
+              card.resolvedToday = false;
+              saveCardsToStorage();
+              renderAll();
+              showToast(`"${card.title}" reabierta en En Proceso.`, 'info');
+            } else if (act === 'archive') {
+              recordCardInIncidentHistory(card, card.resolvedBy || card.assignee || state.activeAgent);
+              state.cards = state.cards.filter((x) => x.id !== cid);
+              saveCardsToStorage();
+              renderAll();
+              showToast(`"${card.title}" movida a Historial.`, 'info');
+            }
+          });
+        }
+
         const closeDayBtn = document.getElementById('closeEndOfDayNowBtn');
         if (closeDayBtn) {
           closeDayBtn.addEventListener('click', () => {
@@ -8860,8 +9126,11 @@
                 placeholder="Buscar en historial de incidencias..."
                 class="px-3 py-2 text-xs rounded-xl border border-slate-800 bg-obsidian-850 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-forest-600"
               />
-              <button id="exportHistoryJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 text-forest-300 border border-forest-800/70 transition">
-                Exportar historial .json
+              <button id="exportHistoryCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-file-csv"></i><span>CSV</span>
+              </button>
+              <button id="exportHistoryJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-file-code"></i><span>JSON</span>
               </button>
               <button id="clearHistoryBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-950/50 border border-rose-900/60 transition">
                 Vaciar historial
@@ -8876,6 +9145,15 @@
         const histSearch = document.getElementById('historySearchInput');
         if (histSearch) {
           histSearch.addEventListener('input', () => renderResolvedTodayAndHistorySections());
+        }
+
+        const expHistCsvBtn = document.getElementById('exportHistoryCsvBtn');
+        if (expHistCsvBtn) {
+          expHistCsvBtn.addEventListener('click', () => {
+            if (typeof window.__pfIncExportCsv === 'function') {
+              window.__pfIncExportCsv(DAILY_RESOLUTION_STATE.history, `historial-incidencias-${getLocalDayKey()}.csv`);
+            }
+          });
         }
 
         const expHistBtn = document.getElementById('exportHistoryJsonBtn');
@@ -8963,14 +9241,21 @@
           todayList.innerHTML = todayCards.map((c) => {
             const ag = typeof resolveAgencyForCard === 'function' ? resolveAgencyForCard(c) : { nombre: c.agencia_viajes || 'Acrux' };
             return `
-              <div class="rounded-xl bg-obsidian-850/90 border border-emerald-800/60 p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/70">RESUELTO HOY</span>
-                  <span class="text-[11px] font-mono text-forest-400 truncate">${escapeHtml(c.archivo_json || '')}</span>
+              <div class="rounded-xl bg-[#0d1110] border border-emerald-700/50 p-3.5 space-y-2.5 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-600/60"><i class="fa-solid fa-circle-check mr-1"></i>RESUELTO HOY</span>
+                    <span class="text-[10px] text-slate-400">${escapeHtml(c.resolvedAt ? new Date(c.resolvedAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }) : '')}</span>
+                  </div>
+                  <p class="text-xs font-extrabold text-white truncate">${escapeHtml(c.title)}</p>
+                  <p class="text-[11px] text-slate-300 truncate">${escapeHtml(c.client)} · <strong class="text-emerald-300">${escapeHtml(ag.nombre)}</strong></p>
+                  <p class="text-[10px] text-slate-400 truncate"><i class="fa-solid fa-headset mr-1"></i>${escapeHtml(c.resolvedBy || c.assignee || state.activeAgent)}</p>
                 </div>
-                <p class="text-sm font-bold text-white truncate">${escapeHtml(c.title)}</p>
-                <p class="text-xs text-slate-300 truncate">${escapeHtml(c.client)} · <strong class="text-forest-300">${escapeHtml(ag.nombre)}</strong></p>
-                <p class="text-[11px] text-slate-400 truncate">Atendido por: ${escapeHtml(c.resolvedBy || c.assignee || state.activeAgent)}</p>
+                <div class="flex items-center gap-1.5 pt-2 border-t border-slate-800/80">
+                  <button type="button" data-today-action="thread" data-today-id="${escapeHtml(c.id)}" class="flex-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 transition"><i class="fa-regular fa-comments mr-1"></i>Hilo</button>
+                  <button type="button" data-today-action="reopen" data-today-id="${escapeHtml(c.id)}" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#070908] hover:bg-amber-950/60 text-amber-300 border border-slate-800 transition">Reabrir</button>
+                  <button type="button" data-today-action="archive" data-today-id="${escapeHtml(c.id)}" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#070908] hover:bg-sky-950/60 text-sky-300 border border-slate-800 transition" title="Mover al Historial ahora"><i class="fa-solid fa-box-archive"></i></button>
+                </div>
               </div>
             `;
           }).join('');
@@ -20738,14 +21023,49 @@
       const bar = document.createElement('div');
       bar.id = 'pdBulkBar';
       bar.className = 'hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-forest-950/60 border border-forest-800/70 text-xs text-forest-200';
+      const bulkAgentOpts = ['Sin asignar', ...SUPPORT_AGENTS].map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
       bar.innerHTML = `
-        <span class="font-semibold">Incidencias seleccionadas: <strong id="pdBulkCount" class="text-white">0</strong></span>
-        <div class="flex items-center gap-2">
-          <button id="pdBulkOpenBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-600 hover:bg-forest-500 text-white transition">Abrir todas</button>
-          <button id="pdBulkClearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-800 transition">Quitar selección</button>
+        <span class="font-bold text-emerald-200"><i class="fa-solid fa-check-double mr-1.5 text-emerald-400"></i>Seleccionadas: <strong id="pdBulkCount" class="text-white">0</strong></span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="pdBulkInProgressBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950/80 hover:bg-amber-900/80 text-amber-200 border border-amber-700/60 transition"><i class="fa-solid fa-bars-progress mr-1"></i>En Proceso</button>
+          <button id="pdBulkResolveBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-700 hover:bg-emerald-600 text-white transition"><i class="fa-solid fa-circle-check mr-1"></i>Resolver</button>
+          <div class="inline-flex items-center gap-1">
+            <select id="pdBulkAssignSelect" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] border border-slate-700 text-slate-200">${bulkAgentOpts}</select>
+            <button id="pdBulkAssignBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600/50 transition">Asignar</button>
+          </div>
+          <button id="pdBulkCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-700 transition"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
+          <button id="pdBulkOpenBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">Abrir hilos</button>
+          <button id="pdBulkClearBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 transition">Limpiar</button>
         </div>
       `;
       board.parentElement.insertBefore(bar, board);
+      const applyBulk = (patch, label) => {
+        const sel = pdGetSelectedCards();
+        if (!sel.length) return;
+        sel.forEach(c => {
+          if (patch.status === 'Resuelto' && typeof moveCardToResolvedToday === 'function') {
+            moveCardToResolvedToday(c.id, state.activeAgent);
+          } else {
+            Object.assign(c, patch);
+            if (patch.status && patch.status !== 'Resuelto') c.resolvedToday = false;
+          }
+        });
+        saveCardsToStorage();
+        state.selectedCardIds.clear();
+        renderAll();
+        showToast(`${sel.length} incidencia(s): ${label}`, 'success');
+      };
+      document.getElementById('pdBulkInProgressBtn').addEventListener('click', () => applyBulk({ status: 'En Proceso' }, 'pasaron a En Proceso'));
+      document.getElementById('pdBulkResolveBtn').addEventListener('click', () => applyBulk({ status: 'Resuelto' }, 'marcadas como Resueltas'));
+      document.getElementById('pdBulkAssignBtn').addEventListener('click', () => {
+        const ag = document.getElementById('pdBulkAssignSelect').value;
+        applyBulk({ assignee: ag }, `asignadas a ${ag}`);
+      });
+      document.getElementById('pdBulkCsvBtn').addEventListener('click', () => {
+        if (typeof window.__pfIncExportCsv === 'function') {
+          window.__pfIncExportCsv(pdGetSelectedCards(), `incidencias-seleccion-${new Date().toISOString().slice(0, 10)}.csv`);
+        }
+      });
       document.getElementById('pdBulkOpenBtn').addEventListener('click', () => pdOpenAllSelectedThreads());
       document.getElementById('pdBulkClearBtn').addEventListener('click', () => {
         state.selectedCardIds.clear();
@@ -20763,9 +21083,9 @@
       wrap.innerHTML = `
         <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer select-none">
           <input id="pdSelectAllCheckbox" type="checkbox" class="pd-master-checkbox" />
-          <span>Seleccionar todas las incidencias y abrirlas</span>
+          <span>Seleccionar todas las incidencias visibles</span>
         </label>
-        <span class="text-[11px] text-slate-400">Marca la casilla para entrar a todas las tarjetas de incidencias visibles.</span>
+        <span class="text-[11px] text-slate-400">Marca tarjetas para cambiar estado, reasignar, exportar CSV o abrir hilos en bloque.</span>
       `;
       board.parentElement.insertBefore(wrap, board);
       const master = document.getElementById('pdSelectAllCheckbox');
@@ -20774,7 +21094,6 @@
         if (master.checked) {
           visible.forEach(c => state.selectedCardIds.add(String(c.id)));
           pdUpdateBulkBar();
-          if (visible.length > 0) pdOpenAllSelectedThreads();
         } else {
           state.selectedCardIds.clear();
           pdUpdateBulkBar();
@@ -20905,12 +21224,407 @@
       } catch (e) {}
     }
 
+    // API segura de solo-incidencias para sub-pestañas, Tabla, KPIs y gráficos Chart.js
+    window.__pfIncidentsApi = {
+      getCards: () => (state.cards || []).slice(),
+      getFilteredCards: () => (typeof getFilteredCards === 'function' ? getFilteredCards() : (state.cards || [])),
+      getHistory: () => (typeof DAILY_RESOLUTION_STATE !== 'undefined' && Array.isArray(DAILY_RESOLUTION_STATE.history)) ? DAILY_RESOLUTION_STATE.history.slice() : [],
+      setViewMode: (m) => {
+        if (!['kanban', 'grid', 'table'].includes(m)) return;
+        state.viewMode = m;
+        try { localStorage.setItem(STORAGE_KEYS.VIEW_MODE, m); } catch (e) {}
+        renderBoard();
+      },
+      applyKpiFilter: (kind) => {
+        state.filters = { search: '', status: 'ALL', category: 'ALL', priority: 'ALL', assignee: 'ALL', urgentOnly: false };
+        if (dom.searchInput) dom.searchInput.value = '';
+        if (dom.filterStatus) dom.filterStatus.value = 'ALL';
+        if (dom.filterCategory) dom.filterCategory.value = 'ALL';
+        if (dom.filterPriority) dom.filterPriority.value = 'ALL';
+        if (dom.filterAssignee) dom.filterAssignee.value = 'ALL';
+        if (kind === 'Pendiente' || kind === 'En Proceso' || kind === 'Resuelto') {
+          state.filters.status = kind;
+          if (dom.filterStatus) dom.filterStatus.value = kind;
+        } else if (kind === 'URGENT') {
+          state.filters.urgentOnly = true;
+        }
+        renderAll();
+      },
+      getUrgentMatches: () => (state.cards || []).filter(c => c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')),
+      openThread: (id) => { if (typeof openThreadModal === 'function') openThreadModal(id); }
+    };
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', pdBoot);
     } else {
       pdBoot();
     }
 
+    })();
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO UI UNIFICADO DE INCIDENCIAS (Sub-pestañas, Gráficos, Atajos)   -->
+    <!-- ===================================================================== -->
+    <script>
+    (function () {
+      'use strict';
+      if (window.__pfIncidentsV9UI) return;
+      window.__pfIncidentsV9UI = true;
+
+      let incCatChart = null;
+      let incPrioChart = null;
+      let currentIncTab = 'board';
+
+      // Exportador CSV seguro y reutilizable (Incidencias, Selección e Historial)
+      window.__pfIncExportCsv = function (list, filename) {
+        try {
+          const arr = Array.isArray(list) ? list : [];
+          const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const rows = [['ID', 'Titulo', 'Cliente', 'TelefonoWA', 'Categoria', 'Prioridad', 'Estado', 'Responsable', 'Fecha', 'Resumen']];
+          arr.forEach((c) => rows.push([c.id, c.title, c.client, c.waPhone, c.category, c.priority, c.status, c.assignee, c.createdAt, c.summary].map(esc)));
+          const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename || `incidencias_${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (typeof showToast === 'function') showToast(`CSV exportado (${arr.length} registros)`, 'success');
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('No se pudo exportar CSV', 'error');
+        }
+      };
+
+      // Redirigir salto "Ver chat WA" desde tarjetas/hilo a Bandeja Omnicanal sin tocar la lógica WA
+      window.__pfOpenWaChatFromIncident = function (rawDigits) {
+        const digits = String(rawDigits || '').replace(/\D+/g, '');
+        if (typeof pfClearInboxFilters === 'function') pfClearInboxFilters();
+        if (typeof switchView === 'function') switchView('inbox');
+        if (digits && typeof pfMatchWhatsAppChat === 'function' && typeof selectChat === 'function') {
+          const match = pfMatchWhatsAppChat(digits);
+          if (match) { selectChat(match.id); return; }
+        }
+        if (digits) {
+          const search = document.getElementById('chat-search');
+          if (search) {
+            search.value = digits.slice(-8);
+            if (typeof renderChatList === 'function') renderChatList();
+          }
+          if (typeof showToast === 'function') showToast(`Buscando número ${digits} en Bandeja Omnicanal`, 'info');
+        }
+      };
+
+      // Redirigir "Conectar WhatsApp" dentro de Incidencias al modal real v8 (sin usar waConnectModal legado)
+      window.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest && e.target.closest('#openWaConnectBtn, #quickOpenConnectBtn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (typeof window.openWaBridgeModal === 'function') {
+          window.openWaBridgeModal(false, 'conn');
+        }
+      }, true);
+
+      function renderStatsCharts() {
+        const sec = document.getElementById('pf-inc-stats-section');
+        if (!sec || sec.classList.contains('pf-inc-tab-hidden')) return;
+        if (typeof Chart === 'undefined' || !window.__pfIncidentsApi) return;
+
+        const cards = window.__pfIncidentsApi.getCards();
+        const history = window.__pfIncidentsApi.getHistory();
+        const allItems = [...cards];
+
+        // 1) Categorías
+        const cats = ['Facturación', 'Soporte Técnico', 'Envío/Entrega', 'Cuenta/Acceso', 'General'];
+        const catCounts = cats.map(cat => allItems.filter(c => (c.category || 'General') === cat).length);
+
+        const c1 = document.getElementById('pf-inc-chart-cat');
+        if (c1) {
+          if (incCatChart) incCatChart.destroy();
+          incCatChart = new Chart(c1, {
+            type: 'bar',
+            data: {
+              labels: cats,
+              datasets: [{
+                label: 'Incidencias activas',
+                data: catCounts,
+                backgroundColor: ['#10b981', '#38bdf8', '#14b8a6', '#818cf8', '#64748b'],
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
+              }
+            }
+          });
+        }
+
+        // 2) Prioridades
+        const prios = ['Crítica', 'Alta', 'Media', 'Baja'];
+        const prioCounts = prios.map(p => allItems.filter(c => (c.priority || 'Media') === p).length);
+        const c2 = document.getElementById('pf-inc-chart-prio');
+        if (c2) {
+          if (incPrioChart) incPrioChart.destroy();
+          incPrioChart = new Chart(c2, {
+            type: 'doughnut',
+            data: {
+              labels: prios,
+              datasets: [{
+                data: prioCounts,
+                backgroundColor: ['#f43f5e', '#10b981', '#f59e0b', '#64748b'],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } }
+            }
+          });
+        }
+
+        // 3) Resumen por agente
+        const tbody = document.getElementById('pf-inc-agents-tbody');
+        if (tbody) {
+          const map = {};
+          allItems.forEach(c => {
+            const ag = c.assignee || 'Sin asignar';
+            if (!map[ag]) map[ag] = { total: 0, pend: 0, prog: 0, res: 0, urgent: 0 };
+            map[ag].total += 1;
+            if (c.status === 'Pendiente') map[ag].pend += 1;
+            else if (c.status === 'En Proceso') map[ag].prog += 1;
+            else if (c.status === 'Resuelto') map[ag].res += 1;
+            if (c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')) map[ag].urgent += 1;
+          });
+          const rows = Object.entries(map).sort((a, b) => b[1].total - a[1].total);
+          tbody.innerHTML = rows.length
+            ? rows.map(([ag, d]) => {
+                const pct = d.total ? Math.round((d.res / d.total) * 100) : 0;
+                return `<tr class="border-b border-slate-800/80 last:border-b-0 hover:bg-[#0d1110]">
+                  <td class="p-3 font-bold text-white">${ag.replace(/</g, '&lt;')}</td>
+                  <td class="p-3 font-mono text-slate-200">${d.total}</td>
+                  <td class="p-3 font-mono text-sky-300">${d.pend}</td>
+                  <td class="p-3 font-mono text-amber-300">${d.prog}</td>
+                  <td class="p-3 font-mono text-emerald-300">${d.res}</td>
+                  <td class="p-3 font-mono ${d.urgent > 0 ? 'text-rose-300 font-bold' : 'text-slate-500'}">${d.urgent}</td>
+                  <td class="p-3 text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 font-bold text-[10px]">${pct}%</span></td>
+                </tr>`;
+              }).join('')
+            : `<tr><td colspan="7" class="p-6 text-center text-slate-500">Sin incidencias activas para analizar.</td></tr>`;
+        }
+
+        const totalArch = document.getElementById('pf-inc-stats-archived');
+        const resRate = document.getElementById('pf-inc-stats-rate');
+        if (totalArch) totalArch.textContent = String(history.length);
+        if (resRate) {
+          const totalAll = cards.length + history.length;
+          const resolvedAll = cards.filter(c => c.status === 'Resuelto').length + history.length;
+          resRate.textContent = totalAll ? `${Math.round((resolvedAll / totalAll) * 100)}%` : '0%';
+        }
+      }
+
+      window.__pfIncRefreshCharts = renderStatsCharts;
+
+      function installStatsSection() {
+        const mainEl = document.getElementById('pulsedeskMain');
+        if (!mainEl || document.getElementById('pf-inc-stats-section')) return;
+        const sec = document.createElement('section');
+        sec.id = 'pf-inc-stats-section';
+        sec.className = 'pf-inc-tab-hidden space-y-5';
+        sec.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 bg-[#070908] p-5 rounded-2xl border border-slate-800 shadow-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-chart-column text-emerald-400 mr-2"></i>Incidencias activas por Categoría</h3>
+                <span class="text-[11px] text-slate-400">Tasa global resuelta: <strong id="pf-inc-stats-rate" class="text-emerald-300">0%</strong></span>
+              </div>
+              <div class="h-60 relative"><canvas id="pf-inc-chart-cat"></canvas></div>
+            </div>
+            <div class="bg-[#070908] p-5 rounded-2xl border border-slate-800 shadow-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-chart-pie text-amber-400 mr-2"></i>Por Prioridad</h3>
+                <span class="text-[11px] text-slate-400">Archivadas: <strong id="pf-inc-stats-archived" class="text-sky-300">0</strong></span>
+              </div>
+              <div class="h-60 relative"><canvas id="pf-inc-chart-prio"></canvas></div>
+            </div>
+          </div>
+          <div class="bg-[#070908] rounded-2xl border border-slate-800 shadow-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+              <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-users text-emerald-400 mr-2"></i>Carga operativa por Agente</h3>
+              <span class="text-[11px] text-slate-400">Tickets activos en tablero</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                  <tr>
+                    <th class="p-3">Agente</th>
+                    <th class="p-3">Total</th>
+                    <th class="p-3">Pendientes</th>
+                    <th class="p-3">En Proceso</th>
+                    <th class="p-3">Resueltas</th>
+                    <th class="p-3">Urgentes</th>
+                    <th class="p-3 text-right">Resolución</th>
+                  </tr>
+                </thead>
+                <tbody id="pf-inc-agents-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        mainEl.appendChild(sec);
+      }
+
+      function installSubTabsAndKpis() {
+        const mainEl = document.getElementById('pulsedeskMain');
+        const kpiSec = document.querySelector('#view-pulsedesk section[aria-label="Resumen de incidencias"]');
+        if (!mainEl || !kpiSec || document.getElementById('pf-inc-subtabs')) return;
+
+        installStatsSection();
+
+        const bar = document.createElement('div');
+        bar.id = 'pf-inc-subtabs';
+        bar.className = 'flex flex-wrap items-center justify-between gap-2 bg-[#070908] border border-slate-800 rounded-2xl p-2';
+        bar.innerHTML = `
+          <div class="flex items-center gap-1 overflow-x-auto">
+            <button type="button" data-inc-tab="board" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shrink-0 transition"><i class="fa-solid fa-table-columns mr-1.5"></i>Tablero activo</button>
+            <button type="button" data-inc-tab="analyzer" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-emerald-400"></i>Analizador IA</button>
+            <button type="button" data-inc-tab="today" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition inline-flex items-center gap-1.5"><i class="fa-solid fa-calendar-check text-emerald-400"></i><span>Resueltas hoy</span><span id="pf-inc-tab-today-badge" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-600/80 text-white text-[10px] font-bold">0</span></button>
+            <button type="button" data-inc-tab="history" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition inline-flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i><span>Historial</span><span id="pf-inc-tab-hist-badge" class="hidden px-1.5 py-0.2 rounded-full bg-sky-700/80 text-white text-[10px] font-bold">0</span></button>
+            <button type="button" data-inc-tab="stats" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition"><i class="fa-solid fa-chart-pie mr-1.5 text-amber-400"></i>Estadísticas</button>
+          </div>
+          <button type="button" id="pf-inc-go-inbox" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 shrink-0 transition">
+            <i class="fa-brands fa-whatsapp mr-1 text-whatsapp"></i>Ir a Bandeja Omnicanal
+          </button>`;
+        kpiSec.insertAdjacentElement('afterend', bar);
+
+        const activate = (tab) => {
+          currentIncTab = tab;
+          const groups = {
+            board: [
+              document.querySelector('#view-pulsedesk section[aria-label="Filtros y controles del tablero"]'),
+              document.getElementById('pdSelectAllWrap'),
+              document.getElementById('pdBulkBar'),
+              document.getElementById('boardContainer')
+            ],
+            analyzer: [document.querySelector('#view-pulsedesk section[aria-label="Simulador y analizador de WhatsApp"]')],
+            today: [document.getElementById('resolvedTodaySection')],
+            history: [document.getElementById('incidentHistorySection')],
+            stats: [document.getElementById('pf-inc-stats-section')]
+          };
+          Object.entries(groups).forEach(([key, els]) => {
+            els.forEach((el) => {
+              if (el) el.classList.toggle('pf-inc-tab-hidden', key !== tab);
+            });
+          });
+          bar.querySelectorAll('button[data-inc-tab]').forEach((b) => {
+            const active = b.getAttribute('data-inc-tab') === tab;
+            b.className = active
+              ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shrink-0 transition inline-flex items-center gap-1.5'
+              : 'px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition inline-flex items-center gap-1.5';
+          });
+          if (tab === 'stats') setTimeout(renderStatsCharts, 40);
+        };
+
+        bar.addEventListener('click', (ev) => {
+          const t = ev.target.closest('button[data-inc-tab]');
+          if (t) activate(t.getAttribute('data-inc-tab'));
+        });
+        document.getElementById('pf-inc-go-inbox')?.addEventListener('click', () => {
+          if (typeof switchView === 'function') switchView('inbox');
+        });
+
+        // KPI click-to-filter
+        kpiSec.querySelectorAll('button[data-kpi-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const kind = btn.getAttribute('data-kpi-filter');
+            kpiSec.querySelectorAll('button[data-kpi-filter]').forEach(x => x.classList.remove('pf-inc-kpi-active'));
+            btn.classList.add('pf-inc-kpi-active');
+            activate('board');
+            if (window.__pfIncidentsApi) window.__pfIncidentsApi.applyKpiFilter(kind);
+          });
+        });
+
+        // Table toggle & CSV button bindings
+        document.getElementById('pf-inc-view-table-btn')?.addEventListener('click', () => {
+          if (window.__pfIncidentsApi) window.__pfIncidentsApi.setViewMode('table');
+        });
+        document.getElementById('pf-inc-export-csv')?.addEventListener('click', () => {
+          if (window.__pfIncidentsApi) {
+            const cards = window.__pfIncidentsApi.getFilteredCards();
+            window.__pfIncExportCsv(cards, `incidencias_${new Date().toISOString().slice(0, 10)}.csv`);
+          }
+        });
+
+        // Hook pdRefreshView so switching back into Incidencias keeps sub-tabs & charts fresh
+        const origRefresh = window.pdRefreshView;
+        window.pdRefreshView = function () {
+          if (typeof origRefresh === 'function') origRefresh();
+          activate(currentIncTab);
+        };
+
+        activate('board');
+        setTimeout(() => activate(currentIncTab), 250);
+      }
+
+      function installThreadModalEnhancements() {
+        const closeBtn = document.getElementById('closeThreadModalBtn');
+        if (closeBtn && closeBtn.parentElement && !document.getElementById('pf-thread-open-wa-btn')) {
+          const btn = document.createElement('button');
+          btn.id = 'pf-thread-open-wa-btn';
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 mr-1.5 transition shrink-0';
+          btn.innerHTML = '<i class="fa-brands fa-whatsapp mr-1 text-whatsapp"></i>Ver chat WA';
+          btn.addEventListener('click', () => {
+            const raw = (document.getElementById('threadPhoneLabel')?.textContent || '').replace(/\D+/g, '');
+            closeBtn.click();
+            window.__pfOpenWaChatFromIncident(raw);
+          });
+          closeBtn.parentElement.insertBefore(btn, closeBtn);
+        }
+
+        const replyInput = document.getElementById('threadReplyInput');
+        if (replyInput && replyInput.parentElement && replyInput.parentElement.parentElement && !document.getElementById('pf-thread-quick-replies')) {
+          const chips = document.createElement('div');
+          chips.id = 'pf-thread-quick-replies';
+          chips.className = 'flex items-center gap-1.5 flex-wrap text-[10px]';
+          const templates = [
+            { label: 'Recepción', text: 'Hola, recibimos tu solicitud y ya estamos revisando tu caso.' },
+            { label: 'En revisión', text: 'Nuestro equipo técnico está verificando el detalle; te actualizamos en breve.' },
+            { label: 'Pedir datos', text: '¿Podrías enviarnos una captura o más detalles para agilizar la solución?' },
+            { label: 'Resuelto', text: 'Tu incidencia ya quedó resuelta. Por favor confírmanos si todo funciona bien.' }
+          ];
+          chips.innerHTML = `<span class="text-slate-500 font-semibold">Respuestas rápidas:</span>` +
+            templates.map(t => `<button type="button" data-tpl="${t.text.replace(/"/g, '&quot;')}" class="px-2 py-0.5 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 transition">${t.label}</button>`).join('');
+          chips.addEventListener('click', (ev) => {
+            const b = ev.target.closest('button[data-tpl]');
+            if (!b) return;
+            replyInput.value = b.getAttribute('data-tpl') || '';
+            replyInput.focus();
+          });
+          replyInput.parentElement.parentElement.insertBefore(chips, replyInput.parentElement);
+        }
+      }
+
+      function bootIncidentsUI() {
+        installSubTabsAndKpis();
+        installThreadModalEnhancements();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(bootIncidentsUI, 120));
+      } else {
+        setTimeout(bootIncidentsUI, 120);
+      }
     })();
     </script>
 </body>
