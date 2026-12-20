@@ -1,0 +1,25 @@
+{
+  "name": "PulseFlow Enterprise — Plataforma Omnicanal, Incidencias & IA",
+  "short_name": "PulseFlow",
+  "description": "CRM omnicanal en tiempo real con WhatsApp API, Centro de Incidencias, Centro JSON y ventana flotante de notificaciones.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#047857",
+  "background_color": "#000000",
+  "icons": [
+    {
+      "src": "./pf-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pf-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
