@@ -457,6 +457,18 @@
             0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
             50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
         }
+        /* ===== VENTANA FLOTANTE SIEMPRE ENCIMA (v14) ===== */
+        #pf-hdr-pip-btn.pf-pip-active {
+            background: rgba(6, 78, 59, 0.85) !important;
+            border-color: rgba(52, 211, 153, 0.75) !important;
+            color: #d1fae5 !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 0 16px -4px rgba(16, 185, 129, 0.55);
+        }
+        #modal-notif-settings input[type="range"] {
+            accent-color: #10b981;
+            background: transparent !important;
+            border: 0 !important;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -743,6 +755,10 @@
                     <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
                     <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
                 </div>
+                <button type="button" id="pf-hdr-pip-btn" onclick="pfToggleFloatingWindow()" title="Abrir mini-ventana flotante PulseFlow siempre encima de YouTube, Excel o cualquier programa" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/80 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400/60 text-[11px] font-bold transition shrink-0">
+                    <i id="pf-hdr-pip-icon" class="fa-solid fa-window-restore text-emerald-400 text-[11px]"></i>
+                    <span id="pf-hdr-pip-label" class="whitespace-nowrap">Flotante</span>
+                </button>
                 <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
                     <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Activar alertas PC</span>
@@ -783,9 +799,10 @@
                                 <p class="text-[11px]">Aún no han llegado mensajes de clientes en esta sesión.</p>
                             </div>
                         </div>
-                        <div class="px-3.5 py-2 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 text-[10px]">
-                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar leído</button>
-                            <button type="button" onclick="pfScheduleOutsideTabTest(5)" class="text-sky-300 hover:text-white font-bold" title="Cambia a YouTube u otra pestaña después de pulsar"><i class="fa-solid fa-clock mr-1"></i>Probar en 5s</button>
+                        <div class="px-3.5 py-2 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-1.5 text-[10px]">
+                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Leído</button>
+                            <button type="button" onclick="pfToggleFloatingWindow()" class="text-emerald-300 hover:text-white font-bold" title="Abre una ventana siempre encima de YouTube o cualquier programa"><i class="fa-solid fa-window-restore mr-1"></i>Flotante</button>
+                            <button type="button" onclick="pfScheduleOutsideTabTest(5)" class="text-sky-300 hover:text-white font-bold" title="Cambia a YouTube u otra pestaña después de pulsar"><i class="fa-solid fa-clock mr-1"></i>5s</button>
                             <button type="button" onclick="openNotifSettingsModal()" class="text-slate-300 hover:text-white font-semibold"><i class="fa-solid fa-gear mr-1"></i>Ajustes</button>
                         </div>
                     </div>
@@ -2765,6 +2782,20 @@
             </div>
 
             <div class="p-5 space-y-4">
+                <!-- Ventana Flotante Siempre Encima (YouTube, Excel, cualquier app) -->
+                <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-950/65 to-[#0d1110] border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span id="pf-ns-pip-dot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                            <span class="font-extrabold text-emerald-200">Ventana Flotante (encima de TODO)</span>
+                        </div>
+                        <p id="pf-ns-pip-desc" class="text-[10px] text-slate-300 mt-0.5 leading-snug">Muestra esta tarjeta PulseFlow y reproduce el sonido profesional sobre YouTube, Word, Excel o cualquier sitio.</p>
+                    </div>
+                    <button type="button" id="pf-ns-pip-btn" onclick="pfToggleFloatingWindow()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-window-restore"></i><span>Abrir flotante</span>
+                    </button>
+                </div>
+
                 <!-- Estado de permiso del sistema / navegador -->
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                     <div class="min-w-0">
@@ -2833,6 +2864,7 @@
                             <select id="pf-ns-sound" class="flex-1 rounded-xl px-3 py-2 text-xs font-semibold">
                                 <option value="signature">PulseFlow Signature</option>
                                 <option value="whatsapp">WhatsApp Pro</option>
+                                <option value="crystal">Crystal Desk</option>
                                 <option value="soft">Ejecutivo Soft</option>
                                 <option value="mute">Silencio</option>
                             </select>
@@ -2850,6 +2882,10 @@
                             <option value="0">Fija hasta cerrar</option>
                         </select>
                     </div>
+                </div>
+                <div class="pt-0.5 flex items-center gap-3">
+                    <label for="pf-ns-volume" class="text-[11px] font-semibold text-slate-300 shrink-0"><i class="fa-solid fa-sliders mr-1 text-emerald-400"></i>Volumen: <strong id="pf-ns-volume-val" class="text-emerald-300 font-mono">85%</strong></label>
+                    <input id="pf-ns-volume" type="range" min="20" max="100" step="5" value="85" oninput="document.getElementById('pf-ns-volume-val').textContent=this.value+'%'" class="flex-1 cursor-pointer">
                 </div>
             </div>
 
@@ -3540,7 +3576,7 @@
             seenIds: new Set()
         };
 
-        const PF_NOTIF_PREFS_KEY = 'pulseflow_wa_notif_prefs_v2';
+        const PF_NOTIF_PREFS_KEY = 'pulseflow_wa_notif_prefs_v3';
         let pfNotifPrefs = {
             inApp: true,
             desktop: true,
@@ -3549,6 +3585,7 @@
             notifyEvenInActiveChat: true,
             requireInteraction: true,
             soundStyle: 'signature',
+            volume: 0.85,
             durationMs: 11000
         };
         const pfNotifState = {
@@ -3558,6 +3595,11 @@
             notifiedMsgIds: new Set(),
             iconCache: {},
             sharedAudioCtx: null,
+            wavUrlCache: {},
+            mainAudioEl: null,
+            audioUnlocked: false,
+            swRegistration: null,
+            bc: null,
             titleBlinkTimer: null,
             titleBlinkFlip: false,
             lastBlinkSender: '',
@@ -3565,6 +3607,14 @@
             bgTestTimer: null,
             bgTestCountdown: 0,
             workerTimer: null
+        };
+        const pfFloatState = {
+            win: null,
+            mode: '',       // 'pip' | 'popup' | ''
+            isMini: false,
+            cards: [],      // active message cards shown in floating window
+            replyOpenId: null,
+            audioEl: null
         };
 
         function pfLoadNotifPrefs() {
@@ -3586,6 +3636,7 @@
             pfRenderSoundIcon();
             pfUpdateNotifBellUI();
             pfUpdateNotifPermStatusUI();
+            if (typeof pfSyncFloatingHeaderControls === 'function') pfSyncFloatingHeaderControls();
         }
 
         function pfSaveNotifPrefs() {
@@ -3610,9 +3661,16 @@
                 : 'w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-500 border border-slate-800 flex items-center justify-center text-[11px] transition';
             const sub = document.getElementById('pf-notif-center-sub');
             if (sub) {
-                const styleLabel = { signature: 'PulseFlow Signature', whatsapp: 'WhatsApp Pro', soft: 'Ejecutivo Soft', mute: 'Silencio' }[pfNotifPrefs.soundStyle] || 'Activo';
+                const styleLabel = {
+                    signature: 'PulseFlow Signature',
+                    whatsapp: 'WhatsApp Pro',
+                    crystal: 'Crystal Desk',
+                    soft: 'Ejecutivo Soft',
+                    mute: 'Silencio'
+                }[pfNotifPrefs.soundStyle] || 'Activo';
                 sub.textContent = waBridgeRuntime.soundEnabled ? `Sonido: ${styleLabel}` : 'Sonido silenciado';
             }
+            if (typeof pfSyncFloatingHeaderControls === 'function') pfSyncFloatingHeaderControls();
         }
 
         function toggleWaSound() {
@@ -3624,12 +3682,150 @@
                 if (pfNotifPrefs.soundStyle === 'mute') pfNotifPrefs.soundStyle = 'signature';
             }
             pfSaveNotifPrefs();
-            showToast(waBridgeRuntime.soundEnabled ? 'Sonido de notificaciones activado' : 'Notificaciones silenciadas', 'info');
+            showToast(waBridgeRuntime.soundEnabled ? 'Sonido profesional activado' : 'Notificaciones silenciadas', 'info');
             if (waBridgeRuntime.soundEnabled) pfPlayIncomingChime(pfNotifPrefs.soundStyle);
+        }
+
+        // Generador puro JS de audio estéreo PCM WAV 44.1 kHz / 16-bit (funciona en segundo plano y dentro de Ventana Flotante)
+        function pfBuildWavUrlFromNotes(style) {
+            if (pfNotifState.wavUrlCache[style]) return pfNotifState.wavUrlCache[style];
+            try {
+                const sr = 44100;
+                const recipes = {
+                    signature: {
+                        dur: 1.32,
+                        echoDelay1: 0.165, echoGain1: 0.24,
+                        echoDelay2: 0.34,  echoGain2: 0.11,
+                        notes: [
+                            { f: 659.25, t: 0.00,  d: 0.56, a: 0.36, pan: -0.25, h2: 0.22, h3: 0.08 }, // E5
+                            { f: 987.77, t: 0.075, d: 0.62, a: 0.34, pan:  0.18, h2: 0.20, h3: 0.06 }, // B5
+                            { f: 1479.98,t: 0.15,  d: 0.72, a: 0.24, pan:  0.38, h2: 0.16, h3: 0.04 }  // F#6
+                        ]
+                    },
+                    whatsapp: {
+                        dur: 0.92,
+                        echoDelay1: 0.14, echoGain1: 0.20,
+                        echoDelay2: 0.29, echoGain2: 0.08,
+                        notes: [
+                            { f: 987.77,  t: 0.00, d: 0.28, a: 0.42, pan: -0.18, h2: 0.18, h3: 0.05 }, // B5
+                            { f: 1318.51, t: 0.085,d: 0.44, a: 0.40, pan:  0.22, h2: 0.15, h3: 0.04 }  // E6
+                        ]
+                    },
+                    crystal: {
+                        dur: 1.24,
+                        echoDelay1: 0.19, echoGain1: 0.26,
+                        echoDelay2: 0.38, echoGain2: 0.12,
+                        notes: [
+                            { f: 880.00,  t: 0.00, d: 0.55, a: 0.32, pan: -0.22, h2: 0.12, h3: 0.10 }, // A5
+                            { f: 1318.51, t: 0.11, d: 0.62, a: 0.28, pan:  0.25, h2: 0.10, h3: 0.08 }, // E6
+                            { f: 1760.00, t: 0.22, d: 0.65, a: 0.16, pan:  0.00, h2: 0.08, h3: 0.00 }  // A6
+                        ]
+                    },
+                    soft: {
+                        dur: 0.78,
+                        echoDelay1: 0.18, echoGain1: 0.18,
+                        echoDelay2: 0.36, echoGain2: 0.07,
+                        notes: [
+                            { f: 783.99, t: 0.00, d: 0.46, a: 0.34, pan: 0.0, h2: 0.14, h3: 0.02 } // G5
+                        ]
+                    },
+                    silent: {
+                        dur: 0.06, echoDelay1: 0, echoGain1: 0, echoDelay2: 0, echoGain2: 0, notes: []
+                    }
+                };
+                const rec = recipes[style] || recipes.signature;
+                const totalSamples = Math.max(1, Math.floor(sr * rec.dur));
+                const L = new Float32Array(totalSamples);
+                const R = new Float32Array(totalSamples);
+
+                rec.notes.forEach(nt => {
+                    const start = Math.floor(nt.t * sr);
+                    const len = Math.floor(nt.d * sr);
+                    const att = Math.max(1, Math.floor(0.0055 * sr));
+                    const gL = Math.cos((nt.pan + 1) * Math.PI * 0.25);
+                    const gR = Math.sin((nt.pan + 1) * Math.PI * 0.25);
+                    for (let i = 0; i < len && (start + i) < totalSamples; i++) {
+                        const sec = i / sr;
+                        const env = (i < att ? (i / att) : 1) * Math.exp(-sec / (nt.d * 0.27));
+                        const ph = 2 * Math.PI * nt.f * sec;
+                        const sig = (Math.sin(ph) + nt.h2 * Math.sin(ph * 2) * Math.exp(-sec * 7) + nt.h3 * Math.sin(ph * 3) * Math.exp(-sec * 12)) * env * nt.a;
+                        L[start + i] += sig * gL;
+                        R[start + i] += sig * gR;
+                    }
+                });
+
+                // Doble eco estéreo cálido (ping-pong sutil)
+                if (rec.echoGain1 > 0) {
+                    const d1 = Math.floor(rec.echoDelay1 * sr);
+                    for (let i = d1; i < totalSamples; i++) {
+                        L[i] += R[i - d1] * rec.echoGain1;
+                        R[i] += L[i - d1] * rec.echoGain1 * 0.92;
+                    }
+                }
+                if (rec.echoGain2 > 0) {
+                    const d2 = Math.floor(rec.echoDelay2 * sr);
+                    for (let i = d2; i < totalSamples; i++) {
+                        L[i] += L[i - d2] * rec.echoGain2;
+                        R[i] += R[i - d2] * rec.echoGain2;
+                    }
+                }
+
+                // Encabezado WAV PCM 16-bit estéreo
+                const bytesPerSample = 2;
+                const numChannels = 2;
+                const dataBytes = totalSamples * numChannels * bytesPerSample;
+                const buf = new ArrayBuffer(44 + dataBytes);
+                const dv = new DataView(buf);
+                const writeStr = (off, str) => { for (let k = 0; k < str.length; k++) dv.setUint8(off + k, str.charCodeAt(k)); };
+                writeStr(0, 'RIFF');
+                dv.setUint32(4, 36 + dataBytes, true);
+                writeStr(8, 'WAVE');
+                writeStr(12, 'fmt ');
+                dv.setUint32(16, 16, true);
+                dv.setUint16(20, 1, true);
+                dv.setUint16(22, numChannels, true);
+                dv.setUint32(24, sr, true);
+                dv.setUint32(28, sr * numChannels * bytesPerSample, true);
+                dv.setUint16(32, numChannels * bytesPerSample, true);
+                dv.setUint16(34, 16, true);
+                writeStr(36, 'data');
+                dv.setUint32(40, dataBytes, true);
+
+                let offset = 44;
+                for (let i = 0; i < totalSamples; i++) {
+                    const sl = Math.tanh(L[i] * 1.12);
+                    const srVal = Math.tanh(R[i] * 1.12);
+                    dv.setInt16(offset, Math.max(-32767, Math.min(32767, Math.floor(sl * 32767))), true);
+                    dv.setInt16(offset + 2, Math.max(-32767, Math.min(32767, Math.floor(srVal * 32767))), true);
+                    offset += 4;
+                }
+                const blob = new Blob([buf], { type: 'audio/wav' });
+                const url = URL.createObjectURL(blob);
+                pfNotifState.wavUrlCache[style] = url;
+                return url;
+            } catch (_) {
+                return '';
+            }
         }
 
         function pfUnlockAudioCtx() {
             try {
+                if (!pfNotifState.mainAudioEl) {
+                    const a = new Audio();
+                    a.preload = 'auto';
+                    pfNotifState.mainAudioEl = a;
+                }
+                if (!pfNotifState.audioUnlocked) {
+                    const silentUrl = pfBuildWavUrlFromNotes('silent');
+                    if (silentUrl) {
+                        pfNotifState.mainAudioEl.src = silentUrl;
+                        pfNotifState.mainAudioEl.volume = 0.01;
+                        const p = pfNotifState.mainAudioEl.play();
+                        if (p && typeof p.then === 'function') {
+                            p.then(() => { pfNotifState.audioUnlocked = true; }).catch(() => {});
+                        }
+                    }
+                }
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return null;
                 if (!pfNotifState.sharedAudioCtx || pfNotifState.sharedAudioCtx.state === 'closed') {
@@ -3643,45 +3839,82 @@
         }
         document.addEventListener('pointerdown', () => { pfUnlockAudioCtx(); }, { once: true, passive: true });
 
-        function pfPlayIncomingChime(styleOverride = null) {
-            const style = styleOverride || pfNotifPrefs.soundStyle || 'signature';
-            if (!styleOverride && (!waBridgeRuntime.soundEnabled || style === 'mute')) return;
-            if (style === 'mute') return;
+        function pfPlayWebAudioFallback(style, vol) {
             try {
                 const ctx = pfUnlockAudioCtx();
                 if (!ctx) return;
                 const t0 = ctx.currentTime + 0.01;
-                const playTone = (freq, startOffset, dur, peak, wave = 'sine') => {
+                const tone = (freq, off, dur, peak, wave = 'sine') => {
                     const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
+                    const g = ctx.createGain();
                     osc.type = wave;
-                    osc.frequency.setValueAtTime(freq, t0 + startOffset);
-                    gain.gain.setValueAtTime(0.0001, t0 + startOffset);
-                    gain.gain.exponentialRampToValueAtTime(peak, t0 + startOffset + 0.018);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + startOffset + dur);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(t0 + startOffset);
-                    osc.stop(t0 + startOffset + dur + 0.02);
+                    osc.frequency.setValueAtTime(freq, t0 + off);
+                    g.gain.setValueAtTime(0.0001, t0 + off);
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.001, peak * vol), t0 + off + 0.016);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + dur);
+                    osc.connect(g); g.connect(ctx.destination);
+                    osc.start(t0 + off); osc.stop(t0 + off + dur + 0.03);
                 };
                 if (style === 'whatsapp') {
-                    playTone(987.77, 0.00, 0.14, 0.085, 'sine');
-                    playTone(1318.51, 0.09, 0.24, 0.09, 'sine');
+                    tone(987.77, 0.00, 0.16, 0.095, 'sine');
+                    tone(1318.51, 0.09, 0.28, 0.10, 'sine');
+                } else if (style === 'crystal') {
+                    tone(880.00, 0.00, 0.30, 0.08, 'sine');
+                    tone(1318.51, 0.11, 0.34, 0.07, 'sine');
                 } else if (style === 'soft') {
-                    playTone(880.0, 0.00, 0.26, 0.055, 'sine');
+                    tone(783.99, 0.00, 0.28, 0.065, 'sine');
                 } else {
-                    // PulseFlow Signature: acorde ejecutivo cálido (C5 -> G5 -> E6)
-                    playTone(523.25, 0.00, 0.22, 0.06, 'triangle');
-                    playTone(783.99, 0.075, 0.28, 0.065, 'sine');
-                    playTone(1318.51, 0.15, 0.34, 0.038, 'sine');
+                    tone(659.25, 0.00, 0.26, 0.07, 'triangle');
+                    tone(987.77, 0.08, 0.30, 0.075, 'sine');
+                    tone(1479.98, 0.16, 0.36, 0.05, 'sine');
                 }
             } catch (_) {}
         }
 
+        function pfPlayIncomingChime(styleOverride = null, volOverride = null) {
+            const style = styleOverride || pfNotifPrefs.soundStyle || 'signature';
+            if (!styleOverride && (!waBridgeRuntime.soundEnabled || style === 'mute')) return false;
+            if (style === 'mute') return false;
+            const vol = Math.max(0.05, Math.min(1, volOverride !== null ? Number(volOverride) : Number(pfNotifPrefs.volume ?? 0.85)));
+            const wavUrl = pfBuildWavUrlFromNotes(style);
+
+            // Prioridad 1: reproducir dentro de la Ventana Flotante (si está abierta, el navegador nunca suspende su audio)
+            const targetAudio = (pfFloatState.win && !pfFloatState.win.closed && pfFloatState.audioEl)
+                ? pfFloatState.audioEl
+                : (pfNotifState.mainAudioEl || (pfNotifState.mainAudioEl = new Audio()));
+
+            if (wavUrl && targetAudio) {
+                try {
+                    targetAudio.pause();
+                    if (targetAudio.src !== wavUrl) targetAudio.src = wavUrl;
+                    try { if (targetAudio.readyState >= 1) targetAudio.currentTime = 0; } catch (_) {}
+                    targetAudio.volume = vol;
+                    const playPromise = targetAudio.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise.then(() => {
+                            pfNotifState.audioUnlocked = true;
+                        }).catch(() => {
+                            pfNotifState.audioUnlocked = false;
+                            pfPlayWebAudioFallback(style, vol);
+                        });
+                    } else {
+                        pfNotifState.audioUnlocked = true;
+                    }
+                    return true;
+                } catch (_) {
+                    pfPlayWebAudioFallback(style, vol);
+                    return false;
+                }
+            }
+            pfPlayWebAudioFallback(style, vol);
+            return false;
+        }
+
         function pfPreviewSelectedChime() {
             const val = document.getElementById('pf-ns-sound')?.value || 'signature';
+            const vol = Number(document.getElementById('pf-ns-volume')?.value || 85) / 100;
             if (val === 'mute') { showToast('El tono está en Silencio.', 'info'); return; }
-            pfPlayIncomingChime(val);
+            pfPlayIncomingChime(val, vol);
         }
 
         function pfBuildBrandedNotifIcon(channel = 'whatsapp') {
@@ -3945,6 +4178,55 @@
             }
         }
 
+        function pfInitServiceWorkerAndSync() {
+            // BroadcastChannel para coordinar múltiples pestañas de PulseFlow
+            try {
+                if (typeof BroadcastChannel !== 'undefined' && !pfNotifState.bc) {
+                    const bc = new BroadcastChannel('pf_live_sync_v1');
+                    bc.onmessage = (ev) => {
+                        const d = ev && ev.data;
+                        if (!d || typeof d !== 'object') return;
+                        if (d.type === 'chat_read' && d.chatId) {
+                            pfStopTabTitleBlink();
+                            pfDismissNotifCard(d.chatId);
+                            pfRemoveFloatingCard(d.chatId);
+                        }
+                    };
+                    pfNotifState.bc = bc;
+                }
+            } catch (_) {}
+
+            // Manifest PWA + Service Worker solo en HTTPS / localhost (silencioso si aún no suben sw.js)
+            if (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+                try {
+                    if (!document.getElementById('pf-manifest-link')) {
+                        const ml = document.createElement('link');
+                        ml.id = 'pf-manifest-link';
+                        ml.rel = 'manifest';
+                        ml.href = './manifest.json';
+                        document.head.appendChild(ml);
+                    }
+                } catch (_) {}
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
+                        pfNotifState.swRegistration = reg;
+                    }).catch(() => {});
+                    navigator.serviceWorker.addEventListener('message', (ev) => {
+                        const d = ev && ev.data;
+                        if (d && d.type === 'PF_SW_OPEN_CHAT') {
+                            try { window.focus(); } catch (_) {}
+                            if (d.chatId && !d.isTest) {
+                                pfClearInboxFilters();
+                                switchView('inbox');
+                                selectChat(d.chatId);
+                                setTimeout(() => document.getElementById('message-input')?.focus(), 80);
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
         function pfNotifyDesktop(senderName, textBody, chatId, meta = {}) {
             if (!pfNotifPrefs.desktop && !meta.forceDesktop) return;
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -3956,37 +4238,431 @@
             const tenantName = (getTenant() && getTenant().name) ? getTenant().name.split('-')[0].trim() : 'PulseFlow';
             const iconUrl = pfBuildBrandedNotifIcon(chKey);
             const cleanBody = pfNotifPrefs.showPreview
-                ? `${String(textBody || '').slice(0, 220)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName} • ${tenantName} — Clic para abrir`
-                : `Nuevo mensaje recibido en ${chName} • ${tenantName} — Clic para abrir`;
+                ? `${String(textBody || '').slice(0, 220)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName} • ${tenantName}`
+                : `Nuevo mensaje recibido en ${chName} • ${tenantName}`;
             const title = `PulseFlow Enterprise · ${senderName}`;
-            const audioLive = Boolean(pfNotifState.sharedAudioCtx && pfNotifState.sharedAudioCtx.state === 'running');
-            const options = {
+            const hasPiP = Boolean(pfFloatState.win && !pfFloatState.win.closed);
+            const silentFlag = pfNotifPrefs.soundStyle === 'mute'
+                ? true
+                : Boolean(pfNotifState.audioUnlocked || hasPiP);
+            const baseOptions = {
                 body: cleanBody,
                 icon: iconUrl,
                 badge: iconUrl,
                 tag: meta.isTest ? `pf-test-${Date.now()}` : `pf-chat-${chatId || 'general'}`,
                 renotify: true,
                 requireInteraction: Boolean(pfNotifPrefs.requireInteraction),
-                silent: audioLive && pfNotifPrefs.soundStyle !== 'mute'
+                silent: silentFlag,
+                timestamp: Date.now(),
+                vibrate: [120, 60, 180],
+                data: { chatId: chatId || '', isTest: Boolean(meta.isTest) }
             };
 
+            // Si sw.js está activo, mostrar notificación enriquecida con botones de acción ("Abrir chat" / "Cerrar")
+            const swReg = pfNotifState.swRegistration;
+            if (swReg && typeof swReg.showNotification === 'function') {
+                const swOpts = Object.assign({}, baseOptions, {
+                    actions: [
+                        { action: 'open', title: 'Abrir chat' },
+                        { action: 'dismiss', title: 'Cerrar' }
+                    ]
+                });
+                swReg.showNotification(title, swOpts).catch(() => {
+                    try {
+                        const n = new Notification(title, baseOptions);
+                        n.onclick = () => {
+                            try { window.focus(); } catch (_) {}
+                            if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
+                            n.close();
+                        };
+                    } catch (_) {}
+                });
+                return;
+            }
+
             try {
-                const n = new Notification(title, options);
+                const n = new Notification(title, baseOptions);
                 n.onclick = () => {
                     try { window.focus(); } catch (_) {}
                     if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
                     n.close();
                 };
             } catch (_) {
-                // Fallback para Android Chrome / entornos móviles donde new Notification() requiere Service Worker activo
                 try {
                     if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
                         navigator.serviceWorker.getRegistration().then(reg => {
-                            if (reg && reg.showNotification) reg.showNotification(title, options);
+                            if (reg && reg.showNotification) reg.showNotification(title, baseOptions);
                         }).catch(() => {});
                     }
                 } catch (_2) {}
             }
+        }
+
+        // =====================================================================
+        // VENTANA FLOTANTE SIEMPRE ENCIMA (Document PiP / Popup Fallback)
+        // Se mantiene visible ENCIMA de YouTube, Excel, Word o cualquier sitio
+        // =====================================================================
+        function pfSyncFloatingHeaderControls() {
+            const open = Boolean(pfFloatState.win && !pfFloatState.win.closed);
+            const hBtn = document.getElementById('pf-hdr-pip-btn');
+            const hLbl = document.getElementById('pf-hdr-pip-label');
+            const mDot = document.getElementById('pf-ns-pip-dot');
+            const mBtn = document.getElementById('pf-ns-pip-btn');
+            const mDesc = document.getElementById('pf-ns-pip-desc');
+
+            if (hBtn) hBtn.classList.toggle('pf-pip-active', open);
+            if (hLbl) hLbl.textContent = open ? 'Flotante ON' : 'Flotante';
+            if (mDot) mDot.className = open ? 'w-2 h-2 rounded-full bg-emerald-400 pf-pulse-dot shrink-0' : 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
+            if (mBtn) {
+                mBtn.innerHTML = open
+                    ? '<i class="fa-solid fa-xmark"></i><span>Cerrar flotante</span>'
+                    : '<i class="fa-solid fa-window-restore"></i><span>Abrir flotante</span>';
+                mBtn.className = open
+                    ? 'px-3 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/45 font-bold text-[11px] shrink-0 transition inline-flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition inline-flex items-center gap-1.5';
+            }
+            if (mDesc) {
+                const hasPiP = Boolean(window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function');
+                mDesc.textContent = open
+                    ? (pfFloatState.mode === 'pip'
+                        ? 'Activa SIEMPRE ENCIMA de YouTube, Excel o cualquier programa. Puedes cambiar de pestaña con total libertad.'
+                        : 'Ventana emergente activa. En Chrome o Edge de escritorio además queda fijada siempre encima.')
+                    : (hasPiP
+                        ? 'Abre una mini-ventana de PulseFlow con el diseño oscuro y sonido profesional que flota ENCIMA de YouTube, Excel o cualquier programa.'
+                        : 'Abre una ventana compacta de notificaciones en vivo (tu navegador usará modo ventana emergente).');
+            }
+            // Actualizar estado dentro de la ventana flotante si está abierta
+            if (open && pfFloatState.win.document) {
+                const stDot = pfFloatState.win.document.getElementById('pff-status-dot');
+                const stTxt = pfFloatState.win.document.getElementById('pff-status-text');
+                const sndBtn = pfFloatState.win.document.getElementById('pff-btn-mute');
+                if (stDot) stDot.className = waBridgeRuntime.connected ? 'dot live' : 'dot warn';
+                if (stTxt) stTxt.textContent = waBridgeRuntime.connected
+                    ? `En vivo${waBridgeRuntime.persistence === 'redis' ? ' · Redis' : ''}`
+                    : 'Conectando...';
+                if (sndBtn) sndBtn.textContent = waBridgeRuntime.soundEnabled ? '🔊' : '🔇';
+            }
+        }
+
+        function pfCloseFloatingWindow() {
+            if (pfFloatState.win && !pfFloatState.win.closed) {
+                try { pfFloatState.win.close(); } catch (_) {}
+            }
+            pfFloatState.win = null;
+            pfFloatState.mode = '';
+            pfFloatState.audioEl = null;
+            pfSyncFloatingHeaderControls();
+        }
+
+        function pfBuildFloatingWindowHtml() {
+            return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>PulseFlow Live</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{height:100%;background:#040806;color:#f1f5f9;overflow:hidden}
+body{display:flex;flex-direction:column;border:1px solid rgba(16,185,129,.35)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#070c0a;border-bottom:1px solid #1b2823;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:6px;min-width:0}
+.logo{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;flex-shrink:0}
+.btxt{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#6ee7b7;text-transform:uppercase;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot.live{background:#34d399;box-shadow:0 0 8px #10b981;animation:p 1.8s infinite}
+.dot.warn{background:#fbbf24}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.4}}
+.st{font-size:9.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.cbtn{background:#0f1714;border:1px solid #1e2d28;color:#cbd5e1;border-radius:7px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer;transition:.15s}
+.cbtn:hover{border-color:#10b981;color:#fff;background:#064e3b}
+.body{flex:1;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.body::-webkit-scrollbar{width:5px}.body::-webkit-scrollbar-thumb{background:#1e2d28;border-radius:9px}
+.idle{margin:auto;text-align:center;padding:12px 10px;color:#94a3b8}
+.idle-title{font-size:12.5px;font-weight:800;color:#ecfdf5;margin-bottom:4px}
+.idle-sub{font-size:10.5px;line-height:1.45;color:#94a3b8}
+.idle-pill{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(6,78,59,.45);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;font-size:10px;font-weight:700}
+.card{border-radius:12px;border:1px solid rgba(16,185,129,.45);background:linear-gradient(155deg,#0d1914,#060b09);overflow:hidden;box-shadow:0 10px 24px -10px rgba(0,0,0,.85);border-left:3px solid #10b981;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.c-top{display:flex;align-items:flex-start;gap:9px;padding:9px 10px 6px}
+.av{width:36px;height:36px;border-radius:50%;background:#13201b;border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.chdot{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;border:2px solid #070d0a;background:#25D366}
+.meta{flex:1;min-width:0}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.name{font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:9.5px;color:#94a3b8;font-family:ui-monospace,monospace;flex-shrink:0}
+.sub{display:flex;align-items:center;gap:5px;font-size:9.5px;color:#6ee7b7;margin-top:1px}
+.badge{margin-left:auto;background:#10b981;color:#022c22;font-weight:800;font-size:9px;padding:1px 6px;border-radius:999px}
+.msg{font-size:11.5px;color:#f1f5f9;line-height:1.42;margin-top:5px;white-space:pre-line;word-break:break-word;max-height:105px;overflow-y:auto}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 10px 8px}
+.al{display:flex;gap:5px}
+.b1{background:#059669;color:#fff;border:0;border-radius:7px;padding:4px 9px;font-size:10.5px;font-weight:700;cursor:pointer}
+.b1:hover{background:#10b981}
+.b2{background:#0d1412;color:#6ee7b7;border:1px solid rgba(16,185,129,.4);border-radius:7px;padding:4px 9px;font-size:10.5px;font-weight:700;cursor:pointer}
+.b2:hover{background:#064e3b;color:#fff}
+.b3{background:transparent;color:#94a3b8;border:1px solid #1e2d28;border-radius:7px;padding:4px 7px;font-size:9.5px;font-weight:700;cursor:pointer}
+.b3:hover{color:#6ee7b7;border-color:rgba(16,185,129,.4)}
+.bx{background:transparent;border:0;color:#64748b;cursor:pointer;font-size:12px;padding:0 3px;line-height:1}
+.bx:hover{color:#fff}
+.rform{display:flex;gap:5px;padding:0 10px 8px}
+.rinp{flex:1;background:#020504;border:1px solid rgba(16,185,129,.45);border-radius:8px;padding:5px 8px;font-size:11px;color:#fff;outline:none}
+.rstatus{padding:0 10px 8px;font-size:10px;font-weight:700;color:#6ee7b7}
+.rstatus.err{color:#fda4af}
+</style></head><body>
+<div class="hdr">
+  <div class="brand">
+    <div class="logo">◆</div>
+    <span class="btxt">PulseFlow</span>
+    <span id="pff-status-dot" class="dot ${waBridgeRuntime.connected ? 'live' : 'warn'}"></span>
+    <span id="pff-status-text" class="st">${waBridgeRuntime.connected ? 'En vivo' : 'Conectando...'}</span>
+  </div>
+  <div class="ctrls">
+    <button id="pff-btn-mute" class="cbtn" title="Silenciar / Activar sonido">${waBridgeRuntime.soundEnabled ? '🔊' : '🔇'}</button>
+    <button id="pff-btn-test" class="cbtn" title="Probar tarjeta y sonido">Probar</button>
+    <button id="pff-btn-app" class="cbtn" title="Traer PulseFlow al frente">App</button>
+  </div>
+</div>
+<div id="pff-body" class="body"></div>
+</body></html>`;
+        }
+
+        function pfRenderFloatingWindow() {
+            const win = pfFloatState.win;
+            if (!win || win.closed || !win.document) return;
+            const body = win.document.getElementById('pff-body');
+            if (!body) return;
+
+            if (!pfFloatState.cards.length) {
+                const unreadTotal = (getTenant().chats || []).reduce((a, c) => a + Number(c.unread || 0), 0);
+                body.innerHTML = `<div class="idle">
+                    <div class="idle-title">Monitor PulseFlow activo</div>
+                    <p class="idle-sub">Esta ventana permanece <strong>siempre encima</strong> de YouTube, Excel o cualquier sitio.<br>Cuando escriba un cliente aparecerá aquí con tu sonido profesional.</p>
+                    <div class="idle-pill"><span class="dot ${waBridgeRuntime.connected ? 'live' : 'warn'}"></span>${unreadTotal > 0 ? unreadTotal + ' chat(s) sin leer en bandeja' : 'Esperando nuevos mensajes...'}</div>
+                </div>`;
+                return;
+            }
+
+            body.innerHTML = pfFloatState.cards.map(c => {
+                const chColor = { whatsapp: '#25D366', instagram: '#e1306c', telegram: '#0088cc', tiktok: '#94a3b8', messenger: '#0084FF' }[c.channel] || '#25D366';
+                const preview = pfNotifPrefs.showPreview ? escapeHtml(c.text) : 'Nuevo mensaje (vista previa oculta)';
+                const replyOpen = pfFloatState.replyOpenId === c.chatId;
+                return `<div class="card" data-cid="${escapeHtml(c.chatId)}">
+                    <div class="c-top">
+                        <div class="av">${escapeHtml(getInitials(c.senderName || 'C'))}<span class="chdot" style="background:${chColor}"></span></div>
+                        <div class="meta">
+                            <div class="row1">
+                                <span class="name">${escapeHtml(c.senderName)}</span>
+                                <span class="tm">${escapeHtml(c.timeLabel || '')}</span>
+                                <button type="button" class="bx" data-act="close" title="Cerrar">×</button>
+                            </div>
+                            <div class="sub">
+                                <span>${escapeHtml(c.phone || c.area || 'Cliente')}</span>
+                                ${c.count > 1 ? `<span class="badge">${c.count} nuevos</span>` : ''}
+                            </div>
+                            <div class="msg">${preview}</div>
+                        </div>
+                    </div>
+                    ${c.replyMsg ? `<div class="rstatus ${c.replyErr ? 'err' : ''}">${escapeHtml(c.replyMsg)}</div>` : ''}
+                    ${replyOpen ? `<form class="rform" data-act="rform"><input class="rinp" type="text" placeholder="Responder a ${escapeHtml(c.senderName)}..." /><button class="b1" type="submit">Enviar</button></form>` : ''}
+                    <div class="acts">
+                        <div class="al">
+                            <button type="button" class="b1" data-act="open">Abrir chat</button>
+                            <button type="button" class="b2" data-act="reply">${replyOpen ? 'Cancelar' : 'Responder'}</button>
+                        </div>
+                        <button type="button" class="b3" data-act="json">JSON</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            body.querySelectorAll('.card[data-cid]').forEach(el => {
+                const cid = el.getAttribute('data-cid');
+                const cardObj = pfFloatState.cards.find(x => x.chatId === cid);
+                if (!cardObj) return;
+                el.querySelector('[data-act="close"]')?.addEventListener('click', () => pfRemoveFloatingCard(cid));
+                el.querySelector('[data-act="open"]')?.addEventListener('click', () => {
+                    try { window.focus(); } catch (_) {}
+                    pfRemoveFloatingCard(cid);
+                    if (cardObj.isTest) { switchView('inbox'); return; }
+                    pfClearInboxFilters();
+                    switchView('inbox');
+                    selectChat(cid);
+                    setTimeout(() => document.getElementById('message-input')?.focus(), 80);
+                });
+                el.querySelector('[data-act="json"]')?.addEventListener('click', () => {
+                    try { window.focus(); } catch (_) {}
+                    if (cardObj.isTest) { switchView('json'); return; }
+                    if (typeof window.openChatInJsonCenter === 'function') window.openChatInJsonCenter(cid);
+                });
+                el.querySelector('[data-act="reply"]')?.addEventListener('click', () => {
+                    pfFloatState.replyOpenId = (pfFloatState.replyOpenId === cid) ? null : cid;
+                    pfRenderFloatingWindow();
+                    if (pfFloatState.replyOpenId === cid) {
+                        setTimeout(() => {
+                            const match = Array.from(win.document.querySelectorAll('.card[data-cid]')).find(n => n.getAttribute('data-cid') === cid);
+                            match?.querySelector('.rinp')?.focus();
+                        }, 40);
+                    }
+                });
+                el.querySelector('[data-act="rform"]')?.addEventListener('submit', async (ev) => {
+                    ev.preventDefault();
+                    const inp = el.querySelector('.rinp');
+                    const txt = (inp && inp.value || '').trim();
+                    if (!txt) return;
+                    if (cardObj.isTest) {
+                        cardObj.replyMsg = `✓ Respuesta simulada: "${txt.slice(0, 42)}"`;
+                        cardObj.replyErr = false;
+                        pfFloatState.replyOpenId = null;
+                        pfRenderFloatingWindow();
+                        setTimeout(() => pfRemoveFloatingCard(cid), 1800);
+                        return;
+                    }
+                    const targetChat = (getTenant().chats || []).find(x => x.id === cid);
+                    if (!targetChat) { pfRemoveFloatingCard(cid); return; }
+                    const isWa = targetChat.channel === 'whatsapp' && pfOnlyDigits(targetChat.waPhone || targetChat.phone).length >= 7 && window.pfIsWaSendEnabled();
+                    const msgObj = { sender: 'agent', text: txt, time: getTime(), status: isWa ? 'sending' : 'local_only' };
+                    targetChat.lastActivityMs = Date.now();
+                    targetChat.unread = 0;
+                    targetChat.messages.push(msgObj);
+                    if (typeof pfRecordJsonSyncEvent === 'function') {
+                        pfRecordJsonSyncEvent({ type: 'outbound_chat', targetTab: 'chats', targetId: targetChat.id, label: `Respuesta flotante a ${targetChat.name}: "${txt.slice(0, 32)}"` });
+                    }
+                    renderChatList();
+                    if (appState.selectedChatId === targetChat.id) renderActiveChat();
+                    pfSaveAppState();
+                    if (isWa) {
+                        cardObj.replyMsg = 'Enviando por WhatsApp API...';
+                        cardObj.replyErr = false;
+                        pfFloatState.replyOpenId = null;
+                        pfRenderFloatingWindow();
+                        const res = await pfSendViaWaBridge(targetChat.waPhone || targetChat.phone, txt);
+                        msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                        msgObj.errorCode = res.ok ? null : (res.code || null);
+                        msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'HTTP 200 Bridge') : res.reason;
+                        msgObj.wamid = res.wamid || '';
+                        pfSaveAppState(); renderChatList();
+                        if (appState.selectedChatId === targetChat.id) renderActiveChat();
+                        cardObj.replyMsg = res.ok ? '✓ Enviado por WhatsApp API' : `Error: ${res.reason || 'no enviado'}`;
+                        cardObj.replyErr = !res.ok;
+                        pfRenderFloatingWindow();
+                        if (res.ok) setTimeout(() => pfRemoveFloatingCard(cid), 1800);
+                    } else {
+                        cardObj.replyMsg = '✓ Guardado en el chat';
+                        cardObj.replyErr = false;
+                        pfFloatState.replyOpenId = null;
+                        pfRenderFloatingWindow();
+                        setTimeout(() => pfRemoveFloatingCard(cid), 1500);
+                    }
+                });
+            });
+        }
+
+        function pfPushCardToFloatingWindow(opts) {
+            if (!pfFloatState.win || pfFloatState.win.closed) return;
+            const cid = String(opts.chatId || 'pf-msg');
+            const ex = pfFloatState.cards.find(x => x.chatId === cid);
+            if (ex) {
+                ex.count = (ex.count || 1) + 1;
+                ex.text = opts.text;
+                ex.timeLabel = opts.timeLabel || getTime();
+                ex.replyMsg = '';
+                ex.replyErr = false;
+                pfFloatState.cards = [ex, ...pfFloatState.cards.filter(x => x.chatId !== cid)];
+            } else {
+                pfFloatState.cards.unshift({
+                    chatId: cid,
+                    senderName: opts.senderName || 'Cliente',
+                    phone: opts.phone || '',
+                    channel: opts.channel || 'whatsapp',
+                    area: opts.area || 'Soporte',
+                    text: opts.text || 'Nuevo mensaje',
+                    timeLabel: opts.timeLabel || getTime(),
+                    isTest: Boolean(opts.isTest),
+                    count: 1,
+                    replyMsg: '',
+                    replyErr: false
+                });
+                if (pfFloatState.cards.length > 4) pfFloatState.cards = pfFloatState.cards.slice(0, 4);
+            }
+            pfRenderFloatingWindow();
+        }
+
+        function pfRemoveFloatingCard(chatId) {
+            pfFloatState.cards = pfFloatState.cards.filter(x => x.chatId !== chatId);
+            if (pfFloatState.replyOpenId === chatId) pfFloatState.replyOpenId = null;
+            pfRenderFloatingWindow();
+        }
+
+        async function pfToggleFloatingWindow() {
+            pfUnlockAudioCtx();
+            if (pfFloatState.win && !pfFloatState.win.closed) {
+                pfCloseFloatingWindow();
+                showToast('Ventana flotante cerrada.', 'info');
+                return;
+            }
+            document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+            let win = null;
+            let mode = '';
+            // 1) Modo estrella: Document Picture-in-Picture (siempre encima de YouTube, Excel, Word, etc.)
+            if (window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function') {
+                try {
+                    win = await window.documentPictureInPicture.requestWindow({ width: 400, height: 278 });
+                    mode = 'pip';
+                } catch (_) { win = null; }
+            }
+            // 2) Fallback: Popup compacto para Firefox / Safari
+            if (!win) {
+                try {
+                    const left = Math.max(20, (window.screen.availWidth || 1280) - 430);
+                    win = window.open('', 'PulseFlowLiveNotif', `popup=yes,width=410,height=300,left=${left},top=70,menubar=no,toolbar=no,location=no,status=no`);
+                    mode = 'popup';
+                } catch (_) { win = null; }
+            }
+            if (!win) {
+                showToast('El navegador bloqueó la ventana flotante. Permite ventanas emergentes o usa Chrome/Edge.', 'warning');
+                return;
+            }
+            win.document.open();
+            win.document.write(pfBuildFloatingWindowHtml());
+            win.document.close();
+
+            // Elemento de audio dedicado dentro de la ventana flotante (evita silencios al estar en YouTube)
+            try {
+                const flAudio = win.document.createElement('audio');
+                flAudio.preload = 'auto';
+                win.document.body.appendChild(flAudio);
+                const silentUrl = pfBuildWavUrlFromNotes('silent');
+                if (silentUrl) {
+                    flAudio.src = silentUrl;
+                    flAudio.volume = 0.01;
+                    const fp = flAudio.play();
+                    if (fp && typeof fp.then === 'function') fp.then(() => { pfNotifState.audioUnlocked = true; }).catch(() => {});
+                }
+                pfFloatState.audioEl = flAudio;
+            } catch (_) { pfFloatState.audioEl = null; }
+
+            win.document.getElementById('pff-btn-mute')?.addEventListener('click', () => toggleWaSound());
+            win.document.getElementById('pff-btn-test')?.addEventListener('click', () => pfTestCustomNotification());
+            win.document.getElementById('pff-btn-app')?.addEventListener('click', () => {
+                try { window.focus(); } catch (_) {}
+            });
+            win.addEventListener('pagehide', () => {
+                pfFloatState.win = null;
+                pfFloatState.mode = '';
+                pfFloatState.audioEl = null;
+                pfSyncFloatingHeaderControls();
+            });
+            win.addEventListener('beforeunload', () => {
+                pfFloatState.win = null;
+                pfFloatState.mode = '';
+                pfFloatState.audioEl = null;
+                pfSyncFloatingHeaderControls();
+            });
+
+            pfFloatState.win = win;
+            pfFloatState.mode = mode;
+            pfSyncFloatingHeaderControls();
+            pfRenderFloatingWindow();
+            showToast(
+                mode === 'pip'
+                    ? '✅ Ventana Flotante activa SIEMPRE ENCIMA. Ya puedes ir a YouTube o cualquier programa.'
+                    : 'Ventana emergente abierta (para fijarla siempre encima usa Chrome o Edge de escritorio).',
+                'success'
+            );
         }
 
         function pfScheduleOutsideTabTest(seconds = 5) {
@@ -4187,8 +4863,14 @@
             if (stickyEl) stickyEl.checked = Boolean(pfNotifPrefs.requireInteraction);
             document.getElementById('pf-ns-samechat').checked = Boolean(pfNotifPrefs.notifyEvenInActiveChat);
             document.getElementById('pf-ns-sound').value = pfNotifPrefs.soundStyle || 'signature';
-            document.getElementById('pf-ns-duration').value = String(pfNotifPrefs.durationMs ?? 9000);
+            const volEl = document.getElementById('pf-ns-volume');
+            const volLbl = document.getElementById('pf-ns-volume-val');
+            const pct = Math.round(Math.max(0.2, Math.min(1, Number(pfNotifPrefs.volume ?? 0.85))) * 100);
+            if (volEl) volEl.value = String(pct);
+            if (volLbl) volLbl.textContent = pct + '%';
+            document.getElementById('pf-ns-duration').value = String(pfNotifPrefs.durationMs ?? 11000);
             pfUpdateNotifPermStatusUI();
+            if (typeof pfSyncFloatingHeaderControls === 'function') pfSyncFloatingHeaderControls();
             openModal('modal-notif-settings');
         }
 
@@ -4201,7 +4883,8 @@
                 requireInteraction: Boolean(document.getElementById('pf-ns-sticky')?.checked),
                 notifyEvenInActiveChat: Boolean(document.getElementById('pf-ns-samechat')?.checked),
                 soundStyle: document.getElementById('pf-ns-sound')?.value || 'signature',
-                durationMs: Number(document.getElementById('pf-ns-duration')?.value ?? 9000)
+                volume: Math.max(0.2, Math.min(1, Number(document.getElementById('pf-ns-volume')?.value ?? 85) / 100)),
+                durationMs: Number(document.getElementById('pf-ns-duration')?.value ?? 11000)
             };
             pfSaveNotifPrefs();
             closeModal('modal-notif-settings');
@@ -4239,8 +4922,6 @@
 
             if (!pfNotifPrefs.inApp && !forceShow) return;
 
-            // Evitar interrumpir si ya está leyendo exactamente ese chat abierto (salvo opción activa o prueba)
-            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
             // Evitar duplicar la misma notificación si entró por dos rutas con el mismo ID
             if (opts.msgId && !isTest) {
                 if (pfNotifState.notifiedMsgIds.has(opts.msgId)) return;
@@ -4250,6 +4931,17 @@
                     pfNotifState.notifiedMsgIds.delete(first);
                 }
             }
+
+            // Reflejar SIEMPRE en la Ventana Flotante Always-On-Top (encima de YouTube, Excel, etc.)
+            if (typeof pfPushCardToFloatingWindow === 'function') {
+                pfPushCardToFloatingWindow({
+                    chatId, senderName, phone, channel, area,
+                    text: previewInfo.text, timeLabel, isTest
+                });
+            }
+
+            // Evitar interrumpir si ya está leyendo exactamente ese chat abierto (salvo opción activa o prueba)
+            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
             const alreadyViewingChat = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && appState.selectedChatId === chatId;
             if (alreadyViewingChat && !pfNotifPrefs.notifyEvenInActiveChat && !forceShow) return;
 
@@ -4437,15 +5129,20 @@
                 forceShow: true
             };
             pfUnlockAudioCtx();
-            pfPlayIncomingChime(document.getElementById('pf-ns-sound')?.value && !document.getElementById('modal-notif-settings')?.classList.contains('hidden')
-                ? document.getElementById('pf-ns-sound').value
-                : pfNotifPrefs.soundStyle);
+            const inModal = !document.getElementById('modal-notif-settings')?.classList.contains('hidden');
+            pfPlayIncomingChime(
+                inModal ? (document.getElementById('pf-ns-sound')?.value || pfNotifPrefs.soundStyle) : pfNotifPrefs.soundStyle,
+                inModal ? (Number(document.getElementById('pf-ns-volume')?.value || 85) / 100) : pfNotifPrefs.volume
+            );
             pfShowIncomingNotificationCard(sample);
+            if (pfFloatState.win && !pfFloatState.win.closed) {
+                pfRenderFloatingWindow();
+            }
             if ('Notification' in window && Notification.permission === 'granted') {
                 pfNotifyDesktop(sample.senderName, sample.text, sample.chatId, { channel: 'whatsapp', phone: sample.phone, isTest: true, forceDesktop: true });
                 showToast('Prueba lanzada en pantalla y en el navegador.', 'success');
             } else {
-                showToast('Tarjeta mostrada. Para alertas fuera de la página (YouTube), pulsa "Activar alertas PC".', 'info');
+                showToast('Tarjeta mostrada. Para verla encima de YouTube/Excel usa "Flotante" o "Activar alertas PC".', 'info');
             }
         }
 
@@ -4739,6 +5436,9 @@
             }
             if (statIn) statIn.textContent = String(waBridgeRuntime.receivedCount);
             if (statOut) statOut.textContent = String(waBridgeRuntime.sentCount);
+            if (typeof pfSyncFloatingHeaderControls === 'function' && pfFloatState.win && !pfFloatState.win.closed) {
+                pfSyncFloatingHeaderControls();
+            }
         }
 
         function pfCanonicalPhoneKey(val) {
@@ -6500,6 +7200,8 @@
                 }
             }
             if (typeof pfDismissNotifCard === 'function') pfDismissNotifCard(id);
+            if (typeof pfRemoveFloatingCard === 'function') pfRemoveFloatingCard(id);
+            try { if (pfNotifState.bc) pfNotifState.bc.postMessage({ type: 'chat_read', chatId: id }); } catch (_) {}
             if (typeof pfNotifState !== 'undefined') {
                 let changedN = false;
                 pfNotifState.history.forEach(h => {
@@ -7832,6 +8534,7 @@
             pfLoadAppState();
             pfLoadWaBridgeConfig();
             pfLoadSoundPref();
+            if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync();
             renderAll();
             switchView('inbox');
             restartWaBridgeTimer();
@@ -7839,6 +8542,16 @@
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 setTimeout(() => pollWaBridgeNow(false), 250);
             }
+            // Si el usuario abrió desde una notificación del navegador con ?pf_open_chat=...
+            try {
+                const openCid = new URLSearchParams(location.search).get('pf_open_chat');
+                if (openCid) {
+                    pfClearInboxFilters();
+                    switchView('inbox');
+                    selectChat(openCid);
+                    history.replaceState({}, '', location.pathname);
+                }
+            } catch (_) {}
             openAuthOverlay();
         };
     </script>
