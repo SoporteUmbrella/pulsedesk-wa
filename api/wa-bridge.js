@@ -15,6 +15,7 @@ function cleanEnv(name, fallback = "") {
 const GRAPH_VERSION = cleanEnv("WHATSAPP_GRAPH_VERSION", "v21.0");
 const MAX_MESSAGES = 200;
 const MAX_STATUSES = 200;
+const MAX_WEBHOOK_LOGS = 40;
 const SEEN_TTL_SEC = 60 * 60 * 24 * 7; // 7 días de deduplicación atómica en Redis
 
 const REDIS_URL = cleanEnv("UPSTASH_REDIS_REST_URL", cleanEnv("KV_REST_API_URL")).replace(/\/+$/, "");
@@ -23,6 +24,7 @@ const REDIS_TOKEN = cleanEnv("UPSTASH_REDIS_REST_TOKEN", cleanEnv("KV_REST_API_T
 const REDIS_KEYS = {
   INCOMING_LIST: "pulsedesk:wa:incoming:list:v2",
   STATUSES_LIST: "pulsedesk:wa:statuses:list:v2",
+  WEBHOOK_LOG_LIST: "pulsedesk:wa:webhook_log:v1",
   SEEN_PREFIX: "pulsedesk:wa:seen:v2:",
   // Claves legadas (solo lectura para no perder mensajes previos)
   LEGACY_INCOMING: "pulsedesk:wa:incoming:v1",
@@ -34,6 +36,7 @@ const memStore =
   (globalThis.__pulsedeskWaBridgeStore = {
     incoming: [],
     statuses: [],
+    webhookLogs: [],
     seenIds: []
   });
 
@@ -42,6 +45,7 @@ if (memStore.seenIds instanceof Set) {
 }
 if (!Array.isArray(memStore.incoming)) memStore.incoming = [];
 if (!Array.isArray(memStore.statuses)) memStore.statuses = [];
+if (!Array.isArray(memStore.webhookLogs)) memStore.webhookLogs = [];
 
 function hasRedis() {
   return Boolean(REDIS_URL && REDIS_TOKEN && /^https?:\/\//i.test(REDIS_URL));
@@ -107,10 +111,11 @@ async function readRecords(listKey, legacyKey, memFallback, maxLen) {
     return { arr: memFallback.slice(-maxLen), persistence: "memory" };
   }
   try {
-    const [rawList, rawLegacy] = await Promise.all([
-      redisCommand(["LRANGE", listKey, String(-maxLen), "-1"]),
-      redisCommand(["GET", legacyKey]).catch(() => null)
-    ]);
+    const tasks = [redisCommand(["LRANGE", listKey, String(-maxLen), "-1"])];
+    if (legacyKey) {
+      tasks.push(redisCommand(["GET", legacyKey]).catch(() => null));
+    }
+    const [rawList, rawLegacy] = await Promise.all(tasks);
 
     const merged = [];
     const seen = new Set();
@@ -138,11 +143,34 @@ async function readRecords(listKey, legacyKey, memFallback, maxLen) {
       });
     }
 
-    merged.sort((a, b) => Number(a.receivedAt || 0) - Number(b.receivedAt || 0));
+    merged.sort((a, b) => Number(a.receivedAt || a.at || 0) - Number(b.receivedAt || b.at || 0));
     return { arr: merged.slice(-maxLen), persistence: "redis" };
   } catch (err) {
     console.warn(`[wa-bridge] Fallback LRANGE a memoria (${listKey}):`, err.message);
     return { arr: memFallback.slice(-maxLen), persistence: "memory" };
+  }
+}
+
+export async function recordWebhookLogEvent(entry) {
+  const record = Object.assign(
+    {
+      id: `wh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      at: Date.now()
+    },
+    entry || {}
+  );
+  return await pushRecordAtomic(REDIS_KEYS.WEBHOOK_LOG_LIST, record, MAX_WEBHOOK_LOGS, "webhookLogs");
+}
+
+async function clearWebhookLogs() {
+  memStore.webhookLogs = [];
+  if (!hasRedis()) return "memory";
+  try {
+    await redisCommand(["DEL", REDIS_KEYS.WEBHOOK_LOG_LIST]);
+    return "redis";
+  } catch (err) {
+    console.warn("[wa-bridge] No se pudo limpiar webhook_log en Redis:", err.message);
+    return "memory";
   }
 }
 
@@ -179,38 +207,48 @@ function isAuthorized(req) {
   return bearer === expected || apiKeyHeader === expected;
 }
 
+function tryParseJsonString(str) {
+  const trimmed = String(str || "").trim();
+  if (!trimmed) return {};
+  try {
+    const parsed = JSON.parse(trimmed);
+    if (typeof parsed === "string") {
+      try { return JSON.parse(parsed); } catch (_) { return {}; }
+    }
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (_) {
+    if (trimmed.includes("=")) {
+      try {
+        const params = new URLSearchParams(trimmed);
+        if (params.has("payload")) return tryParseJsonString(params.get("payload"));
+        const obj = {};
+        for (const [k, v] of params.entries()) obj[k] = v;
+        return obj;
+      } catch (_) {}
+    }
+    return {};
+  }
+}
+
 export async function readParsedBody(req) {
   const raw = req && req.body;
   if (raw !== undefined && raw !== null) {
     if (typeof Buffer !== "undefined" && Buffer.isBuffer(raw)) {
-      try {
-        return JSON.parse(raw.toString("utf8"));
-      } catch (_) {
-        return {};
-      }
+      return tryParseJsonString(raw.toString("utf8"));
     }
     if (typeof raw === "string") {
-      const trimmed = raw.trim();
-      if (!trimmed) return {};
-      try {
-        return JSON.parse(trimmed);
-      } catch (_) {
-        return {};
-      }
+      return tryParseJsonString(raw);
     }
     if (typeof raw === "object") return raw;
   }
 
-  // Fallback si Vercel no parseó el stream (p.ej. Content-Type atípico)
   if (req && typeof req.on === "function" && !req.readableEnded) {
     try {
       const chunks = [];
       for await (const chunk of req) {
         chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
       }
-      const text = Buffer.concat(chunks).toString("utf8").trim();
-      if (!text) return {};
-      return JSON.parse(text);
+      return tryParseJsonString(Buffer.concat(chunks).toString("utf8"));
     } catch (_) {
       return {};
     }
@@ -221,10 +259,10 @@ export async function readParsedBody(req) {
 function parseMaybeObject(rawBody) {
   if (!rawBody) return {};
   if (typeof Buffer !== "undefined" && Buffer.isBuffer(rawBody)) {
-    try { return JSON.parse(rawBody.toString("utf8")); } catch (_) { return {}; }
+    return tryParseJsonString(rawBody.toString("utf8"));
   }
   if (typeof rawBody === "string") {
-    try { return JSON.parse(rawBody); } catch (_) { return {}; }
+    return tryParseJsonString(rawBody);
   }
   return typeof rawBody === "object" ? rawBody : {};
 }
@@ -239,8 +277,9 @@ function normalizeTs(rawTs) {
 
 function resolveAudioFormat(mimeType, buffer) {
   const m = String(mimeType || "").toLowerCase();
-  // Detectar bytes reales EBML (WebM) para evitar errores confusos en Meta
-  const isWebmBytes = buffer && buffer.length >= 4 && buffer[0] === 0x1a && buffer[1] === 0x45 && buffer[2] === 0xdf && buffer[3] === 0xa3;
+  const isWebmBytes =
+    buffer && buffer.length >= 4 &&
+    buffer[0] === 0x1a && buffer[1] === 0x45 && buffer[2] === 0xdf && buffer[3] === 0xa3;
   if (m.includes("webm") || isWebmBytes) {
     return { supported: false, ext: "webm", type: "audio/webm" };
   }
@@ -255,13 +294,14 @@ function resolveAudioFormat(mimeType, buffer) {
 function explainMetaCode(code, fallbackMsg) {
   const hints = {
     190: "Token de Meta vencido o inválido. Genera un nuevo token (o System User Token permanente) y actualiza WHATSAPP_ACCESS_TOKEN en Vercel.",
+    200: "Permiso insuficiente en Meta. Asegúrate de que el token tenga whatsapp_business_messaging y whatsapp_business_management.",
     131005: "Acceso denegado: tu WHATSAPP_ACCESS_TOKEN no tiene permisos (whatsapp_business_messaging) sobre este WHATSAPP_PHONE_NUMBER_ID, o pegaste el WABA ID en vez del Phone Number ID.",
     131026: "Meta no pudo entregar el mensaje al número destino (verifica que tenga WhatsApp activo).",
     131030: "En modo prueba de Meta, el número destino debe estar agregado a la lista de destinatarios permitidos ('Para').",
     131047: "Ventana de 24h cerrada: el cliente no te ha escrito recientemente. Envía una plantilla aprobada (ej. hello_world).",
     132000: "Los parámetros de la plantilla no coinciden con la plantilla aprobada en Meta.",
     132001: "No existe esa plantilla en ese idioma (prueba hello_world con en_US).",
-    100: "Parámetro inválido en Meta Graph API (revisa WHATSAPP_PHONE_NUMBER_ID y número destino con código de país)."
+    100: "Parámetro inválido en Meta Graph API (revisa WHATSAPP_PHONE_NUMBER_ID, WABA ID o número destino con código de país)."
   };
   const num = Number(code);
   return {
@@ -272,32 +312,47 @@ function explainMetaCode(code, fallbackMsg) {
 }
 
 function extractIncomingDetails(msg) {
+  const emptyMeta = { location: null, replyToId: "" };
   if (!msg || typeof msg !== "object") {
-    return { text: "[Mensaje vacío]", type: "unknown", mediaId: "", mimeType: "", filename: "" };
+    return { text: "[Mensaje vacío]", type: "unknown", mediaId: "", mimeType: "", filename: "", ...emptyMeta };
   }
   const type = String(msg.type || "text").toLowerCase();
+  const replyToId = String((msg.context && msg.context.id) || "");
+  const referralPrefix =
+    msg.referral && (msg.referral.headline || msg.referral.source_url)
+      ? `[Anuncio: ${msg.referral.headline || msg.referral.source_url}] `
+      : "";
 
-  if (msg.text && msg.text.body) {
-    return { text: String(msg.text.body), type: "text", mediaId: "", mimeType: "", filename: "" };
+  if (msg.text && msg.text.body !== undefined) {
+    return { text: `${referralPrefix}${String(msg.text.body)}`, type: "text", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
   }
-  if (msg.button && msg.button.text) {
-    return { text: String(msg.button.text), type: "button", mediaId: "", mimeType: "", filename: "" };
+  if (msg.edit && msg.edit.message && msg.edit.message.text && msg.edit.message.text.body) {
+    return { text: `[Editado] ${String(msg.edit.message.text.body)}`, type: "edit", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
+  }
+  if (msg.button && (msg.button.text || msg.button.payload)) {
+    return { text: String(msg.button.text || msg.button.payload), type: "button", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
   }
   if (msg.interactive) {
     if (msg.interactive.button_reply && msg.interactive.button_reply.title) {
-      return { text: String(msg.interactive.button_reply.title), type: "interactive", mediaId: "", mimeType: "", filename: "" };
+      return { text: String(msg.interactive.button_reply.title), type: "interactive", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
     }
     if (msg.interactive.list_reply && msg.interactive.list_reply.title) {
-      return { text: String(msg.interactive.list_reply.title), type: "interactive", mediaId: "", mimeType: "", filename: "" };
+      return { text: String(msg.interactive.list_reply.title), type: "interactive", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
+    }
+    if (msg.interactive.nfm_reply) {
+      const flowBody = msg.interactive.nfm_reply.body || msg.interactive.nfm_reply.response_json || "Formulario Flow";
+      return { text: `[Flow] ${String(flowBody).slice(0, 300)}`, type: "interactive", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
     }
   }
   if (msg.image) {
     return {
-      text: msg.image.caption ? `[Imagen] ${msg.image.caption}` : "[Imagen recibida]",
+      text: `${referralPrefix}${msg.image.caption ? `[Imagen] ${msg.image.caption}` : "[Imagen recibida]"}`,
       type: "image",
       mediaId: String(msg.image.id || ""),
       mimeType: String(msg.image.mime_type || "image/jpeg"),
-      filename: ""
+      filename: "",
+      location: null,
+      replyToId
     };
   }
   if (msg.audio) {
@@ -306,26 +361,32 @@ function extractIncomingDetails(msg) {
       type: "audio",
       mediaId: String(msg.audio.id || ""),
       mimeType: String(msg.audio.mime_type || "audio/ogg"),
-      filename: ""
+      filename: "",
+      location: null,
+      replyToId
     };
   }
   if (msg.video) {
     return {
-      text: msg.video.caption ? `[Video] ${msg.video.caption}` : "[Video recibido]",
+      text: `${referralPrefix}${msg.video.caption ? `[Video] ${msg.video.caption}` : "[Video recibido]"}`,
       type: "video",
       mediaId: String(msg.video.id || ""),
       mimeType: String(msg.video.mime_type || "video/mp4"),
-      filename: ""
+      filename: "",
+      location: null,
+      replyToId
     };
   }
   if (msg.document) {
     const fn = String(msg.document.filename || "archivo");
     return {
-      text: msg.document.caption ? `[Documento] ${msg.document.caption}` : `[Documento: ${fn}]`,
+      text: msg.document.caption ? `[Documento: ${fn}] ${msg.document.caption}` : `[Documento: ${fn}]`,
       type: "document",
       mediaId: String(msg.document.id || ""),
       mimeType: String(msg.document.mime_type || "application/octet-stream"),
-      filename: fn
+      filename: fn,
+      location: null,
+      replyToId
     };
   }
   if (msg.sticker) {
@@ -334,63 +395,125 @@ function extractIncomingDetails(msg) {
       type: "sticker",
       mediaId: String(msg.sticker.id || ""),
       mimeType: String(msg.sticker.mime_type || "image/webp"),
-      filename: ""
+      filename: "",
+      location: null,
+      replyToId
     };
   }
   if (msg.location) {
-    const namePart = msg.location.name ? ` (${msg.location.name})` : "";
+    const lat = Number(msg.location.latitude);
+    const lng = Number(msg.location.longitude);
+    const locName = String(msg.location.name || "").trim();
+    const locAddr = String(msg.location.address || "").trim();
+    const namePart = locName ? ` (${locName})` : "";
     return {
       text: `[Ubicación${namePart}: ${msg.location.latitude}, ${msg.location.longitude}]`,
       type: "location",
       mediaId: "",
       mimeType: "",
-      filename: ""
+      filename: "",
+      location: Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng, name: locName, address: locAddr } : null,
+      replyToId
     };
   }
   if (msg.reaction && msg.reaction.emoji) {
-    return { text: `[Reacción: ${msg.reaction.emoji}]`, type: "reaction", mediaId: "", mimeType: "", filename: "" };
+    return { text: `[Reacción: ${msg.reaction.emoji}]`, type: "reaction", mediaId: "", mimeType: "", filename: "", location: null, replyToId: String(msg.reaction.message_id || replyToId) };
   }
   if (msg.contacts && Array.isArray(msg.contacts) && msg.contacts[0]) {
-    const cName = (msg.contacts[0].name && msg.contacts[0].name.formatted_name) || "Contacto";
-    return { text: `[Contacto compartido: ${cName}]`, type: "contacts", mediaId: "", mimeType: "", filename: "" };
+    const first = msg.contacts[0];
+    const cName = (first.name && first.name.formatted_name) || "Contacto";
+    const cPhone = Array.isArray(first.phones) && first.phones[0] ? ` (${first.phones[0].phone || first.phones[0].wa_id || ""})` : "";
+    return { text: `[Contacto compartido: ${cName}${cPhone}]`, type: "contacts", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
+  }
+  if (msg.order && Array.isArray(msg.order.product_items)) {
+    const count = msg.order.product_items.reduce((a, p) => a + Number(p.quantity || 1), 0);
+    const note = msg.order.text ? ` — ${msg.order.text}` : "";
+    return { text: `[Pedido catálogo: ${count} producto(s)${note}]`, type: "order", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
+  }
+  if (Array.isArray(msg.errors) && msg.errors[0]) {
+    const e = msg.errors[0];
+    const desc = (e.error_data && e.error_data.details) || e.message || e.title || "no soportado";
+    return { text: `[Mensaje no soportado por Meta: ${desc}]`, type: "unsupported", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
   }
   if (msg.system && msg.system.body) {
-    return { text: `[Sistema] ${msg.system.body}`, type: "system", mediaId: "", mimeType: "", filename: "" };
+    return { text: `[Sistema] ${msg.system.body}`, type: "system", mediaId: "", mimeType: "", filename: "", location: null, replyToId };
   }
-  return { text: `[Mensaje tipo ${type || "desconocido"}]`, type, mediaId: "", mimeType: "", filename: "" };
+  return { text: `[Mensaje tipo ${type || "desconocido"}]`, type, mediaId: "", mimeType: "", filename: "", location: null, replyToId };
 }
 
 export async function recordIncomingWhatsAppPayload(body) {
   const parsedBody = parseMaybeObject(body);
   const entries = Array.isArray(parsedBody && parsedBody.entry) ? parsedBody.entry : [];
+  const metaSummary = {
+    added: 0,
+    echoesAdded: 0,
+    statusesAdded: 0,
+    msgCount: 0,
+    echoCount: 0,
+    statusCount: 0,
+    entryIds: [],
+    fields: [],
+    metadataPhoneIds: [],
+    displayPhones: [],
+    fromSamples: [],
+    typeSamples: [],
+    persistence: hasRedis() ? "redis" : "memory"
+  };
+
   if (entries.length === 0) {
-    return { added: 0, statusesAdded: 0, persistence: hasRedis() ? "redis" : "memory" };
+    return metaSummary;
   }
 
-  let added = 0;
-  let statusesAdded = 0;
-  let persistence = hasRedis() ? "redis" : "memory";
-
   for (const entry of entries) {
+    const entryId = String((entry && entry.id) || "").trim();
+    if (entryId && !metaSummary.entryIds.includes(entryId)) metaSummary.entryIds.push(entryId);
+
     const changes = Array.isArray(entry && entry.changes) ? entry.changes : [];
     for (const change of changes) {
+      const field = String((change && change.field) || "").trim();
+      if (field && !metaSummary.fields.includes(field)) metaSummary.fields.push(field);
+
       const val = change && change.value ? change.value : {};
+      const metadata = val.metadata || {};
+      const metaPhoneId = String(metadata.phone_number_id || "").trim();
+      const displayPhone = String(metadata.display_phone_number || "").trim();
+      if (metaPhoneId && !metaSummary.metadataPhoneIds.includes(metaPhoneId)) {
+        metaSummary.metadataPhoneIds.push(metaPhoneId);
+      }
+      if (displayPhone && !metaSummary.displayPhones.includes(displayPhone)) {
+        metaSummary.displayPhones.push(displayPhone);
+      }
+
       const contacts = Array.isArray(val.contacts) ? val.contacts : [];
       const messages = Array.isArray(val.messages) ? val.messages : [];
+      const echoes = Array.isArray(val.smb_message_echoes)
+        ? val.smb_message_echoes
+        : (Array.isArray(val.message_echoes) ? val.message_echoes : []);
       const msgStatuses = Array.isArray(val.statuses) ? val.statuses : [];
+
+      metaSummary.msgCount += messages.length;
+      metaSummary.echoCount += echoes.length;
+      metaSummary.statusCount += msgStatuses.length;
 
       for (const msg of messages) {
         const safeId = String(
           msg.id || `${msg.from || "wa"}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
         );
         const cleanFrom = String(msg.from || "").replace(/\D/g, "");
+        if (cleanFrom && metaSummary.fromSamples.length < 5 && !metaSummary.fromSamples.includes(cleanFrom)) {
+          metaSummary.fromSamples.push(cleanFrom);
+        }
+        const details = extractIncomingDetails(msg);
+        if (details.type && metaSummary.typeSamples.length < 5 && !metaSummary.typeSamples.includes(details.type)) {
+          metaSummary.typeSamples.push(details.type);
+        }
+
         const contact = contacts.find(
           (c) => String((c && c.wa_id) || "").replace(/\D/g, "") === cleanFrom
         );
         const senderName = String(
           (contact && contact.profile && contact.profile.name) || cleanFrom || "WhatsApp"
         ).trim();
-        const details = extractIncomingDetails(msg);
         const cleanText = String(details.text || "").trim();
         if (!cleanText) continue;
 
@@ -399,6 +522,7 @@ export async function recordIncomingWhatsAppPayload(body) {
 
         const record = {
           id: safeId,
+          direction: "inbound",
           from: cleanFrom,
           senderName,
           text: cleanText,
@@ -406,11 +530,50 @@ export async function recordIncomingWhatsAppPayload(body) {
           mediaId: details.mediaId,
           mimeType: details.mimeType,
           filename: details.filename,
+          location: details.location,
+          replyToId: details.replyToId,
+          phoneNumberId: metaPhoneId,
+          displayPhoneNumber: displayPhone,
+          wabaId: entryId,
           sentAt: normalizeTs(msg.timestamp),
           receivedAt: Date.now()
         };
-        persistence = await pushRecordAtomic(REDIS_KEYS.INCOMING_LIST, record, MAX_MESSAGES, "incoming");
-        added += 1;
+        metaSummary.persistence = await pushRecordAtomic(REDIS_KEYS.INCOMING_LIST, record, MAX_MESSAGES, "incoming");
+        metaSummary.added += 1;
+      }
+
+      for (const echo of echoes) {
+        const safeId = String(
+          echo.id || `echo_${echo.to || "wa"}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+        );
+        const cleanTo = String(echo.to || "").replace(/\D/g, "");
+        const details = extractIncomingDetails(echo);
+        const cleanText = String(details.text || "").trim();
+        if (!cleanTo || !cleanText) continue;
+
+        const claim = await claimSeenId(safeId);
+        if (!claim.isNew) continue;
+
+        const echoRecord = {
+          id: safeId,
+          direction: "outbound_echo",
+          from: cleanTo,
+          to: cleanTo,
+          senderName: "WhatsApp App",
+          text: cleanText,
+          type: details.type,
+          mediaId: details.mediaId,
+          mimeType: details.mimeType,
+          filename: details.filename,
+          location: details.location,
+          phoneNumberId: metaPhoneId,
+          displayPhoneNumber: displayPhone,
+          wabaId: entryId,
+          sentAt: normalizeTs(echo.timestamp),
+          receivedAt: Date.now()
+        };
+        metaSummary.persistence = await pushRecordAtomic(REDIS_KEYS.INCOMING_LIST, echoRecord, MAX_MESSAGES, "incoming");
+        metaSummary.echoesAdded += 1;
       }
 
       for (const st of msgStatuses) {
@@ -429,6 +592,7 @@ export async function recordIncomingWhatsAppPayload(body) {
           wamid,
           status: statusName,
           recipient: String(st.recipient_id || "").replace(/\D/g, ""),
+          phoneNumberId: metaPhoneId,
           error: firstErr
             ? {
                 code: firstErr.code || "",
@@ -444,13 +608,13 @@ export async function recordIncomingWhatsAppPayload(body) {
           sentAt,
           receivedAt: Date.now()
         };
-        persistence = await pushRecordAtomic(REDIS_KEYS.STATUSES_LIST, statusRecord, MAX_STATUSES, "statuses");
-        statusesAdded += 1;
+        metaSummary.persistence = await pushRecordAtomic(REDIS_KEYS.STATUSES_LIST, statusRecord, MAX_STATUSES, "statuses");
+        metaSummary.statusesAdded += 1;
       }
     }
   }
 
-  return { added, statusesAdded, persistence };
+  return metaSummary;
 }
 
 async function recordDirectIncomingObject(body) {
@@ -489,6 +653,7 @@ async function recordDirectIncomingObject(body) {
 
     const record = {
       id: safeId,
+      direction: "inbound",
       from: cleanFrom,
       senderName: senderName || cleanFrom || "WhatsApp",
       text: cleanText,
@@ -496,6 +661,7 @@ async function recordDirectIncomingObject(body) {
       mediaId: String(item.mediaId || ""),
       mimeType: String(item.mimeType || ""),
       filename: String(item.filename || ""),
+      location: item.location || null,
       sentAt: normalizeTs(item.timestamp || item.receivedAt),
       receivedAt: Date.now()
     };
@@ -632,6 +798,33 @@ async function sendWhatsAppTemplate({ token, phoneNumberId, cleanTo, templateNam
   return { ok: true, status: 200, data: sendData };
 }
 
+async function markWhatsAppMessageRead({ token, phoneNumberId, messageId }) {
+  const safeId = String(messageId || "").trim();
+  if (!safeId || !safeId.startsWith("wamid.")) {
+    return { ok: false, status: 400, error: "messageId inválido para marcar leído" };
+  }
+  const resp = await fetch(
+    `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        status: "read",
+        message_id: safeId
+      })
+    }
+  );
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    return { ok: false, status: resp.status, error: (data.error && data.error.message) || "Error marcando leído", details: data };
+  }
+  return { ok: true, status: 200, data };
+}
+
 async function checkMetaCredentials(token, phoneNumberId) {
   if (!token || !phoneNumberId) {
     return { ok: false, error: "Falta WHATSAPP_ACCESS_TOKEN o WHATSAPP_PHONE_NUMBER_ID en Vercel" };
@@ -643,16 +836,11 @@ async function checkMetaCredentials(token, phoneNumberId) {
     );
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok || data.error) {
-      const errCode = data.error && data.error.code;
-      const errMsg = (data.error && data.error.message) || `HTTP ${resp.status}`;
-      const explained = explainMetaCode(errCode, errMsg);
-      return {
-        ok: false,
-        httpStatus: resp.status,
-        code: explained.code,
-        error: explained.message,
-        hint: explained.hint
-      };
+      const explained = explainMetaCode(
+        data.error && data.error.code,
+        (data.error && data.error.message) || `HTTP ${resp.status}`
+      );
+      return { ok: false, httpStatus: resp.status, code: explained.code, error: explained.message, hint: explained.hint };
     }
     return {
       ok: true,
@@ -666,6 +854,102 @@ async function checkMetaCredentials(token, phoneNumberId) {
   } catch (err) {
     return { ok: false, error: err.message || "Error de red al validar con Meta" };
   }
+}
+
+async function checkWabaWebhookSubscription(token, wabaId, phoneNumberId) {
+  const cleanWaba = String(wabaId || "").replace(/\D/g, "");
+  if (!token) return { ok: false, error: "Falta WHATSAPP_ACCESS_TOKEN en Vercel" };
+  if (!cleanWaba) return { ok: false, error: "Falta WABA ID (Identificador de la cuenta de mensajes)" };
+
+  const out = { ok: false, wabaId: cleanWaba, subscribedApps: [], phoneNumbers: [], phoneMatchesWaba: null };
+  try {
+    const [appsResp, phonesResp] = await Promise.all([
+      fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(cleanWaba)}/subscribed_apps`, {
+        headers: { Authorization: `Bearer ${token}` }
+      }),
+      fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(cleanWaba)}/phone_numbers?fields=id,display_phone_number,verified_name,code_verification_status`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+    ]);
+
+    const appsData = await appsResp.json().catch(() => ({}));
+    if (!appsResp.ok || appsData.error) {
+      const explained = explainMetaCode(
+        appsData.error && appsData.error.code,
+        (appsData.error && appsData.error.message) || `HTTP ${appsResp.status}`
+      );
+      return { ok: false, wabaId: cleanWaba, httpStatus: appsResp.status, code: explained.code, error: explained.message, hint: explained.hint };
+    }
+
+    out.ok = true;
+    out.subscribedApps = Array.isArray(appsData.data) ? appsData.data : [];
+    out.isSubscribed = out.subscribedApps.length > 0;
+
+    const phonesData = await phonesResp.json().catch(() => ({}));
+    if (phonesResp.ok && Array.isArray(phonesData.data)) {
+      out.phoneNumbers = phonesData.data;
+      if (phoneNumberId) {
+        out.phoneMatchesWaba = out.phoneNumbers.some((p) => String(p.id) === String(phoneNumberId));
+      }
+    }
+    return out;
+  } catch (err) {
+    return { ok: false, wabaId: cleanWaba, error: err.message || "Error consultando WABA en Meta" };
+  }
+}
+
+async function subscribeAppToWaba(token, wabaId) {
+  const cleanWaba = String(wabaId || "").replace(/\D/g, "");
+  if (!token) return { ok: false, status: 500, error: "Falta WHATSAPP_ACCESS_TOKEN en Vercel" };
+  if (!cleanWaba) return { ok: false, status: 400, error: "Ingresa tu WABA ID (Identificador de la cuenta de mensajes)" };
+
+  const resp = await fetch(
+    `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(cleanWaba)}/subscribed_apps`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` }
+    }
+  );
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || data.error || data.success === false) {
+    const explained = explainMetaCode(
+      data.error && data.error.code,
+      (data.error && data.error.message) || `HTTP ${resp.status} al suscribir WABA`
+    );
+    return { ok: false, status: resp.status || 400, code: explained.code, error: explained.message, hint: explained.hint, details: data };
+  }
+  const verify = await checkWabaWebhookSubscription(token, cleanWaba, cleanEnv("WHATSAPP_PHONE_NUMBER_ID"));
+  return { ok: true, status: 200, data, subscription: verify };
+}
+
+function summarizeWebhookLogs(logs, serverPhoneId) {
+  const metaPosts = logs.filter((l) => l && l.method === "POST" && l.object === "whatsapp_business_account");
+  const allPosts = logs.filter((l) => l && l.method === "POST");
+  const withMessages = logs.filter((l) => l && Number(l.added || 0) > 0);
+  const phoneIdsSeen = [];
+  logs.forEach((l) => {
+    if (l && Array.isArray(l.metadataPhoneIds)) {
+      l.metadataPhoneIds.forEach((pid) => {
+        if (pid && !phoneIdsSeen.includes(pid)) phoneIdsSeen.push(pid);
+      });
+    }
+  });
+  const phoneMismatch =
+    Boolean(serverPhoneId) &&
+    phoneIdsSeen.length > 0 &&
+    !phoneIdsSeen.includes(serverPhoneId);
+
+  return {
+    totalEvents: logs.length,
+    totalPosts: allPosts.length,
+    totalMetaPosts: metaPosts.length,
+    totalWithMessages: withMessages.length,
+    lastEventAt: logs.length ? logs[logs.length - 1].at : null,
+    lastPostAt: allPosts.length ? allPosts[allPosts.length - 1].at : null,
+    lastMsgAt: withMessages.length ? withMessages[withMessages.length - 1].at : null,
+    phoneIdsSeen,
+    phoneMismatch
+  };
 }
 
 async function proxyMediaDownload(req, res) {
@@ -713,12 +997,14 @@ export default async function handler(req, res) {
   const action = String((req.query && req.query.action) || "").trim().toLowerCase();
   const token = cleanEnv("WHATSAPP_ACCESS_TOKEN");
   const phoneNumberId = cleanEnv("WHATSAPP_PHONE_NUMBER_ID");
+  const envWabaId = cleanEnv("WHATSAPP_WABA_ID");
 
-  // Diagnóstico (no expone secretos)
+  // Diagnóstico completo (no expone secretos)
   if (req.method === "GET" && action === "health") {
-    const [{ arr: incoming, persistence }, { arr: statuses }] = await Promise.all([
+    const [{ arr: incoming, persistence }, { arr: statuses }, { arr: webhookLogs }] = await Promise.all([
       readRecords(REDIS_KEYS.INCOMING_LIST, REDIS_KEYS.LEGACY_INCOMING, memStore.incoming, MAX_MESSAGES),
-      readRecords(REDIS_KEYS.STATUSES_LIST, REDIS_KEYS.LEGACY_STATUSES, memStore.statuses, MAX_STATUSES)
+      readRecords(REDIS_KEYS.STATUSES_LIST, REDIS_KEYS.LEGACY_STATUSES, memStore.statuses, MAX_STATUSES),
+      readRecords(REDIS_KEYS.WEBHOOK_LOG_LIST, null, memStore.webhookLogs, MAX_WEBHOOK_LOGS)
     ]);
 
     const result = {
@@ -732,18 +1018,28 @@ export default async function handler(req, res) {
         tokenStartsWithEAA: token.startsWith("EAA"),
         hasPhoneNumberId: Boolean(phoneNumberId),
         phoneNumberIdSuffix: phoneNumberId ? phoneNumberId.slice(-4) : "",
+        hasWabaId: Boolean(envWabaId),
+        wabaIdSuffix: envWabaId ? envWabaId.slice(-4) : "",
         hasVerifyToken: Boolean(cleanEnv("META_VERIFY_TOKEN")),
+        hasAppSecret: Boolean(cleanEnv("META_APP_SECRET")),
         hasBridgeApiKey: Boolean(cleanEnv("BRIDGE_API_KEY")),
         hasRedis: hasRedis()
       },
       incomingCount: incoming.length,
       statusCount: statuses.length,
+      webhookStats: summarizeWebhookLogs(webhookLogs, phoneNumberId),
       serverTime: Date.now()
     };
 
     const wantsMetaCheck = String((req.query && req.query.checkMeta) || "") === "1";
     if (wantsMetaCheck) {
-      result.metaCheck = await checkMetaCredentials(token, phoneNumberId);
+      const targetWaba = String((req.query && req.query.wabaId) || envWabaId || "").trim();
+      const [metaCheck, wabaCheck] = await Promise.all([
+        checkMetaCredentials(token, phoneNumberId),
+        targetWaba ? checkWabaWebhookSubscription(token, targetWaba, phoneNumberId) : Promise.resolve(null)
+      ]);
+      result.metaCheck = metaCheck;
+      if (wabaCheck) result.wabaCheck = wabaCheck;
     }
 
     return res.status(200).json(result);
@@ -762,10 +1058,43 @@ export default async function handler(req, res) {
       }
     }
 
+    if (action === "webhook-log") {
+      const { arr: logs, persistence } = await readRecords(
+        REDIS_KEYS.WEBHOOK_LOG_LIST,
+        null,
+        memStore.webhookLogs,
+        MAX_WEBHOOK_LOGS
+      );
+      return res.status(200).json({
+        ok: true,
+        persistence,
+        serverPhoneNumberIdSuffix: phoneNumberId ? phoneNumberId.slice(-4) : "",
+        summary: summarizeWebhookLogs(logs, phoneNumberId),
+        events: logs.slice().reverse(),
+        serverTime: Date.now()
+      });
+    }
+
+    if (action === "meta-webhook-status") {
+      const targetWaba = String((req.query && req.query.wabaId) || envWabaId || "").trim();
+      const [metaCheck, wabaCheck] = await Promise.all([
+        checkMetaCredentials(token, phoneNumberId),
+        targetWaba ? checkWabaWebhookSubscription(token, targetWaba, phoneNumberId) : Promise.resolve(null)
+      ]);
+      return res.status(200).json({
+        ok: true,
+        graphVersion: GRAPH_VERSION,
+        phoneNumberIdSuffix: phoneNumberId ? phoneNumberId.slice(-4) : "",
+        metaCheck,
+        wabaCheck
+      });
+    }
+
     const since = Number((req.query && req.query.since) || 0);
-    const [{ arr: incoming, persistence }, { arr: statuses }] = await Promise.all([
+    const [{ arr: incoming, persistence }, { arr: statuses }, { arr: webhookLogs }] = await Promise.all([
       readRecords(REDIS_KEYS.INCOMING_LIST, REDIS_KEYS.LEGACY_INCOMING, memStore.incoming, MAX_MESSAGES),
-      readRecords(REDIS_KEYS.STATUSES_LIST, REDIS_KEYS.LEGACY_STATUSES, memStore.statuses, MAX_STATUSES)
+      readRecords(REDIS_KEYS.STATUSES_LIST, REDIS_KEYS.LEGACY_STATUSES, memStore.statuses, MAX_STATUSES),
+      readRecords(REDIS_KEYS.WEBHOOK_LOG_LIST, null, memStore.webhookLogs, MAX_WEBHOOK_LOGS)
     ]);
 
     const messages = since > 0 ? incoming.filter((m) => Number(m.receivedAt || 0) > since) : incoming;
@@ -776,6 +1105,7 @@ export default async function handler(req, res) {
       messages,
       statuses: filteredStatuses,
       persistence,
+      webhookStats: summarizeWebhookLogs(webhookLogs, phoneNumberId),
       serverTime: Date.now()
     });
   }
@@ -783,20 +1113,57 @@ export default async function handler(req, res) {
   if (req.method === "POST") {
     const body = await readParsedBody(req);
 
+    if (body && body.action === "clear_webhook_log") {
+      const persistence = await clearWebhookLogs();
+      return res.status(200).json({ ok: true, cleared: true, persistence });
+    }
+
+    if (body && body.action === "subscribe_waba") {
+      const targetWaba = String(body.wabaId || envWabaId || "").trim();
+      const subRes = await subscribeAppToWaba(token, targetWaba);
+      return res.status(subRes.status || (subRes.ok ? 200 : 400)).json(subRes);
+    }
+
+    if (body && body.action === "mark_read") {
+      if (!token || !phoneNumberId) {
+        return res.status(500).json({ ok: false, error: "Faltan variables de Meta en Vercel" });
+      }
+      const mr = await markWhatsAppMessageRead({ token, phoneNumberId, messageId: body.messageId });
+      return res.status(mr.status || 200).json(mr);
+    }
+
     if (body && body.__action === "record_incoming") {
       const result = await recordIncomingWhatsAppPayload(body.payload);
       return res.status(200).json({ ok: true, ...result });
     }
 
-    // Recepción directa de payload de Webhook de Meta ({ object, entry: [...] })
     if (body && Array.isArray(body.entry)) {
       const result = await recordIncomingWhatsAppPayload(body);
+      await recordWebhookLogEvent({
+        method: "POST",
+        path: String(req.url || "/api/wa-bridge").split("?")[0],
+        object: String(body.object || ""),
+        entryIds: result.entryIds,
+        fields: result.fields,
+        metadataPhoneIds: result.metadataPhoneIds,
+        displayPhones: result.displayPhones,
+        msgCount: result.msgCount,
+        echoCount: result.echoCount,
+        statusCount: result.statusCount,
+        added: result.added,
+        echoesAdded: result.echoesAdded,
+        statusesAdded: result.statusesAdded,
+        fromSamples: result.fromSamples,
+        typeSamples: result.typeSamples,
+        persistence: result.persistence,
+        status: 200,
+        source: "direct_bridge"
+      });
       return res.status(200).json({ ok: true, ...result, mode: "meta_webhook" });
     }
 
     const cleanTo = String(body.to || body.phone || body.waPhone || "").replace(/\D/g, "");
 
-    // Recepción directa / prueba interna de mensaje entrante
     const isExplicitIncoming =
       body &&
       body.action !== "send" &&
@@ -809,6 +1176,18 @@ export default async function handler(req, res) {
 
     if (isExplicitIncoming) {
       const result = await recordDirectIncomingObject(body);
+      await recordWebhookLogEvent({
+        method: "POST",
+        path: String(req.url || "/api/wa-bridge").split("?")[0],
+        object: "direct_test",
+        msgCount: 1,
+        added: result.added,
+        fromSamples: body.from ? [String(body.from).replace(/\D/g, "")] : [],
+        typeSamples: [String(body.type || "text")],
+        persistence: result.persistence,
+        status: 200,
+        source: "manual_test"
+      });
       return res.status(200).json({ ok: true, ...result, mode: "direct_incoming" });
     }
 
@@ -821,7 +1200,6 @@ export default async function handler(req, res) {
 
     try {
       const { type, audioDataUrl, mimeType, templateName, languageCode, components } = body;
-      // Fix: soportar tanto text: "hola" como text: { body: "hola" } (formato Cloud API directo)
       const rawText =
         body.text && typeof body.text === "object"
           ? body.text.body
