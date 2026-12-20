@@ -189,6 +189,81 @@
             box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
         }
     
+        /* ===== CENTRO JSON PRO & SINCRONIZACIÓN EN VIVO (v11) ===== */
+        #view-json {
+            background: radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.08), transparent 42%), #000000 !important;
+        }
+        .pf-json-card-tab {
+            background-color: #070908 !important;
+            border: 1px solid #1e293b !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+        }
+        .pf-json-card-tab:hover {
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            background-color: #0d1110 !important;
+            transform: translateY(-1px);
+        }
+        .pf-json-card-tab-active {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.42) 0%, #070908 100%) !important;
+            border: 1px solid rgba(16, 185, 129, 0.72) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 10px 24px -12px rgba(16, 185, 129, 0.45) !important;
+        }
+        .pf-json-file-item {
+            background-color: #0d1110;
+            border: 1px solid #1e293b;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .pf-json-file-item:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            background-color: #111816;
+        }
+        .pf-json-file-item-active {
+            background: rgba(6, 78, 59, 0.34) !important;
+            border-color: rgba(16, 185, 129, 0.7) !important;
+            box-shadow: inset 3px 0 0 #10b981;
+        }
+        @keyframes pfSyncFlash {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.85); background-color: #10b981; color: #022c22; }
+            60% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .pf-sync-flash { animation: pfSyncFlash 1.1s ease-out; }
+        #json-preview-wrapper {
+            background-color: #020403;
+            background-image: linear-gradient(rgba(16, 185, 129, 0.025) 1px, transparent 1px);
+            background-size: 100% 1.6em;
+        }
+        #json-line-numbers {
+            position: sticky;
+            left: 0;
+            background-color: #050807;
+            z-index: 2;
+        }
+        #pdInternalHeader {
+            background: linear-gradient(90deg, rgba(6, 78, 59, 0.20) 0%, #070908 55%, #070908 100%) !important;
+        }
+        #pdInternalHeader::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.55) 0%, rgba(30, 41, 59, 0.8) 55%, transparent 100%);
+            pointer-events: none;
+        }
+        .pf-inc-json-btn {
+            background-color: #0d1110;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .pf-inc-json-btn:hover {
+            background-color: rgba(6, 78, 59, 0.65);
+            border-color: rgba(16, 185, 129, 0.65);
+            color: #ffffff;
+        }
+
         /* ===== PULIDO VISUAL PREMIUM (PULSEFLOW ENTERPRISE v2) ===== */
         #pdEmergencyUnfreezeBtn, #pdOpenMetaWebhookBtn { display: none !important; }
         /* Evitar solapamientos en cabecera de chat */
@@ -429,8 +504,9 @@
                 <span id="sidebar-pd-badge" class="hidden xl:inline-flex ml-auto bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
             <button onclick="switchView('json')" id="nav-json" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-file-code w-5 text-center text-sm"></i>
+                <i class="fa-solid fa-file-code w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Centro JSON</span>
+                <span id="sidebar-json-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
 
             <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
@@ -634,7 +710,8 @@
                         <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shrink-0">
                             <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Crear Incidencia</span><span class="hidden lg:inline 2xl:hidden">Incidencia</span>
                         </button>
-                        <button onclick="downloadActiveChatJSON()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-file-code"></i></button>
+                        <button onclick="openActiveChatInJsonCenter()" class="px-2.5 h-8 inline-flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden xl:inline">JSON</span></button>
+                        <button onclick="downloadActiveChatJSON()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
                     </div>
                 </div>
 
@@ -719,6 +796,16 @@
                     <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Notas Internas</label>
                     <textarea id="detail-notes" onchange="saveContactNotes(this.value)" rows="5" placeholder="Escribe notas internas del cliente..." class="w-full text-xs bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl p-2.5 text-slate-200 placeholder-slate-500 focus:outline-none"></textarea>
                 </div>
+                <button type="button" onclick="openActiveChatInJsonCenter()" id="detail-json-card" class="w-full p-2.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/55 border border-slate-800 hover:border-emerald-500/45 text-left transition space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pf-pulse-dot"></span>JSON Sincronizado
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                    </div>
+                    <p id="detail-json-filename" class="font-mono text-[10px] text-slate-200 truncate">chat_—.json</p>
+                    <p id="detail-json-meta" class="text-[10px] text-slate-500">0 mensajes · reflejado en vivo</p>
+                </button>
                 <button type="button" onclick="deleteActiveChat()" class="w-full py-2 rounded-xl text-[11px] font-semibold text-rose-400 bg-rose-950/30 hover:bg-rose-950/60 border border-rose-500/25 transition mt-auto">
                     <i class="fa-solid fa-trash mr-1"></i>Eliminar este chat
                 </button>
@@ -1317,32 +1404,177 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- VISTA 3: CENTRO JSON                                              -->
+        <!-- VISTA 3: CENTRO JSON EN VIVO (CHATS + INCIDENCIAS + IA + REPORTES)-->
         <!-- ================================================================= -->
-        <main id="view-json" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-6xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Centro JSON & Exportación</h2>
-                        <p class="text-xs text-slate-500">Inspecciona y descarga archivos <code class="bg-slate-200 px-1 rounded">.json</code> reales de incidencias, conversaciones, entrenamiento IA y reportes.</p>
+        <main id="view-json" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera fija consistente con Bandeja & Incidencias -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3 relative">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-file-code text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Centro JSON &amp; Sincronización en Vivo</h2>
+                                <span id="json-live-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pf-pulse-dot"></span>
+                                    <span id="json-live-sync-text">Sincronizado</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate hidden md:block">
+                                Cada chat de Bandeja Omnicanal y cada ticket de Incidencias se refleja aquí al instante en formato <code class="text-emerald-300">.json</code>
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="copyCurrentJSON()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
-                        <button onclick="downloadCurrentJSON()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-download mr-1"></i>Descargar .JSON</button>
+                    <div class="flex items-center gap-2 flex-wrap shrink-0">
+                        <label class="px-3 py-2 rounded-xl bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-slate-800 hover:border-sky-500/40 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition" title="Importar un archivo .json de chat, incidencias, IA o respaldo completo">
+                            <i class="fa-solid fa-upload"></i><span>Importar .JSON</span>
+                            <input id="json-import-file-input" type="file" accept="application/json,.json" onchange="handleJsonCenterImport(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="copyCurrentJSON()" class="px-3 py-2 rounded-xl bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy text-emerald-400"></i><span>Copiar</span>
+                        </button>
+                        <button type="button" onclick="downloadCurrentJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-download"></i><span>Descargar .JSON</span>
+                        </button>
+                        <button type="button" onclick="downloadFullSystemBackupJSON()" class="px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Descargar respaldo completo: chats + incidencias + historial + IA + auditoría">
+                            <i class="fa-solid fa-database"></i><span class="hidden sm:inline">Todo</span>
+                        </button>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <button onclick="selectJsonType('incidents')" id="json-tab-incidents" class="p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left"><h4 class="font-bold text-xs">Incidencias</h4><p class="text-[11px] text-slate-500">Tickets activos e historial</p></button>
-                    <button onclick="selectJsonType('ai')" id="json-tab-ai" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Configuración IA & RAG</h4><p class="text-[11px] text-slate-500">Prompt y Knowledge Base</p></button>
-                    <button onclick="selectJsonType('chats')" id="json-tab-chats" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Conversaciones</h4><p class="text-[11px] text-slate-500">Chats omnicanal</p></button>
-                    <button onclick="selectJsonType('reports')" id="json-tab-reports" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Reportes & Auditoría</h4><p class="text-[11px] text-slate-500">Métricas y logs</p></button>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+                <!-- Tarjetas de conexión en vivo (Tabs principales) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="selectJsonType('chats')" id="json-tab-chats" class="pf-json-card-tab pf-json-card-tab-active p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-white">Conversaciones</span>
+                                <span id="json-tab-chats-live" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold">EN VIVO</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 truncate">Chats reflejados de Bandeja</p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span id="json-count-chats" class="text-lg font-extrabold text-emerald-300 font-mono leading-none">0</span>
+                                <span id="json-meta-chats" class="text-[10px] text-slate-500">0 mensajes</span>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-whatsapp flex items-center justify-center shrink-0">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectJsonType('incidents')" id="json-tab-incidents" class="pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <span class="text-xs font-extrabold text-white block">Incidencias</span>
+                            <p class="text-[11px] text-slate-400 truncate">Tickets activos e historial</p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span id="json-count-incidents" class="text-lg font-extrabold text-white font-mono leading-none">0</span>
+                                <span id="json-meta-incidents" class="text-[10px] text-slate-500">0 historial</span>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/70 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-ticket text-sm"></i>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectJsonType('ai')" id="json-tab-ai" class="pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <span class="text-xs font-extrabold text-white block">Configuración IA &amp; RAG</span>
+                            <p class="text-[11px] text-slate-400 truncate">Prompt y Base de Conocimiento</p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span id="json-count-ai" class="text-lg font-extrabold text-white font-mono leading-none">0</span>
+                                <span id="json-meta-ai" class="text-[10px] text-slate-500 truncate">datos KB</span>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/60 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-brain text-sm"></i>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectJsonType('reports')" id="json-tab-reports" class="pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <span class="text-xs font-extrabold text-white block">Reportes &amp; Auditoría</span>
+                            <p class="text-[11px] text-slate-400 truncate">Métricas por área y logs</p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <span id="json-count-reports" class="text-lg font-extrabold text-white font-mono leading-none">0</span>
+                                <span id="json-meta-reports" class="text-[10px] text-slate-500">eventos log</span>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-chart-column text-sm"></i>
+                        </div>
+                    </button>
                 </div>
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-                    <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                        <span id="json-filename-label" class="font-mono text-xs text-emerald-400 font-semibold">incidencias.json</span>
-                        <span class="text-[11px] text-slate-400">application/json</span>
+
+                <!-- Franja de último evento en tiempo real -->
+                <div id="json-live-feed-strip" class="px-4 py-2.5 rounded-2xl bg-[#070908] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold shrink-0">
+                            <i class="fa-solid fa-bolt"></i>Flujo Live
+                        </span>
+                        <span id="json-last-event-text" class="text-slate-300 truncate">Conectado a Bandeja Omnicanal y Centro de Incidencias. Esperando nuevos mensajes...</span>
                     </div>
-                    <pre id="json-preview-code" class="p-4 text-xs font-mono overflow-auto max-h-[55vh] leading-relaxed text-slate-200"></pre>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                            <input id="json-autofollow-toggle" type="checkbox" checked onchange="toggleJsonAutoFollow(this.checked)" class="accent-emerald-500 w-3.5 h-3.5 rounded">
+                            <span>Seguir último entrante</span>
+                        </label>
+                        <button type="button" id="json-last-event-btn" onclick="openLatestJsonEvent()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-[11px] font-bold transition">
+                            Ver ahora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Espacio de trabajo dividido estilo IDE (Explorador + Visor Pro) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <!-- Columna Izquierda: Explorador de archivos .json individuales -->
+                    <aside class="lg:col-span-4 bg-[#070908] rounded-2xl border border-slate-800 shadow-card overflow-hidden flex flex-col max-h-[72vh]">
+                        <div class="p-3.5 border-b border-slate-800 space-y-2.5 shrink-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 id="json-explorer-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Archivos .json</h3>
+                                <span id="json-explorer-count" class="px-2 py-0.5 rounded-full bg-emerald-950/75 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold font-mono">0</span>
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px]"></i>
+                                <input id="json-explorer-search" type="text" oninput="renderJsonCenter()" placeholder="Filtrar chat, número, ticket o .json..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#0d1110] border border-slate-800 focus:border-emerald-500 text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div id="json-files-list" class="flex-1 overflow-y-auto p-2.5 space-y-2"></div>
+                    </aside>
+
+                    <!-- Columna Derecha: Visor JSON con Resumen Contextual y Números de Línea -->
+                    <div class="lg:col-span-8 bg-[#070908] rounded-2xl border border-slate-800 shadow-card overflow-hidden flex flex-col">
+                        <!-- Barra superior del archivo -->
+                        <div class="px-4 py-3 bg-[#0d1110] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span id="json-filename-label" class="font-mono text-xs text-emerald-300 font-bold truncate max-w-[260px] sm:max-w-md">conversaciones.json</span>
+                                <span id="json-stat-items" class="px-2 py-0.5 rounded-full bg-black/50 border border-slate-800 text-[10px] font-semibold text-slate-300">—</span>
+                                <span id="json-stat-lines" class="px-2 py-0.5 rounded-full bg-black/50 border border-slate-800 text-[10px] font-mono text-slate-400">0 líneas</span>
+                                <span id="json-stat-size" class="px-2 py-0.5 rounded-full bg-black/50 border border-slate-800 text-[10px] font-mono text-slate-400">0 B</span>
+                            </div>
+                            <div id="json-context-actions" class="flex items-center gap-1.5 flex-wrap shrink-0"></div>
+                        </div>
+
+                        <!-- Resumen visual legible (últimos mensajes del chat o datos del ticket) -->
+                        <div id="json-visual-preview" class="hidden px-4 py-3 bg-[#050807] border-b border-slate-800/80 text-xs"></div>
+
+                        <!-- Código JSON con números de línea -->
+                        <div id="json-preview-wrapper" class="flex overflow-auto max-h-[54vh] font-mono text-[11.5px] leading-[1.6]">
+                            <pre id="json-line-numbers" class="select-none text-right pr-3 pl-3 py-4 text-slate-600 border-r border-slate-800/80 shrink-0 m-0" style="min-width: 3rem;"></pre>
+                            <pre id="json-preview-code" class="py-4 px-4 text-slate-200 m-0 flex-1 whitespace-pre"></pre>
+                        </div>
+
+                        <!-- Historial breve de eventos recientes sincronizados -->
+                        <div class="px-4 py-2.5 bg-[#0d1110] border-t border-slate-800 flex items-center gap-2 overflow-x-auto">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Recientes:</span>
+                            <div id="json-recent-events" class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-[10px] text-slate-500 italic">Sin eventos aún en esta sesión.</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </main>
@@ -2529,7 +2761,13 @@
             selectedChatId: 'c1',
             channelFilter: 'all',
             composerMode: 'agent',
-            currentJsonType: 'incidents',
+            currentJsonType: 'chats',
+            selectedJsonItemId: 'ALL',
+            jsonAutoFollow: true,
+            jsonLastSyncAt: null,
+            jsonLastEvent: null,
+            jsonSyncLog: [],
+            jsonNewChatIds: {},
             pendingOtp: null,
             pendingRecEmail: null,
             tenants: {
@@ -2906,7 +3144,7 @@
                     ? 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm'
                     : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
             });
-            if (view === 'json') renderJsonCenter();
+            if (view === 'json') selectJsonType(appState.currentJsonType || 'chats', appState.selectedJsonItemId || 'ALL');
             if (view === 'pulsedesk' && typeof window.pdRefreshView === 'function') window.pdRefreshView();
             if (view === 'ai-training') renderAITraining();
             if (view === 'users') renderUsersPanel();
@@ -3219,6 +3457,9 @@
                     tenants: appState.tenants
                 }));
             } catch (_) {}
+            if (typeof pfScheduleJsonCenterRefresh === 'function') {
+                pfScheduleJsonCenterRefresh();
+            }
         }
 
         function pfLoadAppState() {
@@ -3522,7 +3763,17 @@
                 });
             });
 
-            if (updated) pfSaveAppState();
+            if (updated) {
+                if (typeof pfRecordJsonSyncEvent === 'function') {
+                    pfRecordJsonSyncEvent({
+                        type: 'status_update',
+                        targetTab: 'chats',
+                        targetId: appState.selectedChatId || 'ALL',
+                        label: 'Estados de entrega WhatsApp actualizados en JSON'
+                    });
+                }
+                pfSaveAppState();
+            }
             return updated;
         }
 
@@ -3605,6 +3856,16 @@
                 }
                 waBridgeRuntime.receivedCount += 1;
                 logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (${chat.phone}).`);
+            }
+            if (typeof pfRecordJsonSyncEvent === 'function') {
+                pfRecordJsonSyncEvent({
+                    type: isEcho ? 'outbound_chat' : 'incoming_chat',
+                    targetTab: 'chats',
+                    targetId: chat.id,
+                    label: isEcho
+                        ? `Eco WA enviado a ${chat.name}`
+                        : `Nuevo mensaje de ${chat.name}: "${String(msg.text || '').slice(0, 42)}"`
+                });
             }
             pfSaveAppState();
 
@@ -4713,6 +4974,14 @@
                 getTenant().chats.unshift(chat);
                 logAudit('CRM', 'Info', `Nuevo chat creado: ${name} (${formattedPhone}).`);
             }
+            if (typeof pfRecordJsonSyncEvent === 'function') {
+                pfRecordJsonSyncEvent({
+                    type: 'new_chat',
+                    targetTab: 'chats',
+                    targetId: chat.id,
+                    label: `Chat agregado en Bandeja: ${chat.name} (${formattedPhone})`
+                });
+            }
 
             appState.selectedChatId = chat.id;
             closeModal('modal-new-chat');
@@ -5109,6 +5378,10 @@
             document.getElementById('detail-model').textContent = getTenant().aiConfig.model;
             document.getElementById('detail-area').value = c.area;
             document.getElementById('detail-notes').value = c.notes || '';
+            const djf = document.getElementById('detail-json-filename');
+            const djm = document.getElementById('detail-json-meta');
+            if (djf && typeof pfBuildChatJsonFilename === 'function') djf.textContent = pfBuildChatJsonFilename(c);
+            if (djm) djm.textContent = `${(c.messages || []).length} mensaje(s) · reflejado en vivo`;
 
             const agents = ['Agente IA', ...getTenant().users.map(u => u.name)];
             document.getElementById('detail-assignee').innerHTML = agents.map(a => `<option value="${escapeHtml(a)}" ${a === c.assignee ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
@@ -5152,6 +5425,14 @@
                 };
                 c.lastActivityMs = Date.now();
                 c.messages.push(msgObj);
+                if (typeof pfRecordJsonSyncEvent === 'function') {
+                    pfRecordJsonSyncEvent({
+                        type: 'outbound_chat',
+                        targetTab: 'chats',
+                        targetId: c.id,
+                        label: `Mensaje enviado a ${c.name}: "${txt.slice(0, 38)}"`
+                    });
+                }
                 renderActiveChat(); renderChatList(); pfSaveAppState();
 
                 if (isWa) {
@@ -5170,7 +5451,17 @@
                     renderActiveChat(); renderChatList(); pfSaveAppState();
                 }
             } else {
-                c.messages.push({ sender: 'passenger', text: txt, time: getTime(), source: 'Simulación' });
+                c.lastActivityMs = Date.now();
+                c.lastInboundMs = Date.now();
+                c.messages.push({ sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación' });
+                if (typeof pfRecordJsonSyncEvent === 'function') {
+                    pfRecordJsonSyncEvent({
+                        type: 'incoming_chat',
+                        targetTab: 'chats',
+                        targetId: c.id,
+                        label: `Mensaje simulado de ${c.name}: "${txt.slice(0, 38)}"`
+                    });
+                }
                 renderActiveChat(); renderChatList(); pfSaveAppState();
                 if (c.aiEnabled) {
                     document.getElementById('ai-typing-indicator').classList.remove('hidden');
@@ -5219,8 +5510,186 @@
             document.getElementById('openManualModalBtn')?.click();
         }
 
+        function pfSlugJson(str) {
+            return String(str || 'registro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 36) || 'item';
+        }
+
+        function pfBuildChatJsonFilename(chat) {
+            if (!chat) return 'chat.json';
+            return `chat_${pfSlugJson(chat.name)}_${pfSlugJson(chat.id)}.json`;
+        }
+
+        function pfFormatBytes(bytes) {
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function pfGetAllIncidentsSnapshot() {
+            let active = [], history = [];
+            if (window.__pfIncidentsApi) {
+                active = window.__pfIncidentsApi.getCards() || [];
+                history = window.__pfIncidentsApi.getHistory() || [];
+            } else {
+                try { active = JSON.parse(localStorage.getItem('pulsedesk_wa_cards_v1') || '[]'); } catch (_) {}
+                try { history = JSON.parse(localStorage.getItem('pulsedesk_wa_incident_history_v1') || '[]'); } catch (_) {}
+            }
+            return { active, history };
+        }
+
         function downloadActiveChatJSON() {
-            const c = getChat(); if (c) downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), chat: c }, `chat_${c.id}.json`);
+            const c = getChat();
+            if (!c) return;
+            downloadJSONFile({
+                tenant: getTenant().name,
+                exportedAt: new Date().toISOString(),
+                archivo: pfBuildChatJsonFilename(c),
+                chat: c
+            }, pfBuildChatJsonFilename(c));
+        }
+
+        function openActiveChatInJsonCenter() {
+            const c = getChat();
+            if (!c) return;
+            appState.selectedJsonItemId = c.id;
+            delete appState.jsonNewChatIds[c.id];
+            switchView('json');
+            selectJsonType('chats', c.id);
+        }
+
+        window.openChatInJsonCenter = function(chatId) {
+            if (!chatId) return;
+            appState.selectedJsonItemId = chatId;
+            delete appState.jsonNewChatIds[chatId];
+            switchView('json');
+            selectJsonType('chats', chatId);
+        };
+
+        window.openIncidentInJsonCenter = function(incidentId) {
+            if (!incidentId) return;
+            appState.selectedJsonItemId = incidentId;
+            switchView('json');
+            selectJsonType('incidents', incidentId);
+        };
+
+        let __pfJsonRefreshTimer = null;
+        function pfScheduleJsonCenterRefresh() {
+            if (__pfJsonRefreshTimer) return;
+            __pfJsonRefreshTimer = setTimeout(() => {
+                __pfJsonRefreshTimer = null;
+                pfUpdateJsonBadges();
+                if (appState.currentView === 'json') renderJsonCenter();
+            }, 80);
+        }
+
+        function pfFlashElement(el) {
+            if (!el) return;
+            el.classList.remove('pf-sync-flash');
+            void el.offsetWidth;
+            el.classList.add('pf-sync-flash');
+        }
+
+        function pfRecordJsonSyncEvent(ev) {
+            if (!ev || !ev.label) return;
+            const entry = {
+                id: `ev-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                at: Date.now(),
+                timeLabel: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                type: ev.type || 'sync',
+                targetTab: ev.targetTab || 'chats',
+                targetId: ev.targetId || 'ALL',
+                label: String(ev.label)
+            };
+            appState.jsonLastSyncAt = entry.timeLabel;
+            appState.jsonLastEvent = entry;
+            if (!Array.isArray(appState.jsonSyncLog)) appState.jsonSyncLog = [];
+            appState.jsonSyncLog.unshift(entry);
+            if (appState.jsonSyncLog.length > 18) appState.jsonSyncLog = appState.jsonSyncLog.slice(0, 18);
+
+            if ((entry.type === 'incoming_chat' || entry.type === 'new_chat') && entry.targetId && entry.targetId !== 'ALL') {
+                appState.jsonNewChatIds[entry.targetId] = Date.now();
+                if (appState.currentView === 'json' && appState.currentJsonType === 'chats' && appState.jsonAutoFollow) {
+                    appState.selectedJsonItemId = entry.targetId;
+                }
+            } else if ((entry.type === 'incident_created' || entry.type === 'incident_updated') && entry.targetId && entry.targetId !== 'ALL') {
+                if (appState.currentView === 'json' && appState.currentJsonType === 'incidents' && appState.jsonAutoFollow) {
+                    appState.selectedJsonItemId = entry.targetId;
+                }
+            }
+
+            pfUpdateJsonBadges(entry.type === 'incoming_chat' || entry.type === 'new_chat' || entry.type === 'incident_created');
+            if (appState.currentView === 'json') {
+                renderJsonCenter();
+            }
+        }
+
+        window.pfNotifyJsonCenterFromIncidents = function(reason, cardId) {
+            const labelMap = {
+                cards: cardId ? `Incidencia sincronizada (${cardId})` : 'Tablero de incidencias sincronizado en JSON',
+                history: 'Historial de incidencias actualizado en JSON'
+            };
+            pfRecordJsonSyncEvent({
+                type: reason === 'cards' ? 'incident_updated' : 'history_updated',
+                targetTab: 'incidents',
+                targetId: cardId || 'ALL',
+                label: labelMap[reason] || 'Datos de incidencias actualizados en JSON'
+            });
+        };
+
+        function pfUpdateJsonBadges(flash = false) {
+            const t = getTenant();
+            const chats = (t && Array.isArray(t.chats)) ? t.chats : [];
+            const { active, history } = pfGetAllIncidentsSnapshot();
+            const totalItems = chats.length + active.length;
+            const totalMsgs = chats.reduce((a, c) => a + (Array.isArray(c.messages) ? c.messages.length : 0), 0);
+
+            const sideBadge = document.getElementById('sidebar-json-badge');
+            if (sideBadge) {
+                sideBadge.textContent = String(totalItems);
+                if (flash) pfFlashElement(sideBadge);
+            }
+            const incChip = document.getElementById('pf-inc-json-sync-chip-text');
+            if (incChip) {
+                incChip.textContent = `JSON: ${chats.length} chats · ${active.length} tickets`;
+                if (flash) pfFlashElement(document.getElementById('pf-inc-json-sync-chip'));
+            }
+            const syncTxt = document.getElementById('json-live-sync-text');
+            if (syncTxt) {
+                syncTxt.textContent = appState.jsonLastSyncAt ? `En vivo · ${appState.jsonLastSyncAt}` : `Sincronizado (${totalItems} archivos)`;
+            }
+            const cc = document.getElementById('json-count-chats');
+            const cm = document.getElementById('json-meta-chats');
+            const cl = document.getElementById('json-tab-chats-live');
+            if (cc) cc.textContent = String(chats.length);
+            if (cm) cm.textContent = `${totalMsgs} mensaje(s)`;
+            if (cl) cl.classList.toggle('hidden', Object.keys(appState.jsonNewChatIds || {}).length === 0 && !chats.some(c => (c.unread || 0) > 0));
+
+            const ic = document.getElementById('json-count-incidents');
+            const im = document.getElementById('json-meta-incidents');
+            if (ic) ic.textContent = String(active.length);
+            if (im) im.textContent = `${history.length} en historial`;
+
+            const ac = document.getElementById('json-count-ai');
+            const am = document.getElementById('json-meta-ai');
+            if (ac) ac.textContent = String((t.aiConfig && Array.isArray(t.aiConfig.kb)) ? t.aiConfig.kb.length : 0);
+            if (am) am.textContent = t.aiConfig ? t.aiConfig.model : 'IA';
+
+            const rc = document.getElementById('json-count-reports');
+            const rm = document.getElementById('json-meta-reports');
+            const audLen = Array.isArray(t.auditLog) ? t.auditLog.length : 0;
+            if (rc) rc.textContent = String(audLen);
+            if (rm) rm.textContent = `${Object.keys(t.areaMetrics || {}).length} áreas · log`;
+        }
+
+        function toggleJsonAutoFollow(val) {
+            appState.jsonAutoFollow = Boolean(val);
+            showToast(val ? 'Auto-seguir último chat/ticket entrante activado' : 'Auto-seguir pausado', 'info');
+        }
+
+        function openLatestJsonEvent() {
+            const ev = appState.jsonLastEvent;
+            if (!ev) return;
+            selectJsonType(ev.targetTab || 'chats', ev.targetId || 'ALL');
         }
 
         window.addEventListener('message', (event) => {
@@ -5233,46 +5702,494 @@
         });
 
         // =====================================================================
-        // CENTRO JSON (INCIDENCIAS, IA, CHATS, REPORTES)
+        // CENTRO JSON EN VIVO (EXPLORADOR DE CHATS, INCIDENCIAS, IA Y REPORTES)
         // =====================================================================
-        function getJsonData(type) {
+        function getJsonData(type, itemId) {
             const t = getTenant();
+            const selId = itemId !== undefined ? itemId : (appState.selectedJsonItemId || 'ALL');
+            const today = new Date().toISOString().slice(0, 10);
+
+            if (type === 'chats') {
+                const sortedChats = (t.chats || []).slice().sort((a, b) => Number(b.lastActivityMs || b.lastInboundMs || 0) - Number(a.lastActivityMs || a.lastInboundMs || 0));
+                if (selId && selId !== 'ALL') {
+                    const chat = sortedChats.find(c => c.id === selId);
+                    if (chat) {
+                        return {
+                            file: pfBuildChatJsonFilename(chat),
+                            itemCountLabel: `${(chat.messages || []).length} mensaje(s)`,
+                            metaObj: { kind: 'chat', chat },
+                            data: {
+                                tenant: t.name,
+                                exportedAt: new Date().toISOString(),
+                                archivo: pfBuildChatJsonFilename(chat),
+                                totalMensajes: (chat.messages || []).length,
+                                chat
+                            }
+                        };
+                    }
+                }
+                const totalMsgs = sortedChats.reduce((a, c) => a + (c.messages ? c.messages.length : 0), 0);
+                return {
+                    file: `conversaciones_${t.id}_${today}.json`,
+                    itemCountLabel: `${sortedChats.length} chats · ${totalMsgs} msgs`,
+                    metaObj: { kind: 'chats_all' },
+                    data: {
+                        tenant: t.name,
+                        syncedAt: new Date().toISOString(),
+                        totalChats: sortedChats.length,
+                        totalMensajes: totalMsgs,
+                        chats: sortedChats
+                    }
+                };
+            }
+
             if (type === 'incidents' || type === 'pipeline') {
-                let active = [], history = [];
-                if (window.__pfIncidentsApi) {
-                    active = window.__pfIncidentsApi.getCards();
-                    history = window.__pfIncidentsApi.getHistory();
-                } else {
-                    try { active = JSON.parse(localStorage.getItem('pulsedesk_wa_cards_v1') || '[]'); } catch (_) {}
+                const { active, history } = pfGetAllIncidentsSnapshot();
+                if (selId === 'ACTIVE_ONLY') {
+                    return {
+                        file: `incidencias_activas_${t.id}_${today}.json`,
+                        itemCountLabel: `${active.length} activas`,
+                        metaObj: { kind: 'incidents_all' },
+                        data: { exportedAt: new Date().toISOString(), tenant: t.name, totalActivas: active.length, incidencias: active }
+                    };
+                }
+                if (selId === 'HISTORY_ONLY') {
+                    return {
+                        file: `historial_incidencias_${t.id}_${today}.json`,
+                        itemCountLabel: `${history.length} archivadas`,
+                        metaObj: { kind: 'incidents_all' },
+                        data: { exportedAt: new Date().toISOString(), tenant: t.name, totalHistorial: history.length, historial: history }
+                    };
+                }
+                if (selId && selId.startsWith('hist:')) {
+                    const hid = selId.slice(5);
+                    const hItem = history.find(h => h.id === hid);
+                    if (hItem) {
+                        return {
+                            file: hItem.archivo_json || `historial_${pfSlugJson(hItem.id)}.json`,
+                            itemCountLabel: `${(hItem.messages || []).length} msg · historial`,
+                            metaObj: { kind: 'history_item', incident: hItem },
+                            data: { tenant: t.name, origen: 'historial', exportedAt: new Date().toISOString(), incidencia: hItem }
+                        };
+                    }
+                }
+                if (selId && selId !== 'ALL') {
+                    const card = active.find(c => c.id === selId);
+                    if (card) {
+                        return {
+                            file: card.archivo_json || `incidencia_${pfSlugJson(card.id)}.json`,
+                            itemCountLabel: `${(card.messages || []).length} msg · ${card.status}`,
+                            metaObj: { kind: 'incident', incident: card },
+                            data: { tenant: t.name, origen: 'tablero_activo', exportedAt: new Date().toISOString(), incidencia: card }
+                        };
+                    }
                 }
                 return {
-                    file: `incidencias_${t.id}_${new Date().toISOString().slice(0, 10)}.json`,
+                    file: `incidencias_${t.id}_${today}.json`,
+                    itemCountLabel: `${active.length} activas · ${history.length} hist.`,
+                    metaObj: { kind: 'incidents_all' },
                     data: { exportedAt: new Date().toISOString(), tenant: t.name, totalActivas: active.length, totalHistorial: history.length, incidencias: active, historial: history }
                 };
             }
-            if (type === 'ai') return { file: `entrenamiento_ia_${t.id}.json`, data: { tenant: t.name, aiConfig: t.aiConfig } };
-            if (type === 'chats') return { file: `conversaciones_${t.id}.json`, data: { tenant: t.name, chats: t.chats } };
-            return { file: `reportes_auditoria_${t.id}.json`, data: { tenant: t.name, areaMetrics: t.areaMetrics, auditLog: t.auditLog } };
+
+            if (type === 'ai') {
+                if (selId === 'PROMPT_ONLY') {
+                    return {
+                        file: `prompt_ia_${t.id}.json`,
+                        itemCountLabel: `Tono: ${t.aiConfig.tone}`,
+                        metaObj: { kind: 'ai' },
+                        data: { tenant: t.name, model: t.aiConfig.model, prompt: t.aiConfig.prompt, tone: t.aiConfig.tone, temp: t.aiConfig.temp, hours: t.aiConfig.hours, escalation: t.aiConfig.escalation }
+                    };
+                }
+                if (selId === 'KB_ONLY') {
+                    return {
+                        file: `knowledge_base_${t.id}.json`,
+                        itemCountLabel: `${(t.aiConfig.kb || []).length} registros KB`,
+                        metaObj: { kind: 'ai' },
+                        data: { tenant: t.name, total: (t.aiConfig.kb || []).length, knowledgeBase: t.aiConfig.kb || [] }
+                    };
+                }
+                return {
+                    file: `entrenamiento_ia_${t.id}.json`,
+                    itemCountLabel: `${(t.aiConfig.kb || []).length} KB`,
+                    metaObj: { kind: 'ai' },
+                    data: { tenant: t.name, aiConfig: t.aiConfig }
+                };
+            }
+
+            if (selId === 'METRICS_ONLY') {
+                return {
+                    file: `metricas_areas_${t.id}.json`,
+                    itemCountLabel: `${Object.keys(t.areaMetrics || {}).length} áreas`,
+                    metaObj: { kind: 'reports' },
+                    data: { tenant: t.name, channelDist: t.channelDist, areaMetrics: t.areaMetrics }
+                };
+            }
+            if (selId === 'AUDIT_ONLY') {
+                return {
+                    file: `auditoria_${t.id}.json`,
+                    itemCountLabel: `${(t.auditLog || []).length} eventos`,
+                    metaObj: { kind: 'reports' },
+                    data: { tenant: t.name, totalLogs: (t.auditLog || []).length, auditLog: t.auditLog }
+                };
+            }
+            return {
+                file: `reportes_auditoria_${t.id}.json`,
+                itemCountLabel: `${(t.auditLog || []).length} logs`,
+                metaObj: { kind: 'reports' },
+                data: { tenant: t.name, areaMetrics: t.areaMetrics, channelDist: t.channelDist, auditLog: t.auditLog }
+            };
         }
 
-        function selectJsonType(type) {
+        function selectJsonType(type, itemId = null) {
             if (type === 'pipeline') type = 'incidents';
             appState.currentJsonType = type;
-            ['incidents', 'ai', 'chats', 'reports'].forEach(k => {
+            appState.selectedJsonItemId = itemId || 'ALL';
+            ['chats', 'incidents', 'ai', 'reports'].forEach(k => {
                 const tab = document.getElementById(`json-tab-${k}`);
-                if (tab) tab.className = k === type ? 'p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left' : 'p-3 rounded-2xl border border-slate-200 bg-white text-left';
+                if (!tab) return;
+                tab.className = k === type
+                    ? 'pf-json-card-tab pf-json-card-tab-active p-4 rounded-2xl text-left flex items-start justify-between gap-3'
+                    : 'pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3';
             });
             renderJsonCenter();
         }
 
-        function renderJsonCenter() {
-            const { file, data } = getJsonData(appState.currentJsonType);
-            document.getElementById('json-filename-label').textContent = file;
-            document.getElementById('json-preview-code').innerHTML = syntaxHighlightJSON(data);
+        function selectJsonItem(itemId) {
+            appState.selectedJsonItemId = itemId;
+            if (appState.currentJsonType === 'chats' && itemId !== 'ALL') {
+                delete appState.jsonNewChatIds[itemId];
+            }
+            renderJsonCenter();
         }
 
-        function copyCurrentJSON() { copyText(JSON.stringify(getJsonData(appState.currentJsonType).data, null, 2)); }
-        function downloadCurrentJSON() { const { file, data } = getJsonData(appState.currentJsonType); downloadJSONFile(data, file); }
+        function pfRenderJsonExplorerList() {
+            const t = getTenant();
+            const type = appState.currentJsonType;
+            const listEl = document.getElementById('json-files-list');
+            const titleEl = document.getElementById('json-explorer-title');
+            const cntEl = document.getElementById('json-explorer-count');
+            if (!listEl) return;
+            const q = (document.getElementById('json-explorer-search')?.value || '').trim().toLowerCase();
+            const selId = appState.selectedJsonItemId || 'ALL';
+            const nowMs = Date.now();
+            let itemsHtml = '';
+            let shownCount = 0;
+
+            const bundleBtn = (id, title, subtitle, iconCls, badgeTxt) => `
+                <button type="button" onclick="selectJsonItem('${escapeHtml(id)}')" class="w-full text-left p-2.5 rounded-xl pf-json-file-item ${selId === id ? 'pf-json-file-item-active' : ''} flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex items-start gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-950/80 border border-emerald-500/35 flex items-center justify-center shrink-0 mt-0.5"><i class="${iconCls} text-xs"></i></span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${escapeHtml(title)}</p>
+                            <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(subtitle)}</p>
+                        </div>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded-md bg-black/60 border border-slate-800 text-[10px] font-mono text-emerald-300 shrink-0">${escapeHtml(badgeTxt)}</span>
+                </button>`;
+
+            if (type === 'chats') {
+                if (titleEl) titleEl.textContent = 'Chats reflejados (.json)';
+                const sorted = (t.chats || []).slice().sort((a, b) => Number(b.lastActivityMs || b.lastInboundMs || 0) - Number(a.lastActivityMs || a.lastInboundMs || 0));
+                const filtered = sorted.filter(c => {
+                    if (!q) return true;
+                    const fn = pfBuildChatJsonFilename(c);
+                    const lastTxt = ((c.messages || [])[c.messages.length - 1]?.text || '');
+                    return `${c.name || ''} ${c.phone || ''} ${c.channel || ''} ${fn} ${lastTxt}`.toLowerCase().includes(q);
+                });
+                shownCount = filtered.length;
+                itemsHtml += bundleBtn('ALL', `conversaciones_${t.id}.json`, `Paquete completo · ${sorted.length} chats`, 'fa-solid fa-layer-group text-emerald-400', `${sorted.length}`);
+                itemsHtml += filtered.map(c => {
+                    const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+                    const fn = pfBuildChatJsonFilename(c);
+                    const lastMsg = (c.messages || [])[c.messages.length - 1];
+                    const msgCount = (c.messages || []).length;
+                    const isFresh = Boolean(appState.jsonNewChatIds[c.id] && (nowMs - appState.jsonNewChatIds[c.id]) < 5 * 60 * 1000);
+                    return `
+                        <button type="button" onclick="selectJsonItem('${escapeHtml(c.id)}')" class="w-full text-left p-2.5 rounded-xl pf-json-file-item ${selId === c.id ? 'pf-json-file-item-active' : ''} space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-5 h-5 rounded-md ${cm.bg} text-white flex items-center justify-center text-[10px] shrink-0"><i class="${cm.icon}"></i></span>
+                                    <span class="text-xs font-bold text-white truncate">${escapeHtml(c.name)}</span>
+                                    ${isFresh ? '<span class="px-1.5 py-0.2 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold shrink-0">NUEVO</span>' : ''}
+                                </div>
+                                <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(lastMsg?.time || '')}</span>
+                            </div>
+                            <p class="font-mono text-[10px] text-emerald-300/90 truncate">${escapeHtml(fn)}</p>
+                            <div class="flex items-center justify-between gap-2 text-[10px]">
+                                <span class="text-slate-400 truncate">${escapeHtml(lastMsg?.text || 'Sin mensajes aún')}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-black/60 border border-slate-800 text-slate-300 font-mono shrink-0">${msgCount} msg</span>
+                            </div>
+                        </button>`;
+                }).join('') || `<p class="text-xs text-slate-500 text-center py-6">Ningún chat coincide con el filtro.</p>`;
+            } else if (type === 'incidents') {
+                if (titleEl) titleEl.textContent = 'Tickets e historial (.json)';
+                const { active, history } = pfGetAllIncidentsSnapshot();
+                const matchCard = (c) => !q || `${c.title || ''} ${c.client || ''} ${c.category || ''} ${c.status || ''} ${c.archivo_json || ''} ${c.summary || ''}`.toLowerCase().includes(q);
+                const fAct = active.filter(matchCard);
+                const fHist = history.filter(matchCard);
+                shownCount = fAct.length + fHist.length;
+                itemsHtml += bundleBtn('ALL', `incidencias_${t.id}.json`, `Activas + Historial completo`, 'fa-solid fa-database text-emerald-400', `${active.length + history.length}`);
+                itemsHtml += bundleBtn('ACTIVE_ONLY', 'Solo incidencias activas', `Tablero abierto`, 'fa-solid fa-ticket text-sky-400', `${active.length}`);
+                itemsHtml += bundleBtn('HISTORY_ONLY', 'Solo historial archivado', `Tickets cerrados / cierres diarios`, 'fa-solid fa-clock-rotate-left text-amber-400', `${history.length}`);
+                if (fAct.length) {
+                    itemsHtml += `<p class="px-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Activas (${fAct.length})</p>`;
+                    itemsHtml += fAct.map(c => {
+                        const dot = c.priority === 'Crítica' ? 'bg-rose-500' : (c.priority === 'Alta' ? 'bg-emerald-400' : (c.priority === 'Media' ? 'bg-amber-400' : 'bg-slate-500'));
+                        return `
+                            <button type="button" onclick="selectJsonItem('${escapeHtml(c.id)}')" class="w-full text-left p-2.5 rounded-xl pf-json-file-item ${selId === c.id ? 'pf-json-file-item-active' : ''} space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="flex items-center gap-1.5 min-w-0">
+                                        <span class="w-2 h-2 rounded-full ${dot} shrink-0"></span>
+                                        <span class="text-xs font-bold text-white truncate">${escapeHtml(c.title || 'Incidencia')}</span>
+                                    </span>
+                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/60 border border-slate-800 text-slate-300 shrink-0">${escapeHtml(c.status || '')}</span>
+                                </div>
+                                <p class="font-mono text-[10px] text-emerald-300/90 truncate">${escapeHtml(c.archivo_json || c.id + '.json')}</p>
+                                <p class="text-[10px] text-slate-400 truncate">${escapeHtml(c.client || '')} · ${(c.messages || []).length} msg</p>
+                            </button>`;
+                    }).join('');
+                }
+                if (fHist.length) {
+                    itemsHtml += `<p class="px-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Historial (${fHist.length})</p>`;
+                    itemsHtml += fHist.slice(0, 40).map(h => `
+                        <button type="button" onclick="selectJsonItem('hist:${escapeHtml(h.id)}')" class="w-full text-left p-2.5 rounded-xl pf-json-file-item ${selId === 'hist:' + h.id ? 'pf-json-file-item-active' : ''} space-y-1 opacity-90">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-slate-200 truncate">${escapeHtml(h.title || 'Archivada')}</span>
+                                <span class="text-[9px] font-mono text-amber-300 shrink-0">${escapeHtml(h.resolvedDateKey || 'Hist.')}</span>
+                            </div>
+                            <p class="font-mono text-[10px] text-slate-400 truncate">${escapeHtml(h.archivo_json || h.id + '.json')}</p>
+                        </button>`).join('');
+                }
+            } else if (type === 'ai') {
+                if (titleEl) titleEl.textContent = 'Entrenamiento IA (.json)';
+                shownCount = 3;
+                itemsHtml += bundleBtn('ALL', `entrenamiento_ia_${t.id}.json`, `Prompt + reglas + KB completa`, 'fa-solid fa-brain text-violet-400', `${(t.aiConfig.kb || []).length}`);
+                itemsHtml += bundleBtn('PROMPT_ONLY', `prompt_ia_${t.id}.json`, `Instrucciones maestras y tono`, 'fa-solid fa-terminal text-emerald-400', t.aiConfig.tone || 'IA');
+                itemsHtml += bundleBtn('KB_ONLY', `knowledge_base_${t.id}.json`, `Base de Conocimiento (RAG)`, 'fa-solid fa-book text-sky-400', `${(t.aiConfig.kb || []).length} KB`);
+            } else {
+                if (titleEl) titleEl.textContent = 'Reportes y auditoría (.json)';
+                shownCount = 3;
+                itemsHtml += bundleBtn('ALL', `reportes_auditoria_${t.id}.json`, `Métricas + canales + log completo`, 'fa-solid fa-chart-column text-amber-400', `${(t.auditLog || []).length}`);
+                itemsHtml += bundleBtn('METRICS_ONLY', `metricas_areas_${t.id}.json`, `Desempeño por área y canal`, 'fa-solid fa-gauge-high text-emerald-400', `${Object.keys(t.areaMetrics || {}).length}`);
+                itemsHtml += bundleBtn('AUDIT_ONLY', `auditoria_${t.id}.json`, `Historial inmutable de eventos`, 'fa-solid fa-shield-halved text-sky-400', `${(t.auditLog || []).length}`);
+            }
+
+            if (cntEl) cntEl.textContent = String(shownCount);
+            listEl.innerHTML = itemsHtml;
+        }
+
+        function renderJsonCenter() {
+            pfUpdateJsonBadges(false);
+            pfRenderJsonExplorerList();
+
+            const { file, data, itemCountLabel, metaObj } = getJsonData(appState.currentJsonType, appState.selectedJsonItemId);
+            const rawJson = JSON.stringify(data, null, 2);
+            const lineCount = rawJson.split('\n').length;
+            const byteSize = new Blob([rawJson]).size;
+
+            const lbl = document.getElementById('json-filename-label');
+            const stItems = document.getElementById('json-stat-items');
+            const stLines = document.getElementById('json-stat-lines');
+            const stSize = document.getElementById('json-stat-size');
+            const codeEl = document.getElementById('json-preview-code');
+            const gutterEl = document.getElementById('json-line-numbers');
+            const ctxEl = document.getElementById('json-context-actions');
+            const visEl = document.getElementById('json-visual-preview');
+
+            if (lbl) lbl.textContent = file;
+            if (stItems) stItems.textContent = itemCountLabel || '—';
+            if (stLines) stLines.textContent = `${lineCount} líneas`;
+            if (stSize) stSize.textContent = pfFormatBytes(byteSize);
+
+            if (gutterEl) {
+                const nums = [];
+                for (let i = 1; i <= Math.min(lineCount, 4000); i++) nums.push(i);
+                gutterEl.textContent = nums.join('\n') + (lineCount > 4000 ? '\n…' : '');
+            }
+            if (codeEl) {
+                if (rawJson.length > 260000) {
+                    codeEl.textContent = rawJson;
+                } else {
+                    codeEl.innerHTML = syntaxHighlightJSON(data);
+                }
+            }
+
+            // Botones contextuales cruzados (Bandeja ↔ Centro JSON ↔ Incidencias)
+            if (ctxEl) {
+                if (metaObj && metaObj.kind === 'chat' && metaObj.chat) {
+                    const cid = escapeHtml(metaObj.chat.id);
+                    ctxEl.innerHTML = `
+                        <button type="button" onclick="switchView('inbox'); selectChat('${cid}');" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"><i class="fa-brands fa-whatsapp mr-1"></i>Abrir chat</button>
+                        <button type="button" onclick="escalateChatFromJson('${cid}')" class="px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/40 text-[11px] font-bold transition"><i class="fa-solid fa-ticket mr-1"></i>Crear incidencia</button>`;
+                } else if (metaObj && metaObj.kind === 'incident' && metaObj.incident) {
+                    const iid = escapeHtml(metaObj.incident.id);
+                    const digits = String(metaObj.incident.waPhone || metaObj.incident.client || '').replace(/\D+/g, '');
+                    ctxEl.innerHTML = `
+                        <button type="button" onclick="switchView('pulsedesk'); if(window.__pfIncidentsApi) window.__pfIncidentsApi.openThread('${iid}');" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"><i class="fa-regular fa-comments mr-1"></i>Abrir hilo</button>
+                        ${digits.length >= 7 ? `<button type="button" onclick="if(window.__pfOpenWaChatFromIncident) window.__pfOpenWaChatFromIncident('${digits}');" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-whatsapp border border-emerald-500/40 text-[11px] font-bold transition"><i class="fa-brands fa-whatsapp mr-1"></i>Ver chat WA</button>` : ''}`;
+                } else if (metaObj && metaObj.kind === 'incidents_all') {
+                    ctxEl.innerHTML = `<button type="button" onclick="switchView('pulsedesk')" class="px-2.5 py-1 rounded-lg bg-[#070908] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition"><i class="fa-solid fa-ticket mr-1"></i>Ir a Incidencias</button>`;
+                } else if (metaObj && metaObj.kind === 'chats_all') {
+                    ctxEl.innerHTML = `<button type="button" onclick="switchView('inbox')" class="px-2.5 py-1 rounded-lg bg-[#070908] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition"><i class="fa-solid fa-inbox mr-1"></i>Ir a Bandeja</button>`;
+                } else if (metaObj && metaObj.kind === 'ai') {
+                    ctxEl.innerHTML = `<button type="button" onclick="switchView('ai-training')" class="px-2.5 py-1 rounded-lg bg-[#070908] hover:bg-slate-800 text-violet-300 border border-violet-500/35 text-[11px] font-bold transition"><i class="fa-solid fa-brain mr-1"></i>Editar IA</button>`;
+                } else {
+                    ctxEl.innerHTML = '';
+                }
+            }
+
+            // Resumen visual legible encima del JSON
+            if (visEl) {
+                if (metaObj && metaObj.kind === 'chat' && metaObj.chat) {
+                    const c = metaObj.chat;
+                    const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+                    const recent = (c.messages || []).slice(-2);
+                    visEl.classList.remove('hidden');
+                    visEl.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cm.pill}"><i class="${cm.icon} mr-1"></i>${cm.name}</span>
+                                <strong class="text-white truncate">${escapeHtml(c.name)}</strong>
+                                <span class="font-mono text-[11px] text-slate-400">${escapeHtml(c.phone || '')}</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400">Área: <strong class="text-emerald-300">${escapeHtml(c.area || '—')}</strong> · Agente: <strong class="text-slate-200">${escapeHtml(c.assignee || '—')}</strong></span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            ${recent.map(m => `<div class="px-2.5 py-1.5 rounded-lg ${m.sender === 'passenger' ? 'bg-[#0d1412] border border-emerald-900/60' : 'bg-emerald-950/45 border border-emerald-600/35'} truncate"><span class="font-bold text-[10px] ${m.sender === 'passenger' ? 'text-sky-300' : 'text-emerald-300'} mr-1.5">${m.sender === 'passenger' ? 'Cliente' : (m.sender === 'ai' ? 'IA' : 'Agente')} (${escapeHtml(m.time || '')}):</span><span class="text-slate-200">${escapeHtml(m.text || '')}</span></div>`).join('') || '<span class="text-slate-500">Sin mensajes en este chat todavía.</span>'}
+                        </div>`;
+                } else if (metaObj && (metaObj.kind === 'incident' || metaObj.kind === 'history_item') && metaObj.incident) {
+                    const inc = metaObj.incident;
+                    visEl.classList.remove('hidden');
+                    visEl.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-bold text-white">${escapeHtml(inc.title || '')}</span>
+                                <span class="text-slate-400 ml-2">${escapeHtml(inc.client || '')}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="px-2 py-0.5 rounded-full bg-black/60 border border-slate-700 text-[10px] font-bold text-amber-300">${escapeHtml(inc.priority || '')}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/40 text-[10px] font-bold text-emerald-300">${escapeHtml(inc.status || '')}</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">${escapeHtml(inc.summary || '')}</p>`;
+                } else {
+                    visEl.classList.add('hidden');
+                    visEl.innerHTML = '';
+                }
+            }
+
+            // Franja de último evento & recientes
+            const lastTxt = document.getElementById('json-last-event-text');
+            const lastBtn = document.getElementById('json-last-event-btn');
+            if (lastTxt && appState.jsonLastEvent) {
+                lastTxt.textContent = `${appState.jsonLastEvent.timeLabel} · ${appState.jsonLastEvent.label}`;
+                if (lastBtn) lastBtn.classList.remove('hidden');
+            }
+            const recBox = document.getElementById('json-recent-events');
+            if (recBox && Array.isArray(appState.jsonSyncLog) && appState.jsonSyncLog.length) {
+                recBox.innerHTML = appState.jsonSyncLog.slice(0, 6).map(ev => {
+                    const clr = ev.type === 'incoming_chat' || ev.type === 'new_chat' ? 'border-emerald-500/40 text-emerald-300 bg-emerald-950/50' : (ev.type.includes('incident') ? 'border-sky-500/40 text-sky-300 bg-sky-950/50' : 'border-slate-700 text-slate-300 bg-black/40');
+                    return `<button type="button" onclick="selectJsonType('${escapeHtml(ev.targetTab)}','${escapeHtml(ev.targetId)}')" class="px-2 py-0.5 rounded-full border ${clr} text-[10px] font-medium whitespace-nowrap hover:brightness-125 transition shrink-0">${escapeHtml(ev.timeLabel)} · ${escapeHtml(ev.label.slice(0, 34))}${ev.label.length > 34 ? '…' : ''}</button>`;
+                }).join('');
+            }
+            const af = document.getElementById('json-autofollow-toggle');
+            if (af) af.checked = Boolean(appState.jsonAutoFollow);
+        }
+
+        function escalateChatFromJson(chatId) {
+            const c = (getTenant().chats || []).find(x => x.id === chatId);
+            if (!c || !window.__pfIncidentsApi || !window.__pfIncidentsApi.createFromChat) return;
+            const created = window.__pfIncidentsApi.createFromChat(c, (CHANNEL_META[c.channel] && CHANNEL_META[c.channel].name) || c.channel);
+            if (created) {
+                showToast(`Incidencia creada y vinculada (${created.archivo_json})`, 'success', () => {
+                    switchView('pulsedesk');
+                    window.__pfIncidentsApi.openThread(created.id);
+                });
+                selectJsonType('incidents', created.id);
+            }
+        }
+
+        function handleJsonCenterImport(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const t = getTenant();
+                    let importedDesc = '';
+
+                    if (parsed && parsed.chat && typeof parsed.chat === 'object' && parsed.chat.id) {
+                        const idx = t.chats.findIndex(x => x.id === parsed.chat.id);
+                        if (idx !== -1) t.chats[idx] = parsed.chat;
+                        else t.chats.unshift(parsed.chat);
+                        pfSaveAppState();
+                        importedDesc = `Chat "${parsed.chat.name || parsed.chat.id}" importado.`;
+                        selectJsonType('chats', parsed.chat.id);
+                    } else if (parsed && Array.isArray(parsed.chats)) {
+                        parsed.chats.forEach(ch => {
+                            if (!ch || !ch.id) return;
+                            const idx = t.chats.findIndex(x => x.id === ch.id);
+                            if (idx !== -1) t.chats[idx] = ch;
+                            else t.chats.unshift(ch);
+                        });
+                        pfSaveAppState();
+                        importedDesc = `${parsed.chats.length} conversación(es) importadas.`;
+                        selectJsonType('chats', 'ALL');
+                    } else if (parsed && Array.isArray(parsed.conversaciones) && (Array.isArray(parsed.incidenciasActivas) || Array.isArray(parsed.incidencias))) {
+                        parsed.conversaciones.forEach(ch => {
+                            if (!ch || !ch.id) return;
+                            const idx = t.chats.findIndex(x => x.id === ch.id);
+                            if (idx !== -1) t.chats[idx] = ch;
+                            else t.chats.unshift(ch);
+                        });
+                        pfSaveAppState();
+                        const incArr = parsed.incidenciasActivas || parsed.incidencias || [];
+                        if (window.__pfIncidentsApi && window.__pfIncidentsApi.importCardsMerge) {
+                            window.__pfIncidentsApi.importCardsMerge(incArr);
+                        }
+                        importedDesc = `Respaldo completo importado (${parsed.conversaciones.length} chats, ${incArr.length} incidencias).`;
+                        selectJsonType('chats', 'ALL');
+                    } else if (parsed && (Array.isArray(parsed.cards) || Array.isArray(parsed.incidencias) || parsed.incidencia)) {
+                        const incArr = parsed.incidencia ? [parsed.incidencia] : (parsed.cards || parsed.incidencias || []);
+                        if (window.__pfIncidentsApi && window.__pfIncidentsApi.importCardsMerge) {
+                            window.__pfIncidentsApi.importCardsMerge(incArr);
+                        }
+                        importedDesc = `${incArr.length} incidencia(s) importada(s).`;
+                        selectJsonType('incidents', incArr[0]?.id || 'ALL');
+                    } else if (parsed && parsed.aiConfig && typeof parsed.aiConfig === 'object') {
+                        t.aiConfig = parsed.aiConfig;
+                        importedDesc = 'Configuración IA & RAG importada.';
+                        selectJsonType('ai', 'ALL');
+                    } else {
+                        showToast('Formato JSON no reconocido por Centro JSON.', 'warning');
+                        return;
+                    }
+
+                    renderAll();
+                    pfRecordJsonSyncEvent({ type: 'import', targetTab: appState.currentJsonType, targetId: appState.selectedJsonItemId, label: importedDesc });
+                    showToast(importedDesc, 'success');
+                } catch (_) {
+                    showToast('El archivo seleccionado no es un JSON válido.', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadFullSystemBackupJSON() {
+            const t = getTenant();
+            if (window.__pfIncidentsApi && window.__pfIncidentsApi.exportFullBackupJson) {
+                window.__pfIncidentsApi.exportFullBackupJson(t);
+            } else {
+                downloadJSONFile({ exportedAt: new Date().toISOString(), tenant: t.name, chats: t.chats, aiConfig: t.aiConfig, auditLog: t.auditLog }, `respaldo-completo-${t.id}.json`);
+            }
+        }
+
+        function copyCurrentJSON() { copyText(JSON.stringify(getJsonData(appState.currentJsonType, appState.selectedJsonItemId).data, null, 2)); }
+        function downloadCurrentJSON() { const { file, data } = getJsonData(appState.currentJsonType, appState.selectedJsonItemId); downloadJSONFile(data, file); }
 
         // =====================================================================
         // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
@@ -5596,6 +6513,7 @@
             renderUserWidgets();
             renderChatList();
             renderActiveChat();
+            if (typeof pfUpdateJsonBadges === 'function') pfUpdateJsonBadges(false);
             if (appState.currentView === 'json') renderJsonCenter();
             if (appState.currentView === 'ai-training') renderAITraining();
             if (appState.currentView === 'users') renderUsersPanel();
@@ -6256,6 +7174,9 @@
       try {
         const safePayload = buildSafeExportPayload(state.cards);
         localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(safePayload.cards));
+        if (typeof window.pfNotifyJsonCenterFromIncidents === 'function') {
+          window.pfNotifyJsonCenterFromIncidents('cards', state.activeJsonCardId || null);
+        }
       } catch (e) {
         showToast('No se pudo guardar en localStorage.', 'warn');
       }
@@ -6600,6 +7521,7 @@
                 <i class="fa-regular fa-comments"></i><span>Hilo (${msgCount})</span>
               </button>
               <div class="flex items-center gap-1">
+                <button type="button" data-action="inspect-json-center" data-id="${escapeHtml(card.id)}" title="Ver .json en Centro JSON" class="pf-inc-json-btn w-7 h-7 rounded-lg flex items-center justify-center text-[11px]"><i class="fa-solid fa-file-code"></i></button>
                 ${hasPhone ? `<button type="button" data-action="open-wa-chat" data-id="${escapeHtml(card.id)}" title="Abrir conversación en Bandeja Omnicanal" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-whatsapp border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
                 ${card.status === 'Resuelto' ? `<button type="button" data-action="archive" data-id="${escapeHtml(card.id)}" title="Archivar en Historial" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-sky-950/70 text-sky-300 border border-slate-800 flex items-center justify-center text-[11px] transition"><i class="fa-solid fa-box-archive"></i></button>` : ''}
                 <button type="button" data-action="edit" data-id="${escapeHtml(card.id)}" title="Editar incidencia" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition"><i class="fa-solid fa-pen"></i></button>
@@ -6684,6 +7606,7 @@
             <td class="p-3 align-middle text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1">
                 <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" title="Abrir hilo" class="px-2 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition"><i class="fa-regular fa-comments mr-1"></i>${msgCount}</button>
+                <button type="button" data-action="inspect-json-center" data-id="${escapeHtml(card.id)}" title="Ver .json en Centro JSON" class="pf-inc-json-btn w-7 h-7 rounded-lg inline-flex items-center justify-center text-[11px]"><i class="fa-solid fa-file-code"></i></button>
                 ${hasPhone ? `<button type="button" data-action="open-wa-chat" data-id="${escapeHtml(card.id)}" title="Ver chat WA" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-whatsapp border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
                 ${card.status === 'Resuelto' ? `<button type="button" data-action="archive" data-id="${escapeHtml(card.id)}" title="Archivar en Historial" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-sky-950/70 text-sky-300 border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-solid fa-box-archive"></i></button>` : ''}
                 <button type="button" data-action="edit" data-id="${escapeHtml(card.id)}" title="Editar" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 inline-flex items-center justify-center transition"><i class="fa-solid fa-pen"></i></button>
@@ -6914,6 +7837,10 @@
 
       if (action === 'thread') {
         openThreadModal(card.id);
+      } else if (action === 'inspect-json-center') {
+        if (typeof window.openIncidentInJsonCenter === 'function') {
+          window.openIncidentInJsonCenter(card.id);
+        }
       } else if (action === 'open-wa-chat') {
         const digits = String(card.waPhone || card.client || '').replace(/\D+/g, '');
         if (typeof window.__pfOpenWaChatFromIncident === 'function') {
@@ -8825,6 +9752,9 @@
       try {
         const safePayload = buildSafeExportPayload(DAILY_RESOLUTION_STATE.history);
         localStorage.setItem(DAILY_RESOLUTION_STORAGE_KEY, JSON.stringify(safePayload.cards));
+        if (typeof window.pfNotifyJsonCenterFromIncidents === 'function') {
+          window.pfNotifyJsonCenterFromIncidents('history', null);
+        }
       } catch (e) {}
     }
 
@@ -21272,6 +22202,35 @@
         }
         renderAll();
       },
+      importCardsMerge: (arr) => {
+        if (!Array.isArray(arr)) return 0;
+        let added = 0;
+        arr.slice(0, SECURITY_LIMITS.MAX_CARDS_IMPORT).forEach(raw => {
+          if (!raw || typeof raw !== 'object') return;
+          const id = sanitizePlainText(raw.id || `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`, 80);
+          const norm = {
+            ...raw,
+            id,
+            archivo_json: raw.archivo_json || slugifyFilename((raw.client || 'cliente').split('·')[0], id),
+            title: sanitizePlainText(raw.title || 'Incidencia importada', 160),
+            client: sanitizePlainText(raw.client || 'Cliente WhatsApp', 140),
+            category: CATEGORIES.includes(raw.category) ? raw.category : 'General',
+            priority: PRIORITIES.includes(raw.priority) ? raw.priority : 'Media',
+            status: STATUSES.includes(raw.status) ? raw.status : 'Pendiente',
+            assignee: sanitizePlainText(raw.assignee || state.activeAgent || SUPPORT_AGENTS[0], 120),
+            summary: sanitizePlainText(raw.summary || raw.rawMessage || 'Sin resumen', 600),
+            createdAt: raw.createdAt || new Date().toISOString(),
+            messages: Array.isArray(raw.messages) ? raw.messages.slice(0, 1000) : []
+          };
+          const idx = state.cards.findIndex(x => x.id === id);
+          if (idx !== -1) state.cards[idx] = norm;
+          else { state.cards.unshift(norm); added += 1; }
+        });
+        saveCardsToStorage();
+        renderAll();
+        return added;
+      },
+      getActiveThreadCardId: () => state.activeThreadCardId || null,
       getUrgentMatches: () => (state.cards || []).filter(c => c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')),
       openThread: (id) => { if (typeof openThreadModal === 'function') openThreadModal(id); }
     };
@@ -21286,7 +22245,7 @@
     </script>
 
     <!-- ===================================================================== -->
-    <!-- MÓDULO UI UNIFICADO DE INCIDENCIAS v10 (Exportar JSON, Sub-pestañas) -->
+    <!-- MÓDULO UI UNIFICADO DE INCIDENCIAS v11 (Conexión viva Centro JSON)   -->
     <!-- ===================================================================== -->
     <script>
     (function () {
@@ -21527,9 +22486,15 @@
             <button type="button" data-inc-tab="history" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition inline-flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i><span>Historial</span><span id="pf-inc-tab-hist-badge" class="hidden px-1.5 py-0.2 rounded-full bg-sky-700/80 text-white text-[10px] font-bold">0</span></button>
             <button type="button" data-inc-tab="stats" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#0d1110] shrink-0 transition"><i class="fa-solid fa-chart-pie mr-1.5 text-amber-400"></i>Estadísticas</button>
           </div>
-          <button type="button" id="pf-inc-go-inbox" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 shrink-0 transition">
-            <i class="fa-brands fa-whatsapp mr-1 text-whatsapp"></i>Ir a Bandeja Omnicanal
-          </button>`;
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="pf-inc-json-sync-chip" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 shrink-0 transition inline-flex items-center gap-1.5" title="Abrir Centro JSON en vivo">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pf-pulse-dot"></span>
+              <span id="pf-inc-json-sync-chip-text">JSON conectado</span>
+            </button>
+            <button type="button" id="pf-inc-go-inbox" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 shrink-0 transition">
+              <i class="fa-brands fa-whatsapp mr-1 text-whatsapp"></i>Bandeja
+            </button>
+          </div>`;
         kpiSec.insertAdjacentElement('afterend', bar);
 
         const activate = (tab) => {
@@ -21563,6 +22528,10 @@
         bar.addEventListener('click', (ev) => {
           const t = ev.target.closest('button[data-inc-tab]');
           if (t) activate(t.getAttribute('data-inc-tab'));
+        });
+        document.getElementById('pf-inc-json-sync-chip')?.addEventListener('click', () => {
+          if (typeof switchView === 'function') switchView('json');
+          if (typeof selectJsonType === 'function') selectJsonType('incidents', 'ALL');
         });
         document.getElementById('pf-inc-go-inbox')?.addEventListener('click', () => {
           if (typeof switchView === 'function') switchView('inbox');
@@ -21615,6 +22584,26 @@
             window.__pfOpenWaChatFromIncident(raw);
           });
           closeBtn.parentElement.insertBefore(btn, closeBtn);
+        }
+        if (closeBtn && closeBtn.parentElement && !document.getElementById('pf-thread-open-json-btn')) {
+          const jBtn = document.createElement('button');
+          jBtn.id = 'pf-thread-open-json-btn';
+          jBtn.type = 'button';
+          jBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0d1110] hover:bg-sky-950/75 text-sky-300 border border-sky-500/40 mr-1.5 transition shrink-0';
+          jBtn.innerHTML = '<i class="fa-solid fa-file-code mr-1"></i>Ver .json';
+          jBtn.addEventListener('click', () => {
+            const activeId = window.__pfIncidentsApi && window.__pfIncidentsApi.getActiveThreadCardId
+              ? window.__pfIncidentsApi.getActiveThreadCardId()
+              : null;
+            closeBtn.click();
+            if (activeId && typeof window.openIncidentInJsonCenter === 'function') {
+              window.openIncidentInJsonCenter(activeId);
+            } else if (typeof switchView === 'function') {
+              switchView('json');
+              if (typeof selectJsonType === 'function') selectJsonType('incidents');
+            }
+          });
+          closeBtn.parentElement.insertBefore(jBtn, closeBtn);
         }
 
         const replyInput = document.getElementById('threadReplyInput');
@@ -21684,6 +22673,7 @@
         installSubTabsAndKpis();
         installThreadModalEnhancements();
         installHeaderJsonDropdown();
+        if (typeof pfUpdateJsonBadges === 'function') pfUpdateJsonBadges(false);
       }
 
       if (document.readyState === 'loading') {
