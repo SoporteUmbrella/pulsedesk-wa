@@ -84,6 +84,8 @@
             background: #070908 !important;
             border-bottom: 1px solid #1e293b !important;
             padding: 0.65rem 1.25rem !important;
+            position: relative;
+            z-index: 25;
         }
         #pdInternalHeader > div {
             height: auto !important;
@@ -421,20 +423,14 @@
                 <span class="hidden xl:inline">Bandeja Omnicanal</span>
                 <span id="sidebar-unread-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('kanban')" id="nav-kanban" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-table-columns w-5 text-center text-sm"></i>
-                <span class="hidden xl:inline">Tarjetas Kanban</span>
-                <span id="sidebar-cards-badge" class="hidden xl:inline-flex ml-auto bg-slate-800 text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
-            </button>
-            <button onclick="switchView('json')" id="nav-json" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-file-code w-5 text-center text-sm"></i>
-                <span class="hidden xl:inline">Centro JSON</span>
-            </button>
-
             <button onclick="switchView('pulsedesk')" id="nav-pulsedesk" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-ticket w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Centro de Incidencias</span>
                 <span id="sidebar-pd-badge" class="hidden xl:inline-flex ml-auto bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('json')" id="nav-json" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-file-code w-5 text-center text-sm"></i>
+                <span class="hidden xl:inline">Centro JSON</span>
             </button>
 
             <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
@@ -505,9 +501,8 @@
                 <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
-            <button onclick="switchView('kanban'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-table-columns w-5"></i> Tarjetas Kanban</button>
-            <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
+            <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
@@ -543,7 +538,7 @@
                     <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
                     <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
                 </div>
-                <button onclick="switchView('pulsedesk')" title="Ir a Incidencias y Tarjetas" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition">
+                <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition">
                     <i class="fa-solid fa-ticket"></i>
                     <span>Incidencias:</span>
                     <span id="of-pd-kpi">0</span>
@@ -636,8 +631,8 @@
                             <input type="checkbox" id="ai-autopilot-toggle" onchange="toggleChatAI(this.checked)" class="sr-only peer">
                             <span class="w-7 h-4 bg-slate-700 rounded-full relative transition shrink-0 peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-3"></span>
                         </label>
-                        <button onclick="createCardFromActiveChat()" title="Crear Tarjeta CRM" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shrink-0">
-                            <i class="fa-solid fa-plus-circle"></i><span class="hidden 2xl:inline">Crear Tarjeta CRM</span><span class="hidden lg:inline 2xl:hidden">Tarjeta</span>
+                        <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shrink-0">
+                            <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Crear Incidencia</span><span class="hidden lg:inline 2xl:hidden">Incidencia</span>
                         </button>
                         <button onclick="downloadActiveChatJSON()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-file-code"></i></button>
                     </div>
@@ -731,366 +726,7 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- VISTA 2: TABLERO KANBAN DE TARJETAS CRM                           -->
-        <!-- ================================================================= -->
-        <main id="view-kanban" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-100/70">
-            <div class="p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-                <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Tarjetas CRM — Pipeline Multiempresa</h2>
-                    <p class="text-xs text-slate-500">Oportunidades de <span id="kanban-tenant-name" class="font-bold text-brand-600">--</span></p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="downloadPipelineJSON()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-download text-brand-600"></i>Exportar JSON</button>
-                    <button onclick="openCardModal()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-plus"></i>Nueva Tarjeta</button>
-                </div>
-            </div>
-            <div class="flex-1 overflow-x-auto p-4">
-                <div id="kanban-board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 min-h-full"></div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VISTA 3: CENTRO JSON                                              -->
-        <!-- ================================================================= -->
-        <main id="view-json" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-6xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Centro JSON & Exportación</h2>
-                        <p class="text-xs text-slate-500">Inspecciona y descarga archivos <code class="bg-slate-200 px-1 rounded">.json</code> reales de conversaciones, tarjetas, entrenamiento IA y reportes.</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="copyCurrentJSON()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
-                        <button onclick="downloadCurrentJSON()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-download mr-1"></i>Descargar .JSON</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <button onclick="selectJsonType('pipeline')" id="json-tab-pipeline" class="p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left"><h4 class="font-bold text-xs">Tarjetas Kanban</h4><p class="text-[11px] text-slate-500">Pipeline y montos</p></button>
-                    <button onclick="selectJsonType('ai')" id="json-tab-ai" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Configuración IA & RAG</h4><p class="text-[11px] text-slate-500">Prompt y Knowledge Base</p></button>
-                    <button onclick="selectJsonType('chats')" id="json-tab-chats" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Conversaciones</h4><p class="text-[11px] text-slate-500">Chats omnicanal</p></button>
-                    <button onclick="selectJsonType('reports')" id="json-tab-reports" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Reportes & Auditoría</h4><p class="text-[11px] text-slate-500">Métricas y logs</p></button>
-                </div>
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
-                    <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                        <span id="json-filename-label" class="font-mono text-xs text-emerald-400 font-semibold">pipeline.json</span>
-                        <span class="text-[11px] text-slate-400">application/json</span>
-                    </div>
-                    <pre id="json-preview-code" class="p-4 text-xs font-mono overflow-auto max-h-[55vh] leading-relaxed text-slate-200"></pre>
-                </div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VISTA 4: PANEL ADMIN — ENTRENAMIENTO IA POR MODELO DE NEGOCIO     -->
-        <!-- ================================================================= -->
-        <main id="view-ai-training" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Entrenamiento del Agente IA (Google Gemini)</h2>
-                        <p class="text-xs text-slate-500">Configura el modelo de negocio, reglas y Base de Conocimiento (RAG) para <span id="ai-tenant-name" class="font-bold text-brand-600">--</span></p>
-                    </div>
-                    <button onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2">
-                        <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Columna Izquierda: Configuración y Base de Conocimiento -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <!-- Modelo de Negocio -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                            <div class="flex flex-wrap items-end gap-3">
-                                <div class="flex-1 min-w-[200px]">
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">Modelo de Negocio</label>
-                                    <select id="ai-business-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
-                                        <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
-                                        <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
-                                        <option value="Inmobiliaria">Inmobiliaria</option>
-                                        <option value="Personalizado">Personalizado</option>
-                                    </select>
-                                </div>
-                                <button onclick="loadBusinessModelTemplate()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
-                                    <i class="fa-solid fa-wand-sparkles mr-1"></i> Cargar Plantilla de Modelo
-                                </button>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">System Prompt (Instrucciones Maestras)</label>
-                                <textarea id="ai-system-prompt" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-brand-500"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Tono de Voz</label>
-                                    <select id="ai-tone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
-                                        <option value="Formal">Formal</option>
-                                        <option value="Cercano/Venezolano">Cercano/Venezolano</option>
-                                        <option value="Ejecutivo">Ejecutivo</option>
-                                        <option value="Técnico">Técnico</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Creatividad (Temp: <span id="ai-temp-val">0.4</span>)</label>
-                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="document.getElementById('ai-temp-val').textContent=this.value" class="w-full accent-brand-600 mt-2">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Horario de Atención</label>
-                                    <input id="ai-hours" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Reglas de Escalamiento a Humano</label>
-                                <input id="ai-escalation" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            </div>
-                        </div>
-
-                        <!-- Base de Conocimiento (RAG Simulado) -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <h3 class="font-bold text-slate-900 text-sm">Base de Conocimiento (Knowledge Base / RAG)</h3>
-                                    <p class="text-[11px] text-slate-500">Se inyecta directamente en el contexto de Gemini API al responder.</p>
-                                </div>
-                                <button onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs">
-                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
-                                        <tr>
-                                            <th class="p-2.5 rounded-l-lg">Tema / Pregunta</th>
-                                            <th class="p-2.5">Información / Tarifas / Políticas</th>
-                                            <th class="p-2.5 rounded-r-lg text-right">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="kb-table-body" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Columna Derecha: Simulador Sandbox en Vivo -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[620px] sticky top-4 overflow-hidden">
-                            <div class="p-4 gemini-gradient text-white flex items-center justify-between">
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-flask text-lg"></i>
-                                    <div>
-                                        <h3 class="font-bold text-sm">Simulador de Entrenamiento (Sandbox)</h3>
-                                        <p class="text-[11px] text-indigo-100">Prueba en vivo contra Google Gemini API</p>
-                                    </div>
-                                </div>
-                                <button onclick="clearSandbox()" class="text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
-                            </div>
-                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
-                                <div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">
-                                    👋 Escribe una pregunta de prueba (ej. tarifas, métodos de pago, horarios o políticas) para validar cómo responde tu Agente IA con el entrenamiento actual.
-                                </div>
-                            </div>
-                            <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-                                <input id="sandbox-input" type="text" placeholder="Prueba una pregunta al Agente IA..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
-                                <button type="submit" id="sandbox-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl">Probar</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VISTA 5: PANEL ADMIN — USUARIOS, ROLES (RBAC) Y REVOCACIÓN        -->
-        <!-- ================================================================= -->
-        <main id="view-users" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios, Roles (RBAC) y Revocación</h2>
-                        <p class="text-xs text-slate-500">Control de acceso, sesiones activas y API Keys para <span id="users-tenant-name" class="font-bold text-brand-600">--</span></p>
-                    </div>
-                    <button onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
-                    </button>
-                </div>
-
-                <!-- Tabla de Usuarios -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
-                                <tr>
-                                    <th class="p-3.5">Usuario</th>
-                                    <th class="p-3.5">Rol (RBAC)</th>
-                                    <th class="p-3.5">Área</th>
-                                    <th class="p-3.5">Estado</th>
-                                    <th class="p-3.5">Sesiones / Último Acceso</th>
-                                    <th class="p-3.5 text-right">Acciones de Seguridad</th>
-                                </tr>
-                            </thead>
-                            <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- API Keys de la Empresa con Rotación / Revocación -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <div>
-                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Canales Omnicanal (Revocación y Rotación)</h3>
-                        <p class="text-xs text-slate-500">Invalida y rota inmediatamente cualquier credencial comprometida.</p>
-                    </div>
-                    <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VISTA 6: HISTORIAL DE AUDITORÍA (AUDIT LOG)                       -->
-        <!-- ================================================================= -->
-        <main id="view-audit" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Historial de Auditoría (Audit Log)</h2>
-                        <p class="text-xs text-slate-500">Registro inmutable de seguridad, entrenamiento IA, usuarios y CRM.</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="exportAuditCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>Exportar CSV</button>
-                        <button onclick="exportAuditJSON()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>Exportar JSON</button>
-                    </div>
-                </div>
-
-                <!-- Filtros Auditoría -->
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center">
-                    <input id="audit-search" type="text" oninput="renderAuditLog()" placeholder="Buscar acción, usuario o detalle..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
-                    <select id="audit-module-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <option value="all">Módulo: Todos</option>
-                        <option value="Seguridad/Auth">Seguridad/Auth</option>
-                        <option value="Entrenamiento IA">Entrenamiento IA</option>
-                        <option value="CRM">CRM</option>
-                        <option value="Usuarios">Usuarios</option>
-                    </select>
-                    <select id="audit-sev-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <option value="all">Severidad: Todas</option>
-                        <option value="Info">Info</option>
-                        <option value="Advertencia">Advertencia</option>
-                        <option value="Crítico">Crítico</option>
-                    </select>
-                </div>
-
-                <!-- Tabla Auditoría -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
-                                <tr>
-                                    <th class="p-3">Fecha / Hora</th>
-                                    <th class="p-3">Usuario</th>
-                                    <th class="p-3">Módulo</th>
-                                    <th class="p-3">Severidad</th>
-                                    <th class="p-3">Acción y Detalle</th>
-                                </tr>
-                            </thead>
-                            <tbody id="audit-table-body" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VISTA 7: REPORTES POR ÁREA PARA ANÁLISIS                          -->
-        <!-- ================================================================= -->
-        <main id="view-reports" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Reportes por Área para Análisis</h2>
-                        <p class="text-xs text-slate-500">Desempeño operativo y comercial de <span id="reports-tenant-name" class="font-bold text-brand-600">--</span></p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="report-area-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
-                            <option value="all">Todas las áreas</option>
-                            <option value="Ventas">Ventas</option>
-                            <option value="Soporte">Soporte</option>
-                            <option value="Operaciones">Operaciones</option>
-                            <option value="Facturación">Facturación</option>
-                        </select>
-                        <select id="report-period-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
-                            <option value="1">Hoy</option>
-                            <option value="7">Últimos 7 días</option>
-                            <option value="30" selected>Últimos 30 días</option>
-                            <option value="90">Trimestre</option>
-                        </select>
-                        <button onclick="exportReportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
-                        <button onclick="exportReportJSON()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
-                    </div>
-                </div>
-
-                <!-- KPIs Dinámicos -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Conversaciones Totales</span>
-                        <p id="rep-kpi-conv" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Tiempo 1ra Respuesta (FRT)</span>
-                        <p id="rep-kpi-frt" class="text-2xl font-extrabold text-brand-600 mt-1">0s</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Tasa Resolución IA</span>
-                        <p id="rep-kpi-ai" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">SLA Cumplido</span>
-                        <p id="rep-kpi-sla" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Ingresos Estimados</span>
-                        <p id="rep-kpi-rev" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</p>
-                    </div>
-                </div>
-
-                <!-- Gráficos Chart.js -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <h3 class="font-bold text-slate-900 text-sm mb-3">Volumen y Conversiones por Área</h3>
-                        <div class="h-64 relative"><canvas id="chart-area-vol"></canvas></div>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <h3 class="font-bold text-slate-900 text-sm mb-3">Distribución por Canal Omnicanal</h3>
-                        <div class="h-64 relative"><canvas id="chart-channel-dist"></canvas></div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm mb-3">Cumplimiento de SLA (%) y Resolución IA (%) por Área</h3>
-                    <div class="h-56 relative"><canvas id="chart-sla-area"></canvas></div>
-                </div>
-
-                <!-- Tabla Detallada por Área -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
-                                <tr>
-                                    <th class="p-3.5">Área</th>
-                                    <th class="p-3.5">Conversaciones</th>
-                                    <th class="p-3.5">Conversiones</th>
-                                    <th class="p-3.5">FRT Promedio</th>
-                                    <th class="p-3.5">Resolución IA</th>
-                                    <th class="p-3.5">SLA Cumplido</th>
-                                    <th class="p-3.5 text-right">Ingresos Est.</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reports-table-body" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </main>
-        <!-- ================================================================= -->
-        <!-- VISTA 8: INCIDENCIAS, CHATS JSON Y CONECTORES                     -->
+        <!-- VISTA 2: CENTRO DE INCIDENCIAS, ANALIZADOR IA & EXPORTACIÓN JSON  -->
         <!-- ================================================================= -->
         <main id="view-pulsedesk" class="hidden flex-1 overflow-y-auto bg-black">
             <div id="pulsedeskRoot" class="min-h-full">
@@ -1140,15 +776,44 @@
           <span id="totalCountHeader" class="font-extrabold text-white">0</span>
         </div>
 
-        <button
-          type="button"
-          onclick="switchView('kanban')"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
-          title="Ir al Pipeline Comercial Kanban"
-        >
-          <i class="fa-solid fa-table-columns text-emerald-400"></i>
-          <span class="hidden md:inline">Kanban CRM</span>
-        </button>
+        <div id="pf-inc-header-export-json-wrap" class="relative">
+          <button
+            id="pf-inc-header-export-json"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 transition"
+            title="Exportar incidencias, historial o respaldo completo en JSON"
+          >
+            <i class="fa-solid fa-file-code text-emerald-400"></i>
+            <span>Exportar JSON</span>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-80"></i>
+          </button>
+          <div
+            id="pf-inc-json-menu"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-[#070908] border border-slate-700/90 shadow-2xl p-1.5 z-50 space-y-0.5 text-xs"
+          >
+            <button type="button" data-json-export="active" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-ticket text-emerald-400 w-4 text-center"></i>
+              <span><strong class="block text-xs">Incidencias activas (.json)</strong><span class="text-[10px] text-slate-400">Todos los tickets en tablero</span></span>
+            </button>
+            <button type="button" data-json-export="filtered" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-filter text-sky-400 w-4 text-center"></i>
+              <span><strong class="block text-xs">Vista filtrada (.json)</strong><span class="text-[10px] text-slate-400">Solo incidencias visibles ahora</span></span>
+            </button>
+            <button type="button" data-json-export="history" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i>
+              <span><strong class="block text-xs">Historial de incidencias (.json)</strong><span class="text-[10px] text-slate-400">Tickets cerrados / archivados</span></span>
+            </button>
+            <button type="button" data-json-export="full" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-database text-emerald-300 w-4 text-center"></i>
+              <span><strong class="block text-xs">Respaldo completo (.json)</strong><span class="text-[10px] text-slate-400">Incidencias + Historial + Chats</span></span>
+            </button>
+            <div class="border-t border-slate-800 my-1"></div>
+            <button type="button" data-json-export="center" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-emerald-300 font-bold flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center"></i>
+              <span>Abrir visor en Centro JSON</span>
+            </button>
+          </div>
+        </div>
 
         <button
           id="openManualModalBtn"
@@ -1552,7 +1217,7 @@
           </div>
 
           <p class="text-[11px] text-slate-500 mt-3">
-            Tip: Arrastra tarjetas entre columnas en Kanban, abre el hilo o gestiona cada archivo JSON por cliente abajo.
+            Tip: Arrastra incidencias entre columnas, abre el hilo o exporta en JSON/CSV desde la barra superior.
           </p>
         </div>
       </div>
@@ -1605,7 +1270,7 @@
         <div class="flex items-center gap-3 flex-wrap">
           <div class="inline-flex rounded-xl bg-[#0d1110] p-1 border border-slate-800 gap-0.5">
             <button id="viewKanbanBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-table-columns"></i><span>Kanban</span>
+              <i class="fa-solid fa-table-columns"></i><span>Columnas</span>
             </button>
             <button id="viewGridBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition inline-flex items-center gap-1.5">
               <i class="fa-solid fa-grip"></i><span>Cuadrícula</span>
@@ -1624,8 +1289,8 @@
           <button id="pf-inc-export-csv" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
             <i class="fa-solid fa-file-csv"></i><span>CSV</span>
           </button>
-          <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800 bg-[#0d1110] border border-slate-800 transition inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-file-code text-emerald-400"></i><span>JSON</span>
+          <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-300 hover:bg-emerald-950/70 bg-[#0d1110] border border-emerald-500/40 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-file-code text-emerald-400"></i><span>Exportar JSON</span>
           </button>
           <button id="importJsonBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slate-800 bg-[#0d1110] border border-slate-800 transition inline-flex items-center gap-1.5">
             <i class="fa-solid fa-upload text-sky-400"></i><span>Importar</span>
@@ -1641,13 +1306,354 @@
       </div>
     </section>
 
-    <!-- Tablero Principal de Tarjetas de Incidencias (Kanban / Cuadrícula) -->
+    <!-- Tablero Principal de Incidencias (Columnas / Cuadrícula / Tabla) -->
     <section id="boardContainer" aria-label="Tablero de tarjetas de incidencias"></section>
   </main>
 
   <!-- ===================================================================== -->
   <!-- 4. LÓGICA JAVASCRIPT ORGANIZADA POR MÓDULOS                           -->
   <!-- ===================================================================== -->
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: CENTRO JSON                                              -->
+        <!-- ================================================================= -->
+        <main id="view-json" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-6xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Centro JSON & Exportación</h2>
+                        <p class="text-xs text-slate-500">Inspecciona y descarga archivos <code class="bg-slate-200 px-1 rounded">.json</code> reales de incidencias, conversaciones, entrenamiento IA y reportes.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyCurrentJSON()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+                        <button onclick="downloadCurrentJSON()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-download mr-1"></i>Descargar .JSON</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button onclick="selectJsonType('incidents')" id="json-tab-incidents" class="p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left"><h4 class="font-bold text-xs">Incidencias</h4><p class="text-[11px] text-slate-500">Tickets activos e historial</p></button>
+                    <button onclick="selectJsonType('ai')" id="json-tab-ai" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Configuración IA & RAG</h4><p class="text-[11px] text-slate-500">Prompt y Knowledge Base</p></button>
+                    <button onclick="selectJsonType('chats')" id="json-tab-chats" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Conversaciones</h4><p class="text-[11px] text-slate-500">Chats omnicanal</p></button>
+                    <button onclick="selectJsonType('reports')" id="json-tab-reports" class="p-3 rounded-2xl border border-slate-200 bg-white text-left"><h4 class="font-bold text-xs">Reportes & Auditoría</h4><p class="text-[11px] text-slate-500">Métricas y logs</p></button>
+                </div>
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                        <span id="json-filename-label" class="font-mono text-xs text-emerald-400 font-semibold">incidencias.json</span>
+                        <span class="text-[11px] text-slate-400">application/json</span>
+                    </div>
+                    <pre id="json-preview-code" class="p-4 text-xs font-mono overflow-auto max-h-[55vh] leading-relaxed text-slate-200"></pre>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: PANEL ADMIN — ENTRENAMIENTO IA POR MODELO DE NEGOCIO     -->
+        <!-- ================================================================= -->
+        <main id="view-ai-training" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Entrenamiento del Agente IA (Google Gemini)</h2>
+                        <p class="text-xs text-slate-500">Configura el modelo de negocio, reglas y Base de Conocimiento (RAG) para <span id="ai-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <button onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Columna Izquierda: Configuración y Base de Conocimiento -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Modelo de Negocio -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <div class="flex flex-wrap items-end gap-3">
+                                <div class="flex-1 min-w-[200px]">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Modelo de Negocio</label>
+                                    <select id="ai-business-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
+                                        <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
+                                        <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
+                                        <option value="Inmobiliaria">Inmobiliaria</option>
+                                        <option value="Personalizado">Personalizado</option>
+                                    </select>
+                                </div>
+                                <button onclick="loadBusinessModelTemplate()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
+                                    <i class="fa-solid fa-wand-sparkles mr-1"></i> Cargar Plantilla de Modelo
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">System Prompt (Instrucciones Maestras)</label>
+                                <textarea id="ai-system-prompt" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-brand-500"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Tono de Voz</label>
+                                    <select id="ai-tone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
+                                        <option value="Formal">Formal</option>
+                                        <option value="Cercano/Venezolano">Cercano/Venezolano</option>
+                                        <option value="Ejecutivo">Ejecutivo</option>
+                                        <option value="Técnico">Técnico</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Creatividad (Temp: <span id="ai-temp-val">0.4</span>)</label>
+                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="document.getElementById('ai-temp-val').textContent=this.value" class="w-full accent-brand-600 mt-2">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Horario de Atención</label>
+                                    <input id="ai-hours" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Reglas de Escalamiento a Humano</label>
+                                <input id="ai-escalation" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                            </div>
+                        </div>
+
+                        <!-- Base de Conocimiento (RAG Simulado) -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Base de Conocimiento (Knowledge Base / RAG)</h3>
+                                    <p class="text-[11px] text-slate-500">Se inyecta directamente en el contexto de Gemini API al responder.</p>
+                                </div>
+                                <button onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                                        <tr>
+                                            <th class="p-2.5 rounded-l-lg">Tema / Pregunta</th>
+                                            <th class="p-2.5">Información / Tarifas / Políticas</th>
+                                            <th class="p-2.5 rounded-r-lg text-right">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kb-table-body" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Simulador Sandbox en Vivo -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[620px] sticky top-4 overflow-hidden">
+                            <div class="p-4 gemini-gradient text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-flask text-lg"></i>
+                                    <div>
+                                        <h3 class="font-bold text-sm">Simulador de Entrenamiento (Sandbox)</h3>
+                                        <p class="text-[11px] text-indigo-100">Prueba en vivo contra Google Gemini API</p>
+                                    </div>
+                                </div>
+                                <button onclick="clearSandbox()" class="text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
+                            </div>
+                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
+                                <div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">
+                                    👋 Escribe una pregunta de prueba (ej. tarifas, métodos de pago, horarios o políticas) para validar cómo responde tu Agente IA con el entrenamiento actual.
+                                </div>
+                            </div>
+                            <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+                                <input id="sandbox-input" type="text" placeholder="Prueba una pregunta al Agente IA..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
+                                <button type="submit" id="sandbox-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl">Probar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: PANEL ADMIN — USUARIOS, ROLES (RBAC) Y REVOCACIÓN        -->
+        <!-- ================================================================= -->
+        <main id="view-users" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios, Roles (RBAC) y Revocación</h2>
+                        <p class="text-xs text-slate-500">Control de acceso, sesiones activas y API Keys para <span id="users-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <button onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
+                    </button>
+                </div>
+
+                <!-- Tabla de Usuarios -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5">Usuario</th>
+                                    <th class="p-3.5">Rol (RBAC)</th>
+                                    <th class="p-3.5">Área</th>
+                                    <th class="p-3.5">Estado</th>
+                                    <th class="p-3.5">Sesiones / Último Acceso</th>
+                                    <th class="p-3.5 text-right">Acciones de Seguridad</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- API Keys de la Empresa con Rotación / Revocación -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Canales Omnicanal (Revocación y Rotación)</h3>
+                        <p class="text-xs text-slate-500">Invalida y rota inmediatamente cualquier credencial comprometida.</p>
+                    </div>
+                    <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 6: HISTORIAL DE AUDITORÍA (AUDIT LOG)                       -->
+        <!-- ================================================================= -->
+        <main id="view-audit" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Historial de Auditoría (Audit Log)</h2>
+                        <p class="text-xs text-slate-500">Registro inmutable de seguridad, entrenamiento IA, usuarios y CRM.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="exportAuditCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>Exportar CSV</button>
+                        <button onclick="exportAuditJSON()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>Exportar JSON</button>
+                    </div>
+                </div>
+
+                <!-- Filtros Auditoría -->
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center">
+                    <input id="audit-search" type="text" oninput="renderAuditLog()" placeholder="Buscar acción, usuario o detalle..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                    <select id="audit-module-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="all">Módulo: Todos</option>
+                        <option value="Seguridad/Auth">Seguridad/Auth</option>
+                        <option value="Entrenamiento IA">Entrenamiento IA</option>
+                        <option value="CRM">CRM</option>
+                        <option value="Usuarios">Usuarios</option>
+                    </select>
+                    <select id="audit-sev-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="all">Severidad: Todas</option>
+                        <option value="Info">Info</option>
+                        <option value="Advertencia">Advertencia</option>
+                        <option value="Crítico">Crítico</option>
+                    </select>
+                </div>
+
+                <!-- Tabla Auditoría -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Fecha / Hora</th>
+                                    <th class="p-3">Usuario</th>
+                                    <th class="p-3">Módulo</th>
+                                    <th class="p-3">Severidad</th>
+                                    <th class="p-3">Acción y Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 7: REPORTES POR ÁREA PARA ANÁLISIS                          -->
+        <!-- ================================================================= -->
+        <main id="view-reports" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            <div class="max-w-7xl mx-auto space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Reportes por Área para Análisis</h2>
+                        <p class="text-xs text-slate-500">Desempeño operativo y comercial de <span id="reports-tenant-name" class="font-bold text-brand-600">--</span></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="report-area-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                            <option value="all">Todas las áreas</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Facturación">Facturación</option>
+                        </select>
+                        <select id="report-period-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                            <option value="1">Hoy</option>
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30" selected>Últimos 30 días</option>
+                            <option value="90">Trimestre</option>
+                        </select>
+                        <button onclick="exportReportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
+                        <button onclick="exportReportJSON()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
+                    </div>
+                </div>
+
+                <!-- KPIs Dinámicos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Conversaciones Totales</span>
+                        <p id="rep-kpi-conv" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Tiempo 1ra Respuesta (FRT)</span>
+                        <p id="rep-kpi-frt" class="text-2xl font-extrabold text-brand-600 mt-1">0s</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Tasa Resolución IA</span>
+                        <p id="rep-kpi-ai" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">SLA Cumplido</span>
+                        <p id="rep-kpi-sla" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <span class="text-[11px] font-semibold text-slate-500">Ingresos Estimados</span>
+                        <p id="rep-kpi-rev" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</p>
+                    </div>
+                </div>
+
+                <!-- Gráficos Chart.js -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                        <h3 class="font-bold text-slate-900 text-sm mb-3">Volumen y Conversiones por Área</h3>
+                        <div class="h-64 relative"><canvas id="chart-area-vol"></canvas></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                        <h3 class="font-bold text-slate-900 text-sm mb-3">Distribución por Canal Omnicanal</h3>
+                        <div class="h-64 relative"><canvas id="chart-channel-dist"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                    <h3 class="font-bold text-slate-900 text-sm mb-3">Cumplimiento de SLA (%) y Resolución IA (%) por Área</h3>
+                    <div class="h-56 relative"><canvas id="chart-sla-area"></canvas></div>
+                </div>
+
+                <!-- Tabla Detallada por Área -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5">Área</th>
+                                    <th class="p-3.5">Conversaciones</th>
+                                    <th class="p-3.5">Conversiones</th>
+                                    <th class="p-3.5">FRT Promedio</th>
+                                    <th class="p-3.5">Resolución IA</th>
+                                    <th class="p-3.5">SLA Cumplido</th>
+                                    <th class="p-3.5 text-right">Ingresos Est.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
@@ -2389,28 +2395,6 @@
         </div>
     </div>
 
-    <!-- Modal Tarjeta Kanban -->
-    <div id="modal-card" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Tarjeta CRM</h3><button onclick="closeModal('modal-card')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-            <form onsubmit="saveCardForm(event)" class="space-y-3 text-xs">
-                <div><label class="block font-semibold mb-1">Título / Cliente</label><input id="card-title" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block font-semibold mb-1">Canal</label><select id="card-channel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="telegram">Telegram</option><option value="messenger">Messenger</option></select></div>
-                    <div><label class="block font-semibold mb-1">Monto ($ USD)</label><input id="card-amount" type="number" required value="250" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block font-semibold mb-1">Etapa</label><select id="card-stage" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="lead">Nuevo Lead</option><option value="quoting">Cotización/Atención</option><option value="process">En Proceso</option><option value="closed">Cerrado Ganado</option></select></div>
-                    <div><label class="block font-semibold mb-1">Área</label><select id="card-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><option value="Ventas">Ventas</option><option value="Soporte">Soporte</option><option value="Operaciones">Operaciones</option><option value="Facturación">Facturación</option></select></div>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-card')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-brand-600 text-white rounded-xl font-bold">Guardar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Modal Base de Conocimiento (KB) -->
     <div id="modal-kb" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
@@ -2467,13 +2451,6 @@
     <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
     <!-- ===================================================================== -->
     <script>
-        const STAGES = [
-            { id: 'lead', name: 'Nuevo Lead', color: 'border-slate-400', badge: 'bg-slate-200 text-slate-700' },
-            { id: 'quoting', name: 'Cotización / Atención', color: 'border-brand-500', badge: 'bg-brand-100 text-brand-700' },
-            { id: 'process', name: 'En Proceso', color: 'border-amber-500', badge: 'bg-amber-100 text-amber-800' },
-            { id: 'closed', name: 'Cerrado Ganado', color: 'border-emerald-500', badge: 'bg-emerald-100 text-emerald-800' }
-        ];
-
         const CHANNEL_META = {
             whatsapp: { name: 'WhatsApp', icon: 'fa-brands fa-whatsapp', bg: 'bg-whatsapp', pill: 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40' },
             instagram: { name: 'Instagram', icon: 'fa-brands fa-instagram', bg: 'ig-gradient', pill: 'bg-pink-950/75 text-pink-300 border border-pink-500/40' },
@@ -2552,7 +2529,7 @@
             selectedChatId: 'c1',
             channelFilter: 'all',
             composerMode: 'agent',
-            currentJsonType: 'pipeline',
+            currentJsonType: 'incidents',
             pendingOtp: null,
             pendingRecEmail: null,
             tenants: {
@@ -2919,15 +2896,16 @@
         }
 
         function switchView(view) {
+            if (view === 'kanban') view = 'pulsedesk';
             appState.currentView = view;
-            ['inbox', 'kanban', 'json', 'pulsedesk', 'ai-training', 'users', 'audit', 'reports'].forEach(v => {
-                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+            ['inbox', 'pulsedesk', 'json', 'ai-training', 'users', 'audit', 'reports'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
                 if (btn) btn.className = v === view
                     ? 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm'
                     : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
             });
-            if (view === 'kanban') renderKanban();
             if (view === 'json') renderJsonCenter();
             if (view === 'pulsedesk' && typeof window.pdRefreshView === 'function') window.pdRefreshView();
             if (view === 'ai-training') renderAITraining();
@@ -4963,9 +4941,6 @@
             const unread = t.chats.reduce((a, c) => a + (c.unread || 0), 0);
             const ub = document.getElementById('sidebar-unread-badge');
             if (ub) { ub.textContent = unread; ub.classList.toggle('hidden', unread === 0); }
-            const scb = document.getElementById('sidebar-cards-badge');
-            if (scb) scb.textContent = t.cards.length;
-
             pfUpdateTabUnreadTitle();
             const filtered = t.chats
                 .filter(c =>
@@ -5229,11 +5204,19 @@
 
         function createCardFromActiveChat() {
             const c = getChat(); if (!c) return;
-            getTenant().cards.unshift({ id: 'k-' + Date.now(), title: `${c.name} — ${CHANNEL_META[c.channel].name}`, channel: c.channel, area: c.area, amount: 250, stage: 'quoting' });
-            pfSaveAppState();
-            logAudit('CRM', 'Info', `Tarjeta CRM creada desde chat de ${c.name}.`);
-            renderChatList();
-            showToast('Tarjeta CRM creada en Kanban', 'success');
+            if (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.createFromChat === 'function') {
+                const created = window.__pfIncidentsApi.createFromChat(c, (CHANNEL_META[c.channel] && CHANNEL_META[c.channel].name) || c.channel);
+                if (created) {
+                    logAudit('CRM', 'Info', `Incidencia creada desde chat de ${c.name} (${created.id}).`);
+                    showToast(`Incidencia creada para ${c.name} — clic para abrir`, 'success', () => {
+                        switchView('pulsedesk');
+                        if (window.__pfIncidentsApi && window.__pfIncidentsApi.openThread) window.__pfIncidentsApi.openThread(created.id);
+                    });
+                    return;
+                }
+            }
+            switchView('pulsedesk');
+            document.getElementById('openManualModalBtn')?.click();
         }
 
         function downloadActiveChatJSON() {
@@ -5250,84 +5233,34 @@
         });
 
         // =====================================================================
-        // KANBAN & CENTRO JSON
+        // CENTRO JSON (INCIDENCIAS, IA, CHATS, REPORTES)
         // =====================================================================
-        function renderKanban() {
-            const t = getTenant();
-            document.getElementById('kanban-tenant-name').textContent = t.name;
-            document.getElementById('kanban-board').innerHTML = STAGES.map((st, idx) => {
-                const cards = t.cards.filter(c => c.stage === st.id);
-                const sum = cards.reduce((a, c) => a + Number(c.amount || 0), 0);
-                return `
-                <div class="bg-slate-200/60 rounded-2xl p-3 flex flex-col gap-3 border border-slate-200">
-                    <div class="flex items-center justify-between border-b-2 ${st.color} pb-2">
-                        <div><h3 class="font-extrabold text-xs text-slate-800 uppercase">${st.name}</h3><span class="text-[11px] font-bold text-emerald-700">$${sum.toLocaleString()}</span></div>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-full ${st.badge}">${cards.length}</span>
-                    </div>
-                    <div class="space-y-2.5 flex-1">
-                        ${cards.map(card => {
-                            const cm = CHANNEL_META[card.channel] || CHANNEL_META.whatsapp;
-                            const prev = STAGES[idx - 1]?.id, next = STAGES[idx + 1]?.id;
-                            return `
-                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs space-y-2">
-                                <div class="flex justify-between items-center"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cm.pill}"><i class="${cm.icon} mr-1"></i>${cm.name}</span><span class="text-xs font-extrabold text-emerald-600">$${card.amount}</span></div>
-                                <h4 class="font-bold text-xs text-slate-900">${escapeHtml(card.title)}</h4>
-                                <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${card.area}</span>
-                                <div class="flex justify-between items-center pt-1.5 border-t border-slate-100">
-                                    <div class="flex gap-1">
-                                        ${prev ? `<button onclick="moveCard('${card.id}','${prev}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[10px] font-bold"><i class="fa-solid fa-chevron-left"></i></button>` : ''}
-                                        ${next ? `<button onclick="moveCard('${card.id}','${next}')" class="px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-[10px] font-bold">Mover <i class="fa-solid fa-chevron-right ml-0.5"></i></button>` : ''}
-                                    </div>
-                                    <button onclick="downloadJSONFile(getTenant().cards.find(x=>x.id==='${card.id}'), 'tarjeta_${card.id}.json')" class="p-1 text-slate-400 hover:text-emerald-600" title="Descargar JSON"><i class="fa-solid fa-file-code"></i></button>
-                                </div>
-                            </div>`;
-                        }).join('')}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function moveCard(id, stage) {
-            const card = getTenant().cards.find(c => c.id === id);
-            if (card) {
-                card.stage = stage;
-                const stName = STAGES.find(s => s.id === stage).name;
-                logAudit('CRM', 'Info', `Tarjeta "${card.title}" movida a "${stName}".`);
-                renderKanban();
-                showToast(`Movida a ${stName}`, 'success');
-            }
-        }
-
-        function openCardModal() { document.getElementById('card-title').value = ''; openModal('modal-card'); }
-        function saveCardForm(e) {
-            e.preventDefault();
-            const card = {
-                id: 'k-' + Date.now(),
-                title: document.getElementById('card-title').value.trim(),
-                channel: document.getElementById('card-channel').value,
-                amount: Number(document.getElementById('card-amount').value),
-                stage: document.getElementById('card-stage').value,
-                area: document.getElementById('card-area').value
-            };
-            getTenant().cards.unshift(card);
-            logAudit('CRM', 'Info', `Nueva tarjeta CRM creada: "${card.title}" ($${card.amount}).`);
-            closeModal('modal-card'); renderKanban(); renderChatList();
-        }
-
-        function downloadPipelineJSON() { downloadJSONFile({ tenant: getTenant().name, cards: getTenant().cards }, `pipeline_${getTenant().id}.json`); }
-
         function getJsonData(type) {
             const t = getTenant();
-            if (type === 'pipeline') return { file: `pipeline_${t.id}.json`, data: { tenant: t.name, cards: t.cards } };
+            if (type === 'incidents' || type === 'pipeline') {
+                let active = [], history = [];
+                if (window.__pfIncidentsApi) {
+                    active = window.__pfIncidentsApi.getCards();
+                    history = window.__pfIncidentsApi.getHistory();
+                } else {
+                    try { active = JSON.parse(localStorage.getItem('pulsedesk_wa_cards_v1') || '[]'); } catch (_) {}
+                }
+                return {
+                    file: `incidencias_${t.id}_${new Date().toISOString().slice(0, 10)}.json`,
+                    data: { exportedAt: new Date().toISOString(), tenant: t.name, totalActivas: active.length, totalHistorial: history.length, incidencias: active, historial: history }
+                };
+            }
             if (type === 'ai') return { file: `entrenamiento_ia_${t.id}.json`, data: { tenant: t.name, aiConfig: t.aiConfig } };
             if (type === 'chats') return { file: `conversaciones_${t.id}.json`, data: { tenant: t.name, chats: t.chats } };
             return { file: `reportes_auditoria_${t.id}.json`, data: { tenant: t.name, areaMetrics: t.areaMetrics, auditLog: t.auditLog } };
         }
 
         function selectJsonType(type) {
+            if (type === 'pipeline') type = 'incidents';
             appState.currentJsonType = type;
-            ['pipeline', 'ai', 'chats', 'reports'].forEach(k => {
-                document.getElementById(`json-tab-${k}`).className = k === type ? 'p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left' : 'p-3 rounded-2xl border border-slate-200 bg-white text-left';
+            ['incidents', 'ai', 'chats', 'reports'].forEach(k => {
+                const tab = document.getElementById(`json-tab-${k}`);
+                if (tab) tab.className = k === type ? 'p-3 rounded-2xl border-2 border-brand-600 bg-brand-50 text-left' : 'p-3 rounded-2xl border border-slate-200 bg-white text-left';
             });
             renderJsonCenter();
         }
@@ -5663,7 +5596,6 @@
             renderUserWidgets();
             renderChatList();
             renderActiveChat();
-            if (appState.currentView === 'kanban') renderKanban();
             if (appState.currentView === 'json') renderJsonCenter();
             if (appState.currentView === 'ai-training') renderAITraining();
             if (appState.currentView === 'users') renderUsersPanel();
@@ -9129,8 +9061,8 @@
               <button id="exportHistoryCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-file-csv"></i><span>CSV</span>
               </button>
-              <button id="exportHistoryJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 transition inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-file-code"></i><span>JSON</span>
+              <button id="exportHistoryJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-file-code"></i><span>Exportar JSON</span>
               </button>
               <button id="clearHistoryBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-950/50 border border-rose-900/60 transition">
                 Vaciar historial
@@ -21034,6 +20966,7 @@
             <button id="pdBulkAssignBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600/50 transition">Asignar</button>
           </div>
           <button id="pdBulkCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-700 transition"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
+          <button id="pdBulkJsonBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 transition"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
           <button id="pdBulkOpenBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">Abrir hilos</button>
           <button id="pdBulkClearBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 transition">Limpiar</button>
         </div>
@@ -21064,6 +20997,11 @@
       document.getElementById('pdBulkCsvBtn').addEventListener('click', () => {
         if (typeof window.__pfIncExportCsv === 'function') {
           window.__pfIncExportCsv(pdGetSelectedCards(), `incidencias-seleccion-${new Date().toISOString().slice(0, 10)}.csv`);
+        }
+      });
+      document.getElementById('pdBulkJsonBtn').addEventListener('click', () => {
+        if (window.__pfIncidentsApi && window.__pfIncidentsApi.exportJsonList) {
+          window.__pfIncidentsApi.exportJsonList(pdGetSelectedCards(), `incidencias-seleccion-${new Date().toISOString().slice(0, 10)}.json`);
         }
       });
       document.getElementById('pdBulkOpenBtn').addEventListener('click', () => pdOpenAllSelectedThreads());
@@ -21224,11 +21162,95 @@
       } catch (e) {}
     }
 
-    // API segura de solo-incidencias para sub-pestañas, Tabla, KPIs y gráficos Chart.js
+    // API segura de solo-incidencias para sub-pestañas, Tabla, KPIs, exportación JSON y escalado desde Bandeja
     window.__pfIncidentsApi = {
       getCards: () => (state.cards || []).slice(),
       getFilteredCards: () => (typeof getFilteredCards === 'function' ? getFilteredCards() : (state.cards || [])),
       getHistory: () => (typeof DAILY_RESOLUTION_STATE !== 'undefined' && Array.isArray(DAILY_RESOLUTION_STATE.history)) ? DAILY_RESOLUTION_STATE.history.slice() : [],
+      exportJsonList: (list, filename) => {
+        const arr = Array.isArray(list) ? list : [];
+        const payload = buildSafeExportPayload(arr);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || `incidencias-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`JSON exportado (${arr.length} incidencias).`, 'success');
+      },
+      exportActiveJson: () => window.__pfIncidentsApi.exportJsonList(state.cards || [], `pulsedesk-wa-incidencias-${new Date().toISOString().slice(0, 10)}.json`),
+      exportFilteredJson: () => window.__pfIncidentsApi.exportJsonList(typeof getFilteredCards === 'function' ? getFilteredCards() : (state.cards || []), `incidencias-filtradas-${new Date().toISOString().slice(0, 10)}.json`),
+      exportHistoryJson: () => {
+        const hist = (typeof DAILY_RESOLUTION_STATE !== 'undefined' && Array.isArray(DAILY_RESOLUTION_STATE.history)) ? DAILY_RESOLUTION_STATE.history : [];
+        window.__pfIncidentsApi.exportJsonList(hist, `historial-incidencias-${typeof getLocalDayKey === 'function' ? getLocalDayKey() : new Date().toISOString().slice(0, 10)}.json`);
+      },
+      exportFullBackupJson: (tenantInfo) => {
+        const active = (state.cards || []).map(c => { const copy = { ...c }; delete copy.accessToken; delete copy.geminiApiKey; return copy; });
+        const hist = ((typeof DAILY_RESOLUTION_STATE !== 'undefined' && Array.isArray(DAILY_RESOLUTION_STATE.history)) ? DAILY_RESOLUTION_STATE.history : []).map(h => { const copy = { ...h }; delete copy.accessToken; delete copy.geminiApiKey; return copy; });
+        const full = {
+          exportedAt: new Date().toISOString(),
+          app: 'PulseFlow Enterprise',
+          tenant: tenantInfo ? tenantInfo.name : '',
+          counts: { incidenciasActivas: active.length, historial: hist.length, chats: tenantInfo && Array.isArray(tenantInfo.chats) ? tenantInfo.chats.length : 0 },
+          incidenciasActivas: active,
+          historialIncidencias: hist,
+          conversaciones: tenantInfo && Array.isArray(tenantInfo.chats) ? tenantInfo.chats : []
+        };
+        const blob = new Blob([JSON.stringify(full, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo-completo-pulseflow-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Respaldo completo JSON exportado (${active.length} activas, ${hist.length} historial).`, 'success');
+      },
+      createFromChat: (chat, channelLabel) => {
+        if (!chat) return null;
+        const newId = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        const phoneStr = String(chat.waPhone || chat.phone || '').trim();
+        const clientName = sanitizePlainText(chat.name || 'Cliente', 100).trim();
+        const clientLabel = phoneStr && !clientName.includes(phoneStr) ? `${clientName} · ${phoneStr}` : clientName;
+        const lastInbound = (chat.messages || []).slice().reverse().find(m => m && m.sender === 'passenger');
+        const rawText = sanitizePlainText((lastInbound && lastInbound.text) || (chat.notes || 'Escalado desde Bandeja Omnicanal.'), 3000);
+        const catMap = { 'Facturación': 'Facturación', 'Soporte': 'Soporte Técnico', 'Operaciones': 'Envío/Entrega', 'Ventas': 'General' };
+        const category = catMap[chat.area] || 'General';
+        const nowIso = new Date().toISOString();
+        const msgs = (chat.messages || []).slice(-12).map((m, idx) => ({
+          id: `m-${Date.now()}-${idx}`,
+          senderType: m.sender === 'passenger' ? 'client' : 'agent',
+          senderName: m.sender === 'passenger' ? clientName : (m.sender === 'ai' ? 'Agente IA' : (chat.assignee || state.activeAgent || 'Soporte')),
+          text: sanitizePlainText(m.text || '', 3000),
+          channel: channelLabel || 'Bandeja Omnicanal',
+          timestamp: m.timestampMs ? new Date(Number(m.timestampMs)).toISOString() : nowIso
+        }));
+        const newCard = {
+          id: newId,
+          archivo_json: slugifyFilename(clientName, newId),
+          title: sanitizePlainText(`${clientName} — ${rawText.slice(0, 56)}${rawText.length > 56 ? '…' : ''}`, 140),
+          client: clientLabel,
+          waPhone: phoneStr,
+          category,
+          priority: 'Media',
+          status: 'Pendiente',
+          assignee: sanitizePlainText(chat.assignee && chat.assignee !== 'Agente IA' ? chat.assignee : (state.activeAgent || SUPPORT_AGENTS[0]), 120),
+          summary: sanitizePlainText(rawText.slice(0, 320), 600),
+          rawMessage: rawText,
+          source: `Bandeja (${channelLabel || chat.channel || 'Omnicanal'})`,
+          createdAt: nowIso,
+          messages: msgs.length ? msgs : [{ id: `m-${Date.now()}-0`, senderType: 'client', senderName: clientName, text: rawText, channel: channelLabel || 'Bandeja Omnicanal', timestamp: nowIso }]
+        };
+        state.cards.unshift(newCard);
+        state.activeJsonCardId = newId;
+        saveCardsToStorage();
+        renderAll();
+        return newCard;
+      },
       setViewMode: (m) => {
         if (!['kanban', 'grid', 'table'].includes(m)) return;
         state.viewMode = m;
@@ -21264,7 +21286,7 @@
     </script>
 
     <!-- ===================================================================== -->
-    <!-- MÓDULO UI UNIFICADO DE INCIDENCIAS (Sub-pestañas, Gráficos, Atajos)   -->
+    <!-- MÓDULO UI UNIFICADO DE INCIDENCIAS v10 (Exportar JSON, Sub-pestañas) -->
     <!-- ===================================================================== -->
     <script>
     (function () {
@@ -21461,7 +21483,10 @@
           <div class="bg-[#070908] rounded-2xl border border-slate-800 shadow-card overflow-hidden">
             <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
               <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-users text-emerald-400 mr-2"></i>Carga operativa por Agente</h3>
-              <span class="text-[11px] text-slate-400">Tickets activos en tablero</span>
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline text-[11px] text-slate-400">Tickets activos en tablero</span>
+                <button type="button" id="pf-inc-stats-export-json" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 transition"><i class="fa-solid fa-file-code mr-1"></i>Exportar JSON</button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -21615,9 +21640,50 @@
         }
       }
 
+      function installHeaderJsonDropdown() {
+        const trigger = document.getElementById('pf-inc-header-export-json');
+        const menu = document.getElementById('pf-inc-json-menu');
+        const wrap = document.getElementById('pf-inc-header-export-json-wrap');
+        if (!trigger || !menu || trigger.dataset.bound) return;
+        trigger.dataset.bound = '1';
+
+        const closeMenu = () => menu.classList.add('hidden');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          menu.classList.toggle('hidden');
+        });
+        menu.addEventListener('click', (e) => {
+          const item = e.target.closest('button[data-json-export]');
+          if (!item) return;
+          const kind = item.getAttribute('data-json-export');
+          closeMenu();
+          if (kind === 'active' && window.__pfIncidentsApi) window.__pfIncidentsApi.exportActiveJson();
+          else if (kind === 'filtered' && window.__pfIncidentsApi) window.__pfIncidentsApi.exportFilteredJson();
+          else if (kind === 'history' && window.__pfIncidentsApi) window.__pfIncidentsApi.exportHistoryJson();
+          else if (kind === 'full' && window.__pfIncidentsApi) {
+            const tenantObj = (typeof getTenant === 'function') ? getTenant() : null;
+            window.__pfIncidentsApi.exportFullBackupJson(tenantObj);
+          } else if (kind === 'center') {
+            if (typeof switchView === 'function') switchView('json');
+            if (typeof selectJsonType === 'function') selectJsonType('incidents');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (wrap && !wrap.contains(e.target)) closeMenu();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMenu();
+        });
+
+        document.getElementById('pf-inc-stats-export-json')?.addEventListener('click', () => {
+          if (window.__pfIncidentsApi) window.__pfIncidentsApi.exportActiveJson();
+        });
+      }
+
       function bootIncidentsUI() {
         installSubTabsAndKpis();
         installThreadModalEnhancements();
+        installHeaderJsonDropdown();
       }
 
       if (document.readyState === 'loading') {
