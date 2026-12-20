@@ -331,12 +331,125 @@
         #modal-new-chat input:focus, #modal-new-chat select:focus, #modal-new-chat textarea:focus {
             border-color: #10b981 !important; outline: none; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
         }
+
+        /* ===== NOTIFICACIONES PROFESIONALES ESTILO WHATSAPP × PULSEFLOW (v12) ===== */
+        #pf-wa-notif-stack {
+            position: fixed;
+            top: 4.75rem;
+            right: 1rem;
+            z-index: 85;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: min(392px, calc(100vw - 1.5rem));
+            pointer-events: none;
+        }
+        @media (max-width: 640px) {
+            #pf-wa-notif-stack {
+                top: 4.35rem;
+                right: 0.75rem;
+                left: 0.75rem;
+                width: auto;
+            }
+        }
+        .pf-wa-notif-card {
+            position: relative;
+            overflow: hidden;
+            pointer-events: auto;
+            border-radius: 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            background: linear-gradient(155deg, rgba(13, 22, 18, 0.97) 0%, rgba(6, 10, 9, 0.98) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                0 22px 46px -14px rgba(0, 0, 0, 0.85),
+                0 0 0 1px rgba(16, 185, 129, 0.14),
+                0 0 28px -8px rgba(16, 185, 129, 0.35);
+            color: #f8fafc;
+            animation: pfNotifSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: top right;
+        }
+        .pf-wa-notif-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+        }
+        .pf-wa-notif-card.pf-notif-exit {
+            animation: pfNotifSlideOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+        .pf-wa-notif-card.pf-notif-bump {
+            animation: pfNotifBump 0.38s ease;
+        }
+        .pf-wa-notif-progress-track {
+            height: 2.5px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            overflow: hidden;
+        }
+        .pf-wa-notif-progress-bar {
+            height: 100%;
+            width: 100%;
+            transform-origin: left center;
+            background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+            transition: transform 0.1s linear;
+        }
+        @keyframes pfNotifSlideIn {
+            0% { opacity: 0; transform: translateX(36px) translateY(-8px) scale(0.95); }
+            100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+        }
+        @keyframes pfNotifSlideOut {
+            0% { opacity: 1; transform: translateX(0) scale(1); }
+            100% { opacity: 0; transform: translateX(48px) scale(0.96); }
+        }
+        @keyframes pfNotifBump {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.025); box-shadow: 0 24px 50px -12px rgba(16, 185, 129, 0.52), 0 0 0 1px rgba(52, 211, 153, 0.55); }
+            100% { transform: scale(1); }
+        }
+        @keyframes pfBellRing {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(18deg); }
+            30% { transform: rotate(-16deg); }
+            45% { transform: rotate(12deg); }
+            60% { transform: rotate(-10deg); }
+            75% { transform: rotate(5deg); }
+        }
+        .pf-bell-ring {
+            animation: pfBellRing 0.7s ease-in-out;
+            display: inline-block;
+            transform-origin: top center;
+        }
+        #pf-notif-center-popover {
+            background: #070908;
+            border: 1px solid #1e293b;
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(16, 185, 129, 0.16);
+        }
+        #modal-notif-settings input[type="checkbox"] {
+            accent-color: #10b981;
+        }
+        #modal-notif-settings select {
+            background-color: #0d1110 !important;
+            color: #f1f5f9 !important;
+            border: 1px solid #1e293b !important;
+        }
+        #modal-notif-settings select:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
 
-    <!-- Contenedor de Notificaciones Toast -->
+    <!-- Contenedor de Notificaciones Toast (Sistema) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- Pila de Notificaciones Personalizadas de Clientes (PulseFlow Enterprise) -->
+    <div id="pf-wa-notif-stack" aria-live="polite" aria-label="Notificaciones de mensajes de clientes"></div>
 
     <!-- ===================================================================== -->
     <!-- PANTALLA DE LOGIN Y RECUPERACIÓN DE CONTRASEÑA (3 PASOS)              -->
@@ -613,6 +726,41 @@
                 <div class="hidden md:flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
                     <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
                     <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
+                </div>
+                <div id="pf-notif-center-wrap" class="relative shrink-0">
+                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones de Clientes" class="relative w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
+                        <i id="pf-notif-bell-icon" class="fa-solid fa-bell text-xs"></i>
+                        <span id="pf-notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#070908]">0</span>
+                    </button>
+                    <div id="pf-notif-center-popover" class="hidden absolute right-0 mt-2 w-[min(360px,calc(100vw-1.5rem))] rounded-2xl overflow-hidden z-[75] text-xs">
+                        <div class="px-3.5 py-2.5 bg-[#0d1110] border-b border-slate-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-6 h-6 rounded-lg gemini-gradient text-white flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-layer-group"></i></span>
+                                <div class="min-w-0">
+                                    <p class="font-extrabold text-white text-[11px] leading-tight truncate">Notificaciones PulseFlow</p>
+                                    <p id="pf-notif-center-sub" class="text-[10px] text-emerald-400 truncate">Alertas en vivo activas</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="pfTestCustomNotification()" title="Probar notificación" class="px-2 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold transition">
+                                    <i class="fa-solid fa-vial mr-1"></i>Probar
+                                </button>
+                                <button type="button" onclick="openNotifSettingsModal()" title="Personalizar notificaciones" class="w-7 h-7 rounded-lg bg-black/50 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="pf-notif-center-list" class="max-h-72 overflow-y-auto divide-y divide-slate-800/70">
+                            <div class="p-6 text-center text-slate-500 space-y-1.5">
+                                <i class="fa-regular fa-bell text-lg text-emerald-500/40"></i>
+                                <p class="text-[11px]">Aún no han llegado mensajes de clientes en esta sesión.</p>
+                            </div>
+                        </div>
+                        <div class="px-3.5 py-2 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 text-[10px]">
+                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar todo leído</button>
+                            <button type="button" onclick="openNotifSettingsModal()" class="text-slate-300 hover:text-white font-semibold"><i class="fa-solid fa-gear mr-1"></i>Configurar alertas</button>
+                        </div>
+                    </div>
                 </div>
                 <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition">
                     <i class="fa-solid fa-ticket"></i>
@@ -2433,8 +2581,8 @@
                         <button id="wb-roundtrip-btn" type="button" onclick="testWaBridgeRoundtripRedis()" title="Envía un mensaje de prueba al backend, lo guarda en Redis y confirma que llega a la Bandeja Omnicanal" class="px-3 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-200 border border-emerald-500/35 font-semibold transition">
                             <i class="fa-solid fa-vial mr-1"></i>Probar recepción real
                         </button>
-                        <button id="wb-notif-btn" type="button" onclick="requestWaDesktopNotifications()" title="Activar notificaciones del navegador al recibir mensajes con la pestaña oculta" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">
-                            <i class="fa-solid fa-bell mr-1"></i>Alertas PC
+                        <button id="wb-notif-btn" type="button" onclick="openNotifSettingsModal()" title="Personalizar sonido, diseño de tarjeta y alertas PC" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 font-semibold transition">
+                            <i class="fa-solid fa-bell mr-1"></i>Notificaciones
                         </button>
                     </div>
 
@@ -2566,6 +2714,118 @@
                     <button type="button" onclick="closeWaBridgeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
                     <button type="button" onclick="saveWaBridgeSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
                         <i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Personalización de Notificaciones PulseFlow (Estilo WhatsApp Pro) -->
+    <div id="modal-notif-settings" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full shadow-2xl border border-slate-800 overflow-hidden text-xs">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-emerald-950/60 to-[#070908]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-bell text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Notificaciones de Clientes · PulseFlow</h3>
+                        <p class="text-[11px] text-slate-400">Estilo WhatsApp profesional identificado con la marca de tu página</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-notif-settings')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <!-- Estado de permiso del sistema / navegador -->
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="pf-ns-perm-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                            <span class="font-bold text-slate-200">Alertas de escritorio (navegador)</span>
+                        </div>
+                        <p id="pf-ns-perm-desc" class="text-[10px] text-slate-400 mt-0.5">Permite ver el aviso con el logo de PulseFlow aunque estés en otra pestaña.</p>
+                    </div>
+                    <button type="button" id="pf-ns-perm-btn" onclick="requestWaDesktopNotifications()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition">
+                        Activar alertas PC
+                    </button>
+                </div>
+
+                <!-- Toggles principales -->
+                <div class="space-y-2.5">
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
+                            <p class="font-bold text-white">Tarjeta flotante en la página</p>
+                            <p class="text-[10px] text-slate-400">Aviso oscuro/esmeralda con avatar, vista previa y respuesta rápida inline</p>
+                        </div>
+                        <input id="pf-ns-inapp" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
+                            <p class="font-bold text-white">Alerta del sistema (Windows / macOS / Android)</p>
+                            <p class="text-[10px] text-slate-400">Muestra título <code class="text-emerald-300">PulseFlow Enterprise · Cliente</code> y tu logo</p>
+                        </div>
+                        <input id="pf-ns-desktop" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
+                            <p class="font-bold text-white">Solo alerta PC con pestaña en segundo plano</p>
+                            <p class="text-[10px] text-slate-400">Evita duplicar la alerta nativa cuando ya estás mirando PulseFlow</p>
+                        </div>
+                        <input id="pf-ns-onlyhidden" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
+                            <p class="font-bold text-white">Mostrar vista previa del mensaje</p>
+                            <p class="text-[10px] text-slate-400">Desactívalo para ocultar el texto en pantallas compartidas</p>
+                        </div>
+                        <input id="pf-ns-preview" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
+                        <div>
+                            <p class="font-bold text-white">Mostrar tarjeta aunque ya esté en ese chat</p>
+                            <p class="text-[10px] text-slate-400">Útil si deseas confirmar visualmente cada respuesta entrante</p>
+                        </div>
+                        <input id="pf-ns-samechat" type="checkbox" class="w-4 h-4 rounded shrink-0">
+                    </label>
+                </div>
+
+                <!-- Sonido y duración -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label for="pf-ns-sound" class="block font-semibold text-slate-300 mb-1">Tono de notificación</label>
+                        <div class="flex gap-1.5">
+                            <select id="pf-ns-sound" class="flex-1 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="signature">PulseFlow Signature</option>
+                                <option value="whatsapp">WhatsApp Pro</option>
+                                <option value="soft">Ejecutivo Soft</option>
+                                <option value="mute">Silencio</option>
+                            </select>
+                            <button type="button" onclick="pfPreviewSelectedChime()" title="Escuchar tono" class="px-2.5 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-700 text-emerald-300 transition">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="pf-ns-duration" class="block font-semibold text-slate-300 mb-1">Duración de la tarjeta</label>
+                        <select id="pf-ns-duration" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="6000">6 segundos</option>
+                            <option value="9000" selected>9 segundos</option>
+                            <option value="15000">15 segundos</option>
+                            <option value="0">Fija hasta cerrar</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1110] flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="pfTestCustomNotification()" class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-paper-plane"></i><span>Probar notificación en vivo</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeModal('modal-notif-settings')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
+                    <button type="button" onclick="saveNotifSettingsFromModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
+                        <i class="fa-solid fa-check mr-1"></i>Guardar
                     </button>
                 </div>
             </div>
@@ -3240,12 +3500,56 @@
             seenIds: new Set()
         };
 
-        function pfLoadSoundPref() {
+        const PF_NOTIF_PREFS_KEY = 'pulseflow_wa_notif_prefs_v1';
+        let pfNotifPrefs = {
+            inApp: true,
+            desktop: true,
+            onlyWhenHiddenDesktop: true,
+            showPreview: true,
+            notifyEvenInActiveChat: false,
+            soundStyle: 'signature',
+            durationMs: 9000
+        };
+        const pfNotifState = {
+            activeCards: new Map(),
+            history: [],
+            unreadCount: 0,
+            iconCache: {},
+            sharedAudioCtx: null
+        };
+
+        function pfLoadNotifPrefs() {
+            try {
+                const raw = localStorage.getItem(PF_NOTIF_PREFS_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (p && typeof p === 'object') pfNotifPrefs = Object.assign({}, pfNotifPrefs, p);
+                }
+            } catch (_) {}
             try {
                 const v = localStorage.getItem(PF_SOUND_KEY);
-                waBridgeRuntime.soundEnabled = v !== '0';
-            } catch (_) { waBridgeRuntime.soundEnabled = true; }
+                if (v === '0') {
+                    waBridgeRuntime.soundEnabled = false;
+                } else {
+                    waBridgeRuntime.soundEnabled = pfNotifPrefs.soundStyle !== 'mute';
+                }
+            } catch (_) { waBridgeRuntime.soundEnabled = pfNotifPrefs.soundStyle !== 'mute'; }
             pfRenderSoundIcon();
+            pfUpdateNotifBellUI();
+            pfUpdateNotifPermStatusUI();
+        }
+
+        function pfSaveNotifPrefs() {
+            try { localStorage.setItem(PF_NOTIF_PREFS_KEY, JSON.stringify(pfNotifPrefs)); } catch (_) {}
+            const isMuted = pfNotifPrefs.soundStyle === 'mute';
+            waBridgeRuntime.soundEnabled = !isMuted;
+            try { localStorage.setItem(PF_SOUND_KEY, isMuted ? '0' : '1'); } catch (_) {}
+            pfRenderSoundIcon();
+            pfUpdateNotifPermStatusUI();
+        }
+
+        function pfLoadSoundPref() {
+            pfLoadNotifPrefs();
         }
 
         function pfRenderSoundIcon() {
@@ -3255,37 +3559,157 @@
             if (btn) btn.className = waBridgeRuntime.soundEnabled
                 ? 'w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition'
                 : 'w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-500 border border-slate-800 flex items-center justify-center text-[11px] transition';
+            const sub = document.getElementById('pf-notif-center-sub');
+            if (sub) {
+                const styleLabel = { signature: 'PulseFlow Signature', whatsapp: 'WhatsApp Pro', soft: 'Ejecutivo Soft', mute: 'Silencio' }[pfNotifPrefs.soundStyle] || 'Activo';
+                sub.textContent = waBridgeRuntime.soundEnabled ? `Sonido: ${styleLabel}` : 'Sonido silenciado';
+            }
         }
 
         function toggleWaSound() {
-            waBridgeRuntime.soundEnabled = !waBridgeRuntime.soundEnabled;
-            try { localStorage.setItem(PF_SOUND_KEY, waBridgeRuntime.soundEnabled ? '1' : '0'); } catch (_) {}
-            pfRenderSoundIcon();
-            showToast(waBridgeRuntime.soundEnabled ? 'Sonido de mensajes nuevos activado' : 'Sonido silenciado', 'info');
-            if (waBridgeRuntime.soundEnabled) pfPlayIncomingChime();
+            if (waBridgeRuntime.soundEnabled) {
+                waBridgeRuntime.soundEnabled = false;
+                pfNotifPrefs.soundStyle = 'mute';
+            } else {
+                waBridgeRuntime.soundEnabled = true;
+                if (pfNotifPrefs.soundStyle === 'mute') pfNotifPrefs.soundStyle = 'signature';
+            }
+            pfSaveNotifPrefs();
+            showToast(waBridgeRuntime.soundEnabled ? 'Sonido de notificaciones activado' : 'Notificaciones silenciadas', 'info');
+            if (waBridgeRuntime.soundEnabled) pfPlayIncomingChime(pfNotifPrefs.soundStyle);
         }
 
-        function pfPlayIncomingChime() {
-            if (!waBridgeRuntime.soundEnabled) return;
+        function pfUnlockAudioCtx() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(660, now);
-                osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.26);
-                setTimeout(() => { try { ctx.close(); } catch (_) {} }, 400);
+                if (!AudioCtx) return null;
+                if (!pfNotifState.sharedAudioCtx || pfNotifState.sharedAudioCtx.state === 'closed') {
+                    pfNotifState.sharedAudioCtx = new AudioCtx();
+                }
+                if (pfNotifState.sharedAudioCtx.state === 'suspended') {
+                    pfNotifState.sharedAudioCtx.resume().catch(() => {});
+                }
+                return pfNotifState.sharedAudioCtx;
+            } catch (_) { return null; }
+        }
+        document.addEventListener('pointerdown', () => { pfUnlockAudioCtx(); }, { once: true, passive: true });
+
+        function pfPlayIncomingChime(styleOverride = null) {
+            const style = styleOverride || pfNotifPrefs.soundStyle || 'signature';
+            if (!styleOverride && (!waBridgeRuntime.soundEnabled || style === 'mute')) return;
+            if (style === 'mute') return;
+            try {
+                const ctx = pfUnlockAudioCtx();
+                if (!ctx) return;
+                const t0 = ctx.currentTime + 0.01;
+                const playTone = (freq, startOffset, dur, peak, wave = 'sine') => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, t0 + startOffset);
+                    gain.gain.setValueAtTime(0.0001, t0 + startOffset);
+                    gain.gain.exponentialRampToValueAtTime(peak, t0 + startOffset + 0.018);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + startOffset + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t0 + startOffset);
+                    osc.stop(t0 + startOffset + dur + 0.02);
+                };
+                if (style === 'whatsapp') {
+                    playTone(987.77, 0.00, 0.14, 0.085, 'sine');
+                    playTone(1318.51, 0.09, 0.24, 0.09, 'sine');
+                } else if (style === 'soft') {
+                    playTone(880.0, 0.00, 0.26, 0.055, 'sine');
+                } else {
+                    // PulseFlow Signature: acorde ejecutivo cálido (C5 -> G5 -> E6)
+                    playTone(523.25, 0.00, 0.22, 0.06, 'triangle');
+                    playTone(783.99, 0.075, 0.28, 0.065, 'sine');
+                    playTone(1318.51, 0.15, 0.34, 0.038, 'sine');
+                }
             } catch (_) {}
+        }
+
+        function pfPreviewSelectedChime() {
+            const val = document.getElementById('pf-ns-sound')?.value || 'signature';
+            if (val === 'mute') { showToast('El tono está en Silencio.', 'info'); return; }
+            pfPlayIncomingChime(val);
+        }
+
+        function pfBuildBrandedNotifIcon(channel = 'whatsapp') {
+            if (pfNotifState.iconCache[channel]) return pfNotifState.iconCache[channel];
+            try {
+                const cv = document.createElement('canvas');
+                cv.width = 192; cv.height = 192;
+                const g = cv.getContext('2d');
+                // Fondo obsidian redondeado
+                const r = 42;
+                g.beginPath();
+                g.moveTo(r, 0); g.lineTo(192 - r, 0); g.quadraticCurveTo(192, 0, 192, r);
+                g.lineTo(192, 192 - r); g.quadraticCurveTo(192, 192, 192 - r, 192);
+                g.lineTo(r, 192); g.quadraticCurveTo(0, 192, 0, 192 - r);
+                g.lineTo(0, r); g.quadraticCurveTo(0, 0, r, 0);
+                g.closePath();
+                const bg = g.createLinearGradient(0, 0, 192, 192);
+                bg.addColorStop(0, '#047857');
+                bg.addColorStop(0.55, '#065f46');
+                bg.addColorStop(1, '#022c22');
+                g.fillStyle = bg; g.fill();
+                g.lineWidth = 6; g.strokeStyle = 'rgba(52,211,153,0.65)'; g.stroke();
+                // Capas estilizadas PulseFlow (3 rombos apilados)
+                g.fillStyle = '#ffffff';
+                [66, 94, 122].forEach((cy, idx) => {
+                    g.globalAlpha = idx === 0 ? 1 : (idx === 1 ? 0.85 : 0.65);
+                    g.beginPath();
+                    g.moveTo(96, cy - 16);
+                    g.lineTo(138, cy);
+                    g.lineTo(96, cy + 16);
+                    g.lineTo(54, cy);
+                    g.closePath();
+                    g.fill();
+                });
+                g.globalAlpha = 1;
+                // Punto de canal en esquina inferior derecha
+                const chColor = { whatsapp: '#25D366', instagram: '#e1306c', telegram: '#0088cc', tiktok: '#111827', messenger: '#0084FF' }[channel] || '#25D366';
+                g.beginPath(); g.arc(148, 148, 28, 0, Math.PI * 2);
+                g.fillStyle = '#070908'; g.fill();
+                g.beginPath(); g.arc(148, 148, 22, 0, Math.PI * 2);
+                g.fillStyle = chColor; g.fill();
+                const dataUrl = cv.toDataURL('image/png');
+                pfNotifState.iconCache[channel] = dataUrl;
+                return dataUrl;
+            } catch (_) {
+                return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#059669"/><path d="M48 22L74 34L48 46L22 34Z" fill="#fff"/><path d="M48 38L74 50L48 62L22 50Z" fill="#fff" opacity=".8"/><path d="M48 54L74 66L48 78L22 66Z" fill="#fff" opacity=".6"/></svg>');
+            }
+        }
+
+        function pfUpdateNotifPermStatusUI() {
+            const dot = document.getElementById('pf-ns-perm-dot');
+            const desc = document.getElementById('pf-ns-perm-desc');
+            const btn = document.getElementById('pf-ns-perm-btn');
+            if (!dot || !desc || !btn) return;
+            if (!('Notification' in window)) {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
+                desc.textContent = 'Este navegador no soporta alertas nativas del sistema; las tarjetas en la página sí funcionarán.';
+                btn.classList.add('hidden');
+                return;
+            }
+            const perm = Notification.permission;
+            if (perm === 'granted') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                desc.textContent = 'Alertas del sistema autorizadas con logo de PulseFlow Enterprise.';
+                btn.textContent = 'Activas ✓';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] shrink-0 cursor-default';
+            } else if (perm === 'denied') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+                desc.textContent = 'Bloqueadas en el navegador. Habilita Notificaciones en el candado de la barra de dirección.';
+                btn.textContent = 'Bloqueadas';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-rose-950/60 text-rose-300 border border-rose-500/40 font-bold text-[11px] shrink-0 cursor-default';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                desc.textContent = 'Pulsa el botón para recibir alertas de escritorio con la marca PulseFlow Enterprise.';
+                btn.textContent = 'Activar alertas PC';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition';
+            }
         }
 
         function requestWaDesktopNotifications() {
@@ -3295,26 +3719,431 @@
             }
             if (Notification.permission === 'granted') {
                 showToast('Las alertas de escritorio ya están activas.', 'success');
+                pfUpdateNotifPermStatusUI();
                 return;
             }
             Notification.requestPermission().then(perm => {
+                pfUpdateNotifPermStatusUI();
                 showToast(
-                    perm === 'granted' ? 'Alertas de escritorio activadas' : 'Permiso de alertas denegado',
+                    perm === 'granted' ? 'Alertas PC de PulseFlow activadas' : 'Permiso de alertas denegado',
                     perm === 'granted' ? 'success' : 'info'
                 );
             }).catch(() => {});
         }
 
-        function pfNotifyDesktop(senderName, textBody, chatId) {
-            if (!('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
+        function pfNotifyDesktop(senderName, textBody, chatId, meta = {}) {
+            if (!pfNotifPrefs.desktop) return;
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            if (pfNotifPrefs.onlyWhenHiddenDesktop && !document.hidden && !meta.forceDesktop) return;
             try {
-                const n = new Notification(`WhatsApp · ${senderName}`, { body: String(textBody || '').slice(0, 140) });
+                const chKey = meta.channel || 'whatsapp';
+                const chName = (CHANNEL_META[chKey] && CHANNEL_META[chKey].name) || 'WhatsApp';
+                const tenantName = (getTenant() && getTenant().name) ? getTenant().name.split('-')[0].trim() : 'PulseFlow';
+                const iconUrl = pfBuildBrandedNotifIcon(chKey);
+                const cleanBody = pfNotifPrefs.showPreview
+                    ? `${String(textBody || '').slice(0, 140)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName} • ${tenantName}`
+                    : `Nuevo mensaje recibido en ${chName} • ${tenantName}`;
+                const n = new Notification(`PulseFlow Enterprise · ${senderName}`, {
+                    body: cleanBody,
+                    icon: iconUrl,
+                    badge: iconUrl,
+                    tag: `pf-chat-${chatId || 'general'}`,
+                    renotify: true,
+                    silent: pfNotifPrefs.soundStyle !== 'mute'
+                });
                 n.onclick = () => {
                     window.focus();
-                    if (chatId) { switchView('inbox'); selectChat(chatId); }
+                    if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
                     n.close();
                 };
             } catch (_) {}
+        }
+
+        function pfDescribeMsgPreview(text, type) {
+            const raw = String(text || '').trim();
+            if (type === 'audio' || /^\[Nota de voz|^\[Audio/i.test(raw)) return { icon: 'fa-microphone', text: raw || 'Nota de voz recibida' };
+            if (type === 'image' || /^\[Imagen/i.test(raw)) return { icon: 'fa-image', text: raw || 'Imagen recibida' };
+            if (type === 'video' || /^\[Video/i.test(raw)) return { icon: 'fa-video', text: raw || 'Video recibido' };
+            if (type === 'document' || /^\[Documento/i.test(raw)) return { icon: 'fa-paperclip', text: raw || 'Documento adjunto' };
+            if (type === 'location' || /^\[Ubicaci/i.test(raw)) return { icon: 'fa-location-dot', text: raw || 'Ubicación compartida' };
+            if (type === 'sticker' || /^\[Sticker/i.test(raw)) return { icon: 'fa-face-smile', text: raw || 'Sticker recibido' };
+            return { icon: '', text: raw || 'Nuevo mensaje' };
+        }
+
+        function pfDismissNotifCard(chatId) {
+            const rec = pfNotifState.activeCards.get(chatId);
+            if (!rec) return;
+            pfNotifState.activeCards.delete(chatId);
+            if (rec.timerId) clearInterval(rec.timerId);
+            rec.el.classList.add('pf-notif-exit');
+            setTimeout(() => { try { rec.el.remove(); } catch (_) {} }, 270);
+        }
+
+        function pfStartNotifCardTimer(rec, durationMs) {
+            if (rec.timerId) { clearInterval(rec.timerId); rec.timerId = null; }
+            const bar = rec.el.querySelector('.pf-wa-notif-progress-bar');
+            const track = rec.el.querySelector('.pf-wa-notif-progress-track');
+            if (!durationMs || durationMs <= 0) {
+                if (track) track.classList.add('hidden');
+                return;
+            }
+            if (track) track.classList.remove('hidden');
+            rec.remainingMs = durationMs;
+            rec.totalMs = durationMs;
+            rec.lastTickAt = Date.now();
+            if (bar) bar.style.transform = 'scaleX(1)';
+            rec.timerId = setInterval(() => {
+                if (rec.paused || rec.replyOpen) {
+                    rec.lastTickAt = Date.now();
+                    return;
+                }
+                const now = Date.now();
+                rec.remainingMs -= (now - rec.lastTickAt);
+                rec.lastTickAt = now;
+                const ratio = Math.max(0, rec.remainingMs / rec.totalMs);
+                if (bar) bar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+                if (rec.remainingMs <= 0) {
+                    pfDismissNotifCard(rec.chatId);
+                }
+            }, 80);
+        }
+
+        function pfUpdateNotifBellUI(ring = false) {
+            const badge = document.getElementById('pf-notif-bell-badge');
+            const icon = document.getElementById('pf-notif-bell-icon');
+            const list = document.getElementById('pf-notif-center-list');
+            const unread = pfNotifState.unreadCount;
+            if (badge) {
+                badge.textContent = unread > 99 ? '99+' : String(unread);
+                badge.classList.toggle('hidden', unread === 0);
+            }
+            if (icon && ring) {
+                icon.classList.remove('pf-bell-ring');
+                void icon.offsetWidth;
+                icon.classList.add('pf-bell-ring');
+            }
+            if (!list) return;
+            if (!pfNotifState.history.length) {
+                list.innerHTML = `<div class="p-6 text-center text-slate-500 space-y-1.5">
+                    <i class="fa-regular fa-bell text-lg text-emerald-500/40"></i>
+                    <p class="text-[11px]">Aún no han llegado mensajes de clientes en esta sesión.</p>
+                </div>`;
+                return;
+            }
+            list.innerHTML = pfNotifState.history.map(item => {
+                const cm = CHANNEL_META[item.channel] || CHANNEL_META.whatsapp;
+                const prevText = pfNotifPrefs.showPreview ? escapeHtml(item.text) : 'Vista previa oculta (privacidad)';
+                return `<button type="button" data-nh-id="${escapeHtml(item.chatId)}" data-nh-test="${item.isTest ? '1' : '0'}" class="w-full text-left p-3 hover:bg-[#0d1110] flex items-start gap-2.5 transition ${item.read ? 'opacity-70' : 'bg-emerald-950/20'}">
+                    <div class="w-9 h-9 rounded-full bg-[#131a18] border border-emerald-500/35 text-emerald-300 font-bold text-[11px] flex items-center justify-center shrink-0 relative">
+                        ${escapeHtml(getInitials(item.senderName || 'C'))}
+                        <span class="w-3.5 h-3.5 rounded-full ${cm.bg} text-white flex items-center justify-center text-[8px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070908]"><i class="${cm.icon}"></i></span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-[11px] truncate">${escapeHtml(item.senderName)}</span>
+                            <span class="text-[9px] text-slate-500 shrink-0">${escapeHtml(item.timeLabel)}</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-300 truncate mt-0.5">${prevText}</p>
+                        <div class="flex items-center justify-between gap-2 mt-1">
+                            <span class="text-[9px] text-emerald-400/90 font-semibold">${escapeHtml(cm.name)}${item.phone ? ' · ' + escapeHtml(item.phone) : ''}</span>
+                            ${item.read ? '' : '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>'}
+                        </div>
+                    </div>
+                </button>`;
+            }).join('');
+            list.querySelectorAll('button[data-nh-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cid = btn.getAttribute('data-nh-id');
+                    const isTest = btn.getAttribute('data-nh-test') === '1';
+                    document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+                    pfNotifState.history.forEach(h => { if (h.chatId === cid && !h.read) { h.read = true; pfNotifState.unreadCount = Math.max(0, pfNotifState.unreadCount - 1); } });
+                    pfUpdateNotifBellUI(false);
+                    if (isTest) {
+                        switchView('inbox');
+                        showToast('Eso fue una notificación de prueba.', 'info');
+                    } else if (cid) {
+                        pfClearInboxFilters();
+                        switchView('inbox');
+                        selectChat(cid);
+                    }
+                });
+            });
+        }
+
+        function pfMarkAllNotifsRead() {
+            pfNotifState.history.forEach(h => { h.read = true; });
+            pfNotifState.unreadCount = 0;
+            pfUpdateNotifBellUI(false);
+        }
+
+        function toggleNotifCenterPopover(e) {
+            if (e) e.stopPropagation();
+            const pop = document.getElementById('pf-notif-center-popover');
+            if (!pop) return;
+            pop.classList.toggle('hidden');
+            if (!pop.classList.contains('hidden')) pfUpdateNotifBellUI(false);
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('pf-notif-center-wrap');
+            const pop = document.getElementById('pf-notif-center-popover');
+            if (pop && !pop.classList.contains('hidden') && wrap && !wrap.contains(e.target)) {
+                pop.classList.add('hidden');
+            }
+        });
+
+        function openNotifSettingsModal() {
+            document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+            document.getElementById('pf-ns-inapp').checked = Boolean(pfNotifPrefs.inApp);
+            document.getElementById('pf-ns-desktop').checked = Boolean(pfNotifPrefs.desktop);
+            document.getElementById('pf-ns-onlyhidden').checked = Boolean(pfNotifPrefs.onlyWhenHiddenDesktop);
+            document.getElementById('pf-ns-preview').checked = Boolean(pfNotifPrefs.showPreview);
+            document.getElementById('pf-ns-samechat').checked = Boolean(pfNotifPrefs.notifyEvenInActiveChat);
+            document.getElementById('pf-ns-sound').value = pfNotifPrefs.soundStyle || 'signature';
+            document.getElementById('pf-ns-duration').value = String(pfNotifPrefs.durationMs ?? 9000);
+            pfUpdateNotifPermStatusUI();
+            openModal('modal-notif-settings');
+        }
+
+        function saveNotifSettingsFromModal() {
+            pfNotifPrefs = {
+                inApp: Boolean(document.getElementById('pf-ns-inapp')?.checked),
+                desktop: Boolean(document.getElementById('pf-ns-desktop')?.checked),
+                onlyWhenHiddenDesktop: Boolean(document.getElementById('pf-ns-onlyhidden')?.checked),
+                showPreview: Boolean(document.getElementById('pf-ns-preview')?.checked),
+                notifyEvenInActiveChat: Boolean(document.getElementById('pf-ns-samechat')?.checked),
+                soundStyle: document.getElementById('pf-ns-sound')?.value || 'signature',
+                durationMs: Number(document.getElementById('pf-ns-duration')?.value ?? 9000)
+            };
+            pfSaveNotifPrefs();
+            closeModal('modal-notif-settings');
+            showToast('Preferencias de notificaciones guardadas.', 'success');
+        }
+
+        function pfShowIncomingNotificationCard(opts) {
+            if (!opts) return;
+            const chatId = String(opts.chatId || 'test-preview');
+            const senderName = String(opts.senderName || 'Cliente');
+            const phone = String(opts.phone || '');
+            const channel = opts.channel || 'whatsapp';
+            const area = String(opts.area || 'Soporte');
+            const timeLabel = opts.timeLabel || getTime();
+            const isTest = Boolean(opts.isTest);
+            const forceShow = Boolean(opts.forceShow);
+            const cm = CHANNEL_META[channel] || CHANNEL_META.whatsapp;
+            const tenantShort = (getTenant() && getTenant().name) ? getTenant().name.split('-')[0].trim() : 'PulseFlow';
+            const previewInfo = pfDescribeMsgPreview(opts.text, opts.type);
+
+            // Siempre registrar en el historial del Centro de Notificaciones
+            if (!opts.skipHistory) {
+                pfNotifState.history.unshift({
+                    id: `n-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                    chatId, senderName, phone, channel, area,
+                    text: previewInfo.text,
+                    timeLabel,
+                    isTest,
+                    read: false
+                });
+                if (pfNotifState.history.length > 20) pfNotifState.history = pfNotifState.history.slice(0, 20);
+                pfNotifState.unreadCount += 1;
+                pfUpdateNotifBellUI(true);
+            }
+
+            if (!pfNotifPrefs.inApp && !forceShow) return;
+
+            // Evitar interrumpir si ya está leyendo exactamente ese chat abierto (salvo opción activa o prueba)
+            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
+            const alreadyViewingChat = authHidden && !document.hidden && appState.currentView === 'inbox' && appState.selectedChatId === chatId;
+            if (alreadyViewingChat && !pfNotifPrefs.notifyEvenInActiveChat && !forceShow) return;
+
+            const stack = document.getElementById('pf-wa-notif-stack');
+            if (!stack) return;
+
+            const displayPreview = pfNotifPrefs.showPreview
+                ? `${previewInfo.icon ? `<i class="fa-solid ${previewInfo.icon} text-emerald-400 mr-1.5"></i>` : ''}${escapeHtml(previewInfo.text)}`
+                : `<i class="fa-solid fa-lock text-slate-400 mr-1.5"></i><span class="italic text-slate-400">Nuevo mensaje recibido (vista previa oculta)</span>`;
+
+            // Si ya existe tarjeta activa para el mismo cliente, apilar y actualizar
+            const existing = pfNotifState.activeCards.get(chatId);
+            if (existing) {
+                existing.count += (opts.countIncrement || 1);
+                const msgEl = existing.el.querySelector('.pf-wn-msg');
+                const timeEl = existing.el.querySelector('.pf-wn-time');
+                const cntEl = existing.el.querySelector('.pf-wn-count');
+                if (msgEl) msgEl.innerHTML = displayPreview;
+                if (timeEl) timeEl.textContent = timeLabel;
+                if (cntEl) {
+                    cntEl.textContent = `${existing.count} nuevos`;
+                    cntEl.classList.remove('hidden');
+                }
+                existing.el.classList.remove('pf-notif-bump');
+                void existing.el.offsetWidth;
+                existing.el.classList.add('pf-notif-bump');
+                pfStartNotifCardTimer(existing, pfNotifPrefs.durationMs);
+                return;
+            }
+
+            // Limitar máximo a 4 tarjetas simultáneas
+            if (pfNotifState.activeCards.size >= 4) {
+                const oldestKey = pfNotifState.activeCards.keys().next().value;
+                if (oldestKey) pfDismissNotifCard(oldestKey);
+            }
+
+            const countInit = Number(opts.countOverride || 1);
+            const card = document.createElement('div');
+            card.className = 'pf-wa-notif-card';
+            card.setAttribute('role', 'alert');
+            card.innerHTML = `
+                <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between gap-2 border-b border-slate-800/75 bg-black/25">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-4 h-4 rounded-md gemini-gradient text-white flex items-center justify-center text-[8px] shrink-0 shadow-sm">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                        <span class="text-[10px] font-extrabold tracking-wide text-emerald-300 uppercase whitespace-nowrap">PulseFlow</span>
+                        <span class="text-slate-600 text-[10px]">•</span>
+                        <span class="text-[10px] text-slate-400 truncate">${escapeHtml(tenantShort)}</span>
+                        ${isTest ? '<span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[8.5px] font-bold shrink-0">PRUEBA</span>' : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold ${cm.pill}">
+                            <i class="${cm.icon}"></i><span>${escapeHtml(cm.name)}</span>
+                        </span>
+                        <button type="button" class="pf-wn-close w-5 h-5 rounded-md text-slate-500 hover:text-white hover:bg-slate-800 flex items-center justify-center text-[11px] transition" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="px-3.5 py-2.5 flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-full bg-[#131a18] border border-emerald-500/45 text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0 relative shadow-sm">
+                        ${escapeHtml(getInitials(senderName))}
+                        <span class="w-4 h-4 rounded-full ${cm.bg} text-white flex items-center justify-center text-[8px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070a09]"><i class="${cm.icon}"></i></span>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-[13px] font-extrabold text-white truncate leading-tight">${escapeHtml(senderName)}</h4>
+                            <span class="pf-wn-time text-[10px] text-slate-400 font-mono shrink-0">${escapeHtml(timeLabel)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                            ${phone ? `<span class="font-mono text-emerald-400/90 truncate">${escapeHtml(phone)}</span>` : ''}
+                            ${phone ? '<span class="text-slate-600">•</span>' : ''}
+                            <span class="truncate">${escapeHtml(area)}</span>
+                            <span class="pf-wn-count ${countInit > 1 ? '' : 'hidden'} ml-auto px-1.5 py-0.2 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold shrink-0">${countInit} nuevos</span>
+                        </div>
+                        <p class="pf-wn-msg text-[12px] text-slate-100 leading-snug pt-1 line-clamp-3 break-words">${displayPreview}</p>
+                    </div>
+                </div>
+                <div class="pf-wn-reply-box hidden px-3.5 pb-2.5">
+                    <form class="pf-wn-reply-form flex items-center gap-1.5">
+                        <input type="text" class="pf-wn-reply-input flex-1 px-3 py-1.5 rounded-xl bg-black/75 border border-emerald-500/45 focus:border-emerald-400 text-xs text-white placeholder-slate-500 focus:outline-none" placeholder="Escribe respuesta rápida para ${escapeHtml(senderName)}..." />
+                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shrink-0 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+                <div class="px-3.5 pb-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" class="pf-wn-open px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition inline-flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp text-[10px]"></i><span>Abrir chat</span>
+                        </button>
+                        <button type="button" class="pf-wn-reply-toggle px-2.5 py-1 rounded-lg bg-[#0d1110] hover:bg-emerald-950/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition inline-flex items-center gap-1">
+                            <i class="fa-solid fa-reply text-[10px]"></i><span>Responder</span>
+                        </button>
+                    </div>
+                    <button type="button" class="pf-wn-json px-2 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 text-[10px] font-bold transition" title="Ver en Centro JSON">
+                        <i class="fa-solid fa-file-code mr-1"></i>JSON
+                    </button>
+                </div>
+                <div class="pf-wa-notif-progress-track"><div class="pf-wa-notif-progress-bar"></div></div>
+            `;
+
+            const rec = { chatId, el: card, count: countInit, paused: false, replyOpen: false, timerId: null, remainingMs: 0, totalMs: 0, lastTickAt: Date.now() };
+            pfNotifState.activeCards.set(chatId, rec);
+            stack.prepend(card);
+
+            // Eventos interactivos seguros (sin inline strings)
+            card.addEventListener('mouseenter', () => { rec.paused = true; });
+            card.addEventListener('mouseleave', () => { rec.paused = false; });
+            card.querySelector('.pf-wn-close')?.addEventListener('click', () => pfDismissNotifCard(chatId));
+            card.querySelector('.pf-wn-open')?.addEventListener('click', () => {
+                pfDismissNotifCard(chatId);
+                if (isTest) { switchView('inbox'); return; }
+                pfClearInboxFilters();
+                switchView('inbox');
+                selectChat(chatId);
+            });
+            card.querySelector('.pf-wn-json')?.addEventListener('click', () => {
+                pfDismissNotifCard(chatId);
+                if (isTest) { switchView('json'); return; }
+                if (typeof window.openChatInJsonCenter === 'function') window.openChatInJsonCenter(chatId);
+            });
+
+            const replyBox = card.querySelector('.pf-wn-reply-box');
+            const replyInput = card.querySelector('.pf-wn-reply-input');
+            const replyForm = card.querySelector('.pf-wn-reply-form');
+            card.querySelector('.pf-wn-reply-toggle')?.addEventListener('click', () => {
+                rec.replyOpen = replyBox.classList.toggle('hidden') === false;
+                if (rec.replyOpen) setTimeout(() => replyInput?.focus(), 40);
+            });
+            replyForm?.addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                const replyTxt = (replyInput?.value || '').trim();
+                if (!replyTxt) return;
+                const submitBtn = replyForm.querySelector('button[type="submit"]');
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; }
+                if (isTest) {
+                    replyBox.innerHTML = `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check-double mr-1"></i>Respuesta rápida simulada: "${escapeHtml(replyTxt.slice(0, 48))}"</div>`;
+                    setTimeout(() => pfDismissNotifCard(chatId), 1500);
+                    return;
+                }
+                const targetChat = (getTenant().chats || []).find(x => x.id === chatId);
+                if (!targetChat) { pfDismissNotifCard(chatId); return; }
+                const isWa = targetChat.channel === 'whatsapp' && pfOnlyDigits(targetChat.waPhone || targetChat.phone).length >= 7 && window.pfIsWaSendEnabled();
+                const msgObj = { sender: 'agent', text: replyTxt, time: getTime(), status: isWa ? 'sending' : 'local_only' };
+                targetChat.lastActivityMs = Date.now();
+                targetChat.unread = 0;
+                targetChat.messages.push(msgObj);
+                if (typeof pfRecordJsonSyncEvent === 'function') {
+                    pfRecordJsonSyncEvent({ type: 'outbound_chat', targetTab: 'chats', targetId: targetChat.id, label: `Respuesta rápida a ${targetChat.name}: "${replyTxt.slice(0, 36)}"` });
+                }
+                renderChatList();
+                if (appState.selectedChatId === targetChat.id) renderActiveChat();
+                pfSaveAppState();
+                if (isWa) {
+                    const sendRes = await pfSendViaWaBridge(targetChat.waPhone || targetChat.phone, replyTxt);
+                    msgObj.status = sendRes.ok ? (sendRes.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                    msgObj.errorCode = sendRes.ok ? null : (sendRes.code || null);
+                    msgObj.statusDetail = sendRes.ok ? (sendRes.wamid ? `Meta ID: ${sendRes.wamid}` : 'HTTP 200 Bridge') : sendRes.reason;
+                    msgObj.wamid = sendRes.wamid || '';
+                    pfSaveAppState();
+                    renderChatList();
+                    if (appState.selectedChatId === targetChat.id) renderActiveChat();
+                    replyBox.innerHTML = sendRes.ok
+                        ? `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check-double mr-1"></i>Enviado por WhatsApp API</div>`
+                        : `<div class="px-2.5 py-1.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-[10px]">No enviado: ${escapeHtml(sendRes.reason || 'Error')}</div>`;
+                } else {
+                    replyBox.innerHTML = `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check mr-1"></i>Guardado en el chat</div>`;
+                }
+                setTimeout(() => pfDismissNotifCard(chatId), 1400);
+            });
+
+            pfStartNotifCardTimer(rec, pfNotifPrefs.durationMs);
+        }
+
+        function pfTestCustomNotification() {
+            const sample = {
+                chatId: 'pf-demo-notif',
+                senderName: 'Sofía Mendoza',
+                phone: '+58 412-5550192',
+                channel: 'whatsapp',
+                area: 'Ventas',
+                type: 'text',
+                text: '¡Hola! Ya realicé el pago del paquete a Margarita. ¿Me confirman la emisión de los boletos?',
+                timeLabel: getTime(),
+                isTest: true,
+                forceShow: true
+            };
+            pfUnlockAudioCtx();
+            pfPlayIncomingChime(document.getElementById('pf-ns-sound')?.value && !document.getElementById('modal-notif-settings')?.classList.contains('hidden')
+                ? document.getElementById('pf-ns-sound').value
+                : pfNotifPrefs.soundStyle);
+            pfShowIncomingNotificationCard(sample);
+            pfNotifyDesktop(sample.senderName, sample.text, sample.chatId, { channel: 'whatsapp', phone: sample.phone, isTest: true, forceDesktop: true });
         }
 
         function pfUpdateTabUnreadTitle() {
@@ -3893,6 +4722,23 @@
                 renderChatList();
                 if (appState.selectedChatId === res.chat.id) renderActiveChat();
                 updateWaBridgeIndicators();
+                if (normMsg.direction !== 'outbound_echo') {
+                    pfPlayIncomingChime();
+                    pfShowIncomingNotificationCard({
+                        chatId: res.chat.id,
+                        senderName: res.chat.name,
+                        phone: res.chat.waPhone || res.chat.phone || '',
+                        channel: res.chat.channel || 'whatsapp',
+                        area: res.chat.area || 'Soporte',
+                        text: normMsg.text,
+                        type: normMsg.type || 'text',
+                        timeLabel: normMsg.timeLabel || getTime()
+                    });
+                    pfNotifyDesktop(res.chat.name, normMsg.text, res.chat.id, {
+                        channel: res.chat.channel || 'whatsapp',
+                        phone: res.chat.waPhone || res.chat.phone || ''
+                    });
+                }
             }
             return Boolean(res);
         };
@@ -4078,6 +4924,7 @@
                 let lastChatId = null;
                 let lastSender = '';
                 let lastPreview = '';
+                const newNotifBatch = [];
                 incoming.forEach(item => {
                     const res = pfIngestIncomingWhatsAppMessage(item, 'WhatsApp API');
                     if (res && item.direction !== 'outbound_echo') {
@@ -4085,6 +4932,16 @@
                         lastChatId = res.chat.id;
                         lastSender = res.chat.name;
                         lastPreview = item.text;
+                        newNotifBatch.push({
+                            chatId: res.chat.id,
+                            senderName: res.chat.name,
+                            phone: res.chat.waPhone || res.chat.phone || '',
+                            channel: res.chat.channel || 'whatsapp',
+                            area: res.chat.area || 'Soporte',
+                            text: item.text,
+                            type: item.type || 'text',
+                            timeLabel: item.timeLabel || getTime()
+                        });
                     }
                     // Espejar solo mensajes reales entrantes a PulseDesk (Centro de Incidencias)
                     if (item.direction !== 'outbound_echo') {
@@ -4110,24 +4967,31 @@
                 waBridgeRuntime.lastStatus = `Conectado${storeTag ? ' · ' + storeTag : ''} · sync ${waBridgeRuntime.lastSyncAt}`;
 
                 if (added > 0) {
-                    const openLatest = () => {
-                        if (lastChatId) {
-                            pfClearInboxFilters();
-                            switchView('inbox');
-                            selectChat(lastChatId);
-                        }
-                    };
-                    if (waBridgeRuntime.firstPollDone) {
+                    if (waBridgeRuntime.firstPollDone || showFeedback) {
                         pfPlayIncomingChime();
-                        pfNotifyDesktop(lastSender, lastPreview, lastChatId);
+                        const latestItem = newNotifBatch[newNotifBatch.length - 1];
+                        if (latestItem) {
+                            pfNotifyDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
+                                channel: latestItem.channel,
+                                phone: latestItem.phone
+                            });
+                        }
+                        newNotifBatch.slice(-4).forEach(nItem => {
+                            pfShowIncomingNotificationCard(nItem);
+                        });
+                    } else {
+                        // Primera carga: solo registrar en historial de la campana sin saturar con alertas viejas
+                        newNotifBatch.slice(-10).forEach(nItem => {
+                            pfNotifState.history.unshift({
+                                id: `n-init-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                                chatId: nItem.chatId, senderName: nItem.senderName, phone: nItem.phone,
+                                channel: nItem.channel, area: nItem.area, text: nItem.text,
+                                timeLabel: nItem.timeLabel, isTest: false, read: true
+                            });
+                        });
+                        if (pfNotifState.history.length > 20) pfNotifState.history = pfNotifState.history.slice(0, 20);
+                        pfUpdateNotifBellUI(false);
                     }
-                    showToast(
-                        added === 1
-                            ? `WhatsApp · ${lastSender}: ${String(lastPreview).slice(0, 60)}`
-                            : `${added} mensajes nuevos de WhatsApp (${lastSender})`,
-                        'success',
-                        openLatest
-                    );
                 } else if (showFeedback) {
                     showToast(`Sincronizado (${incoming.length} revisados, sin nuevos)`, 'info');
                 }
@@ -4865,10 +5729,14 @@
                     return;
                 }
                 let added = 0;
+                let lastRes = null;
+                let lastItem = null;
                 list.forEach(item => {
                     const res = pfIngestIncomingWhatsAppMessage(item, 'Webhook Test');
                     if (res) {
                         added += 1;
+                        lastRes = res;
+                        lastItem = item;
                         appState.selectedChatId = res.chat.id;
                     }
                 });
@@ -4876,7 +5744,22 @@
                 renderActiveChat();
                 switchView('inbox');
                 closeWaBridgeModal();
-                showToast(added > 0 ? `${added} mensaje(s) inyectado(s) en la bandeja` : 'Mensaje ya existente (duplicado)', added > 0 ? 'success' : 'info');
+                if (added > 0 && lastRes && lastItem) {
+                    pfPlayIncomingChime();
+                    pfShowIncomingNotificationCard({
+                        chatId: lastRes.chat.id,
+                        senderName: lastRes.chat.name,
+                        phone: lastRes.chat.waPhone || lastRes.chat.phone || '',
+                        channel: lastRes.chat.channel || 'whatsapp',
+                        area: lastRes.chat.area || 'Soporte',
+                        text: lastItem.text,
+                        type: lastItem.type || 'text',
+                        timeLabel: lastItem.timeLabel || getTime(),
+                        forceShow: true
+                    });
+                } else {
+                    showToast('Mensaje ya existente (duplicado)', 'info');
+                }
             } catch (e) {
                 showToast('JSON inválido. Revisa la sintaxis.', 'error');
             }
@@ -5264,6 +6147,18 @@
                     if (lastIn) pfMarkMessageReadOnMeta(lastIn.externalId);
                 }
             }
+            if (typeof pfDismissNotifCard === 'function') pfDismissNotifCard(id);
+            if (typeof pfNotifState !== 'undefined') {
+                let changedN = false;
+                pfNotifState.history.forEach(h => {
+                    if (h.chatId === id && !h.read) {
+                        h.read = true;
+                        pfNotifState.unreadCount = Math.max(0, pfNotifState.unreadCount - 1);
+                        changedN = true;
+                    }
+                });
+                if (changedN && typeof pfUpdateNotifBellUI === 'function') pfUpdateNotifBellUI(false);
+            }
             pfSaveAppState();
             pfUpdateTabUnreadTitle();
             if (window.innerWidth < 768) {
@@ -5463,6 +6358,18 @@
                     });
                 }
                 renderActiveChat(); renderChatList(); pfSaveAppState();
+                pfPlayIncomingChime();
+                pfShowIncomingNotificationCard({
+                    chatId: c.id,
+                    senderName: c.name,
+                    phone: c.waPhone || c.phone || '',
+                    channel: c.channel || 'whatsapp',
+                    area: c.area || 'Soporte',
+                    text: txt,
+                    type: 'text',
+                    timeLabel: getTime(),
+                    forceShow: true
+                });
                 if (c.aiEnabled) {
                     document.getElementById('ai-typing-indicator').classList.remove('hidden');
                     const ctx = c.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
