@@ -4259,11 +4259,14 @@
 
         function logAudit(module, severity, detail) {
             const u = getCurrentUser();
-            getTenant().auditLog.unshift({
+            const tAud = getTenant();
+            if (!Array.isArray(tAud.auditLog)) tAud.auditLog = [];
+            tAud.auditLog.unshift({
                 ts: getFullDateTime(),
                 user: u ? `${u.name} (${u.role})` : 'Sistema',
                 module, severity, detail
             });
+            if (tAud.auditLog.length > 300) tAud.auditLog.length = 300;
             if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
             if ((severity === 'Crítico' || severity === 'Advertencia') && typeof pfPushSystemNotification === 'function') {
                 const target = module === 'Usuarios' ? 'users' : (module === 'Entrenamiento IA' ? 'ai-training' : 'audit');
@@ -7342,7 +7345,9 @@
                 const isWa = targetChat.channel === 'whatsapp' && pfOnlyDigits(targetChat.waPhone || targetChat.phone).length >= 7 && window.pfIsWaSendEnabled();
                 const tgTarget = targetChat.channel === 'telegram' && typeof pfGetTgChatTarget === 'function' ? pfGetTgChatTarget(targetChat) : '';
                 const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
-                const msgObj = { sender: 'agent', text: replyTxt, time: getTime(), status: (isWa || isTg) ? 'sending' : 'local_only' };
+                const curQrU = getCurrentUser();
+                const qrNow = Date.now();
+                const msgObj = { sender: 'agent', senderName: (curQrU && curQrU.name) || 'Agente', text: replyTxt, time: getTime(), fullTime: getFullDateTime(), timestampMs: qrNow, status: (isWa || isTg) ? 'sending' : 'local_only' };
                 targetChat.lastActivityMs = Date.now();
                 targetChat.unread = 0;
                 targetChat.messages.push(msgObj);
@@ -7354,11 +7359,12 @@
                 pfSaveAppState();
                 if (isWa) {
                     if (typeof pfMarkChatLastInboundReadOnMeta === 'function') pfMarkChatLastInboundReadOnMeta(targetChat);
-                    const sendRes = await pfSendViaWaBridge(targetChat.waPhone || targetChat.phone, replyTxt);
+                    const sendRes = await pfSendViaWaBridge(targetChat.waPhone || targetChat.phone, replyTxt, { senderRole: 'agent', senderName: msgObj.senderName });
                     msgObj.status = sendRes.ok ? (sendRes.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                     msgObj.errorCode = sendRes.ok ? null : (sendRes.code || null);
                     msgObj.statusDetail = sendRes.ok ? (sendRes.wamid ? `Meta ID: ${sendRes.wamid}` : 'HTTP 200 Bridge') : sendRes.reason;
                     msgObj.wamid = sendRes.wamid || '';
+                    if (sendRes.wamid) msgObj.externalId = sendRes.wamid;
                     pfSaveAppState();
                     renderChatList();
                     if (appState.selectedChatId === targetChat.id) renderActiveChat();
@@ -7366,10 +7372,17 @@
                         ? `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check-double mr-1"></i>Enviado por WhatsApp API</div>`
                         : `<div class="px-2.5 py-1.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-[10px]">No enviado: ${escapeHtml(sendRes.reason || 'Error')}</div>`;
                 } else if (isTg) {
-                    const sendRes = await pfSendViaTgBridge(tgTarget, replyTxt);
+                    const sendRes = await pfSendViaTgBridge(tgTarget, replyTxt, { senderRole: 'agent', senderName: msgObj.senderName });
                     msgObj.status = sendRes.ok ? 'sent_api' : 'failed';
                     msgObj.errorCode = sendRes.ok ? null : (sendRes.code || null);
                     msgObj.statusDetail = sendRes.ok ? (sendRes.messageId ? `Telegram msg #${sendRes.messageId}` : 'Enviado por Telegram Bot') : sendRes.reason;
+                    if (sendRes.ok && sendRes.messageId) {
+                        const cidCanon = sendRes.chatId || tgTarget;
+                        if (/^-?\d+$/.test(String(cidCanon))) targetChat.tgChatId = String(cidCanon);
+                        msgObj.tgMessageId = String(sendRes.messageId);
+                        msgObj.externalId = `tg-out-${cidCanon}-${sendRes.messageId}`;
+                        if (sendRes.savedMessage && sendRes.savedMessage.receivedAtMs) msgObj.timestampMs = sendRes.savedMessage.receivedAtMs;
+                    }
                     pfSaveAppState();
                     renderChatList();
                     if (appState.selectedChatId === targetChat.id) renderActiveChat();
@@ -7560,23 +7573,78 @@
             }
         }
 
+        function pfSortChatMessagesChronologically(chat) {
+            if (!chat || !Array.isArray(chat.messages) || chat.messages.length < 2) return false;
+            const orig = chat.messages;
+            // Estimar clave de orden sin alterar timestampMs real (mantiene posición relativa si algún mensaje viejo no tiene timestampMs)
+            let lastTs = 0;
+            const decorated = orig.map((m, idx) => {
+                const rawTs = Number(m && m.timestampMs);
+                const hasTs = Number.isFinite(rawTs) && rawTs > 0;
+                const sortKey = hasTs ? rawTs : (lastTs > 0 ? lastTs + 0.001 : idx);
+                if (hasTs) lastTs = Math.max(lastTs, rawTs);
+                return { m, idx, sortKey, hasTs };
+            });
+            // Solo ordenar si hay al menos 2 mensajes con timestampMs real fuera de orden
+            let outOfOrder = false;
+            let prevDated = 0;
+            for (let i = 0; i < decorated.length; i++) {
+                if (!decorated[i].hasTs) continue;
+                if (decorated[i].sortKey < prevDated) { outOfOrder = true; break; }
+                prevDated = decorated[i].sortKey;
+            }
+            if (!outOfOrder) return false;
+            decorated.sort((a, b) => (a.sortKey - b.sortKey) || (a.idx - b.idx));
+            chat.messages = decorated.map(d => d.m);
+            return true;
+        }
+
         function pfSaveAppState() {
+            let savedOk = false;
+            const buildPayload = () => JSON.stringify({
+                currentTenantId: appState.currentTenantId,
+                selectedChatId: appState.selectedChatId,
+                tenants: appState.tenants
+            });
             try {
-                localStorage.setItem(PF_STATE_KEY, JSON.stringify({
-                    currentTenantId: appState.currentTenantId,
-                    selectedChatId: appState.selectedChatId,
-                    tenants: appState.tenants
-                }));
-            } catch (_) {}
+                localStorage.setItem(PF_STATE_KEY, buildPayload());
+                savedOk = true;
+            } catch (err) {
+                console.warn('[PulseFlow] Error guardando estado en localStorage, intentando liberar espacio:', err);
+                try {
+                    Object.values(appState.tenants || {}).forEach(tn => {
+                        if (tn && Array.isArray(tn.auditLog) && tn.auditLog.length > 100) {
+                            tn.auditLog = tn.auditLog.slice(0, 100);
+                        }
+                    });
+                    if (Array.isArray(appState.jsonSyncLog) && appState.jsonSyncLog.length > 10) {
+                        appState.jsonSyncLog = appState.jsonSyncLog.slice(0, 10);
+                    }
+                    localStorage.setItem(PF_STATE_KEY, buildPayload());
+                    savedOk = true;
+                } catch (err2) {
+                    console.error('[PulseFlow] Fallo persistiendo en localStorage:', err2);
+                    if (!window.__pfStorageWarnShown) {
+                        window.__pfStorageWarnShown = true;
+                        showToast('Aviso: almacenamiento local lleno; los chats sincronizados en servidor seguirán seguros.', 'warning');
+                    }
+                }
+            }
             if (typeof pfScheduleJsonCenterRefresh === 'function') {
                 pfScheduleJsonCenterRefresh();
             }
+            return savedOk;
         }
 
         function pfLoadAppState() {
             try {
                 const raw = localStorage.getItem(PF_STATE_KEY);
-                if (!raw) return;
+                if (!raw) {
+                    // Si el almacenamiento principal está vacío (caché borrado o navegador nuevo), limpiar seenIds para re-hidratar TODO desde Redis
+                    try { localStorage.removeItem(PF_WB_SEEN_KEY); } catch (_) {}
+                    try { if (typeof PF_TG_SEEN_KEY !== 'undefined') localStorage.removeItem(PF_TG_SEEN_KEY); } catch (_) {}
+                    return;
+                }
                 const saved = JSON.parse(raw);
                 if (saved && saved.tenants && typeof saved.tenants === 'object' && Object.keys(saved.tenants).length > 0) {
                     appState.tenants = saved.tenants;
@@ -7857,12 +7925,16 @@
             if (!item || typeof item !== 'object') return null;
             const dir = String(item.direction || item.type_dir || '').toLowerCase();
             const isEcho = dir === 'outbound_echo';
-            if (!isEcho && (dir === 'out' || dir === 'outbound' || dir === 'sent' || item.fromMe === true || (item.key && item.key.fromMe === true))) {
-                return null;
-            }
-            const rawFrom = item.from || item.phone || item.wa_id || item.sender ||
-                (item.remoteJid ? String(item.remoteJid).split('@')[0] : '') ||
-                (item.key && item.key.remoteJid ? String(item.key.remoteJid).split('@')[0] : '');
+            const isOutDir = dir === 'out' || dir === 'outbound' || dir === 'sent' || item.fromMe === true || (item.key && item.key.fromMe === true);
+            const isOutbound = isEcho || isOutDir;
+            const rawFrom = isOutbound
+                ? (item.to || item.recipient || item.recipient_id || item.phone || item.wa_id ||
+                    (item.remoteJid ? String(item.remoteJid).split('@')[0] : '') ||
+                    (item.key && item.key.remoteJid ? String(item.key.remoteJid).split('@')[0] : '') ||
+                    item.from)
+                : (item.from || item.phone || item.wa_id || item.sender ||
+                    (item.remoteJid ? String(item.remoteJid).split('@')[0] : '') ||
+                    (item.key && item.key.remoteJid ? String(item.key.remoteJid).split('@')[0] : ''));
             const fromDigits = pfOnlyDigits(rawFrom);
             const textBody = (
                 typeof item.text === 'string' ? item.text :
@@ -7887,20 +7959,26 @@
                 `wb-${fromDigits}-${validDate.getTime()}-${cleanText.slice(0, 24)}`
             );
 
+            const chatName = String(
+                item.chatName || item.toName || (!isOutbound ? (item.senderName || item.pushName || item.name) : '') || contactNameMap[fromDigits] || ''
+            ).trim();
             const senderName = String(
                 item.senderName || item.pushName || item.name || contactNameMap[fromDigits] ||
-                (fromDigits ? `WhatsApp +${fromDigits}` : 'Cliente WhatsApp')
+                (isOutbound ? 'Agente' : (fromDigits ? `WhatsApp +${fromDigits}` : 'Cliente WhatsApp'))
             ).trim();
 
             return {
                 id,
                 fromDigits,
                 senderName,
+                chatName,
+                senderRole: item.senderRole === 'ai' ? 'ai' : 'agent',
+                status: String(item.status || (isOutbound ? 'sent_api' : '')),
                 text: cleanText,
                 type: String(item.type || 'text'),
                 mediaId: String(item.mediaId || (item.audio && item.audio.id) || (item.image && item.image.id) || (item.document && item.document.id) || (item.video && item.video.id) || ''),
                 mimeType: String(item.mimeType || (item.audio && item.audio.mime_type) || (item.image && item.image.mime_type) || ''),
-                direction: isEcho ? 'outbound_echo' : 'inbound',
+                direction: isEcho ? 'outbound_echo' : (isOutDir ? 'outbound' : 'inbound'),
                 filename: String(item.filename || (item.document && item.document.filename) || ''),
                 location: item.location || (item.latitude && item.longitude ? { lat: Number(item.latitude), lng: Number(item.longitude) } : null),
                 replyToId: String(item.replyToId || (item.context && item.context.id) || ''),
@@ -8003,12 +8081,14 @@
             let chat = pfMatchWhatsAppChat(msg.fromDigits);
             let created = false;
 
+            const isEcho = msg.direction === 'outbound_echo';
+            const isOutbound = isEcho || msg.direction === 'outbound';
             if (!chat) {
                 if (!waBridgeConfig.autoCreateChats) return false;
                 const phoneFmt = pfFormatPhoneDisplay(msg.fromDigits) || 'WhatsApp API';
                 chat = {
                     id: `wa-${msg.fromDigits || Date.now()}`,
-                    name: msg.senderName || phoneFmt,
+                    name: isOutbound ? (msg.chatName || phoneFmt) : (msg.senderName || phoneFmt),
                     phone: phoneFmt,
                     waPhone: phoneFmt,
                     city: 'WhatsApp',
@@ -8029,28 +8109,46 @@
                 if (msg.fromDigits && msg.fromDigits.length >= 10) {
                     chat.waPhone = `+${msg.fromDigits}`;
                 }
-                if (msg.direction !== 'outbound_echo' && msg.senderName && !msg.senderName.startsWith('WhatsApp +') && (chat.name || '').startsWith('WhatsApp +')) {
-                    chat.name = msg.senderName;
+                const candidateName = isOutbound ? msg.chatName : msg.senderName;
+                if (candidateName && !candidateName.startsWith('WhatsApp +') && (chat.name || '').startsWith('WhatsApp +')) {
+                    chat.name = candidateName;
                 }
             }
 
-            const isEcho = msg.direction === 'outbound_echo';
-            const hasStrongId = Boolean(msg.id && !String(msg.id).startsWith('wb-'));
-            const isDup = (chat.messages || []).some(m =>
-                m.externalId === msg.id ||
-                (!hasStrongId && m.sender === (isEcho ? 'agent' : 'passenger') && m.text === msg.text && m.time === msg.timeLabel)
-            );
-            waBridgeRuntime.seenIds.add(msg.id);
-            pfPersistSeenIds();
-            if (isDup) return false;
-
             const actMs = Number(msg.receivedAtMs || Date.now());
+            const hasStrongId = Boolean(msg.id && !String(msg.id).startsWith('wb-'));
+            const matchExisting = (chat.messages || []).find(m => {
+                if (!m) return false;
+                if (m.externalId === msg.id) return true;
+                if (msg.id && m.wamid && m.wamid === msg.id) return true;
+                const sameSide = isOutbound ? m.sender !== 'passenger' : m.sender === 'passenger';
+                if (!hasStrongId && sameSide && String(m.text || '').trim() === String(msg.text || '').trim() && m.time === msg.timeLabel) return true;
+                if (isOutbound && sameSide && String(m.text || '').trim() === String(msg.text || '').trim()) {
+                    const mTs = Number(m.timestampMs || 0);
+                    if (mTs > 0 && Math.abs(mTs - actMs) <= 120000) return true;
+                    if (!m.externalId && m.time === msg.timeLabel) return true;
+                }
+                return false;
+            });
+            if (matchExisting) {
+                if (!matchExisting.externalId) matchExisting.externalId = msg.id;
+                if (isOutbound && !matchExisting.wamid && String(msg.id || '').startsWith('wamid.')) matchExisting.wamid = msg.id;
+                if (isOutbound && (!matchExisting.status || matchExisting.status === 'sending')) matchExisting.status = msg.status || 'sent_api';
+                if (!matchExisting.mediaId && msg.mediaId) matchExisting.mediaId = msg.mediaId;
+                if (!matchExisting.timestampMs && actMs > 0) matchExisting.timestampMs = actMs;
+                waBridgeRuntime.seenIds.add(msg.id);
+                pfSaveAppState();
+                pfPersistSeenIds();
+                return false;
+            }
+
             chat.lastActivityMs = Math.max(Number(chat.lastActivityMs || 0), actMs);
-            if (!isEcho) {
+            if (!isOutbound) {
                 chat.lastInboundMs = Math.max(Number(chat.lastInboundMs || 0), actMs);
             }
             const pushedMsg = {
-                sender: isEcho ? 'agent' : 'passenger',
+                sender: isOutbound ? (msg.senderRole === 'ai' ? 'ai' : 'agent') : 'passenger',
+                senderName: isOutbound ? (isEcho ? 'WhatsApp Business App' : (msg.senderName || '')) : undefined,
                 text: msg.text,
                 type: msg.type || 'text',
                 mediaId: msg.mediaId || '',
@@ -8061,12 +8159,13 @@
                 fullTime: msg.fullDateLabel || getFullDateTime(),
                 timestampMs: actMs,
                 externalId: msg.id,
-                status: isEcho ? 'sent_api' : undefined,
-                source: isEcho ? 'WhatsApp App' : sourceLabel
+                wamid: isOutbound && String(msg.id || '').startsWith('wamid.') ? msg.id : '',
+                status: isOutbound ? (msg.status || 'sent_api') : undefined,
+                source: isEcho ? 'WhatsApp App' : (isOutbound ? 'WhatsApp API' : sourceLabel)
             };
             chat.messages.push(pushedMsg);
 
-            if (!isEcho) {
+            if (!isOutbound) {
                 const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
                 const visibleNow = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && chat.id === appState.selectedChatId;
                 if (!visibleNow) {
@@ -8079,18 +8178,21 @@
             }
             if (typeof pfRecordJsonSyncEvent === 'function') {
                 pfRecordJsonSyncEvent({
-                    type: isEcho ? 'outbound_chat' : 'incoming_chat',
+                    type: isOutbound ? 'outbound_chat' : 'incoming_chat',
                     targetTab: 'chats',
                     targetId: chat.id,
-                    label: isEcho
-                        ? `Eco WA enviado a ${chat.name}`
+                    label: isOutbound
+                        ? `Mensaje WA enviado a ${chat.name}`
                         : `Nuevo mensaje de ${chat.name}: "${String(msg.text || '').slice(0, 42)}"`
                 });
             }
-            pfSaveAppState();
+            if (pfSaveAppState()) {
+                waBridgeRuntime.seenIds.add(msg.id);
+                pfPersistSeenIds();
+            }
 
             // Auto-respuesta IA si es mensaje del cliente y Piloto IA + autoReplyAi están activos
-            if (!isEcho && chat.aiEnabled && waBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
+            if (!isOutbound && chat.aiEnabled && waBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
                 setTimeout(async () => {
                     const resAi = await callGeminiDetailed(`Canal: WhatsApp | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
                         contents: pfBuildChatContents(chat, 10)
@@ -8101,13 +8203,15 @@
                     }
                     const { cleanText } = pfHandleEscalationIfNeeded(chat, resAi.text, 'WhatsApp Piloto IA');
                     if (!cleanText) return;
-                    const outMsg = { sender: 'ai', text: cleanText, time: getTime(), status: 'sending', aiModel: resAi.model };
+                    const nowMs = Date.now();
+                    const outMsg = { sender: 'ai', senderName: 'Agente IA', text: cleanText, time: getTime(), fullTime: getFullDateTime(), timestampMs: nowMs, status: 'sending', aiModel: resAi.model };
                     chat.messages.push(outMsg);
                     renderActiveChat(); renderChatList(); pfSaveAppState();
-                    const sendRes = await pfSendViaWaBridge(chat.waPhone || chat.phone, cleanText);
+                    const sendRes = await pfSendViaWaBridge(chat.waPhone || chat.phone, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
                     outMsg.status = sendRes.ok ? (sendRes.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                     outMsg.statusDetail = sendRes.ok ? (sendRes.wamid ? `Meta ID: ${sendRes.wamid}` : 'HTTP 200 Bridge') : sendRes.reason;
                     outMsg.wamid = sendRes.wamid || '';
+                    if (sendRes.wamid) outMsg.externalId = sendRes.wamid;
                     renderActiveChat(); pfSaveAppState();
                 }, 400);
             }
@@ -8200,13 +8304,16 @@
                     timestamp: new Date().toISOString()
                 };
             } else {
+                const curU = getCurrentUser();
                 payload = {
                     action: 'send',
                     to: cleanDigits,
                     phone: cleanDigits,
                     type: 'text',
                     message: cleanText,
-                    text: cleanText
+                    text: cleanText,
+                    senderRole: opts.senderRole || 'agent',
+                    senderName: opts.senderName || (curU && curU.name) || 'Agente'
                 };
             }
 
@@ -8325,28 +8432,35 @@
                 let lastSender = '';
                 let lastPreview = '';
                 const newNotifBatch = [];
+                let totalWaAdded = 0;
+                const touchedWaChats = new Set();
                 incoming.forEach(item => {
+                    const isOut = item.direction === 'outbound' || item.direction === 'outbound_echo';
                     const res = pfIngestIncomingWhatsAppMessage(item, 'WhatsApp API');
-                    if (res && item.direction !== 'outbound_echo') {
-                        added += 1;
-                        lastChatId = res.chat.id;
-                        lastSender = res.chat.name;
-                        lastPreview = item.text;
-                        newNotifBatch.push({
-                            msgId: item.id,
-                            receivedAtMs: Number(item.receivedAtMs || Date.now()),
-                            chatId: res.chat.id,
-                            senderName: res.chat.name,
-                            phone: res.chat.waPhone || res.chat.phone || '',
-                            channel: res.chat.channel || 'whatsapp',
-                            area: res.chat.area || 'Soporte',
-                            text: item.text,
-                            type: item.type || 'text',
-                            timeLabel: item.timeLabel || getTime()
-                        });
+                    if (res) {
+                        totalWaAdded += 1;
+                        touchedWaChats.add(res.chat);
+                        if (!isOut) {
+                            added += 1;
+                            lastChatId = res.chat.id;
+                            lastSender = res.chat.name;
+                            lastPreview = item.text;
+                            newNotifBatch.push({
+                                msgId: item.id,
+                                receivedAtMs: Number(item.receivedAtMs || Date.now()),
+                                chatId: res.chat.id,
+                                senderName: res.chat.name,
+                                phone: res.chat.waPhone || res.chat.phone || '',
+                                channel: res.chat.channel || 'whatsapp',
+                                area: res.chat.area || 'Soporte',
+                                text: item.text,
+                                type: item.type || 'text',
+                                timeLabel: item.timeLabel || getTime()
+                            });
+                        }
                     }
                     // Espejar solo mensajes reales entrantes a PulseDesk (Centro de Incidencias)
-                    if (item.direction !== 'outbound_echo') {
+                    if (!isOut) {
                         try {
                             if (typeof window.__pdDeliverCustomerMessageToApp281 === 'function') {
                                 window.__pfMirroringFromUnifiedPoller = true;
@@ -8356,6 +8470,9 @@
                         } catch (_) { window.__pfMirroringFromUnifiedPoller = false; }
                     }
                 });
+                let waSorted = false;
+                touchedWaChats.forEach(ch => { if (pfSortChatMessagesChronologically(ch)) waSorted = true; });
+                if (waSorted) pfSaveAppState();
 
                 if (pdAdded > 0 && typeof window.__pdFlushCustomerIncomingUi282 === 'function') {
                     try { window.__pdFlushCustomerIncomingUi282(pdAdded); } catch (_) {}
@@ -8423,7 +8540,7 @@
                 }
 
                 waBridgeRuntime.firstPollDone = true;
-                if (added > 0 || statusChanged) {
+                if (totalWaAdded > 0 || added > 0 || statusChanged) {
                     renderChatList();
                     renderActiveChat();
                     pfUpdateTabUnreadTitle();
@@ -9166,8 +9283,11 @@
             const targetPhone = c.waPhone || c.phone;
             const msgObj = {
                 sender: 'agent',
+                senderName: (getCurrentUser() && getCurrentUser().name) || 'Agente',
                 text: '[Plantilla Meta: hello_world (en_US)]',
                 time: getTime(),
+                fullTime: getFullDateTime(),
+                timestampMs: Date.now(),
                 status: 'sending'
             };
             c.lastActivityMs = Date.now();
@@ -9178,6 +9298,7 @@
                 msgObj.status = res.wamid ? 'sent_api' : 'sent_bridge';
                 msgObj.statusDetail = res.wamid ? `Meta ID: ${res.wamid}` : 'OK';
                 msgObj.wamid = res.wamid || '';
+                if (res.wamid) msgObj.externalId = res.wamid;
                 msgObj.errorCode = null;
                 showToast('Plantilla hello_world enviada por WhatsApp', 'success');
             } else {
@@ -9503,26 +9624,38 @@
                 const willSendTg = channel === 'telegram' && sendNow && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
                 const msgObj = {
                     sender: 'agent',
+                    senderName: (getCurrentUser() && getCurrentUser().name) || 'Agente',
                     text: displayTxt,
                     time: getTime(),
+                    fullTime: getFullDateTime(),
+                    timestampMs: Date.now(),
                     status: (willSendWa || willSendTg) ? 'sending' : 'local_only'
                 };
+                chat.lastActivityMs = msgObj.timestampMs;
                 chat.messages.push(msgObj);
                 renderActiveChat(); renderChatList(); pfSaveAppState();
                 if (willSendWa) {
                     const res = msgType === 'template'
-                        ? await pfSendViaWaBridge(formattedPhone, '', { type: 'template', templateName: tplName, languageCode: tplLang })
-                        : await pfSendViaWaBridge(formattedPhone, initialMsg);
+                        ? await pfSendViaWaBridge(formattedPhone, '', { type: 'template', templateName: tplName, languageCode: tplLang, senderRole: 'agent', senderName: msgObj.senderName })
+                        : await pfSendViaWaBridge(formattedPhone, initialMsg, { senderRole: 'agent', senderName: msgObj.senderName });
                     msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                     msgObj.errorCode = res.ok ? null : (res.code || null);
                     msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'HTTP 200 Bridge') : res.reason;
                     msgObj.wamid = res.wamid || '';
+                    if (res.wamid) msgObj.externalId = res.wamid;
                     showToast(res.ok ? `Chat creado y enviado a ${formattedPhone}` : `No enviado: ${res.reason}`, res.ok ? 'success' : 'error');
                 } else if (willSendTg) {
-                    const res = await pfSendViaTgBridge(cleanTgTarget, initialMsg);
+                    const res = await pfSendViaTgBridge(cleanTgTarget, initialMsg, { senderRole: 'agent', senderName: msgObj.senderName });
                     msgObj.status = res.ok ? 'sent_api' : 'failed';
                     msgObj.errorCode = res.ok ? null : (res.code || null);
                     msgObj.statusDetail = res.ok ? (res.messageId ? `Telegram msg #${res.messageId}` : 'Enviado por Telegram Bot') : res.reason;
+                    if (res.ok && res.messageId) {
+                        const cidCanon = res.chatId || cleanTgTarget;
+                        if (/^-?\d+$/.test(String(cidCanon))) chat.tgChatId = String(cidCanon);
+                        msgObj.tgMessageId = String(res.messageId);
+                        msgObj.externalId = `tg-out-${cidCanon}-${res.messageId}`;
+                        if (res.savedMessage && res.savedMessage.receivedAtMs) msgObj.timestampMs = res.savedMessage.receivedAtMs;
+                    }
                     showToast(res.ok ? `Chat creado y enviado por Telegram (${formattedPhone})` : `Telegram: ${res.reason}`, res.ok ? 'success' : 'error');
                 }
             } else {
@@ -9667,25 +9800,46 @@
                             : window.pfIsWaSendEnabled();
                         const msgObj = {
                             sender: 'agent',
+                            senderName: (getCurrentUser() && getCurrentUser().name) || 'Agente',
                             text: `[Nota de voz · ${pfFormatVoiceTimer(durSec)}]`,
                             type: 'audio',
+                            mediaProvider: isTgVoice ? 'telegram' : 'whatsapp',
                             time: getTime(),
+                            fullTime: getFullDateTime(),
+                            timestampMs: Date.now(),
                             status: willSend ? 'sending' : 'local_only'
                         };
+                        c.lastActivityMs = msgObj.timestampMs;
                         c.messages.push(msgObj);
                         renderActiveChat(); renderChatList(); pfSaveAppState();
 
                         if (willSend) {
                             if (isTgVoice) {
-                                const res = await pfSendViaTgBridge(tgVoiceTarget, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime });
+                                const res = await pfSendViaTgBridge(tgVoiceTarget, '', {
+                                    type: 'audio',
+                                    audioDataUrl: dataUrl,
+                                    mimeType: finalMime,
+                                    durationLabel: msgObj.text,
+                                    senderRole: 'agent',
+                                    senderName: msgObj.senderName
+                                });
                                 msgObj.status = res.ok ? 'sent_api' : 'failed';
                                 msgObj.statusDetail = res.ok ? (res.messageId ? `Telegram voz #${res.messageId}` : 'Audio enviado por Telegram') : res.reason;
+                                if (res.ok && res.messageId) {
+                                    const cidCanon = res.chatId || tgVoiceTarget;
+                                    if (/^-?\d+$/.test(String(cidCanon))) c.tgChatId = String(cidCanon);
+                                    msgObj.tgMessageId = String(res.messageId);
+                                    msgObj.externalId = `tg-out-${cidCanon}-${res.messageId}`;
+                                    if (res.mediaId) msgObj.mediaId = res.mediaId;
+                                    if (res.savedMessage && res.savedMessage.receivedAtMs) msgObj.timestampMs = res.savedMessage.receivedAtMs;
+                                }
                                 showToast(res.ok ? 'Nota de voz enviada por Telegram' : `Error audio TG: ${res.reason}`, res.ok ? 'success' : 'error');
                             } else {
-                                const res = await pfSendViaWaBridge(c.waPhone || c.phone, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime });
+                                const res = await pfSendViaWaBridge(c.waPhone || c.phone, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime, senderRole: 'agent', senderName: msgObj.senderName });
                                 msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                                 msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'Audio enviado') : res.reason;
                                 msgObj.wamid = res.wamid || '';
+                                if (res.wamid) msgObj.externalId = res.wamid;
                                 showToast(res.ok ? 'Nota de voz enviada por WhatsApp' : `Error audio: ${res.reason}`, res.ok ? 'success' : 'error');
                             }
                             renderActiveChat(); renderChatList(); pfSaveAppState();
@@ -9844,7 +9998,7 @@
         function pfRenderMsgStatus(m) {
             const detail = escapeHtml(m.statusDetail || '');
             if (m.status === 'sending') return `<span class="text-[10px] text-amber-200 ml-1.5"><i class="fa-solid fa-clock mr-0.5"></i>Enviando</span>`;
-            if (m.status === 'sent_api' || m.status === 'sent') return `<span class="text-[10px] text-emerald-100/90 ml-1.5" title="${detail || 'Enviado por Meta API'}"><i class="fa-solid fa-check"></i></span>`;
+            if (m.status === 'sent_api' || m.status === 'sent') return `<span class="text-[10px] text-emerald-100/90 ml-1.5" title="${detail || 'Enviado por API'}"><i class="fa-solid fa-check"></i></span>`;
             if (m.status === 'delivered') return `<span class="text-[10px] text-slate-200 ml-1.5" title="${detail || 'Entregado'}"><i class="fa-solid fa-check-double"></i></span>`;
             if (m.status === 'read') return `<span class="text-[10px] text-sky-300 ml-1.5" title="${detail || 'Leído'}"><i class="fa-solid fa-check-double"></i></span>`;
             if (m.status === 'sent_bridge') return `<span class="text-[10px] text-emerald-200 ml-1.5" title="${detail || 'Enviado al bridge'}"><i class="fa-solid fa-check mr-0.5"></i>Bridge</span>`;
@@ -9932,10 +10086,10 @@
                         failNote = `<div class="text-[10px] text-rose-200/95 bg-black/30 rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"><div><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</div>${actionBtn}</div>`;
                     }
                     if (m.sender === 'ai') {
-                        return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
+                        return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
                     }
-                    const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (getCurrentUser()?.name || 'Agente');
-                    return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
+                    const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (m.senderName || getCurrentUser()?.name || 'Agente');
+                    return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
                 }).join('');
                 msgBox.scrollTop = msgBox.scrollHeight;
             }
@@ -9988,13 +10142,18 @@
                 const isWa = c.channel === 'whatsapp' && pfOnlyDigits(c.waPhone || c.phone).length >= 7 && window.pfIsWaSendEnabled();
                 const tgTarget = (c.channel === 'telegram' && typeof pfGetTgChatTarget === 'function') ? pfGetTgChatTarget(c) : '';
                 const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
+                const curSendU = getCurrentUser();
+                const sendNowMs = Date.now();
                 const msgObj = {
                     sender: 'agent',
+                    senderName: (curSendU && curSendU.name) || 'Agente',
                     text: txt,
                     time: getTime(),
+                    fullTime: getFullDateTime(),
+                    timestampMs: sendNowMs,
                     status: (isWa || isTg) ? 'sending' : 'local_only'
                 };
-                c.lastActivityMs = Date.now();
+                c.lastActivityMs = sendNowMs;
                 c.messages.push(msgObj);
                 if (typeof pfRecordJsonSyncEvent === 'function') {
                     pfRecordJsonSyncEvent({
@@ -10008,11 +10167,12 @@
 
                 if (isWa) {
                     if (typeof pfMarkChatLastInboundReadOnMeta === 'function') pfMarkChatLastInboundReadOnMeta(c);
-                    const res = await pfSendViaWaBridge(c.waPhone || c.phone, txt);
+                    const res = await pfSendViaWaBridge(c.waPhone || c.phone, txt, { senderRole: 'agent', senderName: msgObj.senderName });
                     if (res.ok) {
                         msgObj.status = res.wamid ? 'sent_api' : 'sent_bridge';
                         msgObj.statusDetail = res.wamid ? `Meta ID: ${res.wamid}` : `HTTP ${res.httpStatus} Bridge`;
                         msgObj.wamid = res.wamid || '';
+                        if (res.wamid) msgObj.externalId = res.wamid;
                         showToast(res.wamid ? 'Mensaje enviado por WhatsApp' : 'Enviado al bridge de WhatsApp', 'success');
                     } else {
                         msgObj.status = 'failed';
@@ -10022,10 +10182,17 @@
                     }
                     renderActiveChat(); renderChatList(); pfSaveAppState();
                 } else if (isTg) {
-                    const res = await pfSendViaTgBridge(tgTarget, txt);
+                    const res = await pfSendViaTgBridge(tgTarget, txt, { senderRole: 'agent', senderName: msgObj.senderName });
                     if (res.ok) {
                         msgObj.status = 'sent_api';
                         msgObj.statusDetail = res.messageId ? `Telegram msg #${res.messageId}` : 'Enviado por Telegram Bot';
+                        if (res.messageId) {
+                            const cidCanon = res.chatId || tgTarget;
+                            if (/^-?\d+$/.test(String(cidCanon))) c.tgChatId = String(cidCanon);
+                            msgObj.tgMessageId = String(res.messageId);
+                            msgObj.externalId = `tg-out-${cidCanon}-${res.messageId}`;
+                            if (res.savedMessage && res.savedMessage.receivedAtMs) msgObj.timestampMs = res.savedMessage.receivedAtMs;
+                        }
                         showToast('Mensaje enviado por Telegram', 'success');
                     } else {
                         msgObj.status = 'failed';
@@ -10067,24 +10234,31 @@
                     });
                     document.getElementById('ai-typing-indicator').classList.add('hidden');
                     const { cleanText } = pfHandleEscalationIfNeeded(c, resAi.text, 'Piloto IA');
-                    const aiMsg = { sender: 'ai', text: cleanText, time: getTime(), aiModel: resAi.model, statusDetail: resAi.ok ? `${resAi.source} · ${resAi.latencyMs} ms` : resAi.error };
+                    const aiMsg = { sender: 'ai', senderName: 'Agente IA', text: cleanText, time: getTime(), fullTime: getFullDateTime(), timestampMs: Date.now(), aiModel: resAi.model, statusDetail: resAi.ok ? `${resAi.source} · ${resAi.latencyMs} ms` : resAi.error };
                     c.messages.push(aiMsg);
                     renderActiveChat(); renderChatList(); pfSaveAppState();
                     if (!resAi.ok && resAi.error) {
                         showToast(`IA en fallback: ${resAi.error}`, 'warning', () => openGeminiConnectModal());
                     }
                     if (resAi.ok && c.channel === 'whatsapp' && waBridgeConfig.autoReplyAi && window.pfIsWaSendEnabled()) {
-                        const res = await pfSendViaWaBridge(c.waPhone || c.phone, cleanText);
+                        const res = await pfSendViaWaBridge(c.waPhone || c.phone, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
                         aiMsg.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                         aiMsg.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'OK') : res.reason;
                         aiMsg.wamid = res.wamid || '';
+                        if (res.wamid) aiMsg.externalId = res.wamid;
                         renderActiveChat(); pfSaveAppState();
                     } else if (resAi.ok && c.channel === 'telegram' && typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.autoReplyAi && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
                         const tgTgt = pfGetTgChatTarget(c);
                         if (tgTgt) {
-                            const res = await pfSendViaTgBridge(tgTgt, cleanText);
+                            const res = await pfSendViaTgBridge(tgTgt, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
                             aiMsg.status = res.ok ? 'sent_api' : 'failed';
                             aiMsg.statusDetail = res.ok ? (res.messageId ? `Telegram msg #${res.messageId}` : 'OK') : res.reason;
+                            if (res.ok && res.messageId) {
+                                const cidCanon = res.chatId || tgTgt;
+                                aiMsg.tgMessageId = String(res.messageId);
+                                aiMsg.externalId = `tg-out-${cidCanon}-${res.messageId}`;
+                                if (res.savedMessage && res.savedMessage.receivedAtMs) aiMsg.timestampMs = res.savedMessage.receivedAtMs;
+                            }
                             renderActiveChat(); pfSaveAppState();
                         }
                     }
@@ -12107,6 +12281,7 @@
             if (!msg || !msg.text || !msg.chatId) return false;
             if (tgBridgeRuntime.seenIds.has(msg.id)) return false;
 
+            const isOutbound = msg.direction === 'outbound' || msg.direction === 'outbound_echo';
             const t = getTenant();
             let chat = pfMatchTelegramChat(msg.chatId, msg.username);
             let created = false;
@@ -12114,9 +12289,12 @@
 
             if (!chat) {
                 if (!tgBridgeConfig.autoCreateChats) return false;
+                const displayName = isOutbound
+                    ? (msg.chatName || phoneDisplay)
+                    : (msg.senderName || phoneDisplay);
                 chat = {
                     id: `tg-${msg.chatId}`,
-                    name: msg.senderName || phoneDisplay,
+                    name: displayName,
                     phone: phoneDisplay,
                     tgChatId: String(msg.chatId),
                     tgUsername: String(msg.username || '').replace(/^@/, ''),
@@ -12136,21 +12314,45 @@
                 chat.tgBridgeListen = true;
                 chat.tgChatId = String(msg.chatId);
                 if (msg.username) chat.tgUsername = String(msg.username).replace(/^@/, '');
-                if (msg.senderName && !msg.senderName.startsWith('Telegram ') && /^Telegram |^TG:/i.test(chat.name || '')) {
-                    chat.name = msg.senderName;
+                const candidateName = isOutbound ? msg.chatName : msg.senderName;
+                if (candidateName && !String(candidateName).startsWith('Telegram ') && /^Telegram |^TG:/i.test(chat.name || '')) {
+                    chat.name = candidateName;
                 }
             }
 
-            const isDup = (chat.messages || []).some(m => m && m.externalId === msg.id);
-            tgBridgeRuntime.seenIds.add(msg.id);
-            pfPersistTgSeenIds();
-            if (isDup) return false;
-
             const actMs = Number(msg.receivedAtMs || Date.now());
+            const msgIdStr = msg.messageId ? String(msg.messageId) : '';
+            const matchExisting = (chat.messages || []).find(m => {
+                if (!m) return false;
+                if (m.externalId === msg.id) return true;
+                const sameSide = isOutbound ? m.sender !== 'passenger' : m.sender === 'passenger';
+                if (sameSide && msgIdStr && m.tgMessageId && String(m.tgMessageId) === msgIdStr) return true;
+                if (isOutbound && sameSide && String(m.text || '').trim() === String(msg.text || '').trim()) {
+                    const mTs = Number(m.timestampMs || 0);
+                    if (mTs > 0 && Math.abs(mTs - actMs) <= 120000) return true;
+                    if (!m.externalId && m.time === msg.timeLabel) return true;
+                }
+                return false;
+            });
+            if (matchExisting) {
+                if (!matchExisting.externalId) matchExisting.externalId = msg.id;
+                if (msgIdStr && !matchExisting.tgMessageId) matchExisting.tgMessageId = msgIdStr;
+                if (isOutbound && (!matchExisting.status || matchExisting.status === 'sending')) matchExisting.status = msg.status || 'sent_api';
+                if (!matchExisting.mediaId && msg.mediaId) matchExisting.mediaId = msg.mediaId;
+                if (!matchExisting.timestampMs && actMs > 0) matchExisting.timestampMs = actMs;
+                tgBridgeRuntime.seenIds.add(msg.id);
+                pfSaveAppState();
+                pfPersistTgSeenIds();
+                return false;
+            }
+
             chat.lastActivityMs = Math.max(Number(chat.lastActivityMs || 0), actMs);
-            chat.lastInboundMs = Math.max(Number(chat.lastInboundMs || 0), actMs);
+            if (!isOutbound) {
+                chat.lastInboundMs = Math.max(Number(chat.lastInboundMs || 0), actMs);
+            }
             const pushedMsg = {
-                sender: 'passenger',
+                sender: isOutbound ? (msg.senderRole === 'ai' ? 'ai' : 'agent') : 'passenger',
+                senderName: isOutbound ? (msg.senderName || (msg.senderRole === 'ai' ? 'Agente IA' : 'Agente')) : undefined,
                 text: msg.text,
                 type: msg.type || 'text',
                 mediaId: msg.mediaId || '',
@@ -12162,33 +12364,43 @@
                 fullTime: msg.fullDateLabel || getFullDateTime(),
                 timestampMs: actMs,
                 externalId: msg.id,
+                tgMessageId: msgIdStr,
+                status: isOutbound ? (msg.status || 'sent_api') : undefined,
+                statusDetail: isOutbound && msgIdStr ? `Telegram msg #${msgIdStr}` : undefined,
                 source: msg.source || sourceLabel
             };
             chat.messages.push(pushedMsg);
 
-            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
-            const visibleNow = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && chat.id === appState.selectedChatId;
-            if (!visibleNow) {
-                chat.unread = (chat.unread || 0) + 1;
+            if (!isOutbound) {
+                const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
+                const visibleNow = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && chat.id === appState.selectedChatId;
+                if (!visibleNow) {
+                    chat.unread = (chat.unread || 0) + 1;
+                }
+                if (!tgBridgeConfig.defaultChatId && msg.chatId) {
+                    tgBridgeConfig.defaultChatId = String(msg.chatId);
+                    pfSaveTgBridgeConfig();
+                }
+                logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (TG:${msg.chatId}).`);
             }
-            if (!tgBridgeConfig.defaultChatId && msg.chatId) {
-                tgBridgeConfig.defaultChatId = String(msg.chatId);
-                pfSaveTgBridgeConfig();
-            }
-            logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (TG:${msg.chatId}).`);
 
             if (typeof pfRecordJsonSyncEvent === 'function') {
                 pfRecordJsonSyncEvent({
-                    type: 'incoming_chat',
+                    type: isOutbound ? 'outbound_chat' : 'incoming_chat',
                     targetTab: 'chats',
                     targetId: chat.id,
-                    label: `Nuevo mensaje TG de ${chat.name}: "${String(msg.text || '').slice(0, 42)}"`
+                    label: isOutbound
+                        ? `Mensaje TG enviado a ${chat.name}: "${String(msg.text || '').slice(0, 38)}"`
+                        : `Nuevo mensaje TG de ${chat.name}: "${String(msg.text || '').slice(0, 42)}"`
                 });
             }
-            pfSaveAppState();
+            if (pfSaveAppState()) {
+                tgBridgeRuntime.seenIds.add(msg.id);
+                pfPersistTgSeenIds();
+            }
 
-            // Auto-respuesta IA en Telegram si Piloto IA + autoReplyAi están activos
-            if (chat.aiEnabled && tgBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
+            // Auto-respuesta IA en Telegram solo para mensajes entrantes
+            if (!isOutbound && chat.aiEnabled && tgBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
                 setTimeout(async () => {
                     try {
                         const resAi = await callGeminiDetailed(`Canal: Telegram | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
@@ -12200,17 +12412,24 @@
                         }
                         const { cleanText } = pfHandleEscalationIfNeeded(chat, resAi.text, 'Telegram Piloto IA');
                         if (!cleanText) return;
-                        const outMsg = { sender: 'ai', text: cleanText, time: getTime(), status: 'sending', aiModel: resAi.model };
+                        const nowMs = Date.now();
+                        const outMsg = { sender: 'ai', senderName: 'Agente IA', text: cleanText, time: getTime(), fullTime: getFullDateTime(), timestampMs: nowMs, status: 'sending', aiModel: resAi.model };
                         chat.messages.push(outMsg);
                         renderActiveChat(); renderChatList(); pfSaveAppState();
-                        const sendRes = await pfSendViaTgBridge(chat.tgChatId || msg.chatId, cleanText);
+                        const sendRes = await pfSendViaTgBridge(chat.tgChatId || msg.chatId, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
                         outMsg.status = sendRes.ok ? 'sent_api' : 'failed';
                         outMsg.statusDetail = sendRes.ok ? (sendRes.messageId ? `Telegram msg #${sendRes.messageId}` : 'Enviado por Telegram Bot') : sendRes.reason;
+                        if (sendRes.ok && sendRes.messageId) {
+                            const cidCanon = sendRes.chatId || chat.tgChatId || msg.chatId;
+                            outMsg.tgMessageId = String(sendRes.messageId);
+                            outMsg.externalId = `tg-out-${cidCanon}-${sendRes.messageId}`;
+                            if (sendRes.savedMessage && sendRes.savedMessage.receivedAtMs) outMsg.timestampMs = sendRes.savedMessage.receivedAtMs;
+                        }
                         renderActiveChat(); pfSaveAppState();
                     } catch (_) {}
                 }, 400);
             }
-            return { chat, created };
+            return { chat, created, isOutbound };
         }
 
         async function pfSendViaTgBridge(toChatId, textBody, opts = {}) {
@@ -12246,15 +12465,18 @@
                     tgBridgeRuntime.connected = true;
                     tgBridgeRuntime.hasError = false;
                     updateTgBridgeIndicators();
-                    return { ok: true, messageId: d.result && d.result.message_id ? String(d.result.message_id) : '', data: d.result };
+                    return { ok: true, chatId: (d.result && d.result.chat && d.result.chat.id !== undefined) ? String(d.result.chat.id) : target, messageId: d.result && d.result.message_id ? String(d.result.message_id) : '', mediaId: (d.result && d.result.voice && d.result.voice.file_id) || '', data: d.result };
                 } catch (err) {
                     return { ok: false, reason: err?.message || 'Error de red contactando Telegram' };
                 }
             }
 
+            const curTgU = getCurrentUser();
+            const outRole = opts.senderRole || 'agent';
+            const outName = opts.senderName || (outRole === 'ai' ? 'Agente IA' : ((curTgU && curTgU.name) || 'Agente'));
             const payload = opts.type === 'audio' && opts.audioDataUrl
-                ? { action: 'send', chatId: target, type: 'audio', audioDataUrl: opts.audioDataUrl, mimeType: opts.mimeType || 'audio/ogg' }
-                : { action: 'send', chatId: target, type: 'text', text: String(textBody || '').trim() };
+                ? { action: 'send', chatId: target, type: 'audio', audioDataUrl: opts.audioDataUrl, mimeType: opts.mimeType || 'audio/ogg', durationLabel: opts.durationLabel || '', senderRole: outRole, senderName: outName }
+                : { action: 'send', chatId: target, type: 'text', text: String(textBody || '').trim(), senderRole: outRole, senderName: outName };
 
             const res = await pfTgBridgeFetch('POST', payload);
             pfSetTgLog({ action: 'POST /api/tg-bridge', status: res.status, response: res.data });
@@ -12269,7 +12491,15 @@
             tgBridgeRuntime.sentCount += 1;
             tgBridgeRuntime.lastStatus = 'Conectado · Envío OK';
             updateTgBridgeIndicators();
-            return { ok: true, messageId: res.data.messageId || '', methodUsed: res.data.methodUsed || 'sendMessage', data: res.data };
+            return {
+                ok: true,
+                chatId: res.data.chatId || target,
+                messageId: res.data.messageId || '',
+                mediaId: res.data.mediaId || '',
+                savedMessage: res.data.savedMessage || null,
+                methodUsed: res.data.methodUsed || 'sendMessage',
+                data: res.data
+            };
         }
         window.pfSendViaTgBridge = pfSendViaTgBridge;
 
@@ -12355,31 +12585,41 @@
                 }
 
                 let added = 0;
+                let totalTgAdded = 0;
+                const touchedTgChats = new Set();
                 const newNotifBatch = [];
                 incoming.forEach(item => {
+                    const isOut = item.direction === 'outbound' || item.direction === 'outbound_echo';
                     const out = pfIngestIncomingTelegramMessage(item, item.source || 'Telegram Bot');
                     if (out) {
-                        added += 1;
-                        newNotifBatch.push({
-                            msgId: item.id,
-                            receivedAtMs: Number(item.receivedAtMs || Date.now()),
-                            chatId: out.chat.id,
-                            senderName: out.chat.name,
-                            phone: out.chat.phone || `TG:${item.chatId}`,
-                            channel: 'telegram',
-                            area: out.chat.area || 'Soporte',
-                            text: item.text,
-                            type: item.type || 'text',
-                            timeLabel: item.timeLabel || getTime()
-                        });
-                        // Espejar también al Centro de Incidencias (PulseDesk) sin duplicar bucles
-                        try {
-                            if (typeof window.__pdDeliverTelegramMessageFromUnified === 'function') {
-                                window.__pdDeliverTelegramMessageFromUnified(item);
-                            }
-                        } catch (_) {}
+                        totalTgAdded += 1;
+                        touchedTgChats.add(out.chat);
+                        if (!isOut) {
+                            added += 1;
+                            newNotifBatch.push({
+                                msgId: item.id,
+                                receivedAtMs: Number(item.receivedAtMs || Date.now()),
+                                chatId: out.chat.id,
+                                senderName: out.chat.name,
+                                phone: out.chat.phone || `TG:${item.chatId}`,
+                                channel: 'telegram',
+                                area: out.chat.area || 'Soporte',
+                                text: item.text,
+                                type: item.type || 'text',
+                                timeLabel: item.timeLabel || getTime()
+                            });
+                            // Espejar solo mensajes entrantes al Centro de Incidencias (PulseDesk)
+                            try {
+                                if (typeof window.__pdDeliverTelegramMessageFromUnified === 'function') {
+                                    window.__pdDeliverTelegramMessageFromUnified(item);
+                                }
+                            } catch (_) {}
+                        }
                     }
                 });
+                let tgSorted = false;
+                touchedTgChats.forEach(ch => { if (pfSortChatMessagesChronologically(ch)) tgSorted = true; });
+                if (tgSorted) pfSaveAppState();
 
                 if (added > 0) {
                     const nowMs = Date.now();
@@ -12425,7 +12665,7 @@
                     });
                 }
                 tgBridgeRuntime.firstPollDone = true;
-                if (added > 0) {
+                if (totalTgAdded > 0 || added > 0) {
                     renderChatList();
                     renderActiveChat();
                     pfUpdateTabUnreadTitle();
@@ -12751,7 +12991,8 @@
 
         function reloadAllTgBridgeHistory() {
             tgBridgeRuntime.seenIds.clear();
-            pfPersistTgSeenIds();
+            try { localStorage.removeItem(PF_TG_SEEN_KEY); } catch (_) {}
+            pfSetTgLog('Caché de IDs vistos de Telegram limpiada. Releyendo historial completo (enviados y recibidos) desde el servidor...');
             pollTgBridgeNow(true);
         }
 
