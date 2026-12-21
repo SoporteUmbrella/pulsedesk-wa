@@ -1037,7 +1037,7 @@
                             <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
                             </button>
-                            <button type="button" id="inbox-sync-btn" onclick="pollWaBridgeNow(true)" title="Sincronizar mensajes entrantes ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
+                            <button type="button" id="inbox-sync-btn" onclick="pfSyncAllChannelsNow(true)" title="Sincronizar mensajes entrantes de WhatsApp y Telegram ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sync-icon" class="fa-solid fa-rotate"></i>
                             </button>
                             <button type="button" onclick="openNewChatModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition shrink-0">
@@ -1046,14 +1046,23 @@
                             </button>
                         </div>
                     </div>
-                    <!-- Estado en vivo de recepción WhatsApp -->
-                    <button type="button" onclick="openWaBridgeModal()" id="inbox-wa-live-bar" class="w-full px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-2 text-[10px] transition text-left">
-                        <span class="flex items-center gap-1.5 min-w-0">
-                            <span id="inbox-wa-live-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                            <span id="inbox-wa-live-text" class="font-semibold text-slate-300 truncate">WA: conectando...</span>
-                        </span>
-                        <span id="inbox-wa-live-count" class="font-mono text-emerald-400 shrink-0"></span>
-                    </button>
+                    <!-- Estado en vivo de recepción WhatsApp y Telegram -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" onclick="openWaBridgeModal()" id="inbox-wa-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de WhatsApp API">
+                            <span class="flex items-center gap-1.5 min-w-0">
+                                <span id="inbox-wa-live-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                                <span id="inbox-wa-live-text" class="font-semibold text-slate-300 truncate">WA: iniciando...</span>
+                            </span>
+                            <span id="inbox-wa-live-count" class="hidden 2xl:inline font-mono text-[9px] text-emerald-400 shrink-0"></span>
+                        </button>
+                        <button type="button" onclick="openTgBridgeModal()" id="inbox-tg-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de Telegram Bot API">
+                            <span class="flex items-center gap-1.5 min-w-0">
+                                <span id="inbox-tg-live-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
+                                <span id="inbox-tg-live-text" class="font-semibold text-slate-300 truncate">TG: configurar</span>
+                            </span>
+                            <span id="inbox-tg-live-count" class="hidden 2xl:inline font-mono text-[9px] text-sky-400 shrink-0"></span>
+                        </button>
+                    </div>
                     <!-- Búsqueda -->
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
@@ -2363,19 +2372,19 @@
                     </div>
                 </div>
 
-                <!-- Estado Real de las 3 APIs del Servidor (Producción) -->
+                <!-- Estado Real de las 4 APIs del Servidor (Producción) -->
                 <div class="pf-admin-card p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-server text-emerald-400"></i>Estado Real de APIs del Servidor (Producción)</h3>
-                            <p class="text-xs text-slate-400">Comprobación en vivo con latencia de <code>api/auth.js</code>, <code>api/wa-bridge.js</code> y <code>api/gemini.js</code> · <span id="pf-apis-last-check" class="font-mono text-slate-500">Sin verificar</span></p>
+                            <p class="text-xs text-slate-400">Comprobación en vivo con latencia de <code>api/auth.js</code>, <code>api/wa-bridge.js</code>, <code>api/tg-bridge.js</code> y <code>api/gemini.js</code> · <span id="pf-apis-last-check" class="font-mono text-slate-500">Sin verificar</span></p>
                         </div>
                         <button type="button" onclick="pfCheckAllServerApisStatus(true)" class="px-3 py-1.5 bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-heart-pulse"></i><span>Verificar APIs</span>
                         </button>
                     </div>
-                    <div id="pf-server-apis-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-                        <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400">Pulsa <strong>Verificar APIs</strong> para comprobar <code>api/auth.js</code>, <code>api/wa-bridge.js</code> y <code>api/gemini.js</code>.</div>
+                    <div id="pf-server-apis-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 text-xs">
+                        <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 col-span-full">Pulsa <strong>Verificar APIs</strong> para comprobar <code>api/auth.js</code>, <code>api/wa-bridge.js</code>, <code>api/tg-bridge.js</code> y <code>api/gemini.js</code>.</div>
                     </div>
                 </div>
 
@@ -2918,12 +2927,12 @@
         <div class="bg-[#070908] rounded-2xl max-w-lg w-full shadow-2xl border border-slate-800 overflow-hidden text-xs">
             <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-emerald-950/50 to-[#070908]">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    <div id="nc-header-icon-wrap" class="w-8 h-8 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                        <i id="nc-header-icon" class="fa-brands fa-whatsapp text-base"></i>
                     </div>
                     <div>
                         <h3 class="font-bold text-white text-sm">Nuevo Chat Omnicanal</h3>
-                        <p class="text-[11px] text-slate-400">Registra un número para enviar y recibir vía Meta Cloud API / WA-Bridge</p>
+                        <p id="nc-header-subtitle" class="text-[11px] text-slate-400">Registra un contacto para enviar y recibir vía WhatsApp API o Telegram Bot</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-new-chat')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
@@ -2935,7 +2944,7 @@
                         <input id="nc-name" type="text" required placeholder="Ej. Gregorio Pérez" class="w-full rounded-xl px-3 py-2 text-xs">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-300 mb-1">Número WhatsApp (con código país) *</label>
+                        <label id="nc-phone-label" class="block font-semibold text-slate-300 mb-1">Número WhatsApp (con código país) *</label>
                         <input id="nc-phone" type="text" required oninput="updateNewChatPhonePreview()" placeholder="Ej. +58 412-2800041" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
                         <p id="nc-phone-preview" class="text-[10px] text-slate-500 mt-1">Se vinculará como: —</p>
                     </div>
@@ -2943,7 +2952,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Canal</label>
-                        <select id="nc-channel" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        <select id="nc-channel" onchange="pfSyncNewChatChannelUI()" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
                             <option value="whatsapp" selected>WhatsApp</option>
                             <option value="instagram">Instagram</option>
                             <option value="telegram">Telegram</option>
@@ -2973,7 +2982,7 @@
                     <div class="flex flex-col justify-end gap-1.5 pb-1">
                         <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold">
                             <input id="nc-bridge-listen" type="checkbox" class="accent-emerald-500 w-3.5 h-3.5 rounded disabled:opacity-40">
-                            <span>Recibir mensajes de api-wabridge</span>
+                            <span id="nc-bridge-listen-label">Recibir mensajes de api-wabridge</span>
                         </label>
                         <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
                             <input id="nc-ai-enabled" type="checkbox" class="accent-emerald-500 w-3.5 h-3.5 rounded">
@@ -2988,10 +2997,12 @@
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label class="font-semibold text-slate-300">Primer mensaje (opcional)</label>
-                        <select id="nc-msg-type" onchange="toggleNewChatMsgType()" class="rounded-lg px-2 py-1 text-[11px] font-semibold">
-                            <option value="text">Texto libre (ventana 24 h)</option>
-                            <option value="template">Plantilla Meta (chat nuevo / test)</option>
-                        </select>
+                        <div id="nc-msg-type-wrap">
+                            <select id="nc-msg-type" onchange="toggleNewChatMsgType()" class="rounded-lg px-2 py-1 text-[11px] font-semibold">
+                                <option value="text">Texto libre (ventana 24 h)</option>
+                                <option value="template">Plantilla Meta (chat nuevo / test)</option>
+                            </select>
+                        </div>
                     </div>
                     <div id="nc-text-wrap">
                         <textarea id="nc-initial-msg" rows="2" placeholder="Hola! Te escribimos desde PulseFlow Enterprise..." class="w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
@@ -3008,7 +3019,7 @@
                     </div>
                     <label class="inline-flex items-center gap-2 cursor-pointer text-[11px] text-emerald-300 font-semibold">
                         <input id="nc-send-now" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5 rounded disabled:opacity-40">
-                        <span>Enviar inmediatamente por API WA-Bridge al crear el chat</span>
+                        <span id="nc-send-now-label">Enviar inmediatamente por API WA-Bridge al crear el chat</span>
                     </label>
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
@@ -3324,6 +3335,277 @@
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="closeWaBridgeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
                     <button type="button" onclick="saveWaBridgeSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Configuración Telegram Bot API & Webhook (/api/tg-bridge + /api/tg-webhook) -->
+    <div id="modal-tgbridge" onclick="if(event.target===this) closeTgBridgeModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[69] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-sky-500/35 overflow-hidden text-xs">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-sky-950/65 to-[#070908] shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 text-telegram flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-telegram text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">API Telegram · Recepción, Webhook &amp; Notas de Voz</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Envío/recepción en vivo reflejado en Bandeja Omnicanal, Incidencias, Centro JSON y alertas PC</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTgBridgeModal()" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Estado vivo + pestañas -->
+            <div class="px-5 pt-3 pb-2 bg-[#070908] border-b border-slate-800 space-y-2.5 shrink-0">
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="tg-modal-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                        <span id="tg-modal-status-text" class="font-bold text-slate-200 truncate">Sin configurar</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400 shrink-0 flex-wrap">
+                        <span>Almacén: <strong id="tg-stat-store" class="text-amber-300">—</strong></span>
+                        <span>Modo: <strong id="tg-stat-mode" class="text-sky-300">—</strong></span>
+                        <span>Webhooks: <strong id="tg-stat-wh" class="text-violet-300">0</strong></span>
+                        <span>Recibidos: <strong id="tg-stat-in" class="text-emerald-300">0</strong></span>
+                        <span>Enviados: <strong id="tg-stat-out" class="text-sky-300">0</strong></span>
+                    </div>
+                </div>
+                <div id="tg-readonly-notice" class="hidden px-3 py-1.5 rounded-lg bg-amber-950/40 border border-amber-500/35 text-amber-200 text-[10.5px]">
+                    <i class="fa-solid fa-lock mr-1"></i>Modo lectura: solo <strong>SuperAdmin</strong> o <strong>Admin Empresa</strong> pueden modificar el Bot Token o el Webhook de Telegram.
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto">
+                    <button type="button" id="tg-tab-btn-conn" onclick="switchTgTab('conn')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-sky-600 text-white shrink-0 transition">
+                        <i class="fa-solid fa-plug mr-1"></i>Conexión y Pruebas
+                    </button>
+                    <button type="button" id="tg-tab-btn-log" onclick="switchTgTab('log')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition">
+                        <i class="fa-solid fa-wave-square mr-1 text-violet-400"></i>Monitor de Webhook
+                        <span id="tg-tab-log-badge" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-violet-600/80 text-white text-[9px] font-bold">0</span>
+                    </button>
+                    <button type="button" id="tg-tab-btn-webhook" onclick="switchTgTab('webhook')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition">
+                        <i class="fa-brands fa-telegram mr-1 text-sky-400"></i>Webhook &amp; @BotFather
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- TAB 1: CONEXIÓN Y PRUEBAS -->
+                <div id="tg-panel-conn" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="tg-mode" class="block font-semibold text-slate-300 mb-1">Modo de operación</label>
+                            <select id="tg-mode" onchange="pfSyncTgModeUI()" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="server">Servidor Vercel /api/tg-bridge (Producción segura)</option>
+                                <option value="direct">Prueba directa desde navegador (Local / sin backend)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tg-interval" class="block font-semibold text-slate-300 mb-1">Intervalo de lectura automática</label>
+                            <select id="tg-interval" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="3">Cada 3 segundos</option>
+                                <option value="5" selected>Cada 5 segundos</option>
+                                <option value="10">Cada 10 segundos</option>
+                                <option value="20">Cada 20 segundos</option>
+                                <option value="30">Cada 30 segundos</option>
+                                <option value="0">Solo manual</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-sky-500/25 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="tg-bot-token" class="font-bold text-slate-200">Bot Token de Telegram (@BotFather)</label>
+                            <span id="tg-token-preview-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/60 border border-slate-700 text-slate-300">Sin token</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <div class="relative flex-1">
+                                <input id="tg-bot-token" type="password" placeholder="Pega 123456789:AAH... (vacío para conservar el guardado en servidor)" class="w-full border rounded-xl pl-3 pr-9 py-2 text-xs font-mono">
+                                <button type="button" onclick="pfTogglePasswordVis('tg-bot-token', this)" aria-label="Mostrar token" class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded text-slate-400 hover:text-white flex items-center justify-center">
+                                    <i class="fa-regular fa-eye text-xs"></i>
+                                </button>
+                            </div>
+                            <button type="button" id="tg-clear-token-btn" onclick="pfClearSavedTgToken()" class="px-2.5 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/75 text-rose-300 border border-rose-500/35 font-semibold shrink-0 transition" title="Eliminar token guardado en Redis / localStorage">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <p id="tg-mode-hint" class="text-[10.5px] text-slate-400 leading-snug">
+                            En modo <strong>Servidor Vercel</strong>, el Bot Token nunca se expone al navegador. Puedes guardarlo en Redis desde aquí o definir <code>TELEGRAM_BOT_TOKEN</code> en Vercel.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="tg-default-chat-id" class="block font-semibold text-slate-300 mb-1">Chat ID por defecto (opcional / pruebas)</label>
+                            <input id="tg-default-chat-id" type="text" placeholder="Ej. 123456789 o -1001234567890" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                            <p class="text-[10px] text-slate-500 mt-1">Se detecta automáticamente cuando un usuario envía <code>/start</code> o un mensaje al bot.</p>
+                        </div>
+                        <div class="flex flex-col justify-end gap-1.5 pb-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-sky-300 font-semibold">
+                                <input id="tg-enabled" type="checkbox" checked class="accent-sky-500 w-3.5 h-3.5">
+                                <span>Escucha automática activa (Polling / Webhook)</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                                <input id="tg-autocreate" type="checkbox" checked class="accent-sky-500 w-3.5 h-3.5">
+                                <span>Crear chat automáticamente si escribe usuario nuevo</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                                <input id="tg-autoreply-ai" type="checkbox" class="accent-sky-500 w-3.5 h-3.5">
+                                <span>Enviar respuesta automática del Piloto IA por TG</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Acciones de diagnóstico -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="testTgBridgeHealth()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-sky-500/35 font-bold transition">
+                            <i class="fa-solid fa-heart-pulse mr-1"></i>Diagnóstico Bot (getMe)
+                        </button>
+                        <button type="button" onclick="pollTgBridgeNow(true)" class="px-3 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900/75 text-sky-300 border border-sky-500/35 font-bold transition">
+                            <i class="fa-solid fa-rotate mr-1"></i>Sincronizar ahora
+                        </button>
+                        <button type="button" onclick="reloadAllTgBridgeHistory()" title="Borra la caché local de IDs vistos y vuelve a leer la cola guardada en el servidor" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
+                            <i class="fa-solid fa-clock-rotate-left mr-1"></i>Recargar historial
+                        </button>
+                        <button type="button" onclick="testTgBridgeRoundtripRedis()" title="Inserta un mensaje de prueba en Redis y confirma que llega a la Bandeja Omnicanal" class="px-3 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-200 border border-emerald-500/35 font-semibold transition">
+                            <i class="fa-solid fa-vial mr-1"></i>Probar recepción real
+                        </button>
+                        <button type="button" onclick="openNotifSettingsModal()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 font-semibold transition">
+                            <i class="fa-solid fa-bell mr-1"></i>Notificaciones
+                        </button>
+                    </div>
+
+                    <pre id="tg-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-sky-300/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Pulsa "Diagnóstico Bot (getMe)" para verificar el Bot Token o escribe a tu bot en Telegram para verlo aparecer en vivo en Bandeja Omnicanal...</pre>
+
+                    <!-- Prueba rápida de envío real -->
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <span class="block font-bold text-slate-300 uppercase text-[10px] tracking-wider">Prueba rápida de envío real por Telegram Bot API</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input id="tg-quick-to" type="text" placeholder="Chat ID (ej. 123456789)" class="sm:col-span-4 rounded-xl px-3 py-2 text-xs font-mono">
+                            <input id="tg-quick-text" type="text" value="Prueba desde PulseFlow Enterprise · Umbrella Technology LLC" placeholder="Mensaje de prueba..." class="sm:col-span-5 rounded-xl px-3 py-2 text-xs">
+                            <button type="button" onclick="sendQuickTgBridgeTest()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition">
+                                <i class="fa-solid fa-paper-plane mr-1"></i>Enviar prueba
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulador de update entrante -->
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-slate-300 uppercase text-[10px] tracking-wider">Simular mensaje entrante de Telegram en Bandeja</span>
+                            <button type="button" onclick="fillTgSamplePayload()" class="text-[11px] font-semibold text-sky-400 hover:underline">Insertar ejemplo</button>
+                        </div>
+                        <textarea id="tg-test-payload" rows="3" placeholder='{"update_id":1001,"message":{"message_id":1,"date":1766320000,"chat":{"id":987654321,"type":"private"},"from":{"first_name":"Carlos","username":"carlos_tg"},"text":"Hola, necesito soporte en Telegram."}}' class="w-full rounded-xl p-2.5 text-[11px] font-mono bg-black"></textarea>
+                        <div class="flex justify-end">
+                            <button type="button" onclick="injectTgTestPayload()" class="px-3.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold transition">
+                                <i class="fa-solid fa-bolt mr-1"></i>Procesar en Bandeja
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MONITOR DE WEBHOOK EN VIVO -->
+                <div id="tg-panel-log" class="hidden space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-white text-xs">Eventos recibidos en <code class="text-sky-300">/api/tg-webhook</code></h4>
+                            <p class="text-[11px] text-slate-400">Cuando el webhook HTTPS esté activo, cada mensaje enviado a tu bot aparecerá aquí al instante.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                                <input id="tg-log-autorefresh" type="checkbox" checked class="accent-violet-500 w-3.5 h-3.5">
+                                <span>Auto (3 s)</span>
+                            </label>
+                            <button type="button" onclick="fetchTgWebhookLogPanel(true)" class="px-2.5 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900/70 text-sky-300 border border-sky-500/35 font-bold">
+                                <i class="fa-solid fa-rotate mr-1"></i>Actualizar
+                            </button>
+                            <button type="button" onclick="clearTgWebhookLogPanel()" class="px-2.5 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-950/70 text-rose-300 border border-rose-500/30 font-semibold">
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Eventos totales</p>
+                            <p id="tg-log-stat-total" class="text-base font-extrabold text-white mt-0.5">0</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Mensajes nuevos</p>
+                            <p id="tg-log-stat-msgs" class="text-base font-extrabold text-emerald-300 mt-0.5">0</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Modo actual</p>
+                            <p id="tg-log-stat-mode" class="text-xs font-extrabold text-sky-300 mt-1 truncate">—</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Último POST</p>
+                            <p id="tg-log-stat-last" class="text-[11px] font-bold font-mono text-slate-200 mt-1 truncate">—</p>
+                        </div>
+                    </div>
+
+                    <div id="tg-webhook-log-list" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                        <div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">
+                            Pulsa <strong>Actualizar</strong> para leer el registro de webhooks de Telegram desde Redis.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: WEBHOOK & @BOTFATHER -->
+                <div id="tg-panel-webhook" class="hidden space-y-4">
+                    <div class="p-3 rounded-xl bg-sky-950/35 border border-sky-500/35 text-[11px] text-sky-100 leading-relaxed space-y-1">
+                        <strong class="text-sky-300 block"><i class="fa-solid fa-circle-info mr-1"></i>Modo híbrido sin conflictos 409</strong>
+                        <p>Telegram no permite usar <code>getUpdates</code> y Webhook a la vez. Si activas el <strong>Webhook HTTPS</strong> abajo, Telegram entregará los mensajes en milisegundos a <code>/api/tg-webhook</code> y el servidor desactivará automáticamente <code>getUpdates</code>. Si prefieres usar solo polling, déjalo desactivado.</p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-3">
+                        <div>
+                            <label for="tg-expected-wh-url" class="block font-semibold text-slate-300 mb-1">URL del Webhook (Vercel HTTPS)</label>
+                            <div class="flex gap-1.5">
+                                <input id="tg-expected-wh-url" type="text" placeholder="https://pulsedesk-wa.vercel.app/api/tg-webhook" class="flex-1 rounded-xl px-3 py-2 text-xs font-mono">
+                                <button type="button" onclick="copyText(document.getElementById('tg-expected-wh-url').value)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold shrink-0" title="Copiar URL"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="tg-webhook-secret" class="block font-semibold text-slate-300 mb-1">Secret Token opcional (<code>x-telegram-bot-api-secret-token</code>)</label>
+                            <input id="tg-webhook-secret" type="password" placeholder="Vacío para autogenerar uno seguro en el servidor" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setTgWebhookFromUi()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition">
+                                <i class="fa-solid fa-bolt mr-1"></i>Activar Webhook HTTPS
+                            </button>
+                            <button type="button" onclick="deleteTgWebhookFromUi()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
+                                <i class="fa-solid fa-link-slash mr-1"></i>Desactivar Webhook (usar Polling)
+                            </button>
+                            <button type="button" onclick="testTgBridgeHealth()" class="px-3.5 py-2 rounded-xl bg-[#070908] hover:bg-slate-800 text-sky-300 border border-sky-500/35 font-bold transition">
+                                <i class="fa-solid fa-magnifying-glass mr-1"></i>Verificar estado
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tg-wh-result" class="p-4 text-[11px] text-slate-400 border border-dashed border-slate-800 rounded-xl">
+                        Pulsa <strong>Verificar estado</strong> o <strong>Activar Webhook HTTPS</strong> para consultar <code>getWebhookInfo</code> directamente en Telegram.
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#050807] border border-slate-800 text-[11px] text-slate-300 space-y-1.5">
+                        <strong class="text-white block">Guía rápida con @BotFather (1 minuto):</strong>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                            <li>En Telegram busca <strong class="text-sky-300">@BotFather</strong> y envía <code>/newbot</code> (o <code>/mybots</code> si ya tienes uno).</li>
+                            <li>Copia el <strong>Bot Token</strong> y pégalo en la pestaña <strong>Conexión y Pruebas</strong> → <strong>Guardar y Conectar</strong>.</li>
+                            <li>Abre el chat de tu nuevo bot y envía <code>/start</code> o un mensaje de prueba (Telegram exige que el usuario inicie primero la conversación).</li>
+                            <li>Si subiste <code>api/tg-bridge.js</code> y <code>api/tg-webhook.js</code>, el mensaje aparecerá al instante en la <strong>Bandeja Omnicanal</strong>, con alertas PC/navegador, sonido y reflejo en <strong>Centro JSON</strong>.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#070908] flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <span class="text-[10.5px] text-slate-500">Soporta texto, notas de voz, imágenes, videos, documentos, stickers y ubicación.</span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeTgBridgeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
+                    <button type="button" id="tg-save-btn" onclick="saveTgBridgeSettings()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold">
                         <i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar
                     </button>
                 </div>
@@ -4267,6 +4549,14 @@
                     try { pfNotifState.workerTimer.terminate(); } catch (_) {}
                     pfNotifState.workerTimer = null;
                 }
+                if (typeof tgBridgeRuntime !== 'undefined') {
+                    if (tgBridgeRuntime.timer) { clearInterval(tgBridgeRuntime.timer); tgBridgeRuntime.timer = null; }
+                    if (tgBridgeRuntime.logTimer) { clearInterval(tgBridgeRuntime.logTimer); tgBridgeRuntime.logTimer = null; }
+                }
+                if (typeof pfNotifState !== 'undefined' && pfNotifState.tgWorkerTimer) {
+                    try { pfNotifState.tgWorkerTimer.terminate(); } catch (_) {}
+                    pfNotifState.tgWorkerTimer = null;
+                }
             }
         }
 
@@ -4352,6 +4642,10 @@
             if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 setTimeout(() => pollWaBridgeNow(false), 200);
+            }
+            try { if (typeof restartTgBridgeTimer === 'function') restartTgBridgeTimer(); } catch (e) { console.warn('[PulseFlow] tgTimer:', e); }
+            if (typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.enabled && typeof pollTgBridgeNow === 'function') {
+                setTimeout(() => pollTgBridgeNow(false), 350);
             }
             if (typeof pfRefreshGeminiStatus === 'function') {
                 setTimeout(() => pfRefreshGeminiStatus(false), 300);
@@ -5378,14 +5672,14 @@
         async function pfCheckAllServerApisStatus(showToastFeedback = false) {
             const grid = document.getElementById('pf-server-apis-grid');
             if (!grid) return;
-            grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando api/auth.js, api/wa-bridge.js y api/gemini.js...</div>`;
+            grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando api/auth.js, api/wa-bridge.js, api/tg-bridge.js y api/gemini.js...</div>`;
 
             const timed = async (fn) => {
                 const t0 = Date.now();
                 const res = await fn();
                 return Object.assign({}, res, { ms: Date.now() - t0 });
             };
-            const [authRes, waRes, gmRes] = await Promise.all([
+            const [authRes, waRes, tgRes, gmRes] = await Promise.all([
                 timed(() => pfAuthFetch('GET', null, '?action=status')),
                 timed(async () => {
                     const base = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
@@ -5397,6 +5691,7 @@
                         return { ok: r.ok && d.ok !== false, status: r.status, data: d };
                     } catch (e) { return { ok: false, status: 0, data: { error: e?.message || 'Error de red' } }; }
                 }),
+                timed(() => (typeof pfTgBridgeFetch === 'function' ? pfTgBridgeFetch('GET', null, '?action=health') : Promise.resolve({ ok: false, status: 404, data: {} }))),
                 timed(() => pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } }))
             ]);
 
@@ -5416,6 +5711,8 @@
             const authOk = Boolean(authRes.ok && ad.redisOk !== false && ad.hasAllowlistUsers);
             const wd = waRes.data || {};
             const waOk = Boolean(waRes.ok && wd.metaCheck && wd.metaCheck.ok);
+            const td = tgRes.data || {};
+            const tgOk = Boolean(tgRes.ok && td.hasToken && (!td.botCheck || td.botCheck.ok));
             const gmOk = Boolean(window.pfIsGeminiConnected());
 
             const chkEl = document.getElementById('pf-apis-last-check');
@@ -5431,6 +5728,11 @@
                     `Almacén: <span class="text-slate-200">${escapeHtml(wd.persistence || '—')}</span>`,
                     `Meta: <span class="text-slate-200">${wd.metaCheck?.ok ? escapeHtml(wd.metaCheck.displayPhoneNumber || 'OK') : escapeHtml(wd.metaCheck?.error || wd.error || 'Sin enlace')}</span>`
                 ], `<button type="button" onclick="openWaBridgeModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">Abrir WhatsApp API</button>`),
+                card('api/tg-bridge.js', tgOk, tgOk ? 'OK' : (tgRes.status === 404 ? 'Falta' : (td.hasToken ? 'Revisar' : 'Sin token')), tgRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(td.persistence || '—')}</span>`,
+                    `Bot: <span class="text-slate-200">${td.botCheck?.ok ? '@' + escapeHtml(td.botCheck.username || td.botCheck.firstName || 'OK') : escapeHtml(td.botCheck?.error || td.error || 'Sin token')}</span>`,
+                    `Modo: <span class="text-slate-200">${td.webhookActive ? 'Webhook' : 'Polling'}</span>`
+                ], `<button type="button" onclick="openTgBridgeModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-sky-500/35 text-[10px] font-bold text-sky-300">Abrir Telegram API</button>`),
                 card('api/gemini.js', gmOk, gmOk ? 'OK' : (gmRes.status === 404 ? 'Falta' : 'Sin clave'), gmRes.ms, [
                     `Modelo: <span class="text-slate-200 font-mono">${escapeHtml(pfGeminiConfig.model || '—')}</span>`,
                     `Clave: <span class="text-slate-200">${escapeHtml(pfGeminiRuntime.keySource || 'none')}</span>`,
@@ -5866,8 +6168,8 @@
         }
 
         function pfBuildBrandedNotifIcon(channel = 'whatsapp') {
-            // Solo usa ./pf-icon-192.png cuando se verificó que existe y es una imagen PNG real (evita errores con archivos de 1 Byte o 404)
-            if ((location.protocol === 'https:' || location.protocol === 'http:') && pfNotifState.iconProbeStatus === 'ok') {
+            // Para Telegram generamos un ícono azul distintivo para diferenciarlo al instante de WhatsApp
+            if (channel !== 'telegram' && (location.protocol === 'https:' || location.protocol === 'http:') && pfNotifState.iconProbeStatus === 'ok') {
                 try { return new URL('./pf-icon-192.png', location.href).href; } catch (_) {}
             }
             if (pfNotifState.iconCache[channel]) return pfNotifState.iconCache[channel];
@@ -5876,29 +6178,56 @@
                 cv.width = 128; cv.height = 128;
                 const g = cv.getContext('2d');
                 const bg = g.createLinearGradient(0, 0, 128, 128);
-                bg.addColorStop(0, '#10b981');
-                bg.addColorStop(0.55, '#059669');
-                bg.addColorStop(1, '#047857');
+                if (channel === 'telegram') {
+                    bg.addColorStop(0, '#38bdf8');
+                    bg.addColorStop(0.55, '#0088cc');
+                    bg.addColorStop(1, '#0369a1');
+                } else {
+                    bg.addColorStop(0, '#10b981');
+                    bg.addColorStop(0.55, '#059669');
+                    bg.addColorStop(1, '#047857');
+                }
                 g.fillStyle = bg;
                 g.beginPath();
                 g.roundRect ? g.roundRect(0, 0, 128, 128, 26) : g.rect(0, 0, 128, 128);
                 g.fill();
-                // Letra P estilizada con onda de pulso
-                g.strokeStyle = '#ffffff';
-                g.lineWidth = 9.5;
-                g.lineCap = 'round';
-                g.lineJoin = 'round';
-                g.beginPath();
-                g.moveTo(42, 96); g.lineTo(42, 34); g.lineTo(71, 34);
-                g.bezierCurveTo(94, 34, 94, 79, 71, 79);
-                g.lineTo(50, 79);
-                g.stroke();
-                g.strokeStyle = '#a7f3d0';
-                g.lineWidth = 6;
-                g.beginPath();
-                g.moveTo(30, 58); g.lineTo(48, 58); g.lineTo(56, 44);
-                g.lineTo(64, 73); g.lineTo(72, 58); g.lineTo(82, 58);
-                g.stroke();
+                if (channel === 'telegram') {
+                    // Avión de papel limpio para alertas de Telegram
+                    g.fillStyle = '#ffffff';
+                    g.beginPath();
+                    g.moveTo(26, 63);
+                    g.lineTo(100, 31);
+                    g.lineTo(86, 97);
+                    g.lineTo(59, 77);
+                    g.lineTo(48, 90);
+                    g.lineTo(47, 70);
+                    g.closePath();
+                    g.fill();
+                    g.fillStyle = '#bae6fd';
+                    g.beginPath();
+                    g.moveTo(47, 70);
+                    g.lineTo(96, 36);
+                    g.lineTo(59, 77);
+                    g.closePath();
+                    g.fill();
+                } else {
+                    // Letra P estilizada con onda de pulso
+                    g.strokeStyle = '#ffffff';
+                    g.lineWidth = 9.5;
+                    g.lineCap = 'round';
+                    g.lineJoin = 'round';
+                    g.beginPath();
+                    g.moveTo(42, 96); g.lineTo(42, 34); g.lineTo(71, 34);
+                    g.bezierCurveTo(94, 34, 94, 79, 71, 79);
+                    g.lineTo(50, 79);
+                    g.stroke();
+                    g.strokeStyle = '#a7f3d0';
+                    g.lineWidth = 6;
+                    g.beginPath();
+                    g.moveTo(30, 58); g.lineTo(48, 58); g.lineTo(56, 44);
+                    g.lineTo(64, 73); g.lineTo(72, 58); g.lineTo(82, 58);
+                    g.stroke();
+                }
                 const dataUrl = cv.toDataURL('image/png');
                 pfNotifState.iconCache[channel] = dataUrl;
                 return dataUrl;
@@ -6477,6 +6806,10 @@
             if (gmModal && !gmModal.classList.contains('hidden')) {
                 closeModal('modal-gemini-connect');
             }
+            const tgModal = document.getElementById('modal-tgbridge');
+            if (tgModal && !tgModal.classList.contains('hidden') && typeof closeTgBridgeModal === 'function') {
+                closeTgBridgeModal();
+            }
             closeNotifCenterPopover();
         });
 
@@ -6950,8 +7283,8 @@
                 </div>
                 <div class="px-3.5 pb-2.5 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <button type="button" class="pf-wn-open px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition inline-flex items-center gap-1">
-                            <i class="fa-brands fa-whatsapp text-[10px]"></i><span>Abrir chat</span>
+                        <button type="button" class="pf-wn-open px-2.5 py-1 rounded-lg ${item.channel === 'telegram' ? 'bg-sky-600 hover:bg-sky-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white text-[11px] font-bold transition inline-flex items-center gap-1">
+                            <i class="${cm.icon} text-[10px]"></i><span>Abrir chat</span>
                         </button>
                         <button type="button" class="pf-wn-reply-toggle px-2.5 py-1 rounded-lg bg-[#0d1110] hover:bg-emerald-950/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold transition inline-flex items-center gap-1">
                             <i class="fa-solid fa-reply text-[10px]"></i><span>Responder</span>
@@ -7007,7 +7340,9 @@
                 const targetChat = (getTenant().chats || []).find(x => x.id === chatId);
                 if (!targetChat) { pfDismissNotifCard(chatId); return; }
                 const isWa = targetChat.channel === 'whatsapp' && pfOnlyDigits(targetChat.waPhone || targetChat.phone).length >= 7 && window.pfIsWaSendEnabled();
-                const msgObj = { sender: 'agent', text: replyTxt, time: getTime(), status: isWa ? 'sending' : 'local_only' };
+                const tgTarget = targetChat.channel === 'telegram' && typeof pfGetTgChatTarget === 'function' ? pfGetTgChatTarget(targetChat) : '';
+                const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
+                const msgObj = { sender: 'agent', text: replyTxt, time: getTime(), status: (isWa || isTg) ? 'sending' : 'local_only' };
                 targetChat.lastActivityMs = Date.now();
                 targetChat.unread = 0;
                 targetChat.messages.push(msgObj);
@@ -7029,6 +7364,17 @@
                     if (appState.selectedChatId === targetChat.id) renderActiveChat();
                     replyBox.innerHTML = sendRes.ok
                         ? `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check-double mr-1"></i>Enviado por WhatsApp API</div>`
+                        : `<div class="px-2.5 py-1.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-[10px]">No enviado: ${escapeHtml(sendRes.reason || 'Error')}</div>`;
+                } else if (isTg) {
+                    const sendRes = await pfSendViaTgBridge(tgTarget, replyTxt);
+                    msgObj.status = sendRes.ok ? 'sent_api' : 'failed';
+                    msgObj.errorCode = sendRes.ok ? null : (sendRes.code || null);
+                    msgObj.statusDetail = sendRes.ok ? (sendRes.messageId ? `Telegram msg #${sendRes.messageId}` : 'Enviado por Telegram Bot') : sendRes.reason;
+                    pfSaveAppState();
+                    renderChatList();
+                    if (appState.selectedChatId === targetChat.id) renderActiveChat();
+                    replyBox.innerHTML = sendRes.ok
+                        ? `<div class="px-2.5 py-1.5 rounded-lg bg-sky-950/70 border border-sky-500/40 text-sky-300 text-[11px] font-bold"><i class="fa-solid fa-check mr-1"></i>Enviado por Telegram Bot</div>`
                         : `<div class="px-2.5 py-1.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-[10px]">No enviado: ${escapeHtml(sendRes.reason || 'Error')}</div>`;
                 } else {
                     replyBox.innerHTML = `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-check mr-1"></i>Guardado en el chat</div>`;
@@ -8145,6 +8491,9 @@
                 if (pfAuthState.authenticated && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                     pollWaBridgeNow(false);
                 }
+                if (pfAuthState.authenticated && typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.enabled && window.pfIsTgReceiveEnabled && window.pfIsTgReceiveEnabled()) {
+                    pollTgBridgeNow(false);
+                }
             }
         });
 
@@ -8155,6 +8504,10 @@
             if (pfAuthState.authenticated && now - waBridgeRuntime.lastFocusPollAt > 2000 && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 waBridgeRuntime.lastFocusPollAt = now;
                 pollWaBridgeNow(false);
+            }
+            if (pfAuthState.authenticated && typeof tgBridgeRuntime !== 'undefined' && now - tgBridgeRuntime.lastFocusPollAt > 2500 && tgBridgeConfig.enabled && window.pfIsTgReceiveEnabled && window.pfIsTgReceiveEnabled()) {
+                tgBridgeRuntime.lastFocusPollAt = now;
+                pollTgBridgeNow(false);
             }
         });
 
@@ -8975,40 +9328,90 @@
             document.getElementById('nc-template-wrap')?.classList.toggle('hidden', !isTpl);
         }
 
-        function openNewChatModal() {
+        function pfSyncNewChatChannelUI() {
+            const ch = document.getElementById('nc-channel')?.value || 'whatsapp';
+            const isTg = ch === 'telegram';
+            const isWa = ch === 'whatsapp';
+            const iconWrap = document.getElementById('nc-header-icon-wrap');
+            const icon = document.getElementById('nc-header-icon');
+            const lblPhone = document.getElementById('nc-phone-label');
+            const inpPhone = document.getElementById('nc-phone');
+            const lblListen = document.getElementById('nc-bridge-listen-label');
+            const lblSend = document.getElementById('nc-send-now-label');
+            const msgTypeWrap = document.getElementById('nc-msg-type-wrap');
+            const ncSend = document.getElementById('nc-send-now');
+
+            if (iconWrap && icon) {
+                const cm = CHANNEL_META[ch] || CHANNEL_META.whatsapp;
+                icon.className = `${cm.icon} text-base`;
+                iconWrap.className = isTg
+                    ? 'w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-telegram flex items-center justify-center'
+                    : 'w-8 h-8 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center';
+            }
+            if (lblPhone) lblPhone.textContent = isTg ? 'Chat ID o @usuario Telegram *' : (isWa ? 'Número WhatsApp (con código país) *' : 'Usuario / Identificador *');
+            if (inpPhone) inpPhone.placeholder = isTg ? 'Ej. 123456789 o @usuario' : (isWa ? 'Ej. +58 412-2800041' : '@usuario o correo');
+            if (lblListen) lblListen.textContent = isTg ? 'Recibir mensajes de api/tg-bridge' : 'Recibir mensajes de api-wabridge';
+            if (lblSend) lblSend.textContent = isTg ? 'Enviar inmediatamente por Telegram Bot al crear' : 'Enviar inmediatamente por API WA-Bridge al crear el chat';
+            if (msgTypeWrap) msgTypeWrap.classList.toggle('hidden', !isWa);
+            if (!isWa) {
+                const msgSel = document.getElementById('nc-msg-type');
+                if (msgSel) msgSel.value = 'text';
+                toggleNewChatMsgType();
+            }
+            if (ncSend) {
+                ncSend.checked = isTg
+                    ? Boolean(window.pfIsTgSendEnabled && window.pfIsTgSendEnabled())
+                    : (isWa ? Boolean(window.pfIsWaSendEnabled && window.pfIsWaSendEnabled()) : false);
+            }
+            updateNewChatPhonePreview();
+        }
+
+        function openNewChatModal(defaultChannel = 'whatsapp') {
             const agents = ['Agente IA', ...getTenant().users.map(u => u.name)];
             document.getElementById('nc-assignee').innerHTML = agents.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
             document.getElementById('nc-name').value = '';
             document.getElementById('nc-phone').value = '';
-            document.getElementById('nc-channel').value = 'whatsapp';
+            document.getElementById('nc-channel').value = defaultChannel || 'whatsapp';
             document.getElementById('nc-notes').value = '';
             document.getElementById('nc-initial-msg').value = '';
             if (document.getElementById('nc-msg-type')) {
                 document.getElementById('nc-msg-type').value = 'text';
                 toggleNewChatMsgType();
             }
-            const recvOn = window.pfIsWaReceiveEnabled();
-            const sendOn = window.pfIsWaSendEnabled();
             const ncListen = document.getElementById('nc-bridge-listen');
-            const ncSend = document.getElementById('nc-send-now');
-            if (ncListen) { ncListen.disabled = false; ncListen.checked = recvOn || true; }
-            if (ncSend) { ncSend.disabled = false; ncSend.checked = sendOn; }
-            updateNewChatPhonePreview();
+            if (ncListen) { ncListen.disabled = false; ncListen.checked = true; }
+            pfSyncNewChatChannelUI();
             openModal('modal-new-chat');
         }
 
         function updateNewChatPhonePreview() {
-            const digits = pfOnlyDigits(document.getElementById('nc-phone').value);
+            const ch = document.getElementById('nc-channel')?.value || 'whatsapp';
+            const raw = (document.getElementById('nc-phone')?.value || '').trim();
             const p = document.getElementById('nc-phone-preview');
             if (!p) return;
+            if (!raw) { p.textContent = 'Se vinculará como: —'; return; }
+            if (ch === 'telegram') {
+                const cleanTg = raw.replace(/^TG:/i, '').trim();
+                if (/^-?\d{4,20}$/.test(cleanTg)) {
+                    p.innerHTML = `<span class="text-sky-300">Chat ID válido: TG:${escapeHtml(cleanTg)} (el usuario debe haber escrito /start al bot).</span>`;
+                } else if (/^@[A-Za-z0-9_]{5,40}$/.test(cleanTg)) {
+                    p.innerHTML = `<span class="text-sky-300">Handle: ${escapeHtml(cleanTg)} (para bots, Telegram suele requerir el Chat ID numérico tras /start).</span>`;
+                } else {
+                    p.innerHTML = `<span class="text-amber-300">Ingresa un Chat ID numérico (ej. 123456789) o @usuario válido.</span>`;
+                }
+                return;
+            }
+            const digits = pfOnlyDigits(raw);
             if (!digits) { p.textContent = 'Se vinculará como: —'; return; }
             const isLocalVE = /^0?(412|414|416|424|426)\d{7}$/.test(digits);
-            if (isLocalVE) {
+            if (isLocalVE && ch === 'whatsapp') {
                 const suggested = '58' + digits.replace(/^0/, '');
                 p.innerHTML = `<span class="text-amber-300">Tip: agrega código de país (+${suggested}) para que Meta API entregue sin error.</span>`;
                 return;
             }
-            p.textContent = `Se vinculará como: +${digits} (JID: ${digits}@s.whatsapp.net)`;
+            p.textContent = ch === 'whatsapp'
+                ? `Se vinculará como: +${digits} (JID: ${digits}@s.whatsapp.net)`
+                : `Identificador: ${raw}`;
         }
 
         async function createNewChat(e) {
@@ -9029,33 +9432,51 @@
             const sendNow = document.getElementById('nc-send-now').checked;
 
             const digits = pfOnlyDigits(rawPhone);
+            const cleanTgTarget = channel === 'telegram' ? rawPhone.replace(/^TG:/i, '').trim() : '';
             if (channel === 'whatsapp' && digits.length < 7) {
                 showToast('Ingresa un número de WhatsApp válido con código de país (ej. +584122800041)', 'warning');
                 return;
             }
-            const formattedPhone = channel === 'whatsapp' ? `+${digits}` : rawPhone;
+            if (channel === 'telegram' && !(/^-?\d{4,20}$/.test(cleanTgTarget) || /^@[A-Za-z0-9_]{5,40}$/.test(cleanTgTarget))) {
+                showToast('Ingresa un Chat ID numérico (ej. 123456789) o @usuario de Telegram válido.', 'warning');
+                return;
+            }
+            const formattedPhone = channel === 'whatsapp'
+                ? `+${digits}`
+                : (channel === 'telegram' ? (/^-?\d+$/.test(cleanTgTarget) ? `TG:${cleanTgTarget}` : cleanTgTarget) : rawPhone);
 
-            let existing = channel === 'whatsapp' ? pfMatchWhatsAppChat(digits) : null;
+            let existing = channel === 'whatsapp'
+                ? pfMatchWhatsAppChat(digits)
+                : (channel === 'telegram' && typeof pfMatchTelegramChat === 'function'
+                    ? pfMatchTelegramChat(/^-?\d+$/.test(cleanTgTarget) ? cleanTgTarget : '', cleanTgTarget.startsWith('@') ? cleanTgTarget.slice(1) : '')
+                    : null);
             let chat;
             if (existing) {
                 chat = existing;
-                chat.waBridgeListen = waBridgeListen;
+                if (channel === 'whatsapp') chat.waBridgeListen = waBridgeListen;
+                if (channel === 'telegram') {
+                    chat.tgBridgeListen = waBridgeListen;
+                    if (/^-?\d+$/.test(cleanTgTarget)) chat.tgChatId = cleanTgTarget;
+                }
                 if (name) chat.name = name;
-                showToast(`Ese número ya existía. Abriendo chat de ${chat.name}`, 'info');
+                showToast(`Ese contacto ya existía. Abriendo chat de ${chat.name}`, 'info');
             } else {
                 chat = {
                     id: `c-${Date.now()}`,
                     name,
                     phone: formattedPhone,
                     waPhone: channel === 'whatsapp' ? formattedPhone : '',
+                    tgChatId: (channel === 'telegram' && /^-?\d+$/.test(cleanTgTarget)) ? cleanTgTarget : '',
+                    tgUsername: (channel === 'telegram' && cleanTgTarget.startsWith('@')) ? cleanTgTarget.slice(1) : '',
                     city,
                     channel,
                     area,
                     assignee,
                     aiEnabled,
-                    waBridgeListen,
+                    waBridgeListen: channel === 'whatsapp' ? waBridgeListen : false,
+                    tgBridgeListen: channel === 'telegram' ? waBridgeListen : false,
                     unread: 0,
-                    notes: notes || (waBridgeListen && channel === 'whatsapp' ? 'Vinculado a escucha API WhatsApp.' : ''),
+                    notes: notes || (waBridgeListen && channel === 'whatsapp' ? 'Vinculado a escucha API WhatsApp.' : (waBridgeListen && channel === 'telegram' ? 'Vinculado a Telegram Bot API.' : '')),
                     messages: []
                 };
                 getTenant().chats.unshift(chat);
@@ -9078,16 +9499,17 @@
             const hasOutbound = (msgType === 'template' && tplName) || (msgType === 'text' && initialMsg);
             if (hasOutbound) {
                 const displayTxt = msgType === 'template' ? `[Plantilla Meta: ${tplName} (${tplLang})]` : initialMsg;
-                const willSend = channel === 'whatsapp' && sendNow && window.pfIsWaSendEnabled();
+                const willSendWa = channel === 'whatsapp' && sendNow && window.pfIsWaSendEnabled();
+                const willSendTg = channel === 'telegram' && sendNow && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
                 const msgObj = {
                     sender: 'agent',
                     text: displayTxt,
                     time: getTime(),
-                    status: willSend ? 'sending' : 'local_only'
+                    status: (willSendWa || willSendTg) ? 'sending' : 'local_only'
                 };
                 chat.messages.push(msgObj);
                 renderActiveChat(); renderChatList(); pfSaveAppState();
-                if (willSend) {
+                if (willSendWa) {
                     const res = msgType === 'template'
                         ? await pfSendViaWaBridge(formattedPhone, '', { type: 'template', templateName: tplName, languageCode: tplLang })
                         : await pfSendViaWaBridge(formattedPhone, initialMsg);
@@ -9096,6 +9518,12 @@
                     msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'HTTP 200 Bridge') : res.reason;
                     msgObj.wamid = res.wamid || '';
                     showToast(res.ok ? `Chat creado y enviado a ${formattedPhone}` : `No enviado: ${res.reason}`, res.ok ? 'success' : 'error');
+                } else if (willSendTg) {
+                    const res = await pfSendViaTgBridge(cleanTgTarget, initialMsg);
+                    msgObj.status = res.ok ? 'sent_api' : 'failed';
+                    msgObj.errorCode = res.ok ? null : (res.code || null);
+                    msgObj.statusDetail = res.ok ? (res.messageId ? `Telegram msg #${res.messageId}` : 'Enviado por Telegram Bot') : res.reason;
+                    showToast(res.ok ? `Chat creado y enviado por Telegram (${formattedPhone})` : `Telegram: ${res.reason}`, res.ok ? 'success' : 'error');
                 }
             } else {
                 showToast(`Chat de ${name} listo.`, 'success');
@@ -9106,27 +9534,52 @@
             renderActiveChat();
             if (channel === 'whatsapp' && waBridgeListen && window.pfIsWaReceiveEnabled()) {
                 pollWaBridgeNow(false);
+            } else if (channel === 'telegram' && waBridgeListen && window.pfIsTgReceiveEnabled && window.pfIsTgReceiveEnabled()) {
+                pollTgBridgeNow(false);
             }
         }
 
-        // Media entrante (notas de voz, imágenes, documentos de Meta vía proxy wa-bridge)
-        async function pfOpenIncomingMedia(btn, mediaId, type, mimeType, filename) {
-            const urlBase = String(waBridgeConfig.receiveUrl || waBridgeConfig.sendUrl || '').trim();
-            if (!urlBase || pfIsRelativeOnFile(urlBase)) {
-                showToast('Configura tu URL de backend Vercel para abrir archivos multimedia.', 'warning');
-                return;
-            }
+        // Media entrante (notas de voz, imágenes, documentos de WhatsApp y Telegram vía proxy seguro)
+        async function pfOpenIncomingMedia(btn, mediaId, type, mimeType, filename, mediaProvider = '') {
+            const isTg = mediaProvider === 'telegram';
             const origHtml = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Cargando...';
             try {
-                const sep = urlBase.includes('?') ? '&' : '?';
-                const r = await fetch(`${urlBase}${sep}action=media&id=${encodeURIComponent(mediaId)}`, {
-                    headers: pfBuildBridgeHeaders(false),
-                    cache: 'no-store'
-                });
-                if (!r.ok) throw new Error(`HTTP ${r.status}`);
-                const blob = await r.blob();
+                let blob;
+                if (isTg) {
+                    if (typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.mode === 'direct' && tgBridgeConfig.directBotToken) {
+                        const infoR = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tgBridgeConfig.directBotToken)}/getFile?file_id=${encodeURIComponent(mediaId)}`);
+                        const infoD = await infoR.json().catch(() => ({}));
+                        if (!infoR.ok || !infoD.ok || !infoD.result?.file_path) throw new Error(infoD.description || `HTTP ${infoR.status}`);
+                        const fR = await fetch(`https://api.telegram.org/file/bot${encodeURIComponent(tgBridgeConfig.directBotToken)}/${infoD.result.file_path}`);
+                        if (!fR.ok) throw new Error(`HTTP ${fR.status}`);
+                        blob = await fR.blob();
+                    } else {
+                        const hdrs = { 'X-Requested-With': 'PulseFlow' };
+                        const tok = pfLoadSessionToken();
+                        if (tok) hdrs['Authorization'] = `Bearer ${tok}`;
+                        const r = await fetch(`/api/tg-bridge?action=media&id=${encodeURIComponent(mediaId)}`, {
+                            headers: hdrs,
+                            credentials: 'same-origin',
+                            cache: 'no-store'
+                        });
+                        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                        blob = await r.blob();
+                    }
+                } else {
+                    const urlBase = String(waBridgeConfig.receiveUrl || waBridgeConfig.sendUrl || '').trim();
+                    if (!urlBase || pfIsRelativeOnFile(urlBase)) {
+                        throw new Error('Configura tu URL de backend Vercel');
+                    }
+                    const sep = urlBase.includes('?') ? '&' : '?';
+                    const r = await fetch(`${urlBase}${sep}action=media&id=${encodeURIComponent(mediaId)}`, {
+                        headers: pfBuildBridgeHeaders(false),
+                        cache: 'no-store'
+                    });
+                    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                    blob = await r.blob();
+                }
                 const objUrl = URL.createObjectURL(blob);
                 const container = btn.parentElement;
                 if (type === 'audio') {
@@ -9134,11 +9587,11 @@
                 } else if (type === 'video') {
                     container.innerHTML = `<video controls autoplay class="max-w-[260px] rounded-xl mt-1.5 border border-slate-700" src="${objUrl}"></video>`;
                 } else if (type === 'image' || type === 'sticker') {
-                    container.innerHTML = `<img src="${objUrl}" alt="Adjunto WhatsApp" class="max-w-[240px] rounded-xl mt-1.5 border border-slate-700 cursor-pointer" onclick="window.open('${objUrl}','_blank')" />`;
+                    container.innerHTML = `<img src="${objUrl}" alt="${isTg ? 'Adjunto Telegram' : 'Adjunto WhatsApp'}" class="max-w-[240px] rounded-xl mt-1.5 border border-slate-700 cursor-pointer" onclick="window.open('${objUrl}','_blank')" />`;
                 } else {
                     const a = document.createElement('a');
                     a.href = objUrl;
-                    a.download = filename || `whatsapp_${mediaId}`;
+                    a.download = filename || `${isTg ? 'telegram' : 'whatsapp'}_${mediaId}`;
                     a.target = '_blank';
                     a.click();
                     btn.disabled = false;
@@ -9176,8 +9629,8 @@
                 return;
             }
             const c = getChat();
-            if (!c || c.channel !== 'whatsapp') {
-                showToast('Las notas de voz se envían en chats de WhatsApp.', 'info');
+            if (!c || (c.channel !== 'whatsapp' && c.channel !== 'telegram')) {
+                showToast('Las notas de voz se envían en chats de WhatsApp o Telegram.', 'info');
                 return;
             }
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
@@ -9207,7 +9660,11 @@
                     const reader = new FileReader();
                     reader.onloadend = async () => {
                         const dataUrl = String(reader.result || '');
-                        const willSend = window.pfIsWaSendEnabled();
+                        const isTgVoice = c.channel === 'telegram';
+                        const tgVoiceTarget = isTgVoice && typeof pfGetTgChatTarget === 'function' ? pfGetTgChatTarget(c) : '';
+                        const willSend = isTgVoice
+                            ? (Boolean(tgVoiceTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled())
+                            : window.pfIsWaSendEnabled();
                         const msgObj = {
                             sender: 'agent',
                             text: `[Nota de voz · ${pfFormatVoiceTimer(durSec)}]`,
@@ -9219,11 +9676,18 @@
                         renderActiveChat(); renderChatList(); pfSaveAppState();
 
                         if (willSend) {
-                            const res = await pfSendViaWaBridge(c.waPhone || c.phone, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime });
-                            msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
-                            msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'Audio enviado') : res.reason;
-                            msgObj.wamid = res.wamid || '';
-                            showToast(res.ok ? 'Nota de voz enviada por WhatsApp' : `Error audio: ${res.reason}`, res.ok ? 'success' : 'error');
+                            if (isTgVoice) {
+                                const res = await pfSendViaTgBridge(tgVoiceTarget, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime });
+                                msgObj.status = res.ok ? 'sent_api' : 'failed';
+                                msgObj.statusDetail = res.ok ? (res.messageId ? `Telegram voz #${res.messageId}` : 'Audio enviado por Telegram') : res.reason;
+                                showToast(res.ok ? 'Nota de voz enviada por Telegram' : `Error audio TG: ${res.reason}`, res.ok ? 'success' : 'error');
+                            } else {
+                                const res = await pfSendViaWaBridge(c.waPhone || c.phone, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime });
+                                msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                                msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'Audio enviado') : res.reason;
+                                msgObj.wamid = res.wamid || '';
+                                showToast(res.ok ? 'Nota de voz enviada por WhatsApp' : `Error audio: ${res.reason}`, res.ok ? 'success' : 'error');
+                            }
                             renderActiveChat(); renderChatList(); pfSaveAppState();
                         }
                     };
@@ -9302,15 +9766,15 @@
                 .filter(c =>
                     (appState.channelFilter === 'all' || c.channel === appState.channelFilter) &&
                     (area === 'all' || c.area === area) &&
-                    (c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || c.messages.some(m => (m.text || '').toLowerCase().includes(q)))
+                    (c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || String(c.tgChatId || '').toLowerCase().includes(q) || c.messages.some(m => (m.text || '').toLowerCase().includes(q)))
                 )
                 .slice()
                 .sort((a, b) => Number(b.lastActivityMs || 0) - Number(a.lastActivityMs || 0));
             const box = document.getElementById('chat-list-container');
             if (!box) return;
-            const hiddenUnreadWa = t.chats.filter(c => c.channel === 'whatsapp' && (c.unread || 0) > 0 && !filtered.some(f => f.id === c.id)).length;
-            const hiddenBanner = hiddenUnreadWa > 0
-                ? `<button type="button" onclick="pfClearInboxFilters()" class="w-full px-3 py-2 bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-200 text-[11px] font-bold text-left flex items-center justify-between border-b border-emerald-500/30 transition"><span><i class="fa-solid fa-bell mr-1.5 text-emerald-400"></i>${hiddenUnreadWa} chat(s) WA sin leer ocultos</span><span class="underline">Ver todos</span></button>`
+            const hiddenUnreadLive = t.chats.filter(c => (c.channel === 'whatsapp' || c.channel === 'telegram') && (c.unread || 0) > 0 && !filtered.some(f => f.id === c.id)).length;
+            const hiddenBanner = hiddenUnreadLive > 0
+                ? `<button type="button" onclick="pfClearInboxFilters()" class="w-full px-3 py-2 bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-200 text-[11px] font-bold text-left flex items-center justify-between border-b border-emerald-500/30 transition"><span><i class="fa-solid fa-bell mr-1.5 text-emerald-400"></i>${hiddenUnreadLive} chat(s) WA/TG sin leer ocultos</span><span class="underline">Ver todos</span></button>`
                 : '';
 
             if (!filtered.length) {
@@ -9399,16 +9863,21 @@
             const safeType = escapeHtml(m.type || 'document');
             const safeMime = escapeHtml(m.mimeType || '');
             const safeFn = escapeHtml(m.filename || '');
+            const safeProv = escapeHtml(m.mediaProvider || '');
+            const isTgMedia = safeProv === 'telegram';
+            const btnCls = isTgMedia
+                ? 'px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition'
+                : 'px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold transition';
             const icon = safeType === 'audio' ? 'fa-play' : (safeType === 'video' ? 'fa-video' : (safeType === 'image' || safeType === 'sticker' ? 'fa-image' : 'fa-paperclip'));
             const label = safeType === 'audio' ? 'Escuchar nota de voz' : (safeType === 'video' ? 'Reproducir video' : (safeType === 'image' ? 'Ver imagen' : (safeType === 'sticker' ? 'Ver sticker' : `Descargar ${safeFn || 'archivo'}`)));
-            return extra + `<div class="mt-1.5"><button type="button" onclick="pfOpenIncomingMedia(this,'${safeId}','${safeType}','${safeMime}','${safeFn}')" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold transition"><i class="fa-solid ${icon} mr-1"></i>${label}</button></div>`;
+            return extra + `<div class="mt-1.5"><button type="button" onclick="pfOpenIncomingMedia(this,'${safeId}','${safeType}','${safeMime}','${safeFn}','${safeProv}')" class="${btnCls}"><i class="fa-solid ${icon} mr-1"></i>${label}</button></div>`;
         }
 
         function renderActiveChat() {
             const c = getChat();
             const msgBox = document.getElementById('chat-messages-container');
             const voiceBtn = document.getElementById('btn-voice-record');
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || c.channel !== 'whatsapp' || appState.composerMode !== 'agent');
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || (c.channel !== 'whatsapp' && c.channel !== 'telegram') || appState.composerMode !== 'agent');
 
             const winPill = document.getElementById('composer-wa-window-pill');
             if (winPill) {
@@ -9443,7 +9912,7 @@
             document.getElementById('ai-autopilot-toggle').checked = Boolean(c.aiEnabled);
 
             if (!c.messages || !c.messages.length) {
-                msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs gap-2"><i class="fa-regular fa-comment-dots text-2xl text-emerald-500/40"></i><p>No hay mensajes en este chat aún.<br>Escribe abajo para enviar${c.channel === 'whatsapp' ? ' por API de WhatsApp' : ''}.</p></div>`;
+                msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs gap-2"><i class="fa-regular fa-comment-dots text-2xl text-emerald-500/40"></i><p>No hay mensajes en este chat aún.<br>Escribe abajo para enviar${c.channel === 'whatsapp' ? ' por API de WhatsApp' : (c.channel === 'telegram' ? ' por Telegram Bot API' : '')}.</p></div>`;
             } else {
                 msgBox.innerHTML = c.messages.map(m => {
                     if (m.sender === 'passenger') {
@@ -9455,6 +9924,8 @@
                         let actionBtn = '';
                         if (codeNum === 131047 || String(m.statusDetail).includes('131047')) {
                             actionBtn = `<button type="button" onclick="pfRetryChatWithTemplate('${escapeHtml(c.id)}')" class="mt-1.5 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar plantilla hello_world</button>`;
+                        } else if (c.channel === 'telegram') {
+                            actionBtn = `<button type="button" onclick="openTgBridgeModal()" class="mt-1.5 px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold transition"><i class="fa-brands fa-telegram mr-1"></i>Revisar Telegram API</button>`;
                         } else if (codeNum === 131005 || codeNum === 190 || codeNum === 100 || /131005|190/.test(String(m.statusDetail))) {
                             actionBtn = `<button type="button" onclick="openWaBridgeModal(true)" class="mt-1.5 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Revisar y probar API</button>`;
                         }
@@ -9502,7 +9973,7 @@
             if (agentBtn) agentBtn.className = mode === 'agent' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
             if (passBtn) passBtn.className = mode === 'passenger' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
             if (sendLbl) sendLbl.textContent = mode === 'agent' ? 'Enviar' : 'Simular';
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || c.channel !== 'whatsapp' || mode !== 'agent');
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || (c.channel !== 'whatsapp' && c.channel !== 'telegram') || mode !== 'agent');
             if (inp) inp.placeholder = mode === 'agent'
                 ? 'Escribe un mensaje (Enter envía, Shift+Enter nueva línea)...'
                 : 'Simula mensaje entrante del CLIENTE (llamará a Gemini IA)...';
@@ -9515,11 +9986,13 @@
             inp.value = '';
             if (appState.composerMode === 'agent') {
                 const isWa = c.channel === 'whatsapp' && pfOnlyDigits(c.waPhone || c.phone).length >= 7 && window.pfIsWaSendEnabled();
+                const tgTarget = (c.channel === 'telegram' && typeof pfGetTgChatTarget === 'function') ? pfGetTgChatTarget(c) : '';
+                const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
                 const msgObj = {
                     sender: 'agent',
                     text: txt,
                     time: getTime(),
-                    status: isWa ? 'sending' : 'local_only'
+                    status: (isWa || isTg) ? 'sending' : 'local_only'
                 };
                 c.lastActivityMs = Date.now();
                 c.messages.push(msgObj);
@@ -9546,6 +10019,19 @@
                         msgObj.errorCode = res.code || null;
                         msgObj.statusDetail = res.reason || 'Sin respuesta de api-wabridge';
                         showToast(`No se pudo enviar: ${msgObj.statusDetail}`, 'error');
+                    }
+                    renderActiveChat(); renderChatList(); pfSaveAppState();
+                } else if (isTg) {
+                    const res = await pfSendViaTgBridge(tgTarget, txt);
+                    if (res.ok) {
+                        msgObj.status = 'sent_api';
+                        msgObj.statusDetail = res.messageId ? `Telegram msg #${res.messageId}` : 'Enviado por Telegram Bot';
+                        showToast('Mensaje enviado por Telegram', 'success');
+                    } else {
+                        msgObj.status = 'failed';
+                        msgObj.errorCode = res.code || null;
+                        msgObj.statusDetail = res.reason || 'Sin respuesta de api/tg-bridge';
+                        showToast(`Telegram: ${msgObj.statusDetail}`, 'error');
                     }
                     renderActiveChat(); renderChatList(); pfSaveAppState();
                 }
@@ -9593,6 +10079,14 @@
                         aiMsg.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'OK') : res.reason;
                         aiMsg.wamid = res.wamid || '';
                         renderActiveChat(); pfSaveAppState();
+                    } else if (resAi.ok && c.channel === 'telegram' && typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.autoReplyAi && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
+                        const tgTgt = pfGetTgChatTarget(c);
+                        if (tgTgt) {
+                            const res = await pfSendViaTgBridge(tgTgt, cleanText);
+                            aiMsg.status = res.ok ? 'sent_api' : 'failed';
+                            aiMsg.statusDetail = res.ok ? (res.messageId ? `Telegram msg #${res.messageId}` : 'OK') : res.reason;
+                            renderActiveChat(); pfSaveAppState();
+                        }
                     }
                 }
             }
@@ -11266,6 +11760,1156 @@
 
         
         // =====================================================================
+        // PUENTE UNIFICADO TELEGRAM BOT API (/api/tg-bridge + /api/tg-webhook)
+        // Paridad completa con WhatsApp en Bandeja Omnicanal, Notificaciones,
+        // Centro JSON, Notas de Voz, Adjuntos y Centro de Incidencias.
+        // =====================================================================
+        window.pfUseLegacyTgPollers = false;
+
+        const PF_TG_KEY = 'pulseflow_tgbridge_config_v1';
+        const PF_TG_SEEN_KEY = 'pulseflow_tgbridge_seen_ids_v1';
+
+        let tgBridgeConfig = {
+            mode: (location.protocol === 'file:') ? 'direct' : 'server',
+            enabled: true,
+            directBotToken: '',
+            defaultChatId: '',
+            pollIntervalSec: 5,
+            autoCreateChats: true,
+            autoReplyAi: false
+        };
+
+        let tgBridgeRuntime = {
+            timer: null,
+            logTimer: null,
+            activeTab: 'conn',
+            polling: false,
+            firstPollDone: false,
+            lastFocusPollAt: 0,
+            lastSyncAt: null,
+            lastStatus: 'Sin configurar',
+            connected: false,
+            hasError: false,
+            hasToken: false,
+            tokenSource: 'none',
+            tokenPreview: '',
+            hasSavedRedisToken: false,
+            webhookSecretSet: false,
+            webhookActive: false,
+            expectedWebhookUrl: '',
+            bot: null,
+            webhookInfo: null,
+            webhookPosts: 0,
+            webhookMsgs: 0,
+            persistence: '—',
+            receivedCount: 0,
+            sentCount: 0,
+            lastUpdateId: 0,
+            seenIds: new Set()
+        };
+
+        function pfLoadTgBridgeConfig() {
+            try {
+                const raw = localStorage.getItem(PF_TG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        tgBridgeConfig = Object.assign({}, tgBridgeConfig, parsed);
+                    }
+                }
+                if (location.protocol === 'file:') tgBridgeConfig.mode = 'direct';
+                const seenRaw = localStorage.getItem(PF_TG_SEEN_KEY);
+                if (seenRaw) {
+                    const arr = JSON.parse(seenRaw);
+                    if (Array.isArray(arr)) tgBridgeRuntime.seenIds = new Set(arr.slice(-800));
+                }
+            } catch (_) {}
+        }
+
+        function pfSaveTgBridgeConfig() {
+            try {
+                localStorage.setItem(PF_TG_KEY, JSON.stringify({
+                    mode: tgBridgeConfig.mode,
+                    enabled: tgBridgeConfig.enabled,
+                    directBotToken: tgBridgeConfig.mode === 'direct' ? tgBridgeConfig.directBotToken : '',
+                    defaultChatId: tgBridgeConfig.defaultChatId,
+                    pollIntervalSec: tgBridgeConfig.pollIntervalSec,
+                    autoCreateChats: tgBridgeConfig.autoCreateChats,
+                    autoReplyAi: tgBridgeConfig.autoReplyAi
+                }));
+            } catch (_) {}
+        }
+
+        function pfPersistTgSeenIds() {
+            try {
+                const arr = Array.from(tgBridgeRuntime.seenIds).slice(-800);
+                tgBridgeRuntime.seenIds = new Set(arr);
+                localStorage.setItem(PF_TG_SEEN_KEY, JSON.stringify(arr));
+            } catch (_) {}
+        }
+
+        function pfIsTgAdmin() {
+            if (!pfAuthState || !pfAuthState.user) return false;
+            return pfAuthState.user.role === 'SuperAdmin' || pfAuthState.user.role === 'Admin Empresa';
+        }
+
+        window.pfIsTgSendEnabled = function() {
+            if (!tgBridgeConfig.enabled) return false;
+            if (tgBridgeConfig.mode === 'direct') return Boolean(String(tgBridgeConfig.directBotToken || '').trim());
+            return Boolean(tgBridgeRuntime.hasToken);
+        };
+
+        window.pfIsTgReceiveEnabled = function() {
+            if (!tgBridgeConfig.enabled) return false;
+            if (tgBridgeConfig.mode === 'direct') return Boolean(String(tgBridgeConfig.directBotToken || '').trim());
+            return Boolean(tgBridgeConfig.mode === 'server' && location.protocol !== 'file:');
+        };
+
+        async function pfTgBridgeFetch(method, payload = null, query = '') {
+            if (location.protocol === 'file:') {
+                return { ok: false, status: 0, code: 'FILE_PROTOCOL', data: { error: 'Modo local (file://). Cambia a "Prueba directa desde navegador" o abre la URL HTTPS de Vercel.' } };
+            }
+            const headers = {
+                'Accept': 'application/json',
+                'X-Requested-With': 'PulseFlow'
+            };
+            const tok = pfLoadSessionToken();
+            if (tok) headers['Authorization'] = `Bearer ${tok}`;
+            const opts = { method, credentials: 'same-origin', cache: 'no-store', headers };
+            if (payload !== null) {
+                headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            try {
+                const resp = await fetch(`/api/tg-bridge${query}`, opts);
+                const raw = await resp.text();
+                let data = {};
+                try { data = JSON.parse(raw); } catch (_) { data = { error: raw.slice(0, 220) }; }
+                return { ok: resp.ok && data.ok !== false, status: resp.status, code: data.code || '', data };
+            } catch (err) {
+                return { ok: false, status: 0, code: 'NETWORK_ERROR', data: { error: (err && err.message) ? err.message : 'Error de red contactando /api/tg-bridge' } };
+            }
+        }
+
+        function pfSetTgLog(obj) {
+            const el = document.getElementById('tg-raw-log');
+            if (!el) return;
+            try {
+                el.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+            } catch (_) {
+                el.textContent = String(obj);
+            }
+        }
+
+        function pfGetTgChatTarget(chat) {
+            if (!chat) return '';
+            if (chat.tgChatId && /^-?\d{4,20}$/.test(String(chat.tgChatId).trim())) {
+                return String(chat.tgChatId).trim();
+            }
+            const p = String(chat.phone || '').trim();
+            const m = p.match(/^TG:(-?\d{4,20})$/i);
+            if (m) return m[1];
+            if (/^-?\d{4,20}$/.test(p)) return p;
+            if (/^@[A-Za-z0-9_]{5,40}$/.test(p)) return p;
+            if (chat.tgUsername && /^[A-Za-z0-9_]{5,40}$/.test(String(chat.tgUsername).trim())) {
+                return '@' + String(chat.tgUsername).trim();
+            }
+            return '';
+        }
+
+        function pfMatchTelegramChat(chatId, username = '') {
+            const cid = String(chatId || '').trim();
+            const uname = String(username || '').replace(/^@/, '').trim().toLowerCase();
+            const chats = getTenant().chats || [];
+            return chats.find(c => {
+                if (!c || c.channel !== 'telegram') return false;
+                if (cid && (String(c.tgChatId || '') === cid || String(c.phone || '').trim() === `TG:${cid}` || String(c.id || '') === `tg-${cid}`)) {
+                    return true;
+                }
+                if (uname) {
+                    const cu = String(c.tgUsername || '').replace(/^@/, '').trim().toLowerCase();
+                    const cp = String(c.phone || '').replace(/^@/, '').trim().toLowerCase();
+                    if ((cu && cu === uname) || (cp && cp === uname)) return true;
+                }
+                return false;
+            }) || null;
+        }
+
+        function pfApplyTgStatusPayload(d) {
+            if (!d || typeof d !== 'object') return;
+            if (typeof d.hasToken === 'boolean') tgBridgeRuntime.hasToken = d.hasToken;
+            if (d.tokenSource) tgBridgeRuntime.tokenSource = d.tokenSource;
+            if (typeof d.tokenPreview === 'string') tgBridgeRuntime.tokenPreview = d.tokenPreview;
+            if (typeof d.hasSavedRedisToken === 'boolean') tgBridgeRuntime.hasSavedRedisToken = d.hasSavedRedisToken;
+            if (typeof d.webhookSecretSet === 'boolean') tgBridgeRuntime.webhookSecretSet = d.webhookSecretSet;
+            if (typeof d.webhookActive === 'boolean') tgBridgeRuntime.webhookActive = d.webhookActive;
+            if (d.expectedWebhookUrl) tgBridgeRuntime.expectedWebhookUrl = d.expectedWebhookUrl;
+            if (d.persistence) tgBridgeRuntime.persistence = d.persistence;
+            if (d.bot) tgBridgeRuntime.bot = d.bot;
+            if (d.webhookInfo) tgBridgeRuntime.webhookInfo = d.webhookInfo;
+            if (typeof d.sentCount === 'number') tgBridgeRuntime.sentCount = d.sentCount;
+            if (typeof d.receivedCount === 'number') tgBridgeRuntime.receivedCount = d.receivedCount;
+            if (d.webhookStats) {
+                tgBridgeRuntime.webhookPosts = Number(d.webhookStats.totalPosts || 0);
+                tgBridgeRuntime.webhookMsgs = Number(d.webhookStats.totalMsgs || 0);
+            }
+            if (typeof d.enabled === 'boolean') tgBridgeConfig.enabled = d.enabled;
+            if (typeof d.autoCreateChats === 'boolean') tgBridgeConfig.autoCreateChats = d.autoCreateChats;
+            if (typeof d.autoReplyAi === 'boolean') tgBridgeConfig.autoReplyAi = d.autoReplyAi;
+            if (Number.isFinite(Number(d.pollIntervalSec))) tgBridgeConfig.pollIntervalSec = Number(d.pollIntervalSec);
+            if (d.defaultChatId && !tgBridgeConfig.defaultChatId) tgBridgeConfig.defaultChatId = String(d.defaultChatId);
+        }
+
+        function updateTgBridgeIndicators() {
+            const hasTok = tgBridgeConfig.mode === 'direct'
+                ? Boolean(String(tgBridgeConfig.directBotToken || '').trim())
+                : Boolean(tgBridgeRuntime.hasToken);
+            const isLive = Boolean(tgBridgeRuntime.connected && hasTok && tgBridgeConfig.enabled);
+            const sideDot = document.getElementById('dot-ch-telegram');
+            const modDot = document.getElementById('tg-modal-status-dot');
+            const modTxt = document.getElementById('tg-modal-status-text');
+            const barDot = document.getElementById('inbox-tg-live-dot');
+            const barTxt = document.getElementById('inbox-tg-live-text');
+            const barCnt = document.getElementById('inbox-tg-live-count');
+            const statStore = document.getElementById('tg-stat-store');
+            const statMode = document.getElementById('tg-stat-mode');
+            const statWh = document.getElementById('tg-stat-wh');
+            const statIn = document.getElementById('tg-stat-in');
+            const statOut = document.getElementById('tg-stat-out');
+            const tokBadge = document.getElementById('tg-token-preview-badge');
+            const logBadge = document.getElementById('tg-tab-log-badge');
+
+            let dotClass = 'bg-slate-600';
+            if (tgBridgeConfig.enabled && hasTok) {
+                if (isLive) dotClass = 'bg-sky-400 pf-pulse-dot';
+                else if (tgBridgeRuntime.hasError) dotClass = 'bg-rose-500';
+                else dotClass = 'bg-amber-400';
+            } else if (tgBridgeRuntime.hasError) {
+                dotClass = 'bg-rose-500';
+            }
+
+            const statusLabel = !tgBridgeConfig.enabled
+                ? 'Telegram pausado'
+                : (!hasTok ? 'Sin Bot Token' : (tgBridgeRuntime.lastStatus || 'Conectando...'));
+
+            if (sideDot) {
+                sideDot.className = `hidden xl:inline-block ml-auto w-2 h-2 rounded-full ${dotClass}`;
+                sideDot.title = statusLabel;
+            }
+            if (modDot) modDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`;
+            if (modTxt) modTxt.textContent = statusLabel;
+            if (barDot) barDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`;
+            if (barTxt) {
+                barTxt.textContent = !tgBridgeConfig.enabled
+                    ? 'TG: pausado'
+                    : (isLive
+                        ? `TG en vivo${tgBridgeRuntime.webhookActive ? ' · WH' : ''}`
+                        : (!hasTok ? 'TG: configurar' : (tgBridgeRuntime.hasError ? 'TG: revisar' : 'TG: iniciando...')));
+            }
+            if (barCnt) barCnt.textContent = tgBridgeRuntime.lastSyncAt || '';
+            if (statStore) {
+                statStore.textContent = tgBridgeConfig.mode === 'direct'
+                    ? 'localStorage'
+                    : (tgBridgeRuntime.persistence === 'redis' ? 'Redis (persistente)' : (tgBridgeRuntime.persistence === 'memory' ? 'Memoria' : '—'));
+                statStore.className = tgBridgeRuntime.persistence === 'redis' ? 'text-emerald-300' : 'text-amber-300';
+            }
+            if (statMode) statMode.textContent = tgBridgeConfig.mode === 'direct' ? 'Directo' : (tgBridgeRuntime.webhookActive ? 'Webhook' : 'Polling');
+            if (statWh) statWh.textContent = String(tgBridgeRuntime.webhookPosts || 0);
+            if (statIn) statIn.textContent = String(tgBridgeRuntime.receivedCount || 0);
+            if (statOut) statOut.textContent = String(tgBridgeRuntime.sentCount || 0);
+            if (logBadge) {
+                const cnt = Number(tgBridgeRuntime.webhookPosts || 0);
+                logBadge.textContent = String(cnt);
+                logBadge.classList.toggle('hidden', cnt === 0);
+            }
+            if (tokBadge) {
+                if (tgBridgeConfig.mode === 'direct') {
+                    const dk = String(tgBridgeConfig.directBotToken || '');
+                    tokBadge.textContent = dk ? `${dk.slice(0, 6)}...${dk.slice(-4)}` : 'Sin token local';
+                } else {
+                    const src = tgBridgeRuntime.tokenSource === 'env' ? 'ENV · ' : (tgBridgeRuntime.tokenSource === 'redis' ? 'Redis · ' : '');
+                    tokBadge.textContent = tgBridgeRuntime.tokenPreview ? `${src}${tgBridgeRuntime.tokenPreview}` : 'Sin token';
+                }
+            }
+        }
+
+        function pfNormalizeTgUpdateClient(upd, sourceLabel = 'Telegram Bot') {
+            if (!upd || typeof upd !== 'object') return null;
+            const msg = upd.message || upd.edited_message || upd.channel_post || upd.edited_channel_post;
+            if (!msg || !msg.chat || msg.chat.id === undefined || msg.chat.id === null) return null;
+            const chat = msg.chat;
+            const from = msg.from || {};
+            const chatId = String(chat.id);
+            const messageId = Number(msg.message_id || Date.now());
+            const username = String(from.username || chat.username || '').trim();
+            const fullName = [from.first_name, from.last_name].filter(Boolean).join(' ').trim();
+            const senderName = fullName || chat.title || (username ? `@${username}` : `Telegram ${chatId}`);
+            const caption = String(msg.caption || '').trim();
+
+            let type = 'text', text = '', mediaId = '', mimeType = '', filename = '', location = null;
+            if (typeof msg.text === 'string' && msg.text.trim()) {
+                text = msg.text.trim();
+            } else if (msg.voice && msg.voice.file_id) {
+                type = 'audio'; mediaId = String(msg.voice.file_id); mimeType = String(msg.voice.mime_type || 'audio/ogg');
+                text = `[Nota de voz · ${pfFormatVoiceTimer(Number(msg.voice.duration || 0))}]${caption ? ' ' + caption : ''}`;
+            } else if (msg.audio && msg.audio.file_id) {
+                type = 'audio'; mediaId = String(msg.audio.file_id); mimeType = String(msg.audio.mime_type || 'audio/mpeg');
+                filename = String(msg.audio.file_name || 'audio.mp3');
+                text = `[Audio: ${filename}]${caption ? ' ' + caption : ''}`;
+            } else if (Array.isArray(msg.photo) && msg.photo.length > 0) {
+                type = 'image'; mediaId = String(msg.photo[msg.photo.length - 1].file_id || ''); mimeType = 'image/jpeg';
+                text = caption ? `[Imagen] ${caption}` : '[Imagen recibida]';
+            } else if (msg.video && msg.video.file_id) {
+                type = 'video'; mediaId = String(msg.video.file_id); mimeType = String(msg.video.mime_type || 'video/mp4');
+                text = caption ? `[Video] ${caption}` : '[Video recibido]';
+            } else if (msg.document && msg.document.file_id) {
+                type = 'document'; mediaId = String(msg.document.file_id); mimeType = String(msg.document.mime_type || 'application/octet-stream');
+                filename = String(msg.document.file_name || 'documento');
+                text = `[Documento: ${filename}]${caption ? ' ' + caption : ''}`;
+            } else if (msg.sticker && msg.sticker.file_id) {
+                type = 'sticker'; mediaId = String(msg.sticker.file_id); mimeType = 'image/webp';
+                text = `[Sticker ${msg.sticker.emoji || ''}]`.trim();
+            } else if (msg.location && Number.isFinite(Number(msg.location.latitude)) && Number.isFinite(Number(msg.location.longitude))) {
+                type = 'location'; location = { lat: Number(msg.location.latitude), lng: Number(msg.location.longitude) };
+                text = `[Ubicación compartida: ${location.lat.toFixed(5)}, ${location.lng.toFixed(5)}]`;
+            } else if (caption) {
+                text = caption;
+            } else {
+                return null;
+            }
+
+            const dt = Number(msg.date || 0) > 0 ? new Date(Number(msg.date) * 1000) : new Date();
+            return {
+                id: `tg-${chatId}-${messageId}`,
+                updateId: Number(upd.update_id || 0),
+                messageId,
+                channel: 'telegram',
+                chatId,
+                username,
+                senderName,
+                text,
+                type,
+                mediaId,
+                mediaProvider: 'telegram',
+                mimeType,
+                filename,
+                location,
+                direction: 'inbound',
+                source: sourceLabel,
+                receivedAtMs: dt.getTime(),
+                timestamp: dt.toISOString(),
+                fullDateLabel: dt.toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                timeLabel: dt.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+            };
+        }
+
+        function pfIngestIncomingTelegramMessage(msg, sourceLabel = 'Telegram Bot') {
+            if (!msg || !msg.text || !msg.chatId) return false;
+            if (tgBridgeRuntime.seenIds.has(msg.id)) return false;
+
+            const t = getTenant();
+            let chat = pfMatchTelegramChat(msg.chatId, msg.username);
+            let created = false;
+            const phoneDisplay = msg.username ? `@${String(msg.username).replace(/^@/, '')}` : `TG:${msg.chatId}`;
+
+            if (!chat) {
+                if (!tgBridgeConfig.autoCreateChats) return false;
+                chat = {
+                    id: `tg-${msg.chatId}`,
+                    name: msg.senderName || phoneDisplay,
+                    phone: phoneDisplay,
+                    tgChatId: String(msg.chatId),
+                    tgUsername: String(msg.username || '').replace(/^@/, ''),
+                    city: 'Telegram',
+                    channel: 'telegram',
+                    area: 'Soporte',
+                    assignee: 'Agente IA',
+                    aiEnabled: Boolean(tgBridgeConfig.autoReplyAi),
+                    tgBridgeListen: true,
+                    unread: 0,
+                    notes: `Chat creado automáticamente desde ${sourceLabel} (Chat ID: ${msg.chatId}).`,
+                    messages: []
+                };
+                t.chats.unshift(chat);
+                created = true;
+            } else {
+                chat.tgBridgeListen = true;
+                chat.tgChatId = String(msg.chatId);
+                if (msg.username) chat.tgUsername = String(msg.username).replace(/^@/, '');
+                if (msg.senderName && !msg.senderName.startsWith('Telegram ') && /^Telegram |^TG:/i.test(chat.name || '')) {
+                    chat.name = msg.senderName;
+                }
+            }
+
+            const isDup = (chat.messages || []).some(m => m && m.externalId === msg.id);
+            tgBridgeRuntime.seenIds.add(msg.id);
+            pfPersistTgSeenIds();
+            if (isDup) return false;
+
+            const actMs = Number(msg.receivedAtMs || Date.now());
+            chat.lastActivityMs = Math.max(Number(chat.lastActivityMs || 0), actMs);
+            chat.lastInboundMs = Math.max(Number(chat.lastInboundMs || 0), actMs);
+            const pushedMsg = {
+                sender: 'passenger',
+                text: msg.text,
+                type: msg.type || 'text',
+                mediaId: msg.mediaId || '',
+                mediaProvider: msg.mediaProvider || 'telegram',
+                mimeType: msg.mimeType || '',
+                filename: msg.filename || '',
+                location: msg.location || null,
+                time: msg.timeLabel || getTime(),
+                fullTime: msg.fullDateLabel || getFullDateTime(),
+                timestampMs: actMs,
+                externalId: msg.id,
+                source: msg.source || sourceLabel
+            };
+            chat.messages.push(pushedMsg);
+
+            const authHidden = document.getElementById('auth-overlay')?.classList.contains('hidden');
+            const visibleNow = authHidden && !pfIsOutsidePageNow() && appState.currentView === 'inbox' && chat.id === appState.selectedChatId;
+            if (!visibleNow) {
+                chat.unread = (chat.unread || 0) + 1;
+            }
+            if (!tgBridgeConfig.defaultChatId && msg.chatId) {
+                tgBridgeConfig.defaultChatId = String(msg.chatId);
+                pfSaveTgBridgeConfig();
+            }
+            logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (TG:${msg.chatId}).`);
+
+            if (typeof pfRecordJsonSyncEvent === 'function') {
+                pfRecordJsonSyncEvent({
+                    type: 'incoming_chat',
+                    targetTab: 'chats',
+                    targetId: chat.id,
+                    label: `Nuevo mensaje TG de ${chat.name}: "${String(msg.text || '').slice(0, 42)}"`
+                });
+            }
+            pfSaveAppState();
+
+            // Auto-respuesta IA en Telegram si Piloto IA + autoReplyAi están activos
+            if (chat.aiEnabled && tgBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
+                setTimeout(async () => {
+                    try {
+                        const resAi = await callGeminiDetailed(`Canal: Telegram | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
+                            contents: pfBuildChatContents(chat, 10)
+                        });
+                        if (!resAi.ok && !pfGeminiConfig.fallbackLocal) {
+                            logAudit('CRM', 'Advertencia', `Piloto IA omitió envío TG a ${chat.name}: ${resAi.error}`);
+                            return;
+                        }
+                        const { cleanText } = pfHandleEscalationIfNeeded(chat, resAi.text, 'Telegram Piloto IA');
+                        if (!cleanText) return;
+                        const outMsg = { sender: 'ai', text: cleanText, time: getTime(), status: 'sending', aiModel: resAi.model };
+                        chat.messages.push(outMsg);
+                        renderActiveChat(); renderChatList(); pfSaveAppState();
+                        const sendRes = await pfSendViaTgBridge(chat.tgChatId || msg.chatId, cleanText);
+                        outMsg.status = sendRes.ok ? 'sent_api' : 'failed';
+                        outMsg.statusDetail = sendRes.ok ? (sendRes.messageId ? `Telegram msg #${sendRes.messageId}` : 'Enviado por Telegram Bot') : sendRes.reason;
+                        renderActiveChat(); pfSaveAppState();
+                    } catch (_) {}
+                }, 400);
+            }
+            return { chat, created };
+        }
+
+        async function pfSendViaTgBridge(toChatId, textBody, opts = {}) {
+            const target = String(toChatId || tgBridgeConfig.defaultChatId || '').replace(/^TG:/i, '').trim();
+            if (!target) {
+                return { ok: false, reason: 'Falta Chat ID o @usuario de Telegram.' };
+            }
+            if (tgBridgeConfig.mode === 'direct') {
+                const token = String(tgBridgeConfig.directBotToken || '').trim();
+                if (!token) return { ok: false, reason: 'Falta Bot Token local de Telegram.' };
+                try {
+                    let resp;
+                    if (opts.type === 'audio' && opts.audioDataUrl) {
+                        const binRes = await fetch(opts.audioDataUrl);
+                        const blob = await binRes.blob();
+                        const fd = new FormData();
+                        fd.append('chat_id', target);
+                        fd.append('voice', blob, 'nota_voz.ogg');
+                        resp = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendVoice`, { method: 'POST', body: fd });
+                    } else {
+                        resp = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ chat_id: target, text: String(textBody || '').trim() })
+                        });
+                    }
+                    const d = await resp.json().catch(() => ({}));
+                    pfSetTgLog({ mode: 'direct', ok: resp.ok && d.ok, response: d });
+                    if (!resp.ok || !d.ok) {
+                        return { ok: false, code: d.error_code || resp.status, reason: d.description || `HTTP ${resp.status}` };
+                    }
+                    tgBridgeRuntime.sentCount += 1;
+                    tgBridgeRuntime.connected = true;
+                    tgBridgeRuntime.hasError = false;
+                    updateTgBridgeIndicators();
+                    return { ok: true, messageId: d.result && d.result.message_id ? String(d.result.message_id) : '', data: d.result };
+                } catch (err) {
+                    return { ok: false, reason: err?.message || 'Error de red contactando Telegram' };
+                }
+            }
+
+            const payload = opts.type === 'audio' && opts.audioDataUrl
+                ? { action: 'send', chatId: target, type: 'audio', audioDataUrl: opts.audioDataUrl, mimeType: opts.mimeType || 'audio/ogg' }
+                : { action: 'send', chatId: target, type: 'text', text: String(textBody || '').trim() };
+
+            const res = await pfTgBridgeFetch('POST', payload);
+            pfSetTgLog({ action: 'POST /api/tg-bridge', status: res.status, response: res.data });
+            if (!res.ok) {
+                tgBridgeRuntime.hasError = true;
+                tgBridgeRuntime.lastStatus = (res.data && res.data.error) || `HTTP ${res.status}`;
+                updateTgBridgeIndicators();
+                return { ok: false, code: res.data && res.data.code, reason: tgBridgeRuntime.lastStatus };
+            }
+            tgBridgeRuntime.connected = true;
+            tgBridgeRuntime.hasError = false;
+            tgBridgeRuntime.sentCount += 1;
+            tgBridgeRuntime.lastStatus = 'Conectado · Envío OK';
+            updateTgBridgeIndicators();
+            return { ok: true, messageId: res.data.messageId || '', methodUsed: res.data.methodUsed || 'sendMessage', data: res.data };
+        }
+        window.pfSendViaTgBridge = pfSendViaTgBridge;
+
+        async function pollTgBridgeNow(showFeedback = false) {
+            if (typeof pfAuthState !== 'undefined' && !pfAuthState.authenticated) return;
+            if (tgBridgeRuntime.polling) return;
+            if (!tgBridgeConfig.enabled) {
+                if (showFeedback) showToast('La escucha de Telegram está pausada.', 'info');
+                return;
+            }
+            if (tgBridgeConfig.mode === 'direct' && !tgBridgeConfig.directBotToken) {
+                if (showFeedback) showToast('Configura primero tu Bot Token de Telegram.', 'warning');
+                return;
+            }
+            if (tgBridgeConfig.mode === 'server' && location.protocol === 'file:') {
+                tgBridgeRuntime.lastStatus = 'Falta URL https:// de Vercel (file://)';
+                updateTgBridgeIndicators();
+                return;
+            }
+
+            tgBridgeRuntime.polling = true;
+            const syncIcon = document.getElementById('inbox-sync-icon');
+            if (showFeedback && syncIcon) syncIcon.classList.add('fa-spin');
+            try {
+                let incoming = [];
+                if (tgBridgeConfig.mode === 'direct') {
+                    const tok = String(tgBridgeConfig.directBotToken || '').trim();
+                    const off = tgBridgeRuntime.lastUpdateId ? `&offset=${tgBridgeRuntime.lastUpdateId + 1}` : '';
+                    const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getUpdates?timeout=0&limit=50${off}`);
+                    const d = await r.json().catch(() => ({}));
+                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    if (!r.ok || !d.ok) {
+                        tgBridgeRuntime.connected = false;
+                        tgBridgeRuntime.hasError = true;
+                        tgBridgeRuntime.lastStatus = d.description || `HTTP ${r.status}`;
+                        if (showFeedback) { pfSetTgLog(d); showToast(`Telegram: ${tgBridgeRuntime.lastStatus}`, 'warning'); }
+                        return;
+                    }
+                    tgBridgeRuntime.connected = true;
+                    tgBridgeRuntime.hasError = false;
+                    tgBridgeRuntime.lastStatus = `Directo · sync ${tgBridgeRuntime.lastSyncAt}`;
+                    (d.result || []).forEach(u => {
+                        if (typeof u.update_id === 'number' && u.update_id > tgBridgeRuntime.lastUpdateId) tgBridgeRuntime.lastUpdateId = u.update_id;
+                        const norm = pfNormalizeTgUpdateClient(u, 'Telegram Bot');
+                        if (norm) incoming.push(norm);
+                    });
+                } else {
+                    const res = await pfTgBridgeFetch('GET', null, `?since=0&_t=${Date.now()}`);
+                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    if (res.status === 404) {
+                        tgBridgeRuntime.connected = false;
+                        tgBridgeRuntime.hasError = true;
+                        tgBridgeRuntime.lastStatus = 'Falta api/tg-bridge.js';
+                        if (showFeedback) {
+                            pfSetTgLog('HTTP 404: sube tg-bridge.js como api/tg-bridge.js y tg-webhook.js como api/tg-webhook.js en GitHub.');
+                            showToast('Falta subir api/tg-bridge.js a Vercel.', 'warning');
+                        }
+                        return;
+                    }
+                    if (!res.ok) {
+                        tgBridgeRuntime.connected = false;
+                        tgBridgeRuntime.hasError = true;
+                        tgBridgeRuntime.lastStatus = (res.data && res.data.error) || `HTTP ${res.status}`;
+                        if (showFeedback) { pfSetTgLog(res.data); showToast(`Telegram: ${tgBridgeRuntime.lastStatus}`, 'warning'); }
+                        return;
+                    }
+                    pfApplyTgStatusPayload(res.data);
+                    if (!tgBridgeRuntime.hasToken) {
+                        tgBridgeRuntime.connected = false;
+                        tgBridgeRuntime.hasError = false;
+                        tgBridgeRuntime.lastStatus = 'Sin Bot Token';
+                        if (showFeedback) showToast('Pega tu Bot Token en Conectar Telegram.', 'info');
+                        return;
+                    }
+                    tgBridgeRuntime.connected = true;
+                    tgBridgeRuntime.hasError = Boolean(res.data.syncError);
+                    const modeTag = res.data.webhookActive ? 'Webhook' : 'Polling';
+                    const botTag = res.data.bot && res.data.bot.username ? `@${res.data.bot.username} · ` : '';
+                    tgBridgeRuntime.lastStatus = res.data.syncError
+                        ? res.data.syncError
+                        : `${botTag}${modeTag} · ${tgBridgeRuntime.lastSyncAt}`;
+                    incoming = Array.isArray(res.data.messages) ? res.data.messages : [];
+                }
+
+                let added = 0;
+                const newNotifBatch = [];
+                incoming.forEach(item => {
+                    const out = pfIngestIncomingTelegramMessage(item, item.source || 'Telegram Bot');
+                    if (out) {
+                        added += 1;
+                        newNotifBatch.push({
+                            msgId: item.id,
+                            receivedAtMs: Number(item.receivedAtMs || Date.now()),
+                            chatId: out.chat.id,
+                            senderName: out.chat.name,
+                            phone: out.chat.phone || `TG:${item.chatId}`,
+                            channel: 'telegram',
+                            area: out.chat.area || 'Soporte',
+                            text: item.text,
+                            type: item.type || 'text',
+                            timeLabel: item.timeLabel || getTime()
+                        });
+                        // Espejar también al Centro de Incidencias (PulseDesk) sin duplicar bucles
+                        try {
+                            if (typeof window.__pdDeliverTelegramMessageFromUnified === 'function') {
+                                window.__pdDeliverTelegramMessageFromUnified(item);
+                            }
+                        } catch (_) {}
+                    }
+                });
+
+                if (added > 0) {
+                    const nowMs = Date.now();
+                    const freshBatch = (tgBridgeRuntime.firstPollDone || showFeedback)
+                        ? newNotifBatch
+                        : newNotifBatch.filter(it => (nowMs - Number(it.receivedAtMs || 0)) <= 5 * 60 * 1000);
+                    const oldBatch = (tgBridgeRuntime.firstPollDone || showFeedback)
+                        ? []
+                        : newNotifBatch.filter(it => (nowMs - Number(it.receivedAtMs || 0)) > 5 * 60 * 1000);
+
+                    if (oldBatch.length > 0) {
+                        oldBatch.slice(-10).forEach(nItem => {
+                            pfNotifState.history.unshift({
+                                id: `tg-init-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                                chatId: nItem.chatId, senderName: nItem.senderName, phone: nItem.phone,
+                                channel: 'telegram', area: nItem.area, text: nItem.text,
+                                timeLabel: nItem.timeLabel, isTest: false, read: true
+                            });
+                        });
+                        if (pfNotifState.history.length > 40) pfNotifState.history = pfNotifState.history.slice(0, 40);
+                        pfUpdateNotifBellUI(false);
+                    }
+                    if (freshBatch.length > 0) {
+                        const latestItem = freshBatch[freshBatch.length - 1];
+                        pfTriggerAlertSoundAndDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
+                            channel: 'telegram',
+                            phone: latestItem.phone
+                        });
+                        if (pfIsOutsidePageNow()) pfStartTabTitleBlink(latestItem.senderName);
+                        freshBatch.slice(-4).forEach(nItem => pfShowIncomingNotificationCard(nItem));
+                    }
+                } else if (showFeedback) {
+                    showToast(`Telegram sincronizado (${incoming.length} revisados, sin nuevos).`, 'info');
+                }
+
+                if (showFeedback) {
+                    pfSetTgLog({
+                        action: 'SYNC TG',
+                        mode: tgBridgeRuntime.webhookActive ? 'webhook' : (tgBridgeConfig.mode === 'direct' ? 'direct' : 'polling'),
+                        persistence: tgBridgeRuntime.persistence,
+                        leidos_servidor: incoming.length,
+                        nuevos_en_bandeja: added
+                    });
+                }
+                tgBridgeRuntime.firstPollDone = true;
+                if (added > 0) {
+                    renderChatList();
+                    renderActiveChat();
+                    pfUpdateTabUnreadTitle();
+                }
+            } catch (err) {
+                tgBridgeRuntime.connected = false;
+                tgBridgeRuntime.hasError = true;
+                tgBridgeRuntime.lastStatus = 'Error de red contactando Telegram';
+                if (showFeedback) showToast('Error al sincronizar Telegram.', 'warning');
+            } finally {
+                tgBridgeRuntime.polling = false;
+                if (showFeedback && syncIcon) syncIcon.classList.remove('fa-spin');
+                updateTgBridgeIndicators();
+            }
+        }
+        window.pfSyncTgNow = pollTgBridgeNow;
+
+        async function pfSyncAllChannelsNow(showFeedback = true) {
+            await Promise.all([
+                pollWaBridgeNow(showFeedback),
+                (window.pfIsTgReceiveEnabled && window.pfIsTgReceiveEnabled()) ? pollTgBridgeNow(showFeedback) : Promise.resolve()
+            ]);
+        }
+
+        function restartTgBridgeTimer() {
+            if (tgBridgeRuntime.timer) {
+                clearInterval(tgBridgeRuntime.timer);
+                tgBridgeRuntime.timer = null;
+            }
+            if (pfNotifState.tgWorkerTimer) {
+                try { pfNotifState.tgWorkerTimer.terminate(); } catch (_) {}
+                pfNotifState.tgWorkerTimer = null;
+            }
+            const sec = Number(tgBridgeConfig.pollIntervalSec || 0);
+            if (tgBridgeConfig.enabled && window.pfIsTgReceiveEnabled() && sec > 0) {
+                let workerOk = false;
+                try {
+                    if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && URL && URL.createObjectURL) {
+                        const code = `let t=null; self.onmessage=e=>{ if(e.data==='stop'){clearInterval(t);t=null;} else if(e.data&&e.data.ms){clearInterval(t);t=setInterval(()=>self.postMessage('tick'),e.data.ms);} };`;
+                        const blob = new Blob([code], { type: 'application/javascript' });
+                        const w = new Worker(URL.createObjectURL(blob));
+                        w.onmessage = () => pollTgBridgeNow(false);
+                        w.onerror = () => {
+                            try { w.terminate(); } catch (_) {}
+                            pfNotifState.tgWorkerTimer = null;
+                            if (!tgBridgeRuntime.timer) {
+                                tgBridgeRuntime.timer = setInterval(() => pollTgBridgeNow(false), sec * 1000);
+                            }
+                        };
+                        w.postMessage({ ms: sec * 1000 });
+                        pfNotifState.tgWorkerTimer = w;
+                        workerOk = true;
+                    }
+                } catch (_) { workerOk = false; }
+                if (!workerOk) {
+                    tgBridgeRuntime.timer = setInterval(() => pollTgBridgeNow(false), sec * 1000);
+                }
+            }
+        }
+
+        function pfSyncTgModeUI() {
+            const mode = document.getElementById('tg-mode')?.value || 'server';
+            const hint = document.getElementById('tg-mode-hint');
+            if (hint) {
+                hint.innerHTML = mode === 'direct'
+                    ? 'En modo <strong>Prueba directa</strong>, el navegador llama directamente a <code>api.telegram.org</code> y guarda el token en <code>localStorage</code>. Para producción multi-usuario usa <strong>Servidor Vercel /api/tg-bridge</strong>.'
+                    : 'En modo <strong>Servidor Vercel</strong>, el Bot Token nunca se expone al navegador. Puedes guardarlo en Redis desde aquí o definir <code>TELEGRAM_BOT_TOKEN</code> en Vercel.';
+            }
+        }
+
+        function pfStartTgLogTimer() {
+            if (tgBridgeRuntime.logTimer) {
+                clearInterval(tgBridgeRuntime.logTimer);
+                tgBridgeRuntime.logTimer = null;
+            }
+            const modalEl = document.getElementById('modal-tgbridge');
+            const autoOn = Boolean(document.getElementById('tg-log-autorefresh')?.checked);
+            if (modalEl && !modalEl.classList.contains('hidden') && tgBridgeRuntime.activeTab === 'log' && autoOn) {
+                tgBridgeRuntime.logTimer = setInterval(() => fetchTgWebhookLogPanel(false), 3000);
+            }
+        }
+
+        function switchTgTab(tab) {
+            tgBridgeRuntime.activeTab = tab;
+            ['conn', 'log', 'webhook'].forEach(k => {
+                const panel = document.getElementById(`tg-panel-${k}`);
+                const btn = document.getElementById(`tg-tab-btn-${k}`);
+                if (panel) panel.classList.toggle('hidden', k !== tab);
+                if (btn) {
+                    btn.className = k === tab
+                        ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-sky-600 text-white shrink-0 transition'
+                        : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition';
+                }
+            });
+            if (tab === 'log') fetchTgWebhookLogPanel(false);
+            if (tab === 'webhook') {
+                const whEl = document.getElementById('tg-expected-wh-url');
+                if (whEl && !whEl.value) {
+                    whEl.value = tgBridgeRuntime.expectedWebhookUrl || `${PF_DEFAULT_BASE}/api/tg-webhook`;
+                }
+            }
+            pfStartTgLogTimer();
+        }
+
+        function openTgBridgeModal() {
+            const isAdmin = pfIsTgAdmin();
+            document.getElementById('tg-readonly-notice')?.classList.toggle('hidden', isAdmin);
+            const saveBtn = document.getElementById('tg-save-btn');
+            const clrBtn = document.getElementById('tg-clear-token-btn');
+            if (saveBtn) saveBtn.disabled = !isAdmin && tgBridgeConfig.mode === 'server';
+            if (clrBtn) clrBtn.disabled = !isAdmin && tgBridgeConfig.mode === 'server';
+
+            const mSel = document.getElementById('tg-mode');
+            const iSel = document.getElementById('tg-interval');
+            const tokInp = document.getElementById('tg-bot-token');
+            const cidInp = document.getElementById('tg-default-chat-id');
+            const enChk = document.getElementById('tg-enabled');
+            const acChk = document.getElementById('tg-autocreate');
+            const aiChk = document.getElementById('tg-autoreply-ai');
+            const whInp = document.getElementById('tg-expected-wh-url');
+
+            if (mSel) mSel.value = tgBridgeConfig.mode || 'server';
+            if (iSel) iSel.value = String(tgBridgeConfig.pollIntervalSec ?? 5);
+            if (tokInp) tokInp.value = tgBridgeConfig.mode === 'direct' ? (tgBridgeConfig.directBotToken || '') : '';
+            if (cidInp) cidInp.value = tgBridgeConfig.defaultChatId || '';
+            if (enChk) enChk.checked = Boolean(tgBridgeConfig.enabled);
+            if (acChk) acChk.checked = Boolean(tgBridgeConfig.autoCreateChats);
+            if (aiChk) aiChk.checked = Boolean(tgBridgeConfig.autoReplyAi);
+            if (whInp) whInp.value = tgBridgeRuntime.expectedWebhookUrl || `${PF_DEFAULT_BASE}/api/tg-webhook`;
+
+            const quickTo = document.getElementById('tg-quick-to');
+            if (quickTo && !quickTo.value) {
+                const c = getChat();
+                quickTo.value = (c && c.channel === 'telegram' ? pfGetTgChatTarget(c) : '') || tgBridgeConfig.defaultChatId || '';
+            }
+
+            pfSyncTgModeUI();
+            updateTgBridgeIndicators();
+            switchTgTab(tgBridgeRuntime.activeTab || 'conn');
+            openModal('modal-tgbridge');
+            if (tgBridgeConfig.mode === 'server' && location.protocol !== 'file:') {
+                pfTgBridgeFetch('GET', null, '?action=status').then(r => {
+                    if (r.ok) {
+                        pfApplyTgStatusPayload(r.data);
+                        if (whInp && r.data.expectedWebhookUrl) whInp.value = r.data.expectedWebhookUrl;
+                        if (cidInp && !cidInp.value && r.data.defaultChatId) cidInp.value = r.data.defaultChatId;
+                        updateTgBridgeIndicators();
+                    }
+                });
+            }
+        }
+        window.openTgBridgeModal = openTgBridgeModal;
+
+        function closeTgBridgeModal() {
+            if (tgBridgeRuntime.logTimer) {
+                clearInterval(tgBridgeRuntime.logTimer);
+                tgBridgeRuntime.logTimer = null;
+            }
+            closeModal('modal-tgbridge');
+        }
+
+        async function saveTgBridgeSettings() {
+            const mode = document.getElementById('tg-mode')?.value || 'server';
+            const pollIntervalSec = Number(document.getElementById('tg-interval')?.value ?? 5);
+            const rawToken = (document.getElementById('tg-bot-token')?.value || '').trim();
+            const defaultChatId = (document.getElementById('tg-default-chat-id')?.value || '').trim();
+            const enabled = Boolean(document.getElementById('tg-enabled')?.checked);
+            const autoCreateChats = Boolean(document.getElementById('tg-autocreate')?.checked);
+            const autoReplyAi = Boolean(document.getElementById('tg-autoreply-ai')?.checked);
+
+            if (mode === 'direct') {
+                tgBridgeConfig = {
+                    mode: 'direct',
+                    enabled,
+                    directBotToken: rawToken || tgBridgeConfig.directBotToken || '',
+                    defaultChatId,
+                    pollIntervalSec,
+                    autoCreateChats,
+                    autoReplyAi
+                };
+                pfSaveTgBridgeConfig();
+                updateTgBridgeIndicators();
+                restartTgBridgeTimer();
+                await testTgBridgeHealth();
+                showToast('Telegram guardado en modo directo local.', 'success');
+                return;
+            }
+
+            const btn = document.getElementById('tg-save-btn');
+            if (btn) btn.disabled = true;
+            const res = await pfTgBridgeFetch('POST', {
+                action: 'save_config',
+                enabled,
+                botToken: rawToken || undefined,
+                defaultChatId,
+                pollIntervalSec,
+                autoCreateChats,
+                autoReplyAi
+            });
+            if (btn) btn.disabled = false;
+
+            if (!res.ok) {
+                const err = (res.data && res.data.error) || `HTTP ${res.status}`;
+                pfSetTgLog({ error: err, response: res.data });
+                showToast(`No se pudo guardar Telegram: ${err}`, 'error');
+                return;
+            }
+            tgBridgeConfig = Object.assign({}, tgBridgeConfig, {
+                mode: 'server',
+                directBotToken: '',
+                enabled,
+                defaultChatId,
+                pollIntervalSec,
+                autoCreateChats,
+                autoReplyAi
+            });
+            pfSaveTgBridgeConfig();
+            pfApplyTgStatusPayload(res.data);
+            const tokInp = document.getElementById('tg-bot-token');
+            if (tokInp) tokInp.value = '';
+            restartTgBridgeTimer();
+            updateTgBridgeIndicators();
+            pfSetTgLog({ saved: true, persistence: res.data.persistence, tokenSource: res.data.tokenSource, tokenPreview: res.data.tokenPreview });
+            showToast(`Telegram guardado (${res.data.persistence === 'redis' ? 'Redis' : 'Memoria'}).`, 'success');
+            if (tgBridgeRuntime.hasToken) {
+                await testTgBridgeHealth();
+                pollTgBridgeNow(false);
+            }
+        }
+
+        async function pfClearSavedTgToken() {
+            if (tgBridgeConfig.mode === 'direct') {
+                tgBridgeConfig.directBotToken = '';
+                pfSaveTgBridgeConfig();
+                const tokInp = document.getElementById('tg-bot-token');
+                if (tokInp) tokInp.value = '';
+                tgBridgeRuntime.connected = false;
+                tgBridgeRuntime.lastStatus = 'Token eliminado';
+                updateTgBridgeIndicators();
+                showToast('Token local de Telegram eliminado.', 'info');
+                return;
+            }
+            const res = await pfTgBridgeFetch('POST', { action: 'save_config', clearSavedToken: true });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudo borrar el token.', 'error'); return; }
+            pfApplyTgStatusPayload(res.data);
+            const tokInp = document.getElementById('tg-bot-token');
+            if (tokInp) tokInp.value = '';
+            updateTgBridgeIndicators();
+            showToast('Bot Token guardado en Redis eliminado.', 'info');
+        }
+
+        function pfRenderTgWebhookResult(data) {
+            const box = document.getElementById('tg-wh-result');
+            if (!box) return;
+            const bc = data && data.botCheck;
+            const wc = data && (data.webhookCheck || data.webhookInfo);
+            let out = '';
+            if (bc) {
+                out += bc.ok
+                    ? `<div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/35 mb-2.5"><strong class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Bot válido:</strong> <span class="font-mono text-white">@${escapeHtml(bc.username || '')}</span> (${escapeHtml(bc.firstName || '')} · ID: ${escapeHtml(String(bc.id || ''))})</div>`
+                    : `<div class="p-3 rounded-xl bg-rose-950/40 border border-rose-500/35 mb-2.5"><strong class="text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i>Error validando bot:</strong> ${escapeHtml(bc.error || 'Token inválido')}</div>`;
+            }
+            if (wc) {
+                const active = Boolean(wc.url);
+                out += `<div class="p-3 rounded-xl ${active ? 'bg-sky-950/35 border-sky-500/35' : 'bg-[#0d1110] border-slate-800'} border space-y-1">
+                    <div class="font-bold ${active ? 'text-sky-300' : 'text-slate-200'}"><i class="fa-solid ${active ? 'fa-bolt' : 'fa-rotate'} mr-1"></i>${active ? 'Webhook HTTPS ACTIVO' : 'Modo Polling automático (sin Webhook)'}</div>
+                    ${active ? `<p class="font-mono text-white break-all">${escapeHtml(wc.url)}</p>` : '<p class="text-slate-400">El servidor lee nuevos mensajes con <code>getUpdates</code> cada pocos segundos.</p>'}
+                    <p class="text-slate-400">Pendientes: <strong class="text-slate-200">${Number(wc.pending_update_count || 0)}</strong>${wc.last_error_message ? ` · Último error: <span class="text-rose-300">${escapeHtml(wc.last_error_message)}</span>` : ''}</p>
+                </div>`;
+            }
+            box.innerHTML = out || 'Sin información adicional devuelta por Telegram.';
+        }
+
+        async function testTgBridgeHealth() {
+            if (tgBridgeConfig.mode === 'direct') {
+                const tok = (document.getElementById('tg-bot-token')?.value || tgBridgeConfig.directBotToken || '').trim();
+                if (!tok) { showToast('Pega primero tu Bot Token de Telegram.', 'warning'); return; }
+                const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getMe`);
+                const d = await r.json().catch(() => ({}));
+                pfSetTgLog(d);
+                if (r.ok && d.ok) {
+                    tgBridgeRuntime.connected = true;
+                    tgBridgeRuntime.hasError = false;
+                    tgBridgeRuntime.lastStatus = `Conectado (@${d.result?.username || 'bot'})`;
+                    pfRenderTgWebhookResult({ botCheck: { ok: true, id: d.result.id, firstName: d.result.first_name, username: d.result.username } });
+                    showToast(`Bot @${d.result?.username || 'TG'} conectado OK.`, 'success');
+                } else {
+                    tgBridgeRuntime.connected = false;
+                    tgBridgeRuntime.hasError = true;
+                    tgBridgeRuntime.lastStatus = d.description || `HTTP ${r.status}`;
+                    showToast(`Telegram: ${tgBridgeRuntime.lastStatus}`, 'error');
+                }
+                updateTgBridgeIndicators();
+                return;
+            }
+            const res = await pfTgBridgeFetch('GET', null, '?action=health');
+            pfSetTgLog(res.data);
+            if (!res.ok && res.status === 404) {
+                tgBridgeRuntime.lastStatus = 'Falta api/tg-bridge.js';
+                showToast('Sube api/tg-bridge.js y api/tg-webhook.js a GitHub.', 'warning');
+                updateTgBridgeIndicators();
+                return;
+            }
+            pfApplyTgStatusPayload(res.data);
+            pfRenderTgWebhookResult(res.data);
+            if (res.data && res.data.botCheck && res.data.botCheck.ok) {
+                tgBridgeRuntime.connected = true;
+                tgBridgeRuntime.hasError = false;
+                tgBridgeRuntime.lastStatus = `Conectado (@${res.data.botCheck.username || 'bot'})`;
+                showToast(`Telegram OK: @${res.data.botCheck.username || 'bot'}`, 'success');
+            } else if (!tgBridgeRuntime.hasToken) {
+                tgBridgeRuntime.connected = false;
+                tgBridgeRuntime.lastStatus = 'Sin Bot Token';
+                showToast('Guarda primero tu Bot Token de @BotFather.', 'info');
+            } else {
+                tgBridgeRuntime.connected = false;
+                tgBridgeRuntime.hasError = true;
+                tgBridgeRuntime.lastStatus = (res.data?.botCheck?.error) || (res.data?.error) || 'Revisar token';
+                showToast(`Telegram: ${tgBridgeRuntime.lastStatus}`, 'warning');
+            }
+            updateTgBridgeIndicators();
+        }
+
+        function reloadAllTgBridgeHistory() {
+            tgBridgeRuntime.seenIds.clear();
+            pfPersistTgSeenIds();
+            pollTgBridgeNow(true);
+        }
+
+        async function testTgBridgeRoundtripRedis() {
+            const res = await pfTgBridgeFetch('POST', {
+                action: 'test_receive',
+                chatId: document.getElementById('tg-default-chat-id')?.value || '999000111',
+                senderName: 'Prueba Telegram',
+                text: `Prueba real Telegram → Redis (${getTime()})`
+            });
+            pfSetTgLog(res.data);
+            if (!res.ok) {
+                showToast((res.data && res.data.error) || 'Error en prueba de recepción', 'error');
+                return;
+            }
+            showToast(`Guardado en ${res.data.persistence}. Leyendo en Bandeja...`, 'success');
+            await pollTgBridgeNow(true);
+        }
+
+        async function sendQuickTgBridgeTest() {
+            const to = (document.getElementById('tg-quick-to')?.value || '').trim();
+            const txt = (document.getElementById('tg-quick-text')?.value || '').trim();
+            if (!to || !txt) { showToast('Ingresa Chat ID y mensaje de prueba.', 'warning'); return; }
+            const res = await pfSendViaTgBridge(to, txt);
+            showToast(res.ok ? `Mensaje enviado a Telegram (${to}).` : `No enviado: ${res.reason}`, res.ok ? 'success' : 'error');
+        }
+
+        function fillTgSamplePayload() {
+            const el = document.getElementById('tg-test-payload');
+            if (!el) return;
+            el.value = JSON.stringify({
+                update_id: Math.floor(Date.now() / 1000),
+                message: {
+                    message_id: Math.floor(Date.now() % 100000),
+                    date: Math.floor(Date.now() / 1000),
+                    chat: { id: 987654321, type: 'private', first_name: 'Carlos', username: 'carlos_demo' },
+                    from: { id: 987654321, first_name: 'Carlos', last_name: 'Prueba', username: 'carlos_demo' },
+                    text: 'Hola! Probando mensaje entrante de Telegram en Bandeja Omnicanal.'
+                }
+            }, null, 2);
+        }
+
+        function injectTgTestPayload() {
+            const raw = (document.getElementById('tg-test-payload')?.value || '').trim();
+            if (!raw) { fillTgSamplePayload(); return; }
+            try {
+                const parsed = JSON.parse(raw);
+                const norm = pfNormalizeTgUpdateClient(parsed, 'Simulación TG');
+                if (!norm) { showToast('JSON inválido para Telegram update.', 'warning'); return; }
+                const res = pfIngestIncomingTelegramMessage(norm, 'Simulación TG');
+                if (res) {
+                    appState.selectedChatId = res.chat.id;
+                    renderChatList();
+                    renderActiveChat();
+                    switchView('inbox');
+                    closeTgBridgeModal();
+                    pfTriggerAlertSoundAndDesktop(res.chat.name, norm.text, res.chat.id, { channel: 'telegram', phone: res.chat.phone });
+                    pfShowIncomingNotificationCard({
+                        msgId: norm.id, chatId: res.chat.id, senderName: res.chat.name,
+                        phone: res.chat.phone, channel: 'telegram', area: res.chat.area,
+                        text: norm.text, type: norm.type, timeLabel: norm.timeLabel, forceShow: true
+                    });
+                } else {
+                    showToast('Mensaje duplicado o ya existente.', 'info');
+                }
+            } catch (_) {
+                showToast('Sintaxis JSON inválida.', 'error');
+            }
+        }
+
+        async function fetchTgWebhookLogPanel(showFeedback = false) {
+            const list = document.getElementById('tg-webhook-log-list');
+            if (!list) return;
+            const res = await pfTgBridgeFetch('GET', null, '?action=webhook_log');
+            if (!res.ok) {
+                list.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/40 border border-rose-500/35 text-rose-200 text-xs">${escapeHtml((res.data && res.data.error) || 'No se pudo leer el log de webhooks.')}</div>`;
+                return;
+            }
+            const st = res.data.stats || {};
+            const elTot = document.getElementById('tg-log-stat-total');
+            const elMsg = document.getElementById('tg-log-stat-msgs');
+            const elMode = document.getElementById('tg-log-stat-mode');
+            const elLast = document.getElementById('tg-log-stat-last');
+            if (elTot) elTot.textContent = String(st.totalPosts || 0);
+            if (elMsg) elMsg.textContent = String(st.totalMsgs || 0);
+            if (elMode) elMode.textContent = res.data.webhookActive ? 'Webhook ON' : 'Polling';
+            if (elLast) elLast.textContent = st.lastPostAt ? new Date(st.lastPostAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+
+            const events = Array.isArray(res.data.events) ? res.data.events : [];
+            if (!events.length) {
+                list.innerHTML = `<div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Aún no han llegado eventos POST a <code>/api/tg-webhook</code>.</div>`;
+                return;
+            }
+            list.innerHTML = events.map(ev => {
+                const ok = ev.httpStatus < 400;
+                const timeTxt = ev.at ? new Date(ev.at).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+                return `<div class="p-3 rounded-xl bg-[#0d1110] border ${ok ? 'border-slate-800' : 'border-rose-500/40'} text-[11px] space-y-1">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="font-bold ${ok ? 'text-sky-300' : 'text-rose-300'}">${escapeHtml(ev.senderName || 'Telegram')} <span class="font-mono text-slate-500">${ev.chatId ? 'TG:' + escapeHtml(ev.chatId) : ''}</span></span>
+                        <span class="font-mono text-[10px] text-slate-400">${escapeHtml(timeTxt)} · HTTP ${Number(ev.httpStatus || 200)}</span>
+                    </div>
+                    <p class="text-slate-200">${escapeHtml(ev.preview || '')}</p>
+                    <p class="text-[10px] text-slate-500">${escapeHtml(ev.kind || '')} · ${escapeHtml(ev.note || '')}</p>
+                </div>`;
+            }).join('');
+            if (showFeedback) showToast('Log de Telegram actualizado.', 'info');
+        }
+
+        async function clearTgWebhookLogPanel() {
+            const res = await pfTgBridgeFetch('POST', { action: 'clear_webhook_log' });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudo limpiar el log.', 'error'); return; }
+            tgBridgeRuntime.webhookPosts = 0;
+            tgBridgeRuntime.webhookMsgs = 0;
+            updateTgBridgeIndicators();
+            fetchTgWebhookLogPanel(false);
+            showToast('Registro de webhooks de Telegram limpiado.', 'info');
+        }
+
+        async function setTgWebhookFromUi() {
+            const url = (document.getElementById('tg-expected-wh-url')?.value || '').trim();
+            const secret = (document.getElementById('tg-webhook-secret')?.value || '').trim();
+            if (secret) {
+                await pfTgBridgeFetch('POST', { action: 'save_config', webhookSecret: secret });
+            }
+            const res = await pfTgBridgeFetch('POST', { action: 'set_webhook', url });
+            pfSetTgLog(res.data);
+            if (!res.ok) {
+                showToast(`Webhook Telegram: ${(res.data && res.data.error) || 'Error'}`, 'error');
+                return;
+            }
+            tgBridgeRuntime.webhookActive = true;
+            tgBridgeRuntime.webhookInfo = res.data.webhookInfo || { url };
+            pfRenderTgWebhookResult({ webhookInfo: tgBridgeRuntime.webhookInfo });
+            updateTgBridgeIndicators();
+            showToast('Webhook HTTPS de Telegram activado correctamente.', 'success');
+        }
+
+        async function deleteTgWebhookFromUi() {
+            const res = await pfTgBridgeFetch('POST', { action: 'delete_webhook' });
+            pfSetTgLog(res.data);
+            if (!res.ok) {
+                showToast((res.data && res.data.error) || 'Error desactivando webhook', 'error');
+                return;
+            }
+            tgBridgeRuntime.webhookActive = false;
+            tgBridgeRuntime.webhookInfo = { url: '', pending_update_count: 0 };
+            pfRenderTgWebhookResult({ webhookInfo: tgBridgeRuntime.webhookInfo });
+            updateTgBridgeIndicators();
+            pollTgBridgeNow(false);
+            showToast('Webhook desactivado. Ahora Telegram usa Polling automático.', 'info');
+        }
+
+        document.addEventListener('change', (ev) => {
+            if (ev.target && ev.target.id === 'tg-log-autorefresh') pfStartTgLogTimer();
+        });
+
+
+        // =====================================================================
         // CONECTORES DE CANALES DESDE EL MENÚ LATERAL (WA, TG, GMAIL, TIKTOK, IG)
         // =====================================================================
         function openChannelConnector(channel) {
@@ -11278,7 +12922,7 @@
                 return;
             }
             if (channel === 'telegram') {
-                if (typeof window.pdOpenTelegramConnect === 'function') window.pdOpenTelegramConnect();
+                openTgBridgeModal();
                 return;
             }
             const meta = {
@@ -11321,6 +12965,7 @@
             window.__pfBootDone = true;
             try { pfLoadAppState(); } catch (e) { console.warn('[PulseFlow] pfLoadAppState:', e); }
             try { pfLoadWaBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadWaBridgeConfig:', e); }
+            try { if (typeof pfLoadTgBridgeConfig === 'function') pfLoadTgBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadTgBridgeConfig:', e); }
             try { pfLoadGeminiPrefs(); } catch (e) { console.warn('[PulseFlow] pfLoadGeminiPrefs:', e); }
             try { pfLoadSoundPref(); } catch (e) { console.warn('[PulseFlow] pfLoadSoundPref:', e); }
             try { if (typeof pfSyncNotifQuickToggles === 'function') pfSyncNotifQuickToggles(); } catch (_) {}
@@ -11328,6 +12973,7 @@
             try { if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync(); } catch (_) {}
             try { if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon(); } catch (_) {}
             try { updateWaBridgeIndicators(); } catch (_) {}
+            try { if (typeof updateTgBridgeIndicators === 'function') updateTgBridgeIndicators(); } catch (_) {}
             // Fail-closed: verificar sesión real contra /api/auth antes de desbloquear o consultar mensajes
             try {
                 pfCheckServerSessionOnBoot();
@@ -16081,7 +17727,7 @@
         `;
         waBtn.parentElement.insertBefore(tgBtn, waBtn.nextSibling);
 
-        tgBtn.addEventListener('click', openTelegramModal);
+        tgBtn.addEventListener('click', () => { if (typeof window.openTgBridgeModal === 'function') window.openTgBridgeModal(); else openTelegramModal(); });
       }
 
       // Modal de configuración de Telegram
@@ -16330,6 +17976,7 @@
 
     function startTelegramPolling() {
       stopTelegramPolling();
+      if (!window.pfUseLegacyTgPollers) return;
       if (!TG_STATE.botToken || !TG_STATE.autoPoll) return;
       TG_STATE.pollTimer = setInterval(() => {
         verifyAndPollTelegram(false);
@@ -16381,10 +18028,14 @@
       const chatId = card.tgChatId || (tgMatchFromClient ? tgMatchFromClient[1] : '') || TG_STATE.defaultChatId;
       const isTelegramCard = card.channelSource === 'Telegram' || Boolean(tgMatchFromClient) || Boolean(card.tgChatId);
 
-      if (!isTelegramCard || !TG_STATE.botToken || !chatId) return;
+      if (!isTelegramCard || !chatId) return;
+      const useUnifiedTg = typeof window.pfSendViaTgBridge === 'function' && typeof window.pfIsTgSendEnabled === 'function' && window.pfIsTgSendEnabled();
+      if (!useUnifiedTg && !TG_STATE.botToken) return;
 
       try {
-        const result = await sendMessageToTelegramBotApi(chatId, replyText);
+        const result = useUnifiedTg
+          ? await window.pfSendViaTgBridge(chatId, replyText)
+          : await sendMessageToTelegramBotApi(chatId, replyText);
         if (result.ok) {
           const lastMsg = Array.isArray(card.messages) && card.messages[card.messages.length - 1];
           if (lastMsg && lastMsg.senderType === 'agent') {
@@ -16409,7 +18060,7 @@
         _origInitForTelegram();
         ensureTelegramConnectModalAndButton();
         updateTelegramIndicator();
-        if (TG_STATE.botToken && TG_STATE.autoPoll) {
+        if (window.pfUseLegacyTgPollers && TG_STATE.botToken && TG_STATE.autoPoll) {
           startTelegramPolling();
         }
       };
@@ -16437,6 +18088,10 @@
         queueBtn.parentElement.insertBefore(btn, queueBtn.nextSibling);
 
         btn.addEventListener('click', async () => {
+          if (typeof window.pfSyncTgNow === 'function') {
+            await window.pfSyncTgNow(true);
+            return;
+          }
           if (!TG_STATE.botToken) {
             openTelegramModal();
             showToast('Configura primero tu Bot Token de Telegram para recibir mensajes.', 'info');
@@ -16646,6 +18301,7 @@
       if (TG_INBOUND_RECEIVER.timer) {
         clearInterval(TG_INBOUND_RECEIVER.timer);
       }
+      if (!window.pfUseLegacyTgPollers) return;
       if (!TG_STATE.botToken || !TG_STATE.autoPoll) return;
       pollTelegramIncomingMessages(false);
       TG_INBOUND_RECEIVER.timer = setInterval(() => {
@@ -16673,7 +18329,7 @@
             return false;
           }
           TG_STATE.connected = true;
-          const botUsername = meData.result?.username ? `@${meData.username}` : 'Bot conectado';
+          const botUsername = meData.result?.username ? `@${meData.result.username}` : 'Bot conectado';
           TG_STATE.lastStatus = `Conectado (${botUsername})`;
           updateTelegramIndicator();
           const count = await pollTelegramIncomingMessages(false);
@@ -16702,11 +18358,24 @@
       init = function() {
         _origInitForTgReceiver();
         ensureTelegramInboundControls();
-        if (TG_STATE.botToken && TG_STATE.autoPoll) {
+        if (window.pfUseLegacyTgPollers && TG_STATE.botToken && TG_STATE.autoPoll) {
           startDedicatedTelegramReceiver();
         }
       };
     }
+
+    window.__pdDeliverTelegramMessageFromUnified = function(item) {
+      if (!item || !item.text || !item.chatId) return false;
+      const key = String(item.id || `tg-${item.chatId}-${item.messageId || ''}`);
+      if (TG_INBOUND_RECEIVER.seenMessageKeys.has(key)) return false;
+      TG_INBOUND_RECEIVER.seenMessageKeys.add(key);
+      return Boolean(appendIncomingMessageToExistingOrNewCard({
+        chatId: String(item.chatId),
+        senderName: item.senderName || (item.username ? `@${item.username}` : `TG ${item.chatId}`),
+        text: item.text,
+        timestamp: item.timestamp || new Date().toISOString()
+      }));
+    };
     // =====================================================================
     // 18. AUTOR FIJO AGENTE DE SOPORTE + OCULTAR SELECTOR MANUAL
     // =====================================================================
@@ -26736,6 +28405,10 @@
       if (btn) btn.click();
     };
     window.pdOpenTelegramConnect = function () {
+      if (typeof window.openTgBridgeModal === 'function') {
+        window.openTgBridgeModal();
+        return;
+      }
       const btn = document.getElementById('openTgConnectBtn');
       if (btn) btn.click();
       else if (typeof openTelegramModal === 'function') openTelegramModal();
