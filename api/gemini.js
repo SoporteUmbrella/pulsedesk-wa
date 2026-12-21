@@ -1,5 +1,5 @@
 // api/gemini.js
-// Proxy seguro y persistente de Google Gemini AI para PulseFlow Enterprise (Vercel ESM).
+// Proxy seguro y persistente de Google Gemini AI para PulseFlow Enterprise · Umbrella Technology LLC (Vercel ESM).
 // Guarda la clave API, modelo y entrenamiento/Base de Conocimiento (RAG) por empresa en Upstash Redis,
 // sin exponer nunca la clave al navegador.
 //
@@ -348,7 +348,7 @@ export default async function handler(req, res) {
     }
 
     if (action === "training") {
-      const tenantId = (req.query && req.query.tenantId) || "margarita-sky";
+      const tenantId = (req.query && req.query.tenantId) || "umbrella-tech";
       const training = await loadTraining(tenantId);
       return res.status(200).json({
         ok: true,
@@ -434,7 +434,7 @@ export default async function handler(req, res) {
       const out = await callGoogleGenerate({
         apiKey: keyToUse,
         model: modelToUse,
-        systemInstruction: "Responde en una sola frase corta en español confirmando que estás activo y operativo para PulseFlow Enterprise.",
+        systemInstruction: "Responde en una sola frase corta en español confirmando que estás activo y operativo para Umbrella Technology LLC (PulseFlow Enterprise).",
         contents: [{ role: "user", parts: [{ text: "Prueba de conexión en vivo." }] }],
         temperature: 0.2,
         maxOutputTokens: 80
@@ -452,7 +452,7 @@ export default async function handler(req, res) {
       if (!isAdmin) {
         return res.status(403).json({ ok: false, error: "Solo SuperAdmin o Admin Empresa pueden actualizar el Entrenamiento IA." });
       }
-      const tenantId = sanitizeTenantId(body.tenantId || "margarita-sky");
+      const tenantId = sanitizeTenantId(body.tenantId || "umbrella-tech");
       const rawT = body.training && typeof body.training === "object" ? body.training : {};
       const cleanKb = (Array.isArray(rawT.kb) ? rawT.kb : []).slice(0, 100).map((it) => ({
         topic: String((it && it.topic) || "").trim().slice(0, 140),
