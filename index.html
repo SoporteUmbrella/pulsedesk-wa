@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseFlow Enterprise — Plataforma Omnicanal, Incidencias &amp; IA</title>
+    <title>PulseFlow Enterprise · Umbrella Technology LLC — Plataforma Omnicanal, Incidencias &amp; IA</title>
     <link id="pf-dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M21 48V17h14c7.5 0 12.5 4.8 12.5 11.5S42.5 40 35 40H26' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 30h8l3.5-8 4.5 15 3.5-7H40' fill='none' stroke='%23a7f3d0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -718,7 +718,7 @@
                 </div>
                 <div class="min-w-0">
                     <h2 class="font-extrabold text-white text-lg leading-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h2>
-                    <p class="text-[11px] text-slate-400 truncate">Acceso Restringido · Lista Blanca &amp; RBAC</p>
+                    <p class="text-[11px] text-slate-400 truncate">Umbrella Technology LLC · Acceso Restringido &amp; RBAC</p>
                 </div>
             </div>
 
@@ -855,7 +855,7 @@
             </div>
             <div class="hidden xl:block min-w-0 flex-1">
                 <h1 class="font-extrabold text-white text-sm tracking-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h1>
-                <p class="text-[10px] text-slate-400 font-medium truncate" title="Enterprise CRM • Incidencias &amp; IA">CRM • Incidencias &amp; IA</p>
+                <p class="text-[10px] text-slate-400 font-medium truncate" title="Umbrella Technology LLC — Enterprise CRM • Incidencias &amp; IA">Umbrella Technology LLC</p>
             </div>
         </div>
 
@@ -958,7 +958,7 @@
     <div id="mobile-nav-overlay" class="hidden fixed inset-0 bg-slate-950/60 z-50 lg:hidden" onclick="toggleMobileNav()">
         <div class="w-64 bg-slate-900 text-slate-200 h-full p-4 flex flex-col gap-1.5" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-800">
-                <span class="font-bold text-white text-sm">PulseFlow Enterprise</span>
+                <div class="min-w-0"><span class="font-bold text-white text-sm block truncate">PulseFlow Enterprise</span><span class="text-[10px] text-emerald-400 font-semibold block truncate">Umbrella Technology LLC</span></div>
                 <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
@@ -2079,7 +2079,7 @@
                                 <div class="flex-1 min-w-[210px]">
                                     <label for="ai-business-model" class="block text-xs font-bold text-slate-300 mb-1">Modelo de Negocio</label>
                                     <select id="ai-business-model" onchange="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-white">
-                                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
+                                        <option value="Umbrella Technology LLC">Umbrella Technology LLC</option>
                                         <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
                                         <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
                                         <option value="Inmobiliaria">Inmobiliaria</option>
@@ -2983,7 +2983,7 @@
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1">Notas internas (opcional)</label>
-                    <input id="nc-notes" type="text" placeholder="Ej. Contacto VIP, requiere cotización PMV..." class="w-full rounded-xl px-3 py-2 text-xs">
+                    <input id="nc-notes" type="text" placeholder="Ej. Contacto VIP, requiere soporte técnico o cotización..." class="w-full rounded-xl px-3 py-2 text-xs">
                 </div>
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3671,10 +3671,10 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Nueva Empresa (Multi-Tenant)</h3><button onclick="closeModal('modal-new-tenant')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
             <form onsubmit="createNewTenant(event)" class="space-y-3 text-xs">
-                <div><label class="block font-semibold mb-1">Nombre de la Empresa</label><input id="nt-name" type="text" required placeholder="Ej. Inmobiliaria Costa Azul" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <div><label class="block font-semibold mb-1">Nombre de la Empresa</label><input id="nt-name" type="text" required placeholder="Ej. Umbrella Technology LLC o empresa cliente" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
                 <div><label class="block font-semibold mb-1">Modelo de Negocio</label>
                     <select id="nt-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                        <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
+                        <option value="Umbrella Technology LLC">Umbrella Technology LLC</option>
                         <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
                         <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
                         <option value="Inmobiliaria">Inmobiliaria</option>
@@ -3849,14 +3849,14 @@
         };
 
         const MODEL_TEMPLATES = {
-            'Agencia de Viajes Venezuela': {
-                prompt: 'Eres el Agente IA experto en boletos aéreos y paquetes turísticos en Venezuela. Ayudas a cotizar rutas nacionales (CCS, PMV, MAR, VLN) e internacionales (Madrid, Panamá, Bogotá), equipaje y pagos en Zelle, Pago Móvil (BCV) y Binance.',
-                tone: 'Cercano/Venezolano', temp: 0.4, hours: 'Lun-Dom 7:00 AM - 10:00 PM (VE)',
-                escalation: 'Escalar a humano si solicitan reembolso, cambio de boleto ya emitido o reserva grupal > 6 pasajeros.',
+            'Umbrella Technology LLC': {
+                prompt: 'Eres el Agente IA oficial de Umbrella Technology LLC. Atiendes consultas comerciales, soporte técnico de la plataforma, integraciones API y seguimiento de incidencias con claridad, precisión y trato profesional.',
+                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (VE)',
+                escalation: 'Escalar a humano si solicitan facturación especial, reembolsos, incidencias críticas de producción o acuerdos corporativos.',
                 kb: [
-                    { topic: 'Métodos de Pago Venezuela', content: 'Aceptamos Zelle, Pago Móvil a tasa oficial BCV del día, Binance USDT y efectivo en oficina.' },
-                    { topic: 'Vuelos CCS - Margarita (PMV)', content: 'Laser, Conviasa y Estelar desde $135 ida y vuelta con maleta de 23kg incluida.' },
-                    { topic: 'Política de Equipaje', content: 'Equipaje de mano 8kg gratis; maleta facturada 23kg incluida en tarifas Flex.' }
+                    { topic: 'Sobre Umbrella Technology LLC', content: 'Umbrella Technology LLC es la compañía propietaria y operadora de PulseFlow Enterprise (CRM omnicanal, gestión de incidencias e IA).' },
+                    { topic: 'Canales y Soporte Técnico', content: 'Brindamos atención por WhatsApp Business, Telegram y canales integrados con seguimiento de tickets e historial centralizado.' },
+                    { topic: 'Métodos de Pago Corporativos', content: 'Consulta con el equipo de Facturación de Umbrella Technology LLC para confirmar los datos de pago y emisión de facturas vigentes.' }
                 ]
             },
             'E-commerce / Tienda Online': {
@@ -3913,7 +3913,7 @@
 
         let appState = {
             currentView: 'inbox',
-            currentTenantId: 'margarita-sky',
+            currentTenantId: 'umbrella-tech',
             currentUserId: 'u1',
             selectedChatId: 'c1',
             channelFilter: 'all',
@@ -3928,32 +3928,24 @@
             pendingOtp: null,
             pendingRecEmail: null,
             tenants: {
-                'margarita-sky': {
-                    id: 'margarita-sky',
-                    name: 'Margarita Sky Travel - Agencia de Viajes',
-                    aiConfig: { model: 'Agencia de Viajes Venezuela', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Agencia de Viajes Venezuela'])) },
-                    users: makeDefaultUsers('margaritasky.ve'),
-                    apiKeys: makeApiKeys('MSK'),
+                'umbrella-tech': {
+                    id: 'umbrella-tech',
+                    name: 'Umbrella Technology LLC',
+                    aiConfig: { model: 'Umbrella Technology LLC', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Umbrella Technology LLC'])) },
+                    users: makeDefaultUsers('umbrella.com.ve'),
+                    apiKeys: makeApiKeys('UMB'),
                     chats: [
-                        { id: 'c1', name: 'Luisana Contreras', phone: '+58 414-7923811', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Busca 2 boletos CCS-PMV.', messages: [
-                            { sender: 'passenger', text: 'Hola! Precio de vuelos Caracas a Margarita y si aceptan Pago Móvil BCV?', time: '11:40 AM' },
-                            { sender: 'ai', text: '¡Hola Luisana! ✈️ Tenemos vuelos CCS–PMV desde $135 ida y vuelta con maleta de 23kg. Sí aceptamos Pago Móvil a tasa oficial BCV, Zelle y Binance USDT.', time: '11:40 AM' }
+                        { id: 'c1', name: 'Contacto Comercial', phone: '+58 412-0000101', city: 'Caracas', channel: 'whatsapp', area: 'Soporte', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Consulta inicial sobre la plataforma de Umbrella Technology LLC.', messages: [
+                            { sender: 'passenger', text: 'Hola! Quisiera conocer los módulos y canales de soporte de Umbrella Technology LLC.', time: '10:00 AM' },
+                            { sender: 'ai', text: '¡Hola! Bienvenido a Umbrella Technology LLC. Gestionamos atención omnicanal, incidencias, Centro JSON e IA desde PulseFlow Enterprise. ¿En qué podemos ayudarte hoy?', time: '10:00 AM' }
                         ]},
-                        { id: 'c2', name: '@andreina_viajes', phone: 'Instagram DM', city: 'Valencia', channel: 'instagram', area: 'Ventas', assignee: 'María González', aiEnabled: true, unread: 1, notes: 'Vio Reel de Los Roques.', messages: [
-                            { sender: 'passenger', text: 'Hola! Me interesa el paquete Full Day Los Roques 😍', time: '12:05 PM' }
-                        ]},
-                        { id: 'c3', name: '@carlos_tiktokve', phone: 'TikTok DM', city: 'Maracaibo', channel: 'tiktok', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 0, notes: 'Consulta equipaje a Madrid.', messages: [
-                            { sender: 'passenger', text: 'Buenas, ¿cuánto equipaje incluye el boleto a Madrid?', time: '11:50 AM' }
-                        ]},
-                        { id: 'c4', name: 'Roberto Salazar', phone: '@roberto_tg', city: 'Porlamar', channel: 'telegram', area: 'Facturación', assignee: 'Elena Vargas', aiEnabled: false, unread: 0, notes: 'Solicita factura fiscal.', messages: [
-                            { sender: 'passenger', text: 'Hola, necesito la factura de mi boleto emitido ayer.', time: '10:30 AM' }
+                        { id: 'c2', name: 'Soporte Integraciones', phone: '@umbrella_soporte', city: 'Caracas', channel: 'telegram', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 0, notes: 'Seguimiento de integración API.', messages: [
+                            { sender: 'passenger', text: 'Buenas, necesitamos confirmar el estado de la integración API del panel.', time: '10:15 AM' }
                         ]}
                     ],
                     cards: [
-                        { id: 'k1', title: 'Luisana Contreras — 2x CCS-PMV', channel: 'whatsapp', area: 'Ventas', amount: 270, stage: 'quoting' },
-                        { id: 'k2', title: '@andreina_viajes — Los Roques', channel: 'instagram', area: 'Ventas', amount: 420, stage: 'lead' },
-                        { id: 'k3', title: '@carlos_tiktokve — Boleto Madrid', channel: 'tiktok', area: 'Operaciones', amount: 980, stage: 'process' },
-                        { id: 'k4', title: 'Familia Mendoza — 4x PMV-CCS', channel: 'telegram', area: 'Facturación', amount: 540, stage: 'closed' }
+                        { id: 'k1', title: 'Consulta plataforma — Umbrella Technology LLC', channel: 'whatsapp', area: 'Ventas', amount: 0, stage: 'lead' },
+                        { id: 'k2', title: 'Integración API — Soporte Técnico', channel: 'telegram', area: 'Operaciones', amount: 0, stage: 'process' }
                     ],
                     areaMetrics: {
                         Ventas: { conv: 320, conversions: 84, frt: 12, aiRate: 81, sla: 96, rev: 18400 },
@@ -3963,58 +3955,8 @@
                     },
                     channelDist: [45, 24, 15, 10, 6],
                     auditLog: [
-                        { ts: '17/12/2026 12:10', user: 'Carlos Mendoza', module: 'Entrenamiento IA', severity: 'Info', detail: 'Plantilla "Agencia de Viajes Venezuela" cargada y activada.' },
-                        { ts: '17/12/2026 11:45', user: 'Sistema Auth', module: 'Seguridad/Auth', severity: 'Info', detail: 'Inicio de sesión exitoso de Carlos Mendoza (SuperAdmin).' }
-                    ]
-                },
-                'caracas-tech': {
-                    id: 'caracas-tech',
-                    name: 'Caracas Tech Store - E-commerce',
-                    aiConfig: { model: 'E-commerce / Tienda Online', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['E-commerce / Tienda Online'])) },
-                    users: makeDefaultUsers('caracastech.com'),
-                    apiKeys: makeApiKeys('CTS'),
-                    chats: [
-                        { id: 'ct1', name: 'Diego Morales', phone: '+58 412-5551920', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Interesado en MacBook Air M3.', messages: [
-                            { sender: 'passenger', text: 'Hola! Hacen delivery gratis en Caracas si compro un iPhone?', time: '12:12 PM' }
-                        ]}
-                    ],
-                    cards: [
-                        { id: 'kt1', title: 'Diego Morales — iPhone 16 Pro', channel: 'whatsapp', area: 'Ventas', amount: 1150, stage: 'quoting' }
-                    ],
-                    areaMetrics: {
-                        Ventas: { conv: 410, conversions: 112, frt: 9, aiRate: 86, sla: 98, rev: 34500 },
-                        Soporte: { conv: 215, conversions: 38, frt: 16, aiRate: 79, sla: 94, rev: 4100 },
-                        Operaciones: { conv: 180, conversions: 140, frt: 14, aiRate: 72, sla: 96, rev: 12000 },
-                        Facturación: { conv: 95, conversions: 88, frt: 19, aiRate: 70, sla: 92, rev: 18900 }
-                    },
-                    channelDist: [40, 32, 18, 5, 5],
-                    auditLog: [
-                        { ts: '17/12/2026 10:00', user: 'Carlos Mendoza', module: 'Entrenamiento IA', severity: 'Info', detail: 'Base de Conocimiento de E-commerce sincronizada.' }
-                    ]
-                },
-                'clinica-avila': {
-                    id: 'clinica-avila',
-                    name: 'Clínica Ávila Salud - Salud',
-                    aiConfig: { model: 'Clínica / Servicios Médicos', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Clínica / Servicios Médicos'])) },
-                    users: makeDefaultUsers('clinicaavila.ve'),
-                    apiKeys: makeApiKeys('CAS'),
-                    chats: [
-                        { id: 'ca1', name: 'Sofía Blanco', phone: '+58 424-8821011', city: 'Caracas', channel: 'whatsapp', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Cita laboratorio.', messages: [
-                            { sender: 'passenger', text: 'Buenos días, ¿cuántas horas de ayuno necesito para perfil lipídico y aceptan Mercantil Seguros?', time: '11:30 AM' }
-                        ]}
-                    ],
-                    cards: [
-                        { id: 'ka1', title: 'Sofía Blanco — Perfil Lipídico', channel: 'whatsapp', area: 'Operaciones', amount: 85, stage: 'process' }
-                    ],
-                    areaMetrics: {
-                        Ventas: { conv: 180, conversions: 92, frt: 14, aiRate: 77, sla: 97, rev: 11200 },
-                        Soporte: { conv: 260, conversions: 110, frt: 11, aiRate: 83, sla: 98, rev: 6500 },
-                        Operaciones: { conv: 310, conversions: 245, frt: 10, aiRate: 85, sla: 99, rev: 21000 },
-                        Facturación: { conv: 140, conversions: 120, frt: 20, aiRate: 66, sla: 94, rev: 16800 }
-                    },
-                    channelDist: [62, 14, 4, 12, 8],
-                    auditLog: [
-                        { ts: '17/12/2026 09:20', user: 'Carlos Mendoza', module: 'Seguridad/Auth', severity: 'Info', detail: 'Políticas de privacidad de pacientes verificadas.' }
+                        { ts: '21/12/2026 10:00', user: 'Sistema', module: 'Entrenamiento IA', severity: 'Info', detail: 'Plantilla "Umbrella Technology LLC" cargada y activada.' },
+                        { ts: '21/12/2026 10:00', user: 'Sistema Auth', module: 'Seguridad/Auth', severity: 'Info', detail: 'Sistema iniciado bajo la compañía Umbrella Technology LLC.' }
                     ]
                 }
             }
@@ -7105,7 +7047,7 @@
                 channel: 'whatsapp',
                 area: 'Ventas',
                 type: 'text',
-                text: '¡Hola! Ya realicé el pago del paquete a Margarita. ¿Me confirman la emisión de los boletos?',
+                text: '¡Hola! Ya envié la solicitud desde el portal de Umbrella Technology LLC. ¿Me confirman el estado?',
                 timeLabel: getTime(),
                 isTest: true,
                 forceShow: true
@@ -7298,12 +7240,116 @@
                     if (saved.selectedChatId) {
                         appState.selectedChatId = saved.selectedChatId;
                     }
-                    // Migración: reactivar escucha en chats de WhatsApp que hayan quedado en false desde v4
+                    // Migración segura a Umbrella Technology LLC (conserva todos los chats reales)
+                    let migratedCompany = false;
+                    const legacyTenantRx = /margarita\s*sky|sky\s*travel|agencia\s+de\s+viajes|\bhermes\b/i;
+                    const legacyTravelTxtRx = /vuelos?\s+ccs|full\s+day\s+los\s+roques|boleto\s+a\s+madrid|boleto\s+emitido\s+ayer|boletos\s+a[eé]reos|margarita\s+sky|sky\s*travel|\bhermes\b/i;
+
+                    if (appState.tenants['margarita-sky']) {
+                        if (!appState.tenants['umbrella-tech']) {
+                            const moved = appState.tenants['margarita-sky'];
+                            moved.id = 'umbrella-tech';
+                            moved.name = 'Umbrella Technology LLC';
+                            appState.tenants['umbrella-tech'] = moved;
+                        } else if (Array.isArray(appState.tenants['margarita-sky'].chats)) {
+                            const existingIds = new Set((appState.tenants['umbrella-tech'].chats || []).map(c => c && c.id));
+                            appState.tenants['margarita-sky'].chats.forEach(c => {
+                                if (c && !existingIds.has(c.id)) appState.tenants['umbrella-tech'].chats.push(c);
+                            });
+                        }
+                        delete appState.tenants['margarita-sky'];
+                        migratedCompany = true;
+                    }
+
+                    // Quitar tenants demo ajenos solo si conservan los datos de ejemplo intactos
+                    if (appState.tenants['caracas-tech']) {
+                        const ct = appState.tenants['caracas-tech'];
+                        const ctChats = Array.isArray(ct.chats) ? ct.chats : [];
+                        const isDemoOnly = ctChats.length <= 1 && ctChats.every(c => c && c.id === 'ct1' && (c.messages || []).length <= 1);
+                        if (isDemoOnly) {
+                            delete appState.tenants['caracas-tech'];
+                            migratedCompany = true;
+                        }
+                    }
+                    if (appState.tenants['clinica-avila']) {
+                        const ca = appState.tenants['clinica-avila'];
+                        const caChats = Array.isArray(ca.chats) ? ca.chats : [];
+                        const isDemoOnly = caChats.length <= 1 && caChats.every(c => c && c.id === 'ca1' && (c.messages || []).length <= 1);
+                        if (isDemoOnly) {
+                            delete appState.tenants['clinica-avila'];
+                            migratedCompany = true;
+                        }
+                    }
+
                     Object.values(appState.tenants).forEach(tenant => {
+                        if (!tenant) return;
+                        if (legacyTenantRx.test(String(tenant.name || ''))) {
+                            tenant.name = 'Umbrella Technology LLC';
+                            migratedCompany = true;
+                        }
+                        if (tenant.aiConfig && (tenant.aiConfig.model === 'Agencia de Viajes Venezuela' || legacyTravelTxtRx.test(String(tenant.aiConfig.prompt || '')))) {
+                            tenant.aiConfig = { model: 'Umbrella Technology LLC', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Umbrella Technology LLC'])) };
+                            migratedCompany = true;
+                        }
+                        if (Array.isArray(tenant.chats)) {
+                            const filteredChats = tenant.chats.filter(c => {
+                                if (!c) return false;
+                                const isFakeTravelDemo = ['c1', 'c2', 'c3', 'c4'].includes(c.id)
+                                    && !c.waPhone
+                                    && !(c.messages || []).some(m => m && (m.externalId || m.source))
+                                    && (
+                                        /luisana contreras|@andreina_viajes|@carlos_tiktokve|roberto salazar/i.test(String(c.name || ''))
+                                        || (c.messages || []).some(m => legacyTravelTxtRx.test(String((m && m.text) || '')))
+                                    );
+                                if (isFakeTravelDemo) { migratedCompany = true; return false; }
+                                return true;
+                            });
+                            if (filteredChats.length === 0) {
+                                filteredChats.push({
+                                    id: 'c1', name: 'Contacto Comercial', phone: '+58 412-0000101', city: 'Caracas',
+                                    channel: 'whatsapp', area: 'Soporte', assignee: 'Agente IA', aiEnabled: true, unread: 0,
+                                    notes: 'Consulta inicial sobre Umbrella Technology LLC.',
+                                    messages: [
+                                        { sender: 'passenger', text: 'Hola! Quisiera conocer los módulos y canales de soporte de Umbrella Technology LLC.', time: getTime() }
+                                    ]
+                                });
+                            }
+                            tenant.chats = filteredChats;
+                        }
+                        if (Array.isArray(tenant.cards)) {
+                            const nextCards = tenant.cards.filter(k => {
+                                if (!k) return false;
+                                const isFakeCard = ['k1', 'k2', 'k3', 'k4'].includes(k.id) && /ccs-pmv|pmv-ccs|los roques|boleto madrid|luisana contreras|andreina_viajes|carlos_tiktokve|familia mendoza/i.test(String(k.title || ''));
+                                if (isFakeCard) { migratedCompany = true; return false; }
+                                return true;
+                            });
+                            tenant.cards = nextCards;
+                        }
+                        if (Array.isArray(tenant.auditLog)) {
+                            tenant.auditLog.forEach(l => {
+                                if (l && typeof l.detail === 'string' && /Agencia de Viajes Venezuela|Margarita Sky/i.test(l.detail)) {
+                                    l.detail = l.detail.replace(/Agencia de Viajes Venezuela|Margarita Sky(?: Travel)?/gi, 'Umbrella Technology LLC');
+                                    migratedCompany = true;
+                                }
+                            });
+                        }
+                        // Reactivar escucha en chats de WhatsApp que hayan quedado en false desde v4
                         (tenant.chats || []).forEach(c => {
                             if (c && c.channel === 'whatsapp') c.waBridgeListen = true;
                         });
                     });
+
+                    if (!appState.tenants[appState.currentTenantId]) {
+                        appState.currentTenantId = appState.tenants['umbrella-tech'] ? 'umbrella-tech' : Object.keys(appState.tenants)[0];
+                        migratedCompany = true;
+                    }
+                    const activeChats = (appState.tenants[appState.currentTenantId] && appState.tenants[appState.currentTenantId].chats) || [];
+                    if (!activeChats.some(c => c && c.id === appState.selectedChatId)) {
+                        appState.selectedChatId = activeChats[0]?.id || null;
+                    }
+                    if (migratedCompany) {
+                        pfSaveAppState();
+                    }
                 }
             } catch (_) {}
         }
@@ -11867,14 +11913,35 @@
         if (rawCards !== null) {
           const parsed = safeJsonParse(rawCards);
           if (Array.isArray(parsed)) {
-            state.cards = parsed.map(c => ({
-              ...c,
-              archivo_json: c.archivo_json || slugifyFilename((c.client || 'cliente').split('·')[0], c.id),
-              assignee: c.assignee || SUPPORT_AGENTS[0],
-              waPhone: c.waPhone || ((c.client || '').match(/\+?\d[\d\s-]{6,}/)?.[0]?.replace(/\s+/g, '') || ''),
-              messages: Array.isArray(c.messages) ? c.messages : []
-            }));
+            let migratedPd = false;
+            const cleanedCards = parsed
+              .filter(c => {
+                if (typeof isLegacyTravelCardDemo === 'function' && isLegacyTravelCardDemo(c)) {
+                  migratedPd = true;
+                  return false;
+                }
+                return true;
+              })
+              .map(c => {
+                if (c && c.agencia_viajes !== 'Umbrella Technology LLC') migratedPd = true;
+                const msgs = Array.isArray(c.messages)
+                  ? c.messages.map(m => {
+                      if (m && m.agencia_viajes && m.agencia_viajes !== 'Umbrella Technology LLC') migratedPd = true;
+                      return (m && typeof m === 'object') ? { ...m, agencia_viajes: 'Umbrella Technology LLC' } : m;
+                    })
+                  : [];
+                return {
+                  ...c,
+                  agencia_viajes: 'Umbrella Technology LLC',
+                  archivo_json: c.archivo_json || slugifyFilename((c.client || 'cliente').split('·')[0], c.id),
+                  assignee: c.assignee || SUPPORT_AGENTS[0],
+                  waPhone: c.waPhone || ((c.client || '').match(/\+?\d[\d\s-]{6,}/)?.[0]?.replace(/\s+/g, '') || ''),
+                  messages: msgs
+                };
+              });
+            state.cards = cleanedCards;
             state.activeJsonCardId = state.cards[0]?.id || null;
+            if (migratedPd) saveCardsToStorage();
             return;
           }
         }
@@ -12470,7 +12537,7 @@
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-obsidian-900 text-slate-300 border border-slate-700 shrink-0">${msgCount} msg</span>
                 </div>
                 <p class="text-sm font-bold text-white mt-1 truncate">${escapeHtml(card.client)}</p>
-                <p class="text-[11px] font-semibold text-forest-300 truncate mt-0.5">Agencia: ${escapeHtml(agencyData.nombre)}</p>
+                <p class="text-[11px] font-semibold text-forest-300 truncate mt-0.5">Compañía: ${escapeHtml(agencyData.nombre)}</p>
                 <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(card.title)}</p>
               </button>
             `;
@@ -12494,7 +12561,7 @@
             <div class="rounded-2xl px-4 py-2.5 border shadow-card space-y-1 ${isClient ? 'bg-obsidian-850 border-slate-700/90 rounded-tl-xs' : 'bg-forest-950/80 border-forest-700/70 rounded-tr-xs'}">
               <div class="flex items-center justify-between gap-3 text-[11px] flex-wrap">
                 <span class="font-bold ${isClient ? 'text-white' : 'text-forest-300'}">${escapeHtml(item.quien_escribe.nombre)}</span>
-                <span class="text-[10px] font-semibold text-forest-300">Agencia: ${escapeHtml(msgAgency)}</span>
+                <span class="text-[10px] font-semibold text-forest-300">Compañía: ${escapeHtml(msgAgency)}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isClient ? 'bg-obsidian-900 text-slate-300 border border-slate-700' : 'bg-forest-900/80 text-forest-200 border border-forest-700/60'}">${isClient ? 'Cliente' : 'Agente de soporte'}</span>
               </div>
               <p class="text-sm text-slate-100 whitespace-pre-line leading-relaxed">${escapeHtml(item.mensaje)}</p>
@@ -12924,7 +12991,7 @@
                   <span class="text-forest-400 font-medium">${escapeHtml(m.channel || 'WhatsApp Entrante')}</span>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
-                <div class="text-right text-[10px] text-slate-400">${timeStr} · Agencia: ${escapeHtml(msgAgency)}</div>
+                <div class="text-right text-[10px] text-slate-400">${timeStr} · ${escapeHtml(msgAgency)}</div>
               </div>
             </div>
           `;
@@ -12950,7 +13017,7 @@
                 <span class="text-forest-400/80 font-medium">${escapeHtml(m.channel || 'WhatsApp Saliente')}</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
-              <div class="text-right text-[10px] text-slate-400">${timeStr} · Agencia: ${escapeHtml(msgAgency)}</div>
+              <div class="text-right text-[10px] text-slate-400">${timeStr} · ${escapeHtml(msgAgency)}</div>
             </div>
           </div>
         `;
@@ -12965,7 +13032,7 @@
       const agencyData = resolveAgencyForCard(card);
 
       dom.threadTitle.textContent = card.title;
-      dom.threadClient.textContent = `Cliente: ${card.client} · Agencia: ${agencyData.nombre} (${agencyData.com_id})`;
+      dom.threadClient.textContent = `Cliente: ${card.client} · Compañía: ${agencyData.nombre}`;
       dom.threadPhoneLabel.textContent = card.waPhone ? `WA: ${card.waPhone}` : '';
       dom.threadSummary.textContent = card.summary;
       dom.threadSourceBadge.textContent = card.source || 'IA Local';
@@ -13975,213 +14042,43 @@
     });
 
     // =====================================================================
-    // 7. AGENCIAS DE VIAJES Y CLIENTES ADICIONALES (SIN MODIFICAR LO PREVIO)
+    // 7. COMPAÑÍA PROPIETARIA (UMBRELLA TECHNOLOGY LLC)
     // =====================================================================
 
+    const UMBRELLA_COMPANY_INFO = { nombre: 'Umbrella Technology LLC', com_id: 'UMB', suc_id: '', estado: 'Activo' };
+
     const TRAVEL_AGENCIES_LIST = [
-      { nombre: 'Acrux', com_id: 'C2828', suc_id: 'SUC3451', estado: 'Activo' },
-      { nombre: 'Akua Tours', com_id: 'C3627', suc_id: 'SUC4370', estado: 'Activo' },
-      { nombre: 'Alaken Viajes', com_id: 'C2466', suc_id: 'SUC3069', estado: 'Activo' },
-      { nombre: 'Ale Ale', com_id: 'C3208', suc_id: 'SUC3871', estado: 'Activo' },
-      { nombre: 'Alpi', com_id: 'C3026', suc_id: '', estado: 'Activo' },
-      { nombre: 'Apereira', com_id: 'C3327', suc_id: '', estado: 'Activo' },
-      { nombre: 'Artour', com_id: 'C3311', suc_id: '', estado: 'Activo' },
-      { nombre: 'Asist Viajes', com_id: 'C3211', suc_id: '', estado: 'Activo' },
-      { nombre: 'Beltur', com_id: 'C2766', suc_id: '', estado: 'Activo' },
-      { nombre: 'Bon Vivant', com_id: 'C3686', suc_id: '', estado: 'Activo' },
-      { nombre: 'Chelsea', com_id: 'C3587', suc_id: '', estado: 'Activo' },
-      { nombre: 'Circus', com_id: 'C3322', suc_id: 'SUC3985', estado: 'Activo' },
-      { nombre: 'Contratacione Soporte Global CSG', com_id: 'C3346', suc_id: '', estado: 'Activo' },
-      { nombre: 'Contrataciones Turisticas CA', com_id: 'C3486', suc_id: '', estado: 'Activo' },
-      { nombre: 'Coporacion Vuela', com_id: 'C3331', suc_id: '', estado: 'Activo' },
-      { nombre: 'Dolce Vita', com_id: 'C1186', suc_id: '', estado: 'Activo' },
-      { nombre: 'Fly To Travel', com_id: 'C4026', suc_id: '', estado: 'Activo' },
-      { nombre: 'Full Travel NB', com_id: 'C3212', suc_id: '', estado: 'Activo' },
-      { nombre: 'Globex Travel', com_id: 'C1347', suc_id: '', estado: 'Activo' },
-      { nombre: 'Goo Travel', com_id: 'C2086', suc_id: '', estado: 'Activo' },
-      { nombre: 'Goube', com_id: 'C3330', suc_id: '', estado: 'Activo' },
-      { nombre: 'Guepa Tours', com_id: 'C3886', suc_id: '', estado: 'Activo' },
-      { nombre: 'Guext Margarita', com_id: 'C3666', suc_id: '', estado: 'Activo' },
-      { nombre: 'Halcon', com_id: 'C3367', suc_id: '', estado: 'Activo' },
-      { nombre: 'Hermes', com_id: 'C3328', suc_id: '', estado: 'Activo' },
-      { nombre: 'Horizonte', com_id: 'C1509', suc_id: '', estado: 'Activo' },
-      { nombre: 'Hotelera Agua Marina', com_id: 'C3967', suc_id: '', estado: 'Activo' },
-      { nombre: 'Humboldt', com_id: 'C3366', suc_id: '', estado: 'Activo' },
-      { nombre: 'JM Travel', com_id: 'C3506', suc_id: '', estado: 'Activo' },
-      { nombre: 'Konecta Tours', com_id: 'C3986', suc_id: '', estado: 'Activo' },
-      { nombre: 'Losram', com_id: 'C3333', suc_id: '', estado: 'Activo' },
-      { nombre: 'LTN', com_id: 'C3386', suc_id: '', estado: 'Activo' },
-      { nombre: 'Magnus Travel', com_id: 'C566', suc_id: '', estado: 'Activo' },
-      { nombre: 'Mangle', com_id: 'C4067', suc_id: 'SUC4890', estado: 'Activo' },
-      { nombre: 'MCA', com_id: 'C4046', suc_id: '', estado: 'Activo' },
-      { nombre: 'Mega Travel', com_id: 'C2887', suc_id: '', estado: 'Activo' },
-      { nombre: 'Morrone', com_id: 'C3106', suc_id: '', estado: 'Activo' },
-      { nombre: 'Natoura', com_id: 'C3088', suc_id: '', estado: 'Activo' },
-      { nombre: 'Nautilia', com_id: 'C3726', suc_id: '', estado: 'Activo' },
-      { nombre: 'NBG', com_id: 'C3066', suc_id: '', estado: 'Activo' },
-      { nombre: 'Ola Ola Travel', com_id: 'C2188', suc_id: '', estado: 'Activo' },
-      { nombre: 'Paradise Travel', com_id: 'C4027', suc_id: '', estado: 'Activo' },
-      { nombre: 'Pegaso Travel', com_id: 'C3626', suc_id: '', estado: 'Activo' },
-      { nombre: 'Planitours', com_id: 'C3126', suc_id: '', estado: 'Activo' },
-      { nombre: 'Rutravel', com_id: 'C3906', suc_id: '', estado: 'Activo' },
-      { nombre: 'Sayra', com_id: 'C2266', suc_id: 'SUC2869', estado: 'Activo' },
-      { nombre: 'Scanu', com_id: 'C3166', suc_id: 'SUC3829', estado: 'Activo' },
-      { nombre: 'Septimo Paralelo', com_id: 'C3806', suc_id: '', estado: 'Activo' },
-      { nombre: 'SkyGlobe', com_id: 'C3406', suc_id: '', estado: 'Activo' },
-      { nombre: 'Soarin', com_id: 'C2147', suc_id: '', estado: 'Activo' },
-      { nombre: 'Solesta', com_id: 'C2386', suc_id: '', estado: 'Activo' },
-      { nombre: 'Space Tours', com_id: 'C2206', suc_id: '', estado: 'Activo' },
-      { nombre: 'Puncana', com_id: 'C3588', suc_id: 'SUC4331', estado: 'Activo' },
-      { nombre: 'Tornus', com_id: 'C1866', suc_id: '', estado: 'Activo' },
-      { nombre: 'Transamerica Viajes Corp', com_id: 'C4106', suc_id: 'SUC4969', estado: 'Activo' },
-      { nombre: 'Transpacific', com_id: 'C2107', suc_id: 'SUC2709', estado: 'Activo' },
-      { nombre: 'Trotamundo', com_id: 'C626', suc_id: '', estado: 'Activo' },
-      { nombre: 'Turismo Agua Grande TAG', com_id: 'C1611', suc_id: '', estado: 'Activo' },
-      { nombre: 'Via del sol', com_id: 'C3146', suc_id: '', estado: 'Activo' },
-      { nombre: 'Viajes 360 Ccs', com_id: 'C3248', suc_id: '', estado: 'Activo' },
-      { nombre: 'Viajes Dagar', com_id: 'C4086', suc_id: 'SUC4929', estado: 'Activo' },
-      { nombre: 'Viajes Margarita', com_id: 'C1386', suc_id: '', estado: 'Activo' },
-      { nombre: 'Viajes y Turismo Humboldt VTH', com_id: 'C3546', suc_id: '', estado: 'Activo' },
-      { nombre: 'Vida Playa el Agua', com_id: 'C3667', suc_id: '', estado: 'Activo' },
-      { nombre: 'Viramundo', com_id: 'C3231', suc_id: '', estado: 'Activo' }
+      UMBRELLA_COMPANY_INFO
     ];
 
-    const ADDITIONAL_AGENCY_CARDS = [
-      {
-        id: 'inc-201',
-        archivo_json: 'cliente_mariana_quintero_inc-201.json',
-        title: 'Revisión de saldo en emisión de boletos',
-        client: 'Mariana Quintero · +58 414-2209911',
-        agencia_viajes: 'Akua Tours',
-        waPhone: '+584142209911',
-        category: 'Facturación',
-        priority: 'Alta',
-        status: 'Pendiente',
-        assignee: 'Gregorio (Soporte N1)',
-        summary: 'La agencia Akua Tours solicita validar el saldo disponible antes de emitir una reserva grupal.',
-        rawMessage: 'Hola, somos de Akua Tours y necesitamos validar nuestro saldo en la cuenta para emitir boletos hoy.',
-        source: 'IA Local',
-        createdAt: new Date(Date.now() - 1000 * 60 * 50).toISOString(),
-        messages: [
-          {
-            id: 'm-201-1',
-            senderType: 'client',
-            senderName: 'Mariana Quintero',
-            agencia_viajes: 'Akua Tours',
-            text: 'Hola, somos de Akua Tours y necesitamos validar nuestro saldo en la cuenta para emitir boletos hoy.',
-            channel: 'WhatsApp Entrante',
-            timestamp: new Date(Date.now() - 1000 * 60 * 50).toISOString()
-          }
-        ]
-      },
-      {
-        id: 'inc-202',
-        archivo_json: 'cliente_carlos_brito_inc-202.json',
-        title: 'Demora en confirmación de voucher #VCH-9012',
-        client: 'Carlos Brito · +58 426-5118822',
-        agencia_viajes: 'Viajes Dagar',
-        waPhone: '+584265118822',
-        category: 'Envío/Entrega',
-        priority: 'Media',
-        status: 'En Proceso',
-        assignee: 'Jhonny (Soporte N2)',
-        summary: 'Viajes Dagar consulta el estatus de confirmación del voucher #VCH-9012 para su pasajero.',
-        rawMessage: 'Buenas tardes, desde Viajes Dagar consultamos por el voucher #VCH-9012 que sigue pendiente de confirmación.',
-        source: 'IA Local',
-        createdAt: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
-        messages: [
-          {
-            id: 'm-202-1',
-            senderType: 'client',
-            senderName: 'Carlos Brito',
-            agencia_viajes: 'Viajes Dagar',
-            text: 'Buenas tardes, desde Viajes Dagar consultamos por el voucher #VCH-9012 que sigue pendiente de confirmación.',
-            channel: 'WhatsApp Entrante',
-            timestamp: new Date(Date.now() - 1000 * 60 * 120).toISOString()
-          }
-        ]
-      },
-      {
-        id: 'inc-203',
-        archivo_json: 'cliente_paola_navarro_inc-203.json',
-        title: 'Bloqueo de usuario operador en sucursal',
-        client: 'Paola Navarro · +58 412-9043310',
-        agencia_viajes: 'Transamerica Viajes Corp',
-        waPhone: '+584129043310',
-        category: 'Cuenta/Acceso',
-        priority: 'Alta',
-        status: 'Pendiente',
-        assignee: 'Luis (Soporte N3)',
-        summary: 'Operador de Transamerica Viajes Corp reporta bloqueo de acceso al intentar ingresar al sistema.',
-        rawMessage: 'Hola, en Transamerica Viajes Corp un operador tiene la cuenta bloqueada y necesita ingresar urgente.',
-        source: 'IA Local',
-        createdAt: new Date(Date.now() - 1000 * 60 * 165).toISOString(),
-        messages: [
-          {
-            id: 'm-203-1',
-            senderType: 'client',
-            senderName: 'Paola Navarro',
-            agencia_viajes: 'Transamerica Viajes Corp',
-            text: 'Hola, en Transamerica Viajes Corp un operador tiene la cuenta bloqueada y necesita ingresar urgente.',
-            channel: 'WhatsApp Entrante',
-            timestamp: new Date(Date.now() - 1000 * 60 * 165).toISOString()
-          }
-        ]
-      },
-      {
-        id: 'inc-204',
-        archivo_json: 'cliente_fernando_ruiz_inc-204.json',
-        title: 'Consulta de cotización y tarifas de temporada',
-        client: 'Fernando Ruiz · +58 424-6612098',
-        agencia_viajes: 'Viajes Margarita',
-        waPhone: '+584246612098',
-        category: 'General',
-        priority: 'Baja',
-        status: 'Resuelto',
-        assignee: 'Joel Mujica (Soporte)',
-        summary: 'Viajes Margarita solicitó información de tarifas vigentes y recibió la confirmación completa.',
-        rawMessage: 'Hola, somos de Viajes Margarita y quisiéramos consultar las tarifas disponibles para esta semana.',
-        source: 'IA Local',
-        createdAt: new Date(nowFallback = Date.now() - 1000 * 60 * 300).toISOString(),
-        messages: [
-          {
-            id: 'm-204-1',
-            senderType: 'client',
-            senderName: 'Fernando Ruiz',
-            agencia_viajes: 'Viajes Margarita',
-            text: 'Hola, somos de Viajes Margarita y quisiéramos consultar las tarifas disponibles para esta semana.',
-            channel: 'WhatsApp Entrante',
-            timestamp: new Date(nowFallback).toISOString()
-          },
-          {
-            id: 'm-204-2',
-            senderType: 'agent',
-            senderName: 'Joel Mujica (Soporte)',
-            agencia_viajes: 'Viajes Margarita',
-            text: 'Hola Fernando, ya enviamos el detalle de tarifas para Viajes Margarita. Quedamos atentos.',
-            channel: 'WhatsApp Saliente (Simulado)',
-            timestamp: new Date(nowFallback + 1000 * 60 * 10).toISOString()
-          }
-        ]
+    const ADDITIONAL_AGENCY_CARDS = [];
+
+    function isLegacyTravelCardDemo(card) {
+      if (!card) return false;
+      const isSeedId = ['inc-201', 'inc-202', 'inc-203', 'inc-204'].includes(card.id);
+      if (!isSeedId) return false;
+      const msgsLen = Array.isArray(card.messages) ? card.messages.length : 0;
+      const txt = `${card.rawMessage || ''} ${card.summary || ''} ${card.agencia_viajes || ''}`;
+      return msgsLen <= 2 && /akua tours|viajes dagar|transamerica viajes|viajes margarita|emisión de boletos|voucher #vch-9012/i.test(txt);
+    }
+
+    function normalizeUmbrellaCompanyRecord(card) {
+      if (!card || typeof card !== 'object') return card;
+      const next = {
+        ...card,
+        agencia_viajes: UMBRELLA_COMPANY_INFO.nombre
+      };
+      if (Array.isArray(next.messages)) {
+        next.messages = next.messages.map((m) => (m && typeof m === 'object')
+          ? { ...m, agencia_viajes: UMBRELLA_COMPANY_INFO.nombre }
+          : m
+        );
       }
-    ];
+      return next;
+    }
 
     function resolveAgencyForCard(card) {
-      if (!card) {
-        return { nombre: 'Acrux', com_id: 'C2828', suc_id: 'SUC3451', estado: 'Activo' };
-      }
-      if (card.agencia_viajes) {
-        const direct = TRAVEL_AGENCIES_LIST.find(
-          (a) => a.nombre.toLowerCase() === String(card.agencia_viajes).toLowerCase()
-        );
-        if (direct) return direct;
-        return { nombre: String(card.agencia_viajes), com_id: '', suc_id: '', estado: 'Activo' };
-      }
-      const haystack = `${card.client || ''} ${card.title || ''} ${card.summary || ''} ${card.rawMessage || ''}`.toLowerCase();
-      const matched = TRAVEL_AGENCIES_LIST.find((a) => haystack.includes(a.nombre.toLowerCase()));
-      if (matched) return matched;
-      const indexSeed = Math.abs(String(card.id || '0').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0));
-      return TRAVEL_AGENCIES_LIST[indexSeed % TRAVEL_AGENCIES_LIST.length];
+      return { ...UMBRELLA_COMPANY_INFO };
     }
 
     const _origBuildClientJsonDocument = buildClientJsonDocument;
@@ -14484,7 +14381,21 @@
         if (raw) {
           const parsed = safeJsonParse(raw);
           if (Array.isArray(parsed)) {
-            DAILY_RESOLUTION_STATE.history = parsed.slice(0, SECURITY_LIMITS.MAX_CARDS_IMPORT);
+            let migratedHist = false;
+            DAILY_RESOLUTION_STATE.history = parsed
+              .slice(0, SECURITY_LIMITS.MAX_CARDS_IMPORT)
+              .filter(h => {
+                if (typeof isLegacyTravelCardDemo === 'function' && isLegacyTravelCardDemo(h)) {
+                  migratedHist = true;
+                  return false;
+                }
+                return true;
+              })
+              .map(h => {
+                if (h && h.agencia_viajes !== 'Umbrella Technology LLC') migratedHist = true;
+                return (typeof normalizeUmbrellaCompanyRecord === 'function') ? normalizeUmbrellaCompanyRecord(h) : { ...h, agencia_viajes: 'Umbrella Technology LLC' };
+              });
+            if (migratedHist) saveIncidentHistoryToStorage();
           }
         }
       } catch (e) {}
@@ -14525,7 +14436,7 @@
       const todayKey = getLocalDayKey();
       const agencyInfo = typeof resolveAgencyForCard === 'function'
         ? resolveAgencyForCard(card)
-        : { nombre: 'Acrux', com_id: 'C2828', suc_id: 'SUC3451', estado: 'Activo' };
+        : { ...UMBRELLA_COMPANY_INFO };
 
       const entry = {
         ...card,
@@ -14843,7 +14754,7 @@
           todayList.innerHTML = `<div class="col-span-full rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">No hay incidencias resueltas hoy todavía.</div>`;
         } else {
           todayList.innerHTML = todayCards.map((c) => {
-            const ag = typeof resolveAgencyForCard === 'function' ? resolveAgencyForCard(c) : { nombre: c.agencia_viajes || 'Acrux' };
+            const ag = typeof resolveAgencyForCard === 'function' ? resolveAgencyForCard(c) : { ...UMBRELLA_COMPANY_INFO };
             return `
               <div class="rounded-xl bg-[#0d1110] border border-emerald-700/50 p-3.5 space-y-2.5 flex flex-col justify-between">
                 <div class="space-y-1.5">
@@ -14883,7 +14794,7 @@
           histList.innerHTML = `<div class="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">No hay registros en Historial de incidencias.</div>`;
         } else {
           histList.innerHTML = filteredHistory.map((h) => {
-            const ag = typeof resolveAgencyForCard === 'function' ? resolveAgencyForCard(h) : { nombre: h.agencia_viajes || 'Acrux' };
+            const ag = typeof resolveAgencyForCard === 'function' ? resolveAgencyForCard(h) : { ...UMBRELLA_COMPANY_INFO };
             return `
               <div class="rounded-xl bg-obsidian-850/80 border border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="min-w-0 space-y-1">
@@ -15212,14 +15123,14 @@
         try {
           const agencyName = typeof resolveAgencyForCard === 'function'
             ? resolveAgencyForCard(card).nombre
-            : (card.agencia_viajes || 'la agencia');
+            : (card.agencia_viajes || 'Umbrella Technology LLC');
           const clientName = (card.client || 'Cliente').split('·')[0].trim();
           const recentHistory = (card.messages || [])
             .slice(-6)
             .map((m) => `${m.senderType === 'client' ? clientName : 'Soporte'}: ${m.text}`)
             .join('\n');
           const gRes = await window.pfCallGeminiRaw({
-            systemInstruction: 'Eres una persona normal (un cliente o ejecutivo de agencia de viajes) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.',
+            systemInstruction: 'Eres una persona normal (un cliente o contacto de Umbrella Technology LLC) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.',
             prompt: `Tu nombre es ${clientName}, perteneces a ${agencyName}. Incidencia: "${card.title}".\nHistorial reciente:\n${recentHistory}\nSoporte acaba de responderte: "${sanitizePlainText(agentReplyText, 1000)}"\nEscribe tu respuesta natural como persona:`,
             temperature: 0.75,
             maxOutputTokens: 120
@@ -15238,7 +15149,7 @@
       try {
         const agencyName = typeof resolveAgencyForCard === 'function'
           ? resolveAgencyForCard(card).nombre
-          : (card.agencia_viajes || 'la agencia');
+          : (card.agencia_viajes || 'Umbrella Technology LLC');
         const clientName = (card.client || 'Cliente').split('·')[0].trim();
         const recentHistory = (card.messages || [])
           .slice(-6)
@@ -15253,7 +15164,7 @@
           body: JSON.stringify({
             systemInstruction: {
               parts: [{
-                text: 'Eres una persona normal (un cliente o ejecutivo de agencia de viajes) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.'
+                text: 'Eres una persona normal (un cliente o contacto de Umbrella Technology LLC) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.'
               }]
             },
             contents: [{
@@ -15287,7 +15198,7 @@
       const clientName = (card.client || 'Cliente').split('·')[0].trim() || 'Cliente';
       const agencyData = typeof resolveAgencyForCard === 'function'
         ? resolveAgencyForCard(card)
-        : { nombre: card.agencia_viajes || 'Acrux' };
+        : { ...UMBRELLA_COMPANY_INFO };
 
       if (!Array.isArray(card.messages)) card.messages = [];
       card.messages.push({
@@ -18652,7 +18563,7 @@
             const newId = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
             const agencyData = typeof resolveAgencyForCard === 'function'
               ? resolveAgencyForCard({ client: clientLabel, title: rawTopic })
-              : { nombre: 'Acrux', com_id: 'C2828', suc_id: 'SUC3451', estado: 'Activo' };
+              : { ...UMBRELLA_COMPANY_INFO };
 
             const newCard = {
               id: newId,
