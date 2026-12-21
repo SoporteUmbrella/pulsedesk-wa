@@ -478,9 +478,37 @@
             background: transparent !important;
             border: 0 !important;
         }
+        /* ===== SEGURIDAD EMPRESARIAL / PANTALLA DE ACCESO (v18) ===== */
+        body.pf-locked > aside,
+        body.pf-locked > div.flex-1 {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            user-select: none !important;
+        }
+        #auth-overlay {
+            background: radial-gradient(circle at 50% 18%, rgba(6, 95, 70, 0.28), transparent 52%), #020504 !important;
+        }
+        #auth-overlay input {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        #auth-overlay input:focus {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+        }
+        #modal-change-own-password input,
+        #modal-admin-reset-pw input,
+        #modal-user input,
+        #modal-user select {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
+<body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
 
     <!-- Contenedor de Notificaciones Toast (Sistema) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
@@ -489,136 +517,114 @@
     <div id="pf-wa-notif-stack" aria-live="polite" aria-label="Notificaciones de mensajes de clientes"></div>
 
     <!-- ===================================================================== -->
-    <!-- PANTALLA DE LOGIN Y RECUPERACIÓN DE CONTRASEÑA (3 PASOS)              -->
+    <!-- PANTALLA DE ACCESO EMPRESARIAL (LISTA BLANCA + SCRYPT /api/auth)      -->
     <!-- ===================================================================== -->
-    <div id="auth-overlay" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 relative overflow-hidden">
-            <div class="flex items-center gap-3 mb-6">
-                <div class="w-11 h-11 rounded-2xl gemini-gradient text-white flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-layer-group text-lg"></i>
+    <div id="auth-overlay" class="fixed inset-0 z-[90] flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden my-auto">
+            <!-- Cabecera con Logo Oficial PulseFlow (P + onda) -->
+            <div class="flex items-center gap-3.5 mb-5">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-lg ring-1 ring-emerald-400/40 shrink-0 bg-[#047857]">
+                    <img src="data:image/png;base64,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" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="44" height="44">
                 </div>
-                <div>
-                    <h2 class="font-extrabold text-slate-900 text-lg leading-tight">PulseFlow <span class="text-emerald-400">Enterprise</span></h2>
-                    <p class="text-xs text-slate-500">Acceso Seguro Multiempresa • RBAC</p>
+                <div class="min-w-0">
+                    <h2 class="font-extrabold text-white text-lg leading-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h2>
+                    <p class="text-[11px] text-slate-400 truncate">Acceso Restringido · Lista Blanca &amp; RBAC</p>
                 </div>
             </div>
 
-            <!-- Pestañas Login / Registro -->
-            <div id="auth-mode-tabs" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 mb-4 text-xs">
-                <button type="button" id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg font-bold bg-brand-600 text-white transition">Iniciar Sesión</button>
-                <button type="button" id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg font-semibold text-slate-500 hover:text-white transition">Crear Cuenta</button>
+            <!-- Estado del servidor de autenticación -->
+            <div id="auth-server-banner" class="hidden mb-4 p-3 rounded-xl border text-[11px] leading-relaxed"></div>
+
+            <!-- Error / Bloqueo inline -->
+            <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-950/60 border border-rose-500/45 text-rose-200 text-xs leading-snug flex items-start gap-2">
+                <i class="fa-solid fa-shield-halved text-rose-400 mt-0.5 shrink-0"></i>
+                <span id="auth-error-text"></span>
             </div>
 
-            <!-- Formulario Login -->
+            <!-- Vista 1: Login estricto (SIN registro público, SIN acceso rápido demo) -->
             <div id="auth-login-view" class="space-y-4">
-                <form onsubmit="handleLogin(event)" class="space-y-3.5 text-xs">
+                <form id="auth-login-form" onsubmit="handleLogin(event)" autocomplete="on" class="space-y-3.5 text-xs">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Correo Corporativo</label>
-                        <input id="login-email" type="email" required value="admin@margaritasky.ve" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                        <label for="login-email" class="block font-bold text-slate-300 mb-1">Correo Corporativo Autorizado</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+                            <input id="login-email" name="email" type="email" required autocomplete="username" placeholder="usuario@empresa.com" class="w-full border rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none">
+                        </div>
                     </div>
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="font-bold text-slate-700">Contraseña</label>
-                            <button type="button" onclick="openRecoveryFlow()" class="text-brand-600 hover:underline font-semibold">¿Olvidaste tu contraseña?</button>
+                            <label for="login-password" class="font-bold text-slate-300">Contraseña</label>
+                            <button type="button" onclick="openRecoveryFlow()" class="text-emerald-400 hover:underline font-semibold">¿Olvidaste tu contraseña?</button>
                         </div>
-                        <input id="login-password" type="password" required value="Enterprise2026!" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                        <div class="relative">
+                            <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+                            <input id="login-password" name="password" type="password" required autocomplete="current-password" onkeyup="pfCheckCapsLock(event)" onkeydown="pfCheckCapsLock(event)" placeholder="••••••••••" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
+                            <button type="button" onclick="pfTogglePasswordVis('login-password', this)" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-white flex items-center justify-center transition">
+                                <i class="fa-regular fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                        <p id="auth-capslock-warn" class="hidden mt-1 text-[10.5px] text-amber-300 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bloq Mayús está activado</p>
                     </div>
-                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm shadow-md transition">
-                        Iniciar Sesión
+                    <button type="submit" id="auth-login-submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold rounded-xl text-sm shadow-md transition inline-flex items-center justify-center gap-2">
+                        <i id="auth-login-spinner" class="hidden fa-solid fa-spinner fa-spin"></i>
+                        <span id="auth-login-label">Iniciar Sesión</span>
                     </button>
                 </form>
-                <div class="pt-3 border-t border-slate-100">
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase mb-2">Acceso rápido (Usuarios de prueba)</p>
-                    <div id="quick-login-users" class="grid grid-cols-2 gap-2"></div>
+
+                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[10.5px] text-slate-400">
+                    <span id="auth-server-badge" class="inline-flex items-center gap-1.5 min-w-0 truncate">
+                        <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                        <span>Verificando servidor...</span>
+                    </span>
+                    <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>TLS · scrypt</span>
                 </div>
             </div>
 
-            <!-- Formulario Registro -->
-            <div id="auth-register-view" class="hidden space-y-4">
-                <form onsubmit="handleRegister(event)" class="space-y-3 text-xs">
+            <!-- Vista 2: Cambio obligatorio de contraseña (primer ingreso / reset admin) -->
+            <div id="auth-change-pass-view" class="hidden space-y-4 text-xs">
+                <div class="p-3 rounded-xl bg-amber-950/45 border border-amber-500/40 text-amber-200 leading-snug">
+                    <strong class="block mb-0.5"><i class="fa-solid fa-key mr-1"></i>Actualización obligatoria de contraseña</strong>
+                    Por seguridad, debes reemplazar tu contraseña temporal antes de acceder al panel.
+                </div>
+                <form onsubmit="handleForcedPasswordChange(event)" class="space-y-3">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Nombre Completo</label>
-                        <input id="reg-name" type="text" required placeholder="Ej. Ana Rodríguez" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Correo Corporativo</label>
-                        <input id="reg-email" type="email" required placeholder="ana@empresa.com" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Área</label>
-                            <select id="reg-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="Ventas">Ventas</option>
-                                <option value="Soporte">Soporte</option>
-                                <option value="Operaciones">Operaciones</option>
-                                <option value="Facturación">Facturación</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Rol</label>
-                            <select id="reg-role" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="Agente Soporte">Agente Soporte</option>
-                                <option value="Agente Ventas">Agente Ventas</option>
-                                <option value="Supervisor">Supervisor</option>
-                                <option value="Admin Empresa">Admin Empresa</option>
-                            </select>
-                        </div>
+                        <label for="fcp-current" class="block font-bold text-slate-300 mb-1">Contraseña temporal actual</label>
+                        <input id="fcp-current" type="password" required autocomplete="current-password" class="w-full border rounded-xl px-3.5 py-2 text-sm focus:outline-none">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Contraseña</label>
-                        <input id="reg-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                        <label for="fcp-new" class="block font-bold text-slate-300 mb-1">Nueva contraseña segura</label>
+                        <input id="fcp-new" type="password" required minlength="10" autocomplete="new-password" oninput="pfRenderPwChecklist(this.value, 'fcp-checklist')" class="w-full border rounded-xl px-3.5 py-2 text-sm focus:outline-none">
+                        <div id="fcp-checklist" class="mt-1.5 text-[10px] text-slate-400 space-y-0.5"></div>
                     </div>
-                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm shadow-md transition">
-                        Registrarme e Ingresar
+                    <div>
+                        <label for="fcp-confirm" class="block font-bold text-slate-300 mb-1">Confirmar nueva contraseña</label>
+                        <input id="fcp-confirm" type="password" required minlength="10" autocomplete="new-password" class="w-full border rounded-xl px-3.5 py-2 text-sm focus:outline-none">
+                    </div>
+                    <button type="submit" id="fcp-submit-btn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition">
+                        Guardar contraseña e ingresar
+                    </button>
+                    <button type="button" onclick="pfLogout()" class="w-full text-center text-[11px] font-semibold text-slate-400 hover:text-white pt-1">
+                        Cancelar y cerrar sesión
                     </button>
                 </form>
             </div>
 
-            <!-- Flujo Recuperación de Contraseña en 3 Pasos -->
-            <div id="auth-recovery-view" class="hidden space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h3 class="font-bold text-slate-900 text-sm">Recuperar Contraseña</h3>
-                    <span id="recovery-step-badge" class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Paso 1 de 3</span>
+            <!-- Vista 3: Recuperación segura (sin OTP falso en pantalla) -->
+            <div id="auth-recovery-view" class="hidden space-y-4 text-xs">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 class="font-bold text-white text-sm">Recuperación de Acceso</h3>
+                    <span class="text-[10px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 px-2 py-0.5 rounded-full">Verificación Admin</span>
                 </div>
-
-                <!-- Paso 1: Ingresar Correo -->
-                <form id="rec-step-1" onsubmit="recoveryStep1(event)" class="space-y-3 text-xs">
-                    <p class="text-slate-500">Ingresa tu correo corporativo para enviarte un código OTP de verificación.</p>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Correo electrónico</label>
-                        <input id="rec-email" type="email" required value="admin@margaritasky.ve" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
-                    </div>
-                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm">Enviar Código OTP</button>
-                </form>
-
-                <!-- Paso 2: Validar OTP -->
-                <form id="rec-step-2" onsubmit="recoveryStep2(event)" class="hidden space-y-3 text-xs">
-                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-center justify-between">
-                        <span><i class="fa-solid fa-key mr-1.5"></i>Código OTP simulado:</span>
-                        <strong id="rec-otp-display" class="font-mono text-sm tracking-widest">000000</strong>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Ingresa el código de 6 dígitos</label>
-                        <input id="rec-otp-input" type="text" required maxlength="6" placeholder="Ej. 482910" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-widest text-center">
-                    </div>
-                    <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm">Verificar Código</button>
-                </form>
-
-                <!-- Paso 3: Nueva Contraseña -->
-                <form id="rec-step-3" onsubmit="recoveryStep3(event)" class="hidden space-y-3 text-xs">
-                    <p class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Identidad verificada. Establece tu nueva contraseña.</p>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Nueva Contraseña</label>
-                        <input id="rec-new-pass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Confirmar Contraseña</label>
-                        <input id="rec-confirm-pass" type="password" required minlength="6" placeholder="Repite la contraseña" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
-                    </div>
-                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm">Guardar y Volver al Login</button>
-                </form>
-
-                <button type="button" onclick="backToLogin()" class="w-full text-center text-xs font-semibold text-slate-500 hover:text-slate-800 pt-1">
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-300 space-y-2 leading-relaxed">
+                    <p>Por protocolo de seguridad, <strong class="text-white">esta aplicación no muestra códigos OTP en pantalla</strong> ni permite auto-registro público.</p>
+                    <p>Para restablecer tu acceso o solicitar alta en la lista blanca:</p>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                        <li>Contacta al <strong class="text-emerald-300">SuperAdmin</strong> o <strong class="text-emerald-300">Admin Empresa</strong> de tu oficina.</li>
+                        <li>El administrador emitirá una contraseña temporal desde <strong>Usuarios &amp; Revocación</strong>.</li>
+                        <li>Al ingresar con esa clave temporal, el sistema te pedirá crear una contraseña personal nueva y revocará sesiones antiguas.</li>
+                    </ol>
+                </div>
+                <button type="button" onclick="backToLogin()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs transition">
                     <i class="fa-solid fa-arrow-left mr-1"></i> Volver a Iniciar Sesión
                 </button>
             </div>
@@ -631,12 +637,12 @@
     <aside class="hidden lg:flex flex-col w-20 xl:w-60 2xl:w-64 bg-slate-900 text-slate-300 shrink-0 z-30 border-r border-slate-800">
         <!-- Marca -->
         <div class="h-16 px-4 flex items-center gap-3 border-b border-slate-800">
-            <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-lg shrink-0">
-                <i class="fa-solid fa-layer-group text-sm"></i>
+            <div class="w-9 h-9 rounded-xl overflow-hidden shadow-lg ring-1 ring-emerald-400/35 shrink-0 bg-[#047857]">
+                <img src="data:image/png;base64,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" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="36" height="36">
             </div>
-            <div class="hidden xl:block min-w-0">
+            <div class="hidden xl:block min-w-0 flex-1">
                 <h1 class="font-extrabold text-white text-sm tracking-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h1>
-                <p class="text-[10px] text-slate-400 font-medium">Enterprise CRM • Incidencias &amp; IA</p>
+                <p class="text-[10px] text-slate-400 font-medium truncate" title="Enterprise CRM • Incidencias &amp; IA">CRM • Incidencias &amp; IA</p>
             </div>
         </div>
 
@@ -712,7 +718,10 @@
                     <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Carlos Mendoza</p>
                     <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">SuperAdmin</p>
                 </div>
-                <button onclick="openAuthOverlay()" title="Cerrar Sesión / Cambiar Usuario" class="hidden xl:flex p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-700 transition">
+                <button type="button" onclick="openChangeOwnPasswordModal()" title="Cambiar mi contraseña" class="hidden xl:flex p-1.5 text-slate-400 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-key text-xs"></i>
+                </button>
+                <button type="button" onclick="pfLogout()" title="Cerrar Sesión segura" class="hidden xl:flex p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-700 transition">
                     <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
@@ -733,7 +742,8 @@
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
-            <button onclick="toggleMobileNav(); openAuthOverlay();" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
+            <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
+            <button onclick="toggleMobileNav(); pfLogout();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
         </div>
     </div>
 
@@ -760,10 +770,11 @@
 
             <!-- Controles de Usuario / Sesión -->
             <div class="flex items-center gap-2 shrink-0">
-                <div class="hidden md:flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-                    <span class="text-[11px] text-slate-400 font-semibold">Usuario:</span>
-                    <select id="header-user-switcher" onchange="quickSwitchUser(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"></select>
-                </div>
+                <button type="button" id="header-user-badge" onclick="openChangeOwnPasswordModal()" title="Cuenta autenticada — pulsa para cambiar tu contraseña" class="hidden md:flex items-center gap-2 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2.5 py-1.5 transition shrink-0">
+                    <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
+                    <span id="header-user-name" class="text-xs font-bold text-white max-w-[140px] truncate">—</span>
+                    <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
+                </button>
                 <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
                     <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Activar alertas PC</span>
@@ -816,7 +827,7 @@
                     <span>Incidencias:</span>
                     <span id="of-pd-kpi">0</span>
                 </button>
-                <button onclick="openAuthOverlay()" class="px-3 py-1.5 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+                <button type="button" onclick="pfLogout()" class="px-3 py-1.5 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Cerrar Sesión</span>
                 </button>
             </div>
@@ -1902,12 +1913,17 @@
             <div class="max-w-7xl mx-auto space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios, Roles (RBAC) y Revocación</h2>
-                        <p class="text-xs text-slate-500">Control de acceso, sesiones activas y API Keys para <span id="users-tenant-name" class="font-bold text-brand-600">--</span></p>
+                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios Permitidos (Lista Blanca · RBAC)</h2>
+                        <p class="text-xs text-slate-500">Solo los correos aquí activos pueden iniciar sesión en <span id="users-tenant-name" class="font-bold text-brand-600">--</span> · Almacén: <strong id="users-auth-store" class="text-emerald-400">servidor</strong></p>
                     </div>
-                    <button onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="renderUsersPanel()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i><span>Actualizar</span>
+                        </button>
+                        <button type="button" onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus"></i> Autorizar Usuario
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Tabla de Usuarios -->
@@ -2991,27 +3007,38 @@
         </div>
     </div>
 
-    <!-- Modal Usuario (RBAC) -->
-    <div id="modal-user" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between"><h3 id="modal-user-title" class="font-bold text-slate-900">Nuevo Usuario</h3><button onclick="closeModal('modal-user')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <!-- Modal Usuario Autorizado (Lista Blanca RBAC) -->
+    <div id="modal-user" onclick="if(event.target===this) closeModal('modal-user')" class="hidden fixed inset-0 bg-black/80 z-[82] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 id="modal-user-title" class="font-bold text-white text-sm">Autorizar Nuevo Usuario</h3>
+                <button type="button" onclick="closeModal('modal-user')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
             <form onsubmit="saveUserForm(event)" class="space-y-3 text-xs">
-                <input type="hidden" id="usr-edit-id">
-                <div><label class="block font-semibold mb-1">Nombre Completo</label><input id="usr-name" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
-                <div><label class="block font-semibold mb-1">Correo Corporativo</label><input id="usr-email" type="email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
+                <input type="hidden" id="usr-edit-email">
+                <div>
+                    <label for="usr-name" class="block font-semibold text-slate-300 mb-1">Nombre Completo *</label>
+                    <input id="usr-name" type="text" required class="w-full border rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label for="usr-email" class="block font-semibold text-slate-300 mb-1">Correo Corporativo *</label>
+                    <input id="usr-email" type="email" required placeholder="agente@empresa.com" class="w-full border rounded-xl px-3 py-2 disabled:opacity-60">
+                </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block font-semibold mb-1">Rol (RBAC)</label>
-                        <select id="usr-role" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                            <option value="SuperAdmin">SuperAdmin</option>
-                            <option value="Admin Empresa">Admin Empresa</option>
-                            <option value="Supervisor">Supervisor</option>
-                            <option value="Agente Ventas">Agente Ventas</option>
+                    <div>
+                        <label for="usr-role" class="block font-semibold text-slate-300 mb-1">Rol (RBAC)</label>
+                        <select id="usr-role" class="w-full border rounded-xl px-3 py-2 font-semibold">
                             <option value="Agente Soporte">Agente Soporte</option>
+                            <option value="Agente Ventas">Agente Ventas</option>
+                            <option value="Supervisor">Supervisor</option>
                             <option value="Analista">Analista</option>
+                            <option value="Admin Empresa">Admin Empresa</option>
+                            <option value="SuperAdmin">SuperAdmin</option>
                         </select>
                     </div>
-                    <div><label class="block font-semibold mb-1">Área</label>
-                        <select id="usr-area" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <div>
+                        <label for="usr-area" class="block font-semibold text-slate-300 mb-1">Área</label>
+                        <select id="usr-area" class="w-full border rounded-xl px-3 py-2 font-semibold">
                             <option value="Ventas">Ventas</option>
                             <option value="Soporte">Soporte</option>
                             <option value="Operaciones">Operaciones</option>
@@ -3019,9 +3046,74 @@
                         </select>
                     </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-user')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-brand-600 text-white rounded-xl font-bold">Guardar Usuario</button>
+                <div id="usr-temp-pw-wrap" class="space-y-1.5">
+                    <label for="usr-temp-pw" class="block font-semibold text-slate-300">Contraseña temporal obligatoria *</label>
+                    <div class="flex gap-1.5">
+                        <input id="usr-temp-pw" type="text" placeholder="Pulsa Generar o escribe una clave fuerte" oninput="pfRenderPwChecklist(this.value, 'usr-pw-checklist')" class="flex-1 border rounded-xl px-3 py-2 font-mono text-[11px]">
+                        <button type="button" onclick="pfFillStrongPassword('usr-temp-pw', 'usr-pw-checklist')" class="px-2.5 py-2 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">Generar</button>
+                        <button type="button" onclick="copyText(document.getElementById('usr-temp-pw').value)" title="Copiar contraseña temporal" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <div id="usr-pw-checklist" class="text-[10px] text-slate-400">El usuario deberá cambiarla en su primer ingreso.</div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeModal('modal-user')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" id="usr-save-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Admin: Resetear Contraseña Temporal -->
+    <div id="modal-admin-reset-pw" onclick="if(event.target===this) closeModal('modal-admin-reset-pw')" class="hidden fixed inset-0 bg-black/80 z-[82] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-key text-amber-400 mr-1.5"></i>Resetear Contraseña</h3>
+                <button type="button" onclick="closeModal('modal-admin-reset-pw')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitAdminResetPassword(event)" class="space-y-3">
+                <input type="hidden" id="arp-email">
+                <p class="text-slate-300 leading-relaxed">Emitiendo contraseña temporal para <strong id="arp-email-label" class="text-emerald-300"></strong>. Todas sus sesiones activas serán revocadas de inmediato y deberá cambiar esta clave al entrar.</p>
+                <div class="flex gap-1.5">
+                    <input id="arp-temp-pw" type="text" required oninput="pfRenderPwChecklist(this.value, 'arp-pw-checklist')" class="flex-1 border rounded-xl px-3 py-2 font-mono text-[11px]">
+                    <button type="button" onclick="pfFillStrongPassword('arp-temp-pw', 'arp-pw-checklist')" class="px-2.5 py-2 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">Generar</button>
+                    <button type="button" onclick="copyText(document.getElementById('arp-temp-pw').value)" title="Copiar" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <div id="arp-pw-checklist" class="text-[10px] text-slate-400"></div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeModal('modal-admin-reset-pw')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold">Aplicar y Revocar Sesiones</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Usuario: Cambiar mi propia contraseña -->
+    <div id="modal-change-own-password" onclick="if(event.target===this) closeModal('modal-change-own-password')" class="hidden fixed inset-0 bg-black/80 z-[82] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-shield-halved text-emerald-400 mr-1.5"></i>Mi Cuenta · Cambiar Contraseña</h3>
+                <button type="button" onclick="closeModal('modal-change-own-password')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-300">
+                Sesión verificada: <strong id="cop-user-label" class="text-white">—</strong>
+            </div>
+            <form onsubmit="submitOwnPasswordChange(event)" class="space-y-3">
+                <div>
+                    <label for="cop-current" class="block font-semibold text-slate-300 mb-1">Contraseña actual</label>
+                    <input id="cop-current" type="password" required autocomplete="current-password" class="w-full border rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label for="cop-new" class="block font-semibold text-slate-300 mb-1">Nueva contraseña segura</label>
+                    <input id="cop-new" type="password" required minlength="10" autocomplete="new-password" oninput="pfRenderPwChecklist(this.value, 'cop-pw-checklist')" class="w-full border rounded-xl px-3 py-2 text-sm">
+                    <div id="cop-pw-checklist" class="mt-1.5 text-[10px] text-slate-400"></div>
+                </div>
+                <div>
+                    <label for="cop-confirm" class="block font-semibold text-slate-300 mb-1">Confirmar nueva contraseña</label>
+                    <input id="cop-confirm" type="password" required minlength="10" autocomplete="new-password" class="w-full border rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeModal('modal-change-own-password')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Actualizar Contraseña</button>
                 </div>
             </form>
         </div>
@@ -3217,7 +3309,7 @@
         // UTILIDADES & AUDITORÍA AUTOMÁTICA
         // =====================================================================
         const getTenant = () => appState.tenants[appState.currentTenantId];
-        const getCurrentUser = () => getTenant().users.find(u => u.id === appState.currentUserId) || getTenant().users[0];
+        const getCurrentUser = () => (typeof pfAuthState !== 'undefined' && pfAuthState.user) ? pfAuthState.user : (getTenant().users.find(u => u.id === appState.currentUserId) || { id: 'anon', name: 'No autenticado', email: '', role: 'Sin acceso', area: '' });
         const getChat = () => getTenant().chats.find(c => c.id === appState.selectedChatId) || getTenant().chats[0] || null;
         const getInitials = n => n.replace('@', '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
         const getTime = () => new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
@@ -3292,142 +3384,481 @@
         function toggleMobileNav() { document.getElementById('mobile-nav-overlay').classList.toggle('hidden'); }
 
         // =====================================================================
-        // LOGIN & RECUPERACIÓN DE CONTRASEÑA (3 PASOS)
+        // AUTENTICACIÓN EMPRESARIAL (LISTA BLANCA + SESIONES VERIFICADAS /api/auth)
         // =====================================================================
-        function openAuthOverlay() {
+        const PF_AUTH_IDLE_MS = 30 * 60 * 1000;   // Auto-bloqueo tras 30 min sin actividad
+        const PF_AUTH_CHECK_MS = 2 * 60 * 1000;   // Re-verificación de revocación cada 2 min
+        const pfAuthState = {
+            authenticated: false,
+            user: null,
+            serverUsers: [],
+            serverPersistence: 'unknown',
+            serverReady: false,
+            idleTimer: null,
+            heartbeatTimer: null,
+            lastActivityAt: Date.now(),
+            lockoutTimer: null
+        };
+
+        const PF_RBAC_MATRIX = {
+            inbox:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            pulsedesk:   ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            json:        ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            reports:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
+            audit:       ['SuperAdmin', 'Admin Empresa', 'Supervisor'],
+            'ai-training': ['SuperAdmin', 'Admin Empresa'],
+            users:       ['SuperAdmin', 'Admin Empresa']
+        };
+
+        function pfCanAccessView(view) {
+            const allowed = PF_RBAC_MATRIX[view];
+            if (!allowed) return true;
+            if (!pfAuthState.authenticated || !pfAuthState.user) return false;
+            return allowed.includes(pfAuthState.user.role);
+        }
+
+        function pfApplyRbacMenuVisibility() {
+            const map = {
+                'nav-ai-training': 'ai-training',
+                'nav-users': 'users',
+                'nav-audit': 'audit',
+                'nav-reports': 'reports'
+            };
+            Object.entries(map).forEach(([id, view]) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
+            });
+            // Ocultar también en menú móvil si coincide el onclick
+            document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
+                const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
+                if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
+            });
+        }
+
+        function pfGetAuthApiUrl(query = '') {
+            if (location.protocol === 'file:') return '';
+            return `/api/auth${query}`;
+        }
+
+        async function pfAuthFetch(method, payload = null, query = '') {
+            const url = pfGetAuthApiUrl(query);
+            if (!url) {
+                return { ok: false, status: 0, code: 'FILE_PROTOCOL', data: { error: 'Abriste el archivo localmente (file://). Para autenticación profesional abre la URL HTTPS de Vercel.' } };
+            }
+            const opts = {
+                method,
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'PulseFlow'
+                }
+            };
+            if (payload !== null) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            try {
+                const resp = await fetch(url, opts);
+                const raw = await resp.text();
+                let data = {};
+                try { data = JSON.parse(raw); } catch (_) { data = { error: raw.slice(0, 180) }; }
+                return { ok: resp.ok && data.ok !== false, status: resp.status, code: data.code || '', data };
+            } catch (err) {
+                return { ok: false, status: 0, code: 'NETWORK_ERROR', data: { error: (err && err.message) ? err.message : 'No se pudo conectar con /api/auth' } };
+            }
+        }
+
+        function pfShowAuthError(msg) {
+            const box = document.getElementById('auth-error-box');
+            const txt = document.getElementById('auth-error-text');
+            if (!box || !txt) return;
+            if (!msg) { box.classList.add('hidden'); return; }
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function pfSetAuthBanner(htmlMsg, tone = 'warn') {
+            const el = document.getElementById('auth-server-banner');
+            if (!el) return;
+            if (!htmlMsg) { el.classList.add('hidden'); return; }
+            el.className = tone === 'ok'
+                ? 'mb-4 p-3 rounded-xl border bg-emerald-950/40 border-emerald-500/35 text-emerald-200 text-[11px] leading-relaxed'
+                : 'mb-4 p-3 rounded-xl border bg-amber-950/45 border-amber-500/45 text-amber-200 text-[11px] leading-relaxed';
+            el.innerHTML = htmlMsg;
+        }
+
+        function pfSetServerBadge(text, colorClass) {
+            const el = document.getElementById('auth-server-badge');
+            if (!el) return;
+            el.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass} shrink-0"></span><span class="truncate">${escapeHtml(text)}</span>`;
+        }
+
+        function pfTogglePasswordVis(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            if (btn) btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash text-xs"></i>' : '<i class="fa-regular fa-eye text-xs"></i>';
+        }
+
+        function pfCheckCapsLock(ev) {
+            const warn = document.getElementById('auth-capslock-warn');
+            if (!warn || !ev || typeof ev.getModifierState !== 'function') return;
+            warn.classList.toggle('hidden', !ev.getModifierState('CapsLock'));
+        }
+
+        function pfPasswordRuleErrors(pw) {
+            const s = String(pw || '');
+            return [
+                { ok: s.length >= 10, lbl: 'Mínimo 10 caracteres' },
+                { ok: /[A-Z]/.test(s), lbl: 'Una mayúscula' },
+                { ok: /[a-z]/.test(s), lbl: 'Una minúscula' },
+                { ok: /[0-9]/.test(s), lbl: 'Un número' },
+                { ok: /[^A-Za-z0-9]/.test(s), lbl: 'Un símbolo (!@#$%)' }
+            ];
+        }
+
+        function pfValidateStrongPwClient(pw) {
+            const fail = pfPasswordRuleErrors(pw).find(r => !r.ok);
+            return fail ? `La contraseña requiere: ${fail.lbl}.` : '';
+        }
+
+        function pfRenderPwChecklist(pw, targetId) {
+            const el = document.getElementById(targetId);
+            if (!el) return;
+            const rules = pfPasswordRuleErrors(pw);
+            el.innerHTML = rules.map(r => `<span class="inline-flex items-center gap-1 mr-2 ${r.ok ? 'text-emerald-400' : 'text-slate-500'}"><i class="fa-solid ${r.ok ? 'fa-circle-check' : 'fa-circle'} text-[8px]"></i>${escapeHtml(r.lbl)}</span>`).join('');
+        }
+
+        function pfGenerateStrongPassword(len = 16) {
+            const sets = [
+                'ABCDEFGHJKLMNPQRSTUVWXYZ',
+                'abcdefghijkmnopqrstuvwxyz',
+                '23456789',
+                '!@#$%&*-_'
+            ];
+            const all = sets.join('');
+            const pick = (chars) => {
+                const arr = new Uint32Array(1);
+                crypto.getRandomValues(arr);
+                return chars[arr[0] % chars.length];
+            };
+            const out = sets.map(pick);
+            while (out.length < len) out.push(pick(all));
+            for (let i = out.length - 1; i > 0; i--) {
+                const arr = new Uint32Array(1);
+                crypto.getRandomValues(arr);
+                const j = arr[0] % (i + 1);
+                const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+            }
+            return out.join('');
+        }
+
+        function pfFillStrongPassword(inputId, checklistId) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const pw = pfGenerateStrongPassword(16);
+            inp.value = pw;
+            inp.type = 'text';
+            if (checklistId) pfRenderPwChecklist(pw, checklistId);
+        }
+
+        function pfSetWorkspaceLocked(locked) {
+            document.body.classList.toggle('pf-locked', Boolean(locked));
+            const ov = document.getElementById('auth-overlay');
+            if (ov) ov.classList.toggle('hidden', !locked);
+            if (locked) {
+                if (typeof pfNotifState !== 'undefined' && pfNotifState.activeCards) {
+                    Array.from(pfNotifState.activeCards.keys()).forEach(k => pfDismissNotifCard(k));
+                }
+                if (typeof waBridgeRuntime !== 'undefined' && waBridgeRuntime.timer) {
+                    clearInterval(waBridgeRuntime.timer);
+                    waBridgeRuntime.timer = null;
+                }
+                if (typeof pfNotifState !== 'undefined' && pfNotifState.workerTimer) {
+                    try { pfNotifState.workerTimer.terminate(); } catch (_) {}
+                    pfNotifState.workerTimer = null;
+                }
+            }
+        }
+
+        function pfStopAuthTimers() {
+            if (pfAuthState.idleTimer) { clearInterval(pfAuthState.idleTimer); pfAuthState.idleTimer = null; }
+            if (pfAuthState.heartbeatTimer) { clearInterval(pfAuthState.heartbeatTimer); pfAuthState.heartbeatTimer = null; }
+            if (pfAuthState.lockoutTimer) { clearInterval(pfAuthState.lockoutTimer); pfAuthState.lockoutTimer = null; }
+        }
+
+        function pfTouchActivity() {
+            pfAuthState.lastActivityAt = Date.now();
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(evName => {
+            document.addEventListener(evName, () => {
+                if (pfAuthState.authenticated) pfTouchActivity();
+            }, { passive: true });
+        });
+
+        function pfStartAuthTimers() {
+            pfStopAuthTimers();
+            pfTouchActivity();
+            pfAuthState.idleTimer = setInterval(() => {
+                if (!pfAuthState.authenticated) return;
+                if (Date.now() - pfAuthState.lastActivityAt > PF_AUTH_IDLE_MS) {
+                    pfLogout('Sesión cerrada automáticamente tras 30 minutos de inactividad.');
+                }
+            }, 30000);
+            pfAuthState.heartbeatTimer = setInterval(async () => {
+                if (!pfAuthState.authenticated) return;
+                const r = await pfAuthFetch('GET', null, '?action=me');
+                if (r.status === 401 || r.status === 403) {
+                    pfForceLockSession('Tu sesión fue revocada o expiró. Inicia sesión nuevamente.');
+                } else if (r.ok && r.data && r.data.user) {
+                    pfAuthState.user = r.data.user;
+                    renderUserWidgets();
+                    pfApplyRbacMenuVisibility();
+                }
+            }, PF_AUTH_CHECK_MS);
+        }
+
+        function pfForceLockSession(reasonMsg = '') {
+            pfAuthState.authenticated = false;
+            pfAuthState.user = null;
+            pfAuthState.serverUsers = [];
+            pfStopAuthTimers();
             backToLogin();
-            const q = document.getElementById('quick-login-users');
-            q.innerHTML = getTenant().users.map(u => `
-                <button type="button" onclick="quickLoginAs('${u.id}')" class="p-2 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 text-left transition">
-                    <div class="font-bold text-[11px] text-slate-900 truncate">${u.name}</div>
-                    <div class="text-[10px] text-brand-600 font-semibold">${u.role}</div>
-                </button>`).join('');
-            document.getElementById('auth-overlay').classList.remove('hidden');
+            const pwInp = document.getElementById('login-password');
+            if (pwInp) pwInp.value = '';
+            pfSetWorkspaceLocked(true);
+            if (reasonMsg) pfShowAuthError(reasonMsg);
         }
 
-        function switchAuthTab(tab) {
-            const isLogin = tab === 'login';
-            document.getElementById('auth-login-view').classList.toggle('hidden', !isLogin);
-            document.getElementById('auth-register-view').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-recovery-view').classList.add('hidden');
-            const tabs = document.getElementById('auth-mode-tabs');
-            if (tabs) tabs.classList.remove('hidden');
-            const btnLogin = document.getElementById('tab-auth-login');
-            const btnReg = document.getElementById('tab-auth-register');
-            if (btnLogin) btnLogin.className = isLogin ? 'py-2 rounded-lg font-bold bg-brand-600 text-white transition' : 'py-2 rounded-lg font-semibold text-slate-500 hover:text-white transition';
-            if (btnReg) btnReg.className = !isLogin ? 'py-2 rounded-lg font-bold bg-brand-600 text-white transition' : 'py-2 rounded-lg font-semibold text-slate-500 hover:text-white transition';
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const area = document.getElementById('reg-area').value;
-            const role = document.getElementById('reg-role').value;
-            if (!name || !email) return;
-            const t = getTenant();
-            let user = t.users.find(x => x.email.toLowerCase() === email.toLowerCase());
-            if (!user) {
-                user = { id: 'u-' + Date.now(), name, email, role, area, status: 'Activo', sessions: 1, lastAccess: 'Ahora mismo' };
-                t.users.push(user);
-            }
-            appState.currentUserId = user.id;
-            document.getElementById('auth-overlay').classList.add('hidden');
-            logAudit('Seguridad/Auth', 'Info', `Nuevo usuario registrado e ingresado: ${user.name} (${user.email}).`);
-            renderAll();
-            switchView('inbox');
-            showToast(`Cuenta creada. ¡Bienvenido, ${user.name}!`, 'success');
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
-            const u = getTenant().users.find(x => x.email.toLowerCase() === email.toLowerCase()) || getTenant().users[0];
-            appState.currentUserId = u.id;
-            u.lastAccess = 'Ahora mismo';
-            if (u.sessions === 0) u.sessions = 1;
-            if (u.status === 'Sesiones Revocadas') u.status = 'Activo';
-            document.getElementById('auth-overlay').classList.add('hidden');
-            logAudit('Seguridad/Auth', 'Info', `Inicio de sesión exitoso de ${u.name} (${u.email}).`);
-            renderAll();
-            switchView('inbox');
-            if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
-            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 200);
-            }
-            showToast(`Bienvenido, ${u.name}`, 'success');
-        }
-
-        function quickLoginAs(uid) {
-            appState.currentUserId = uid;
-            const u = getCurrentUser();
-            document.getElementById('auth-overlay').classList.add('hidden');
-            logAudit('Seguridad/Auth', 'Info', `Cambio rápido de sesión a ${u.name} (${u.role}).`);
-            renderAll();
-            switchView('inbox');
-            if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
-            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 200);
-            }
-            showToast(`Sesión activa: ${u.name} (${u.role})`, 'info');
-        }
-
-        function quickSwitchUser(uid) {
-            appState.currentUserId = uid;
-            const u = getCurrentUser();
-            logAudit('Seguridad/Auth', 'Info', `Usuario cambiado a ${u.name} (${u.role}).`);
-            renderUserWidgets();
-            showToast(`Rol activo: ${u.role}`, 'info');
-        }
-
-        function openRecoveryFlow() {
-            document.getElementById('auth-mode-tabs')?.classList.add('hidden');
-            document.getElementById('auth-register-view')?.classList.add('hidden');
-            document.getElementById('auth-login-view').classList.add('hidden');
-            document.getElementById('auth-recovery-view').classList.remove('hidden');
-            document.getElementById('rec-step-1').classList.remove('hidden');
-            document.getElementById('rec-step-2').classList.add('hidden');
-            document.getElementById('rec-step-3').classList.add('hidden');
-            document.getElementById('recovery-step-badge').textContent = 'Paso 1 de 3';
+        function openAuthOverlay(reasonMsg = '') {
+            pfForceLockSession(reasonMsg);
         }
 
         function backToLogin() {
-            switchAuthTab('login');
+            document.getElementById('auth-login-view')?.classList.remove('hidden');
+            document.getElementById('auth-recovery-view')?.classList.add('hidden');
+            document.getElementById('auth-change-pass-view')?.classList.add('hidden');
+            pfShowAuthError('');
         }
 
-        function recoveryStep1(e) {
-            e.preventDefault();
-            appState.pendingRecEmail = document.getElementById('rec-email').value.trim();
-            appState.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById('rec-otp-display').textContent = appState.pendingOtp;
-            document.getElementById('rec-otp-input').value = '';
-            document.getElementById('rec-step-1').classList.add('hidden');
-            document.getElementById('rec-step-2').classList.remove('hidden');
-            document.getElementById('recovery-step-badge').textContent = 'Paso 2 de 3';
-            logAudit('Seguridad/Auth', 'Advertencia', `Solicitud de recuperación de contraseña (OTP enviado) para ${appState.pendingRecEmail}.`);
-            showToast(`OTP simulado: ${appState.pendingOtp}`, 'warning');
+        function openRecoveryFlow() {
+            document.getElementById('auth-login-view')?.classList.add('hidden');
+            document.getElementById('auth-change-pass-view')?.classList.add('hidden');
+            document.getElementById('auth-recovery-view')?.classList.remove('hidden');
+            pfShowAuthError('');
         }
 
-        function recoveryStep2(e) {
-            e.preventDefault();
-            if (document.getElementById('rec-otp-input').value.trim() !== appState.pendingOtp) {
-                showToast('Código OTP incorrecto', 'error'); return;
+        function pfEnterWorkspace(userObj) {
+            pfAuthState.authenticated = true;
+            pfAuthState.user = userObj;
+            appState.currentUserId = userObj.id;
+            pfSetWorkspaceLocked(false);
+            pfShowAuthError('');
+            pfApplyRbacMenuVisibility();
+            renderAll();
+            switchView('inbox');
+            pfStartAuthTimers();
+            restartWaBridgeTimer();
+            if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
+            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+                setTimeout(() => pollWaBridgeNow(false), 200);
             }
-            document.getElementById('rec-step-2').classList.add('hidden');
-            document.getElementById('rec-step-3').classList.remove('hidden');
-            document.getElementById('recovery-step-badge').textContent = 'Paso 3 de 3';
-            showToast('Código OTP verificado', 'success');
+            // Si llegó desde clic en notificación ?pf_open_chat=...
+            try {
+                const openCid = new URLSearchParams(location.search).get('pf_open_chat');
+                if (openCid) {
+                    pfClearInboxFilters();
+                    switchView('inbox');
+                    selectChat(openCid);
+                    history.replaceState({}, '', location.pathname);
+                }
+            } catch (_) {}
         }
 
-        function recoveryStep3(e) {
+        async function pfCheckServerSessionOnBoot() {
+            pfSetWorkspaceLocked(true);
+            if (location.protocol === 'file:') {
+                pfSetServerBadge('Modo local (sin servidor)', 'bg-amber-400');
+                pfSetAuthBanner('<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Archivo local detectado (file://):</strong> por seguridad no se permite omitir el login. Abre tu aplicación publicada en HTTPS (<code>https://pulsedesk-wa.vercel.app</code>) con <code>api/auth.js</code>.');
+                return;
+            }
+            const st = await pfAuthFetch('GET', null, '?action=status');
+            if (st.status === 404) {
+                pfSetServerBadge('Falta api/auth.js', 'bg-rose-500');
+                pfSetAuthBanner('<strong><i class="fa-solid fa-circle-xmark mr-1"></i>Backend de autenticación pendiente:</strong> sube el archivo <code>api/auth.js</code> a tu repositorio de GitHub y define en Vercel <code>AUTH_SESSION_SECRET</code>, <code>AUTH_ADMIN_EMAIL</code> y <code>AUTH_ADMIN_PASSWORD</code>.');
+                return;
+            }
+            if (st.status === 503 || st.code === 'AUTH_NOT_CONFIGURED') {
+                pfSetServerBadge('Sin variables en Vercel', 'bg-amber-400');
+                const miss = (st.data && Array.isArray(st.data.missing) && st.data.missing.length) ? st.data.missing.join(', ') : 'AUTH_SESSION_SECRET, AUTH_ADMIN_EMAIL, AUTH_ADMIN_PASSWORD';
+                pfSetAuthBanner(`<strong><i class="fa-solid fa-gear mr-1"></i>Falta configurar variables en Vercel:</strong> agrega <code>${escapeHtml(miss)}</code> y haz Redeploy.`);
+                return;
+            }
+            if (st.status === 0) {
+                pfSetServerBadge('Sin conexión con /api/auth', 'bg-rose-500');
+                pfSetAuthBanner('No se pudo contactar a <code>/api/auth</code>. Revisa tu conexión e intenta recargar.');
+                return;
+            }
+
+            pfAuthState.serverReady = true;
+            pfAuthState.serverPersistence = (st.data && st.data.persistence) || 'unknown';
+            if (st.data && st.data.hasAllowlistUsers === false) {
+                pfSetServerBadge('Sin usuarios en lista blanca', 'bg-amber-400');
+                pfSetAuthBanner('<strong><i class="fa-solid fa-user-lock mr-1"></i>Lista blanca vacía:</strong> agrega <code>AUTH_ADMIN_EMAIL</code> y <code>AUTH_ADMIN_PASSWORD</code> en las variables de entorno de Vercel.');
+            } else {
+                const storeTxt = pfAuthState.serverPersistence === 'redis' ? 'Redis' : 'Mem (temporal)';
+                pfSetServerBadge(`Lista blanca activa · ${storeTxt}`, pfAuthState.serverPersistence === 'redis' ? 'bg-emerald-400' : 'bg-amber-400');
+                pfSetAuthBanner(pfAuthState.serverPersistence === 'memory'
+                    ? '<strong>Aviso:</strong> Redis no está configurado para <code>api/auth</code>; usa las variables de Upstash Redis para que los usuarios y revocaciones persistan.'
+                    : '', 'warn');
+            }
+
+            // Verificar si ya existe cookie HttpOnly de sesión válida
+            const me = await pfAuthFetch('GET', null, '?action=me');
+            if (me.ok && me.data && me.data.user) {
+                if (me.data.user.mustChangePassword) {
+                    pfAuthState.user = me.data.user;
+                    document.getElementById('auth-login-view')?.classList.add('hidden');
+                    document.getElementById('auth-change-pass-view')?.classList.remove('hidden');
+                    pfRenderPwChecklist('', 'fcp-checklist');
+                    return;
+                }
+                pfEnterWorkspace(me.data.user);
+            }
+        }
+
+        function pfStartLockoutCountdown(seconds) {
+            const btn = document.getElementById('auth-login-submit');
+            const lbl = document.getElementById('auth-login-label');
+            let left = Math.max(1, Number(seconds || 60));
+            if (pfAuthState.lockoutTimer) clearInterval(pfAuthState.lockoutTimer);
+            const paint = () => {
+                if (btn) btn.disabled = true;
+                if (lbl) lbl.textContent = `Bloqueado (${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')})`;
+            };
+            paint();
+            pfAuthState.lockoutTimer = setInterval(() => {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(pfAuthState.lockoutTimer);
+                    pfAuthState.lockoutTimer = null;
+                    if (btn) btn.disabled = false;
+                    if (lbl) lbl.textContent = 'Iniciar Sesión';
+                    pfShowAuthError('');
+                    return;
+                }
+                paint();
+            }, 1000);
+        }
+
+        async function handleLogin(e) {
             e.preventDefault();
-            const p1 = document.getElementById('rec-new-pass').value;
-            const p2 = document.getElementById('rec-confirm-pass').value;
-            if (p1 !== p2) { showToast('Las contraseñas no coinciden', 'error'); return; }
-            logAudit('Seguridad/Auth', 'Advertencia', `Contraseña restablecida exitosamente para ${appState.pendingRecEmail}.`);
-            showToast('Contraseña actualizada. Inicia sesión.', 'success');
-            document.getElementById('login-email').value = appState.pendingRecEmail;
-            backToLogin();
+            const email = (document.getElementById('login-email')?.value || '').trim();
+            const password = (document.getElementById('login-password')?.value || '');
+            if (!email || !password) return;
+
+            const btn = document.getElementById('auth-login-submit');
+            const spin = document.getElementById('auth-login-spinner');
+            const lbl = document.getElementById('auth-login-label');
+            if (btn) btn.disabled = true;
+            if (spin) spin.classList.remove('hidden');
+            if (lbl) lbl.textContent = 'Verificando...';
+            pfShowAuthError('');
+
+            const res = await pfAuthFetch('POST', { action: 'login', email, password });
+
+            if (spin) spin.classList.add('hidden');
+            if (btn && !pfAuthState.lockoutTimer) btn.disabled = false;
+            if (lbl && !pfAuthState.lockoutTimer) lbl.textContent = 'Iniciar Sesión';
+
+            if (!res.ok) {
+                if (res.status === 429 && res.data && res.data.retryAfterSec) {
+                    pfStartLockoutCountdown(res.data.retryAfterSec);
+                }
+                pfShowAuthError((res.data && res.data.error) || 'Credenciales inválidas o usuario no autorizado.');
+                const pwEl = document.getElementById('login-password');
+                if (pwEl) pwEl.value = '';
+                return;
+            }
+
+            const user = res.data && res.data.user;
+            if (!user) {
+                pfShowAuthError('Respuesta de autenticación incompleta.');
+                return;
+            }
+
+            if (user.mustChangePassword) {
+                pfAuthState.user = user;
+                const fcpCur = document.getElementById('fcp-current');
+                if (fcpCur) fcpCur.value = password;
+                const pwEl = document.getElementById('login-password');
+                if (pwEl) pwEl.value = '';
+                document.getElementById('auth-login-view')?.classList.add('hidden');
+                document.getElementById('auth-change-pass-view')?.classList.remove('hidden');
+                pfRenderPwChecklist('', 'fcp-checklist');
+                return;
+            }
+
+            const pwEl = document.getElementById('login-password');
+            if (pwEl) pwEl.value = '';
+            pfEnterWorkspace(user);
+            showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
+        }
+
+        async function handleForcedPasswordChange(e) {
+            e.preventDefault();
+            const cur = document.getElementById('fcp-current')?.value || '';
+            const nw = document.getElementById('fcp-new')?.value || '';
+            const cf = document.getElementById('fcp-confirm')?.value || '';
+            const err = pfValidateStrongPwClient(nw);
+            if (err) { pfShowAuthError(err); return; }
+            if (nw !== cf) { pfShowAuthError('Las contraseñas nuevas no coinciden.'); return; }
+            const btn = document.getElementById('fcp-submit-btn');
+            if (btn) btn.disabled = true;
+            const res = await pfAuthFetch('POST', { action: 'change_password', currentPassword: cur, newPassword: nw });
+            if (btn) btn.disabled = false;
+            if (!res.ok) { pfShowAuthError((res.data && res.data.error) || 'No se pudo cambiar la contraseña.'); return; }
+            document.getElementById('fcp-current').value = '';
+            document.getElementById('fcp-new').value = '';
+            document.getElementById('fcp-confirm').value = '';
+            pfEnterWorkspace(res.data.user);
+            showToast('Contraseña actualizada de forma segura. ¡Bienvenido!', 'success');
+        }
+
+        async function pfLogout(reasonMsg = '') {
+            try { await pfAuthFetch('POST', { action: 'logout' }); } catch (_) {}
+            try { if (typeof pfNotifState !== 'undefined' && pfNotifState.bc) pfNotifState.bc.postMessage({ type: 'auth_logout' }); } catch (_) {}
+            pfForceLockSession(reasonMsg);
+            if (reasonMsg) showToast(reasonMsg, 'warning');
+            else showToast('Sesión cerrada correctamente.', 'info');
+        }
+
+        function openChangeOwnPasswordModal() {
+            if (!pfAuthState.authenticated || !pfAuthState.user) return;
+            const lbl = document.getElementById('cop-user-label');
+            if (lbl) lbl.textContent = `${pfAuthState.user.name} (${pfAuthState.user.email} · ${pfAuthState.user.role})`;
+            document.getElementById('cop-current').value = '';
+            document.getElementById('cop-new').value = '';
+            document.getElementById('cop-confirm').value = '';
+            pfRenderPwChecklist('', 'cop-pw-checklist');
+            openModal('modal-change-own-password');
+        }
+
+        async function submitOwnPasswordChange(e) {
+            e.preventDefault();
+            const cur = document.getElementById('cop-current')?.value || '';
+            const nw = document.getElementById('cop-new')?.value || '';
+            const cf = document.getElementById('cop-confirm')?.value || '';
+            const err = pfValidateStrongPwClient(nw);
+            if (err) { showToast(err, 'warning'); return; }
+            if (nw !== cf) { showToast('Las contraseñas nuevas no coinciden.', 'error'); return; }
+            const res = await pfAuthFetch('POST', { action: 'change_password', currentPassword: cur, newPassword: nw });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'Error actualizando contraseña.', 'error'); return; }
+            pfAuthState.user = res.data.user;
+            closeModal('modal-change-own-password');
+            showToast('Contraseña actualizada. Las demás sesiones fueron cerradas.', 'success');
         }
 
         // =====================================================================
@@ -3440,16 +3871,20 @@
 
         function renderUserWidgets() {
             const u = getCurrentUser();
-            document.getElementById('sidebar-user-avatar').textContent = getInitials(u.name);
-            document.getElementById('sidebar-user-name').textContent = u.name;
-            document.getElementById('sidebar-user-role').textContent = u.role;
-            document.getElementById('header-user-switcher').innerHTML = getTenant().users
-                .map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${x.name} (${x.role})</option>`).join('');
+            const av = document.getElementById('sidebar-user-avatar');
+            const sn = document.getElementById('sidebar-user-name');
+            const sr = document.getElementById('sidebar-user-role');
+            const hn = document.getElementById('header-user-name');
+            const hr = document.getElementById('header-user-role');
+            if (av) av.textContent = getInitials(u.name || 'U');
+            if (sn) sn.textContent = u.name || 'Usuario';
+            if (sr) sr.textContent = u.role || '—';
+            if (hn) hn.textContent = u.name || 'Usuario';
+            if (hr) hr.textContent = u.role || '—';
         }
 
         function switchTenant(id) {
             appState.currentTenantId = id;
-            appState.currentUserId = getTenant().users[0].id;
             appState.selectedChatId = getTenant().chats[0]?.id || null;
             renderAll();
             showToast(`Empresa activa: ${getTenant().name}`, 'info');
@@ -3485,6 +3920,10 @@
 
         function switchView(view) {
             if (view === 'kanban') view = 'pulsedesk';
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView(view)) {
+                showToast('Tu rol no tiene permiso para acceder a esta sección.', 'warning');
+                return;
+            }
             appState.currentView = view;
             ['inbox', 'pulsedesk', 'json', 'ai-training', 'users', 'audit', 'reports'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
@@ -4252,6 +4691,8 @@
                         if (d.type === 'chat_read' && d.chatId) {
                             pfStopTabTitleBlink();
                             pfDismissNotifCard(d.chatId);
+                        } else if (d.type === 'auth_logout') {
+                            pfForceLockSession('Cerraste sesión en otra pestaña.');
                         }
                     };
                     pfNotifState.bc = bc;
@@ -5760,6 +6201,7 @@
         }
 
         async function pollWaBridgeNow(showFeedback = false) {
+            if (typeof pfAuthState !== 'undefined' && !pfAuthState.authenticated) return;
             if (waBridgeRuntime.polling) return;
             // Mantener sondeo activo incluso en segundo plano (ej. viendo YouTube) para que lleguen notificaciones al navegador
             if (!waBridgeConfig.receiveUrlEnabled) {
@@ -5992,7 +6434,7 @@
             if (!document.hidden) {
                 pfStopTabTitleBlink();
                 if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
-                if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+                if (pfAuthState.authenticated && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                     pollWaBridgeNow(false);
                 }
             }
@@ -6002,7 +6444,7 @@
             pfStopTabTitleBlink();
             if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
             const now = Date.now();
-            if (now - waBridgeRuntime.lastFocusPollAt > 2000 && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
+            if (pfAuthState.authenticated && now - waBridgeRuntime.lastFocusPollAt > 2000 && waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 waBridgeRuntime.lastFocusPollAt = now;
                 pollWaBridgeNow(false);
             }
@@ -8250,28 +8692,63 @@
         }
 
         // =====================================================================
-        // PANEL ADMIN: USUARIOS, ROLES (RBAC) Y REVOCACIÓN
+        // PANEL ADMIN: USUARIOS AUTORIZADOS (LISTA BLANCA REAL EN /api/auth)
         // =====================================================================
-        function renderUsersPanel() {
+        async function renderUsersPanel() {
             const t = getTenant();
             document.getElementById('users-tenant-name').textContent = t.name;
-            document.getElementById('users-table-body').innerHTML = t.users.map(u => {
-                const stBadge = u.status === 'Activo' ? 'bg-emerald-100 text-emerald-700' : u.status === 'Suspendido' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+            const tbody = document.getElementById('users-table-body');
+            const storeEl = document.getElementById('users-auth-store');
+            if (!tbody) return;
+
+            if (!pfCanAccessView('users')) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Permisos insuficientes: solo SuperAdmin o Admin Empresa pueden gestionar usuarios permitidos.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Consultando lista blanca en el servidor...</td></tr>`;
+            const res = await pfAuthFetch('GET', null, '?action=users');
+            if (!res.ok) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-300">${escapeHtml((res.data && res.data.error) || 'No se pudo cargar la lista blanca desde /api/auth.')}</td></tr>`;
+                return;
+            }
+            const users = Array.isArray(res.data.users) ? res.data.users : [];
+            pfAuthState.serverUsers = users;
+            if (storeEl) {
+                storeEl.textContent = res.data.persistence === 'redis' ? 'Redis (persistente)' : 'Memoria (temporal)';
+                storeEl.className = res.data.persistence === 'redis' ? 'text-emerald-400' : 'text-amber-400';
+            }
+
+            const meEmail = pfAuthState.user ? pfAuthState.user.email : '';
+            tbody.innerHTML = users.map(u => {
+                const stBadge = u.status === 'Activo' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
+                const lastStr = u.lastAccess && u.lastAccess !== 'Nunca'
+                    ? new Date(u.lastAccess).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : 'Nunca';
+                const safeEmail = escapeHtml(u.email);
+                const isSelf = u.email === meEmail;
                 return `
                 <tr class="hover:bg-slate-50">
-                    <td class="p-3.5"><div class="font-bold text-slate-900">${escapeHtml(u.name)}</div><div class="text-[11px] text-slate-500">${escapeHtml(u.email)}</div></td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px]">${u.role}</span></td>
-                    <td class="p-3.5 font-semibold text-slate-700">${u.area}</td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${stBadge}">${u.status}</span></td>
-                    <td class="p-3.5"><div class="font-bold text-slate-800">${u.sessions} sesiones activas</div><div class="text-[10px] text-slate-400">${u.lastAccess}</div></td>
+                    <td class="p-3.5">
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">${escapeHtml(u.name)}${isSelf ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-500/35">TÚ</span>' : ''}</div>
+                        <div class="text-[11px] text-slate-500 font-mono">${safeEmail}</div>
+                    </td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px]">${escapeHtml(u.role)}</span></td>
+                    <td class="p-3.5 font-semibold text-slate-700">${escapeHtml(u.area)}</td>
+                    <td class="p-3.5">
+                        <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${stBadge}">${escapeHtml(u.status)}</span>
+                        ${u.mustChangePassword ? '<div class="text-[9.5px] text-amber-300 mt-0.5">Debe cambiar clave</div>' : ''}
+                    </td>
+                    <td class="p-3.5"><div class="font-bold text-slate-800">v${Number(u.tokenVersion || 1)} · ${escapeHtml(lastStr)}</div><div class="text-[10px] text-slate-400 font-mono">${escapeHtml(u.lastIp || '—')}</div></td>
                     <td class="p-3.5 text-right space-x-1 whitespace-nowrap">
-                        <button onclick="openUserModal('${u.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-semibold" title="Editar Rol/Área"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="adminResetPassword('${u.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-brand-700 rounded-lg text-[11px] font-bold" title="Recuperar Contraseña"><i class="fa-solid fa-key"></i></button>
-                        <button onclick="revokeUserSessions('${u.id}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[11px] font-bold" title="Revocar Sesiones / Tokens">Revocar</button>
-                        <button onclick="toggleSuspendUser('${u.id}')" class="px-2 py-1 ${u.status === 'Suspendido' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'} rounded-lg text-[11px] font-bold">${u.status === 'Suspendido' ? 'Reactivar' : 'Suspender'}</button>
+                        <button type="button" onclick="openUserModal('${safeEmail}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-[11px] font-semibold" title="Editar Rol/Área"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="adminResetPassword('${safeEmail}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-brand-700 rounded-lg text-[11px] font-bold" title="Emitir contraseña temporal"><i class="fa-solid fa-key"></i></button>
+                        <button type="button" onclick="revokeUserSessions('${safeEmail}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[11px] font-bold" title="Revocar todas sus sesiones">Revocar</button>
+                        ${isSelf ? '' : `<button type="button" onclick="toggleSuspendUser('${safeEmail}')" class="px-2 py-1 ${u.status === 'Suspendido' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'} rounded-lg text-[11px] font-bold">${u.status === 'Suspendido' ? 'Reactivar' : 'Suspender'}</button>`}
+                        ${isSelf ? '' : `<button type="button" onclick="deleteAllowedUser('${safeEmail}')" class="px-2 py-1 bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/35 rounded-lg text-[11px] font-bold" title="Quitar de lista blanca"><i class="fa-solid fa-trash"></i></button>`}
                     </td>
                 </tr>`;
-            }).join('');
+            }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Sin usuarios registrados.</td></tr>`;
 
             document.getElementById('api-keys-grid').innerHTML = t.apiKeys.map(k => `
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
@@ -8284,61 +8761,117 @@
                 </div>`).join('');
         }
 
-        function openUserModal(uid = null) {
-            document.getElementById('usr-edit-id').value = uid || '';
-            if (uid) {
-                const u = getTenant().users.find(x => x.id === uid);
-                document.getElementById('modal-user-title').textContent = 'Editar Usuario';
+        function openUserModal(email = null) {
+            const editEl = document.getElementById('usr-edit-email');
+            const emailEl = document.getElementById('usr-email');
+            const pwWrap = document.getElementById('usr-temp-pw-wrap');
+            const pwInp = document.getElementById('usr-temp-pw');
+            if (editEl) editEl.value = email || '';
+            if (email) {
+                const u = (pfAuthState.serverUsers || []).find(x => x.email === email);
+                if (!u) return;
+                document.getElementById('modal-user-title').textContent = 'Editar Usuario Autorizado';
                 document.getElementById('usr-name').value = u.name;
-                document.getElementById('usr-email').value = u.email;
+                emailEl.value = u.email;
+                emailEl.disabled = true;
                 document.getElementById('usr-role').value = u.role;
                 document.getElementById('usr-area').value = u.area;
+                if (pwWrap) pwWrap.classList.add('hidden');
+                if (pwInp) pwInp.required = false;
             } else {
-                document.getElementById('modal-user-title').textContent = 'Nuevo Usuario';
+                document.getElementById('modal-user-title').textContent = 'Autorizar Nuevo Usuario';
                 document.getElementById('usr-name').value = '';
-                document.getElementById('usr-email').value = '';
+                emailEl.value = '';
+                emailEl.disabled = false;
+                document.getElementById('usr-role').value = 'Agente Soporte';
+                document.getElementById('usr-area').value = 'Soporte';
+                if (pwWrap) pwWrap.classList.remove('hidden');
+                if (pwInp) { pwInp.required = true; pfFillStrongPassword('usr-temp-pw', 'usr-pw-checklist'); }
             }
             openModal('modal-user');
         }
 
-        function saveUserForm(e) {
+        async function saveUserForm(e) {
             e.preventDefault();
-            const uid = document.getElementById('usr-edit-id').value;
-            const data = { name: document.getElementById('usr-name').value.trim(), email: document.getElementById('usr-email').value.trim(), role: document.getElementById('usr-role').value, area: document.getElementById('usr-area').value };
-            if (uid) {
-                const u = getTenant().users.find(x => x.id === uid);
-                Object.assign(u, data);
-                logAudit('Usuarios', 'Info', `Rol/Área actualizado para ${u.name} (${u.role} - ${u.area}).`);
+            const editEmail = (document.getElementById('usr-edit-email')?.value || '').trim();
+            const name = document.getElementById('usr-name').value.trim();
+            const email = document.getElementById('usr-email').value.trim();
+            const role = document.getElementById('usr-role').value;
+            const area = document.getElementById('usr-area').value;
+            const tempPassword = (document.getElementById('usr-temp-pw')?.value || '');
+            const btn = document.getElementById('usr-save-btn');
+            if (btn) btn.disabled = true;
+
+            let res;
+            if (editEmail) {
+                res = await pfAuthFetch('POST', { action: 'update_user', email: editEmail, name, role, area });
             } else {
-                getTenant().users.push({ id: 'u-' + Date.now(), ...data, status: 'Activo', sessions: 1, lastAccess: 'Recién creado' });
-                logAudit('Usuarios', 'Info', `Nuevo usuario creado: ${data.name} (${data.role}).`);
+                const pwErr = pfValidateStrongPwClient(tempPassword);
+                if (pwErr) { if (btn) btn.disabled = false; showToast(pwErr, 'warning'); return; }
+                res = await pfAuthFetch('POST', { action: 'create_user', name, email, role, area, tempPassword });
             }
-            closeModal('modal-user'); renderUsersPanel(); renderUserWidgets();
-            showToast('Usuario guardado', 'success');
-        }
-
-        function adminResetPassword(uid) {
-            const u = getTenant().users.find(x => x.id === uid);
-            const token = 'RST-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-            logAudit('Seguridad/Auth', 'Advertencia', `Enlace/Token de recuperación (${token}) generado para ${u.email}.`);
-            showToast(`Token de reseteo enviado a ${u.email}: ${token}`, 'warning');
-        }
-
-        function revokeUserSessions(uid) {
-            const u = getTenant().users.find(x => x.id === uid);
-            u.sessions = 0; u.status = 'Sesiones Revocadas';
-            logAudit('Seguridad/Auth', 'Crítico', `Sesiones y tokens revocados para ${u.name} (${u.email}).`);
+            if (btn) btn.disabled = false;
+            if (!res.ok) {
+                showToast((res.data && res.data.error) || 'No se pudo guardar el usuario.', 'error');
+                return;
+            }
+            logAudit('Usuarios', 'Info', editEmail ? `Rol/Área actualizado en servidor para ${editEmail} (${role}).` : `Nuevo usuario añadido a lista blanca: ${email} (${role}).`);
+            closeModal('modal-user');
             renderUsersPanel();
-            showToast(`Sesiones revocadas para ${u.name}`, 'warning');
+            showToast(editEmail ? 'Usuario actualizado en servidor.' : `Usuario autorizado. Comparte la contraseña temporal de forma privada.`, 'success');
         }
 
-        function toggleSuspendUser(uid) {
-            const u = getTenant().users.find(x => x.id === uid);
-            u.status = u.status === 'Suspendido' ? 'Activo' : 'Suspendido';
-            if (u.status === 'Suspendido') u.sessions = 0;
-            logAudit('Usuarios', u.status === 'Suspendido' ? 'Crítico' : 'Info', `Usuario ${u.name} marcado como ${u.status}.`);
+        function adminResetPassword(email) {
+            document.getElementById('arp-email').value = email;
+            document.getElementById('arp-email-label').textContent = email;
+            pfFillStrongPassword('arp-temp-pw', 'arp-pw-checklist');
+            openModal('modal-admin-reset-pw');
+        }
+
+        async function submitAdminResetPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('arp-email').value.trim();
+            const tempPassword = document.getElementById('arp-temp-pw').value;
+            const err = pfValidateStrongPwClient(tempPassword);
+            if (err) { showToast(err, 'warning'); return; }
+            const res = await pfAuthFetch('POST', { action: 'reset_password', email, tempPassword });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'Error reseteando contraseña.', 'error'); return; }
+            logAudit('Seguridad/Auth', 'Advertencia', `Contraseña temporal emitida y sesiones revocadas para ${email}.`);
+            closeModal('modal-admin-reset-pw');
             renderUsersPanel();
-            showToast(`Usuario ${u.status}`, 'info');
+            showToast(`Contraseña temporal aplicada para ${email}. Sesiones previas cerradas.`, 'success');
+        }
+
+        async function revokeUserSessions(email) {
+            const res = await pfAuthFetch('POST', { action: 'revoke_sessions', email });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudieron revocar sesiones.', 'error'); return; }
+            logAudit('Seguridad/Auth', 'Crítico', `Sesiones revocadas en servidor para ${email}.`);
+            if (pfAuthState.user && email === pfAuthState.user.email) {
+                pfForceLockSession('Revocaste tus propias sesiones activas. Inicia sesión nuevamente.');
+                return;
+            }
+            renderUsersPanel();
+            showToast(`Todas las sesiones de ${email} fueron revocadas.`, 'warning');
+        }
+
+        async function toggleSuspendUser(email) {
+            const u = (pfAuthState.serverUsers || []).find(x => x.email === email);
+            if (!u) return;
+            const next = u.status === 'Suspendido' ? 'Activo' : 'Suspendido';
+            const res = await pfAuthFetch('POST', { action: 'set_status', email, status: next });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudo cambiar el estado.', 'error'); return; }
+            logAudit('Usuarios', next === 'Suspendido' ? 'Crítico' : 'Info', `Usuario ${email} marcado como ${next} en servidor.`);
+            renderUsersPanel();
+            showToast(`Usuario ${email}: ${next}`, next === 'Suspendido' ? 'warning' : 'success');
+        }
+
+        async function deleteAllowedUser(email) {
+            if (!confirm(`¿Quitar definitivamente a "${email}" de la lista blanca de PulseFlow?`)) return;
+            const res = await pfAuthFetch('POST', { action: 'delete_user', email });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudo eliminar.', 'error'); return; }
+            logAudit('Usuarios', 'Crítico', `Usuario eliminado de la lista blanca: ${email}.`);
+            renderUsersPanel();
+            showToast(`Usuario eliminado de la lista blanca: ${email}`, 'warning');
         }
 
         function rotateApiKey(kid) {
@@ -8536,24 +9069,9 @@
             pfLoadSoundPref();
             if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync();
             if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon();
-            renderAll();
-            switchView('inbox');
-            restartWaBridgeTimer();
             updateWaBridgeIndicators();
-            if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 250);
-            }
-            // Si el usuario abrió desde una notificación del navegador con ?pf_open_chat=...
-            try {
-                const openCid = new URLSearchParams(location.search).get('pf_open_chat');
-                if (openCid) {
-                    pfClearInboxFilters();
-                    switchView('inbox');
-                    selectChat(openCid);
-                    history.replaceState({}, '', location.pathname);
-                }
-            } catch (_) {}
-            openAuthOverlay();
+            // Fail-closed: verificar sesión real contra /api/auth antes de desbloquear o consultar mensajes
+            pfCheckServerSessionOnBoot();
         };
     </script>
 
