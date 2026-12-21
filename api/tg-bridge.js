@@ -29,7 +29,7 @@ const KEYS = {
   META: "pulsedesk:tg:meta:v1"
 };
 
-const MAX_MESSAGES = 200;
+const MAX_MESSAGES = 500;
 const MAX_WEBHOOK_LOGS = 80;
 const MAX_BODY_BYTES = 4 * 1024 * 1024; // 4 MB para soportar notas de voz en base64
 
@@ -112,6 +112,15 @@ function formatTimeLabels(dateObj) {
     timeLabel,
     fullDateLabel
   };
+}
+
+function extractTgChatDisplayName(chatObj, fallbackChatId) {
+  if (!chatObj || typeof chatObj !== "object") return `Telegram ${fallbackChatId}`;
+  const full = [chatObj.first_name, chatObj.last_name].filter(Boolean).join(" ").trim();
+  if (full) return full;
+  if (chatObj.title) return String(chatObj.title).trim();
+  if (chatObj.username) return `@${String(chatObj.username).replace(/^@/, "").trim()}`;
+  return `Telegram ${fallbackChatId}`;
 }
 
 function formatDuration(sec) {
@@ -232,6 +241,10 @@ async function loadMessages() {
 }
 
 async function pushIncomingMessage(normMsg) {
+  return pushStoredMessage(normMsg);
+}
+
+async function pushStoredMessage(normMsg) {
   if (!normMsg || !normMsg.id) return false;
   const existingList = hasRedis()
     ? (await redisCmd(["LRANGE", KEYS.MESSAGES, "0", String(MAX_MESSAGES - 1)]).catch(() => []) || [])
@@ -984,13 +997,48 @@ export default async function handler(req, res) {
             raw: out.raw
           });
         }
+        const resAudioChat = out.result && out.result.chat ? out.result.chat : null;
+        const canonicalAudioChatId = String((resAudioChat && resAudioChat.id !== undefined) ? resAudioChat.id : chatId);
+        const audioMsgId = out.result && out.result.message_id ? String(out.result.message_id) : String(Date.now());
+        const audioMediaId = String((out.result && out.result.voice && out.result.voice.file_id) || (out.result && out.result.audio && out.result.audio.file_id) || "");
+        const audioDur = Number((out.result && out.result.voice && out.result.voice.duration) || (out.result && out.result.audio && out.result.audio.duration) || 0);
+        const audioSenderRole = body.senderRole === "ai" ? "ai" : "agent";
+        const audioSenderName = String(body.senderName || (auth && auth.user && auth.user.name) || (audioSenderRole === "ai" ? "Agente IA" : "Agente")).trim().slice(0, 100);
+        const audioTsSec = Number((out.result && out.result.date) || 0);
+        const audioLabels = formatTimeLabels(audioTsSec > 0 ? new Date(audioTsSec * 1000) : new Date());
+        const audioLabelText = String(body.durationLabel || body.caption || "").trim() || (audioDur > 0 ? `[Nota de voz · ${formatDuration(audioDur)}]` : "[Nota de voz enviada]");
+        const savedAudioMsg = {
+          id: `tg-out-${canonicalAudioChatId}-${audioMsgId}`,
+          updateId: 0,
+          messageId: Number(audioMsgId) || Date.now(),
+          channel: "telegram",
+          chatId: canonicalAudioChatId,
+          username: String((resAudioChat && resAudioChat.username) || (chatId.startsWith("@") ? chatId.slice(1) : "")).trim(),
+          chatName: extractTgChatDisplayName(resAudioChat, canonicalAudioChatId),
+          senderName: audioSenderName,
+          senderRole: audioSenderRole,
+          text: audioLabelText,
+          type: "audio",
+          mediaId: audioMediaId,
+          mediaProvider: "telegram",
+          mimeType: parsed.mime || "audio/ogg",
+          filename: `nota_voz.${ext}`,
+          location: null,
+          direction: "outbound",
+          status: "sent_api",
+          source: audioSenderRole === "ai" ? "Telegram Piloto IA" : "Telegram Bot",
+          ...audioLabels
+        };
+        await pushStoredMessage(savedAudioMsg);
         meta.sentCount = Number(meta.sentCount || 0) + 1;
         await saveMeta(meta);
         return res.status(200).json({
           ok: true,
           methodUsed,
-          chatId,
-          messageId: out.result && out.result.message_id ? String(out.result.message_id) : "",
+          chatId: canonicalAudioChatId,
+          messageId: audioMsgId,
+          mediaId: audioMediaId,
+          savedMessage: savedAudioMsg,
           data: out.result
         });
       }
@@ -1011,13 +1059,44 @@ export default async function handler(req, res) {
           raw: sendRes.raw
         });
       }
+      const resChat = sendRes.result && sendRes.result.chat ? sendRes.result.chat : null;
+      const canonicalChatId = String((resChat && resChat.id !== undefined) ? resChat.id : chatId);
+      const sentMsgId = sendRes.result && sendRes.result.message_id ? String(sendRes.result.message_id) : String(Date.now());
+      const senderRole = body.senderRole === "ai" ? "ai" : "agent";
+      const senderName = String(body.senderName || (auth && auth.user && auth.user.name) || (senderRole === "ai" ? "Agente IA" : "Agente")).trim().slice(0, 100);
+      const sentTsSec = Number((sendRes.result && sendRes.result.date) || 0);
+      const sentLabels = formatTimeLabels(sentTsSec > 0 ? new Date(sentTsSec * 1000) : new Date());
+      const savedTextMsg = {
+        id: `tg-out-${canonicalChatId}-${sentMsgId}`,
+        updateId: 0,
+        messageId: Number(sentMsgId) || Date.now(),
+        channel: "telegram",
+        chatId: canonicalChatId,
+        username: String((resChat && resChat.username) || (chatId.startsWith("@") ? chatId.slice(1) : "")).trim(),
+        chatName: extractTgChatDisplayName(resChat, canonicalChatId),
+        senderName,
+        senderRole,
+        text,
+        type: "text",
+        mediaId: "",
+        mediaProvider: "telegram",
+        mimeType: "",
+        filename: "",
+        location: null,
+        direction: "outbound",
+        status: "sent_api",
+        source: senderRole === "ai" ? "Telegram Piloto IA" : "Telegram Bot",
+        ...sentLabels
+      };
+      await pushStoredMessage(savedTextMsg);
       meta.sentCount = Number(meta.sentCount || 0) + 1;
       await saveMeta(meta);
       return res.status(200).json({
         ok: true,
         methodUsed: "sendMessage",
-        chatId,
-        messageId: sendRes.result && sendRes.result.message_id ? String(sendRes.result.message_id) : "",
+        chatId: canonicalChatId,
+        messageId: sentMsgId,
+        savedMessage: savedTextMsg,
         data: sendRes.result
       });
     }
