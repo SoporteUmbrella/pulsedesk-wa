@@ -553,7 +553,7 @@
 
             <!-- Vista 1: Login estricto (SIN registro público, SIN acceso rápido demo) -->
             <div id="auth-login-view" class="space-y-4">
-                <form id="auth-login-form" onsubmit="handleLogin(event)" autocomplete="on" class="space-y-3.5 text-xs">
+                <form id="auth-login-form" action="javascript:void(0);" onsubmit="return handleLogin(event)" autocomplete="on" class="space-y-3.5 text-xs">
                     <div>
                         <label for="login-email" class="block font-bold text-slate-300 mb-1">Correo Corporativo Autorizado</label>
                         <div class="relative">
@@ -3907,11 +3907,11 @@
             appState.currentUserId = userObj.id;
             pfSetWorkspaceLocked(false);
             pfShowAuthError('');
-            pfApplyRbacMenuVisibility();
-            renderAll();
-            switchView('inbox');
-            pfStartAuthTimers();
-            restartWaBridgeTimer();
+            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
+            try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
+            try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+            try { pfStartAuthTimers(); } catch (e) { console.warn('[PulseFlow] authTimers:', e); }
+            try { restartWaBridgeTimer(); } catch (e) { console.warn('[PulseFlow] waTimer:', e); }
             if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 setTimeout(() => pollWaBridgeNow(false), 200);
@@ -4077,10 +4077,13 @@
         }
 
         async function handleLogin(e) {
-            e.preventDefault();
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const email = (document.getElementById('login-email')?.value || '').trim();
             const password = (document.getElementById('login-password')?.value || '');
-            if (!email || !password) return;
+            if (!email || !password) {
+                pfShowAuthError('Ingresa tu correo corporativo y tu contraseña.');
+                return false;
+            }
 
             const btn = document.getElementById('auth-login-submit');
             const spin = document.getElementById('auth-login-spinner');
@@ -4129,8 +4132,15 @@
 
             const pwEl = document.getElementById('login-password');
             if (pwEl) pwEl.value = '';
-            pfEnterWorkspace(user);
-            showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
+            try {
+                pfEnterWorkspace(user);
+                showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
+            } catch (uiErr) {
+                pfSetWorkspaceLocked(false);
+                console.error('[PulseFlow] Error al renderizar panel tras login:', uiErr);
+                showToast(`Sesión iniciada, pero ocurrió un error al cargar la vista: ${uiErr && uiErr.message ? uiErr.message : uiErr}`, 'warning');
+            }
+            return false;
         }
 
         async function handleForcedPasswordChange(e) {
@@ -4193,7 +4203,9 @@
         // NAVEGACIÓN & MULTIEMPRESA
         // =====================================================================
         function renderTenantSelector() {
-            document.getElementById('tenant-selector').innerHTML = Object.values(appState.tenants)
+            const sel = document.getElementById('tenant-selector');
+            if (!sel) return;
+            sel.innerHTML = Object.values(appState.tenants)
                 .map(t => `<option value="${t.id}" ${t.id === appState.currentTenantId ? 'selected' : ''}>${t.name}</option>`).join('');
         }
 
@@ -4672,9 +4684,7 @@
                 sel.value = matched;
                 document.getElementById('gm-model-custom').value = matched;
             }
-            if (logEl) logEl.textContent = `${models.length} modelos compatibles detectados:
-` + models.map(m => `• ${m.id}`).join('
-');
+            if (logEl) logEl.textContent = `${models.length} modelos compatibles detectados:\n` + models.map(m => `• ${m.id}`).join('\n');
             showToast(`${models.length} modelos Gemini detectados.`, 'success');
         }
 
@@ -4717,15 +4727,13 @@
 
             if (btn) btn.disabled = false;
             if (!res.ok) {
-                if (logEl) logEl.textContent = `FALLO DE CONEXIÓN:
-${(res.data && res.data.error) || 'Error desconocido'}`;
+                if (logEl) logEl.textContent = `FALLO DE CONEXIÓN:\n${(res.data && res.data.error) || 'Error desconocido'}`;
                 showToast(`Prueba fallida: ${(res.data && res.data.error) || 'Error'}`, 'error');
                 return;
             }
             const d = res.data || {};
             if (logEl) {
-                logEl.textContent = `CONEXIÓN OK (${d.model} · ${d.latencyMs || 0} ms · ${d.usage?.totalTokens || d.usage?.totalTokenCount || 0} tokens)
-Respuesta: "${d.text}"`;
+                logEl.textContent = `CONEXIÓN OK (${d.model} · ${d.latencyMs || 0} ms · ${d.usage?.totalTokens || d.usage?.totalTokenCount || 0} tokens)\nRespuesta: "${d.text}"`;
             }
             await pfRefreshGeminiStatus(false);
             showToast(`Gemini IA conectado OK (${d.latencyMs || 0} ms).`, 'success');
@@ -10161,17 +10169,30 @@ Respuesta: "${d.text}"`;
             showToast(`Canal ${ch.toUpperCase()} conectado correctamente`, 'success');
         }
 
-        window.onload = function() {
-            pfLoadAppState();
-            pfLoadWaBridgeConfig();
-            pfLoadGeminiPrefs();
-            pfLoadSoundPref();
-            if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync();
-            if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon();
-            updateWaBridgeIndicators();
+        function pfBootPulseFlow() {
+            if (window.__pfBootDone) return;
+            window.__pfBootDone = true;
+            try { pfLoadAppState(); } catch (e) { console.warn('[PulseFlow] pfLoadAppState:', e); }
+            try { pfLoadWaBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadWaBridgeConfig:', e); }
+            try { pfLoadGeminiPrefs(); } catch (e) { console.warn('[PulseFlow] pfLoadGeminiPrefs:', e); }
+            try { pfLoadSoundPref(); } catch (e) { console.warn('[PulseFlow] pfLoadSoundPref:', e); }
+            try { if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync(); } catch (_) {}
+            try { if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon(); } catch (_) {}
+            try { updateWaBridgeIndicators(); } catch (_) {}
             // Fail-closed: verificar sesión real contra /api/auth antes de desbloquear o consultar mensajes
-            pfCheckServerSessionOnBoot();
-        };
+            try {
+                pfCheckServerSessionOnBoot();
+            } catch (e) {
+                console.error('[PulseFlow] Error iniciando auth:', e);
+                pfShowAuthError(`Error iniciando verificación de sesión: ${e && e.message ? e.message : e}`);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', pfBootPulseFlow, { once: true });
+        } else {
+            pfBootPulseFlow();
+        }
+        window.onload = pfBootPulseFlow;
     </script>
 
     <!-- ===================================================================== -->
