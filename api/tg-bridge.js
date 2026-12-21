@@ -97,10 +97,10 @@ function formatTimeLabels(dateObj) {
   let timeLabel = "";
   let fullDateLabel = "";
   try {
-    timeLabel = dt.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit", timeZone: "America/Caracas" });
-    fullDateLabel = dt.toLocaleString("es-VE", {
+    timeLabel = dt.toLocaleTimeString("es-US", { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" });
+    fullDateLabel = dt.toLocaleString("es-US", {
       day: "2-digit", month: "2-digit", year: "numeric",
-      hour: "2-digit", minute: "2-digit", timeZone: "America/Caracas"
+      hour: "2-digit", minute: "2-digit", timeZone: "America/New_York"
     });
   } catch (_) {
     timeLabel = dt.toISOString().slice(11, 16);
