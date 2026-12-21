@@ -1,20 +1,25 @@
 // api/auth.js
 // Autenticación empresarial y lista blanca (RBAC) para PulseFlow Enterprise (Vercel ESM).
-// Sin dependencias externas: usa Node.js crypto (scrypt + HMAC-SHA256 + timingSafeEqual) y Upstash Redis REST.
+// Sin dependencias externas: usa Node.js crypto (scrypt async + HMAC-SHA256 + timingSafeEqual) y Upstash Redis REST.
+// v2: Soporte multi-dispositivo reforzado (SameSite=Lax + fallback Bearer token + CORS/Origin normalizado
+//     + diagnóstico Redis real + límites NAT de oficina + scrypt asíncrono).
 //
 // Variables de entorno requeridas en Vercel:
 //   - AUTH_SESSION_SECRET   (cadena aleatoria de 32+ caracteres)
 //   - AUTH_ADMIN_EMAIL      (correo del SuperAdmin inicial)
-//   - AUTH_ADMIN_PASSWORD   (contraseña inicial fuerte del SuperAdmin; se hashea con scrypt al sembrar en Redis)
+//   - AUTH_ADMIN_PASSWORD   (contraseña inicial fuerte del SuperAdmin; mín. 8 caracteres)
 //   - UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  (las mismas que ya usa api/wa-bridge.js)
 //
 // Opcionales:
-//   - ALLOWED_ORIGIN        (ej. https://pulsedesk-wa.vercel.app)
-//   - AUTH_SESSION_TTL_SEC  (por defecto 28800 = 8 horas)
+//   - AUTH_ADMIN_NAME        (nombre mostrado del SuperAdmin inicial)
+//   - AUTH_RESET_ADMIN_ON_BOOT=1  (si cambias AUTH_ADMIN_PASSWORD en Vercel, actualiza el hash al arrancar)
+//   - AUTH_ALLOWED_USERS     (JSON array opcional para sembrar usuarios iniciales)
+//   - ALLOWED_ORIGIN         (lista separada por comas, ej. https://pulsedesk-wa.vercel.app)
+//   - AUTH_SESSION_TTL_SEC   (por defecto 28800 = 8 horas, máx. 86400 = 24 horas)
 
 import crypto from "node:crypto";
 
-function cleanEnv(name, fallback = "") {
+export function cleanEnv(name, fallback = "") {
   const raw = process.env[name];
   if (raw === undefined || raw === null) return fallback;
   let s = String(raw).trim();
@@ -27,12 +32,12 @@ function cleanEnv(name, fallback = "") {
 const COOKIE_NAME = "pf_session";
 const SESSION_TTL_SEC = Math.max(900, Math.min(86400, Number(cleanEnv("AUTH_SESSION_TTL_SEC", "28800")) || 28800));
 const FAIL_WINDOW_SEC = 15 * 60; // 15 min
-const MAX_FAILS_EMAIL = 5;
-const MAX_FAILS_IP = 15;
+const MAX_FAILS_EMAIL = 6;       // 6 intentos por correo + IP
+const MAX_FAILS_IP = 40;         // Amplio para oficinas donde todos comparten IP pública (NAT)
 const MAX_AUDIT_LOGS = 300;
 const SCRYPT_OPTS = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
-const ALLOWED_ROLES = new Set([
+export const ALLOWED_ROLES = new Set([
   "SuperAdmin",
   "Admin Empresa",
   "Supervisor",
@@ -40,8 +45,8 @@ const ALLOWED_ROLES = new Set([
   "Agente Soporte",
   "Analista"
 ]);
-const ALLOWED_AREAS = new Set(["Ventas", "Soporte", "Operaciones", "Facturación"]);
-const ADMIN_ROLES = new Set(["SuperAdmin", "Admin Empresa"]);
+export const ALLOWED_AREAS = new Set(["Ventas", "Soporte", "Operaciones", "Facturación"]);
+export const ADMIN_ROLES = new Set(["SuperAdmin", "Admin Empresa"]);
 
 const REDIS_URL = cleanEnv("UPSTASH_REDIS_REST_URL", cleanEnv("KV_REST_API_URL")).replace(/\/+$/, "");
 const REDIS_TOKEN = cleanEnv("UPSTASH_REDIS_REST_TOKEN", cleanEnv("KV_REST_API_TOKEN"));
@@ -60,14 +65,15 @@ const mem =
     users: {},
     sessions: {},
     fails: {},
-    audit: []
+    audit: [],
+    lastRedisError: ""
   });
 
-function hasRedis() {
+export function hasRedis() {
   return Boolean(REDIS_URL && REDIS_TOKEN && /^https?:\/\//i.test(REDIS_URL));
 }
 
-async function redisCmd(args) {
+export async function redisCmd(args) {
   const resp = await fetch(REDIS_URL, {
     method: "POST",
     headers: {
@@ -78,10 +84,16 @@ async function redisCmd(args) {
   });
   if (!resp.ok) {
     const errTxt = await resp.text().catch(() => "");
-    throw new Error(`Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 100)}` : ""}`);
+    const msg = `Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 120)}` : ""}`;
+    mem.lastRedisError = msg;
+    throw new Error(msg);
   }
   const data = await resp.json().catch(() => ({}));
-  if (data && data.error) throw new Error(String(data.error));
+  if (data && data.error) {
+    mem.lastRedisError = String(data.error).slice(0, 160);
+    throw new Error(mem.lastRedisError);
+  }
+  mem.lastRedisError = "";
   return data ? data.result : null;
 }
 
@@ -89,14 +101,14 @@ function getSessionSecret() {
   return cleanEnv("AUTH_SESSION_SECRET", "");
 }
 
-function isServerConfigured() {
+export function isServerConfigured() {
   const missing = [];
   const secret = getSessionSecret();
   if (!secret || secret.length < 16) missing.push("AUTH_SESSION_SECRET (mín. 16 chars, recomendado 32+)");
   return { ok: missing.length === 0, missing, hasRedis: hasRedis() };
 }
 
-function setSecurityHeaders(res) {
+export function setSecurityHeaders(res) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
   res.setHeader("Pragma", "no-cache");
   res.setHeader("Expires", "0");
@@ -105,22 +117,56 @@ function setSecurityHeaders(res) {
   res.setHeader("Referrer-Policy", "no-referrer");
 }
 
-function applyCors(req, res) {
+function normalizeOriginString(val) {
+  const raw = String(val || "").trim().replace(/\/+$/, "");
+  if (!raw) return "";
+  try {
+    return new URL(raw).origin.toLowerCase();
+  } catch (_) {
+    try {
+      return new URL(`https://${raw}`).origin.toLowerCase();
+    } catch (_2) {
+      return raw.toLowerCase();
+    }
+  }
+}
+
+function getAllowedOriginsSet(req) {
+  const set = new Set();
+  const host = String((req.headers && req.headers.host) || "").trim().toLowerCase();
+  const fwdHost = String((req.headers && req.headers["x-forwarded-host"]) || "").trim().toLowerCase();
+  const fwdProto = String((req.headers && req.headers["x-forwarded-proto"]) || "https").split(",")[0].trim().toLowerCase();
+
+  [host, fwdHost].forEach((h) => {
+    if (!h) return;
+    set.add(`${fwdProto}://${h}`);
+    set.add(`https://${h}`);
+    set.add(`http://${h}`);
+  });
+
+  [cleanEnv("VERCEL_URL"), cleanEnv("VERCEL_PROJECT_PRODUCTION_URL"), cleanEnv("VERCEL_BRANCH_URL")].forEach((v) => {
+    const norm = normalizeOriginString(v);
+    if (norm) set.add(norm);
+  });
+
+  const rawAllowed = cleanEnv("ALLOWED_ORIGIN", "");
+  if (rawAllowed && rawAllowed !== "*") {
+    rawAllowed.split(",").forEach((entry) => {
+      const norm = normalizeOriginString(entry);
+      if (norm) set.add(norm);
+    });
+  }
+  return set;
+}
+
+export function applyCors(req, res) {
   const reqOrigin = String((req.headers && req.headers.origin) || "").trim();
-  const host = String((req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "").trim();
+  const normOrigin = normalizeOriginString(reqOrigin);
   const rawAllowed = cleanEnv("ALLOWED_ORIGIN", "");
 
-  if (reqOrigin) {
-    let originAllowed = false;
-    try {
-      const originHost = new URL(reqOrigin).host;
-      if (host && originHost === host) originAllowed = true;
-    } catch (_) {}
-    if (!originAllowed && rawAllowed) {
-      const allowedList = rawAllowed.split(",").map((s) => s.trim()).filter(Boolean);
-      if (allowedList.includes(reqOrigin)) originAllowed = true;
-    }
-    if (originAllowed) {
+  if (reqOrigin && normOrigin) {
+    const allowedSet = getAllowedOriginsSet(req);
+    if (rawAllowed === "*" || allowedSet.has(normOrigin)) {
       res.setHeader("Access-Control-Allow-Origin", reqOrigin);
       res.setHeader("Access-Control-Allow-Credentials", "true");
       res.setHeader("Vary", "Origin");
@@ -131,34 +177,41 @@ function applyCors(req, res) {
   res.setHeader("Access-Control-Max-Age", "86400");
 }
 
-function isOriginTrustedForMutation(req) {
-  const reqOrigin = String((req.headers && req.headers.origin) || "").trim();
+export function isOriginTrustedForMutation(req) {
   const xrw = String((req.headers && req.headers["x-requested-with"]) || "").trim();
   if (xrw !== "PulseFlow") return false;
-  if (!reqOrigin) return true; // Petición same-origin sin cabecera Origin o curl administrativo
-  const host = String((req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "").trim();
-  try {
-    const originHost = new URL(reqOrigin).host;
-    if (host && originHost === host) return true;
-  } catch (_) {
-    return false;
-  }
+
+  const reqOrigin = String((req.headers && req.headers.origin) || "").trim();
+  if (!reqOrigin || reqOrigin === "null") return true; // same-origin sin Origin o navegadores embebidos estrictos con cabecera X-Requested-With
+
+  const normOrigin = normalizeOriginString(reqOrigin);
+  if (!normOrigin) return false;
   const rawAllowed = cleanEnv("ALLOWED_ORIGIN", "");
-  if (rawAllowed) {
-    const allowedList = rawAllowed.split(",").map((s) => s.trim()).filter(Boolean);
-    if (allowedList.includes(reqOrigin)) return true;
-  }
+  if (rawAllowed === "*") return true;
+  const allowedSet = getAllowedOriginsSet(req);
+  if (allowedSet.has(normOrigin)) return true;
+
+  // Fallback extra: comparar solo el host contra req.headers.host / x-forwarded-host
+  try {
+    const originHost = new URL(normOrigin).host.toLowerCase();
+    const h1 = String((req.headers && req.headers.host) || "").split(",")[0].trim().toLowerCase();
+    const h2 = String((req.headers && req.headers["x-forwarded-host"]) || "").split(",")[0].trim().toLowerCase();
+    if (originHost && (originHost === h1 || originHost === h2)) return true;
+  } catch (_) {}
+
   return false;
 }
 
 function isHttpsRequest(req) {
-  const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "").toLowerCase();
-  if (proto.includes("https")) return true;
-  const host = String((req.headers && req.headers.host) || "");
-  return !/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const protoRaw = String((req.headers && req.headers["x-forwarded-proto"]) || "").split(",")[0].trim().toLowerCase();
+  if (protoRaw === "https") return true;
+  if (protoRaw === "http") return false;
+  const host = String((req.headers && req.headers.host) || "").trim();
+  if (/^(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(host)) return false;
+  return true;
 }
 
-function getClientIp(req) {
+export function getClientIp(req) {
   const xff = String((req.headers && req.headers["x-forwarded-for"]) || "").trim();
   if (xff) return xff.split(",")[0].trim().slice(0, 64);
   return String((req.socket && req.socket.remoteAddress) || "unknown").slice(0, 64);
@@ -187,19 +240,28 @@ function validateStrongPassword(pw) {
   return "";
 }
 
-function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(String(password), salt, 64, SCRYPT_OPTS).toString("hex");
-  return `scrypt$${salt}$${hash}`;
+function scryptAsync(password, salt, keyLen = 64) {
+  return new Promise((resolve, reject) => {
+    crypto.scrypt(String(password), salt, keyLen, SCRYPT_OPTS, (err, derived) => {
+      if (err) reject(err);
+      else resolve(derived);
+    });
+  });
 }
 
-function verifyPassword(password, storedHash) {
+async function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = await scryptAsync(password, salt, 64);
+  return `scrypt$${salt}$${derived.toString("hex")}`;
+}
+
+async function verifyPassword(password, storedHash) {
   const parts = String(storedHash || "").split("$");
   if (parts.length !== 3 || parts[0] !== "scrypt") return false;
   const [, salt, hexHash] = parts;
   if (!salt || !hexHash) return false;
   try {
-    const derived = crypto.scryptSync(String(password), salt, 64, SCRYPT_OPTS);
+    const derived = await scryptAsync(password, salt, 64);
     const expected = Buffer.from(hexHash, "hex");
     if (derived.length !== expected.length) return false;
     return crypto.timingSafeEqual(derived, expected);
@@ -208,8 +270,13 @@ function verifyPassword(password, storedHash) {
   }
 }
 
-// Dummy hash calculado una sola vez para mitigar timing attacks cuando el correo no existe
-const DUMMY_HASH = hashPassword(crypto.randomBytes(24).toString("base64url"));
+let cachedDummyHash = "";
+async function getDummyHash() {
+  if (!cachedDummyHash) {
+    cachedDummyHash = await hashPassword(crypto.randomBytes(24).toString("base64url"));
+  }
+  return cachedDummyHash;
+}
 
 function base64UrlEncode(input) {
   return Buffer.from(input).toString("base64url");
@@ -273,7 +340,7 @@ function setSessionCookie(req, res, token) {
     `${COOKIE_NAME}=${encodeURIComponent(token)}`,
     "Path=/",
     "HttpOnly",
-    "SameSite=Strict",
+    "SameSite=Lax",
     `Max-Age=${SESSION_TTL_SEC}`
   ];
   if (isHttpsRequest(req)) parts.push("Secure");
@@ -285,14 +352,14 @@ function clearSessionCookie(req, res) {
     `${COOKIE_NAME}=`,
     "Path=/",
     "HttpOnly",
-    "SameSite=Strict",
+    "SameSite=Lax",
     "Max-Age=0"
   ];
   if (isHttpsRequest(req)) parts.push("Secure");
   res.setHeader("Set-Cookie", parts.join("; "));
 }
 
-async function readBody(req) {
+export async function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") {
     try { return JSON.parse(req.body); } catch (_) { return {}; }
@@ -303,7 +370,7 @@ async function readBody(req) {
       let total = 0;
       for await (const chunk of req) {
         total += chunk.length;
-        if (total > 64 * 1024) break; // Límite de 64 KB
+        if (total > 256 * 1024) break; // Límite de 256 KB
         chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
       }
       const raw = Buffer.concat(chunks).toString("utf8").trim();
@@ -317,7 +384,7 @@ async function readBody(req) {
 }
 
 // =========================================================================
-// CAPA DE ALMACENAMIENTO (REDIS HASH ATÓMICO + FALLBACK MEMORIA)
+// CAPA DE ALMACENAMIENTO (REDIS HASH ATÓMICO + FALLBACK MEMORIA SEGURO)
 // =========================================================================
 function sanitizePublicUser(u) {
   if (!u) return null;
@@ -336,14 +403,24 @@ function sanitizePublicUser(u) {
   };
 }
 
+function safeParseObj(raw) {
+  if (!raw) return null;
+  if (typeof raw === "object") return raw;
+  try { return JSON.parse(String(raw)); } catch (_) { return null; }
+}
+
 async function getUserByEmail(email) {
   const key = normalizeEmail(email);
   if (!key) return null;
   if (hasRedis()) {
     try {
       const raw = await redisCmd(["HGET", KEYS.USERS_HASH, key]);
-      if (!raw) return null;
-      return JSON.parse(raw);
+      const parsed = safeParseObj(raw);
+      if (parsed) {
+        mem.users[key] = parsed;
+        return parsed;
+      }
+      return null;
     } catch (err) {
       console.warn("[api/auth] Redis HGET fallback:", err.message);
     }
@@ -356,8 +433,13 @@ async function saveUser(userObj) {
   const record = Object.assign({}, userObj, { email: key });
   mem.users[key] = record;
   if (hasRedis()) {
-    await redisCmd(["HSET", KEYS.USERS_HASH, key, JSON.stringify(record)]);
-    return "redis";
+    try {
+      await redisCmd(["HSET", KEYS.USERS_HASH, key, JSON.stringify(record)]);
+      return "redis";
+    } catch (err) {
+      console.warn("[api/auth] Redis HSET error:", err.message);
+      return "memory";
+    }
   }
   return "memory";
 }
@@ -366,25 +448,27 @@ async function deleteUserByEmail(email) {
   const key = normalizeEmail(email);
   delete mem.users[key];
   if (hasRedis()) {
-    await redisCmd(["HDEL", KEYS.USERS_HASH, key]);
+    try { await redisCmd(["HDEL", KEYS.USERS_HASH, key]); } catch (_) {}
   }
 }
 
 async function listAllUsers() {
   if (hasRedis()) {
     try {
-      const flat = await redisCmd(["HGETALL", KEYS.USERS_HASH]);
-      if (Array.isArray(flat)) {
-        const list = [];
-        for (let i = 0; i < flat.length; i += 2) {
-          try {
-            const obj = JSON.parse(flat[i + 1]);
-            if (obj && obj.email) list.push(obj);
-          } catch (_) {}
+      const res = await redisCmd(["HGETALL", KEYS.USERS_HASH]);
+      const list = [];
+      if (Array.isArray(res)) {
+        for (let i = 0; i < res.length; i += 2) {
+          const obj = safeParseObj(res[i + 1]);
+          if (obj && obj.email) list.push(obj);
         }
-        return list.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+      } else if (res && typeof res === "object") {
+        Object.values(res).forEach((v) => {
+          const obj = safeParseObj(v);
+          if (obj && obj.email) list.push(obj);
+        });
       }
-      return [];
+      return list.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
     } catch (err) {
       console.warn("[api/auth] Redis HGETALL fallback:", err.message);
     }
@@ -395,8 +479,14 @@ async function listAllUsers() {
 async function saveSession(sid, data) {
   mem.sessions[sid] = Object.assign({}, data, { expMs: Date.now() + SESSION_TTL_SEC * 1000 });
   if (hasRedis()) {
-    await redisCmd(["SET", `${KEYS.SESS_PREFIX}${sid}`, JSON.stringify(data), "EX", String(SESSION_TTL_SEC)]);
+    try {
+      await redisCmd(["SET", `${KEYS.SESS_PREFIX}${sid}`, JSON.stringify(data), "EX", String(SESSION_TTL_SEC)]);
+      return "redis";
+    } catch (err) {
+      console.warn("[api/auth] Redis SET session error:", err.message);
+    }
   }
+  return "memory";
 }
 
 async function getSession(sid) {
@@ -404,8 +494,10 @@ async function getSession(sid) {
   if (hasRedis()) {
     try {
       const raw = await redisCmd(["GET", `${KEYS.SESS_PREFIX}${sid}`]);
-      if (!raw) return null;
-      return JSON.parse(raw);
+      const parsed = safeParseObj(raw);
+      if (parsed) return parsed;
+      // Solo devolver null si Redis respondió sin error (evita perder sesiones válidas durante error momentáneo)
+      if (!mem.lastRedisError) return null;
     } catch (_) {}
   }
   const s = mem.sessions[sid];
@@ -448,7 +540,7 @@ async function readAuditLogs() {
     try {
       const arr = await redisCmd(["LRANGE", KEYS.AUDIT_LIST, "0", "99"]);
       if (Array.isArray(arr)) {
-        return arr.map((s) => { try { return JSON.parse(s); } catch (_) { return null; } }).filter(Boolean);
+        return arr.map((s) => safeParseObj(s)).filter(Boolean);
       }
     } catch (_) {}
   }
@@ -530,10 +622,20 @@ async function clearAccountFailures(emailKey, ip) {
 // =========================================================================
 // BOOTSTRAP INICIAL DEL SUPERADMIN (DESDE VARIABLES DE ENTORNO DE VERCEL)
 // =========================================================================
+function getBootstrapAdminDiagnostics() {
+  const adminEmail = normalizeEmail(cleanEnv("AUTH_ADMIN_EMAIL", ""));
+  const adminPass = cleanEnv("AUTH_ADMIN_PASSWORD", "");
+  if (!adminEmail && !adminPass) return { configured: false, issue: "Faltan AUTH_ADMIN_EMAIL y AUTH_ADMIN_PASSWORD en Vercel." };
+  if (!adminEmail || !isValidEmail(adminEmail)) return { configured: false, issue: "AUTH_ADMIN_EMAIL no es un correo válido." };
+  if (!adminPass || adminPass.length < 8) return { configured: false, issue: "AUTH_ADMIN_PASSWORD debe tener al menos 8 caracteres." };
+  return { configured: true, issue: "" };
+}
+
 async function ensureBootstrapUsers() {
   const adminEmail = normalizeEmail(cleanEnv("AUTH_ADMIN_EMAIL", ""));
   const adminPass = cleanEnv("AUTH_ADMIN_PASSWORD", "");
   const adminName = cleanEnv("AUTH_ADMIN_NAME", "Administrador Principal");
+  const forceResetAdmin = cleanEnv("AUTH_RESET_ADMIN_ON_BOOT", "") === "1";
 
   if (adminEmail && isValidEmail(adminEmail) && adminPass && adminPass.length >= 8) {
     const existing = await getUserByEmail(adminEmail);
@@ -545,7 +647,7 @@ async function ensureBootstrapUsers() {
         role: "SuperAdmin",
         area: "Operaciones",
         status: "Activo",
-        passwordHash: hashPassword(adminPass),
+        passwordHash: await hashPassword(adminPass),
         mustChangePassword: false,
         tokenVersion: 1,
         createdAt: new Date().toISOString(),
@@ -557,6 +659,21 @@ async function ensureBootstrapUsers() {
         severity: "Info",
         detail: `SuperAdmin inicial creado desde variables de entorno: ${adminEmail}`
       });
+    } else if (forceResetAdmin) {
+      const samePw = await verifyPassword(adminPass, existing.passwordHash);
+      if (!samePw || existing.status !== "Activo") {
+        existing.passwordHash = await hashPassword(adminPass);
+        existing.status = "Activo";
+        existing.mustChangePassword = false;
+        existing.role = "SuperAdmin";
+        await saveUser(existing);
+        await appendAudit({
+          actor: "Bootstrap Vercel",
+          action: "ADMIN_FORCE_RESET",
+          severity: "Advertencia",
+          detail: `Contraseña de SuperAdmin sincronizada desde AUTH_ADMIN_PASSWORD (${adminEmail}).`
+        });
+      }
     }
   }
 
@@ -581,7 +698,7 @@ async function ensureBootstrapUsers() {
             role,
             area,
             status: "Activo",
-            passwordHash: hashPassword(pw),
+            passwordHash: await hashPassword(pw),
             mustChangePassword: Boolean(item.mustChangePassword !== false),
             tokenVersion: 1,
             createdAt: new Date().toISOString(),
@@ -593,7 +710,7 @@ async function ensureBootstrapUsers() {
   }
 }
 
-async function authenticateRequest(req) {
+export async function authenticateRequest(req) {
   const token = extractToken(req);
   if (!token) return null;
   const payload = verifySignedToken(token);
@@ -603,10 +720,17 @@ async function authenticateRequest(req) {
     getSession(payload.sid),
     getUserByEmail(payload.sub)
   ]);
-  if (!session || !user) return null;
+
+  // Si Redis se cayó temporalmente en un cold-start, no dejamos pasar usuarios inexistentes ni revocados:
+  // si Redis no está disponible pero el token HMAC es válido y el usuario coincide en memoria, pasa;
+  // si existe el usuario en storage, verificamos status y tokenVersion estrictamente.
+  if (!user) return null;
   if (user.status !== "Activo") return null;
   if (Number(user.tokenVersion || 1) !== Number(payload.tv || 0)) return null;
-  if (session.email !== user.email) return null;
+  if (session && session.email !== user.email) return null;
+  // Si hay Redis operativo y la sesión fue borrada (logout explícito), rechazar inmediatamente
+  if (hasRedis() && !mem.lastRedisError && !session) return null;
+  if (!hasRedis() && !session) return null;
 
   return { user, session, sid: payload.sid, token };
 }
@@ -648,18 +772,36 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     if (action === "status") {
       let userCount = 0;
+      let redisPingOk = false;
+      if (hasRedis()) {
+        try {
+          const pong = await redisCmd(["PING"]);
+          redisPingOk = pong === "PONG" || Boolean(pong);
+        } catch (_) {
+          redisPingOk = false;
+        }
+      }
       if (cfg.ok) {
         try {
           await ensureBootstrapUsers();
           userCount = (await listAllUsers()).length;
         } catch (_) {}
       }
+      const bootDiag = getBootstrapAdminDiagnostics();
+      const effectivePersistence = hasRedis() && redisPingOk ? "redis" : "memory";
       return res.status(cfg.ok ? 200 : 503).json({
         ok: cfg.ok,
+        authVersion: "v2",
         configured: cfg.ok,
         missing: cfg.missing,
-        persistence: hasRedis() ? "redis" : "memory",
+        persistence: effectivePersistence,
+        redisConfigured: hasRedis(),
+        redisOk: redisPingOk,
+        redisError: hasRedis() && !redisPingOk ? (mem.lastRedisError || "No se pudo conectar con Upstash Redis.") : "",
+        bootstrapAdminConfigured: bootDiag.configured,
+        bootstrapAdminIssue: bootDiag.issue,
         hasAllowlistUsers: userCount > 0,
+        userCount,
         sessionTtlSec: SESSION_TTL_SEC
       });
     }
@@ -683,7 +825,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         user: sanitizePublicUser(auth.user),
-        persistence: hasRedis() ? "redis" : "memory"
+        persistence: hasRedis() && !mem.lastRedisError ? "redis" : "memory"
       });
     }
 
@@ -696,7 +838,8 @@ export default async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         users,
-        persistence: hasRedis() ? "redis" : "memory"
+        persistence: hasRedis() && !mem.lastRedisError ? "redis" : "memory",
+        redisError: mem.lastRedisError || ""
       });
     }
 
@@ -714,7 +857,11 @@ export default async function handler(req, res) {
 
   if (req.method === "POST") {
     if (!isOriginTrustedForMutation(req)) {
-      return res.status(403).json({ ok: false, code: "CSRF_BLOCKED", error: "Solicitud rechazada por política de seguridad (Origin/CSRF)." });
+      return res.status(403).json({
+        ok: false,
+        code: "CSRF_BLOCKED",
+        error: "Solicitud rechazada por validación de origen (revisa ALLOWED_ORIGIN en Vercel)."
+      });
     }
     if (!cfg.ok) {
       return res.status(503).json({
@@ -729,7 +876,6 @@ export default async function handler(req, res) {
     const body = await readBody(req);
     const postAction = String((body && body.action) || "").trim().toLowerCase();
 
-    // Registro público deshabilitado permanentemente (solo lista blanca administrada)
     if (postAction === "register") {
       return res.status(403).json({
         ok: false,
@@ -757,17 +903,21 @@ export default async function handler(req, res) {
 
       const allUsers = await listAllUsers();
       if (allUsers.length === 0) {
+        const bootDiag = getBootstrapAdminDiagnostics();
         return res.status(503).json({
           ok: false,
           code: "NO_USERS_SEEDED",
-          error: "Aún no hay usuarios permitidos. Define AUTH_ADMIN_EMAIL y AUTH_ADMIN_PASSWORD en Vercel."
+          error: bootDiag.issue || "Aún no hay usuarios permitidos. Define AUTH_ADMIN_EMAIL y AUTH_ADMIN_PASSWORD en Vercel."
         });
       }
 
       const user = await getUserByEmail(email);
-      const pwValid = user
-        ? verifyPassword(password, user.passwordHash)
-        : verifyPassword(password, DUMMY_HASH) && false;
+      let pwValid = false;
+      if (user) {
+        pwValid = await verifyPassword(password, user.passwordHash);
+      } else {
+        await verifyPassword(password, await getDummyHash());
+      }
 
       if (!user || !pwValid) {
         const failInfo = await registerFailure(email, ip);
@@ -783,7 +933,9 @@ export default async function handler(req, res) {
         return res.status(401).json({
           ok: false,
           code: "INVALID_CREDENTIALS",
-          error: "Credenciales inválidas o usuario no autorizado."
+          error: hasRedis() && !mem.lastRedisError
+            ? "Credenciales inválidas o usuario no registrado en la lista blanca del servidor."
+            : "Credenciales inválidas. Aviso: Redis no respondió correctamente; los usuarios creados en memoria no se comparten entre dispositivos."
         });
       }
 
@@ -805,7 +957,7 @@ export default async function handler(req, res) {
       await clearAccountFailures(email, ip);
       user.lastAccess = new Date().toISOString();
       user.lastIp = ip;
-      await saveUser(user);
+      const savedIn = await saveUser(user);
 
       const sess = issueSessionResponse(req, res, user);
       await saveSession(sess.sid, { email: user.email, uid: user.id, ip, createdAt: new Date().toISOString() });
@@ -815,14 +967,15 @@ export default async function handler(req, res) {
         action: "LOGIN_OK",
         severity: "Info",
         ip,
-        detail: `Inicio de sesión verificado en servidor para ${user.email}.`
+        detail: `Inicio de sesión verificado en servidor (${savedIn}) para ${user.email}.`
       });
 
       return res.status(200).json({
         ok: true,
         user: sanitizePublicUser(user),
+        token: sess.token, // Respaldo Bearer para iOS Safari / Android WebView / navegadores in-app
         expiresAt: sess.expiresAt,
-        persistence: hasRedis() ? "redis" : "memory"
+        persistence: savedIn
       });
     }
 
@@ -851,7 +1004,7 @@ export default async function handler(req, res) {
     if (postAction === "change_password") {
       const currentPw = String(body.currentPassword || "");
       const newPw = String(body.newPassword || "");
-      if (!verifyPassword(currentPw, auth.user.passwordHash)) {
+      if (!(await verifyPassword(currentPw, auth.user.passwordHash))) {
         return res.status(401).json({ ok: false, error: "La contraseña actual no es correcta." });
       }
       const policyErr = validateStrongPassword(newPw);
@@ -860,13 +1013,12 @@ export default async function handler(req, res) {
         return res.status(400).json({ ok: false, error: "La nueva contraseña debe ser diferente a la actual." });
       }
 
-      auth.user.passwordHash = hashPassword(newPw);
+      auth.user.passwordHash = await hashPassword(newPw);
       auth.user.mustChangePassword = false;
       auth.user.tokenVersion = Number(auth.user.tokenVersion || 1) + 1;
       await saveUser(auth.user);
       await deleteSession(auth.sid);
 
-      // Emitir sesión fresca para mantener conectado al usuario en este dispositivo mientras invalida las demás
       const fresh = issueSessionResponse(req, res, auth.user);
       await saveSession(fresh.sid, { email: auth.user.email, uid: auth.user.id, ip, createdAt: new Date().toISOString() });
 
@@ -877,7 +1029,7 @@ export default async function handler(req, res) {
         ip,
         detail: `Contraseña actualizada y sesiones previas invalidadas para ${auth.user.email}.`
       });
-      return res.status(200).json({ ok: true, user: sanitizePublicUser(auth.user), expiresAt: fresh.expiresAt });
+      return res.status(200).json({ ok: true, user: sanitizePublicUser(auth.user), token: fresh.token, expiresAt: fresh.expiresAt });
     }
 
     // A partir de aquí: solo SuperAdmin o Admin Empresa
@@ -914,21 +1066,21 @@ export default async function handler(req, res) {
         role,
         area,
         status: "Activo",
-        passwordHash: hashPassword(tempPassword),
+        passwordHash: await hashPassword(tempPassword),
         mustChangePassword: true,
         tokenVersion: 1,
         createdAt: new Date().toISOString(),
         lastAccess: "Nunca"
       };
-      await saveUser(newUser);
+      const store = await saveUser(newUser);
       await appendAudit({
         actor: `${auth.user.name} (${auth.user.role})`,
         action: "USER_CREATED",
         severity: "Info",
         ip,
-        detail: `Usuario autorizado añadido: ${name} <${email}> (${role} · ${area}).`
+        detail: `Usuario autorizado añadido (${store}): ${name} <${email}> (${role} · ${area}).`
       });
-      return res.status(201).json({ ok: true, user: sanitizePublicUser(newUser) });
+      return res.status(201).json({ ok: true, user: sanitizePublicUser(newUser), persistence: store });
     }
 
     if (postAction === "update_user") {
@@ -1016,7 +1168,7 @@ export default async function handler(req, res) {
       }
       const pwErr = validateStrongPassword(tempPassword);
       if (pwErr) return res.status(400).json({ ok: false, error: pwErr });
-      target.passwordHash = hashPassword(tempPassword);
+      target.passwordHash = await hashPassword(tempPassword);
       target.mustChangePassword = true;
       target.status = "Activo";
       target.tokenVersion = Number(target.tokenVersion || 1) + 1;
