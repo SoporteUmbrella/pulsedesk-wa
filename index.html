@@ -718,7 +718,7 @@
                 </div>
                 <div class="min-w-0">
                     <h2 class="font-extrabold text-white text-lg leading-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h2>
-                    <p class="text-[11px] text-slate-400 truncate">Umbrella Technology LLC · Acceso Restringido &amp; RBAC</p>
+                    <p class="text-[11px] text-slate-400 truncate">Umbrella Technology LLC · Florida, Estados Unidos</p>
                 </div>
             </div>
 
@@ -855,7 +855,7 @@
             </div>
             <div class="hidden xl:block min-w-0 flex-1">
                 <h1 class="font-extrabold text-white text-sm tracking-tight truncate">PulseFlow <span class="text-emerald-400">Enterprise</span></h1>
-                <p class="text-[10px] text-slate-400 font-medium truncate" title="Umbrella Technology LLC — Enterprise CRM • Incidencias &amp; IA">Umbrella Technology LLC</p>
+                <p class="text-[10px] text-slate-400 font-medium truncate" title="Umbrella Technology LLC — Florida, Estados Unidos · Enterprise CRM • Incidencias &amp; IA">Umbrella Technology LLC</p>
             </div>
         </div>
 
@@ -1197,7 +1197,7 @@
                     <select id="detail-assignee" onchange="updateChatAssignee(this.value)" class="w-full text-xs font-semibold bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-slate-100"></select>
                 </div>
                 <div class="bg-[#0d1110] p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
-                    <div class="flex justify-between gap-2"><span class="text-slate-500">Ciudad:</span><span id="detail-city" class="font-semibold text-slate-200 truncate">--</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500">Ubicación:</span><span id="detail-city" class="font-semibold text-slate-200 truncate">--</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-500">Modelo:</span><span id="detail-model" class="font-semibold text-emerald-400 truncate max-w-[130px]">--</span></div>
                 </div>
                 <div>
@@ -1636,7 +1636,7 @@
               <input
                 id="waSenderInput"
                 type="text"
-                placeholder="Nombre o teléfono (ej. Sofía Mendoza · +58 412-5550192)"
+                placeholder="Nombre o teléfono (ej. Sofía Mendoza · +1 305-555-0192)"
                 class="w-full mb-2 text-xs font-semibold text-forest-300 bg-forest-950/60 focus:bg-forest-950 px-2.5 py-1.5 rounded-lg border border-forest-800/70 focus:outline-none focus:ring-2 focus:ring-forest-500/30"
               />
               <textarea
@@ -2144,8 +2144,8 @@
                             <div class="flex flex-wrap items-center gap-1.5 -mt-1.5">
                                 <span class="text-[10px] text-slate-500 font-semibold">Horarios rápidos:</span>
                                 <button type="button" onclick="pfSetQuickHours('Atención automatizada 24/7')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">24/7</button>
-                                <button type="button" onclick="pfSetQuickHours('Lun-Vie 8:00 AM - 5:00 PM (VE)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Vie 8-5</button>
-                                <button type="button" onclick="pfSetQuickHours('Lun-Dom 7:00 AM - 10:00 PM (VE)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Dom 7-10</button>
+                                <button type="button" onclick="pfSetQuickHours('Lun-Vie 8:00 AM - 5:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Vie 8-5</button>
+                                <button type="button" onclick="pfSetQuickHours('Lun-Dom 7:00 AM - 10:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Dom 7-10</button>
                             </div>
 
                             <div class="space-y-1.5">
@@ -2945,7 +2945,7 @@
                     </div>
                     <div>
                         <label id="nc-phone-label" class="block font-semibold text-slate-300 mb-1">Número WhatsApp (con código país) *</label>
-                        <input id="nc-phone" type="text" required oninput="updateNewChatPhonePreview()" placeholder="Ej. +58 412-2800041" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                        <input id="nc-phone" type="text" required oninput="updateNewChatPhonePreview()" placeholder="Ej. +1 305-555-0199" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
                         <p id="nc-phone-preview" class="text-[10px] text-slate-500 mt-1">Se vinculará como: —</p>
                     </div>
                 </div>
@@ -2970,8 +2970,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-300 mb-1">Ciudad</label>
-                        <input id="nc-city" type="text" value="Caracas" placeholder="Ej. Caracas" class="w-full rounded-xl px-3 py-2 text-xs">
+                        <label class="block font-semibold text-slate-300 mb-1">Ubicación</label>
+                        <input id="nc-city" type="text" value="Florida, Estados Unidos" placeholder="Ej. Florida, Estados Unidos" class="w-full rounded-xl px-3 py-2 text-xs">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3215,7 +3215,7 @@
                     <div class="pt-3 border-t border-slate-800 space-y-2.5">
                         <span class="block font-bold text-slate-300 uppercase text-[10px] tracking-wider">Prueba rápida de envío real por Meta API</span>
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <input id="wb-quick-to" type="text" placeholder="Número destino (ej. 584122800041)" class="sm:col-span-4 rounded-xl px-3 py-2 text-xs font-mono">
+                            <input id="wb-quick-to" type="text" placeholder="Número destino (ej. 13055550199)" class="sm:col-span-4 rounded-xl px-3 py-2 text-xs font-mono">
                             <input id="wb-quick-text" type="text" value="Prueba desde PulseFlow Enterprise" placeholder="Mensaje de prueba..." class="sm:col-span-5 rounded-xl px-3 py-2 text-xs">
                             <button type="button" onclick="sendQuickWaBridgeTest()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
                                 <i class="fa-solid fa-paper-plane mr-1"></i>Enviar prueba
@@ -3236,7 +3236,7 @@
                                 <button type="button" onclick="fillWbSamplePayload('meta')" class="text-[11px] font-semibold text-sky-400 hover:underline">Ejemplo Meta Cloud</button>
                             </div>
                         </div>
-                        <textarea id="wb-test-payload" rows="3" placeholder='{"from":"584122800041","senderName":"Gregorio","text":"Hola, me confirman mi reserva?"}' class="w-full rounded-xl p-2.5 text-[11px] font-mono bg-black"></textarea>
+                        <textarea id="wb-test-payload" rows="3" placeholder='{"from":"13055550199","senderName":"Carlos","text":"Hola, solicito soporte desde Florida."}' class="w-full rounded-xl p-2.5 text-[11px] font-mono bg-black"></textarea>
                         <div class="flex justify-end">
                             <button type="button" onclick="injectWbTestPayload()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold transition">
                                 <i class="fa-solid fa-bolt mr-1"></i>Procesar Payload en Bandeja
@@ -3982,7 +3982,7 @@
                 <input type="hidden" id="kb-edit-idx">
                 <div class="space-y-1.5">
                     <label for="kb-topic" class="block font-semibold text-slate-300">Tema / Pregunta frecuente *</label>
-                    <input id="kb-topic" type="text" required maxlength="140" placeholder="Ej. Métodos de Pago y Tasa BCV" class="w-full border rounded-xl px-3 py-2 text-xs">
+                    <input id="kb-topic" type="text" required maxlength="140" placeholder="Ej. Métodos de Pago y Facturación" class="w-full border rounded-xl px-3 py-2 text-xs">
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="document.getElementById('kb-topic').value='Métodos de Pago'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
                         <button type="button" onclick="document.getElementById('kb-topic').value='Tarifas y Precios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
@@ -3996,7 +3996,7 @@
                         <label for="kb-content" class="block font-semibold text-slate-300">Información oficial (Gemini la usará tal cual) *</label>
                         <span id="kb-content-count" class="text-[10px] font-mono text-slate-500">0 / 2000</span>
                     </div>
-                    <textarea id="kb-content" rows="5" required maxlength="2000" oninput="document.getElementById('kb-content-count').textContent=this.value.length+' / 2000'" placeholder="Ej. Aceptamos Zelle, Pago Móvil a tasa oficial BCV del día y Binance USDT." class="w-full border rounded-xl p-3 text-xs leading-relaxed"></textarea>
+                    <textarea id="kb-content" rows="5" required maxlength="2000" oninput="document.getElementById('kb-content-count').textContent=this.value.length+' / 2000'" placeholder="Ej. Aceptamos Zelle, ACH, transferencia bancaria en USD y tarjetas de crédito." class="w-full border rounded-xl p-3 text-xs leading-relaxed"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
                     <button type="button" onclick="closeModal('modal-kb')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
@@ -4133,7 +4133,7 @@
         const MODEL_TEMPLATES = {
             'Umbrella Technology LLC': {
                 prompt: 'Eres el Agente IA oficial de Umbrella Technology LLC. Atiendes consultas comerciales, soporte técnico de la plataforma, integraciones API y seguimiento de incidencias con claridad, precisión y trato profesional.',
-                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (VE)',
+                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (ET · Florida)',
                 escalation: 'Escalar a humano si solicitan facturación especial, reembolsos, incidencias críticas de producción o acuerdos corporativos.',
                 kb: [
                     { topic: 'Sobre Umbrella Technology LLC', content: 'Umbrella Technology LLC es la compañía propietaria y operadora de PulseFlow Enterprise (CRM omnicanal, gestión de incidencias e IA).' },
@@ -4142,11 +4142,11 @@
                 ]
             },
             'E-commerce / Tienda Online': {
-                prompt: 'Eres el Asistente Comercial IA de la tienda online. Recomiendas productos tecnológicos, verificas stock, explicas garantías y gestionas envíos nacionales por MRW, Zoom y delivery en Caracas.',
+                prompt: 'Eres el Asistente Comercial IA de la tienda online. Recomiendas productos tecnológicos, verificas stock, explicas garantías y gestionas envíos en Estados Unidos por UPS, FedEx, USPS y entrega local en Florida.',
                 tone: 'Ejecutivo', temp: 0.3, hours: 'Lun-Sáb 8:00 AM - 8:00 PM',
                 escalation: 'Escalar a Soporte Técnico si reportan defecto de fábrica o garantía.',
                 kb: [
-                    { topic: 'Envíos Nacionales y Delivery', content: 'Delivery gratis en Caracas por compras >$50. Envíos a todo el país por MRW y Zoom asegurados.' },
+                    { topic: 'Envíos Nacionales y Entrega Local', content: 'Entrega local disponible en Florida. Envíos asegurados a todo Estados Unidos por UPS, FedEx y USPS.' },
                     { topic: 'Garantía de Equipos', content: 'Todos los smartphones y laptops cuentan con 6 meses de garantía directa por defectos de fábrica.' }
                 ]
             },
@@ -4156,7 +4156,7 @@
                 escalation: 'Escalar inmediatamente a Triaje/Enfermería ante síntomas graves o emergencias.',
                 kb: [
                     { topic: 'Requisitos Laboratorio', content: 'Ayuno de 8 a 12 horas para perfil lipídico y glicemia. Resultados el mismo día vía WhatsApp.' },
-                    { topic: 'Seguros Aceptados', content: 'Trabajamos con Mercantil Seguros, Seguros Caracas, Pirámide y pago particular.' }
+                    { topic: 'Seguros Aceptados', content: 'Aceptamos los principales seguros médicos en Florida y atención particular.' }
                 ]
             },
             'Inmobiliaria': {
@@ -4214,14 +4214,14 @@
                     id: 'umbrella-tech',
                     name: 'Umbrella Technology LLC',
                     aiConfig: { model: 'Umbrella Technology LLC', ...JSON.parse(JSON.stringify(MODEL_TEMPLATES['Umbrella Technology LLC'])) },
-                    users: makeDefaultUsers('umbrella.com.ve'),
+                    users: makeDefaultUsers('umbrella.us'),
                     apiKeys: makeApiKeys('UMB'),
                     chats: [
-                        { id: 'c1', name: 'Contacto Comercial', phone: '+58 412-0000101', city: 'Caracas', channel: 'whatsapp', area: 'Soporte', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Consulta inicial sobre la plataforma de Umbrella Technology LLC.', messages: [
+                        { id: 'c1', name: 'Contacto Comercial', phone: '+1 305-555-0101', city: 'Florida, Estados Unidos', channel: 'whatsapp', area: 'Soporte', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Consulta inicial sobre la plataforma de Umbrella Technology LLC.', messages: [
                             { sender: 'passenger', text: 'Hola! Quisiera conocer los módulos y canales de soporte de Umbrella Technology LLC.', time: '10:00 AM' },
                             { sender: 'ai', text: '¡Hola! Bienvenido a Umbrella Technology LLC. Gestionamos atención omnicanal, incidencias, Centro JSON e IA desde PulseFlow Enterprise. ¿En qué podemos ayudarte hoy?', time: '10:00 AM' }
                         ]},
-                        { id: 'c2', name: 'Soporte Integraciones', phone: '@umbrella_soporte', city: 'Caracas', channel: 'telegram', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 0, notes: 'Seguimiento de integración API.', messages: [
+                        { id: 'c2', name: 'Soporte Integraciones', phone: '@umbrella_soporte', city: 'Florida, Estados Unidos', channel: 'telegram', area: 'Operaciones', assignee: 'Agente IA', aiEnabled: true, unread: 0, notes: 'Seguimiento de integración API.', messages: [
                             { sender: 'passenger', text: 'Buenas, necesitamos confirmar el estado de la integración API del panel.', time: '10:15 AM' }
                         ]}
                     ],
@@ -4253,8 +4253,8 @@
         const getCurrentUser = () => (typeof pfAuthState !== 'undefined' && pfAuthState.user) ? pfAuthState.user : (getTenant().users.find(u => u.id === appState.currentUserId) || { id: 'anon', name: 'No autenticado', email: '', role: 'Sin acceso', area: '' });
         const getChat = () => getTenant().chats.find(c => c.id === appState.selectedChatId) || getTenant().chats[0] || null;
         const getInitials = n => n.replace('@', '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
-        const getTime = () => new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
-        const getFullDateTime = () => new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const getTime = () => new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
+        const getFullDateTime = () => new Date().toLocaleString('es-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
         const escapeHtml = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
 
         function logAudit(module, severity, detail) {
@@ -4981,7 +4981,7 @@
                 aiConfig: { model, ...JSON.parse(JSON.stringify(MODEL_TEMPLATES[model])) },
                 users: makeDefaultUsers(domain),
                 apiKeys: makeApiKeys(id.substring(0, 3).toUpperCase()),
-                chats: [{ id: `c-${id}`, name: 'Cliente Demo', phone: '+58 414-0000000', city: 'Caracas', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Lead inicial.', messages: [{ sender: 'passenger', text: `Hola ${name}, quiero información de sus servicios.`, time: getTime() }] }],
+                chats: [{ id: `c-${id}`, name: 'Cliente Demo', phone: '+1 305-555-0100', city: 'Florida, Estados Unidos', channel: 'whatsapp', area: 'Ventas', assignee: 'Agente IA', aiEnabled: true, unread: 1, notes: 'Lead inicial.', messages: [{ sender: 'passenger', text: `Hola ${name}, quiero información de sus servicios.`, time: getTime() }] }],
                 cards: [{ id: `k-${id}`, title: `Lead Inicial — ${name}`, channel: 'whatsapp', area: 'Ventas', amount: 300, stage: 'lead' }],
                 areaMetrics: {
                     Ventas: { conv: 80, conversions: 22, frt: 11, aiRate: 85, sla: 97, rev: 4500 },
@@ -6559,7 +6559,7 @@
         }
 
         function pfRecordDesktopResult(res) {
-            pfNotifState.lastDesktopResult = Object.assign({ at: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }, res);
+            pfNotifState.lastDesktopResult = Object.assign({ at: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }) }, res);
             if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
             return pfNotifState.lastDesktopResult;
         }
@@ -6850,7 +6850,7 @@
                 const sample = {
                     chatId: 'pf-demo-yt',
                     senderName: 'Sofía Mendoza',
-                    phone: '+58 412-5550192',
+                    phone: '+1 305-555-0192',
                     channel: 'whatsapp',
                     area: 'Ventas',
                     type: 'text',
@@ -7402,7 +7402,7 @@
             const sample = {
                 chatId: 'pf-demo-notif',
                 senderName: 'Sofía Mendoza',
-                phone: '+58 412-5550192',
+                phone: '+1 305-555-0192',
                 channel: 'whatsapp',
                 area: 'Ventas',
                 type: 'text',
@@ -7720,7 +7720,7 @@
                             });
                             if (filteredChats.length === 0) {
                                 filteredChats.push({
-                                    id: 'c1', name: 'Contacto Comercial', phone: '+58 412-0000101', city: 'Caracas',
+                                    id: 'c1', name: 'Contacto Comercial', phone: '+1 305-555-0101', city: 'Florida, Estados Unidos',
                                     channel: 'whatsapp', area: 'Soporte', assignee: 'Agente IA', aiEnabled: true, unread: 0,
                                     notes: 'Consulta inicial sobre Umbrella Technology LLC.',
                                     messages: [
@@ -7761,7 +7761,34 @@
                     if (!activeChats.some(c => c && c.id === appState.selectedChatId)) {
                         appState.selectedChatId = activeChats[0]?.id || null;
                     }
-                    if (migratedCompany) {
+                    // Migración única de ubicación predeterminada: Caracas/Venezuela -> Florida, Estados Unidos
+                    let migratedFlorida = false;
+                    try {
+                        if (!localStorage.getItem('pf_migrated_florida_v1')) {
+                            Object.values(appState.tenants || {}).forEach(tenant => {
+                                if (!tenant) return;
+                                if (tenant.aiConfig && String(tenant.aiConfig.hours || '').trim() === 'Lun-Vie 8:00 AM - 6:00 PM (VE)') {
+                                    tenant.aiConfig.hours = 'Lun-Vie 8:00 AM - 6:00 PM (ET · Florida)';
+                                    migratedFlorida = true;
+                                }
+                                if (Array.isArray(tenant.chats)) {
+                                    tenant.chats.forEach(c => {
+                                        if (!c) return;
+                                        if (/^(caracas|venezuela)$/i.test(String(c.city || '').trim())) {
+                                            c.city = 'Florida, Estados Unidos';
+                                            migratedFlorida = true;
+                                        }
+                                        if (c.id === 'c1' && c.phone === '+58 412-0000101') {
+                                            c.phone = '+1 305-555-0101';
+                                            migratedFlorida = true;
+                                        }
+                                    });
+                                }
+                            });
+                            localStorage.setItem('pf_migrated_florida_v1', '1');
+                        }
+                    } catch (_) {}
+                    if (migratedCompany || migratedFlorida) {
                         pfSaveAppState();
                     }
                 }
@@ -7984,8 +8011,8 @@
                 replyToId: String(item.replyToId || (item.context && item.context.id) || ''),
                 receivedAtMs: validDate.getTime(),
                 timestamp: validDate.toISOString(),
-                fullDateLabel: validDate.toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-                timeLabel: validDate.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+                fullDateLabel: validDate.toLocaleString('es-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
+                timeLabel: validDate.toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
             };
         }
 
@@ -8402,7 +8429,7 @@
                 let data = null;
                 try { data = JSON.parse(rawText); } catch (_) { data = { raw: rawText.slice(0, 400) }; }
 
-                waBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                waBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' });
 
                 if (!resp.ok) {
                     waBridgeRuntime.connected = false;
@@ -8709,7 +8736,7 @@
                 if (elTotal) elTotal.textContent = String(sum.totalEvents || 0);
                 if (elMeta) elMeta.textContent = String(sum.totalMetaPosts || 0);
                 if (elMsgs) elMsgs.textContent = String(sum.totalWithMessages || 0);
-                if (elLast) elLast.textContent = sum.lastPostAt ? new Date(sum.lastPostAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+                if (elLast) elLast.textContent = sum.lastPostAt ? new Date(sum.lastPostAt).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }) : '—';
 
                 const mismatch = document.getElementById('wb-log-mismatch-banner');
                 if (mismatch) {
@@ -8733,7 +8760,7 @@
                 listEl.innerHTML = events.map(ev => {
                     const isOk = Number(ev.status || 200) < 400 && !ev.error;
                     const badgeCls = isOk ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/35' : 'bg-rose-950/80 text-rose-300 border-rose-500/35';
-                    const timeStr = ev.at ? new Date(ev.at).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+                    const timeStr = ev.at ? new Date(ev.at).toLocaleString('es-US', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }) : '';
                     const parts = [];
                     if (ev.object) parts.push(`obj: ${ev.object}`);
                     if (Array.isArray(ev.fields) && ev.fields.length) parts.push(`field: ${ev.fields.join(',')}`);
@@ -9246,13 +9273,13 @@
                 return;
             }
             const active = getChat();
-            const phone = pfOnlyDigits(document.getElementById('wb-quick-to')?.value || (active && active.channel === 'whatsapp' ? (active.waPhone || active.phone) : '')) || '584122800041';
+            const phone = pfOnlyDigits(document.getElementById('wb-quick-to')?.value || (active && active.channel === 'whatsapp' ? (active.waPhone || active.phone) : '')) || '13055550199';
             const testMsg = {
                 id: `test-rt-${Date.now()}`,
                 incoming: true,
                 from: phone,
                 senderName: (active && active.channel === 'whatsapp' && active.name) || 'Prueba Recepción Redis',
-                text: `Prueba recepción real OK (${new Date().toLocaleTimeString('es-VE')})`
+                text: `Prueba recepción real OK (${new Date().toLocaleTimeString('es-US', { timeZone: 'America/New_York' })})`
             };
             pfSetWbLog(`1) Enviando POST entrante a ${urlBase} ...`);
             try {
@@ -9354,7 +9381,7 @@
             const text = (document.getElementById('wb-quick-text')?.value || '').trim() || 'Prueba desde PulseFlow Enterprise';
             const useTpl = Boolean(document.getElementById('wb-quick-use-template')?.checked);
             if (!to || to.length < 7) {
-                showToast('Escribe un número con código de país (ej. 584122800041)', 'warning');
+                showToast('Escribe un número con código de país (ej. 13055550199)', 'warning');
                 return;
             }
             // Usar los valores actuales del modal aunque aún no hayan dado Guardar
@@ -9374,7 +9401,7 @@
         function fillWbSamplePayload(kind) {
             const box = document.getElementById('wb-test-payload');
             const active = getChat();
-            const phone = pfOnlyDigits(active && active.channel === 'whatsapp' ? (active.waPhone || active.phone) : '') || '584122800041';
+            const phone = pfOnlyDigits(active && active.channel === 'whatsapp' ? (active.waPhone || active.phone) : '') || '13055550199';
             const name = (active && active.channel === 'whatsapp' ? active.name : '') || 'Cliente Prueba WA';
             if (kind === 'meta') {
                 box.value = JSON.stringify({
@@ -9470,7 +9497,7 @@
                     : 'w-8 h-8 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center';
             }
             if (lblPhone) lblPhone.textContent = isTg ? 'Chat ID o @usuario Telegram *' : (isWa ? 'Número WhatsApp (con código país) *' : 'Usuario / Identificador *');
-            if (inpPhone) inpPhone.placeholder = isTg ? 'Ej. 123456789 o @usuario' : (isWa ? 'Ej. +58 412-2800041' : '@usuario o correo');
+            if (inpPhone) inpPhone.placeholder = isTg ? 'Ej. 123456789 o @usuario' : (isWa ? 'Ej. +1 305-555-0199' : '@usuario o correo');
             if (lblListen) lblListen.textContent = isTg ? 'Recibir mensajes de api/tg-bridge' : 'Recibir mensajes de api-wabridge';
             if (lblSend) lblSend.textContent = isTg ? 'Enviar inmediatamente por Telegram Bot al crear' : 'Enviar inmediatamente por API WA-Bridge al crear el chat';
             if (msgTypeWrap) msgTypeWrap.classList.toggle('hidden', !isWa);
@@ -9493,6 +9520,8 @@
             document.getElementById('nc-name').value = '';
             document.getElementById('nc-phone').value = '';
             document.getElementById('nc-channel').value = defaultChannel || 'whatsapp';
+            const ncCityEl = document.getElementById('nc-city');
+            if (ncCityEl) ncCityEl.value = 'Florida, Estados Unidos';
             document.getElementById('nc-notes').value = '';
             document.getElementById('nc-initial-msg').value = '';
             if (document.getElementById('nc-msg-type')) {
@@ -9524,7 +9553,12 @@
             }
             const digits = pfOnlyDigits(raw);
             if (!digits) { p.textContent = 'Se vinculará como: —'; return; }
-            const isLocalVE = /^0?(412|414|416|424|426)\d{7}$/.test(digits);
+            const isLocalUS = /^[2-9]\d{9}$/.test(digits);
+            const isLocalVE = /^0(412|414|416|424|426)\d{7}$/.test(digits);
+            if (isLocalUS && ch === 'whatsapp') {
+                p.innerHTML = `<span class="text-amber-300">Tip (EE. UU. / Florida): agrega código de país (+1${digits}) para que Meta API entregue sin error.</span>`;
+                return;
+            }
             if (isLocalVE && ch === 'whatsapp') {
                 const suggested = '58' + digits.replace(/^0/, '');
                 p.innerHTML = `<span class="text-amber-300">Tip: agrega código de país (+${suggested}) para que Meta API entregue sin error.</span>`;
@@ -9541,7 +9575,7 @@
             const rawPhone = document.getElementById('nc-phone').value.trim();
             const channel = document.getElementById('nc-channel').value;
             const area = document.getElementById('nc-area').value;
-            const city = document.getElementById('nc-city').value.trim() || 'Venezuela';
+            const city = document.getElementById('nc-city').value.trim() || 'Florida, Estados Unidos';
             const assignee = document.getElementById('nc-assignee').value;
             const notes = document.getElementById('nc-notes').value.trim();
             const waBridgeListen = document.getElementById('nc-bridge-listen').checked;
@@ -9555,7 +9589,7 @@
             const digits = pfOnlyDigits(rawPhone);
             const cleanTgTarget = channel === 'telegram' ? rawPhone.replace(/^TG:/i, '').trim() : '';
             if (channel === 'whatsapp' && digits.length < 7) {
-                showToast('Ingresa un número de WhatsApp válido con código de país (ej. +584122800041)', 'warning');
+                showToast('Ingresa un número de WhatsApp válido con código de país (ej. +13055550199)', 'warning');
                 return;
             }
             if (channel === 'telegram' && !(/^-?\d{4,20}$/.test(cleanTgTarget) || /^@[A-Za-z0-9_]{5,40}$/.test(cleanTgTarget))) {
@@ -10390,7 +10424,7 @@
             const entry = {
                 id: `ev-${Date.now()}-${Math.floor(Math.random() * 999)}`,
                 at: Date.now(),
-                timeLabel: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                timeLabel: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }),
                 type: ev.type || 'sync',
                 targetTab: ev.targetTab || 'chats',
                 targetId: ev.targetId || 'ALL',
@@ -11418,7 +11452,7 @@
             tbody.innerHTML = filtered.map(u => {
                 const stBadge = u.status === 'Activo' ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/35' : 'bg-rose-950/80 text-rose-300 border border-rose-500/35';
                 const lastStr = u.lastAccess && u.lastAccess !== 'Nunca'
-                    ? new Date(u.lastAccess).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    ? new Date(u.lastAccess).toLocaleString('es-US', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
                     : 'Nunca';
                 const safeEmail = escapeHtml(u.email);
                 const isSelf = u.email === meEmail;
@@ -11665,7 +11699,7 @@
             const rawLogs = Array.isArray(res.data.logs) ? res.data.logs : [];
             pfServerAuditLogs = rawLogs.map(r => ({
                 source: 'server',
-                ts: r.at ? new Date(r.at).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—',
+                ts: r.at ? new Date(r.at).toLocaleString('es-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }) : '—',
                 user: r.actor || 'Servidor',
                 module: 'Seguridad/Auth',
                 severity: r.severity || 'Info',
@@ -12272,8 +12306,8 @@
                 source: sourceLabel,
                 receivedAtMs: dt.getTime(),
                 timestamp: dt.toISOString(),
-                fullDateLabel: dt.toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-                timeLabel: dt.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+                fullDateLabel: dt.toLocaleString('es-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
+                timeLabel: dt.toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
             };
         }
 
@@ -12530,7 +12564,7 @@
                     const off = tgBridgeRuntime.lastUpdateId ? `&offset=${tgBridgeRuntime.lastUpdateId + 1}` : '';
                     const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getUpdates?timeout=0&limit=50${off}`);
                     const d = await r.json().catch(() => ({}));
-                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' });
                     if (!r.ok || !d.ok) {
                         tgBridgeRuntime.connected = false;
                         tgBridgeRuntime.hasError = true;
@@ -12548,7 +12582,7 @@
                     });
                 } else {
                     const res = await pfTgBridgeFetch('GET', null, `?since=0&_t=${Date.now()}`);
-                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    tgBridgeRuntime.lastSyncAt = new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' });
                     if (res.status === 404) {
                         tgBridgeRuntime.connected = false;
                         tgBridgeRuntime.hasError = true;
@@ -13079,7 +13113,7 @@
             if (elTot) elTot.textContent = String(st.totalPosts || 0);
             if (elMsg) elMsg.textContent = String(st.totalMsgs || 0);
             if (elMode) elMode.textContent = res.data.webhookActive ? 'Webhook ON' : 'Polling';
-            if (elLast) elLast.textContent = st.lastPostAt ? new Date(st.lastPostAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+            if (elLast) elLast.textContent = st.lastPostAt ? new Date(st.lastPostAt).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }) : '—';
 
             const events = Array.isArray(res.data.events) ? res.data.events : [];
             if (!events.length) {
@@ -13088,7 +13122,7 @@
             }
             list.innerHTML = events.map(ev => {
                 const ok = ev.httpStatus < 400;
-                const timeTxt = ev.at ? new Date(ev.at).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+                const timeTxt = ev.at ? new Date(ev.at).toLocaleString('es-US', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' }) : '';
                 return `<div class="p-3 rounded-xl bg-[#0d1110] border ${ok ? 'border-slate-800' : 'border-rose-500/40'} text-[11px] space-y-1">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="font-bold ${ok ? 'text-sky-300' : 'text-rose-300'}">${escapeHtml(ev.senderName || 'Telegram')} <span class="font-mono text-slate-500">${ev.chatId ? 'TG:' + escapeHtml(ev.chatId) : ''}</span></span>
@@ -13261,19 +13295,19 @@
 
     const WA_PRESETS = [
       {
-        sender: 'Sofía Mendoza · +58 412-5550192',
+        sender: 'Sofía Mendoza · +1 305-555-0192',
         text: 'Hola! Acabo de revisar mi estado de cuenta y me aparece un cobro duplicado de $45 en la factura #F-1048. ¿Me ayudan con el reembolso urgente por favor?'
       },
       {
-        sender: 'Javier Paredes · +58 424-8891204',
+        sender: 'Javier Paredes · +1 407-555-0148',
         text: 'Buenos días, el sistema está caído y arroja error 502 desde hace 15 minutos. Todo el equipo está detenido sin poder procesar pedidos, es crítico!'
       },
       {
-        sender: 'Elena Torres · +58 416-7730188',
+        sender: 'Elena Torres · +1 786-555-0188',
         text: 'Hola equipo, mi pedido #PED-3920 debía entregarse ayer y el seguimiento sigue en tránsito. ¿Cuándo llega el envío?'
       },
       {
-        sender: 'Ricardo León · +58 412-3094411',
+        sender: 'Ricardo León · +1 813-555-0111',
         text: 'Hola, olvidé mi contraseña y ahora mi cuenta aparece bloqueada al intentar iniciar sesión. ¿Cómo puedo recuperar el acceso?'
       }
     ];
@@ -13381,8 +13415,8 @@
           id: 'inc-101',
           archivo_json: 'cliente_valeria_rios_inc-101.json',
           title: 'Cobro duplicado en factura #INV-4092',
-          client: 'Valeria Ríos · +58 412-6894321',
-          waPhone: '+584126894321',
+          client: 'Valeria Ríos · +1 305-555-0121',
+          waPhone: '+13055550121',
           category: 'Facturación',
           priority: 'Alta',
           status: 'Pendiente',
@@ -13414,8 +13448,8 @@
           id: 'inc-102',
           archivo_json: 'cliente_diego_morales_inc-102.json',
           title: 'Error 502 impide emitir órdenes en panel',
-          client: 'Diego Morales · +58 424-9102233',
-          waPhone: '+584249102233',
+          client: 'Diego Morales · +1 407-555-0133',
+          waPhone: '+14075550133',
           category: 'Soporte Técnico',
           priority: 'Crítica',
           status: 'En Proceso',
@@ -13447,8 +13481,8 @@
           id: 'inc-103',
           archivo_json: 'cliente_camila_herrera_inc-103.json',
           title: 'Pedido #ORD-8821 retrasado en tránsito',
-          client: 'Camila Herrera · +58 416-3321190',
-          waPhone: '+584163321190',
+          client: 'Camila Herrera · +1 786-555-0190',
+          waPhone: '+17865550190',
           category: 'Envío/Entrega',
           priority: 'Media',
           status: 'Pendiente',
@@ -13472,8 +13506,8 @@
           id: 'inc-104',
           archivo_json: 'cliente_andres_silva_inc-104.json',
           title: 'Cuenta corporativa bloqueada tras cambio de clave',
-          client: 'Andrés Silva · +58 412-7748899',
-          waPhone: '+584127748899',
+          client: 'Andrés Silva · +1 813-555-0199',
+          waPhone: '+18135550199',
           category: 'Cuenta/Acceso',
           priority: 'Alta',
           status: 'Resuelto',
@@ -13852,7 +13886,7 @@
 
     function getExpectedIncomingPayloadExample() {
       return JSON.stringify({
-        from: '+584125550199',
+        from: '+13055550199',
         senderName: 'Lucía Méndez',
         text: 'Hola, necesito ayuda con mi pedido #PED-4401 que no ha llegado.'
       }, null, 2);
@@ -14441,7 +14475,7 @@
 
       dom.jsonChatWindow.innerHTML = doc.historial_conversacion.map(item => {
         const isClient = item.quien_escribe.rol === 'cliente';
-        const timeStr = new Date(item.fecha_hora).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        const timeStr = new Date(item.fecha_hora).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
         const msgAgency = item.agencia_viajes || doc.agencia_viajes.nombre;
         return `
           <div class="flex flex-col ${isClient ? 'items-start' : 'items-end ml-auto'} max-w-[88%]">
@@ -14867,7 +14901,7 @@
 
       const agencyData = resolveAgencyForCard(card);
       dom.threadMessagesList.innerHTML = msgs.map(m => {
-        const timeStr = new Date(m.timestamp).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        const timeStr = new Date(m.timestamp).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
         const msgAgency = m.agencia_viajes || agencyData.nombre;
         if (m.senderType === 'client') {
           return `
@@ -15187,10 +15221,10 @@
             changes: [
               {
                 value: {
-                  contacts: [{ profile: { name: 'Lucía Méndez' }, wa_id: '584125550199' }],
+                  contacts: [{ profile: { name: 'Lucía Méndez' }, wa_id: '13055550199' }],
                   messages: [
                     {
-                      from: '584125550199',
+                      from: '13055550199',
                       type: 'text',
                       text: { body: 'Hola, el enlace de restablecimiento de contraseña venció y no me deja entrar a mi cuenta.' }
                     }
@@ -15932,7 +15966,7 @@
     // 7. COMPAÑÍA PROPIETARIA (UMBRELLA TECHNOLOGY LLC)
     // =====================================================================
 
-    const UMBRELLA_COMPANY_INFO = { nombre: 'Umbrella Technology LLC', com_id: 'UMB', suc_id: '', estado: 'Activo' };
+    const UMBRELLA_COMPANY_INFO = { nombre: 'Umbrella Technology LLC', com_id: 'UMB', suc_id: '', ubicacion: 'Florida, Estados Unidos', estado: 'Activo' };
 
     const TRAVEL_AGENCIES_LIST = [
       UMBRELLA_COMPANY_INFO
@@ -16647,7 +16681,7 @@
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-600/60"><i class="fa-solid fa-circle-check mr-1"></i>RESUELTO HOY</span>
-                    <span class="text-[10px] text-slate-400">${escapeHtml(c.resolvedAt ? new Date(c.resolvedAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }) : '')}</span>
+                    <span class="text-[10px] text-slate-400">${escapeHtml(c.resolvedAt ? new Date(c.resolvedAt).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }) : '')}</span>
                   </div>
                   <p class="text-xs font-extrabold text-white truncate">${escapeHtml(c.title)}</p>
                   <p class="text-[11px] text-slate-300 truncate">${escapeHtml(c.client)} · <strong class="text-emerald-300">${escapeHtml(ag.nombre)}</strong></p>
@@ -17434,14 +17468,14 @@
 
     async function executeDedicatedQueueFetch(autoStageFirst = true) {
       if (state.waConfig?.queueEnabled === false) {
-        SEPARATE_WA_UI_STATE.lastQueueCheckAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        SEPARATE_WA_UI_STATE.lastQueueCheckAt = new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' });
         SEPARATE_WA_UI_STATE.lastQueueStatusText = 'URL de cola inhabilitada';
         renderQueueModalView();
         showToast('La URL Cola / Bandeja Entrante (GET) está inhabilitada.', 'info');
         return;
       }
       const safeQueueUrl = sanitizeUrlForRequest(state.waConfig?.queueUrl || '');
-      SEPARATE_WA_UI_STATE.lastQueueCheckAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      SEPARATE_WA_UI_STATE.lastQueueCheckAt = new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' });
 
       if (!safeQueueUrl) {
         SEPARATE_WA_UI_STATE.lastQueueStatusText = 'Sin ruta de cola configurada';
@@ -17555,11 +17589,10 @@
       }
 
       LIVE_WA_LINK_STATE.connected = linkVerified;
-      LIVE_WA_LINK_STATE.lastSyncAt = new Date().toLocaleTimeString('es-VE', {
+      LIVE_WA_LINK_STATE.lastSyncAt = new Date().toLocaleTimeString('es-US', {
         hour: '2-digit',
         minute: '2-digit',
-        second: '2-digit'
-      });
+        second: '2-digit', timeZone: 'America/New_York' });
       LIVE_WA_LINK_STATE.statusDetail = detail;
 
       if (dom.headerWaStatusText) {
@@ -17750,7 +17783,7 @@
         <input
           id="myWhatsappNumberInput"
           type="tel"
-          placeholder="Ej. +58 412-5550192"
+          placeholder="Ej. +1 305-555-0199"
           class="w-full px-3.5 py-2 text-sm rounded-xl border border-forest-800/70 bg-obsidian-850 text-white focus:outline-none focus:border-forest-500"
         />
       `;
@@ -17762,7 +17795,7 @@
       const simBtn = document.getElementById('simulateArrivalToMyWaBtn');
       if (simBtn) {
         simBtn.addEventListener('click', () => {
-          const currentPhone = normalizeWaPhoneDisplay(input.value) || MY_WA_NUMBER_STATE.phone || '+58 412-0000000';
+          const currentPhone = normalizeWaPhoneDisplay(input.value) || MY_WA_NUMBER_STATE.phone || '+1 305-555-0100';
           MY_WA_NUMBER_STATE.phone = currentPhone;
           try { localStorage.setItem(MY_WA_NUMBER_STORAGE_KEY, currentPhone); } catch (e) {}
           updateMyWhatsappNumberBadge();
@@ -18139,11 +18172,10 @@
         }
 
         TG_STATE.connected = true;
-        TG_STATE.lastSyncAt = new Date().toLocaleTimeString('es-VE', {
+        TG_STATE.lastSyncAt = new Date().toLocaleTimeString('es-US', {
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit'
-        });
+          second: '2-digit', timeZone: 'America/New_York' });
         const botUsername = meData.result?.username ? `@${meData.result.username}` : 'Bot conectado';
         TG_STATE.lastStatus = `Conectado (${botUsername})`;
         updateTelegramIndicator();
@@ -18504,11 +18536,10 @@
         }
 
         TG_STATE.connected = true;
-        TG_STATE.lastSyncAt = new Date().toLocaleTimeString('es-VE', {
+        TG_STATE.lastSyncAt = new Date().toLocaleTimeString('es-US', {
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit'
-        });
+          second: '2-digit', timeZone: 'America/New_York' });
         TG_STATE.lastStatus = 'Recibiendo mensajes';
         updateTelegramIndicator();
         updateTelegramModalStatus();
@@ -18956,7 +18987,7 @@
       if (!Array.isArray(rec.audit)) rec.audit = [];
       rec.audit.unshift({
         summary: String(summaryText || '').slice(0, 180),
-        at: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+        at: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
       });
       if (rec.audit.length > 15) rec.audit.length = 15;
       pdSaveCardAdminStore();
@@ -19814,7 +19845,7 @@
         if (!Array.isArray(cfg.logs)) cfg.logs = [];
         cfg.logs.unshift({
           text: String(entry || '').slice(0, 200),
-          time: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          time: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/New_York' })
         });
         if (cfg.logs.length > 20) cfg.logs.length = 20;
         saveWebhookCfg();
@@ -19878,7 +19909,7 @@
                       priority: 'Media',
                       category: 'General',
                       assignedTo: 'Sin asignar',
-                      createdAt: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }),
+                      createdAt: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
                       messages: []
                     };
                     state.cards.unshift(card);
@@ -19892,7 +19923,7 @@
                       text: bodyText,
                       direction: 'incoming',
                       channel: 'WhatsApp',
-                      timestamp: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+                      timestamp: new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
                     });
                     card.lastMessage = bodyText;
                     if (typeof saveCardsToStorage === 'function') {
@@ -20254,7 +20285,7 @@
           (activeCard && (activeCard.waPhone || activeCard.client)) ||
           '';
 
-        const toInput = window.prompt('Número destino de WhatsApp (con código de país, ej. 584125550192):', defaultPhone);
+        const toInput = window.prompt('Número destino de WhatsApp (con código de país, ej. 13055550192):', defaultPhone);
         if (!toInput) return;
 
         const textInput = window.prompt('Texto del mensaje de prueba:', 'Hola, prueba desde PulseDesk WA.');
@@ -20373,13 +20404,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
             <div class="sm:col-span-8">
               <label for="pdJsonDefaultPhoneInput" class="block text-[11px] font-semibold text-slate-400 mb-1">
-                Número predeterminado para enviar (con código de país, ej. 584125550192)
+                Número predeterminado para enviar (con código de país, ej. 13055550192)
               </label>
               <input
                 id="pdJsonDefaultPhoneInput"
                 type="text"
                 value="${escapeHtml(savedDefault)}"
-                placeholder="Ej. 584125550192"
+                placeholder="Ej. 13055550192"
                 class="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-700 bg-obsidian-900 text-white focus:outline-none focus:border-forest-500"
               />
             </div>
@@ -20401,7 +20432,7 @@
               <input
                 id="pdNewConvPhone"
                 type="text"
-                placeholder="Número WhatsApp (ej. 584125550192)"
+                placeholder="Número WhatsApp (ej. 13055550192)"
                 class="w-full px-3 py-1.5 text-xs font-mono rounded-lg border border-slate-700 bg-obsidian-900 text-white"
               />
             </div>
@@ -21487,7 +21518,7 @@
         const targetPhone = resolveJsonTargetPhone(card);
         if (!targetPhone) {
           if (typeof showToast === 'function') {
-            showToast('Indica un número con código de país (ej. 58412...) para enviar por WhatsApp.', 'warn');
+            showToast('Indica un número con código de país (ej. 1305...) para enviar por WhatsApp.', 'warn');
           }
           return { ok: false, error: 'Número no definido' };
         }
@@ -21785,7 +21816,7 @@
 
         if (!phoneToSend) {
           if (typeof showToast === 'function') {
-            showToast('Escribe el número destino con código de país (ej. 58412...) antes de grabar.', 'warn');
+            showToast('Escribe el número destino con código de país (ej. 1305...) antes de grabar.', 'warn');
           }
           return;
         }
@@ -22003,7 +22034,7 @@
           const msgVal = sanitizePlainText(dom && dom.jsonMsgInput ? dom.jsonMsgInput.value : '', 4000).trim()
             || `Prueba de WhatsApp para +${phone || 'compañero'}`;
 
-          const payloadText = JSON.stringify({ to: phone || '584125550192', text: msgVal }, null, 2);
+          const payloadText = JSON.stringify({ to: phone || '13055550192', text: msgVal }, null, 2);
           try {
             await navigator.clipboard.writeText(payloadText);
             if (typeof showToast === 'function') showToast('JSON de envío copiado al portapapeles.', 'success');
@@ -22334,7 +22365,7 @@
             Envío directo a cualquier número (sin guardar)
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="pdAnyCustomPhoneInput" type="text" placeholder="Número destino (ej. 584241578225)" class="sm:col-span-6 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-black text-white border border-slate-700" />
+            <input id="pdAnyCustomPhoneInput" type="text" placeholder="Número destino (ej. 13055550199)" class="sm:col-span-6 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-black text-white border border-slate-700" />
             <button id="pdSendAnyCustomPhoneBtn" type="button" class="sm:col-span-6 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
               Probar envío real a este número
             </button>
@@ -27796,7 +27827,7 @@
               filename: msg.filename || '',
               location: msg.location || null,
               timestamp: msg.timestamp,
-              timeLabel: new Date(msg.timestamp || Date.now()).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+              timeLabel: new Date(msg.timestamp || Date.now()).toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })
             }, 'api-wabridge');
           }
         } catch (_) {}
@@ -28596,7 +28627,7 @@
       list.innerHTML = cards.map(card => {
         const msgs = (card.messages || []).map(m => {
           const isClient = m.senderType === 'client';
-          const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+          const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleString('es-US', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }) : '';
           return `
             <div class="flex flex-col ${isClient ? 'items-start' : 'items-end ml-auto'} max-w-[92%]">
               <div class="rounded-2xl px-3.5 py-2 border ${isClient ? 'bg-obsidian-850 border-slate-700/90' : 'bg-forest-950/80 border-forest-700/70'}">
