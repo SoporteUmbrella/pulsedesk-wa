@@ -501,10 +501,20 @@
         #modal-change-own-password input,
         #modal-admin-reset-pw input,
         #modal-user input,
-        #modal-user select {
+        #modal-user select,
+        #modal-gemini-connect input,
+        #modal-gemini-connect select,
+        #modal-gemini-connect textarea {
             background-color: #0d1110 !important;
             color: #f8fafc !important;
             border-color: #1e293b !important;
+        }
+        #modal-gemini-connect input:focus,
+        #modal-gemini-connect select:focus,
+        #modal-gemini-connect textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
         }
     </style>
 </head>
@@ -571,12 +581,35 @@
                     </button>
                 </form>
 
-                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[10.5px] text-slate-400">
-                    <span id="auth-server-badge" class="inline-flex items-center gap-1.5 min-w-0 truncate">
-                        <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
-                        <span>Verificando servidor...</span>
-                    </span>
-                    <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>TLS · scrypt</span>
+                <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-[10.5px] text-slate-400">
+                        <span id="auth-server-badge" class="inline-flex items-center gap-1.5 min-w-0 truncate">
+                            <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                            <span>Verificando servidor...</span>
+                        </span>
+                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>TLS · scrypt</span>
+                    </div>
+                    <div class="rounded-xl bg-[#0b0f0e] border border-slate-800/90 overflow-hidden">
+                        <button type="button" onclick="pfToggleAuthDiagPanel()" class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-300 hover:text-emerald-300 transition">
+                            <span><i class="fa-solid fa-circle-question text-emerald-400 mr-1.5"></i>¿No puedes entrar desde otro dispositivo?</span>
+                            <i id="auth-diag-chevron" class="fa-solid fa-chevron-down text-[9px] text-slate-500 transition-transform"></i>
+                        </button>
+                        <div id="auth-diag-panel" class="hidden px-3 pb-3 pt-1 border-t border-slate-800/80 space-y-2 text-[10px] text-slate-400">
+                            <div id="auth-diag-grid" class="grid grid-cols-2 gap-1.5 font-mono">
+                                <div id="auth-diag-ver" class="px-2 py-1 rounded bg-black/50 border border-slate-800 truncate">API: —</div>
+                                <div id="auth-diag-store" class="px-2 py-1 rounded bg-black/50 border border-slate-800 truncate">Redis: —</div>
+                                <div id="auth-diag-users" class="px-2 py-1 rounded bg-black/50 border border-slate-800 truncate">Usuarios: —</div>
+                                <div id="auth-diag-admin" class="px-2 py-1 rounded bg-black/50 border border-slate-800 truncate">Admin env: —</div>
+                            </div>
+                            <p id="auth-diag-detail" class="leading-snug text-slate-400">Comprueba si los usuarios están guardados en Upstash Redis (compartido entre todos los dispositivos) y no solo en memoria local.</p>
+                            <div class="flex items-center justify-between gap-2 pt-0.5">
+                                <span class="text-[9.5px] text-slate-500">Si usas Redis, los mismos accesos sirven en PC y móvil.</span>
+                                <button type="button" onclick="pfRefreshAuthStatusDiag(true)" class="px-2 py-1 rounded-lg bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 font-bold shrink-0 transition">
+                                    <i class="fa-solid fa-rotate mr-1"></i>Re-verificar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -666,6 +699,11 @@
             </button>
 
             <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
+            <button type="button" onclick="openChannelConnector('gemini')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition">
+                <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Conectar Gemini IA</span>
+                <span id="dot-ch-gemini" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura Google Gemini IA para producción"></span>
+            </button>
             <button onclick="openChannelConnector('whatsapp')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition">
                 <i class="fa-brands fa-whatsapp w-5 text-center text-sm text-whatsapp"></i>
                 <span class="hidden xl:inline">Conectar WhatsApp</span>
@@ -738,6 +776,7 @@
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-emerald-400"></i> Conectar Gemini IA</button>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
@@ -1797,9 +1836,15 @@
                         <h2 class="text-xl font-extrabold text-slate-900">Entrenamiento del Agente IA (Google Gemini)</h2>
                         <p class="text-xs text-slate-500">Configura el modelo de negocio, reglas y Base de Conocimiento (RAG) para <span id="ai-tenant-name" class="font-bold text-brand-600">--</span></p>
                     </div>
-                    <button onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2">
-                        <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openGeminiConnectModal()" class="px-3.5 py-2.5 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl flex items-center gap-2 transition">
+                            <span id="ai-training-conn-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                            <span id="ai-training-conn-label">Conectar Gemini IA</span>
+                        </button>
+                        <button type="button" onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1861,7 +1906,14 @@
                                     <h3 class="font-bold text-slate-900 text-sm">Base de Conocimiento (Knowledge Base / RAG)</h3>
                                     <p class="text-[11px] text-slate-500">Se inyecta directamente en el contexto de Gemini API al responder.</p>
                                 </div>
-                                <button onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="exportKBJson()" title="Exportar Base de Conocimiento (.json)" class="px-2.5 py-1.5 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-[11px] font-bold rounded-xl transition"><i class="fa-solid fa-download mr-1"></i>JSON</button>
+                                    <label title="Importar Base de Conocimiento (.json)" class="px-2.5 py-1.5 bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-slate-700 text-[11px] font-bold rounded-xl cursor-pointer transition">
+                                        <i class="fa-solid fa-upload mr-1"></i>Importar
+                                        <input type="file" accept="application/json,.json" onchange="importKBJson(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                                </div>
                             </div>
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
@@ -1886,7 +1938,7 @@
                                     <i class="fa-solid fa-flask text-lg"></i>
                                     <div>
                                         <h3 class="font-bold text-sm">Simulador de Entrenamiento (Sandbox)</h3>
-                                        <p class="text-[11px] text-indigo-100">Prueba en vivo contra Google Gemini API</p>
+                                        <p id="sandbox-model-subtitle" class="text-[11px] text-indigo-100">Multi-turno · Conectado al motor global Gemini</p>
                                     </div>
                                 </div>
                                 <button onclick="clearSandbox()" class="text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
@@ -1945,11 +1997,27 @@
                     </div>
                 </div>
 
-                <!-- API Keys de la Empresa con Rotación / Revocación -->
+                <!-- Estado Real de las 3 APIs del Servidor (Producción) -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Estado Real de APIs del Servidor (Producción)</h3>
+                            <p class="text-xs text-slate-500">Verificación en vivo de autenticación, WhatsApp Bridge y Google Gemini IA en Vercel.</p>
+                        </div>
+                        <button type="button" onclick="pfCheckAllServerApisStatus(true)" class="px-3 py-1.5 bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-heart-pulse"></i><span>Verificar APIs</span>
+                        </button>
+                    </div>
+                    <div id="pf-server-apis-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                        <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400">Pulsa <strong>Verificar APIs</strong> para comprobar <code>api/auth.js</code>, <code>api/wa-bridge.js</code> y <code>api/gemini.js</code>.</div>
+                    </div>
+                </div>
+
+                <!-- API Keys de Referencia (Demo frontend) -->
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Canales Omnicanal (Revocación y Rotación)</h3>
-                        <p class="text-xs text-slate-500">Invalida y rota inmediatamente cualquier credencial comprometida.</p>
+                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Referencia (Demo local por empresa)</h3>
+                        <p class="text-xs text-slate-500">Claves simuladas para pruebas visuales. Las credenciales reales de producción se configuran en Vercel, <em>Conectar WhatsApp</em> y <em>Conectar Gemini IA</em>.</p>
                     </div>
                     <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
@@ -2197,9 +2265,13 @@
         <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-obsidian-850">✕</button>
       </div>
       <div class="p-6 space-y-4">
-        <div class="p-3.5 rounded-xl bg-forest-950/50 border border-forest-800/60 text-xs text-forest-200 leading-relaxed">
-          Usa el <strong>motor inteligente local</strong> por defecto y, si ingresas una clave de <strong>Gemini API</strong>, intenta usar Gemini primero con <strong>fallback automático</strong> al analizador local.
+        <div class="p-3.5 rounded-xl bg-forest-950/50 border border-forest-800/60 text-xs text-forest-200 leading-relaxed space-y-2">
+          <p>Ahora PulseFlow usa un <strong>conector global de Google Gemini IA</strong> guardado en servidor (<code>/api/gemini</code>) que potencia Bandeja, Sugerir IA, Piloto IA, Sandbox y este Centro de Incidencias a la vez.</p>
+          <button type="button" onclick="document.getElementById('closeSettingsBtn')?.click(); if(typeof openGeminiConnectModal==='function') openGeminiConnectModal();" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>Abrir Conectar Gemini IA (Global)</span>
+          </button>
         </div>
+        <p class="text-[10.5px] text-slate-400">Opcional: clave local de respaldo solo para este navegador (PulseDesk).</p>
         <div>
           <label for="geminiApiKeyInput" class="block text-xs font-semibold text-slate-300 mb-1">Gemini API Key (opcional)</label>
           <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-white" />
@@ -2936,6 +3008,161 @@
         </div>
     </div>
 
+    <!-- Modal: Conectar Google Gemini IA (Producción segura /api/gemini + fallback local) -->
+    <div id="modal-gemini-connect" onclick="if(event.target===this) closeModal('modal-gemini-connect')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[76] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[calc(100dvh-1.5rem)] flex flex-col shadow-2xl border border-slate-800 overflow-hidden text-xs my-auto" style="max-height: calc(100vh - 2rem);">
+            <!-- Cabecera fija -->
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-emerald-950/65 to-[#070908] shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Conectar Google Gemini IA</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Motor unificado para Entrenamiento IA, Sandbox, Sugerir IA, Piloto IA e Incidencias</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-gemini-connect')" class="w-8 h-8 rounded-lg text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 flex items-center justify-center shrink-0 transition" title="Cerrar (Esc)"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Estado vivo -->
+            <div class="px-5 pt-3 pb-2 bg-[#070908] border-b border-slate-800 space-y-2 shrink-0">
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="gm-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <span id="gm-status-text" class="font-bold text-slate-200 truncate">Verificando conexión Gemini...</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[10.5px] text-slate-400 shrink-0">
+                        <span>Fuente: <strong id="gm-stat-source" class="text-emerald-300">—</strong></span>
+                        <span>Almacén: <strong id="gm-stat-store" class="text-sky-300">—</strong></span>
+                    </div>
+                </div>
+                <div id="gm-readonly-notice" class="hidden px-3 py-1.5 rounded-lg bg-amber-950/40 border border-amber-500/35 text-amber-200 text-[10.5px]">
+                    <i class="fa-solid fa-lock mr-1"></i>Modo lectura: solo <strong>SuperAdmin</strong> o <strong>Admin Empresa</strong> pueden cambiar la clave o parámetros de Gemini IA.
+                </div>
+            </div>
+
+            <!-- Cuerpo scrollable -->
+            <div class="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
+                <!-- Modo de conexión -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="gm-mode" class="block font-semibold text-slate-300 mb-1">Modo de operación</label>
+                        <select id="gm-mode" onchange="pfSyncGeminiModeUI()" class="w-full rounded-xl px-3 py-2 text-xs font-semibold border">
+                            <option value="server">Servidor Vercel /api/gemini (Producción segura)</option>
+                            <option value="direct">Prueba directa desde navegador (Local / sin backend)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col justify-end gap-1.5 pb-0.5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold">
+                            <input id="gm-enabled" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5 rounded">
+                            <span>Google Gemini IA habilitado</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                            <input id="gm-fallback-local" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5 rounded">
+                            <span>Fallback local automático si Gemini falla</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- API Key -->
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="gm-api-key" class="font-bold text-slate-200">Gemini API Key (Google AI Studio)</label>
+                        <span id="gm-key-preview-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/60 border border-slate-700 text-slate-300">Sin clave</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <div class="relative flex-1">
+                            <input id="gm-api-key" type="password" placeholder="Pega AIzaSy... (deja vacío para conservar la guardada en servidor)" class="w-full border rounded-xl pl-3 pr-9 py-2 text-xs font-mono">
+                            <button type="button" onclick="pfTogglePasswordVis('gm-api-key', this)" aria-label="Mostrar clave" class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded text-slate-400 hover:text-white flex items-center justify-center">
+                                <i class="fa-regular fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                        <button type="button" id="gm-clear-key-btn" onclick="pfClearSavedGeminiKey()" class="px-2.5 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/75 text-rose-300 border border-rose-500/35 font-semibold shrink-0 transition" title="Eliminar clave guardada en Redis / localStorage">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <p id="gm-mode-hint" class="text-[10.5px] text-slate-400 leading-snug">
+                        En modo <strong>Servidor Vercel</strong>, la clave nunca se expone al navegador. Se recomienda definir <code>GEMINI_API_KEY</code> en Vercel o guardarla cifrada en Upstash Redis desde aquí.
+                    </p>
+                </div>
+
+                <!-- Modelo y parámetros -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="sm:col-span-5">
+                        <label for="gm-model-select" class="block font-semibold text-slate-300 mb-1">Modelo Gemini</label>
+                        <select id="gm-model-select" onchange="pfOnGeminiModelSelectChange(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-mono">
+                            <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado)</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro (Razonamiento)</option>
+                            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra rápido)</option>
+                            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                            <option value="__custom__">Otro modelo (escribir abajo)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label for="gm-model-custom" class="block font-semibold text-slate-300 mb-1">ID exacto de modelo</label>
+                        <input id="gm-model-custom" type="text" value="gemini-2.5-flash" placeholder="ej. gemini-2.5-flash" class="w-full border rounded-xl px-3 py-2 text-xs font-mono">
+                    </div>
+                    <button type="button" id="gm-list-models-btn" onclick="pfListGeminiModelsFromUi()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white font-bold transition h-[36px]">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i>Detectar modelos
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="gm-temp" class="font-semibold text-slate-300">Temperatura global</label>
+                            <span id="gm-temp-val" class="font-mono text-emerald-300 font-bold">0.4</span>
+                        </div>
+                        <input id="gm-temp" type="range" min="0" max="2" step="0.1" value="0.4" oninput="document.getElementById('gm-temp-val').textContent=this.value" class="w-full accent-emerald-500 cursor-pointer">
+                        <p class="text-[9.5px] text-slate-500 mt-0.5">0.0–0.4 preciso (soporte/JSON) · 0.6–1.0 creativo.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <label for="gm-max-tokens" class="block font-semibold text-slate-300 mb-1">Máximo de tokens de respuesta</label>
+                        <input id="gm-max-tokens" type="number" min="64" max="8192" step="64" value="1024" class="w-full border rounded-xl px-3 py-1.5 text-xs font-mono">
+                        <p class="text-[9.5px] text-slate-500 mt-1">1024 es ideal para respuestas rápidas por WhatsApp.</p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas reales -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <span class="text-slate-500 block">Llamadas OK</span>
+                        <strong id="gm-stat-calls" class="text-white font-mono text-sm">0</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <span class="text-slate-500 block">Tokens usados</span>
+                        <strong id="gm-stat-tokens" class="text-emerald-300 font-mono text-sm">0</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <span class="text-slate-500 block">Última latencia</span>
+                        <strong id="gm-stat-latency" class="text-sky-300 font-mono text-sm">—</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <span class="text-slate-500 block">Último modelo</span>
+                        <strong id="gm-stat-lastmodel" class="text-slate-200 font-mono text-[10.5px] truncate block">—</strong>
+                    </div>
+                </div>
+
+                <!-- Consola de prueba -->
+                <pre id="gm-test-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10.5px] font-mono text-emerald-300/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Pulsa "Detectar modelos" para listar los modelos activos en tu cuenta de Google AI Studio o "Probar conexión" para verificar respuesta real.</pre>
+            </div>
+
+            <!-- Pie fijo -->
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1110] flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button type="button" id="gm-test-btn" onclick="pfTestGeminiConnection()" class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-bolt"></i><span>Probar conexión</span>
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeModal('modal-gemini-connect')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Cerrar</button>
+                    <button type="button" id="gm-save-btn" onclick="pfSaveGeminiConfigFromModal()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-floppy-disk"></i><span>Guardar configuración</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Conexión de Canales (Gmail, TikTok, Instagram) -->
     <div id="modal-channel-connect" class="hidden fixed inset-0 bg-black/80 z-[65] flex items-center justify-center p-4">
         <div class="bg-obsidian-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
@@ -3388,17 +3615,37 @@
         // =====================================================================
         const PF_AUTH_IDLE_MS = 30 * 60 * 1000;   // Auto-bloqueo tras 30 min sin actividad
         const PF_AUTH_CHECK_MS = 2 * 60 * 1000;   // Re-verificación de revocación cada 2 min
+        const PF_SESSION_TOKEN_KEY = 'pf_session_token_v1';
         const pfAuthState = {
             authenticated: false,
             user: null,
+            sessionToken: '',
             serverUsers: [],
             serverPersistence: 'unknown',
+            serverStatusData: null,
             serverReady: false,
             idleTimer: null,
             heartbeatTimer: null,
             lastActivityAt: Date.now(),
             lockoutTimer: null
         };
+
+        function pfSaveSessionToken(tok) {
+            pfAuthState.sessionToken = String(tok || '').trim();
+            try {
+                if (pfAuthState.sessionToken) sessionStorage.setItem(PF_SESSION_TOKEN_KEY, pfAuthState.sessionToken);
+                else sessionStorage.removeItem(PF_SESSION_TOKEN_KEY);
+            } catch (_) {}
+        }
+
+        function pfLoadSessionToken() {
+            if (pfAuthState.sessionToken) return pfAuthState.sessionToken;
+            try {
+                const t = sessionStorage.getItem(PF_SESSION_TOKEN_KEY) || '';
+                pfAuthState.sessionToken = t;
+                return t;
+            } catch (_) { return ''; }
+        }
 
         const PF_RBAC_MATRIX = {
             inbox:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
@@ -3445,14 +3692,17 @@
             if (!url) {
                 return { ok: false, status: 0, code: 'FILE_PROTOCOL', data: { error: 'Abriste el archivo localmente (file://). Para autenticación profesional abre la URL HTTPS de Vercel.' } };
             }
+            const headers = {
+                'Accept': 'application/json',
+                'X-Requested-With': 'PulseFlow'
+            };
+            const tok = pfLoadSessionToken();
+            if (tok) headers['Authorization'] = `Bearer ${tok}`;
             const opts = {
                 method,
                 credentials: 'same-origin',
                 cache: 'no-store',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-Requested-With': 'PulseFlow'
-                }
+                headers
             };
             if (payload !== null) {
                 opts.headers['Content-Type'] = 'application/json';
@@ -3624,6 +3874,7 @@
             pfAuthState.authenticated = false;
             pfAuthState.user = null;
             pfAuthState.serverUsers = [];
+            pfSaveSessionToken('');
             pfStopAuthTimers();
             backToLogin();
             const pwInp = document.getElementById('login-password');
@@ -3665,6 +3916,12 @@
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
                 setTimeout(() => pollWaBridgeNow(false), 200);
             }
+            if (typeof pfRefreshGeminiStatus === 'function') {
+                setTimeout(() => pfRefreshGeminiStatus(false), 300);
+            }
+            if (typeof pfLoadTrainingFromServer === 'function') {
+                setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 400);
+            }
             // Si llegó desde clic en notificación ?pf_open_chat=...
             try {
                 const openCid = new URLSearchParams(location.search).get('pf_open_chat');
@@ -3677,45 +3934,109 @@
             } catch (_) {}
         }
 
-        async function pfCheckServerSessionOnBoot() {
-            pfSetWorkspaceLocked(true);
+        function pfToggleAuthDiagPanel() {
+            const p = document.getElementById('auth-diag-panel');
+            const c = document.getElementById('auth-diag-chevron');
+            if (!p) return;
+            const opening = p.classList.toggle('hidden') === false;
+            if (c) c.style.transform = opening ? 'rotate(180deg)' : '';
+            if (opening) pfRefreshAuthStatusDiag(false);
+        }
+
+        function pfRenderAuthStatusDiag(st) {
+            const elVer = document.getElementById('auth-diag-ver');
+            const elStore = document.getElementById('auth-diag-store');
+            const elUsers = document.getElementById('auth-diag-users');
+            const elAdmin = document.getElementById('auth-diag-admin');
+            const elDetail = document.getElementById('auth-diag-detail');
+            if (!elVer) return;
+            if (!st || !st.data) {
+                elVer.textContent = 'API: sin datos';
+                return;
+            }
+            const d = st.data;
+            elVer.textContent = `API: ${d.authVersion || (st.status === 200 ? 'v1' : 'HTTP ' + st.status)}`;
+            elVer.className = `px-2 py-1 rounded bg-black/50 border truncate ${st.status === 200 ? 'border-emerald-500/35 text-emerald-300' : 'border-rose-500/35 text-rose-300'}`;
+
+            const isRedis = d.persistence === 'redis';
+            elStore.textContent = isRedis ? 'Redis: OK' : (d.redisConfigured ? 'Redis: ERROR' : 'Redis: Mem');
+            elStore.className = `px-2 py-1 rounded bg-black/50 border truncate ${isRedis ? 'border-emerald-500/35 text-emerald-300' : 'border-amber-500/40 text-amber-300'}`;
+
+            const cnt = d.userCount !== undefined ? d.userCount : (d.hasAllowlistUsers ? '1+' : '0');
+            elUsers.textContent = `Usuarios: ${cnt}`;
+            elUsers.className = `px-2 py-1 rounded bg-black/50 border truncate ${d.hasAllowlistUsers ? 'border-emerald-500/35 text-emerald-300' : 'border-amber-500/40 text-amber-300'}`;
+
+            const admOk = d.bootstrapAdminConfigured !== false;
+            elAdmin.textContent = `Admin env: ${admOk ? 'OK' : 'Falta'}`;
+            elAdmin.className = `px-2 py-1 rounded bg-black/50 border truncate ${admOk ? 'border-emerald-500/35 text-emerald-300' : 'border-amber-500/40 text-amber-300'}`;
+
+            if (elDetail) {
+                if (d.redisError) {
+                    elDetail.innerHTML = `<span class="text-rose-300 font-semibold">Error Upstash Redis:</span> ${escapeHtml(d.redisError)}. Revisa <code>UPSTASH_REDIS_REST_URL</code> y <code>UPSTASH_REDIS_REST_TOKEN</code> en Vercel.`;
+                } else if (d.bootstrapAdminIssue) {
+                    elDetail.innerHTML = `<span class="text-amber-300 font-semibold">Admin inicial:</span> ${escapeHtml(d.bootstrapAdminIssue)}`;
+                } else if (!isRedis) {
+                    elDetail.innerHTML = `Sin Redis conectado, los usuarios creados se guardan solo en memoria temporal y <strong>no funcionan al entrar desde otro dispositivo</strong>. Agrega Upstash Redis en Vercel.`;
+                } else {
+                    elDetail.innerHTML = `Todo sincronizado en Redis (${escapeHtml(String(cnt))} usuario(s) en lista blanca). Si un usuario creado antes no entra, agrégalo en <strong>Usuarios &amp; Revocación</strong> para guardarlo en Redis.`;
+                }
+            }
+        }
+
+        async function pfRefreshAuthStatusDiag(showToastFeedback = false) {
             if (location.protocol === 'file:') {
                 pfSetServerBadge('Modo local (sin servidor)', 'bg-amber-400');
                 pfSetAuthBanner('<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Archivo local detectado (file://):</strong> por seguridad no se permite omitir el login. Abre tu aplicación publicada en HTTPS (<code>https://pulsedesk-wa.vercel.app</code>) con <code>api/auth.js</code>.');
-                return;
+                return null;
             }
             const st = await pfAuthFetch('GET', null, '?action=status');
+            pfAuthState.serverStatusData = st;
+            pfRenderAuthStatusDiag(st);
+
             if (st.status === 404) {
                 pfSetServerBadge('Falta api/auth.js', 'bg-rose-500');
-                pfSetAuthBanner('<strong><i class="fa-solid fa-circle-xmark mr-1"></i>Backend de autenticación pendiente:</strong> sube el archivo <code>api/auth.js</code> a tu repositorio de GitHub y define en Vercel <code>AUTH_SESSION_SECRET</code>, <code>AUTH_ADMIN_EMAIL</code> y <code>AUTH_ADMIN_PASSWORD</code>.');
-                return;
+                pfSetAuthBanner('<strong><i class="fa-solid fa-circle-xmark mr-1"></i>Backend de autenticación pendiente:</strong> sube <code>api/auth.js</code> (v2) a GitHub y define en Vercel <code>AUTH_SESSION_SECRET</code>, <code>AUTH_ADMIN_EMAIL</code> y <code>AUTH_ADMIN_PASSWORD</code>.');
+                return st;
             }
             if (st.status === 503 || st.code === 'AUTH_NOT_CONFIGURED') {
                 pfSetServerBadge('Sin variables en Vercel', 'bg-amber-400');
                 const miss = (st.data && Array.isArray(st.data.missing) && st.data.missing.length) ? st.data.missing.join(', ') : 'AUTH_SESSION_SECRET, AUTH_ADMIN_EMAIL, AUTH_ADMIN_PASSWORD';
                 pfSetAuthBanner(`<strong><i class="fa-solid fa-gear mr-1"></i>Falta configurar variables en Vercel:</strong> agrega <code>${escapeHtml(miss)}</code> y haz Redeploy.`);
-                return;
+                return st;
             }
             if (st.status === 0) {
                 pfSetServerBadge('Sin conexión con /api/auth', 'bg-rose-500');
                 pfSetAuthBanner('No se pudo contactar a <code>/api/auth</code>. Revisa tu conexión e intenta recargar.');
-                return;
+                return st;
             }
 
             pfAuthState.serverReady = true;
             pfAuthState.serverPersistence = (st.data && st.data.persistence) || 'unknown';
-            if (st.data && st.data.hasAllowlistUsers === false) {
+            const d = st.data || {};
+            if (d.hasAllowlistUsers === false) {
                 pfSetServerBadge('Sin usuarios en lista blanca', 'bg-amber-400');
-                pfSetAuthBanner('<strong><i class="fa-solid fa-user-lock mr-1"></i>Lista blanca vacía:</strong> agrega <code>AUTH_ADMIN_EMAIL</code> y <code>AUTH_ADMIN_PASSWORD</code> en las variables de entorno de Vercel.');
+                pfSetAuthBanner(`<strong><i class="fa-solid fa-user-lock mr-1"></i>Lista blanca vacía:</strong> ${escapeHtml(d.bootstrapAdminIssue || 'Agrega AUTH_ADMIN_EMAIL y AUTH_ADMIN_PASSWORD en Vercel y haz Redeploy.')}`);
+            } else if (d.redisConfigured && d.redisOk === false) {
+                pfSetServerBadge('Redis con error · Mem', 'bg-rose-500');
+                pfSetAuthBanner(`<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Upstash Redis falló:</strong> ${escapeHtml(d.redisError || 'Verifica credenciales')}. Sin Redis, los usuarios no se comparten entre dispositivos.`);
+            } else if (pfAuthState.serverPersistence === 'memory') {
+                pfSetServerBadge('Lista blanca · Mem (temporal)', 'bg-amber-400');
+                pfSetAuthBanner('<strong>Aviso multi-dispositivo:</strong> Redis no está conectado a <code>api/auth</code>; los usuarios creados en memoria no estarán disponibles en otros dispositivos. Configura <code>UPSTASH_REDIS_REST_URL</code> y <code>UPSTASH_REDIS_REST_TOKEN</code>.');
             } else {
-                const storeTxt = pfAuthState.serverPersistence === 'redis' ? 'Redis' : 'Mem (temporal)';
-                pfSetServerBadge(`Lista blanca activa · ${storeTxt}`, pfAuthState.serverPersistence === 'redis' ? 'bg-emerald-400' : 'bg-amber-400');
-                pfSetAuthBanner(pfAuthState.serverPersistence === 'memory'
-                    ? '<strong>Aviso:</strong> Redis no está configurado para <code>api/auth</code>; usa las variables de Upstash Redis para que los usuarios y revocaciones persistan.'
-                    : '', 'warn');
+                const cntTxt = d.userCount ? ` (${d.userCount})` : '';
+                pfSetServerBadge(`Lista blanca activa · Redis${cntTxt}`, 'bg-emerald-400');
+                pfSetAuthBanner('', 'ok');
             }
+            if (showToastFeedback) showToast('Estado de /api/auth actualizado.', 'info');
+            return st;
+        }
 
-            // Verificar si ya existe cookie HttpOnly de sesión válida
+        async function pfCheckServerSessionOnBoot() {
+            pfSetWorkspaceLocked(true);
+            const st = await pfRefreshAuthStatusDiag(false);
+            if (!st || !pfAuthState.serverReady) return;
+
+            // Verificar si ya existe cookie HttpOnly o token Bearer en esta sesión
             const me = await pfAuthFetch('GET', null, '?action=me');
             if (me.ok && me.data && me.data.user) {
                 if (me.data.user.mustChangePassword) {
@@ -3726,6 +4047,8 @@
                     return;
                 }
                 pfEnterWorkspace(me.data.user);
+            } else if (me.status === 401) {
+                pfSaveSessionToken('');
             }
         }
 
@@ -3788,6 +4111,9 @@
                 pfShowAuthError('Respuesta de autenticación incompleta.');
                 return;
             }
+            if (res.data && res.data.token) {
+                pfSaveSessionToken(res.data.token);
+            }
 
             if (user.mustChangePassword) {
                 pfAuthState.user = user;
@@ -3820,6 +4146,7 @@
             const res = await pfAuthFetch('POST', { action: 'change_password', currentPassword: cur, newPassword: nw });
             if (btn) btn.disabled = false;
             if (!res.ok) { pfShowAuthError((res.data && res.data.error) || 'No se pudo cambiar la contraseña.'); return; }
+            if (res.data && res.data.token) pfSaveSessionToken(res.data.token);
             document.getElementById('fcp-current').value = '';
             document.getElementById('fcp-new').value = '';
             document.getElementById('fcp-confirm').value = '';
@@ -3856,6 +4183,7 @@
             if (nw !== cf) { showToast('Las contraseñas nuevas no coinciden.', 'error'); return; }
             const res = await pfAuthFetch('POST', { action: 'change_password', currentPassword: cur, newPassword: nw });
             if (!res.ok) { showToast((res.data && res.data.error) || 'Error actualizando contraseña.', 'error'); return; }
+            if (res.data && res.data.token) pfSaveSessionToken(res.data.token);
             pfAuthState.user = res.data.user;
             closeModal('modal-change-own-password');
             showToast('Contraseña actualizada. Las demás sesiones fueron cerradas.', 'success');
@@ -3886,7 +4214,9 @@
         function switchTenant(id) {
             appState.currentTenantId = id;
             appState.selectedChatId = getTenant().chats[0]?.id || null;
+            if (typeof pfSandboxHistory !== 'undefined') pfSandboxHistory = [];
             renderAll();
+            if (typeof pfLoadTrainingFromServer === 'function') pfLoadTrainingFromServer(id, false);
             showToast(`Empresa activa: ${getTenant().name}`, 'info');
         }
 
@@ -3943,35 +4273,698 @@
         }
 
         // =====================================================================
-        // GOOGLE GEMINI API (INYECTA ENTRENAMIENTO + KNOWLEDGE BASE)
+        // MOTOR UNIFICADO GOOGLE GEMINI IA (PRODUCCIÓN /api/gemini + FALLBACK)
         // =====================================================================
-        function buildGeminiSystemInstruction() {
-            const t = getTenant(), ai = t.aiConfig;
-            const kbText = ai.kb.map((item, i) => `${i + 1}. [${item.topic}]: ${item.content}`).join('\n');
-            return `Empresa: ${t.name}\nModelo de Negocio: ${ai.model}\nTono de Voz: ${ai.tone}\nHorario: ${ai.hours}\nReglas de Escalamiento: ${ai.escalation}\n\nInstrucciones Maestras:\n${ai.prompt}\n\nBASE DE CONOCIMIENTO OFICIAL (Usa estos datos con prioridad):\n${kbText}`;
+        const PF_GEMINI_PREFS_KEY = 'pulseflow_gemini_config_v1';
+        let pfSandboxHistory = [];
+        let pfGeminiConfig = {
+            mode: (location.protocol === 'file:') ? 'direct' : 'server',
+            enabled: true,
+            fallbackLocal: true,
+            directApiKey: '',
+            model: 'gemini-2.5-flash',
+            temperature: 0.4,
+            maxOutputTokens: 1024
+        };
+        let pfGeminiRuntime = {
+            loaded: false,
+            hasKey: false,
+            keySource: 'none',
+            keyPreview: '',
+            hasSavedRedisKey: false,
+            persistence: '—',
+            updatedAt: null,
+            updatedBy: '',
+            lastStatus: 'Sin verificar',
+            stats: { totalCalls: 0, totalTokens: 0, lastLatencyMs: 0, lastModel: '', lastError: '' }
+        };
+
+        function pfLoadGeminiPrefs() {
+            try {
+                const raw = localStorage.getItem(PF_GEMINI_PREFS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        pfGeminiConfig = Object.assign({}, pfGeminiConfig, parsed);
+                    }
+                }
+            } catch (_) {}
+            if (location.protocol === 'file:') pfGeminiConfig.mode = 'direct';
+            pfUpdateGeminiIndicators();
         }
 
-        async function callGeminiAPI(promptText) {
-            const apiKey = "";
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const payload = {
-                contents: [{ parts: [{ text: promptText }] }],
-                systemInstruction: { parts: [{ text: buildGeminiSystemInstruction() }] },
-                generationConfig: { temperature: Number(getTenant().aiConfig.temp || 0.4) }
+        function pfSaveGeminiPrefsLocal() {
+            try {
+                localStorage.setItem(PF_GEMINI_PREFS_KEY, JSON.stringify({
+                    mode: pfGeminiConfig.mode,
+                    enabled: pfGeminiConfig.enabled,
+                    fallbackLocal: pfGeminiConfig.fallbackLocal,
+                    directApiKey: pfGeminiConfig.mode === 'direct' ? pfGeminiConfig.directApiKey : '',
+                    model: pfGeminiConfig.model,
+                    temperature: pfGeminiConfig.temperature,
+                    maxOutputTokens: pfGeminiConfig.maxOutputTokens
+                }));
+            } catch (_) {}
+        }
+
+        function pfIsGeminiAdmin() {
+            if (!pfAuthState || !pfAuthState.user) return false;
+            return pfAuthState.user.role === 'SuperAdmin' || pfAuthState.user.role === 'Admin Empresa';
+        }
+
+        async function pfGeminiFetch(method, payload = null, query = '') {
+            if (location.protocol === 'file:') {
+                return { ok: false, status: 0, code: 'FILE_PROTOCOL', data: { error: 'Modo local (file://). Cambia a "Prueba directa desde navegador" o abre la URL HTTPS de Vercel.' } };
+            }
+            const headers = {
+                'Accept': 'application/json',
+                'X-Requested-With': 'PulseFlow'
             };
-            const delays = [1000, 2000, 4000, 8000, 16000];
-            for (let i = 0; i <= delays.length; i++) {
-                try {
-                    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                    if (!res.ok) throw new Error(res.status);
-                    const data = await res.json();
-                    const txt = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (txt) return txt.trim();
-                } catch {
-                    if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
+            const tok = pfLoadSessionToken();
+            if (tok) headers['Authorization'] = `Bearer ${tok}`;
+            const opts = { method, credentials: 'same-origin', cache: 'no-store', headers };
+            if (payload !== null) {
+                headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            try {
+                const resp = await fetch(`/api/gemini${query}`, opts);
+                const raw = await resp.text();
+                let data = {};
+                try { data = JSON.parse(raw); } catch (_) { data = { error: raw.slice(0, 220) }; }
+                return { ok: resp.ok && data.ok !== false, status: resp.status, code: data.code || '', data };
+            } catch (err) {
+                return { ok: false, status: 0, code: 'NETWORK_ERROR', data: { error: (err && err.message) ? err.message : 'Error de red contactando /api/gemini' } };
+            }
+        }
+
+        window.pfIsGeminiConnected = function() {
+            if (!pfGeminiConfig.enabled) return false;
+            if (pfGeminiConfig.mode === 'direct') return Boolean(String(pfGeminiConfig.directApiKey || '').trim());
+            return Boolean(pfGeminiRuntime.hasKey);
+        };
+        window.pfGetGeminiStatus = function() {
+            return {
+                mode: pfGeminiConfig.mode,
+                enabled: pfGeminiConfig.enabled,
+                connected: window.pfIsGeminiConnected(),
+                model: pfGeminiConfig.model,
+                keySource: pfGeminiRuntime.keySource,
+                persistence: pfGeminiRuntime.persistence
+            };
+        };
+
+        function pfUpdateGeminiIndicators() {
+            const connected = window.pfIsGeminiConnected();
+            const paused = !pfGeminiConfig.enabled;
+            const sideDot = document.getElementById('dot-ch-gemini');
+            const trDot = document.getElementById('ai-training-conn-dot');
+            const trLbl = document.getElementById('ai-training-conn-label');
+            const sbSub = document.getElementById('sandbox-model-subtitle');
+
+            const dotCls = paused ? 'bg-slate-500' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-amber-400');
+            if (sideDot) {
+                sideDot.className = `hidden xl:inline-block ml-auto w-2 h-2 rounded-full ${dotCls}`;
+                sideDot.title = paused ? 'Gemini IA pausado' : (connected ? `Gemini activo · ${pfGeminiConfig.model}` : 'Sin API Key de Gemini configurada');
+            }
+            if (trDot) trDot.className = `w-2 h-2 rounded-full shrink-0 ${dotCls}`;
+            if (trLbl) trLbl.textContent = paused ? 'Gemini pausado' : (connected ? `Gemini · ${pfGeminiConfig.model}` : 'Conectar Gemini IA');
+            if (sbSub) sbSub.textContent = connected ? `En vivo · ${pfGeminiConfig.model} (multi-turno)` : 'Sin API Key · Pulsa "Conectar Gemini IA" arriba';
+
+            // Actualizar también modal si está abierto
+            const mDot = document.getElementById('gm-status-dot');
+            const mTxt = document.getElementById('gm-status-text');
+            const mSrc = document.getElementById('gm-stat-source');
+            const mStore = document.getElementById('gm-stat-store');
+            const mKey = document.getElementById('gm-key-preview-badge');
+            if (mDot) mDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotCls}`;
+            if (mTxt) {
+                mTxt.textContent = paused
+                    ? 'Google Gemini IA está pausado'
+                    : (connected ? `Conectado · ${pfGeminiConfig.model}` : pfGeminiRuntime.lastStatus || 'Sin API Key configurada');
+            }
+            if (mSrc) {
+                const srcMap = { env: 'Vercel ENV', redis: 'Redis (seguro)', direct: 'Navegador local', none: 'Ninguna' };
+                mSrc.textContent = pfGeminiConfig.mode === 'direct' ? 'Navegador local' : (srcMap[pfGeminiRuntime.keySource] || '—');
+            }
+            if (mStore) {
+                mStore.textContent = pfGeminiConfig.mode === 'direct'
+                    ? 'localStorage'
+                    : (pfGeminiRuntime.persistence === 'redis' ? 'Redis' : (pfGeminiRuntime.persistence === 'memory' ? 'Memoria' : '—'));
+                mStore.className = pfGeminiRuntime.persistence === 'redis' ? 'text-emerald-300' : 'text-amber-300';
+            }
+            if (mKey) {
+                if (pfGeminiConfig.mode === 'direct') {
+                    const dk = String(pfGeminiConfig.directApiKey || '');
+                    mKey.textContent = dk ? `${dk.slice(0, 6)}...${dk.slice(-4)}` : 'Sin clave local';
+                } else {
+                    mKey.textContent = pfGeminiRuntime.keyPreview || 'Sin clave';
                 }
             }
-            return `¡Hola! Soy el Agente IA de ${getTenant().name}. Con gusto te ayudo con tu consulta. ¿Podrías indicarme más detalles?`;
+            const st = pfGeminiRuntime.stats || {};
+            const elC = document.getElementById('gm-stat-calls');
+            const elT = document.getElementById('gm-stat-tokens');
+            const elL = document.getElementById('gm-stat-latency');
+            const elM = document.getElementById('gm-stat-lastmodel');
+            if (elC) elC.textContent = String(st.totalCalls || 0);
+            if (elT) elT.textContent = String(st.totalTokens || 0);
+            if (elL) elL.textContent = st.lastLatencyMs ? `${st.lastLatencyMs} ms` : '—';
+            if (elM) elM.textContent = st.lastModel || '—';
+
+            // Avisar a PulseDesk para actualizar su badge si existe hook
+            if (typeof window.__pdRefreshAiBadge === 'function') {
+                try { window.__pdRefreshAiBadge(); } catch (_) {}
+            }
+        }
+
+        function pfSyncGeminiModeUI() {
+            const mode = document.getElementById('gm-mode')?.value || 'server';
+            const hint = document.getElementById('gm-mode-hint');
+            if (hint) {
+                hint.innerHTML = mode === 'direct'
+                    ? 'En modo <strong>Prueba directa</strong>, tu navegador llama directamente a Google Gemini y guarda la clave en <code>localStorage</code> de este equipo. Para producción multi-usuario usa <strong>Servidor Vercel /api/gemini</strong>.'
+                    : 'En modo <strong>Servidor Vercel</strong>, la clave nunca se expone al navegador. Se recomienda definir <code>GEMINI_API_KEY</code> en Vercel o guardarla en Upstash Redis desde aquí.';
+            }
+        }
+
+        function pfOnGeminiModelSelectChange(val) {
+            const custom = document.getElementById('gm-model-custom');
+            if (!custom) return;
+            if (val && val !== '__custom__') custom.value = val;
+            else custom.focus();
+        }
+
+        async function pfRefreshGeminiStatus(logErrors = false) {
+            if (pfGeminiConfig.mode === 'direct') {
+                pfGeminiRuntime.loaded = true;
+                pfGeminiRuntime.hasKey = Boolean(String(pfGeminiConfig.directApiKey || '').trim());
+                pfGeminiRuntime.keySource = pfGeminiRuntime.hasKey ? 'direct' : 'none';
+                pfGeminiRuntime.lastStatus = pfGeminiRuntime.hasKey ? `Modo directo · ${pfGeminiConfig.model}` : 'Sin API Key local';
+                pfUpdateGeminiIndicators();
+                return null;
+            }
+            const res = await pfGeminiFetch('GET', null, '?action=status');
+            if (res.status === 404) {
+                pfGeminiRuntime.hasKey = false;
+                pfGeminiRuntime.lastStatus = 'Falta subir api/gemini.js a GitHub';
+                pfUpdateGeminiIndicators();
+                if (logErrors) {
+                    const logEl = document.getElementById('gm-test-log');
+                    if (logEl) logEl.textContent = 'No se encontró /api/gemini (HTTP 404). Sube gemini.js como api/gemini.js en tu repositorio y espera a que Vercel publique.';
+                }
+                return res;
+            }
+            if (!res.ok) {
+                pfGeminiRuntime.lastStatus = (res.data && res.data.error) || `HTTP ${res.status}`;
+                pfUpdateGeminiIndicators();
+                if (logErrors) {
+                    const logEl = document.getElementById('gm-test-log');
+                    if (logEl) logEl.textContent = JSON.stringify(res.data || {}, null, 2);
+                }
+                return res;
+            }
+            const d = res.data || {};
+            pfGeminiRuntime.loaded = true;
+            pfGeminiRuntime.hasKey = Boolean(d.hasKey);
+            pfGeminiRuntime.keySource = d.keySource || 'none';
+            pfGeminiRuntime.keyPreview = d.keyPreview || '';
+            pfGeminiRuntime.hasSavedRedisKey = Boolean(d.hasSavedRedisKey);
+            pfGeminiRuntime.persistence = d.persistence || 'memory';
+            pfGeminiRuntime.updatedAt = d.updatedAt || null;
+            pfGeminiRuntime.updatedBy = d.updatedBy || '';
+            pfGeminiRuntime.stats = d.stats || pfGeminiRuntime.stats;
+            pfGeminiConfig.enabled = d.enabled !== false;
+            pfGeminiConfig.fallbackLocal = d.fallbackLocal !== false;
+            if (d.model) pfGeminiConfig.model = d.model;
+            if (Number.isFinite(Number(d.temperature))) pfGeminiConfig.temperature = Number(d.temperature);
+            if (Number.isFinite(Number(d.maxOutputTokens))) pfGeminiConfig.maxOutputTokens = Number(d.maxOutputTokens);
+            pfGeminiRuntime.lastStatus = d.hasKey ? `Conectado · ${pfGeminiConfig.model}` : 'Sin GEMINI_API_KEY configurada';
+            pfUpdateGeminiIndicators();
+            return res;
+        }
+
+        async function openGeminiConnectModal() {
+            const isAdmin = pfIsGeminiAdmin();
+            const notice = document.getElementById('gm-readonly-notice');
+            if (notice) notice.classList.toggle('hidden', isAdmin);
+            ['gm-mode', 'gm-enabled', 'gm-fallback-local', 'gm-api-key', 'gm-model-select', 'gm-model-custom', 'gm-temp', 'gm-max-tokens', 'gm-save-btn', 'gm-test-btn', 'gm-list-models-btn', 'gm-clear-key-btn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = !isAdmin;
+            });
+
+            openModal('modal-gemini-connect');
+            await pfRefreshGeminiStatus(true);
+
+            const modeEl = document.getElementById('gm-mode');
+            if (modeEl) modeEl.value = pfGeminiConfig.mode || 'server';
+            const enEl = document.getElementById('gm-enabled');
+            if (enEl) enEl.checked = pfGeminiConfig.enabled !== false;
+            const fbEl = document.getElementById('gm-fallback-local');
+            if (fbEl) fbEl.checked = pfGeminiConfig.fallbackLocal !== false;
+            const keyEl = document.getElementById('gm-api-key');
+            if (keyEl) keyEl.value = pfGeminiConfig.mode === 'direct' ? (pfGeminiConfig.directApiKey || '') : '';
+            const modCustom = document.getElementById('gm-model-custom');
+            const modSel = document.getElementById('gm-model-select');
+            if (modCustom) modCustom.value = pfGeminiConfig.model || 'gemini-2.5-flash';
+            if (modSel) {
+                const hasOpt = Array.from(modSel.options).some(o => o.value === pfGeminiConfig.model);
+                modSel.value = hasOpt ? pfGeminiConfig.model : '__custom__';
+            }
+            const tEl = document.getElementById('gm-temp');
+            const tVal = document.getElementById('gm-temp-val');
+            if (tEl) tEl.value = String(pfGeminiConfig.temperature ?? 0.4);
+            if (tVal) tVal.textContent = String(pfGeminiConfig.temperature ?? 0.4);
+            const mtEl = document.getElementById('gm-max-tokens');
+            if (mtEl) mtEl.value = String(pfGeminiConfig.maxOutputTokens || 1024);
+
+            pfSyncGeminiModeUI();
+            pfUpdateGeminiIndicators();
+        }
+
+        async function pfSaveGeminiConfigFromModal() {
+            const mode = document.getElementById('gm-mode')?.value || 'server';
+            const enabled = Boolean(document.getElementById('gm-enabled')?.checked);
+            const fallbackLocal = Boolean(document.getElementById('gm-fallback-local')?.checked);
+            const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
+            const model = (document.getElementById('gm-model-custom')?.value || document.getElementById('gm-model-select')?.value || 'gemini-2.5-flash').trim();
+            const temperature = Number(document.getElementById('gm-temp')?.value ?? 0.4);
+            const maxOutputTokens = Number(document.getElementById('gm-max-tokens')?.value ?? 1024);
+            const logEl = document.getElementById('gm-test-log');
+
+            if (mode === 'direct') {
+                pfGeminiConfig = {
+                    mode: 'direct',
+                    enabled,
+                    fallbackLocal,
+                    directApiKey: rawKey || pfGeminiConfig.directApiKey || '',
+                    model: model || 'gemini-2.5-flash',
+                    temperature,
+                    maxOutputTokens
+                };
+                pfSaveGeminiPrefsLocal();
+                await pfRefreshGeminiStatus(false);
+                if (logEl) logEl.textContent = `Configuración guardada en modo directo local (modelo: ${pfGeminiConfig.model}).`;
+                showToast('Gemini IA guardado en modo prueba directa.', 'success');
+                return;
+            }
+
+            const btn = document.getElementById('gm-save-btn');
+            if (btn) btn.disabled = true;
+            const res = await pfGeminiFetch('POST', {
+                action: 'save_config',
+                enabled,
+                fallbackLocal,
+                apiKey: rawKey || undefined,
+                model,
+                temperature,
+                maxOutputTokens
+            });
+            if (btn) btn.disabled = false;
+
+            if (!res.ok) {
+                const msg = (res.data && res.data.error) || `HTTP ${res.status}`;
+                if (logEl) logEl.textContent = `ERROR al guardar en /api/gemini: ${msg}`;
+                showToast(`No se pudo guardar Gemini IA: ${msg}`, 'error');
+                return;
+            }
+            pfGeminiConfig = Object.assign({}, pfGeminiConfig, {
+                mode: 'server',
+                enabled,
+                fallbackLocal,
+                directApiKey: '',
+                model: (res.data && res.data.model) || model,
+                temperature,
+                maxOutputTokens
+            });
+            pfSaveGeminiPrefsLocal();
+            const keyEl = document.getElementById('gm-api-key');
+            if (keyEl) keyEl.value = '';
+            await pfRefreshGeminiStatus(false);
+            if (logEl) logEl.textContent = JSON.stringify({ saved: true, persistence: res.data.persistence, model: res.data.model, keySource: res.data.keySource, keyPreview: res.data.keyPreview }, null, 2);
+            logAudit('Entrenamiento IA', 'Info', `Conexión Gemini IA actualizada (${pfGeminiConfig.model}, almacén: ${res.data.persistence}).`);
+            showToast(`Gemini IA guardado (${res.data.persistence === 'redis' ? 'Redis' : 'Memoria'}).`, 'success');
+        }
+
+        async function pfClearSavedGeminiKey() {
+            const logEl = document.getElementById('gm-test-log');
+            if (pfGeminiConfig.mode === 'direct') {
+                pfGeminiConfig.directApiKey = '';
+                pfSaveGeminiPrefsLocal();
+                document.getElementById('gm-api-key').value = '';
+                await pfRefreshGeminiStatus(false);
+                if (logEl) logEl.textContent = 'Clave local eliminada.';
+                showToast('Clave local de Gemini eliminada.', 'info');
+                return;
+            }
+            const res = await pfGeminiFetch('POST', { action: 'save_config', clearSavedKey: true });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudo borrar la clave.', 'error'); return; }
+            document.getElementById('gm-api-key').value = '';
+            await pfRefreshGeminiStatus(false);
+            if (logEl) logEl.textContent = res.data.keySource === 'env'
+                ? 'Clave de Redis borrada. Sigue activa GEMINI_API_KEY de las variables de entorno de Vercel.'
+                : 'Clave de Gemini borrada del servidor.';
+            showToast('Clave guardada en Redis eliminada.', 'info');
+        }
+
+        async function pfListGeminiModelsFromUi() {
+            const mode = document.getElementById('gm-mode')?.value || pfGeminiConfig.mode;
+            const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
+            const logEl = document.getElementById('gm-test-log');
+            const btn = document.getElementById('gm-list-models-btn');
+            if (btn) btn.disabled = true;
+            if (logEl) logEl.textContent = 'Consultando modelos disponibles en Google AI Studio...';
+
+            let models = [];
+            let errMsg = '';
+            if (mode === 'direct') {
+                const useKey = rawKey || pfGeminiConfig.directApiKey;
+                if (!useKey) { errMsg = 'Pega primero tu API Key de Google AI Studio.'; }
+                else {
+                    try {
+                        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(useKey)}&pageSize=100`);
+                        const d = await r.json().catch(() => ({}));
+                        if (!r.ok) errMsg = (d && d.error && d.error.message) || `HTTP ${r.status}`;
+                        else {
+                            models = (d.models || [])
+                                .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                                .map(m => ({ id: String(m.name || '').replace(/^models\//i, ''), displayName: m.displayName || m.name }))
+                                .filter(m => m.id && !/embedding|aqa|imagen|veo|tts/i.test(m.id));
+                        }
+                    } catch (e) { errMsg = e && e.message ? e.message : 'Error de red'; }
+                }
+            } else {
+                const res = await pfGeminiFetch('POST', { action: 'list_models', apiKey: rawKey || undefined });
+                if (!res.ok) errMsg = (res.data && res.data.error) || `HTTP ${res.status}`;
+                else models = Array.isArray(res.data.models) ? res.data.models : [];
+            }
+
+            if (btn) btn.disabled = false;
+            if (errMsg) {
+                if (logEl) logEl.textContent = `Error detectando modelos: ${errMsg}`;
+                showToast(errMsg, 'error');
+                return;
+            }
+            const sel = document.getElementById('gm-model-select');
+            if (sel && models.length) {
+                const cur = document.getElementById('gm-model-custom')?.value || pfGeminiConfig.model;
+                sel.innerHTML = models.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.id)}${m.displayName ? ' — ' + escapeHtml(m.displayName.slice(0, 28)) : ''}</option>`).join('') + '<option value="__custom__">Otro modelo (escribir abajo)</option>';
+                const matched = models.some(m => m.id === cur) ? cur : (models.find(m => /2\.5-flash|2\.0-flash/i.test(m.id))?.id || models[0].id);
+                sel.value = matched;
+                document.getElementById('gm-model-custom').value = matched;
+            }
+            if (logEl) logEl.textContent = `${models.length} modelos compatibles detectados:
+` + models.map(m => `• ${m.id}`).join('
+');
+            showToast(`${models.length} modelos Gemini detectados.`, 'success');
+        }
+
+        async function pfTestGeminiConnection() {
+            const mode = document.getElementById('gm-mode')?.value || pfGeminiConfig.mode;
+            const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
+            const model = (document.getElementById('gm-model-custom')?.value || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
+            const logEl = document.getElementById('gm-test-log');
+            const btn = document.getElementById('gm-test-btn');
+            if (btn) btn.disabled = true;
+            if (logEl) logEl.textContent = `Probando respuesta en vivo con ${model}...`;
+
+            let res;
+            if (mode === 'direct') {
+                const useKey = rawKey || pfGeminiConfig.directApiKey;
+                if (!useKey) {
+                    res = { ok: false, data: { error: 'Pega primero tu API Key de Google AI Studio.' } };
+                } else {
+                    const t0 = Date.now();
+                    try {
+                        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(useKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                systemInstruction: { parts: [{ text: 'Responde en una sola frase corta en español confirmando que estás activo para PulseFlow Enterprise.' }] },
+                                contents: [{ role: 'user', parts: [{ text: 'Prueba de conexión en vivo.' }] }],
+                                generationConfig: { temperature: 0.2, maxOutputTokens: 80 }
+                            })
+                        });
+                        const d = await r.json().catch(() => ({}));
+                        const textOut = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                        res = r.ok && textOut
+                            ? { ok: true, data: { text: textOut.trim(), model, latencyMs: Date.now() - t0, usage: d.usageMetadata || {} } }
+                            : { ok: false, data: { error: (d?.error?.message) || `HTTP ${r.status}` } };
+                    } catch (e) { res = { ok: false, data: { error: e?.message || 'Error de red' } }; }
+                }
+            } else {
+                res = await pfGeminiFetch('POST', { action: 'test', apiKey: rawKey || undefined, model });
+            }
+
+            if (btn) btn.disabled = false;
+            if (!res.ok) {
+                if (logEl) logEl.textContent = `FALLO DE CONEXIÓN:
+${(res.data && res.data.error) || 'Error desconocido'}`;
+                showToast(`Prueba fallida: ${(res.data && res.data.error) || 'Error'}`, 'error');
+                return;
+            }
+            const d = res.data || {};
+            if (logEl) {
+                logEl.textContent = `CONEXIÓN OK (${d.model} · ${d.latencyMs || 0} ms · ${d.usage?.totalTokens || d.usage?.totalTokenCount || 0} tokens)
+Respuesta: "${d.text}"`;
+            }
+            await pfRefreshGeminiStatus(false);
+            showToast(`Gemini IA conectado OK (${d.latencyMs || 0} ms).`, 'success');
+        }
+
+        window.pfCallGeminiRaw = async function(opts = {}) {
+            if (!pfGeminiConfig.enabled) {
+                return { ok: false, code: 'GEMINI_DISABLED', error: 'Google Gemini IA está pausado.' };
+            }
+            const model = String(opts.model || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
+            const temperature = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number(pfGeminiConfig.temperature ?? 0.4);
+            const maxOutputTokens = Number.isFinite(Number(opts.maxOutputTokens)) ? Number(opts.maxOutputTokens) : Number(pfGeminiConfig.maxOutputTokens || 1024);
+
+            if (pfGeminiConfig.mode === 'direct') {
+                const key = String(pfGeminiConfig.directApiKey || '').trim();
+                if (!key) return { ok: false, code: 'GEMINI_NOT_CONFIGURED', error: 'Falta API Key local de Gemini.' };
+                const contents = Array.isArray(opts.contents) && opts.contents.length
+                    ? opts.contents
+                    : [{ role: 'user', parts: [{ text: String(opts.prompt || '') }] }];
+                const payload = {
+                    contents,
+                    generationConfig: { temperature, maxOutputTokens }
+                };
+                if (opts.systemInstruction) payload.systemInstruction = { parts: [{ text: String(opts.systemInstruction) }] };
+                if (opts.responseMimeType === 'application/json') payload.generationConfig.responseMimeType = 'application/json';
+                const t0 = Date.now();
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const tid = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
+                try {
+                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        signal: ctrl ? ctrl.signal : undefined,
+                        body: JSON.stringify(payload)
+                    });
+                    const d = await r.json().catch(() => ({}));
+                    const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
+                    if (!r.ok || !text) {
+                        return { ok: false, error: (d?.error?.message) || `HTTP ${r.status}`, latencyMs: Date.now() - t0 };
+                    }
+                    const usage = { totalTokens: Number(d?.usageMetadata?.totalTokenCount || 0) };
+                    pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+                    pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + usage.totalTokens;
+                    pfGeminiRuntime.stats.lastLatencyMs = Date.now() - t0;
+                    pfGeminiRuntime.stats.lastModel = model;
+                    pfUpdateGeminiIndicators();
+                    return { ok: true, text, model, latencyMs: Date.now() - t0, usage, source: 'Gemini IA (directo)' };
+                } catch (e) {
+                    return { ok: false, error: e?.message || 'Error de red', latencyMs: Date.now() - t0 };
+                } finally { if (tid) clearTimeout(tid); }
+            }
+
+            const res = await pfGeminiFetch('POST', {
+                action: 'generate',
+                model,
+                prompt: opts.prompt || '',
+                contents: opts.contents || undefined,
+                systemInstruction: opts.systemInstruction || '',
+                temperature,
+                maxOutputTokens,
+                responseMimeType: opts.responseMimeType || ''
+            });
+            if (!res.ok) {
+                return { ok: false, code: res.code || '', error: (res.data && res.data.error) || `HTTP ${res.status}` };
+            }
+            const d = res.data || {};
+            pfGeminiRuntime.hasKey = true;
+            pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+            pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + Number((d.usage && d.usage.totalTokens) || 0);
+            pfGeminiRuntime.stats.lastLatencyMs = Number(d.latencyMs || 0);
+            pfGeminiRuntime.stats.lastModel = d.model || model;
+            pfUpdateGeminiIndicators();
+            return { ok: true, text: d.text || '', model: d.model || model, latencyMs: Number(d.latencyMs || 0), usage: d.usage || {}, source: 'Gemini IA' };
+        };
+
+        async function pfLoadTrainingFromServer(tenantId, silent = true) {
+            if (pfGeminiConfig.mode === 'direct' || location.protocol === 'file:') return null;
+            const res = await pfGeminiFetch('GET', null, `?action=training&tenantId=${encodeURIComponent(tenantId)}`);
+            if (!res.ok || !res.data || !res.data.training) return null;
+            const t = appState.tenants[tenantId];
+            if (!t) return null;
+            t.aiConfig = Object.assign({}, t.aiConfig, res.data.training);
+            pfSaveAppState();
+            if (appState.currentView === 'ai-training' && appState.currentTenantId === tenantId) {
+                renderAITraining(true);
+            }
+            if (!silent) showToast('Entrenamiento IA sincronizado desde Redis.', 'info');
+            return t.aiConfig;
+        }
+
+        async function pfSaveTrainingToServer(tenantId, trainingObj) {
+            pfSaveAppState();
+            if (pfGeminiConfig.mode === 'direct' || location.protocol === 'file:') return { ok: true, localOnly: true };
+            if (!pfIsGeminiAdmin()) return { ok: false, error: 'Solo administradores pueden guardar en el servidor.' };
+            const res = await pfGeminiFetch('POST', { action: 'save_training', tenantId, training: trainingObj });
+            return res.ok ? { ok: true, persistence: res.data.persistence } : { ok: false, error: (res.data && res.data.error) || `HTTP ${res.status}` };
+        }
+
+        function buildGeminiSystemInstruction() {
+            const t = getTenant(), ai = t.aiConfig;
+            const kbText = (ai.kb || []).map((item, i) => `${i + 1}. [${item.topic}]: ${item.content}`).join('\n');
+            return [
+                `Empresa: ${t.name}`,
+                `Modelo de Negocio: ${ai.model}`,
+                `Tono de Voz: ${ai.tone}`,
+                `Horario: ${ai.hours}`,
+                `Reglas de Escalamiento: ${ai.escalation}`,
+                '',
+                'Instrucciones Maestras:',
+                ai.prompt || '',
+                '',
+                'PROTOCOLO DE ESCALAMIENTO:',
+                'Si la solicitud del cliente encaja en las Reglas de Escalamiento o no tienes la información confirmada en la Base de Conocimiento, responde amablemente indicando que un agente humano le atenderá e incluye exactamente la etiqueta [ESCALAR_HUMANO] al final de tu respuesta.',
+                '',
+                'BASE DE CONOCIMIENTO OFICIAL (Prioriza siempre estos datos y nunca inventes precios):',
+                kbText || '(Sin datos adicionales cargados aún)'
+            ].join('\n');
+        }
+
+        function pfBuildChatContents(chat, maxMsgs = 10) {
+            if (!chat || !Array.isArray(chat.messages)) return [];
+            const slice = chat.messages.slice(-maxMsgs);
+            return slice
+                .filter(m => m && String(m.text || '').trim())
+                .map(m => ({
+                    role: m.sender === 'passenger' ? 'user' : 'model',
+                    parts: [{ text: String(m.text).trim().slice(0, 2000) }]
+                }));
+        }
+
+        function pfHandleEscalationIfNeeded(chat, rawText, contextLabel = 'chat') {
+            const txt = String(rawText || '');
+            const escalated = /\[ESCALAR_HUMANO\]/i.test(txt);
+            const cleanText = txt.replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
+            if (escalated && chat) {
+                chat.aiEnabled = false;
+                if (appState.selectedChatId === chat.id) {
+                    const tg = document.getElementById('ai-autopilot-toggle');
+                    if (tg) tg.checked = false;
+                }
+                logAudit('CRM', 'Advertencia', `Piloto IA pausado y escalado a humano en ${contextLabel} (${chat.name}).`);
+                showToast(`Escalamiento solicitado en ${chat.name}: Piloto IA pausado para atención humana.`, 'warning');
+                pfSaveAppState();
+            }
+            return { cleanText, escalated };
+        }
+
+        async function callGeminiDetailed(promptText, opts = {}) {
+            const sys = opts.systemInstruction || buildGeminiSystemInstruction();
+            const temp = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number((getTenant().aiConfig && getTenant().aiConfig.temp) || 0.4);
+            const res = await window.pfCallGeminiRaw({
+                prompt: promptText,
+                contents: opts.contents,
+                systemInstruction: sys,
+                temperature: temp,
+                maxOutputTokens: opts.maxOutputTokens || pfGeminiConfig.maxOutputTokens || 1024
+            });
+            if (res.ok && res.text) {
+                return {
+                    ok: true,
+                    text: res.text,
+                    model: res.model,
+                    latencyMs: res.latencyMs,
+                    usage: res.usage,
+                    source: res.source || 'Gemini IA',
+                    error: ''
+                };
+            }
+            const fallback = `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle mientras verificamos?`;
+            return {
+                ok: false,
+                text: fallback,
+                model: pfGeminiConfig.model,
+                latencyMs: 0,
+                usage: {},
+                source: 'Fallback Local',
+                error: res.error || 'Gemini no disponible'
+            };
+        }
+
+        async function callGeminiAPI(promptText, opts = {}) {
+            const out = await callGeminiDetailed(promptText, opts);
+            return out.text;
+        }
+
+        async function pfCheckAllServerApisStatus(showToastFeedback = false) {
+            const grid = document.getElementById('pf-server-apis-grid');
+            if (!grid) return;
+            grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando api/auth.js, api/wa-bridge.js y api/gemini.js...</div>`;
+
+            const [authRes, waRes, gmRes] = await Promise.all([
+                pfAuthFetch('GET', null, '?action=status'),
+                (async () => {
+                    const base = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
+                    if (location.protocol === 'file:' && base.startsWith('/')) return { ok: false, status: 0, data: { error: 'file://' } };
+                    try {
+                        const sep = base.includes('?') ? '&' : '?';
+                        const r = await fetch(`${base}${sep}action=health&_t=${Date.now()}`, { headers: pfBuildBridgeHeaders(false), cache: 'no-store' });
+                        const d = await r.json().catch(() => ({}));
+                        return { ok: r.ok && d.ok !== false, status: r.status, data: d };
+                    } catch (e) { return { ok: false, status: 0, data: { error: e?.message || 'Error de red' } }; }
+                })(),
+                pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } })
+            ]);
+
+            const card = (title, ok, badge, lines) => `
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border ${ok ? 'border-emerald-500/35' : 'border-amber-500/40'} space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <strong class="text-white font-mono text-[11px]">${escapeHtml(title)}</strong>
+                        <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold ${ok ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/35' : 'bg-amber-950/70 text-amber-300 border border-amber-500/35'}">${escapeHtml(badge)}</span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-400 space-y-0.5 leading-snug">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+                </div>`;
+
+            const ad = authRes.data || {};
+            const authOk = Boolean(authRes.ok && ad.redisOk !== false && ad.hasAllowlistUsers);
+            const wd = waRes.data || {};
+            const waOk = Boolean(waRes.ok && wd.metaCheck && wd.metaCheck.ok);
+            const gd = gmRes.data || {};
+            const gmOk = Boolean(window.pfIsGeminiConnected());
+
+            grid.innerHTML = [
+                card('api/auth.js', authOk, authOk ? 'OK' : (authRes.status === 404 ? 'Falta' : 'Revisar'), [
+                    `Versión: <span class="text-slate-200 font-mono">${escapeHtml(ad.authVersion || '—')}</span>`,
+                    `Almacén: <span class="text-slate-200">${escapeHtml(ad.persistence || '—')}</span>`,
+                    `Usuarios: <span class="text-slate-200">${escapeHtml(String(ad.userCount ?? '—'))}</span>`
+                ]),
+                card('api/wa-bridge.js', waOk, waOk ? 'OK' : (waRes.status === 404 ? 'Falta' : 'Revisar'), [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(wd.persistence || '—')}</span>`,
+                    `Meta: <span class="text-slate-200">${wd.metaCheck?.ok ? escapeHtml(wd.metaCheck.displayPhoneNumber || 'OK') : escapeHtml(wd.metaCheck?.error || wd.error || 'Sin enlace')}</span>`
+                ]),
+                card('api/gemini.js', gmOk, gmOk ? 'OK' : (gmRes.status === 404 ? 'Falta' : 'Sin clave'), [
+                    `Modelo: <span class="text-slate-200 font-mono">${escapeHtml(pfGeminiConfig.model || '—')}</span>`,
+                    `Clave: <span class="text-slate-200">${escapeHtml(pfGeminiRuntime.keySource || 'none')}</span>`,
+                    `Llamadas: <span class="text-slate-200">${escapeHtml(String(pfGeminiRuntime.stats?.totalCalls || 0))}</span>`
+                ])
+            ].join('');
+
+            if (showToastFeedback) showToast('Estado de APIs del servidor actualizado.', 'info');
         }
 
         // =====================================================================
@@ -4990,6 +5983,10 @@
             const nsModal = document.getElementById('modal-notif-settings');
             if (nsModal && !nsModal.classList.contains('hidden')) {
                 closeModal('modal-notif-settings');
+            }
+            const gmModal = document.getElementById('modal-gemini-connect');
+            if (gmModal && !gmModal.classList.contains('hidden')) {
+                closeModal('modal-gemini-connect');
             }
             const pop = document.getElementById('pf-notif-center-popover');
             if (pop && !pop.classList.contains('hidden')) {
@@ -6043,14 +7040,21 @@
             pfSaveAppState();
 
             // Auto-respuesta IA si es mensaje del cliente y Piloto IA + autoReplyAi están activos
-            if (!isEcho && chat.aiEnabled && waBridgeConfig.autoReplyAi) {
+            if (!isEcho && chat.aiEnabled && waBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
                 setTimeout(async () => {
-                    const ctx = chat.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
-                    const reply = await callGeminiAPI(`Canal: WhatsApp | Área: ${chat.area}\n${ctx}\nResponde brevemente al cliente:`);
-                    const outMsg = { sender: 'ai', text: reply, time: getTime(), status: 'sending' };
+                    const resAi = await callGeminiDetailed(`Canal: WhatsApp | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
+                        contents: pfBuildChatContents(chat, 10)
+                    });
+                    if (!resAi.ok && !pfGeminiConfig.fallbackLocal) {
+                        logAudit('CRM', 'Advertencia', `Piloto IA omitió envío a ${chat.name}: ${resAi.error}`);
+                        return;
+                    }
+                    const { cleanText } = pfHandleEscalationIfNeeded(chat, resAi.text, 'WhatsApp Piloto IA');
+                    if (!cleanText) return;
+                    const outMsg = { sender: 'ai', text: cleanText, time: getTime(), status: 'sending', aiModel: resAi.model };
                     chat.messages.push(outMsg);
                     renderActiveChat(); renderChatList(); pfSaveAppState();
-                    const sendRes = await pfSendViaWaBridge(chat.waPhone || chat.phone, reply);
+                    const sendRes = await pfSendViaWaBridge(chat.waPhone || chat.phone, cleanText);
                     outMsg.status = sendRes.ok ? (sendRes.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                     outMsg.statusDetail = sendRes.ok ? (sendRes.wamid ? `Meta ID: ${sendRes.wamid}` : 'HTTP 200 Bridge') : sendRes.reason;
                     outMsg.wamid = sendRes.wamid || '';
@@ -7868,14 +8872,19 @@
                 });
                 if (c.aiEnabled) {
                     document.getElementById('ai-typing-indicator').classList.remove('hidden');
-                    const ctx = c.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
-                    const reply = await callGeminiAPI(`Canal: ${c.channel} | Área: ${c.area}\n${ctx}\nResponde al cliente:`);
+                    const resAi = await callGeminiDetailed(`Canal: ${c.channel} | Área: ${c.area}. Responde al último mensaje del cliente.`, {
+                        contents: pfBuildChatContents(c, 10)
+                    });
                     document.getElementById('ai-typing-indicator').classList.add('hidden');
-                    const aiMsg = { sender: 'ai', text: reply, time: getTime() };
+                    const { cleanText } = pfHandleEscalationIfNeeded(c, resAi.text, 'Piloto IA');
+                    const aiMsg = { sender: 'ai', text: cleanText, time: getTime(), aiModel: resAi.model, statusDetail: resAi.ok ? `${resAi.source} · ${resAi.latencyMs} ms` : resAi.error };
                     c.messages.push(aiMsg);
                     renderActiveChat(); renderChatList(); pfSaveAppState();
-                    if (c.channel === 'whatsapp' && waBridgeConfig.autoReplyAi && window.pfIsWaSendEnabled()) {
-                        const res = await pfSendViaWaBridge(c.waPhone || c.phone, reply);
+                    if (!resAi.ok && resAi.error) {
+                        showToast(`IA en fallback: ${resAi.error}`, 'warning', () => openGeminiConnectModal());
+                    }
+                    if (resAi.ok && c.channel === 'whatsapp' && waBridgeConfig.autoReplyAi && window.pfIsWaSendEnabled()) {
+                        const res = await pfSendViaWaBridge(c.waPhone || c.phone, cleanText);
                         aiMsg.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                         aiMsg.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'OK') : res.reason;
                         aiMsg.wamid = res.wamid || '';
@@ -7889,10 +8898,22 @@
             const c = getChat(); if (!c) return;
             const btn = document.getElementById('btn-suggest-ai');
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pensando...';
-            const ctx = c.messages.slice(-5).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Empresa'}: ${m.text}`).join('\n');
-            const sug = await callGeminiAPI(`Sugiere una respuesta corta y profesional para el agente:\n${ctx}`);
+            const contents = pfBuildChatContents(c, 10);
+            if (!contents.length || contents[contents.length - 1].role !== 'user') {
+                contents.push({ role: 'user', parts: [{ text: `Sugiere un saludo o seguimiento breve para ${c.name} en el área de ${c.area}.` }] });
+            }
+            const resAi = await callGeminiDetailed('', {
+                contents,
+                systemInstruction: buildGeminiSystemInstruction() + '\n\nTAREA: Escribe SOLO la respuesta sugerida lista para que el agente la envíe al cliente por WhatsApp (corta, natural y profesional).'
+            });
+            const { cleanText, escalated } = pfHandleEscalationIfNeeded(c, resAi.text, 'Sugerir IA');
             setComposerMode('agent');
-            document.getElementById('message-input').value = sug;
+            document.getElementById('message-input').value = cleanText;
+            if (!resAi.ok) {
+                showToast(`Gemini no respondió (${resAi.error}). Pulsa aquí para conectarlo.`, 'warning', () => openGeminiConnectModal());
+            } else if (!escalated) {
+                showToast(`Sugerencia lista (${resAi.model} · ${resAi.latencyMs} ms)`, 'ai');
+            }
             btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir IA';
         }
 
@@ -8597,7 +9618,7 @@
         // =====================================================================
         // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
         // =====================================================================
-        function renderAITraining() {
+        function renderAITraining(skipRemote = false) {
             const t = getTenant(), ai = t.aiConfig;
             document.getElementById('ai-tenant-name').textContent = t.name;
             document.getElementById('ai-business-model').value = ai.model;
@@ -8608,7 +9629,7 @@
             document.getElementById('ai-hours').value = ai.hours;
             document.getElementById('ai-escalation').value = ai.escalation;
 
-            document.getElementById('kb-table-body').innerHTML = ai.kb.map((item, i) => `
+            document.getElementById('kb-table-body').innerHTML = (ai.kb || []).map((item, i) => `
                 <tr class="hover:bg-slate-50">
                     <td class="p-2.5 font-bold text-slate-800 align-top w-1/3">${escapeHtml(item.topic)}</td>
                     <td class="p-2.5 text-slate-600 align-top">${escapeHtml(item.content)}</td>
@@ -8617,28 +9638,43 @@
                         <button onclick="deleteKBItem(${i})" class="p-1 text-rose-500 hover:bg-rose-50 rounded ml-1"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 </tr>`).join('') || `<tr><td colspan="3" class="p-4 text-center text-slate-400">Sin datos en la Base de Conocimiento.</td></tr>`;
+
+            pfUpdateGeminiIndicators();
+            if (!skipRemote && typeof pfLoadTrainingFromServer === 'function') {
+                pfLoadTrainingFromServer(t.id, true);
+            }
         }
 
-        function loadBusinessModelTemplate() {
+        async function loadBusinessModelTemplate() {
             const model = document.getElementById('ai-business-model').value;
             const tpl = MODEL_TEMPLATES[model];
             if (!tpl) return;
-            getTenant().aiConfig = { model, ...JSON.parse(JSON.stringify(tpl)) };
+            const t = getTenant();
+            t.aiConfig = { model, ...JSON.parse(JSON.stringify(tpl)) };
+            pfSaveAppState();
             logAudit('Entrenamiento IA', 'Info', `Plantilla de modelo de negocio "${model}" cargada.`);
-            renderAITraining();
-            showToast(`Plantilla "${model}" cargada`, 'ai');
+            renderAITraining(true);
+            await pfSaveTrainingToServer(t.id, t.aiConfig);
+            showToast(`Plantilla "${model}" cargada y guardada`, 'ai');
         }
 
-        function saveAITrainingConfig() {
-            const ai = getTenant().aiConfig;
+        async function saveAITrainingConfig() {
+            const t = getTenant(), ai = t.aiConfig;
             ai.model = document.getElementById('ai-business-model').value;
             ai.prompt = document.getElementById('ai-system-prompt').value.trim();
             ai.tone = document.getElementById('ai-tone').value;
             ai.temp = Number(document.getElementById('ai-temperature').value);
             ai.hours = document.getElementById('ai-hours').value.trim();
             ai.escalation = document.getElementById('ai-escalation').value.trim();
-            logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (Modelo: ${ai.model}, Tono: ${ai.tone}, Temp: ${ai.temp}).`);
-            showToast('Entrenamiento IA guardado y activo', 'success');
+            const srv = await pfSaveTrainingToServer(t.id, ai);
+            logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (${ai.model}, Tono: ${ai.tone}, Temp: ${ai.temp}, ${srv.persistence || 'local'}).`);
+            if (srv.ok && !srv.localOnly) {
+                showToast(`Entrenamiento IA guardado en servidor (${srv.persistence}).`, 'success');
+            } else if (srv.localOnly) {
+                showToast('Entrenamiento IA guardado localmente.', 'success');
+            } else {
+                showToast(`Guardado local (aviso servidor: ${srv.error || 'sin conexión'}).`, 'warning');
+            }
         }
 
         function openKBModal(idx = null) {
@@ -8654,25 +9690,62 @@
             openModal('modal-kb');
         }
 
-        function saveKBItem(e) {
+        async function saveKBItem(e) {
             e.preventDefault();
+            const t = getTenant();
             const idx = document.getElementById('kb-edit-idx').value;
             const item = { topic: document.getElementById('kb-topic').value.trim(), content: document.getElementById('kb-content').value.trim() };
-            if (idx !== '') getTenant().aiConfig.kb[Number(idx)] = item;
-            else getTenant().aiConfig.kb.push(item);
+            if (!Array.isArray(t.aiConfig.kb)) t.aiConfig.kb = [];
+            if (idx !== '') t.aiConfig.kb[Number(idx)] = item;
+            else t.aiConfig.kb.push(item);
+            closeModal('modal-kb');
+            renderAITraining(true);
+            const srv = await pfSaveTrainingToServer(t.id, t.aiConfig);
             logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento actualizada: "${item.topic}".`);
-            closeModal('modal-kb'); renderAITraining();
-            showToast('Dato guardado en Base de Conocimiento', 'success');
+            showToast(srv.ok && !srv.localOnly ? `Dato guardado y sincronizado (${srv.persistence}).` : 'Dato guardado en Base de Conocimiento.', 'success');
         }
 
-        function deleteKBItem(idx) {
-            const removed = getTenant().aiConfig.kb.splice(idx, 1)[0];
-            logAudit('Entrenamiento IA', 'Advertencia', `Dato eliminado de Base de Conocimiento: "${removed.topic}".`);
-            renderAITraining();
+        async function deleteKBItem(idx) {
+            const t = getTenant();
+            const removed = t.aiConfig.kb.splice(idx, 1)[0];
+            renderAITraining(true);
+            await pfSaveTrainingToServer(t.id, t.aiConfig);
+            if (removed) logAudit('Entrenamiento IA', 'Advertencia', `Dato eliminado de Base de Conocimiento: "${removed.topic}".`);
+        }
+
+        function exportKBJson() {
+            const t = getTenant();
+            downloadJSONFile({ tenant: t.name, model: t.aiConfig.model, kb: t.aiConfig.kb || [] }, `kb_${t.id}.json`);
+        }
+
+        async function importKBJson(ev) {
+            const file = ev.target && ev.target.files && ev.target.files[0];
+            if (!file) return;
+            try {
+                const raw = await file.text();
+                const parsed = JSON.parse(raw);
+                const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.kb) ? parsed.kb : []);
+                const clean = items.map(x => ({
+                    topic: String((x && x.topic) || '').trim().slice(0, 140),
+                    content: String((x && x.content) || '').trim().slice(0, 2000)
+                })).filter(x => x.topic && x.content);
+                if (!clean.length) { showToast('El archivo no contiene entradas válidas { topic, content }.', 'warning'); return; }
+                const t = getTenant();
+                t.aiConfig.kb = clean;
+                renderAITraining(true);
+                await pfSaveTrainingToServer(t.id, t.aiConfig);
+                logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento importada (${clean.length} registros).`);
+                showToast(`${clean.length} entradas KB importadas y guardadas.`, 'success');
+            } catch (_) {
+                showToast('No se pudo leer el archivo JSON de KB.', 'error');
+            } finally {
+                ev.target.value = '';
+            }
         }
 
         function clearSandbox() {
-            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual.</div>`;
+            pfSandboxHistory = [];
+            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual en conversación multi-turno.</div>`;
         }
 
         async function sendSandboxMessage(e) {
@@ -8685,8 +9758,28 @@
             box.scrollTop = box.scrollHeight;
             const btn = document.getElementById('sandbox-btn');
             btn.disabled = true; btn.textContent = '...';
-            const reply = await callGeminiAPI(`Pregunta de prueba en Sandbox:\n${txt}`);
-            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[85%] gemini-gradient text-white rounded-2xl rounded-tl-sm px-3 py-2 text-xs whitespace-pre-line"><div class="text-[10px] font-bold text-indigo-100 mb-1">Gemini IA (${getTenant().aiConfig.tone})</div>${escapeHtml(reply)}</div></div>`;
+
+            pfSandboxHistory.push({ role: 'user', parts: [{ text: txt }] });
+            if (pfSandboxHistory.length > 16) pfSandboxHistory = pfSandboxHistory.slice(-16);
+
+            const resAi = await callGeminiDetailed('', { contents: pfSandboxHistory });
+            const escalated = /\[ESCALAR_HUMANO\]/i.test(resAi.text || '');
+            const cleanText = String(resAi.text || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
+            if (resAi.ok && cleanText) {
+                pfSandboxHistory.push({ role: 'model', parts: [{ text: cleanText }] });
+            } else {
+                pfSandboxHistory.pop();
+            }
+
+            const tokCount = Number((resAi.usage && resAi.usage.totalTokens) || 0);
+            const metaLine = resAi.ok
+                ? `${resAi.source} · ${resAi.model} · ${resAi.latencyMs} ms${tokCount ? ` · ${tokCount} tok` : ''}`
+                : `${resAi.source} · ${resAi.error}`;
+            const escBanner = escalated
+                ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-user-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
+                : '';
+
+            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient' : 'bg-amber-950/80 border border-amber-500/45'} text-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line"><div class="text-[10px] font-bold text-indigo-100 mb-1">${escapeHtml(metaLine)}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
             box.scrollTop = box.scrollHeight;
             btn.disabled = false; btn.textContent = 'Probar';
         }
@@ -8705,6 +9798,7 @@
                 tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Permisos insuficientes: solo SuperAdmin o Admin Empresa pueden gestionar usuarios permitidos.</td></tr>`;
                 return;
             }
+            if (typeof pfCheckAllServerApisStatus === 'function') pfCheckAllServerApisStatus(false);
 
             tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Consultando lista blanca en el servidor...</td></tr>`;
             const res = await pfAuthFetch('GET', null, '?action=users');
@@ -9020,6 +10114,10 @@
         // CONECTORES DE CANALES DESDE EL MENÚ LATERAL (WA, TG, GMAIL, TIKTOK, IG)
         // =====================================================================
         function openChannelConnector(channel) {
+            if (channel === 'gemini') {
+                openGeminiConnectModal();
+                return;
+            }
             if (channel === 'whatsapp') {
                 openWaBridgeModal();
                 return;
@@ -9066,6 +10164,7 @@
         window.onload = function() {
             pfLoadAppState();
             pfLoadWaBridgeConfig();
+            pfLoadGeminiPrefs();
             pfLoadSoundPref();
             if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync();
             if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon();
@@ -9729,13 +10828,15 @@
     }
 
     function updateAiStatusIndicators() {
-      const hasKey = Boolean(state.geminiApiKey);
-      dom.engineBadge.textContent = hasKey ? 'Gemini + Fallback Local' : 'Motor Local Inteligente';
+      const globalOn = typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected();
+      const hasKey = Boolean(globalOn || state.geminiApiKey);
+      dom.engineBadge.textContent = globalOn ? 'Gemini Global + Fallback Local' : (state.geminiApiKey ? 'Gemini Local + Fallback' : 'Motor Local Inteligente');
       dom.engineBadge.className = hasKey
         ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-forest-900/60 text-forest-300 border border-forest-600/70'
         : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-forest-900/45 text-forest-300 border border-forest-700/60';
       dom.aiModeDot.className = `w-2 h-2 rounded-full ${hasKey ? 'bg-forest-400' : 'bg-forest-500'}`;
     }
+    window.__pdRefreshAiBadge = updateAiStatusIndicators;
 
     function analyzeMessageLocally(rawText, senderHint = '') {
       const cleanText = sanitizePlainText(rawText, 4000).trim().replace(/\s+/g, ' ');
@@ -9792,6 +10893,32 @@
 
     async function analyzeMessageWithFallback(rawText, senderHint = '') {
       const localResult = analyzeMessageLocally(rawText, senderHint);
+      const sysJson = 'Responde SOLO JSON válido con claves: "title", "client", "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Baja"|"Media"|"Alta"|"Crítica"), "summary".';
+      const userJson = `Remitente: ${sanitizePlainText(senderHint, 120) || 'N/A'}\nMensaje: "${sanitizePlainText(rawText, 3000)}"`;
+      if (typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected() && typeof window.pfCallGeminiRaw === 'function') {
+        try {
+          const gRes = await window.pfCallGeminiRaw({
+            systemInstruction: sysJson,
+            prompt: userJson,
+            temperature: 0.2,
+            maxOutputTokens: 350,
+            responseMimeType: 'application/json'
+          });
+          if (gRes && gRes.ok && gRes.text) {
+            const parsed = safeJsonParse(gRes.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+            if (parsed && typeof parsed === 'object') {
+              return {
+                title: sanitizePlainText(parsed.title || localResult.title, 70),
+                client: sanitizePlainText(parsed.client || localResult.client, 80),
+                category: CATEGORIES.includes(parsed.category) ? parsed.category : localResult.category,
+                priority: PRIORITIES.includes(parsed.priority) ? parsed.priority : localResult.priority,
+                summary: sanitizePlainText(parsed.summary || localResult.summary, 260),
+                source: `Gemini IA (${gRes.model || 'global'})`
+              };
+            }
+          }
+        } catch (_) {}
+      }
       if (!state.geminiApiKey) return localResult;
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
@@ -12956,7 +14083,30 @@
 
     async function generateHumanClientReplyWithGeminiOrLocal(card, agentReplyText) {
       const fallbackText = generateLocalHumanClientReply(card, agentReplyText);
-      if (!state.geminiApiKey || !card) return fallbackText;
+      if (!card) return fallbackText;
+      if (typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected() && typeof window.pfCallGeminiRaw === 'function') {
+        try {
+          const agencyName = typeof resolveAgencyForCard === 'function'
+            ? resolveAgencyForCard(card).nombre
+            : (card.agencia_viajes || 'la agencia');
+          const clientName = (card.client || 'Cliente').split('·')[0].trim();
+          const recentHistory = (card.messages || [])
+            .slice(-6)
+            .map((m) => `${m.senderType === 'client' ? clientName : 'Soporte'}: ${m.text}`)
+            .join('\n');
+          const gRes = await window.pfCallGeminiRaw({
+            systemInstruction: 'Eres una persona normal (un cliente o ejecutivo de agencia de viajes) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.',
+            prompt: `Tu nombre es ${clientName}, perteneces a ${agencyName}. Incidencia: "${card.title}".\nHistorial reciente:\n${recentHistory}\nSoporte acaba de responderte: "${sanitizePlainText(agentReplyText, 1000)}"\nEscribe tu respuesta natural como persona:`,
+            temperature: 0.75,
+            maxOutputTokens: 120
+          });
+          if (gRes && gRes.ok && gRes.text) {
+            const cleanAi = sanitizePlainText(gRes.text, 400).trim();
+            if (cleanAi) return cleanAi;
+          }
+        } catch (_) {}
+      }
+      if (!state.geminiApiKey) return fallbackText;
 
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
