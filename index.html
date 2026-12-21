@@ -516,12 +516,192 @@
             outline: none;
             box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
         }
+
+        /* ===== PANEL DE NOTIFICACIONES GLOBAL (z-[92], ABRIBLE EN TODO MÓDULO) ===== */
+        #pf-notif-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 91;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        #pf-notif-center-popover {
+            position: fixed !important;
+            top: 4.35rem;
+            right: 0.75rem;
+            bottom: 0.75rem;
+            width: min(410px, calc(100vw - 1.5rem)) !important;
+            max-height: none !important;
+            z-index: 92 !important;
+            background: #070908;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(16, 185, 129, 0.14);
+        }
+        #pf-notif-center-popover:not(.hidden) {
+            display: flex !important;
+            flex-direction: column !important;
+            animation: pfDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes pfDrawerIn {
+            0% { opacity: 0; transform: translateX(22px) scale(0.985); }
+            100% { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        body.pf-locked #pf-notif-center-popover,
+        body.pf-locked #pf-notif-backdrop {
+            display: none !important;
+        }
+        @media (max-width: 640px) {
+            #pf-notif-center-popover {
+                top: 0.5rem;
+                right: 0.5rem;
+                left: 0.5rem;
+                bottom: 0.5rem;
+                width: auto !important;
+            }
+        }
+        /* ===== CASILLAS MEJORADAS PANEL ADMIN & IA (v21 OBSIDIAN + EMERALD) ===== */
+        .pf-admin-kpi {
+            background: linear-gradient(150deg, #0b100e 0%, #070908 100%);
+            border: 1px solid #1e293b;
+            border-radius: 1rem;
+            transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+        }
+        .pf-admin-kpi:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+            transform: translateY(-1px);
+        }
+        .pf-admin-kpi-active {
+            border-color: rgba(16, 185, 129, 0.8) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 10px 24px -14px rgba(16, 185, 129, 0.45) !important;
+        }
+        .pf-admin-card {
+            background-color: #070908;
+            border: 1px solid #1e293b;
+            border-radius: 1rem;
+            transition: border-color 0.18s ease;
+        }
+        .pf-admin-card:hover { border-color: rgba(16, 185, 129, 0.28); }
+        .pf-chip-btn {
+            background-color: #0d1110;
+            border: 1px solid #1f2d28;
+            color: #cbd5e1;
+            transition: all 0.14s ease;
+        }
+        .pf-chip-btn:hover {
+            background-color: rgba(6, 78, 59, 0.55);
+            border-color: rgba(16, 185, 129, 0.55);
+            color: #ecfdf5;
+        }
+        #view-ai-training input:focus,
+        #view-ai-training select:focus,
+        #view-ai-training textarea:focus,
+        #view-users input:focus,
+        #view-users select:focus,
+        #view-audit input:focus,
+        #view-audit select:focus,
+        #view-reports select:focus,
+        #modal-kb input:focus,
+        #modal-kb textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+        }
+        #view-ai-training input[type="range"] {
+            accent-color: #10b981;
+            background: transparent !important;
+            border: 0 !important;
+        }
+        #modal-kb input, #modal-kb textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        .pf-progress-track {
+            height: 6px;
+            width: 100%;
+            background: #131a18;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .pf-progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.35s ease;
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
 
     <!-- Contenedor de Notificaciones Toast (Sistema) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- Backdrop y Panel Global de Notificaciones (nivel raíz z-[92], accesible desde TODOS los módulos y modales) -->
+    <div id="pf-notif-backdrop" class="hidden" onclick="closeNotifCenterPopover()"></div>
+    <div id="pf-notif-center-popover" class="hidden rounded-2xl overflow-hidden text-xs" role="dialog" aria-label="Centro de Notificaciones PulseFlow">
+        <div class="px-4 py-3 bg-gradient-to-r from-emerald-950/70 to-[#0d1110] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl gemini-gradient text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-bell"></i></span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <p class="font-extrabold text-white text-xs leading-tight truncate">Notificaciones PulseFlow</p>
+                        <span class="px-1.5 py-0.5 rounded bg-black/50 border border-slate-700 text-[9px] font-mono text-slate-400 hidden sm:inline">Alt+N</span>
+                    </div>
+                    <p id="pf-notif-center-sub" class="text-[10.5px] text-emerald-400 truncate">Alertas en vivo activas</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="pfTestCustomNotification()" title="Probar notificación" class="px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold transition">
+                    <i class="fa-solid fa-vial mr-1"></i>Probar
+                </button>
+                <button type="button" onclick="openNotifSettingsModal()" title="Ajustes avanzados" class="w-7 h-7 rounded-lg bg-black/50 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+                <button type="button" onclick="closeNotifCenterPopover()" title="Cerrar panel (Esc)" class="w-7 h-7 rounded-lg bg-black/50 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles rápidos en 1 clic -->
+        <div class="px-3.5 py-2 bg-[#0a0f0d] border-b border-slate-800/90 flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" id="pf-qt-sound" onclick="toggleWaSound(); pfSyncNotifQuickToggles();" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition inline-flex items-center gap-1"></button>
+            <button type="button" id="pf-qt-desktop" onclick="pfToggleNotifQuickPref('desktop')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition inline-flex items-center gap-1"></button>
+            <button type="button" id="pf-qt-inapp" onclick="pfToggleNotifQuickPref('inApp')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition inline-flex items-center gap-1"></button>
+            <button type="button" id="pf-qt-preview" onclick="pfToggleNotifQuickPref('showPreview')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition inline-flex items-center gap-1"></button>
+        </div>
+
+        <!-- Pestañas de filtro -->
+        <div class="px-3.5 py-2 bg-[#070908] border-b border-slate-800 flex items-center gap-1.5 shrink-0">
+            <button type="button" id="pf-ntab-all" onclick="pfSetNotifTab('all')" class="flex-1 py-1.5 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white transition">Todos</button>
+            <button type="button" id="pf-ntab-chats" onclick="pfSetNotifTab('chats')" class="flex-1 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 transition">Chats</button>
+            <button type="button" id="pf-ntab-system" onclick="pfSetNotifTab('system')" class="flex-1 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 transition">Sistema &amp; IA</button>
+        </div>
+
+        <div id="pf-pop-perm-banner" class="hidden px-3.5 py-2.5 bg-amber-950/40 border-b border-amber-500/35 flex items-center justify-between gap-2 text-[10.5px] shrink-0">
+            <div class="min-w-0">
+                <p id="pf-pop-perm-title" class="font-bold text-amber-200 leading-tight">Alertas fuera de la página desactivadas</p>
+                <p id="pf-pop-perm-desc" class="text-[10px] text-amber-100/80 mt-0.5 leading-snug">Actívalas para recibir avisos en YouTube u otras pestañas.</p>
+            </div>
+            <button type="button" id="pf-pop-perm-btn" onclick="requestWaDesktopNotifications()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] shrink-0 transition">Activar</button>
+        </div>
+
+        <div id="pf-notif-center-list" class="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-800/70">
+            <div class="p-8 text-center text-slate-500 space-y-2">
+                <i class="fa-regular fa-bell text-2xl text-emerald-500/35"></i>
+                <p class="text-xs">Aún no han llegado notificaciones en esta sesión.</p>
+            </div>
+        </div>
+
+        <div class="px-3.5 py-2.5 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 text-[10.5px] shrink-0">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar leído</button>
+                <button type="button" onclick="pfClearNotifHistory()" class="text-slate-400 hover:text-rose-300 font-semibold">Limpiar</button>
+            </div>
+            <button type="button" onclick="pfScheduleOutsideTabTest(5)" class="text-sky-300 hover:text-white font-bold" title="Cambia a YouTube u otra pestaña después de pulsar"><i class="fa-solid fa-clock mr-1"></i>5s</button>
+            <button type="button" onclick="openNotifSettingsModal()" class="text-slate-200 hover:text-white font-bold"><i class="fa-solid fa-gear mr-1"></i>Ajustes</button>
+        </div>
+    </div>
 
     <!-- Pila de Notificaciones Personalizadas de Clientes (PulseFlow Enterprise) -->
     <div id="pf-wa-notif-stack" aria-live="polite" aria-label="Notificaciones de mensajes de clientes"></div>
@@ -697,6 +877,11 @@
                 <span class="hidden xl:inline">Centro JSON</span>
                 <span id="sidebar-json-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
+            <button type="button" id="nav-notif-panel" onclick="toggleNotifCenterPopover(event)" title="Abrir panel de notificaciones desde cualquier módulo (Alt+N)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-300 transition">
+                <i class="fa-solid fa-bell w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Notificaciones</span>
+                <span id="sidebar-notif-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+            </button>
 
             <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
             <button type="button" onclick="openChannelConnector('gemini')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition">
@@ -733,17 +918,20 @@
             <button onclick="switchView('ai-training')" id="nav-ai-training" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-brain w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Entrenamiento IA</span>
+                <span id="sidebar-ai-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Estado de conexión Gemini IA"></span>
             </button>
             <button onclick="switchView('users')" id="nav-users" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-users-gear w-5 text-center text-sm"></i>
-                <span class="hidden xl:inline">Usuarios & Revocación</span>
+                <i class="fa-solid fa-users-gear w-5 text-center text-sm text-sky-400"></i>
+                <span class="hidden xl:inline">Usuarios &amp; Revocación</span>
+                <span id="sidebar-users-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
             <button onclick="switchView('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-shield-halved w-5 text-center text-sm"></i>
+                <i class="fa-solid fa-shield-halved w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Historial Auditoría</span>
+                <span id="sidebar-audit-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
             <button onclick="switchView('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-chart-column w-5 text-center text-sm"></i>
+                <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
         </nav>
@@ -776,6 +964,7 @@
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
+            <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
             <button type="button" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-emerald-400"></i> Conectar Gemini IA</button>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
@@ -819,47 +1008,10 @@
                     <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Activar alertas PC</span>
                 </button>
                 <div id="pf-notif-center-wrap" class="relative shrink-0">
-                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones de Clientes" class="relative w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
+                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones (Alt+N) — disponible en todos los módulos" class="relative w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
                         <i id="pf-notif-bell-icon" class="fa-solid fa-bell text-xs"></i>
                         <span id="pf-notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#070908]">0</span>
                     </button>
-                    <div id="pf-notif-center-popover" class="hidden absolute right-0 mt-2 w-[min(360px,calc(100vw-1.5rem))] rounded-2xl overflow-hidden z-[75] text-xs">
-                        <div class="px-3.5 py-2.5 bg-[#0d1110] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-6 h-6 rounded-lg gemini-gradient text-white flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-layer-group"></i></span>
-                                <div class="min-w-0">
-                                    <p class="font-extrabold text-white text-[11px] leading-tight truncate">Notificaciones PulseFlow</p>
-                                    <p id="pf-notif-center-sub" class="text-[10px] text-emerald-400 truncate">Alertas en vivo activas</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="pfTestCustomNotification()" title="Probar notificación" class="px-2 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold transition">
-                                    <i class="fa-solid fa-vial mr-1"></i>Probar
-                                </button>
-                                <button type="button" onclick="openNotifSettingsModal()" title="Personalizar notificaciones" class="w-7 h-7 rounded-lg bg-black/50 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
-                                    <i class="fa-solid fa-sliders"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div id="pf-pop-perm-banner" class="hidden px-3.5 py-2.5 bg-amber-950/40 border-b border-amber-500/35 flex items-center justify-between gap-2 text-[10.5px] shrink-0">
-                            <div class="min-w-0">
-                                <p id="pf-pop-perm-title" class="font-bold text-amber-200 leading-tight">Alertas fuera de la página desactivadas</p>
-                                <p id="pf-pop-perm-desc" class="text-[10px] text-amber-100/80 mt-0.5 leading-snug">Actívalas para recibir avisos en YouTube u otras pestañas.</p>
-                            </div>
-                            <button type="button" id="pf-pop-perm-btn" onclick="requestWaDesktopNotifications()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] shrink-0 transition">Activar</button>
-                        </div>
-                        <div id="pf-notif-center-list" class="flex-1 min-h-0 max-h-80 overflow-y-auto divide-y divide-slate-800/70">
-                            <div class="p-6 text-center text-slate-500 space-y-1.5">
-                                <i class="fa-regular fa-bell text-lg text-emerald-500/40"></i>
-                                <p class="text-[11px]">Aún no han llegado mensajes de clientes en esta sesión.</p>
-                            </div>
-                        </div>
-                        <div class="px-3.5 py-2 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 text-[10px] shrink-0">
-                            <button type="button" onclick="pfMarkAllNotifsRead()" class="text-emerald-400 hover:underline font-semibold">Marcar leído</button>
-                            <button type="button" onclick="pfScheduleOutsideTabTest(5)" class="text-sky-300 hover:text-white font-bold" title="Cambia a YouTube u otra pestaña después de pulsar"><i class="fa-solid fa-clock mr-1"></i>Probar en 5s</button>
-                            <button type="button" onclick="openNotifSettingsModal()" class="text-slate-300 hover:text-white font-semibold"><i class="fa-solid fa-gear mr-1"></i>Ajustes</button>
-                        </div>
-                    </div>
                 </div>
                 <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition">
                     <i class="fa-solid fa-ticket"></i>
@@ -1156,6 +1308,17 @@
         >
           <i class="fa-solid fa-plus"></i>
           <span>Nueva Incidencia</span>
+        </button>
+
+        <button
+          id="pd-notif-btn"
+          type="button"
+          onclick="toggleNotifCenterPopover(event)"
+          title="Abrir Panel de Notificaciones (Alt+N)"
+          class="relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 transition"
+        >
+          <i class="fa-solid fa-bell text-xs"></i>
+          <span id="pd-notif-badge" class="hidden min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold inline-flex items-center justify-center">0</span>
         </button>
 
         <button
@@ -1829,33 +1992,93 @@
         <!-- ================================================================= -->
         <!-- VISTA 4: PANEL ADMIN — ENTRENAMIENTO IA POR MODELO DE NEGOCIO     -->
         <!-- ================================================================= -->
-        <main id="view-ai-training" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Entrenamiento del Agente IA (Google Gemini)</h2>
-                        <p class="text-xs text-slate-500">Configura el modelo de negocio, reglas y Base de Conocimiento (RAG) para <span id="ai-tenant-name" class="font-bold text-brand-600">--</span></p>
+        <main id="view-ai-training" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera unificada Obsidian Dark -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-brain text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Entrenamiento IA &amp; Base de Conocimiento</h2>
+                                <span id="ai-dirty-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    <span>Sincronizado</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Configura instrucciones maestras, reglas de escalamiento y RAG para <span id="ai-tenant-name" class="font-bold text-emerald-400">--</span> · Atajo <code class="text-slate-300">Ctrl+S</code></p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="openGeminiConnectModal()" class="px-3.5 py-2.5 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl flex items-center gap-2 transition">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openGeminiConnectModal()" class="px-3.5 py-2 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl flex items-center gap-2 transition">
                             <span id="ai-training-conn-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                             <span id="ai-training-conn-label">Conectar Gemini IA</span>
                         </button>
-                        <button type="button" onclick="saveAITrainingConfig()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-floppy-disk"></i> Guardar Entrenamiento IA
+                        <button type="button" id="ai-save-btn" onclick="saveAITrainingConfig()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-floppy-disk"></i><span>Guardar Entrenamiento</span>
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Columna Izquierda: Configuración y Base de Conocimiento -->
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Franja de KPIs operativos IA -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="openGeminiConnectModal()" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-400">Motor Gemini</p>
+                            <p id="ai-kpi-status" class="text-sm font-extrabold text-amber-300 mt-1 truncate">Sin verificar</p>
+                            <p id="ai-kpi-model" class="text-[10px] font-mono text-slate-500 truncate mt-0.5">—</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/65 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i></div>
+                    </button>
+                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-400">Base Conocimiento (RAG)</p>
+                            <p id="ai-kpi-kb-count" class="text-xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p id="ai-kpi-kb-size" class="text-[10px] text-slate-500 truncate">0 caracteres · ~0 tok</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-sm"></i></div>
+                    </div>
+                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-400">Perfil de Respuesta</p>
+                            <p id="ai-kpi-temp" class="text-sm font-extrabold text-emerald-300 mt-1 truncate">0.4 · Equilibrado</p>
+                            <p id="ai-kpi-tone" class="text-[10px] text-slate-500 truncate mt-0.5">—</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/65 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-sliders text-sm"></i></div>
+                    </div>
+                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-400">Consumo Real</p>
+                            <p id="ai-kpi-calls" class="text-xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p id="ai-kpi-tokens" class="text-[10px] text-emerald-400 truncate">0 tokens acumulados</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-bolt text-sm"></i></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Configuración + Base de Conocimiento -->
                     <div class="lg:col-span-7 space-y-5">
-                        <!-- Modelo de Negocio -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                        <!-- Casilla 1: Modelo, Prompt Maestro y Reglas -->
+                        <div class="pf-admin-card p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-robot text-emerald-400"></i>Identidad &amp; Instrucciones Maestras</h3>
+                                    <p class="text-[11px] text-slate-400">Define cómo habla, cotiza y escala tu agente en todos los canales.</p>
+                                </div>
+                                <button type="button" onclick="pfOptimizePromptWithAI()" id="ai-optimize-btn" class="px-3 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-sparkles"></i><span>Mejorar Prompt con IA</span>
+                                </button>
+                            </div>
+
                             <div class="flex flex-wrap items-end gap-3">
-                                <div class="flex-1 min-w-[200px]">
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">Modelo de Negocio</label>
-                                    <select id="ai-business-model" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <div class="flex-1 min-w-[210px]">
+                                    <label for="ai-business-model" class="block text-xs font-bold text-slate-300 mb-1">Modelo de Negocio</label>
+                                    <select id="ai-business-model" onchange="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-white">
                                         <option value="Agencia de Viajes Venezuela">Agencia de Viajes Venezuela</option>
                                         <option value="E-commerce / Tienda Online">E-commerce / Tienda Online</option>
                                         <option value="Clínica / Servicios Médicos">Clínica / Servicios Médicos</option>
@@ -1863,48 +2086,92 @@
                                         <option value="Personalizado">Personalizado</option>
                                     </select>
                                 </div>
-                                <button onclick="loadBusinessModelTemplate()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
-                                    <i class="fa-solid fa-wand-sparkles mr-1"></i> Cargar Plantilla de Modelo
+                                <button type="button" onclick="loadBusinessModelTemplate()" class="px-3.5 py-2 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-white text-xs font-bold rounded-xl transition">
+                                    <i class="fa-solid fa-wand-sparkles text-emerald-400 mr-1"></i>Cargar Plantilla
+                                </button>
+                                <button type="button" onclick="pfRevertAiTraining()" id="ai-revert-btn" class="hidden px-3 py-2 bg-rose-950/40 hover:bg-rose-950/70 border border-rose-500/35 text-rose-300 text-xs font-bold rounded-xl transition">
+                                    <i class="fa-solid fa-rotate-left mr-1"></i>Descartar
                                 </button>
                             </div>
 
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">System Prompt (Instrucciones Maestras)</label>
-                                <textarea id="ai-system-prompt" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-brand-500"></textarea>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="ai-system-prompt" class="text-xs font-bold text-slate-300">System Prompt (Instrucciones Maestras)</label>
+                                    <span id="ai-prompt-stats" class="text-[10px] font-mono text-slate-400">0 chars · ~0 tok</span>
+                                </div>
+                                <textarea id="ai-system-prompt" rows="5" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" placeholder="Describe el rol de tu agente, productos/servicios, moneda, tono y objetivos de venta..." class="w-full bg-[#0d1110] border border-slate-800 rounded-xl p-3 text-xs text-slate-100 leading-relaxed focus:outline-none"></textarea>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] text-slate-500 font-semibold mr-0.5">Añadir regla rápida:</span>
+                                    <button type="button" onclick="pfAppendPromptPreset('conciso')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Conciso WhatsApp</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('venta')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Cierre de venta</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('estricto')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Anti-alucinación</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('bilingue')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Bilingüe ES/EN</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('datos')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Pedir datos clave</button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                                 <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Tono de Voz</label>
-                                    <select id="ai-tone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
+                                    <label for="ai-tone" class="block font-bold text-slate-300 mb-1">Tono de Voz</label>
+                                    <select id="ai-tone" onchange="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold text-white">
                                         <option value="Formal">Formal</option>
                                         <option value="Cercano/Venezolano">Cercano/Venezolano</option>
                                         <option value="Ejecutivo">Ejecutivo</option>
                                         <option value="Técnico">Técnico</option>
                                     </select>
                                 </div>
-                                <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Creatividad (Temp: <span id="ai-temp-val">0.4</span>)</label>
-                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="document.getElementById('ai-temp-val').textContent=this.value" class="w-full accent-brand-600 mt-2">
+                                <div class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <label for="ai-temperature" class="font-bold text-slate-300">Temp: <span id="ai-temp-val" class="font-mono text-emerald-300">0.4</span></label>
+                                        <span id="ai-temp-label" class="text-[9.5px] font-bold text-sky-300">Equilibrado</span>
+                                    </div>
+                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="pfMarkAiTrainingDirty(); pfUpdateAiTempBadge(this.value);" class="w-full mt-1.5 cursor-pointer">
                                 </div>
                                 <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Horario de Atención</label>
-                                    <input id="ai-hours" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                    <label for="ai-hours" class="block font-bold text-slate-300 mb-1">Horario de Atención</label>
+                                    <input id="ai-hours" type="text" oninput="pfMarkAiTrainingDirty()" placeholder="Lun-Dom 7:00 AM - 10:00 PM" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-white">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 -mt-1.5">
+                                <span class="text-[10px] text-slate-500 font-semibold">Horarios rápidos:</span>
+                                <button type="button" onclick="pfSetQuickHours('Atención automatizada 24/7')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">24/7</button>
+                                <button type="button" onclick="pfSetQuickHours('Lun-Vie 8:00 AM - 5:00 PM (VE)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Vie 8-5</button>
+                                <button type="button" onclick="pfSetQuickHours('Lun-Dom 7:00 AM - 10:00 PM (VE)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Dom 7-10</button>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="ai-escalation" class="block text-xs font-bold text-slate-300">Reglas de Escalamiento a Humano <span class="text-[10px] text-emerald-400 font-normal">(activa <code>[ESCALAR_HUMANO]</code> automáticamente)</span></label>
+                                <input id="ai-escalation" type="text" oninput="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] text-slate-500 font-semibold">Añadir:</span>
+                                    <button type="button" onclick="pfAppendEscalationRule('reembolsos o devoluciones')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Reembolsos</button>
+                                    <button type="button" onclick="pfAppendEscalationRule('cliente molesto o reclamo formal')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Reclamos</button>
+                                    <button type="button" onclick="pfAppendEscalationRule('reserva/compra grupal o corporativa (>6)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Corporativo &gt;6</button>
+                                    <button type="button" onclick="pfAppendEscalationRule('comprobante o error de pago')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Error pago</button>
                                 </div>
                             </div>
 
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Reglas de Escalamiento a Humano</label>
-                                <input id="ai-escalation" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            </div>
+                            <!-- Vista previa del Prompt Final -->
+                            <details class="rounded-xl bg-[#050807] border border-slate-800 overflow-hidden" ontoggle="if(this.open) pfRefreshFullPromptPreview()">
+                                <summary class="px-3.5 py-2.5 cursor-pointer text-[11px] font-bold text-slate-300 hover:text-emerald-300 flex items-center justify-between select-none">
+                                    <span><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>Ver System Instruction completo enviado a Google Gemini</span>
+                                    <span class="text-[10px] text-slate-500 font-mono">incluye KB</span>
+                                </summary>
+                                <div class="border-t border-slate-800 p-3 space-y-2">
+                                    <div class="flex justify-end">
+                                        <button type="button" onclick="copyText(buildGeminiSystemInstruction())" class="px-2.5 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-emerald-300"><i class="fa-regular fa-copy mr-1"></i>Copiar Prompt Completo</button>
+                                    </div>
+                                    <pre id="ai-full-prompt-preview" class="text-[10.5px] font-mono text-emerald-200/90 max-h-56 overflow-auto whitespace-pre-wrap break-words leading-relaxed"></pre>
+                                </div>
+                            </details>
                         </div>
 
-                        <!-- Base de Conocimiento (RAG Simulado) -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                            <div class="flex items-center justify-between">
+                        <!-- Casilla 2: Base de Conocimiento (RAG) -->
+                        <div class="pf-admin-card p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h3 class="font-bold text-slate-900 text-sm">Base de Conocimiento (Knowledge Base / RAG)</h3>
-                                    <p class="text-[11px] text-slate-500">Se inyecta directamente en el contexto de Gemini API al responder.</p>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i>Base de Conocimiento (Knowledge Base / RAG) <span id="kb-stats-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950/60 text-sky-300 border border-sky-500/35">0</span></h3>
+                                    <p class="text-[11px] text-slate-400">Tarifas, políticas y respuestas oficiales que Gemini prioriza en cada chat.</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <button type="button" onclick="exportKBJson()" title="Exportar Base de Conocimiento (.json)" class="px-2.5 py-1.5 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-[11px] font-bold rounded-xl transition"><i class="fa-solid fa-download mr-1"></i>JSON</button>
@@ -1912,45 +2179,76 @@
                                         <i class="fa-solid fa-upload mr-1"></i>Importar
                                         <input type="file" accept="application/json,.json" onchange="importKBJson(event)" class="hidden">
                                     </label>
-                                    <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                                    <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
                                 </div>
                             </div>
-                            <div class="overflow-x-auto">
+
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px]"></i>
+                                <input id="kb-search" type="text" oninput="renderAITraining(true)" placeholder="Buscar tema, tarifa, método de pago o política..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500">
+                            </div>
+
+                            <div class="overflow-x-auto rounded-xl border border-slate-800/90">
                                 <table class="w-full text-left text-xs">
-                                    <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                                    <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
                                         <tr>
-                                            <th class="p-2.5 rounded-l-lg">Tema / Pregunta</th>
-                                            <th class="p-2.5">Información / Tarifas / Políticas</th>
-                                            <th class="p-2.5 rounded-r-lg text-right">Acciones</th>
+                                            <th class="p-3 w-[32%]">Tema / Pregunta</th>
+                                            <th class="p-3">Información / Tarifas / Políticas</th>
+                                            <th class="p-3 text-right whitespace-nowrap">Acciones</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="kb-table-body" class="divide-y divide-slate-100"></tbody>
+                                    <tbody id="kb-table-body" class="divide-y divide-slate-800/80"></tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Simulador Sandbox en Vivo -->
+                    <!-- Columna Derecha: Simulador Sandbox Multi-turno -->
                     <div class="lg:col-span-5">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[620px] sticky top-4 overflow-hidden">
-                            <div class="p-4 gemini-gradient text-white flex items-center justify-between">
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-flask text-lg"></i>
-                                    <div>
-                                        <h3 class="font-bold text-sm">Simulador de Entrenamiento (Sandbox)</h3>
-                                        <p id="sandbox-model-subtitle" class="text-[11px] text-indigo-100">Multi-turno · Conectado al motor global Gemini</p>
+                        <div class="pf-admin-card flex flex-col h-[690px] sticky top-[4.5rem] overflow-hidden shadow-xl">
+                            <div class="px-4 py-3.5 gemini-gradient text-white flex items-center justify-between gap-2 shrink-0">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-8 h-8 rounded-xl bg-black/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-flask text-sm"></i></div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <h3 class="font-bold text-sm truncate">Sandbox Multi-turno</h3>
+                                            <span id="sandbox-turns-badge" class="px-1.5 py-0.5 rounded-full bg-black/30 text-[9.5px] font-mono font-bold shrink-0">0 turnos</span>
+                                        </div>
+                                        <p id="sandbox-model-subtitle" class="text-[11px] text-emerald-50/90 truncate">En vivo · conectado al motor global Gemini</p>
                                     </div>
                                 </div>
-                                <button onclick="clearSandbox()" class="text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
-                            </div>
-                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
-                                <div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">
-                                    👋 Escribe una pregunta de prueba (ej. tarifas, métodos de pago, horarios o políticas) para validar cómo responde tu Agente IA con el entrenamiento actual.
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="pfCopySandboxTranscript()" title="Copiar conversación de prueba" class="text-[11px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-semibold"><i class="fa-regular fa-copy"></i></button>
+                                    <button type="button" onclick="clearSandbox()" class="text-[11px] bg-black/25 hover:bg-black/40 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
                                 </div>
                             </div>
-                            <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-                                <input id="sandbox-input" type="text" placeholder="Prueba una pregunta al Agente IA..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-500">
-                                <button type="submit" id="sandbox-btn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl">Probar</button>
+
+                            <!-- Pruebas rápidas -->
+                            <div class="px-3 py-2 bg-[#0d1110] border-b border-slate-800 flex flex-wrap items-center gap-1.5 shrink-0">
+                                <span class="text-[9.5px] font-bold uppercase text-slate-500">Probar:</span>
+                                <button type="button" onclick="pfQuickSandboxTest('¿Qué métodos de pago aceptan?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
+                                <button type="button" onclick="pfQuickSandboxTest('Dame precios y disponibilidad actual')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
+                                <button type="button" onclick="pfQuickSandboxTest('¿Cuál es su horario de atención?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Horario</button>
+                                <button type="button" onclick="pfQuickSandboxTest('Necesito un reembolso urgente de mi compra')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Test escalamiento</button>
+                            </div>
+
+                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
+                                <div class="bg-[#0d1110] border border-slate-800 rounded-2xl p-3 text-xs text-slate-300 leading-relaxed">
+                                    👋 Escribe una pregunta de prueba o pulsa un botón rápido arriba para validar cómo responde tu Agente IA con el entrenamiento actual.
+                                </div>
+                            </div>
+                            <div id="sandbox-typing-indicator" class="hidden px-4 py-2 bg-emerald-950/55 border-t border-emerald-500/25 flex items-center gap-2 text-[11px] font-semibold text-emerald-300 shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                                <span>Gemini procesando con tu Knowledge Base</span>
+                                <span class="flex gap-1 ml-1">
+                                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></span>
+                                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></span>
+                                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></span>
+                                </span>
+                            </div>
+                            <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-[#070908] border-t border-slate-800 flex gap-2 shrink-0">
+                                <input id="sandbox-input" type="text" placeholder="Escribe una pregunta al Agente IA..." class="flex-1 bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500">
+                                <button type="submit" id="sandbox-btn" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shrink-0">Probar</button>
                             </form>
                         </div>
                     </div>
@@ -1961,48 +2259,116 @@
         <!-- ================================================================= -->
         <!-- VISTA 5: PANEL ADMIN — USUARIOS, ROLES (RBAC) Y REVOCACIÓN        -->
         <!-- ================================================================= -->
-        <main id="view-users" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Usuarios Permitidos (Lista Blanca · RBAC)</h2>
-                        <p class="text-xs text-slate-500">Solo los correos aquí activos pueden iniciar sesión en <span id="users-tenant-name" class="font-bold text-brand-600">--</span> · Almacén: <strong id="users-auth-store" class="text-emerald-400">servidor</strong></p>
+        <main id="view-users" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera unificada Obsidian Dark -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/70 border border-sky-500/40 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-users-gear text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Usuarios Permitidos &amp; Control de Acceso</h2>
+                                <span id="users-auth-store" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/35">servidor</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Lista blanca verificada (RBAC) para <span id="users-tenant-name" class="font-bold text-emerald-400">--</span></p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="renderUsersPanel()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="exportUsersCSV()" title="Exportar lista de usuarios (sin contraseñas)" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-file-csv text-emerald-400"></i><span>CSV</span>
+                        </button>
+                        <button type="button" onclick="renderUsersPanel()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-rotate"></i><span>Actualizar</span>
                         </button>
-                        <button type="button" onclick="openUserModal()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-user-plus"></i> Autorizar Usuario
+                        <button type="button" onclick="openUserModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-user-plus"></i><span>Autorizar Usuario</span>
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Tabla de Usuarios -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Franja de 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetUsersQuickFilter('all')" id="usr-kpi-btn-all" class="pf-admin-kpi pf-admin-kpi-active p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-400">Total Autorizados</p>
+                            <p id="usr-kpi-total" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-users text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetUsersQuickFilter('Activo')" id="usr-kpi-btn-Activo" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-emerald-400">Activos</p>
+                            <p id="usr-kpi-active" class="text-2xl font-extrabold text-emerald-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/65 border border-emerald-500/35 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-check text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetUsersQuickFilter('Suspendido')" id="usr-kpi-btn-Suspendido" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-rose-400">Suspendidos</p>
+                            <p id="usr-kpi-suspended" class="text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-slash text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetUsersQuickFilter('mustChange')" id="usr-kpi-btn-mustChange" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-amber-400">Cambio Clave Pend.</p>
+                            <p id="usr-kpi-pending-pw" class="text-2xl font-extrabold text-amber-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-key text-sm"></i></div>
+                    </button>
+                </div>
+
+                <!-- Filtros y tabla de usuarios -->
+                <div class="pf-admin-card overflow-hidden">
+                    <div class="p-3.5 bg-[#0a0f0d] border-b border-slate-800 flex flex-wrap gap-2.5 items-center">
+                        <div class="relative flex-1 min-w-[200px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input id="users-search" type="text" oninput="pfRenderUsersTableRows()" placeholder="Buscar por nombre, correo o última IP..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500">
+                        </div>
+                        <select id="users-role-filter" onchange="pfRenderUsersTableRows()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200">
+                            <option value="all">Rol: Todos</option>
+                            <option value="SuperAdmin">SuperAdmin</option>
+                            <option value="Admin Empresa">Admin Empresa</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="Agente Ventas">Agente Ventas</option>
+                            <option value="Agente Soporte">Agente Soporte</option>
+                            <option value="Analista">Analista</option>
+                        </select>
+                        <select id="users-status-filter" onchange="pfRenderUsersTableRows()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200">
+                            <option value="all">Estado: Todos</option>
+                            <option value="Activo">Activos</option>
+                            <option value="Suspendido">Suspendidos</option>
+                            <option value="mustChange">Debe cambiar clave</option>
+                        </select>
+                        <span id="users-filtered-count" class="text-[11px] font-mono text-slate-400 px-2">0</span>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
                                 <tr>
                                     <th class="p-3.5">Usuario</th>
                                     <th class="p-3.5">Rol (RBAC)</th>
                                     <th class="p-3.5">Área</th>
                                     <th class="p-3.5">Estado</th>
-                                    <th class="p-3.5">Sesiones / Último Acceso</th>
+                                    <th class="p-3.5">Sesión / Último Acceso</th>
                                     <th class="p-3.5 text-right">Acciones de Seguridad</th>
                                 </tr>
                             </thead>
-                            <tbody id="users-table-body" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="users-table-body" class="divide-y divide-slate-800/80"></tbody>
                         </table>
                     </div>
                 </div>
 
                 <!-- Estado Real de las 3 APIs del Servidor (Producción) -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div class="pf-admin-card p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Estado Real de APIs del Servidor (Producción)</h3>
-                            <p class="text-xs text-slate-500">Verificación en vivo de autenticación, WhatsApp Bridge y Google Gemini IA en Vercel.</p>
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-server text-emerald-400"></i>Estado Real de APIs del Servidor (Producción)</h3>
+                            <p class="text-xs text-slate-400">Comprobación en vivo con latencia de <code>api/auth.js</code>, <code>api/wa-bridge.js</code> y <code>api/gemini.js</code> · <span id="pf-apis-last-check" class="font-mono text-slate-500">Sin verificar</span></p>
                         </div>
                         <button type="button" onclick="pfCheckAllServerApisStatus(true)" class="px-3 py-1.5 bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-heart-pulse"></i><span>Verificar APIs</span>
@@ -2013,13 +2379,13 @@
                     </div>
                 </div>
 
-                <!-- API Keys de Referencia (Demo frontend) -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <!-- API Keys de Referencia (Demo local con ocultar/mostrar y copiar) -->
+                <div class="pf-admin-card p-5 space-y-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-sm">API Keys de Referencia (Demo local por empresa)</h3>
-                        <p class="text-xs text-slate-500">Claves simuladas para pruebas visuales. Las credenciales reales de producción se configuran en Vercel, <em>Conectar WhatsApp</em> y <em>Conectar Gemini IA</em>.</p>
+                        <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-key text-amber-400"></i>API Keys de Referencia (Demo local por empresa)</h3>
+                        <p class="text-xs text-slate-400">Claves simuladas para pruebas visuales. Las credenciales reales de producción viven en Vercel, <em>Conectar WhatsApp</em> y <em>Conectar Gemini IA</em>.</p>
                     </div>
-                    <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
                 </div>
             </div>
         </main>
@@ -2027,51 +2393,106 @@
         <!-- ================================================================= -->
         <!-- VISTA 6: HISTORIAL DE AUDITORÍA (AUDIT LOG)                       -->
         <!-- ================================================================= -->
-        <main id="view-audit" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Historial de Auditoría (Audit Log)</h2>
-                        <p class="text-xs text-slate-500">Registro inmutable de seguridad, entrenamiento IA, usuarios y CRM.</p>
+        <main id="view-audit" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera unificada Obsidian Dark -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Historial de Auditoría &amp; Seguridad</h2>
+                                <span id="audit-server-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0d1110] border border-slate-700 text-slate-300">Local + Servidor</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Eventos combinados del CRM/IA local y el registro real de <code>/api/auth</code> en Redis · clic en una fila para copiar</p>
+                        </div>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="exportAuditCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv text-emerald-600 mr-1"></i>Exportar CSV</button>
-                        <button onclick="exportAuditJSON()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>Exportar JSON</button>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfLoadServerAuditLogs(true)" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-rotate"></i><span>Refrescar Servidor</span>
+                        </button>
+                        <button type="button" onclick="exportAuditCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold rounded-xl transition"><i class="fa-solid fa-file-csv text-emerald-400 mr-1"></i>CSV</button>
+                        <button type="button" onclick="exportAuditJSON()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Filtros Auditoría -->
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex flex-wrap gap-3 items-center">
-                    <input id="audit-search" type="text" oninput="renderAuditLog()" placeholder="Buscar acción, usuario o detalle..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
-                    <select id="audit-module-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <option value="all">Módulo: Todos</option>
-                        <option value="Seguridad/Auth">Seguridad/Auth</option>
-                        <option value="Entrenamiento IA">Entrenamiento IA</option>
-                        <option value="CRM">CRM</option>
-                        <option value="Usuarios">Usuarios</option>
-                    </select>
-                    <select id="audit-sev-filter" onchange="renderAuditLog()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <option value="all">Severidad: Todas</option>
-                        <option value="Info">Info</option>
-                        <option value="Advertencia">Advertencia</option>
-                        <option value="Crítico">Crítico</option>
-                    </select>
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Franja de 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetAuditQuickFilter('all', 'all')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-400">Total Eventos</p>
+                            <p id="audit-kpi-total" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-[#0d1110] border border-slate-700 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-list-check text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetAuditQuickFilter('all', 'Crítico')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-rose-400">Críticos</p>
+                            <p id="audit-kpi-critical" class="text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-circle-exclamation text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetAuditQuickFilter('all', 'Advertencia')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-amber-400">Advertencias</p>
+                            <p id="audit-kpi-warn" class="text-2xl font-extrabold text-amber-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetAuditQuickFilter('server', 'all')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-semibold text-sky-400">Servidor (/api/auth)</p>
+                            <p id="audit-kpi-server" class="text-2xl font-extrabold text-sky-300 mt-0.5 font-mono">0</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-server text-sm"></i></div>
+                    </button>
                 </div>
 
-                <!-- Tabla Auditoría -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <!-- Filtros + Tabla Auditoría -->
+                <div class="pf-admin-card overflow-hidden">
+                    <div class="p-3.5 bg-[#0a0f0d] border-b border-slate-800 flex flex-wrap gap-2.5 items-center">
+                        <div class="relative flex-1 min-w-[200px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input id="audit-search" type="text" oninput="renderAuditLog()" placeholder="Buscar acción, usuario, IP o detalle..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500">
+                        </div>
+                        <select id="audit-source-filter" onchange="renderAuditLog()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200">
+                            <option value="all">Fuente: Todas</option>
+                            <option value="server">Servidor (/api/auth)</option>
+                            <option value="local">Local (CRM / IA)</option>
+                        </select>
+                        <select id="audit-module-filter" onchange="renderAuditLog()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200">
+                            <option value="all">Módulo: Todos</option>
+                            <option value="Seguridad/Auth">Seguridad/Auth</option>
+                            <option value="Entrenamiento IA">Entrenamiento IA</option>
+                            <option value="CRM">CRM</option>
+                            <option value="Usuarios">Usuarios</option>
+                        </select>
+                        <select id="audit-sev-filter" onchange="renderAuditLog()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200">
+                            <option value="all">Severidad: Todas</option>
+                            <option value="Info">Info</option>
+                            <option value="Advertencia">Advertencia</option>
+                            <option value="Crítico">Crítico</option>
+                        </select>
+                        <button type="button" onclick="pfResetAuditFilters()" class="px-2.5 py-2 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">Limpiar</button>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
                                 <tr>
                                     <th class="p-3">Fecha / Hora</th>
-                                    <th class="p-3">Usuario</th>
+                                    <th class="p-3">Fuente</th>
+                                    <th class="p-3">Usuario / Actor</th>
                                     <th class="p-3">Módulo</th>
                                     <th class="p-3">Severidad</th>
+                                    <th class="p-3">IP</th>
                                     <th class="p-3">Acción y Detalle</th>
                                 </tr>
                             </thead>
-                            <tbody id="audit-table-body" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="audit-table-body" class="divide-y divide-slate-800/80"></tbody>
                         </table>
                     </div>
                 </div>
@@ -2081,89 +2502,139 @@
         <!-- ================================================================= -->
         <!-- VISTA 7: REPORTES POR ÁREA PARA ANÁLISIS                          -->
         <!-- ================================================================= -->
-        <main id="view-reports" class="hidden flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
-            <div class="max-w-7xl mx-auto space-y-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Reportes por Área para Análisis</h2>
-                        <p class="text-xs text-slate-500">Desempeño operativo y comercial de <span id="reports-tenant-name" class="font-bold text-brand-600">--</span></p>
+        <main id="view-reports" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera unificada Obsidian Dark -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/70 border border-violet-500/40 text-violet-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-chart-column text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Reportes por Área &amp; Pulso en Vivo</h2>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35">Live + Proyección</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Actividad real actual y desempeño comercial estimado de <span id="reports-tenant-name" class="font-bold text-emerald-400">--</span></p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="report-area-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <select id="report-area-select" onchange="renderReports()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white">
                             <option value="all">Todas las áreas</option>
                             <option value="Ventas">Ventas</option>
                             <option value="Soporte">Soporte</option>
                             <option value="Operaciones">Operaciones</option>
                             <option value="Facturación">Facturación</option>
                         </select>
-                        <select id="report-period-select" onchange="renderReports()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        <select id="report-period-select" onchange="renderReports()" class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white">
                             <option value="1">Hoy</option>
                             <option value="7">Últimos 7 días</option>
                             <option value="30" selected>Últimos 30 días</option>
                             <option value="90">Trimestre</option>
                         </select>
-                        <button onclick="exportReportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-csv mr-1"></i>CSV</button>
-                        <button onclick="exportReportJSON()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
+                        <button type="button" onclick="exportReportCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold rounded-xl transition"><i class="fa-solid fa-file-csv text-emerald-400 mr-1"></i>CSV</button>
+                        <button type="button" onclick="exportReportJSON()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Pulso REAL actual del sistema -->
+                <div class="pf-admin-card p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 pf-pulse-dot"></span>Pulso Real en Vivo (Datos reales de esta sesión)</span>
+                        <button type="button" onclick="renderReports()" class="text-[10.5px] font-bold text-slate-400 hover:text-emerald-300"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <span class="text-[10.5px] text-slate-400">Chats activos en Bandeja</span>
+                            <p id="rep-live-chats" class="text-xl font-extrabold text-white font-mono mt-0.5">0</p>
+                            <span id="rep-live-unread" class="text-[10px] text-emerald-400">0 sin leer</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <span class="text-[10.5px] text-slate-400">Mensajes registrados</span>
+                            <p id="rep-live-msgs" class="text-xl font-extrabold text-sky-300 font-mono mt-0.5">0</p>
+                            <span id="rep-live-ai-msgs" class="text-[10px] text-slate-400">0 generados por IA</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <span class="text-[10.5px] text-slate-400">Incidencias (PulseDesk)</span>
+                            <p id="rep-live-inc" class="text-xl font-extrabold text-amber-300 font-mono mt-0.5">0</p>
+                            <span id="rep-live-inc-sub" class="text-[10px] text-slate-400">0 pendientes / en proceso</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                            <span class="text-[10.5px] text-slate-400">Uso real Gemini IA</span>
+                            <p id="rep-live-gemini" class="text-xl font-extrabold text-violet-300 font-mono mt-0.5">0</p>
+                            <span id="rep-live-gemini-sub" class="text-[10px] text-slate-400">0 tokens acumulados</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- KPIs Dinámicos -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Conversaciones Totales</span>
-                        <p id="rep-kpi-conv" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                <!-- KPIs de proyección por área -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                    <div class="pf-admin-kpi p-4">
+                        <span class="text-[11px] font-semibold text-slate-400">Conversaciones (Período)</span>
+                        <p id="rep-kpi-conv" class="text-2xl font-extrabold text-white font-mono mt-1">0</p>
+                        <span id="rep-kpi-conv-sub" class="text-[10px] text-slate-500">Escala del período elegido</span>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Tiempo 1ra Respuesta (FRT)</span>
-                        <p id="rep-kpi-frt" class="text-2xl font-extrabold text-brand-600 mt-1">0s</p>
+                    <div class="pf-admin-kpi p-4">
+                        <span class="text-[11px] font-semibold text-slate-400">1ra Respuesta (FRT)</span>
+                        <p id="rep-kpi-frt" class="text-2xl font-extrabold text-sky-300 font-mono mt-1">0s</p>
+                        <span class="text-[10px] text-slate-500">Promedio de áreas</span>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Tasa Resolución IA</span>
-                        <p id="rep-kpi-ai" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                    <div class="pf-admin-kpi p-4">
+                        <span class="text-[11px] font-semibold text-slate-400">Resolución IA</span>
+                        <p id="rep-kpi-ai" class="text-2xl font-extrabold text-emerald-300 font-mono mt-1">0%</p>
+                        <div class="pf-progress-track mt-1.5"><div id="rep-kpi-ai-bar" class="pf-progress-fill bg-emerald-500" style="width:0%"></div></div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">SLA Cumplido</span>
-                        <p id="rep-kpi-sla" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
+                    <div class="pf-admin-kpi p-4">
+                        <span class="text-[11px] font-semibold text-slate-400">SLA Cumplido</span>
+                        <p id="rep-kpi-sla" class="text-2xl font-extrabold text-white font-mono mt-1">0%</p>
+                        <div class="pf-progress-track mt-1.5"><div id="rep-kpi-sla-bar" class="pf-progress-fill bg-sky-400" style="width:0%"></div></div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <span class="text-[11px] font-semibold text-slate-500">Ingresos Estimados</span>
-                        <p id="rep-kpi-rev" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</p>
+                    <div class="pf-admin-kpi p-4">
+                        <span class="text-[11px] font-semibold text-slate-400">Ingresos Estimados</span>
+                        <p id="rep-kpi-rev" class="text-2xl font-extrabold text-emerald-400 font-mono mt-1">$0</p>
+                        <span id="rep-kpi-cr" class="text-[10px] text-emerald-300">Tasa conv.: 0%</span>
                     </div>
                 </div>
 
-                <!-- Gráficos Chart.js -->
+                <!-- Gráficos Chart.js (Dark Theme High Contrast) -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <h3 class="font-bold text-slate-900 text-sm mb-3">Volumen y Conversiones por Área</h3>
+                    <div class="lg:col-span-2 pf-admin-card p-5">
+                        <h3 class="font-bold text-white text-sm mb-3">Volumen y Conversiones por Área</h3>
                         <div class="h-64 relative"><canvas id="chart-area-vol"></canvas></div>
                     </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <h3 class="font-bold text-slate-900 text-sm mb-3">Distribución por Canal Omnicanal</h3>
+                    <div class="pf-admin-card p-5">
+                        <h3 class="font-bold text-white text-sm mb-3">Distribución por Canal Omnicanal</h3>
                         <div class="h-64 relative"><canvas id="chart-channel-dist"></canvas></div>
                     </div>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-900 text-sm mb-3">Cumplimiento de SLA (%) y Resolución IA (%) por Área</h3>
+                <div class="pf-admin-card p-5">
+                    <h3 class="font-bold text-white text-sm mb-3">Cumplimiento de SLA (%) y Resolución IA (%) por Área</h3>
                     <div class="h-56 relative"><canvas id="chart-sla-area"></canvas></div>
                 </div>
 
                 <!-- Tabla Detallada por Área -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="pf-admin-card overflow-hidden">
+                    <div class="px-4 py-3 bg-[#0a0f0d] border-b border-slate-800 flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-white text-xs uppercase tracking-wider">Desglose Comparativo por Área</h3>
+                        <span class="text-[10px] text-slate-500">Valores de referencia escalados según período</span>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
                                 <tr>
                                     <th class="p-3.5">Área</th>
                                     <th class="p-3.5">Conversaciones</th>
                                     <th class="p-3.5">Conversiones</th>
                                     <th class="p-3.5">FRT Promedio</th>
-                                    <th class="p-3.5">Resolución IA</th>
-                                    <th class="p-3.5">SLA Cumplido</th>
+                                    <th class="p-3.5 min-w-[130px]">Resolución IA</th>
+                                    <th class="p-3.5 min-w-[130px]">SLA Cumplido</th>
                                     <th class="p-3.5 text-right">Ingresos Est.</th>
                                 </tr>
                             </thead>
-                            <tbody id="reports-table-body" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="reports-table-body" class="divide-y divide-slate-800/80"></tbody>
                         </table>
                     </div>
                 </div>
@@ -3219,16 +3690,35 @@
     </div>
 
     <!-- Modal Base de Conocimiento (KB) -->
-    <div id="modal-kb" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900">Dato de Base de Conocimiento (RAG)</h3><button onclick="closeModal('modal-kb')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-            <form onsubmit="saveKBItem(event)" class="space-y-3 text-xs">
+    <div id="modal-kb" onclick="if(event.target===this) closeModal('modal-kb')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[82] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-book-open text-emerald-400 mr-1.5"></i>Dato de Base de Conocimiento (RAG)</h3>
+                <button type="button" onclick="closeModal('modal-kb')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveKBItem(event)" class="space-y-3">
                 <input type="hidden" id="kb-edit-idx">
-                <div><label class="block font-semibold mb-1">Tema / Pregunta</label><input id="kb-topic" type="text" required placeholder="Ej. Métodos de Pago y Tasa BCV" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></div>
-                <div><label class="block font-semibold mb-1">Información / Tarifas / Políticas</label><textarea id="kb-content" rows="4" required placeholder="Aceptamos Zelle, Pago Móvil a tasa oficial BCV y Binance USDT." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3"></textarea></div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-kb')" class="px-4 py-2 bg-slate-100 rounded-xl font-semibold">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold">Guardar en KB</button>
+                <div class="space-y-1.5">
+                    <label for="kb-topic" class="block font-semibold text-slate-300">Tema / Pregunta frecuente *</label>
+                    <input id="kb-topic" type="text" required maxlength="140" placeholder="Ej. Métodos de Pago y Tasa BCV" class="w-full border rounded-xl px-3 py-2 text-xs">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="document.getElementById('kb-topic').value='Métodos de Pago'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
+                        <button type="button" onclick="document.getElementById('kb-topic').value='Tarifas y Precios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
+                        <button type="button" onclick="document.getElementById('kb-topic').value='Envíos y Cobertura'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Envíos</button>
+                        <button type="button" onclick="document.getElementById('kb-topic').value='Garantía y Cambios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Garantía</button>
+                        <button type="button" onclick="document.getElementById('kb-topic').value='Ubicación y Horarios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Ubicación</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="kb-content" class="block font-semibold text-slate-300">Información oficial (Gemini la usará tal cual) *</label>
+                        <span id="kb-content-count" class="text-[10px] font-mono text-slate-500">0 / 2000</span>
+                    </div>
+                    <textarea id="kb-content" rows="5" required maxlength="2000" oninput="document.getElementById('kb-content-count').textContent=this.value.length+' / 2000'" placeholder="Ej. Aceptamos Zelle, Pago Móvil a tasa oficial BCV del día y Binance USDT." class="w-full border rounded-xl p-3 text-xs leading-relaxed"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeModal('modal-kb')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i>Guardar en KB</button>
                 </div>
             </form>
         </div>
@@ -3550,6 +4040,11 @@
                 user: u ? `${u.name} (${u.role})` : 'Sistema',
                 module, severity, detail
             });
+            if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
+            if ((severity === 'Crítico' || severity === 'Advertencia') && typeof pfPushSystemNotification === 'function') {
+                const target = module === 'Usuarios' ? 'users' : (module === 'Entrenamiento IA' ? 'ai-training' : 'audit');
+                pfPushSystemNotification(`${module} · ${severity}`, detail, severity, target);
+            }
             if (appState.currentView === 'audit') renderAuditLog();
         }
 
@@ -3922,6 +4417,10 @@
             if (typeof pfLoadTrainingFromServer === 'function') {
                 setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 400);
             }
+            if (typeof pfLoadServerAuditLogs === 'function' && pfCanAccessView('audit')) {
+                setTimeout(() => pfLoadServerAuditLogs(false), 600);
+            }
+            if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
             // Si llegó desde clic en notificación ?pf_open_chat=...
             try {
                 const openCid = new URLSearchParams(location.search).get('pf_open_chat');
@@ -4443,6 +4942,21 @@
             if (elL) elL.textContent = st.lastLatencyMs ? `${st.lastLatencyMs} ms` : '—';
             if (elM) elM.textContent = st.lastModel || '—';
 
+            // Actualizar también sidebar y KPIs de Entrenamiento IA
+            const sAiDot = document.getElementById('sidebar-ai-dot');
+            if (sAiDot) sAiDot.className = `hidden xl:inline-block ml-auto w-2 h-2 rounded-full ${dotCls}`;
+            const kStat = document.getElementById('ai-kpi-status');
+            const kMod = document.getElementById('ai-kpi-model');
+            const kCalls = document.getElementById('ai-kpi-calls');
+            const kTok = document.getElementById('ai-kpi-tokens');
+            if (kStat) {
+                kStat.textContent = paused ? 'Pausado' : (connected ? 'Conectado' : 'Sin API Key');
+                kStat.className = `text-sm font-extrabold mt-1 truncate ${paused ? 'text-slate-400' : (connected ? 'text-emerald-300' : 'text-amber-300')}`;
+            }
+            if (kMod) kMod.textContent = pfGeminiConfig.model || '—';
+            if (kCalls) kCalls.textContent = String(st.totalCalls || 0);
+            if (kTok) kTok.textContent = `${Number(st.totalTokens || 0).toLocaleString()} tokens acumulados`;
+
             // Avisar a PulseDesk para actualizar su badge si existe hook
             if (typeof window.__pdRefreshAiBadge === 'function') {
                 try { window.__pdRefreshAiBadge(); } catch (_) {}
@@ -4924,9 +5438,14 @@
             if (!grid) return;
             grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando api/auth.js, api/wa-bridge.js y api/gemini.js...</div>`;
 
+            const timed = async (fn) => {
+                const t0 = Date.now();
+                const res = await fn();
+                return Object.assign({}, res, { ms: Date.now() - t0 });
+            };
             const [authRes, waRes, gmRes] = await Promise.all([
-                pfAuthFetch('GET', null, '?action=status'),
-                (async () => {
+                timed(() => pfAuthFetch('GET', null, '?action=status')),
+                timed(async () => {
                     const base = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
                     if (location.protocol === 'file:' && base.startsWith('/')) return { ok: false, status: 0, data: { error: 'file://' } };
                     try {
@@ -4935,41 +5454,46 @@
                         const d = await r.json().catch(() => ({}));
                         return { ok: r.ok && d.ok !== false, status: r.status, data: d };
                     } catch (e) { return { ok: false, status: 0, data: { error: e?.message || 'Error de red' } }; }
-                })(),
-                pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } })
+                }),
+                timed(() => pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } }))
             ]);
 
-            const card = (title, ok, badge, lines) => `
-                <div class="p-3.5 rounded-xl bg-[#0d1110] border ${ok ? 'border-emerald-500/35' : 'border-amber-500/40'} space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <strong class="text-white font-mono text-[11px]">${escapeHtml(title)}</strong>
-                        <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold ${ok ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/35' : 'bg-amber-950/70 text-amber-300 border border-amber-500/35'}">${escapeHtml(badge)}</span>
+            const card = (title, ok, badge, ms, lines, btnHtml) => `
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border ${ok ? 'border-emerald-500/35' : 'border-amber-500/40'} flex flex-col justify-between gap-2.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <strong class="text-white font-mono text-[11px]">${escapeHtml(title)}</strong>
+                            <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold ${ok ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/35' : 'bg-amber-950/70 text-amber-300 border border-amber-500/35'}">${escapeHtml(badge)} · ${ms} ms</span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-400 space-y-0.5 leading-snug">${lines.map(l => `<div>${l}</div>`).join('')}</div>
                     </div>
-                    <div class="text-[10.5px] text-slate-400 space-y-0.5 leading-snug">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+                    <div class="pt-2 border-t border-slate-800/80 flex justify-end">${btnHtml}</div>
                 </div>`;
 
             const ad = authRes.data || {};
             const authOk = Boolean(authRes.ok && ad.redisOk !== false && ad.hasAllowlistUsers);
             const wd = waRes.data || {};
             const waOk = Boolean(waRes.ok && wd.metaCheck && wd.metaCheck.ok);
-            const gd = gmRes.data || {};
             const gmOk = Boolean(window.pfIsGeminiConnected());
 
+            const chkEl = document.getElementById('pf-apis-last-check');
+            if (chkEl) chkEl.textContent = `Verificado: ${getTime()}`;
+
             grid.innerHTML = [
-                card('api/auth.js', authOk, authOk ? 'OK' : (authRes.status === 404 ? 'Falta' : 'Revisar'), [
+                card('api/auth.js', authOk, authOk ? 'OK' : (authRes.status === 404 ? 'Falta' : 'Revisar'), authRes.ms, [
                     `Versión: <span class="text-slate-200 font-mono">${escapeHtml(ad.authVersion || '—')}</span>`,
                     `Almacén: <span class="text-slate-200">${escapeHtml(ad.persistence || '—')}</span>`,
                     `Usuarios: <span class="text-slate-200">${escapeHtml(String(ad.userCount ?? '—'))}</span>`
-                ]),
-                card('api/wa-bridge.js', waOk, waOk ? 'OK' : (waRes.status === 404 ? 'Falta' : 'Revisar'), [
+                ], `<button type="button" onclick="pfLoadServerAuditLogs(true); switchView('audit');" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Ver auditoría</button>`),
+                card('api/wa-bridge.js', waOk, waOk ? 'OK' : (waRes.status === 404 ? 'Falta' : 'Revisar'), waRes.ms, [
                     `Almacén: <span class="text-slate-200">${escapeHtml(wd.persistence || '—')}</span>`,
                     `Meta: <span class="text-slate-200">${wd.metaCheck?.ok ? escapeHtml(wd.metaCheck.displayPhoneNumber || 'OK') : escapeHtml(wd.metaCheck?.error || wd.error || 'Sin enlace')}</span>`
-                ]),
-                card('api/gemini.js', gmOk, gmOk ? 'OK' : (gmRes.status === 404 ? 'Falta' : 'Sin clave'), [
+                ], `<button type="button" onclick="openWaBridgeModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">Abrir WhatsApp API</button>`),
+                card('api/gemini.js', gmOk, gmOk ? 'OK' : (gmRes.status === 404 ? 'Falta' : 'Sin clave'), gmRes.ms, [
                     `Modelo: <span class="text-slate-200 font-mono">${escapeHtml(pfGeminiConfig.model || '—')}</span>`,
                     `Clave: <span class="text-slate-200">${escapeHtml(pfGeminiRuntime.keySource || 'none')}</span>`,
                     `Llamadas: <span class="text-slate-200">${escapeHtml(String(pfGeminiRuntime.stats?.totalCalls || 0))}</span>`
-                ])
+                ], `<button type="button" onclick="openGeminiConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">Configurar Gemini IA</button>`)
             ].join('');
 
             if (showToastFeedback) showToast('Estado de APIs del servidor actualizado.', 'info');
@@ -5050,6 +5574,7 @@
             activeCards: new Map(),
             history: [],
             unreadCount: 0,
+            activeTab: 'all',
             notifiedMsgIds: new Set(),
             iconCache: {},
             sharedAudioCtx: null,
@@ -5985,8 +6510,22 @@
             return notifPromise;
         }
 
-        // Cerrar ventana de notificaciones o popover con la tecla Escape
+        // Atajos globales: Esc (cerrar), Alt+N (panel de notificaciones desde cualquier módulo), Ctrl+S (guardar Entrenamiento IA)
         document.addEventListener('keydown', (ev) => {
+            if (ev.altKey && (ev.key === 'n' || ev.key === 'N')) {
+                if (!document.body.classList.contains('pf-locked')) {
+                    ev.preventDefault();
+                    toggleNotifCenterPopover();
+                }
+                return;
+            }
+            if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) {
+                if (!document.body.classList.contains('pf-locked') && appState.currentView === 'ai-training') {
+                    ev.preventDefault();
+                    saveAITrainingConfig();
+                }
+                return;
+            }
             if (ev.key !== 'Escape') return;
             const nsModal = document.getElementById('modal-notif-settings');
             if (nsModal && !nsModal.classList.contains('hidden')) {
@@ -5996,15 +6535,12 @@
             if (gmModal && !gmModal.classList.contains('hidden')) {
                 closeModal('modal-gemini-connect');
             }
-            const pop = document.getElementById('pf-notif-center-popover');
-            if (pop && !pop.classList.contains('hidden')) {
-                pop.classList.add('hidden');
-            }
+            closeNotifCenterPopover();
         });
 
         function pfScheduleOutsideTabTest(seconds = 5) {
             pfUnlockAudioCtx();
-            document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+            closeNotifCenterPopover();
             if ('Notification' in window && Notification.permission === 'default') {
                 showToast('Primero pulsa "Activar alertas PC" para permitir avisos fuera de la página.', 'warning');
                 requestWaDesktopNotifications();
@@ -6105,32 +6641,124 @@
             }, 80);
         }
 
+        function pfSyncNotifQuickToggles() {
+            const paint = (id, on, iconOn, iconOff, label) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = `px-2 py-1 rounded-lg text-[10px] font-bold border transition inline-flex items-center gap-1 ${on ? 'bg-emerald-950/80 border-emerald-500/45 text-emerald-300' : 'bg-[#0d1110] border-slate-800 text-slate-500'}`;
+                el.innerHTML = `<i class="fa-solid ${on ? iconOn : iconOff}"></i><span>${label}</span>`;
+            };
+            paint('pf-qt-sound', Boolean(waBridgeRuntime.soundEnabled), 'fa-volume-high', 'fa-volume-xmark', 'Sonido');
+            paint('pf-qt-desktop', Boolean(pfNotifPrefs.desktop), 'fa-desktop', 'fa-desktop', 'PC');
+            paint('pf-qt-inapp', Boolean(pfNotifPrefs.inApp), 'fa-window-maximize', 'fa-window-maximize', 'En página');
+            paint('pf-qt-preview', Boolean(pfNotifPrefs.showPreview), 'fa-eye', 'fa-eye-slash', 'Vista previa');
+        }
+
+        function pfToggleNotifQuickPref(key) {
+            pfNotifPrefs[key] = !Boolean(pfNotifPrefs[key]);
+            pfSaveNotifPrefs();
+            pfSyncNotifQuickToggles();
+            pfUpdateNotifBellUI(false);
+            if (key === 'desktop' && pfNotifPrefs.desktop && 'Notification' in window && Notification.permission === 'default') {
+                requestWaDesktopNotifications();
+            }
+        }
+
+        function pfSetNotifTab(tab) {
+            pfNotifState.activeTab = tab || 'all';
+            ['all', 'chats', 'system'].forEach(k => {
+                const b = document.getElementById(`pf-ntab-${k}`);
+                if (!b) return;
+                b.className = k === pfNotifState.activeTab
+                    ? 'flex-1 py-1.5 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white transition'
+                    : 'flex-1 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 hover:bg-slate-800 transition';
+            });
+            pfUpdateNotifBellUI(false);
+        }
+
+        function pfPushSystemNotification(title, text, severity = 'Info', targetView = '') {
+            if (!title) return;
+            pfNotifState.history.unshift({
+                id: `sys-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                kind: 'system',
+                chatId: '',
+                targetView: targetView || '',
+                senderName: String(title).slice(0, 60),
+                phone: '',
+                channel: 'system',
+                severity,
+                area: severity,
+                text: String(text || '').slice(0, 220),
+                timeLabel: getTime(),
+                isTest: false,
+                read: false
+            });
+            if (pfNotifState.history.length > 80) pfNotifState.history = pfNotifState.history.slice(0, 80);
+            pfNotifState.unreadCount += 1;
+            pfUpdateNotifBellUI(severity === 'Crítico' || severity === 'Advertencia');
+        }
+
+        function pfClearNotifHistory() {
+            pfNotifState.history = [];
+            pfNotifState.unreadCount = 0;
+            pfUpdateNotifBellUI(false);
+            showToast('Historial de notificaciones limpiado.', 'info');
+        }
+
         function pfUpdateNotifBellUI(ring = false) {
-            const badge = document.getElementById('pf-notif-bell-badge');
             const icon = document.getElementById('pf-notif-bell-icon');
             const list = document.getElementById('pf-notif-center-list');
             const unread = pfNotifState.unreadCount;
-            if (badge) {
-                badge.textContent = unread > 99 ? '99+' : String(unread);
-                badge.classList.toggle('hidden', unread === 0);
-            }
+            const label = unread > 99 ? '99+' : String(unread);
+            ['pf-notif-bell-badge', 'sidebar-notif-badge', 'mobile-notif-badge', 'pd-notif-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = label;
+                el.classList.toggle('hidden', unread === 0);
+            });
             if (icon && ring) {
                 icon.classList.remove('pf-bell-ring');
                 void icon.offsetWidth;
                 icon.classList.add('pf-bell-ring');
             }
             if (!list) return;
-            if (!pfNotifState.history.length) {
-                list.innerHTML = `<div class="p-6 text-center text-slate-500 space-y-1.5">
-                    <i class="fa-regular fa-bell text-lg text-emerald-500/40"></i>
-                    <p class="text-[11px]">Aún no han llegado mensajes de clientes en esta sesión.</p>
+            const tab = pfNotifState.activeTab || 'all';
+            const filtered = pfNotifState.history.filter(item => {
+                if (tab === 'chats') return item.kind !== 'system';
+                if (tab === 'system') return item.kind === 'system';
+                return true;
+            });
+            if (!filtered.length) {
+                list.innerHTML = `<div class="p-8 text-center text-slate-500 space-y-2">
+                    <i class="fa-regular fa-bell text-2xl text-emerald-500/35"></i>
+                    <p class="text-xs">${tab === 'system' ? 'Sin alertas de sistema o IA todavía.' : 'Aún no han llegado notificaciones en esta categoría.'}</p>
                 </div>`;
                 return;
             }
-            list.innerHTML = pfNotifState.history.map(item => {
+            list.innerHTML = filtered.map(item => {
+                if (item.kind === 'system') {
+                    const sevColor = item.severity === 'Crítico' ? 'bg-rose-950/70 border-rose-500/40 text-rose-300' : (item.severity === 'Advertencia' ? 'bg-amber-950/60 border-amber-500/40 text-amber-300' : 'bg-sky-950/60 border-sky-500/40 text-sky-300');
+                    const sevIc = item.severity === 'Crítico' ? 'fa-shield-halved' : (item.severity === 'Advertencia' ? 'fa-triangle-exclamation' : 'fa-wand-magic-sparkles');
+                    return `<button type="button" data-nh-nid="${escapeHtml(item.id)}" data-nh-view="${escapeHtml(item.targetView || '')}" class="w-full text-left p-3.5 hover:bg-[#0d1110] flex items-start gap-2.5 transition ${item.read ? 'opacity-70' : 'bg-sky-950/15'}">
+                        <div class="w-9 h-9 rounded-full border ${sevColor} flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${sevIc} text-xs"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-white text-[11px] truncate">${escapeHtml(item.senderName)}</span>
+                                <span class="text-[9px] text-slate-500 shrink-0">${escapeHtml(item.timeLabel)}</span>
+                            </div>
+                            <p class="text-[10.5px] text-slate-300 mt-0.5 leading-snug">${escapeHtml(item.text)}</p>
+                            <div class="flex items-center justify-between gap-2 mt-1">
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${sevColor}">${escapeHtml(item.severity || 'Sistema')}</span>
+                                ${item.read ? '' : '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>'}
+                            </div>
+                        </div>
+                    </button>`;
+                }
                 const cm = CHANNEL_META[item.channel] || CHANNEL_META.whatsapp;
                 const prevText = pfNotifPrefs.showPreview ? escapeHtml(item.text) : 'Vista previa oculta (privacidad)';
-                return `<button type="button" data-nh-id="${escapeHtml(item.chatId)}" data-nh-test="${item.isTest ? '1' : '0'}" class="w-full text-left p-3 hover:bg-[#0d1110] flex items-start gap-2.5 transition ${item.read ? 'opacity-70' : 'bg-emerald-950/20'}">
+                return `<button type="button" data-nh-nid="${escapeHtml(item.id)}" data-nh-id="${escapeHtml(item.chatId)}" data-nh-test="${item.isTest ? '1' : '0'}" class="w-full text-left p-3.5 hover:bg-[#0d1110] flex items-start gap-2.5 transition ${item.read ? 'opacity-70' : 'bg-emerald-950/20'}">
                     <div class="w-9 h-9 rounded-full bg-[#131a18] border border-emerald-500/35 text-emerald-300 font-bold text-[11px] flex items-center justify-center shrink-0 relative">
                         ${escapeHtml(getInitials(item.senderName || 'C'))}
                         <span class="w-3.5 h-3.5 rounded-full ${cm.bg} text-white flex items-center justify-center text-[8px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070908]"><i class="${cm.icon}"></i></span>
@@ -6148,14 +6776,22 @@
                     </div>
                 </button>`;
             }).join('');
-            list.querySelectorAll('button[data-nh-id]').forEach(btn => {
+            list.querySelectorAll('button[data-nh-nid]').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    const nid = btn.getAttribute('data-nh-nid');
                     const cid = btn.getAttribute('data-nh-id');
+                    const targetView = btn.getAttribute('data-nh-view');
                     const isTest = btn.getAttribute('data-nh-test') === '1';
-                    document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
-                    pfNotifState.history.forEach(h => { if (h.chatId === cid && !h.read) { h.read = true; pfNotifState.unreadCount = Math.max(0, pfNotifState.unreadCount - 1); } });
+                    closeNotifCenterPopover();
+                    pfNotifState.history.forEach(h => {
+                        if ((nid && h.id === nid) || (cid && h.chatId === cid)) {
+                            if (!h.read) { h.read = true; pfNotifState.unreadCount = Math.max(0, pfNotifState.unreadCount - 1); }
+                        }
+                    });
                     pfUpdateNotifBellUI(false);
-                    if (isTest) {
+                    if (targetView) {
+                        switchView(targetView);
+                    } else if (isTest) {
                         switchView('inbox');
                         showToast('Eso fue una notificación de prueba.', 'info');
                     } else if (cid) {
@@ -6173,24 +6809,38 @@
             pfUpdateNotifBellUI(false);
         }
 
+        function closeNotifCenterPopover() {
+            closeNotifCenterPopover();
+            document.getElementById('pf-notif-backdrop')?.classList.add('hidden');
+        }
+
         function toggleNotifCenterPopover(e) {
             if (e) e.stopPropagation();
+            if (document.body.classList.contains('pf-locked')) return;
             const pop = document.getElementById('pf-notif-center-popover');
+            const bd = document.getElementById('pf-notif-backdrop');
             if (!pop) return;
-            pop.classList.toggle('hidden');
-            if (!pop.classList.contains('hidden')) pfUpdateNotifBellUI(false);
+            const opening = pop.classList.contains('hidden');
+            pop.classList.toggle('hidden', !opening);
+            if (bd) bd.classList.toggle('hidden', !opening);
+            if (opening) {
+                pfSyncNotifQuickToggles();
+                pfUpdateNotifPermStatusUI();
+                pfUpdateNotifBellUI(false);
+            }
         }
 
         document.addEventListener('click', (e) => {
-            const wrap = document.getElementById('pf-notif-center-wrap');
             const pop = document.getElementById('pf-notif-center-popover');
-            if (pop && !pop.classList.contains('hidden') && wrap && !wrap.contains(e.target)) {
-                pop.classList.add('hidden');
-            }
+            if (!pop || pop.classList.contains('hidden')) return;
+            if (pop.contains(e.target)) return;
+            const triggers = ['pf-notif-center-wrap', 'nav-notif-panel', 'mobile-notif-btn', 'pd-notif-btn'];
+            if (triggers.some(id => document.getElementById(id)?.contains(e.target))) return;
+            closeNotifCenterPopover();
         });
 
         function openNotifSettingsModal() {
-            document.getElementById('pf-notif-center-popover')?.classList.add('hidden');
+            closeNotifCenterPopover();
             document.getElementById('pf-ns-inapp').checked = Boolean(pfNotifPrefs.inApp);
             document.getElementById('pf-ns-desktop').checked = Boolean(pfNotifPrefs.desktop);
             document.getElementById('pf-ns-onlyhidden').checked = Boolean(pfNotifPrefs.onlyWhenHiddenDesktop);
@@ -9624,6 +10274,146 @@
         function downloadCurrentJSON() { const { file, data } = getJsonData(appState.currentJsonType, appState.selectedJsonItemId); downloadJSONFile(data, file); }
 
         // =====================================================================
+        // PANEL ADMIN & IA: INDICADORES LATERALES + ESTADO DE CAMBIOS
+        // =====================================================================
+        let pfAiTrainingDirty = false;
+        let pfServerAuditLogs = [];
+        let pfServerAuditLoaded = false;
+        let pfRevealedApiKeys = {};
+
+        function pfUpdateAdminSidebarBadges() {
+            const uBadge = document.getElementById('sidebar-users-badge');
+            const aBadge = document.getElementById('sidebar-audit-badge');
+            const t = getTenant();
+            if (uBadge && pfAuthState && Array.isArray(pfAuthState.serverUsers)) {
+                const actCount = pfAuthState.serverUsers.filter(u => u.status === 'Activo').length;
+                uBadge.textContent = String(actCount || pfAuthState.serverUsers.length);
+                uBadge.classList.toggle('hidden', pfAuthState.serverUsers.length === 0);
+            }
+            if (aBadge && t) {
+                const localCnt = (t.auditLog || []).length;
+                const tot = localCnt + (pfServerAuditLogs || []).length;
+                const hasCrit = (t.auditLog || []).some(l => l.severity === 'Crítico') || (pfServerAuditLogs || []).some(l => l.severity === 'Crítico');
+                aBadge.textContent = tot > 99 ? '99+' : String(tot);
+                aBadge.className = hasCrit
+                    ? 'hidden xl:inline-flex ml-auto bg-rose-950/80 border border-rose-500/45 text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded-full'
+                    : 'hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full';
+            }
+        }
+
+        function pfSetAiDirtyUI(dirty) {
+            pfAiTrainingDirty = Boolean(dirty);
+            const pill = document.getElementById('ai-dirty-pill');
+            const rev = document.getElementById('ai-revert-btn');
+            if (pill) {
+                pill.className = dirty
+                    ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/75 text-amber-300 border border-amber-500/45 shrink-0'
+                    : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40 shrink-0';
+                pill.innerHTML = dirty
+                    ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Cambios sin guardar</span>'
+                    : '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Sincronizado</span>';
+            }
+            if (rev) rev.classList.toggle('hidden', !dirty);
+        }
+
+        function pfMarkAiTrainingDirty() { pfSetAiDirtyUI(true); }
+        function pfRevertAiTraining() { renderAITraining(true); pfSetAiDirtyUI(false); showToast('Cambios sin guardar descartados.', 'info'); }
+
+        function pfUpdateAiTempBadge(val) {
+            const v = Number(val);
+            const elV = document.getElementById('ai-temp-val');
+            const elL = document.getElementById('ai-temp-label');
+            const kTemp = document.getElementById('ai-kpi-temp');
+            const label = v <= 0.3 ? 'Preciso' : (v <= 0.6 ? 'Equilibrado' : 'Creativo');
+            if (elV) elV.textContent = String(v);
+            if (elL) {
+                elL.textContent = label;
+                elL.className = `text-[9.5px] font-bold ${v <= 0.3 ? 'text-emerald-300' : (v <= 0.6 ? 'text-sky-300' : 'text-amber-300')}`;
+            }
+            if (kTemp) kTemp.textContent = `${v} · ${label}`;
+        }
+
+        function pfUpdateAiPromptStats() {
+            const p = document.getElementById('ai-system-prompt')?.value || '';
+            const tone = document.getElementById('ai-tone')?.value || '—';
+            const el = document.getElementById('ai-prompt-stats');
+            const kTone = document.getElementById('ai-kpi-tone');
+            const tokEst = Math.max(0, Math.ceil(p.length / 4));
+            if (el) el.textContent = `${p.length} chars · ~${tokEst} tok`;
+            if (kTone) kTone.textContent = `Tono: ${tone}`;
+            pfRefreshFullPromptPreview();
+        }
+
+        function pfRefreshFullPromptPreview() {
+            const pre = document.getElementById('ai-full-prompt-preview');
+            if (!pre) return;
+            pre.textContent = buildGeminiSystemInstruction();
+        }
+
+        function pfAppendPromptPreset(kind) {
+            const ta = document.getElementById('ai-system-prompt');
+            if (!ta) return;
+            const snippets = {
+                conciso: 'Responde siempre de forma breve y clara (máx. 3 oraciones), con viñetas cortas cuando compares opciones.',
+                venta: 'Cierra cada respuesta con una pregunta concreta que invite a reservar, cotizar o confirmar pedido.',
+                estricto: 'Usa exclusivamente los precios y políticas de la Base de Conocimiento. Nunca inventes tarifas ni descuentos.',
+                bilingue: 'Responde en el mismo idioma en que escriba el cliente (español o inglés).',
+                datos: 'Antes de emitir una cotización final, pide nombre completo, fecha o producto exacto y método de pago preferido.'
+            };
+            const txt = snippets[kind];
+            if (!txt) return;
+            if (!ta.value.includes(txt)) {
+                ta.value = ta.value.trim() ? `${ta.value.trim()}\n- ${txt}` : `- ${txt}`;
+                pfMarkAiTrainingDirty();
+                pfUpdateAiPromptStats();
+                showToast('Regla rápida añadida al System Prompt.', 'info');
+            }
+        }
+
+        function pfSetQuickHours(val) {
+            const el = document.getElementById('ai-hours');
+            if (!el) return;
+            el.value = val;
+            pfMarkAiTrainingDirty();
+        }
+
+        function pfAppendEscalationRule(rule) {
+            const el = document.getElementById('ai-escalation');
+            if (!el) return;
+            if (el.value.toLowerCase().includes(rule.toLowerCase())) return;
+            el.value = el.value.trim() ? `${el.value.trim().replace(/\.$/, '')}; ${rule}.` : `Escalar a humano si hay ${rule}.`;
+            pfMarkAiTrainingDirty();
+        }
+
+        async function pfOptimizePromptWithAI() {
+            if (!window.pfIsGeminiConnected()) {
+                showToast('Primero conecta tu API Key en "Conectar Gemini IA".', 'warning', () => openGeminiConnectModal());
+                return;
+            }
+            const ta = document.getElementById('ai-system-prompt');
+            const model = document.getElementById('ai-business-model')?.value || 'Negocio';
+            const tone = document.getElementById('ai-tone')?.value || 'Ejecutivo';
+            const btn = document.getElementById('ai-optimize-btn');
+            if (!ta) return;
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Optimizando...'; }
+            const res = await window.pfCallGeminiRaw({
+                systemInstruction: 'Eres un ingeniero experto en prompts para agentes comerciales de WhatsApp. Devuelve SOLO el System Prompt mejorado en español, claro, conciso, orientado a conversión y precisión sin usar markdown ni explicaciones extra.',
+                prompt: `Modelo de negocio: ${model}\nTono: ${tone}\nPrompt actual:\n${ta.value || 'Asistente comercial de atención al cliente.'}\n\nMejora este System Prompt para ventas y soporte en producción:`,
+                temperature: 0.4,
+                maxOutputTokens: 500
+            });
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-sparkles"></i><span>Mejorar Prompt con IA</span>'; }
+            if (!res || !res.ok || !res.text) {
+                showToast(`No se pudo optimizar: ${(res && res.error) || 'Error Gemini'}`, 'error');
+                return;
+            }
+            ta.value = res.text.trim();
+            pfMarkAiTrainingDirty();
+            pfUpdateAiPromptStats();
+            showToast(`Prompt optimizado (${res.model} · ${res.latencyMs} ms). Pulsa Guardar para sincronizar.`, 'ai');
+        }
+
+        // =====================================================================
         // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
         // =====================================================================
         function renderAITraining(skipRemote = false) {
@@ -9633,23 +10423,41 @@
             document.getElementById('ai-system-prompt').value = ai.prompt;
             document.getElementById('ai-tone').value = ai.tone;
             document.getElementById('ai-temperature').value = ai.temp;
-            document.getElementById('ai-temp-val').textContent = ai.temp;
+            pfUpdateAiTempBadge(ai.temp);
             document.getElementById('ai-hours').value = ai.hours;
             document.getElementById('ai-escalation').value = ai.escalation;
 
-            document.getElementById('kb-table-body').innerHTML = (ai.kb || []).map((item, i) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-2.5 font-bold text-slate-800 align-top w-1/3">${escapeHtml(item.topic)}</td>
-                    <td class="p-2.5 text-slate-600 align-top">${escapeHtml(item.content)}</td>
-                    <td class="p-2.5 text-right align-top whitespace-nowrap">
-                        <button onclick="openKBModal(${i})" class="p-1 text-brand-600 hover:bg-brand-50 rounded"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteKBItem(${i})" class="p-1 text-rose-500 hover:bg-rose-50 rounded ml-1"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>`).join('') || `<tr><td colspan="3" class="p-4 text-center text-slate-400">Sin datos en la Base de Conocimiento.</td></tr>`;
+            const allKb = Array.isArray(ai.kb) ? ai.kb : [];
+            const totalChars = allKb.reduce((acc, it) => acc + String(it.topic || '').length + String(it.content || '').length, 0);
+            const kbBadge = document.getElementById('kb-stats-badge');
+            const kCount = document.getElementById('ai-kpi-kb-count');
+            const kSize = document.getElementById('ai-kpi-kb-size');
+            if (kbBadge) kbBadge.textContent = `${allKb.length} dato${allKb.length === 1 ? '' : 's'}`;
+            if (kCount) kCount.textContent = String(allKb.length);
+            if (kSize) kSize.textContent = `${totalChars.toLocaleString()} chars · ~${Math.ceil(totalChars / 4)} tok`;
 
+            const q = (document.getElementById('kb-search')?.value || '').trim().toLowerCase();
+            const rows = allKb
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => !q || String(item.topic || '').toLowerCase().includes(q) || String(item.content || '').toLowerCase().includes(q));
+
+            document.getElementById('kb-table-body').innerHTML = rows.map(({ item, idx }) => `
+                <tr class="hover:bg-[#0d1110] transition">
+                    <td class="p-3 font-bold text-white align-top">${escapeHtml(item.topic)}</td>
+                    <td class="p-3 text-slate-300 align-top leading-relaxed">${escapeHtml(item.content)}</td>
+                    <td class="p-3 text-right align-top whitespace-nowrap space-x-1">
+                        <button type="button" onclick="pfTestKBItemInSandbox(${idx})" class="p-1.5 text-emerald-400 hover:bg-emerald-950/70 rounded-lg" title="Probar este dato en Sandbox"><i class="fa-solid fa-flask"></i></button>
+                        <button type="button" onclick="pfDuplicateKBItem(${idx})" class="p-1.5 text-sky-400 hover:bg-sky-950/70 rounded-lg" title="Duplicar"><i class="fa-regular fa-clone"></i></button>
+                        <button type="button" onclick="openKBModal(${idx})" class="p-1.5 text-slate-200 hover:bg-slate-800 rounded-lg" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="deleteKBItem(${idx})" class="p-1.5 text-rose-400 hover:bg-rose-950/70 rounded-lg" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`).join('') || `<tr><td colspan="3" class="p-6 text-center text-slate-400">${q ? 'Sin coincidencias para tu búsqueda.' : 'Sin datos aún. Pulsa <strong>+ Agregar Dato</strong> para entrenar al agente.'}</td></tr>`;
+
+            pfUpdateAiPromptStats();
             pfUpdateGeminiIndicators();
-            if (!skipRemote && typeof pfLoadTrainingFromServer === 'function') {
-                pfLoadTrainingFromServer(t.id, true);
+            if (!skipRemote) {
+                pfSetAiDirtyUI(false);
+                if (typeof pfLoadTrainingFromServer === 'function') pfLoadTrainingFromServer(t.id, true);
             }
         }
 
@@ -9662,6 +10470,7 @@
             pfSaveAppState();
             logAudit('Entrenamiento IA', 'Info', `Plantilla de modelo de negocio "${model}" cargada.`);
             renderAITraining(true);
+            pfSetAiDirtyUI(false);
             await pfSaveTrainingToServer(t.id, t.aiConfig);
             showToast(`Plantilla "${model}" cargada y guardada`, 'ai');
         }
@@ -9674,7 +10483,12 @@
             ai.temp = Number(document.getElementById('ai-temperature').value);
             ai.hours = document.getElementById('ai-hours').value.trim();
             ai.escalation = document.getElementById('ai-escalation').value.trim();
+            const btn = document.getElementById('ai-save-btn');
+            if (btn) btn.disabled = true;
             const srv = await pfSaveTrainingToServer(t.id, ai);
+            if (btn) btn.disabled = false;
+            pfSetAiDirtyUI(false);
+            pfUpdateAiPromptStats();
             logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (${ai.model}, Tono: ${ai.tone}, Temp: ${ai.temp}, ${srv.persistence || 'local'}).`);
             if (srv.ok && !srv.localOnly) {
                 showToast(`Entrenamiento IA guardado en servidor (${srv.persistence}).`, 'success');
@@ -9687,14 +10501,17 @@
 
         function openKBModal(idx = null) {
             document.getElementById('kb-edit-idx').value = idx !== null ? idx : '';
+            const cEl = document.getElementById('kb-content');
             if (idx !== null) {
                 const item = getTenant().aiConfig.kb[idx];
                 document.getElementById('kb-topic').value = item.topic;
-                document.getElementById('kb-content').value = item.content;
+                cEl.value = item.content;
             } else {
                 document.getElementById('kb-topic').value = '';
-                document.getElementById('kb-content').value = '';
+                cEl.value = '';
             }
+            const cnt = document.getElementById('kb-content-count');
+            if (cnt) cnt.textContent = `${cEl.value.length} / 2000`;
             openModal('modal-kb');
         }
 
@@ -9711,6 +10528,22 @@
             const srv = await pfSaveTrainingToServer(t.id, t.aiConfig);
             logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento actualizada: "${item.topic}".`);
             showToast(srv.ok && !srv.localOnly ? `Dato guardado y sincronizado (${srv.persistence}).` : 'Dato guardado en Base de Conocimiento.', 'success');
+        }
+
+        async function pfDuplicateKBItem(idx) {
+            const t = getTenant();
+            const item = t.aiConfig.kb[idx];
+            if (!item) return;
+            t.aiConfig.kb.splice(idx + 1, 0, { topic: `${item.topic} (Copia)`, content: item.content });
+            renderAITraining(true);
+            await pfSaveTrainingToServer(t.id, t.aiConfig);
+            showToast('Entrada KB duplicada.', 'info');
+        }
+
+        function pfTestKBItemInSandbox(idx) {
+            const item = getTenant().aiConfig.kb[idx];
+            if (!item) return;
+            pfQuickSandboxTest(`Explícame brevemente sobre: ${item.topic}`);
         }
 
         async function deleteKBItem(idx) {
@@ -9751,26 +10584,49 @@
             }
         }
 
+        function pfUpdateSandboxTurnBadge() {
+            const turns = Math.floor(pfSandboxHistory.length / 2);
+            const b = document.getElementById('sandbox-turns-badge');
+            if (b) b.textContent = `${turns} turno${turns === 1 ? '' : 's'}`;
+        }
+
+        function pfCopySandboxTranscript() {
+            if (!pfSandboxHistory.length) { showToast('El Sandbox aún no tiene mensajes.', 'info'); return; }
+            const txt = pfSandboxHistory.map(m => `${m.role === 'user' ? 'Cliente' : 'Gemini IA'}: ${(m.parts && m.parts[0] && m.parts[0].text) || ''}`).join('\n\n');
+            copyText(txt);
+        }
+
+        function pfQuickSandboxTest(q) {
+            const inp = document.getElementById('sandbox-input');
+            if (!inp) return;
+            inp.value = q;
+            sendSandboxMessage({ preventDefault: () => {} });
+        }
+
         function clearSandbox() {
             pfSandboxHistory = [];
-            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs text-slate-600">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual en conversación multi-turno.</div>`;
+            pfUpdateSandboxTurnBadge();
+            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-[#0d1110] border border-slate-800 rounded-2xl p-3 text-xs text-slate-300">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual en conversación multi-turno.</div>`;
         }
 
         async function sendSandboxMessage(e) {
-            e.preventDefault();
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const inp = document.getElementById('sandbox-input'), txt = inp.value.trim();
             if (!txt) return;
             inp.value = '';
             const box = document.getElementById('sandbox-messages');
-            box.innerHTML += `<div class="flex justify-end"><div class="max-w-[85%] bg-slate-900 text-white rounded-2xl rounded-tr-sm px-3 py-2 text-xs">${escapeHtml(txt)}</div></div>`;
+            box.innerHTML += `<div class="flex justify-end"><div class="max-w-[85%] bg-[#0f1715] border border-slate-700 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs leading-relaxed">${escapeHtml(txt)}</div></div>`;
             box.scrollTop = box.scrollHeight;
             const btn = document.getElementById('sandbox-btn');
+            const typing = document.getElementById('sandbox-typing-indicator');
             btn.disabled = true; btn.textContent = '...';
+            if (typing) typing.classList.remove('hidden');
 
             pfSandboxHistory.push({ role: 'user', parts: [{ text: txt }] });
             if (pfSandboxHistory.length > 16) pfSandboxHistory = pfSandboxHistory.slice(-16);
 
             const resAi = await callGeminiDetailed('', { contents: pfSandboxHistory });
+            if (typing) typing.classList.add('hidden');
             const escalated = /\[ESCALAR_HUMANO\]/i.test(resAi.text || '');
             const cleanText = String(resAi.text || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
             if (resAi.ok && cleanText) {
@@ -9778,6 +10634,7 @@
             } else {
                 pfSandboxHistory.pop();
             }
+            pfUpdateSandboxTurnBadge();
 
             const tokCount = Number((resAi.usage && resAi.usage.totalTokens) || 0);
             const metaLine = resAi.ok
@@ -9786,8 +10643,9 @@
             const escBanner = escalated
                 ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-user-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
                 : '';
+            const copyBtn = `<button type="button" onclick="copyText(this.dataset.txt)" data-txt="${escapeHtml(cleanText).replace(/"/g, '&quot;')}" title="Copiar respuesta" class="ml-2 text-white/75 hover:text-white"><i class="fa-regular fa-copy"></i></button>`;
 
-            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient' : 'bg-amber-950/80 border border-amber-500/45'} text-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line"><div class="text-[10px] font-bold text-indigo-100 mb-1">${escapeHtml(metaLine)}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
+            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient' : 'bg-amber-950/80 border border-amber-500/45'} text-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold text-emerald-50/90 mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
             box.scrollTop = box.scrollHeight;
             btn.disabled = false; btn.textContent = 'Probar';
         }
@@ -9795,12 +10653,137 @@
         // =====================================================================
         // PANEL ADMIN: USUARIOS AUTORIZADOS (LISTA BLANCA REAL EN /api/auth)
         // =====================================================================
+        function pfSetUsersQuickFilter(mode) {
+            const st = document.getElementById('users-status-filter');
+            if (st) st.value = mode || 'all';
+            ['all', 'Activo', 'Suspendido', 'mustChange'].forEach(k => {
+                const el = document.getElementById(`usr-kpi-btn-${k}`);
+                if (el) el.classList.toggle('pf-admin-kpi-active', k === (mode || 'all'));
+            });
+            pfRenderUsersTableRows();
+        }
+
+        function pfRenderUsersTableRows() {
+            const tbody = document.getElementById('users-table-body');
+            if (!tbody) return;
+            const allUsers = Array.isArray(pfAuthState.serverUsers) ? pfAuthState.serverUsers : [];
+            const kTot = document.getElementById('usr-kpi-total');
+            const kAct = document.getElementById('usr-kpi-active');
+            const kSus = document.getElementById('usr-kpi-suspended');
+            const kPw = document.getElementById('usr-kpi-pending-pw');
+            if (kTot) kTot.textContent = String(allUsers.length);
+            if (kAct) kAct.textContent = String(allUsers.filter(u => u.status === 'Activo').length);
+            if (kSus) kSus.textContent = String(allUsers.filter(u => u.status === 'Suspendido').length);
+            if (kPw) kPw.textContent = String(allUsers.filter(u => u.mustChangePassword).length);
+
+            const q = (document.getElementById('users-search')?.value || '').trim().toLowerCase();
+            const roleF = document.getElementById('users-role-filter')?.value || 'all';
+            const stF = document.getElementById('users-status-filter')?.value || 'all';
+
+            const filtered = allUsers.filter(u => {
+                if (roleF !== 'all' && u.role !== roleF) return false;
+                if (stF === 'mustChange' && !u.mustChangePassword) return false;
+                if ((stF === 'Activo' || stF === 'Suspendido') && u.status !== stF) return false;
+                if (q && !`${u.name} ${u.email} ${u.lastIp || ''} ${u.area}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const cntEl = document.getElementById('users-filtered-count');
+            if (cntEl) cntEl.textContent = `${filtered.length} de ${allUsers.length}`;
+
+            const roleBadgeCls = {
+                'SuperAdmin': 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40',
+                'Admin Empresa': 'bg-sky-950/80 text-sky-300 border border-sky-500/40',
+                'Supervisor': 'bg-violet-950/80 text-violet-300 border border-violet-500/40',
+                'Agente Ventas': 'bg-amber-950/75 text-amber-300 border border-amber-500/35',
+                'Agente Soporte': 'bg-cyan-950/75 text-cyan-300 border border-cyan-500/35',
+                'Analista': 'bg-slate-800/90 text-slate-200 border border-slate-600/50'
+            };
+
+            const meEmail = pfAuthState.user ? pfAuthState.user.email : '';
+            tbody.innerHTML = filtered.map(u => {
+                const stBadge = u.status === 'Activo' ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/35' : 'bg-rose-950/80 text-rose-300 border border-rose-500/35';
+                const lastStr = u.lastAccess && u.lastAccess !== 'Nunca'
+                    ? new Date(u.lastAccess).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : 'Nunca';
+                const safeEmail = escapeHtml(u.email);
+                const isSelf = u.email === meEmail;
+                return `
+                <tr class="hover:bg-[#0d1110] transition">
+                    <td class="p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 font-bold text-[10.5px] flex items-center justify-center shrink-0">${escapeHtml(getInitials(u.name || 'U'))}</div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-white flex items-center gap-1.5">${escapeHtml(u.name)}${isSelf ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/35">TÚ</span>' : ''}</div>
+                                <div class="text-[11px] text-slate-400 font-mono truncate">${safeEmail}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg font-bold text-[10.5px] whitespace-nowrap ${roleBadgeCls[u.role] || 'bg-slate-800 text-slate-200'}">${escapeHtml(u.role)}</span></td>
+                    <td class="p-3.5 font-semibold text-slate-300">${escapeHtml(u.area)}</td>
+                    <td class="p-3.5">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-bold text-[10px] ${stBadge}">
+                            <span class="w-1.5 h-1.5 rounded-full ${u.status === 'Activo' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${escapeHtml(u.status)}
+                        </span>
+                        ${u.mustChangePassword ? '<div class="text-[9.5px] text-amber-300 mt-0.5"><i class="fa-solid fa-key mr-1"></i>Debe cambiar clave</div>' : ''}
+                    </td>
+                    <td class="p-3.5"><div class="font-bold text-slate-200 font-mono text-[11px]">v${Number(u.tokenVersion || 1)} · ${escapeHtml(lastStr)}</div><div class="text-[10px] text-slate-500 font-mono">${escapeHtml(u.lastIp || '—')}</div></td>
+                    <td class="p-3.5 text-right space-x-1 whitespace-nowrap">
+                        <button type="button" onclick="openUserModal('${safeEmail}')" class="px-2 py-1 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-lg text-[11px] font-semibold" title="Editar Rol/Área"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="adminResetPassword('${safeEmail}')" class="px-2 py-1 bg-sky-950/70 hover:bg-sky-900 border border-sky-500/35 text-sky-300 rounded-lg text-[11px] font-bold" title="Emitir contraseña temporal"><i class="fa-solid fa-key"></i></button>
+                        <button type="button" onclick="revokeUserSessions('${safeEmail}')" class="px-2 py-1 bg-amber-950/65 hover:bg-amber-900 border border-amber-500/35 text-amber-300 rounded-lg text-[11px] font-bold" title="Revocar todas sus sesiones">Revocar</button>
+                        ${isSelf ? '' : `<button type="button" onclick="toggleSuspendUser('${safeEmail}')" class="px-2 py-1 ${u.status === 'Suspendido' ? 'bg-emerald-950/75 border border-emerald-500/35 text-emerald-300' : 'bg-rose-950/60 border border-rose-500/35 text-rose-300'} rounded-lg text-[11px] font-bold">${u.status === 'Suspendido' ? 'Reactivar' : 'Suspender'}</button>`}
+                        ${isSelf ? '' : `<button type="button" onclick="deleteAllowedUser('${safeEmail}')" class="px-2 py-1 bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/35 rounded-lg text-[11px] font-bold" title="Quitar de lista blanca"><i class="fa-solid fa-trash"></i></button>`}
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Sin usuarios que coincidan con los filtros.</td></tr>`;
+        }
+
+        function pfToggleApiKeyReveal(kid) {
+            pfRevealedApiKeys[kid] = !pfRevealedApiKeys[kid];
+            pfRenderDemoApiKeysGrid();
+        }
+
+        function pfRenderDemoApiKeysGrid() {
+            const t = getTenant();
+            const grid = document.getElementById('api-keys-grid');
+            if (!grid || !t) return;
+            grid.innerHTML = t.apiKeys.map(k => {
+                const shown = Boolean(pfRevealedApiKeys[k.id]);
+                const masked = k.key.length > 10 ? `${k.key.slice(0, 7)}••••••••${k.key.slice(-4)}` : '••••••••••';
+                return `
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="font-bold text-xs text-white truncate">${escapeHtml(k.name)}</h4>
+                        <p class="font-mono text-[11px] text-emerald-300/90 truncate mt-0.5">${escapeHtml(shown ? k.key : masked)}</p>
+                        <span class="text-[10px] text-slate-500">Última rotación: ${escapeHtml(k.rotatedAt)}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="pfToggleApiKeyReveal('${escapeHtml(k.id)}')" class="w-8 h-8 rounded-lg bg-black/50 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center" title="${shown ? 'Ocultar' : 'Mostrar'}"><i class="fa-regular ${shown ? 'fa-eye-slash' : 'fa-eye'} text-xs"></i></button>
+                        <button type="button" onclick="copyText('${escapeHtml(k.key)}')" class="w-8 h-8 rounded-lg bg-black/50 hover:bg-slate-800 border border-slate-700 text-emerald-300 flex items-center justify-center" title="Copiar"><i class="fa-regular fa-copy text-xs"></i></button>
+                        <button type="button" onclick="rotateApiKey('${escapeHtml(k.id)}')" class="px-2.5 h-8 bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-[10.5px] font-bold rounded-lg shrink-0">Rotar</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function exportUsersCSV() {
+            const list = pfAuthState.serverUsers || [];
+            if (!list.length) { showToast('Primero actualiza la lista de usuarios.', 'info'); return; }
+            const rows = [['Nombre', 'Correo', 'Rol', 'Area', 'Estado', 'Debe_Cambiar_Clave', 'TokenVersion', 'Ultimo_Acceso', 'Ultima_IP'], ...list.map(u => [
+                `"${String(u.name || '').replace(/"/g, '""')}"`, u.email, u.role, u.area, u.status, u.mustChangePassword ? 'SI' : 'NO', u.tokenVersion || 1, u.lastAccess || '', u.lastIp || ''
+            ])];
+            downloadBlob(rows.map(r => r.join(',')).join('\n'), `usuarios_lista_blanca_${getTenant().id}.csv`, 'text/csv');
+        }
+
         async function renderUsersPanel() {
             const t = getTenant();
             document.getElementById('users-tenant-name').textContent = t.name;
             const tbody = document.getElementById('users-table-body');
             const storeEl = document.getElementById('users-auth-store');
             if (!tbody) return;
+
+            pfRenderDemoApiKeysGrid();
 
             if (!pfCanAccessView('users')) {
                 tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Permisos insuficientes: solo SuperAdmin o Admin Empresa pueden gestionar usuarios permitidos.</td></tr>`;
@@ -9814,53 +10797,16 @@
                 tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-300">${escapeHtml((res.data && res.data.error) || 'No se pudo cargar la lista blanca desde /api/auth.')}</td></tr>`;
                 return;
             }
-            const users = Array.isArray(res.data.users) ? res.data.users : [];
-            pfAuthState.serverUsers = users;
+            pfAuthState.serverUsers = Array.isArray(res.data.users) ? res.data.users : [];
             if (storeEl) {
-                storeEl.textContent = res.data.persistence === 'redis' ? 'Redis (persistente)' : 'Memoria (temporal)';
-                storeEl.className = res.data.persistence === 'redis' ? 'text-emerald-400' : 'text-amber-400';
+                const isRedis = res.data.persistence === 'redis';
+                storeEl.textContent = isRedis ? 'Redis (persistente)' : 'Memoria (temporal)';
+                storeEl.className = isRedis
+                    ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40'
+                    : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/75 text-amber-300 border border-amber-500/40';
             }
-
-            const meEmail = pfAuthState.user ? pfAuthState.user.email : '';
-            tbody.innerHTML = users.map(u => {
-                const stBadge = u.status === 'Activo' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
-                const lastStr = u.lastAccess && u.lastAccess !== 'Nunca'
-                    ? new Date(u.lastAccess).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })
-                    : 'Nunca';
-                const safeEmail = escapeHtml(u.email);
-                const isSelf = u.email === meEmail;
-                return `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-3.5">
-                        <div class="font-bold text-slate-900 flex items-center gap-1.5">${escapeHtml(u.name)}${isSelf ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-500/35">TÚ</span>' : ''}</div>
-                        <div class="text-[11px] text-slate-500 font-mono">${safeEmail}</div>
-                    </td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px]">${escapeHtml(u.role)}</span></td>
-                    <td class="p-3.5 font-semibold text-slate-700">${escapeHtml(u.area)}</td>
-                    <td class="p-3.5">
-                        <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${stBadge}">${escapeHtml(u.status)}</span>
-                        ${u.mustChangePassword ? '<div class="text-[9.5px] text-amber-300 mt-0.5">Debe cambiar clave</div>' : ''}
-                    </td>
-                    <td class="p-3.5"><div class="font-bold text-slate-800">v${Number(u.tokenVersion || 1)} · ${escapeHtml(lastStr)}</div><div class="text-[10px] text-slate-400 font-mono">${escapeHtml(u.lastIp || '—')}</div></td>
-                    <td class="p-3.5 text-right space-x-1 whitespace-nowrap">
-                        <button type="button" onclick="openUserModal('${safeEmail}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-[11px] font-semibold" title="Editar Rol/Área"><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" onclick="adminResetPassword('${safeEmail}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-brand-700 rounded-lg text-[11px] font-bold" title="Emitir contraseña temporal"><i class="fa-solid fa-key"></i></button>
-                        <button type="button" onclick="revokeUserSessions('${safeEmail}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[11px] font-bold" title="Revocar todas sus sesiones">Revocar</button>
-                        ${isSelf ? '' : `<button type="button" onclick="toggleSuspendUser('${safeEmail}')" class="px-2 py-1 ${u.status === 'Suspendido' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'} rounded-lg text-[11px] font-bold">${u.status === 'Suspendido' ? 'Reactivar' : 'Suspender'}</button>`}
-                        ${isSelf ? '' : `<button type="button" onclick="deleteAllowedUser('${safeEmail}')" class="px-2 py-1 bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/35 rounded-lg text-[11px] font-bold" title="Quitar de lista blanca"><i class="fa-solid fa-trash"></i></button>`}
-                    </td>
-                </tr>`;
-            }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Sin usuarios registrados.</td></tr>`;
-
-            document.getElementById('api-keys-grid').innerHTML = t.apiKeys.map(k => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-xs text-slate-900">${k.name}</h4>
-                        <p class="font-mono text-[11px] text-slate-600 truncate mt-0.5">${k.key}</p>
-                        <span class="text-[10px] text-slate-400">Última rotación: ${k.rotatedAt}</span>
-                    </div>
-                    <button onclick="rotateApiKey('${k.id}')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold rounded-xl shrink-0">Revocar y Rotar</button>
-                </div>`).join('');
+            pfRenderUsersTableRows();
+            pfUpdateAdminSidebarBadges();
         }
 
         function openUserModal(email = null) {
@@ -9920,7 +10866,7 @@
             logAudit('Usuarios', 'Info', editEmail ? `Rol/Área actualizado en servidor para ${editEmail} (${role}).` : `Nuevo usuario añadido a lista blanca: ${email} (${role}).`);
             closeModal('modal-user');
             renderUsersPanel();
-            showToast(editEmail ? 'Usuario actualizado en servidor.' : `Usuario autorizado. Comparte la contraseña temporal de forma privada.`, 'success');
+            showToast(editEmail ? 'Usuario actualizado en servidor.' : 'Usuario autorizado. Comparte la contraseña temporal de forma privada.', 'success');
         }
 
         function adminResetPassword(email) {
@@ -9980,43 +10926,145 @@
             const k = getTenant().apiKeys.find(x => x.id === kid);
             k.key = `${kid.toUpperCase()}_LIVE_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
             k.rotatedAt = 'Ahora mismo';
-            logAudit('Seguridad/Auth', 'Crítico', `API Key revocada y rotada para ${k.name}.`);
-            renderUsersPanel();
-            showToast(`Clave rotada: ${k.name}`, 'warning');
+            logAudit('Seguridad/Auth', 'Crítico', `API Key demo rotada para ${k.name}.`);
+            pfRenderDemoApiKeysGrid();
+            showToast(`Clave demo rotada: ${k.name}`, 'warning');
         }
 
         // =====================================================================
-        // HISTORIAL DE AUDITORÍA
+        // HISTORIAL DE AUDITORÍA (LOCAL + SERVIDOR /api/auth?action=audit_log)
         // =====================================================================
-        function renderAuditLog() {
-            const q = document.getElementById('audit-search').value.toLowerCase();
-            const mod = document.getElementById('audit-module-filter').value;
-            const sev = document.getElementById('audit-sev-filter').value;
-            const logs = getTenant().auditLog.filter(l =>
-                (mod === 'all' || l.module === mod) && (sev === 'all' || l.severity === sev) &&
-                (l.detail.toLowerCase().includes(q) || l.user.toLowerCase().includes(q))
+        async function pfLoadServerAuditLogs(showToastFeedback = false) {
+            const pill = document.getElementById('audit-server-pill');
+            if (!pfAuthState || !pfAuthState.authenticated || !pfCanAccessView('audit')) return;
+            const res = await pfAuthFetch('GET', null, '?action=audit_log');
+            pfServerAuditLoaded = true;
+            if (!res.ok) {
+                if (pill) {
+                    pill.textContent = `Servidor: HTTP ${res.status}`;
+                    pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/70 border border-amber-500/40 text-amber-300';
+                }
+                if (showToastFeedback) showToast((res.data && res.data.error) || 'No se pudo leer auditoría del servidor.', 'warning');
+                renderAuditLog(true);
+                return;
+            }
+            const rawLogs = Array.isArray(res.data.logs) ? res.data.logs : [];
+            pfServerAuditLogs = rawLogs.map(r => ({
+                source: 'server',
+                ts: r.at ? new Date(r.at).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—',
+                user: r.actor || 'Servidor',
+                module: 'Seguridad/Auth',
+                severity: r.severity || 'Info',
+                ip: r.ip || '',
+                detail: `${r.action ? '[' + r.action + '] ' : ''}${r.detail || ''}`
+            }));
+            if (pill) {
+                pill.textContent = `Servidor OK (${pfServerAuditLogs.length}) + Local`;
+                pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 border border-emerald-500/40 text-emerald-300';
+            }
+            pfUpdateAdminSidebarBadges();
+            renderAuditLog(true);
+            if (showToastFeedback) showToast(`Auditoría del servidor sincronizada (${pfServerAuditLogs.length} eventos).`, 'success');
+        }
+
+        function pfGetCombinedAuditLogs() {
+            const local = (getTenant().auditLog || []).map(l => ({
+                source: 'local',
+                ts: l.ts || '—',
+                user: l.user || 'Sistema',
+                module: l.module || 'CRM',
+                severity: l.severity || 'Info',
+                ip: '',
+                detail: l.detail || ''
+            }));
+            return [...pfServerAuditLogs, ...local];
+        }
+
+        function pfGetFilteredAuditLogs() {
+            const q = (document.getElementById('audit-search')?.value || '').toLowerCase();
+            const src = document.getElementById('audit-source-filter')?.value || 'all';
+            const mod = document.getElementById('audit-module-filter')?.value || 'all';
+            const sev = document.getElementById('audit-sev-filter')?.value || 'all';
+            return pfGetCombinedAuditLogs().filter(l =>
+                (src === 'all' || l.source === src) &&
+                (mod === 'all' || l.module === mod) &&
+                (sev === 'all' || l.severity === sev) &&
+                (!q || `${l.detail} ${l.user} ${l.ip} ${l.module}`.toLowerCase().includes(q))
             );
-            document.getElementById('audit-table-body').innerHTML = logs.map(l => {
-                const sb = l.severity === 'Crítico' ? 'bg-rose-100 text-rose-700' : l.severity === 'Advertencia' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700';
-                return `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">${l.ts}</td>
-                    <td class="p-3 font-bold text-slate-800">${escapeHtml(l.user)}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">${l.module}</span></td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${sb}">${l.severity}</span></td>
-                    <td class="p-3 text-slate-700">${escapeHtml(l.detail)}</td>
-                </tr>`;
-            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Sin registros que coincidan.</td></tr>`;
         }
 
-        function exportAuditJSON() { downloadJSONFile({ tenant: getTenant().name, auditLog: getTenant().auditLog }, `auditoria_${getTenant().id}.json`); }
+        function pfSetAuditQuickFilter(src, sev) {
+            const sf = document.getElementById('audit-source-filter');
+            const vf = document.getElementById('audit-sev-filter');
+            if (sf) sf.value = src || 'all';
+            if (vf) vf.value = sev || 'all';
+            renderAuditLog(true);
+        }
+
+        function pfResetAuditFilters() {
+            const s = document.getElementById('audit-search');
+            const sf = document.getElementById('audit-source-filter');
+            const mf = document.getElementById('audit-module-filter');
+            const vf = document.getElementById('audit-sev-filter');
+            if (s) s.value = '';
+            if (sf) sf.value = 'all';
+            if (mf) mf.value = 'all';
+            if (vf) vf.value = 'all';
+            renderAuditLog(true);
+        }
+
+        function renderAuditLog(skipRemote = false) {
+            const all = pfGetCombinedAuditLogs();
+            const kTot = document.getElementById('audit-kpi-total');
+            const kCrit = document.getElementById('audit-kpi-critical');
+            const kWarn = document.getElementById('audit-kpi-warn');
+            const kSrv = document.getElementById('audit-kpi-server');
+            if (kTot) kTot.textContent = String(all.length);
+            if (kCrit) kCrit.textContent = String(all.filter(l => l.severity === 'Crítico').length);
+            if (kWarn) kWarn.textContent = String(all.filter(l => l.severity === 'Advertencia').length);
+            if (kSrv) kSrv.textContent = String(pfServerAuditLogs.length);
+
+            const logs = pfGetFilteredAuditLogs();
+            const tb = document.getElementById('audit-table-body');
+            if (tb) {
+                tb.innerHTML = logs.map(l => {
+                    const sb = l.severity === 'Crítico'
+                        ? 'bg-rose-950/80 text-rose-300 border border-rose-500/40'
+                        : (l.severity === 'Advertencia' ? 'bg-amber-950/75 text-amber-300 border border-amber-500/40' : 'bg-sky-950/75 text-sky-300 border border-sky-500/35');
+                    const srcBadge = l.source === 'server'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-mono text-[9.5px] font-bold">SRV</span>'
+                        : '<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[9.5px] font-bold">APP</span>';
+                    const clip = `${l.ts} | ${l.source.toUpperCase()} | ${l.user} | ${l.module} | ${l.severity} | ${l.ip || '-'} | ${l.detail}`;
+                    return `
+                    <tr class="hover:bg-[#0d1110] cursor-pointer transition" data-copy="${escapeHtml(clip).replace(/"/g, '&quot;')}" onclick="copyText(this.dataset.copy)" title="Clic para copiar registro">
+                        <td class="p-3 font-mono text-[10.5px] text-slate-400 whitespace-nowrap">${escapeHtml(l.ts)}</td>
+                        <td class="p-3">${srcBadge}</td>
+                        <td class="p-3 font-bold text-white">${escapeHtml(l.user)}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#0d1110] border border-slate-700 text-slate-300 font-semibold text-[10px] whitespace-nowrap">${escapeHtml(l.module)}</span></td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${sb}">${escapeHtml(l.severity)}</span></td>
+                        <td class="p-3 font-mono text-[10px] text-slate-400 whitespace-nowrap">${escapeHtml(l.ip || '—')}</td>
+                        <td class="p-3 text-slate-200 leading-snug">${escapeHtml(l.detail)}</td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Sin registros que coincidan con los filtros.</td></tr>`;
+            }
+
+            if (!skipRemote && !pfServerAuditLoaded) {
+                pfLoadServerAuditLogs(false);
+            }
+        }
+
+        function exportAuditJSON() {
+            const logs = pfGetFilteredAuditLogs();
+            downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), count: logs.length, auditLog: logs }, `auditoria_${getTenant().id}.json`);
+        }
         function exportAuditCSV() {
-            const rows = [['Fecha', 'Usuario', 'Modulo', 'Severidad', 'Detalle'], ...getTenant().auditLog.map(l => [l.ts, l.user, l.module, l.severity, `"${l.detail.replace(/"/g, '""')}"`])];
+            const logs = pfGetFilteredAuditLogs();
+            const rows = [['Fecha', 'Fuente', 'Usuario', 'Modulo', 'Severidad', 'IP', 'Detalle'], ...logs.map(l => [l.ts, l.source, `"${String(l.user).replace(/"/g, '""')}"`, l.module, l.severity, l.ip || '', `"${String(l.detail).replace(/"/g, '""')}"`])];
             downloadBlob(rows.map(r => r.join(',')).join('\n'), `auditoria_${getTenant().id}.csv`, 'text/csv');
         }
 
         // =====================================================================
-        // REPORTES POR ÁREA
+        // REPORTES POR ÁREA (PULSO REAL EN VIVO + PROYECCIÓN OBSIDIAN DARK)
         // =====================================================================
         function getScaledAreaRows() {
             const areaSel = document.getElementById('report-area-select').value;
@@ -10037,52 +11085,104 @@
             const t = getTenant(), rows = getScaledAreaRows();
             document.getElementById('reports-tenant-name').textContent = t.name;
 
+            // Pulso REAL en vivo del sistema actual
+            const chats = t.chats || [];
+            const unreadChats = chats.filter(c => Number(c.unread || 0) > 0).length;
+            const allMsgs = chats.reduce((a, c) => a + ((c.messages && c.messages.length) || 0), 0);
+            const aiMsgs = chats.reduce((a, c) => a + ((c.messages || []).filter(m => m.sender === 'ai').length), 0);
+            let incTotal = 0, incOpen = 0;
+            if (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.getCards === 'function') {
+                const ic = window.__pfIncidentsApi.getCards() || [];
+                incTotal = ic.length;
+                incOpen = ic.filter(x => x.status !== 'Resuelto').length;
+            }
+            const gStats = (typeof pfGeminiRuntime !== 'undefined' && pfGeminiRuntime.stats) || {};
+
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('rep-live-chats', String(chats.length));
+            setTxt('rep-live-unread', `${unreadChats} con mensajes sin leer`);
+            setTxt('rep-live-msgs', String(allMsgs));
+            setTxt('rep-live-ai-msgs', `${aiMsgs} respondidos por IA`);
+            setTxt('rep-live-inc', String(incTotal));
+            setTxt('rep-live-inc-sub', `${incOpen} abiertas / en proceso`);
+            setTxt('rep-live-gemini', String(gStats.totalCalls || 0));
+            setTxt('rep-live-gemini-sub', `${Number(gStats.totalTokens || 0).toLocaleString()} tokens acumulados`);
+
+            // KPIs de proyección por área
             const totConv = rows.reduce((a, r) => a + r.conv, 0);
-            const avgFrt = Math.round(rows.reduce((a, r) => a + r.frt, 0) / rows.length);
-            const avgAi = Math.round(rows.reduce((a, r) => a + r.aiRate, 0) / rows.length);
-            const avgSla = Math.round(rows.reduce((a, r) => a + r.sla, 0) / rows.length);
+            const totConversions = rows.reduce((a, r) => a + r.conversions, 0);
+            const avgFrt = Math.round(rows.reduce((a, r) => a + r.frt, 0) / Math.max(1, rows.length));
+            const avgAi = Math.round(rows.reduce((a, r) => a + r.aiRate, 0) / Math.max(1, rows.length));
+            const avgSla = Math.round(rows.reduce((a, r) => a + r.sla, 0) / Math.max(1, rows.length));
             const totRev = rows.reduce((a, r) => a + r.rev, 0);
+            const convRate = totConv > 0 ? Math.round((totConversions / totConv) * 100) : 0;
 
-            document.getElementById('rep-kpi-conv').textContent = totConv.toLocaleString();
-            document.getElementById('rep-kpi-frt').textContent = `${avgFrt}s`;
-            document.getElementById('rep-kpi-ai').textContent = `${avgAi}%`;
-            document.getElementById('rep-kpi-sla').textContent = `${avgSla}%`;
-            document.getElementById('rep-kpi-rev').textContent = `$${totRev.toLocaleString()}`;
+            setTxt('rep-kpi-conv', totConv.toLocaleString());
+            setTxt('rep-kpi-conv-sub', `${totConversions.toLocaleString()} conversiones`);
+            setTxt('rep-kpi-frt', `${avgFrt}s`);
+            setTxt('rep-kpi-ai', `${avgAi}%`);
+            setTxt('rep-kpi-sla', `${avgSla}%`);
+            setTxt('rep-kpi-rev', `$${totRev.toLocaleString()}`);
+            setTxt('rep-kpi-cr', `Tasa conv.: ${convRate}%`);
+            const aiBar = document.getElementById('rep-kpi-ai-bar');
+            const slaBar = document.getElementById('rep-kpi-sla-bar');
+            if (aiBar) aiBar.style.width = `${Math.min(100, avgAi)}%`;
+            if (slaBar) slaBar.style.width = `${Math.min(100, avgSla)}%`;
 
-            document.getElementById('reports-table-body').innerHTML = rows.map(r => `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-3.5 font-bold text-slate-900">${r.area}</td>
-                    <td class="p-3.5">${r.conv}</td>
-                    <td class="p-3.5 font-semibold text-brand-600">${r.conversions}</td>
-                    <td class="p-3.5">${r.frt}s</td>
-                    <td class="p-3.5 font-semibold text-emerald-600">${r.aiRate}%</td>
-                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">${r.sla}%</span></td>
-                    <td class="p-3.5 text-right font-extrabold text-slate-900">$${r.rev.toLocaleString()}</td>
-                </tr>`).join('');
+            document.getElementById('reports-table-body').innerHTML = rows.map(r => {
+                const cr = r.conv > 0 ? Math.round((r.conversions / r.conv) * 100) : 0;
+                return `
+                <tr class="hover:bg-[#0d1110] transition">
+                    <td class="p-3.5 font-bold text-white">${escapeHtml(r.area)}</td>
+                    <td class="p-3.5 font-mono text-slate-200">${r.conv.toLocaleString()}</td>
+                    <td class="p-3.5 font-semibold text-emerald-300 font-mono">${r.conversions.toLocaleString()} <span class="text-[10px] text-slate-500">(${cr}%)</span></td>
+                    <td class="p-3.5 font-mono text-sky-300">${r.frt}s</td>
+                    <td class="p-3.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-emerald-300 w-9">${r.aiRate}%</span>
+                            <div class="pf-progress-track flex-1"><div class="pf-progress-fill bg-emerald-500" style="width:${r.aiRate}%"></div></div>
+                        </div>
+                    </td>
+                    <td class="p-3.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-sky-300 w-9">${r.sla}%</span>
+                            <div class="pf-progress-track flex-1"><div class="pf-progress-fill bg-sky-400" style="width:${r.sla}%"></div></div>
+                        </div>
+                    </td>
+                    <td class="p-3.5 text-right font-extrabold text-emerald-400 font-mono">$${r.rev.toLocaleString()}</td>
+                </tr>`;
+            }).join('');
 
+            if (typeof Chart === 'undefined') return;
             if (chartAreaVol) chartAreaVol.destroy();
             if (chartChannelDist) chartChannelDist.destroy();
             if (chartSlaArea) chartSlaArea.destroy();
+
+            const darkAxis = {
+                ticks: { color: '#94a3b8', font: { size: 11 } },
+                grid: { color: 'rgba(148, 163, 184, 0.12)' }
+            };
+            const darkLegend = { labels: { color: '#cbd5e1', font: { size: 11, weight: '600' }, boxWidth: 12, usePointStyle: true } };
 
             chartAreaVol = new Chart(document.getElementById('chart-area-vol'), {
                 type: 'bar',
                 data: {
                     labels: rows.map(r => r.area),
                     datasets: [
-                        { label: 'Conversaciones', data: rows.map(r => r.conv), backgroundColor: '#6366f1', borderRadius: 6 },
+                        { label: 'Conversaciones', data: rows.map(r => r.conv), backgroundColor: '#38bdf8', borderRadius: 6 },
                         { label: 'Conversiones', data: rows.map(r => r.conversions), backgroundColor: '#10b981', borderRadius: 6 }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: darkLegend }, scales: { x: darkAxis, y: darkAxis } }
             });
 
             chartChannelDist = new Chart(document.getElementById('chart-channel-dist'), {
                 type: 'doughnut',
                 data: {
                     labels: ['WhatsApp', 'Instagram', 'TikTok', 'Telegram', 'Messenger'],
-                    datasets: [{ data: t.channelDist, backgroundColor: ['#25D366', '#e1306c', '#0f172a', '#0088cc', '#0084FF'], borderWidth: 0 }]
+                    datasets: [{ data: t.channelDist, backgroundColor: ['#25D366', '#ec4899', '#94a3b8', '#0ea5e9', '#3b82f6'], borderColor: '#070908', borderWidth: 3 }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '62%' }
+                options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: Object.assign({ position: 'bottom' }, darkLegend) } }
             });
 
             chartSlaArea = new Chart(document.getElementById('chart-sla-area'), {
@@ -10090,11 +11190,11 @@
                 data: {
                     labels: rows.map(r => r.area),
                     datasets: [
-                        { label: 'SLA Cumplido (%)', data: rows.map(r => r.sla), backgroundColor: '#0f172a', borderRadius: 6 },
-                        { label: 'Resolución IA (%)', data: rows.map(r => r.aiRate), backgroundColor: '#7c3aed', borderRadius: 6 }
+                        { label: 'SLA Cumplido (%)', data: rows.map(r => r.sla), backgroundColor: '#10b981', borderRadius: 6 },
+                        { label: 'Resolución IA (%)', data: rows.map(r => r.aiRate), backgroundColor: '#a78bfa', borderRadius: 6 }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } } }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: darkLegend }, scales: { x: darkAxis, y: Object.assign({ max: 100, beginAtZero: true }, darkAxis) } }
             });
         }
 
@@ -10110,6 +11210,7 @@
             renderChatList();
             renderActiveChat();
             if (typeof pfUpdateJsonBadges === 'function') pfUpdateJsonBadges(false);
+            if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
             if (appState.currentView === 'json') renderJsonCenter();
             if (appState.currentView === 'ai-training') renderAITraining();
             if (appState.currentView === 'users') renderUsersPanel();
@@ -10176,6 +11277,8 @@
             try { pfLoadWaBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadWaBridgeConfig:', e); }
             try { pfLoadGeminiPrefs(); } catch (e) { console.warn('[PulseFlow] pfLoadGeminiPrefs:', e); }
             try { pfLoadSoundPref(); } catch (e) { console.warn('[PulseFlow] pfLoadSoundPref:', e); }
+            try { if (typeof pfSyncNotifQuickToggles === 'function') pfSyncNotifQuickToggles(); } catch (_) {}
+            try { if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges(); } catch (_) {}
             try { if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync(); } catch (_) {}
             try { if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon(); } catch (_) {}
             try { updateWaBridgeIndicators(); } catch (_) {}
