@@ -2805,6 +2805,22 @@
                     </button>
                 </div>
 
+                <!-- Diagnóstico visual en vivo (ideal si solo oyes sonido y no ves el banner) -->
+                <div id="pf-ns-diag-box" class="p-3 rounded-xl bg-[#050807] border border-slate-800 space-y-1.5 text-[10.5px]">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-200 inline-flex items-center gap-1.5"><i class="fa-solid fa-stethoscope text-emerald-400"></i>Diagnóstico de alerta visual fuera de la página</span>
+                        <button type="button" onclick="pfRefreshDiagAndIconProbe()" class="text-[10px] text-emerald-400 hover:underline font-semibold">Actualizar</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[10px]">
+                        <div id="pf-diag-perm" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800/80 text-slate-300 truncate">Permiso: comprobando...</div>
+                        <div id="pf-diag-pref" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800/80 text-slate-300 truncate">Opción PC: comprobando...</div>
+                        <div id="pf-diag-sw" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800/80 text-slate-300 truncate">Service Worker: comprobando...</div>
+                        <div id="pf-diag-icon" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800/80 text-slate-300 truncate">Ícono PNG: comprobando...</div>
+                    </div>
+                    <div id="pf-diag-last" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800/80 text-[10px] text-slate-400 break-words">Último banner enviado: aún no se ha enviado ninguno en esta sesión.</div>
+                    <p class="text-[9.5px] text-slate-500 leading-snug">Si aquí marca <strong class="text-emerald-400">OK</strong> y aun así no aparece el recuadro visual, revisa en Windows <strong>Configuración → Sistema → Notificaciones</strong> (desactiva <em>No molestar</em> y activa <em>Mostrar banners</em> para Chrome/Edge).</p>
+                </div>
+
                 <!-- Toggles principales compactos -->
                 <div class="space-y-2">
                     <label class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer hover:border-emerald-500/35 transition">
@@ -3601,6 +3617,10 @@
             mainAudioEl: null,
             audioUnlocked: false,
             swRegistration: null,
+            swStatus: 'checking',       // 'active' | 'installing' | 'error' | 'unavailable' | 'checking'
+            swError: '',
+            iconProbeStatus: 'pending', // 'ok' | 'broken' | 'pending' | 'local'
+            lastDesktopResult: null,    // { ok, via, reason, at }
             bc: null,
             titleBlinkTimer: null,
             titleBlinkFlip: false,
@@ -3914,45 +3934,69 @@
             pfPlayIncomingChime(val, vol);
         }
 
+        function pfProbeNotifIcon() {
+            if (location.protocol !== 'https:' && location.protocol !== 'http:') {
+                pfNotifState.iconProbeStatus = 'local';
+                if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                return;
+            }
+            try {
+                const probe = new Image();
+                const targetUrl = new URL('./pf-icon-192.png', location.href).href;
+                probe.onload = () => {
+                    pfNotifState.iconProbeStatus = (probe.naturalWidth >= 16 && probe.naturalHeight >= 16) ? 'ok' : 'broken';
+                    if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                };
+                probe.onerror = () => {
+                    pfNotifState.iconProbeStatus = 'broken';
+                    if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                };
+                probe.src = targetUrl + (targetUrl.includes('?') ? '&' : '?') + '_pfchk=' + Date.now();
+            } catch (_) {
+                pfNotifState.iconProbeStatus = 'broken';
+                if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+            }
+        }
+
         function pfBuildBrandedNotifIcon(channel = 'whatsapp') {
-            // En HTTPS / localhost usa el ícono oficial ./pf-icon-192.png (logo P con onda) subido en GitHub/Vercel
-            if (location.protocol === 'https:' || location.protocol === 'http:') {
+            // Solo usa ./pf-icon-192.png cuando se verificó que existe y es una imagen PNG real (evita errores con archivos de 1 Byte o 404)
+            if ((location.protocol === 'https:' || location.protocol === 'http:') && pfNotifState.iconProbeStatus === 'ok') {
                 try { return new URL('./pf-icon-192.png', location.href).href; } catch (_) {}
             }
             if (pfNotifState.iconCache[channel]) return pfNotifState.iconCache[channel];
             try {
                 const cv = document.createElement('canvas');
-                cv.width = 192; cv.height = 192;
+                cv.width = 128; cv.height = 128;
                 const g = cv.getContext('2d');
-                const bg = g.createLinearGradient(0, 0, 192, 192);
+                const bg = g.createLinearGradient(0, 0, 128, 128);
                 bg.addColorStop(0, '#10b981');
                 bg.addColorStop(0.55, '#059669');
                 bg.addColorStop(1, '#047857');
                 g.fillStyle = bg;
                 g.beginPath();
-                g.roundRect ? g.roundRect(0, 0, 192, 192, 40) : g.rect(0, 0, 192, 192);
+                g.roundRect ? g.roundRect(0, 0, 128, 128, 26) : g.rect(0, 0, 128, 128);
                 g.fill();
                 // Letra P estilizada con onda de pulso
                 g.strokeStyle = '#ffffff';
-                g.lineWidth = 14;
+                g.lineWidth = 9.5;
                 g.lineCap = 'round';
                 g.lineJoin = 'round';
                 g.beginPath();
-                g.moveTo(64, 144); g.lineTo(64, 52); g.lineTo(106, 52);
-                g.bezierCurveTo(140, 52, 140, 118, 106, 118);
-                g.lineTo(76, 118);
+                g.moveTo(42, 96); g.lineTo(42, 34); g.lineTo(71, 34);
+                g.bezierCurveTo(94, 34, 94, 79, 71, 79);
+                g.lineTo(50, 79);
                 g.stroke();
                 g.strokeStyle = '#a7f3d0';
-                g.lineWidth = 9;
+                g.lineWidth = 6;
                 g.beginPath();
-                g.moveTo(46, 88); g.lineTo(72, 88); g.lineTo(84, 66);
-                g.lineTo(96, 110); g.lineTo(108, 88); g.lineTo(122, 88);
+                g.moveTo(30, 58); g.lineTo(48, 58); g.lineTo(56, 44);
+                g.lineTo(64, 73); g.lineTo(72, 58); g.lineTo(82, 58);
                 g.stroke();
                 const dataUrl = cv.toDataURL('image/png');
                 pfNotifState.iconCache[channel] = dataUrl;
                 return dataUrl;
             } catch (_) {
-                return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#059669"/><path d="M21 48V17h14c7.5 0 12.5 4.8 12.5 11.5S42.5 40 35 40H26" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 30h8l3.5-8 4.5 15 3.5-7H40" fill="none" stroke="#a7f3d0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                return '';
             }
         }
 
@@ -3960,11 +4004,22 @@
             return Boolean(document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus()));
         }
 
-        function pfUpdateDynamicFavicon(unreadCount) {
+        function pfUpdateTaskbarBadge(unreadCount) {
+            const n = Math.max(0, Number(unreadCount || 0));
+            try {
+                if (n > 0 && typeof navigator.setAppBadge === 'function') {
+                    navigator.setAppBadge(n).catch(() => {});
+                } else if (n === 0 && typeof navigator.clearAppBadge === 'function') {
+                    navigator.clearAppBadge().catch(() => {});
+                }
+            } catch (_) {}
+        }
+
+        function pfUpdateDynamicFavicon(unreadCount, flashAlert = false) {
             const link = document.getElementById('pf-dynamic-favicon');
             if (!link) return;
             const n = Math.max(0, Math.min(99, Number(unreadCount || 0)));
-            const key = n > 0 ? String(n) : '0';
+            const key = `${n > 0 ? n : 0}_${flashAlert ? 'R' : 'G'}`;
             if (pfNotifState.faviconCache[key]) {
                 link.href = pfNotifState.faviconCache[key];
                 return;
@@ -3973,32 +4028,45 @@
                 const cv = document.createElement('canvas');
                 cv.width = 64; cv.height = 64;
                 const g = cv.getContext('2d');
-                const bg = g.createLinearGradient(0, 0, 64, 64);
-                bg.addColorStop(0, '#10b981');
-                bg.addColorStop(1, '#047857');
-                g.fillStyle = bg;
-                g.beginPath();
-                g.roundRect ? g.roundRect(0, 0, 64, 64, 15) : g.rect(0, 0, 64, 64);
-                g.fill();
-                // Emblema P + onda
-                g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
-                g.beginPath();
-                g.moveTo(21, 48); g.lineTo(21, 17); g.lineTo(35, 17);
-                g.bezierCurveTo(47, 17, 47, 39, 35, 39); g.lineTo(26, 39);
-                g.stroke();
-                g.strokeStyle = '#a7f3d0'; g.lineWidth = 3;
-                g.beginPath();
-                g.moveTo(15, 30); g.lineTo(24, 30); g.lineTo(28, 22); g.lineTo(32, 37); g.lineTo(36, 30); g.lineTo(41, 30);
-                g.stroke();
-                if (n > 0) {
-                    g.beginPath(); g.arc(48, 16, 15, 0, Math.PI * 2);
-                    g.fillStyle = '#070908'; g.fill();
-                    g.beginPath(); g.arc(48, 16, 12.5, 0, Math.PI * 2);
-                    g.fillStyle = '#10b981'; g.fill();
-                    g.fillStyle = '#022c22';
-                    g.font = n > 9 ? 'bold 13px Inter, sans-serif' : 'bold 15px Inter, sans-serif';
+                if (flashAlert) {
+                    // Modo alerta de alto contraste para oficina sin bocinas (círculo rojo brillante)
+                    g.fillStyle = '#dc2626';
+                    g.beginPath();
+                    g.roundRect ? g.roundRect(0, 0, 64, 64, 15) : g.rect(0, 0, 64, 64);
+                    g.fill();
+                    g.lineWidth = 4; g.strokeStyle = '#ffffff'; g.stroke();
+                    g.fillStyle = '#ffffff';
+                    g.font = n > 9 ? '900 28px Inter, sans-serif' : '900 34px Inter, sans-serif';
                     g.textAlign = 'center'; g.textBaseline = 'middle';
-                    g.fillText(n > 9 ? '9+' : String(n), 48, 16.5);
+                    g.fillText(n > 9 ? '9+' : String(n || '!'), 32, 34);
+                } else {
+                    const bg = g.createLinearGradient(0, 0, 64, 64);
+                    bg.addColorStop(0, '#10b981');
+                    bg.addColorStop(1, '#047857');
+                    g.fillStyle = bg;
+                    g.beginPath();
+                    g.roundRect ? g.roundRect(0, 0, 64, 64, 15) : g.rect(0, 0, 64, 64);
+                    g.fill();
+                    // Emblema P + onda
+                    g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+                    g.beginPath();
+                    g.moveTo(21, 48); g.lineTo(21, 17); g.lineTo(35, 17);
+                    g.bezierCurveTo(47, 17, 47, 39, 35, 39); g.lineTo(26, 39);
+                    g.stroke();
+                    g.strokeStyle = '#a7f3d0'; g.lineWidth = 3;
+                    g.beginPath();
+                    g.moveTo(15, 30); g.lineTo(24, 30); g.lineTo(28, 22); g.lineTo(32, 37); g.lineTo(36, 30); g.lineTo(41, 30);
+                    g.stroke();
+                    if (n > 0) {
+                        g.beginPath(); g.arc(46, 18, 17, 0, Math.PI * 2);
+                        g.fillStyle = '#ffffff'; g.fill();
+                        g.beginPath(); g.arc(46, 18, 14, 0, Math.PI * 2);
+                        g.fillStyle = '#ef4444'; g.fill();
+                        g.fillStyle = '#ffffff';
+                        g.font = n > 9 ? '900 13px Inter, sans-serif' : '900 16px Inter, sans-serif';
+                        g.textAlign = 'center'; g.textBaseline = 'middle';
+                        g.fillText(n > 9 ? '9+' : String(n), 46, 18.5);
+                    }
                 }
                 const url = cv.toDataURL('image/png');
                 pfNotifState.faviconCache[key] = url;
@@ -4023,9 +4091,10 @@
                 }
                 pfNotifState.titleBlinkFlip = !pfNotifState.titleBlinkFlip;
                 document.title = pfNotifState.titleBlinkFlip
-                    ? `🟢 Nuevo mensaje · ${pfNotifState.lastBlinkSender || 'Cliente'} | PulseFlow`
+                    ? `🔴 NUEVO MENSAJE · ${pfNotifState.lastBlinkSender || 'Cliente'}`
                     : `(${unreadTotal || 1}) ${waBridgeRuntime.baseTitle}`;
-            }, 1500);
+                pfUpdateDynamicFavicon(unreadTotal || 1, pfNotifState.titleBlinkFlip);
+            }, 1100);
         }
 
         function pfStopTabTitleBlink() {
@@ -4116,6 +4185,7 @@
                 btn.textContent = 'Activar alertas PC';
                 btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0 transition cursor-pointer';
             }
+            if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
         }
 
         function requestWaDesktopNotifications() {
@@ -4202,7 +4272,31 @@
                 if ('serviceWorker' in navigator) {
                     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
                         pfNotifState.swRegistration = reg;
-                    }).catch(() => {});
+                        if (reg.active) {
+                            pfNotifState.swStatus = 'active';
+                        } else {
+                            pfNotifState.swStatus = 'installing';
+                            const swObj = reg.installing || reg.waiting;
+                            if (swObj) {
+                                swObj.addEventListener('statechange', () => {
+                                    if (swObj.state === 'activated' || reg.active) {
+                                        pfNotifState.swStatus = 'active';
+                                        if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                                    }
+                                });
+                            }
+                            navigator.serviceWorker.ready.then(readyReg => {
+                                pfNotifState.swRegistration = readyReg;
+                                pfNotifState.swStatus = 'active';
+                                if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                            }).catch(() => {});
+                        }
+                        if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                    }).catch((err) => {
+                        pfNotifState.swStatus = 'error';
+                        pfNotifState.swError = (err && err.message) ? err.message : 'No se pudo cargar ./sw.js';
+                        if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+                    });
                     navigator.serviceWorker.addEventListener('message', (ev) => {
                         const d = ev && ev.data;
                         if (d && d.type === 'PF_SW_OPEN_CHAT') {
@@ -4215,15 +4309,123 @@
                             }
                         }
                     });
+                } else {
+                    pfNotifState.swStatus = 'unavailable';
+                }
+            } else {
+                pfNotifState.swStatus = 'unavailable';
+            }
+        }
+
+        function pfRecordDesktopResult(res) {
+            pfNotifState.lastDesktopResult = Object.assign({ at: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }, res);
+            if (typeof pfUpdateNotifDiagUI === 'function') pfUpdateNotifDiagUI();
+            return pfNotifState.lastDesktopResult;
+        }
+
+        function pfUpdateNotifDiagUI() {
+            const elPerm = document.getElementById('pf-diag-perm');
+            const elPref = document.getElementById('pf-diag-pref');
+            const elSw = document.getElementById('pf-diag-sw');
+            const elIcon = document.getElementById('pf-diag-icon');
+            const elLast = document.getElementById('pf-diag-last');
+            if (!elPerm) return;
+
+            const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+            if (perm === 'granted') {
+                elPerm.className = 'px-2 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/35 text-emerald-300 truncate';
+                elPerm.textContent = 'Permiso navegador: OK (granted)';
+            } else if (perm === 'denied') {
+                elPerm.className = 'px-2 py-1 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 truncate';
+                elPerm.textContent = 'Permiso navegador: BLOQUEADO';
+            } else if (perm === 'default') {
+                elPerm.className = 'px-2 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-amber-300 truncate';
+                elPerm.textContent = 'Permiso navegador: PENDIENTE';
+            } else {
+                elPerm.className = 'px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 truncate';
+                elPerm.textContent = 'Permiso navegador: No soportado';
+            }
+
+            if (elPref) {
+                if (pfNotifPrefs.desktop) {
+                    elPref.className = 'px-2 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/35 text-emerald-300 truncate';
+                    elPref.textContent = 'Opción fuera de página: ACTIVA';
+                } else {
+                    elPref.className = 'px-2 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-amber-300 truncate';
+                    elPref.textContent = 'Opción fuera de página: APAGADA';
+                }
+            }
+
+            if (elSw) {
+                const st = pfNotifState.swStatus;
+                if (st === 'active') {
+                    elSw.className = 'px-2 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/35 text-emerald-300 truncate';
+                    elSw.textContent = 'sw.js: Activo ✓';
+                } else if (st === 'installing' || st === 'checking') {
+                    elSw.className = 'px-2 py-1 rounded-lg bg-sky-950/40 border border-sky-500/35 text-sky-300 truncate';
+                    elSw.textContent = 'sw.js: Activando...';
+                } else if (st === 'error') {
+                    elSw.className = 'px-2 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-amber-300 truncate';
+                    elSw.textContent = 'sw.js: Error (usa modo directo)';
+                } else {
+                    elSw.className = 'px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 truncate';
+                    elSw.textContent = 'sw.js: No disp. (modo directo)';
+                }
+            }
+
+            if (elIcon) {
+                const ic = pfNotifState.iconProbeStatus;
+                if (ic === 'ok') {
+                    elIcon.className = 'px-2 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/35 text-emerald-300 truncate';
+                    elIcon.textContent = 'Ícono PNG: OK (pf-icon-192)';
+                } else if (ic === 'broken') {
+                    elIcon.className = 'px-2 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-amber-300 truncate';
+                    elIcon.textContent = 'Ícono: respaldo P verde';
+                } else if (ic === 'local') {
+                    elIcon.className = 'px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 truncate';
+                    elIcon.textContent = 'Ícono: local (P verde)';
+                } else {
+                    elIcon.className = 'px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-800 text-slate-400 truncate';
+                    elIcon.textContent = 'Ícono PNG: verificando...';
+                }
+            }
+
+            if (elLast && pfNotifState.lastDesktopResult) {
+                const r = pfNotifState.lastDesktopResult;
+                if (r.ok) {
+                    elLast.className = 'px-2 py-1 rounded-lg bg-emerald-950/40 border border-emerald-500/35 text-[10px] text-emerald-200 break-words';
+                    elLast.textContent = `Último banner enviado (${r.at}): OK vía ${r.via}`;
+                } else {
+                    elLast.className = 'px-2 py-1 rounded-lg bg-rose-950/45 border border-rose-500/40 text-[10px] text-rose-200 break-words';
+                    elLast.textContent = `Último banner (${r.at}): NO enviado — ${r.reason}`;
                 }
             }
         }
 
-        function pfNotifyDesktop(senderName, textBody, chatId, meta = {}) {
-            if (!pfNotifPrefs.desktop && !meta.forceDesktop) return;
-            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        function pfRefreshDiagAndIconProbe() {
+            pfProbeNotifIcon();
+            pfUpdateNotifPermStatusUI();
+            pfUpdateNotifDiagUI();
+            showToast('Diagnóstico de notificaciones actualizado.', 'info');
+        }
+
+        async function pfNotifyDesktop(senderName, textBody, chatId, meta = {}) {
+            if (!pfNotifPrefs.desktop && !meta.forceDesktop) {
+                return pfRecordDesktopResult({ ok: false, reason: 'Interruptor "Notificación automática fuera de la página" está apagado.' });
+            }
+            if (!('Notification' in window)) {
+                return pfRecordDesktopResult({ ok: false, reason: 'Este navegador no soporta la API Notification.' });
+            }
+            if (Notification.permission !== 'granted') {
+                const msg = Notification.permission === 'denied'
+                    ? 'Permiso bloqueado en el navegador (cámbialo en el candado junto a la URL).'
+                    : 'Permiso pendiente: pulsa "Activar alertas PC".';
+                return pfRecordDesktopResult({ ok: false, reason: msg });
+            }
             const outside = pfIsOutsidePageNow();
-            if (pfNotifPrefs.onlyWhenHiddenDesktop && !outside && !meta.forceDesktop) return;
+            if (pfNotifPrefs.onlyWhenHiddenDesktop && !outside && !meta.forceDesktop) {
+                return pfRecordDesktopResult({ ok: true, via: 'omitida (estás mirando PulseFlow)' });
+            }
 
             const chKey = meta.channel || 'whatsapp';
             const chName = (CHANNEL_META[chKey] && CHANNEL_META[chKey].name) || 'WhatsApp';
@@ -4232,70 +4434,113 @@
                 ? `${String(textBody || '').slice(0, 220)}\n${meta.phone ? meta.phone + ' · ' : ''}${chName}`
                 : `Nuevo mensaje recibido en ${chName}`;
             const title = `PulseFlow · ${senderName}`;
-            // Solo silenciar el timbre del sistema si el usuario eligió Silencio O si nuestro WAV estéreo empezó a sonar de verdad
             const silentFlag = pfNotifPrefs.soundStyle === 'mute'
                 ? true
                 : Boolean(meta.customAudioPlayed === true);
-            const baseOptions = {
+
+            // Tag único por mensaje: fuerza a Windows 10/11 a desplegar SIEMPRE un banner visual nuevo en vez de actualizar en silencio el centro de acciones
+            const uniqueTag = meta.isTest
+                ? `pf-test-${Date.now()}`
+                : `pf-msg-${chatId || 'general'}-${Date.now()}`;
+
+            const directOpts = {
                 body: cleanBody,
-                icon: iconUrl,
-                badge: iconUrl,
-                tag: meta.isTest ? `pf-test-${Date.now()}` : `pf-chat-${chatId || 'general'}`,
-                renotify: true,
+                tag: uniqueTag,
                 requireInteraction: Boolean(pfNotifPrefs.requireInteraction),
                 silent: silentFlag,
                 timestamp: Date.now(),
-                vibrate: [120, 60, 180],
                 data: { chatId: chatId || '', isTest: Boolean(meta.isTest) }
             };
+            if (iconUrl) {
+                directOpts.icon = iconUrl;
+                directOpts.badge = iconUrl;
+            }
 
-            // Si sw.js está activo, notificación nativa enriquecida con botones ("Abrir chat" / "Cerrar")
+            const tryDirectNotification = (opts, label) => {
+                try {
+                    const n = new Notification(title, opts);
+                    n.onclick = () => {
+                        try { window.focus(); } catch (_) {}
+                        if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
+                        n.close();
+                    };
+                    n.onerror = () => {
+                        pfRecordDesktopResult({ ok: false, reason: 'El navegador bloqueó mostrar la notificación nativa (revisa configuración de Windows/Chrome).' });
+                    };
+                    return pfRecordDesktopResult({ ok: true, via: label });
+                } catch (err) {
+                    return { ok: false, reason: (err && err.message) ? err.message : 'Error creando Notification()' };
+                }
+            };
+
+            // Nivel 1: Service Worker ACTIVO (funciona mejor en pestañas en segundo plano y permite botones "Abrir chat" / "Cerrar")
             const swReg = pfNotifState.swRegistration;
-            if (swReg && typeof swReg.showNotification === 'function') {
-                const swOpts = Object.assign({}, baseOptions, {
+            if (swReg && swReg.active && typeof swReg.showNotification === 'function') {
+                // Limpiar banner anterior del mismo cliente para no saturar Windows, y luego mostrar uno fresco
+                if (chatId && !meta.isTest && typeof swReg.getNotifications === 'function') {
+                    try {
+                        const prevList = await swReg.getNotifications();
+                        prevList.forEach(pn => {
+                            if (pn && pn.data && pn.data.chatId === chatId) {
+                                try { pn.close(); } catch (_) {}
+                            }
+                        });
+                    } catch (_) {}
+                }
+                const swOpts = Object.assign({}, directOpts, {
                     actions: [
                         { action: 'open', title: 'Abrir chat' },
                         { action: 'dismiss', title: 'Cerrar' }
                     ]
                 });
-                swReg.showNotification(title, swOpts).catch(() => {
+                try {
+                    await swReg.showNotification(title, swOpts);
+                    return pfRecordDesktopResult({ ok: true, via: 'sw.js (con botones)' });
+                } catch (swErr) {
+                    // Reintento SW sin actions / icon
                     try {
-                        const n = new Notification(title, baseOptions);
-                        n.onclick = () => {
-                            try { window.focus(); } catch (_) {}
-                            if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
-                            n.close();
-                        };
-                    } catch (_) {}
-                });
-                return;
+                        const swPlain = Object.assign({}, directOpts);
+                        delete swPlain.icon;
+                        delete swPlain.badge;
+                        await swReg.showNotification(title, swPlain);
+                        return pfRecordDesktopResult({ ok: true, via: 'sw.js (sin icono)' });
+                    } catch (_sw2) {
+                        pfNotifState.swError = (swErr && swErr.message) ? swErr.message : 'sw.js rechazó showNotification';
+                    }
+                }
             }
 
-            try {
-                const n = new Notification(title, baseOptions);
-                n.onclick = () => {
-                    try { window.focus(); } catch (_) {}
-                    if (chatId && !meta.isTest) { pfClearInboxFilters(); switchView('inbox'); selectChat(chatId); }
-                    n.close();
-                };
-            } catch (_) {
-                try {
-                    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-                        navigator.serviceWorker.getRegistration().then(reg => {
-                            if (reg && reg.showNotification) reg.showNotification(title, baseOptions);
-                        }).catch(() => {});
-                    }
-                } catch (_2) {}
-            }
+            // Nivel 2: API Notification directa con icono
+            const dRes = tryDirectNotification(directOpts, 'Notification API');
+            if (dRes && dRes.ok) return dRes;
+
+            // Nivel 3: API Notification directa sin icono (salva navegadores/sistemas que rechazan data-URL o PNG)
+            const noIconOpts = Object.assign({}, directOpts);
+            delete noIconOpts.icon;
+            delete noIconOpts.badge;
+            const dRes2 = tryDirectNotification(noIconOpts, 'Notification API (sin icono)');
+            if (dRes2 && dRes2.ok) return dRes2;
+
+            return pfRecordDesktopResult({ ok: false, reason: (dRes2 && dRes2.reason) || (dRes && dRes.reason) || 'No se pudo mostrar la alerta visual' });
         }
 
-        // Coordina sonido estéreo profesional + notificación automática del navegador (evita doble timbre o silencio en segundo plano)
-        async function pfTriggerAlertSoundAndDesktop(senderName, textBody, chatId, meta = {}) {
-            const playedOk = await pfPlayIncomingChimeWithResult(
+        // Dispara el banner visual INMEDIATAMENTE en paralelo con el sonido (sin retrasar ni bloquear la alerta visual en PC sin bocinas)
+        function pfTriggerAlertSoundAndDesktop(senderName, textBody, chatId, meta = {}) {
+            const soundStyle = meta.soundStyleOverride || pfNotifPrefs.soundStyle || 'whatsapp';
+            const useCustomSoundNow = Boolean(waBridgeRuntime.soundEnabled && soundStyle !== 'mute' && pfNotifState.audioUnlocked);
+            // Prioridad 1: mostrar alerta visual nativa de inmediato
+            const notifPromise = pfNotifyDesktop(
+                senderName,
+                textBody,
+                chatId,
+                Object.assign({}, meta, { customAudioPlayed: useCustomSoundNow })
+            );
+            // Prioridad 2: reproducir sonido estéreo en paralelo (para quienes sí tienen audífonos puestos)
+            pfPlayIncomingChimeWithResult(
                 meta.soundStyleOverride || null,
                 meta.volOverride !== undefined ? meta.volOverride : null
             );
-            pfNotifyDesktop(senderName, textBody, chatId, Object.assign({}, meta, { customAudioPlayed: playedOk }));
+            return notifPromise;
         }
 
         // Cerrar ventana de notificaciones o popover con la tecla Escape
@@ -4516,7 +4761,9 @@
             document.getElementById('pf-ns-duration').value = String(pfNotifPrefs.durationMs ?? 9000);
             const scrollBody = document.getElementById('pf-ns-scroll-body');
             if (scrollBody) scrollBody.scrollTop = 0;
+            pfProbeNotifIcon();
             pfUpdateNotifPermStatusUI();
+            pfUpdateNotifDiagUI();
             openModal('modal-notif-settings');
         }
 
@@ -4772,7 +5019,7 @@
             const sStyle = inModal ? (document.getElementById('pf-ns-sound')?.value || pfNotifPrefs.soundStyle) : pfNotifPrefs.soundStyle;
             const sVol = inModal ? (Number(document.getElementById('pf-ns-volume')?.value || 90) / 100) : pfNotifPrefs.volume;
             pfShowIncomingNotificationCard(sample);
-            pfTriggerAlertSoundAndDesktop(sample.senderName, sample.text, sample.chatId, {
+            const np = pfTriggerAlertSoundAndDesktop(sample.senderName, sample.text, sample.chatId, {
                 channel: 'whatsapp',
                 phone: sample.phone,
                 isTest: true,
@@ -4780,10 +5027,14 @@
                 soundStyleOverride: sStyle,
                 volOverride: sVol
             });
-            if ('Notification' in window && Notification.permission === 'granted') {
-                showToast('Notificación estilo WhatsApp enviada con sonido.', 'success');
-            } else {
-                showToast('Aviso mostrado. Pulsa "Activar alertas PC" una vez para recibirlo también fuera de la página.', 'info');
+            if (np && typeof np.then === 'function') {
+                np.then(res => {
+                    if (res && res.ok) {
+                        showToast(`Alerta visual enviada OK vía ${res.via}. Si no la ves, revisa "No molestar" en Windows.`, 'success');
+                    } else if (res && res.reason) {
+                        showToast(`Aviso en pantalla OK, pero banner PC: ${res.reason}`, 'warning');
+                    }
+                });
             }
         }
 
@@ -4794,7 +5045,8 @@
                 if (!pfNotifState.titleBlinkTimer) {
                     document.title = total > 0 ? `(${total}) ${waBridgeRuntime.baseTitle}` : waBridgeRuntime.baseTitle;
                 }
-                if (typeof pfUpdateDynamicFavicon === 'function') pfUpdateDynamicFavicon(total);
+                if (typeof pfUpdateDynamicFavicon === 'function') pfUpdateDynamicFavicon(total, false);
+                if (typeof pfUpdateTaskbarBadge === 'function') pfUpdateTaskbarBadge(total);
             } catch (_) {}
         }
 
@@ -8283,6 +8535,7 @@
             pfLoadWaBridgeConfig();
             pfLoadSoundPref();
             if (typeof pfInitServiceWorkerAndSync === 'function') pfInitServiceWorkerAndSync();
+            if (typeof pfProbeNotifIcon === 'function') pfProbeNotifIcon();
             renderAll();
             switchView('inbox');
             restartWaBridgeTimer();
