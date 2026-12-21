@@ -2,7 +2,12 @@
 <html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" id="pf-theme-color-meta" content="#070908">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PulseFlow">
     <title>PulseFlow Enterprise · Umbrella Technology LLC — Plataforma Omnicanal, Incidencias &amp; IA</title>
     <link id="pf-dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M21 48V17h14c7.5 0 12.5 4.8 12.5 11.5S42.5 40 35 40H26' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 30h8l3.5-8 4.5 15 3.5-7H40' fill='none' stroke='%23a7f3d0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script>
@@ -14,6 +19,8 @@
                 root.setAttribute('data-theme', mode);
                 root.classList.remove('dark', 'light');
                 root.classList.add(mode);
+                var tc = document.getElementById('pf-theme-color-meta');
+                if (tc) tc.setAttribute('content', mode === 'light' ? '#ffffff' : '#070908');
             } catch (_) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -1566,6 +1573,331 @@
             border-color: #059669 !important;
             color: #047857 !important;
         }
+
+        /* =====================================================================
+           ADAPTACIÓN MÓVIL & TABLET (SIN AFECTAR PC / DESKTOP >= 1024px)
+           ===================================================================== */
+        html, body {
+            height: 100vh;
+            height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+        }
+        button, a, select, input, textarea, [onclick] {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .overflow-y-auto, .overflow-x-auto, .overflow-auto {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Safe areas para iPhone (notch + barra inferior) */
+        body.pf-locked #pf-mobile-bottom-nav,
+        body.pf-mobile-chat-open #pf-mobile-bottom-nav,
+        body.pf-locked #inbox-detail-backdrop {
+            display: none !important;
+        }
+
+        /* Barra inferior tipo app móvil (solo < 1024px) */
+        #pf-mobile-bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            height: calc(3.85rem + env(safe-area-inset-bottom));
+            padding-bottom: env(safe-area-inset-bottom);
+            background: rgba(7, 9, 8, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid #1e293b;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: stretch;
+        }
+        @media (min-width: 1024px) {
+            #pf-mobile-bottom-nav { display: none !important; }
+        }
+        #pf-mobile-bottom-nav button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            font-size: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+            position: relative;
+            min-width: 0;
+            padding: 0.25rem 0.1rem;
+            transition: color 0.15s ease;
+        }
+        #pf-mobile-bottom-nav button.pf-mbn-active {
+            color: #34d399;
+            font-weight: 700;
+        }
+        #pf-mobile-bottom-nav button.pf-mbn-active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24%;
+            right: 24%;
+            height: 2.5px;
+            border-radius: 0 0 999px 999px;
+            background: #10b981;
+        }
+        html[data-theme="light"] #pf-mobile-bottom-nav {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-top-color: #d4e0db !important;
+            box-shadow: 0 -4px 18px -10px rgba(15, 23, 42, 0.14);
+        }
+        html[data-theme="light"] #pf-mobile-bottom-nav button {
+            color: #64748b !important;
+        }
+        html[data-theme="light"] #pf-mobile-bottom-nav button.pf-mbn-active {
+            color: #059669 !important;
+        }
+        html[data-theme="light"] #pf-mobile-bottom-nav button.pf-mbn-active::before {
+            background: #059669 !important;
+        }
+        html[data-theme="light"] #pf-mbn-unread-badge,
+        html[data-theme="light"] #pf-mbn-notif-badge {
+            background-color: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        /* Drawer lateral de detalles del contacto en móvil/tablet (< 1280px) */
+        @media (max-width: 1279px) {
+            #inbox-detail-panel.pf-detail-drawer-open {
+                display: flex !important;
+                position: fixed !important;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 66 !important;
+                width: min(320px, 88vw) !important;
+                padding-top: calc(1rem + env(safe-area-inset-top)) !important;
+                padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+                box-shadow: -18px 0 42px -12px rgba(0, 0, 0, 0.72);
+                border-left: 1px solid #1e293b !important;
+                animation: pfDrawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            html[data-theme="light"] #inbox-detail-panel.pf-detail-drawer-open {
+                box-shadow: -18px 0 42px -12px rgba(15, 23, 42, 0.22) !important;
+                border-left-color: #d4e0db !important;
+            }
+        }
+
+        /* Tablet + móvil (< 1024px): espacio inferior para no tapar contenido con la barra móvil */
+        @media (max-width: 1023px) {
+            #chat-list-container {
+                padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)) !important;
+            }
+            #view-pulsedesk,
+            #view-json,
+            #view-ai-training,
+            #view-users,
+            #view-audit,
+            #view-reports {
+                padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)) !important;
+            }
+            #toast-container,
+            #pdToastContainer {
+                left: 0.75rem !important;
+                right: 0.75rem !important;
+                bottom: calc(4.5rem + env(safe-area-inset-bottom)) !important;
+                max-width: none !important;
+                width: auto !important;
+                align-items: stretch;
+            }
+            body.pf-mobile-chat-open #toast-container,
+            body.pf-mobile-chat-open #pdToastContainer {
+                bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+            }
+            #mobile-nav-overlay > div {
+                width: min(290px, 84vw) !important;
+                overflow-y: auto !important;
+                overscroll-behavior: contain;
+                padding-top: calc(1rem + env(safe-area-inset-top)) !important;
+                padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+            }
+            #view-json aside {
+                max-height: 36vh !important;
+            }
+            #view-ai-training .pf-admin-card.sticky,
+            #view-ai-training [class*="h-[690px]"] {
+                position: static !important;
+                height: 520px !important;
+            }
+        }
+
+        /* Teléfonos (< 768px) */
+        @media (max-width: 767px) {
+            /* Evitar auto-zoom molesto de iOS Safari al enfocar campos */
+            input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+            header.bg-white {
+                height: auto !important;
+                min-height: 3.5rem;
+                padding: calc(0.4rem + env(safe-area-inset-top)) 0.65rem 0.4rem !important;
+                gap: 0.45rem !important;
+            }
+            #tenant-selector {
+                max-width: 122px !important;
+                font-size: 12px !important;
+                padding: 0.35rem 0.45rem !important;
+            }
+            #inbox-chat-panel > div:first-child {
+                height: auto !important;
+                min-height: 3.5rem;
+                padding: 0.5rem 0.65rem !important;
+                gap: 0.4rem !important;
+            }
+            #inbox-chat-panel #chat-messages-container {
+                padding: 0.75rem !important;
+                overscroll-behavior-y: contain;
+            }
+            #inbox-chat-panel .pf-bubble-in,
+            #inbox-chat-panel .pf-bubble-agent,
+            #inbox-chat-panel .pf-bubble-ai {
+                max-width: 88% !important;
+            }
+            /* Composer cómodo con pulgar y respetando safe-area inferior */
+            #inbox-composer-wrap {
+                padding: 0.5rem 0.65rem calc(0.6rem + env(safe-area-inset-bottom)) !important;
+            }
+            #message-input {
+                min-height: 44px !important;
+                max-height: 112px !important;
+                padding: 0.55rem 0.75rem !important;
+                line-height: 1.35 !important;
+            }
+            #btn-voice-record {
+                height: 46px !important;
+                width: 44px !important;
+            }
+            #btn-send-message {
+                height: 46px !important;
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+            }
+            #voice-recording-bar {
+                flex-wrap: wrap !important;
+            }
+            /* Ocultar header superior global cuando hay un chat abierto en móvil para dar espacio completo tipo WhatsApp */
+            body.pf-mobile-chat-open > div.flex-1 > header {
+                display: none !important;
+            }
+            /* Modales full-friendly y scrollables */
+            [id^="modal-"]:not(.hidden) {
+                padding: calc(0.5rem + env(safe-area-inset-top)) 0.5rem calc(0.5rem + env(safe-area-inset-bottom)) !important;
+            }
+            [id^="modal-"] > div {
+                max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+                border-radius: 1rem !important;
+                overflow-y: auto !important;
+            }
+            #cardModal > div,
+            #threadModal > div,
+            #settingsModal > div,
+            #waConnectModal > div,
+            #confirmModal > div,
+            #pdBulkThreadsModal > div,
+            #tgConnectModal > div {
+                max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+            }
+            #pdAdminCardActionModal > div,
+            #pdMetaWebhookModal > div {
+                max-height: calc(100dvh - 1.5rem) !important;
+                overflow-y: auto !important;
+                padding: 1rem !important;
+            }
+            #pdAdminCardActionModal [style*="grid-template-columns:1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+            #auth-overlay {
+                padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) !important;
+                align-items: center !important;
+            }
+            #auth-overlay > div {
+                padding: 1.25rem !important;
+                border-radius: 1.25rem !important;
+            }
+            /* PulseDesk / Incidencias en móvil */
+            #pdInternalHeader {
+                padding: 0.55rem 0.75rem !important;
+            }
+            #pulsedeskMain {
+                padding: 0.85rem 0.75rem 1.5rem !important;
+            }
+            #pf-inc-json-menu {
+                right: auto !important;
+                left: 0 !important;
+                width: min(260px, calc(100vw - 1.5rem)) !important;
+            }
+            #jsonChatWindow .pd-wa-msg-row-agent,
+            #jsonChatWindow .pd-wa-msg-row-client {
+                max-width: 90% !important;
+            }
+            #pf-wa-notif-stack {
+                top: calc(0.65rem + env(safe-area-inset-top)) !important;
+                left: 0.5rem !important;
+                right: 0.5rem !important;
+                width: auto !important;
+            }
+            #pf-notif-center-popover {
+                top: calc(0.4rem + env(safe-area-inset-top)) !important;
+                bottom: calc(0.4rem + env(safe-area-inset-bottom)) !important;
+                left: 0.4rem !important;
+                right: 0.4rem !important;
+            }
+            /* Centro JSON en móvil */
+            #json-preview-wrapper {
+                font-size: 11px !important;
+                max-height: 46vh !important;
+            }
+            #json-filename-label {
+                max-width: 190px !important;
+            }
+            /* Tablas suaves en horizontal sin romper layout */
+            .overflow-x-auto > table {
+                min-width: 600px;
+            }
+            /* Sticky admin headers compactos en teléfono */
+            #view-ai-training > div.sticky,
+            #view-users > div.sticky,
+            #view-audit > div.sticky,
+            #view-reports > div.sticky {
+                padding: 0.65rem 0.85rem !important;
+            }
+            #view-ai-training > div.max-w-7xl,
+            #view-users > div.max-w-7xl,
+            #view-audit > div.max-w-7xl,
+            #view-reports > div.max-w-7xl {
+                padding: 0.85rem !important;
+            }
+            #view-ai-training > div.sticky h2,
+            #view-users > div.sticky h2,
+            #view-audit > div.sticky h2,
+            #view-reports > div.sticky h2 {
+                font-size: 0.95rem !important;
+            }
+        }
+        @media (max-width: 420px) {
+            #tenant-selector {
+                max-width: 96px !important;
+            }
+            #pf-theme-toggle-header,
+            #pf-notif-bell-btn {
+                width: 2.1rem !important;
+                height: 2.1rem !important;
+            }
+            #btn-send-label {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -1909,8 +2241,15 @@
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-emerald-400"></i> Conectar Gemini IA</button>
-            <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-emerald-400"></i> Entrenamiento IA</button>
+            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('tiktok');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-tiktok w-5 text-center text-slate-200"></i> Conectar TikTok</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
+            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
+            <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
@@ -1977,7 +2316,7 @@
         <!-- ================================================================= -->
         <main id="view-inbox" class="flex-1 flex overflow-hidden">
             <!-- Lista de Conversaciones -->
-            <section id="inbox-list-panel" class="w-full md:w-72 lg:w-72 xl:w-80 bg-obsidian-900 border-r border-slate-800 flex flex-col shrink-0">
+            <section id="inbox-list-panel" class="w-full md:w-72 lg:w-72 xl:w-80 bg-obsidian-900 border-r border-slate-800 flex md:flex flex-col shrink-0">
                 <div class="p-3 border-b border-slate-800 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-white tracking-tight truncate">Chats Omnicanal</span>
@@ -2067,7 +2406,8 @@
                             <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Crear Incidencia</span><span class="hidden lg:inline 2xl:hidden">Incidencia</span>
                         </button>
                         <button onclick="openActiveChatInJsonCenter()" class="px-2.5 h-8 inline-flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden xl:inline">JSON</span></button>
-                        <button onclick="downloadActiveChatJSON()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
+                        <button onclick="downloadActiveChatJSON()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
+                        <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="xl:hidden w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Detalles del contacto y notas" aria-label="Detalles del contacto"><i class="fa-solid fa-circle-info"></i></button>
                     </div>
                 </div>
 
@@ -2086,7 +2426,7 @@
                 </div>
 
                 <!-- Composer limpio (envía por WhatsApp API / WA-Bridge en segundo plano si el chat es WA) -->
-                <div class="bg-[#070908] border-t border-slate-800 p-3 shrink-0 space-y-2">
+                <div id="inbox-composer-wrap" class="bg-[#070908] border-t border-slate-800 p-3 shrink-0 space-y-2">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="inline-flex bg-[#0d1110] p-0.5 rounded-xl border border-slate-800">
                             <button type="button" id="mode-agent-btn" onclick="setComposerMode('agent')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"><i class="fa-solid fa-headset mr-1"></i>Agente</button>
@@ -2122,8 +2462,14 @@
                 </div>
             </section>
 
+            <!-- Backdrop móvil/tablet para detalles del contacto -->
+            <div id="inbox-detail-backdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[65] xl:hidden" onclick="pfCloseContactDetailDrawer()"></div>
             <!-- Panel Derecho: Solo datos del cliente y gestión CRM -->
-            <aside class="hidden xl:flex flex-col w-64 2xl:w-72 bg-[#070908] border-l border-slate-800 overflow-y-auto shrink-0 p-4 space-y-4">
+            <aside id="inbox-detail-panel" class="hidden xl:flex flex-col w-64 2xl:w-72 bg-[#070908] border-l border-slate-800 overflow-y-auto shrink-0 p-4 space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-2 xl:hidden">
+                    <span class="text-xs font-extrabold text-white">Detalles del Contacto</span>
+                    <button type="button" onclick="pfCloseContactDetailDrawer()" class="w-7 h-7 rounded-lg bg-[#0d1110] border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center" aria-label="Cerrar detalles"><i class="fa-solid fa-xmark text-xs"></i></button>
+                </div>
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
                     <div id="detail-avatar" class="w-11 h-11 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-center shrink-0">--</div>
                     <div class="min-w-0 flex-1">
@@ -3162,7 +3508,7 @@
 
                     <!-- Columna Derecha: Simulador Sandbox Multi-turno -->
                     <div class="lg:col-span-5">
-                        <div class="pf-admin-card flex flex-col h-[690px] sticky top-[4.5rem] overflow-hidden shadow-xl">
+                        <div class="pf-admin-card flex flex-col h-[520px] lg:h-[690px] lg:sticky lg:top-[4.5rem] overflow-hidden shadow-xl">
                             <div class="px-4 py-3.5 gemini-gradient text-white flex items-center justify-between gap-2 shrink-0">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <div class="w-8 h-8 rounded-xl bg-black/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-flask text-sm"></i></div>
@@ -5066,6 +5412,33 @@
         </div>
     </div>
 
+
+    <!-- Barra de navegación inferior para teléfonos y tablets (solo < 1024px; oculta en PC) -->
+    <nav id="pf-mobile-bottom-nav" class="lg:hidden" aria-label="Navegación móvil rápida">
+        <button type="button" id="mbn-inbox" onclick="switchView('inbox')" class="pf-mbn-active">
+            <i class="fa-solid fa-inbox text-base leading-none"></i>
+            <span>Chats</span>
+            <span id="pf-mbn-unread-badge" class="hidden absolute top-1.5 right-[22%] min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" id="mbn-pulsedesk" onclick="switchView('pulsedesk')">
+            <i class="fa-solid fa-ticket text-base leading-none"></i>
+            <span>Tickets</span>
+        </button>
+        <button type="button" id="mbn-json" onclick="switchView('json')">
+            <i class="fa-solid fa-file-code text-base leading-none"></i>
+            <span>JSON</span>
+        </button>
+        <button type="button" id="mbn-notif" onclick="toggleNotifCenterPopover(event)">
+            <i class="fa-solid fa-bell text-base leading-none"></i>
+            <span>Alertas</span>
+            <span id="pf-mbn-notif-badge" class="hidden absolute top-1.5 right-[22%] min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" id="mbn-menu" onclick="toggleMobileNav()">
+            <i class="fa-solid fa-bars text-base leading-none"></i>
+            <span>Menú</span>
+        </button>
+    </nav>
+
     <!-- ===================================================================== -->
     <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
     <!-- ===================================================================== -->
@@ -5968,6 +6341,12 @@
             if (view === 'users') renderUsersPanel();
             if (view === 'audit') renderAuditLog();
             if (view === 'reports') renderReports();
+            if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
+            ['inbox', 'pulsedesk', 'json'].forEach(k => {
+                const mb = document.getElementById(`mbn-${k}`);
+                if (mb) mb.classList.toggle('pf-mbn-active', k === view);
+            });
+            if (view !== 'inbox') document.body.classList.remove('pf-mobile-chat-open');
         }
 
         // =====================================================================
@@ -7936,7 +8315,7 @@
             const list = document.getElementById('pf-notif-center-list');
             const unread = pfNotifState.unreadCount;
             const label = unread > 99 ? '99+' : String(unread);
-            ['pf-notif-bell-badge', 'sidebar-notif-badge', 'mobile-notif-badge', 'pd-notif-badge'].forEach(id => {
+            ['pf-notif-bell-badge', 'sidebar-notif-badge', 'mobile-notif-badge', 'pd-notif-badge', 'pf-mbn-notif-badge'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.textContent = label;
@@ -10896,6 +11275,8 @@
             const t = getTenant(), q = (document.getElementById('chat-search')?.value || '').toLowerCase(), area = document.getElementById('area-filter')?.value || 'all';
             const unread = t.chats.reduce((a, c) => a + (c.unread || 0), 0);
             const ub = document.getElementById('sidebar-unread-badge');
+            const _mbnUb = document.getElementById('pf-mbn-unread-badge');
+            if (_mbnUb) { _mbnUb.textContent = unread > 99 ? '99+' : unread; _mbnUb.classList.toggle('hidden', unread === 0); }
             if (ub) { ub.textContent = unread; ub.classList.toggle('hidden', unread === 0); }
             pfUpdateTabUnreadTitle();
             const filtered = t.chats
@@ -10968,14 +11349,45 @@
                 document.getElementById('inbox-list-panel').classList.add('hidden');
                 document.getElementById('inbox-chat-panel').classList.remove('hidden');
                 document.getElementById('inbox-chat-panel').classList.add('flex');
+                document.body.classList.add('pf-mobile-chat-open');
             }
             renderChatList(); renderActiveChat();
         }
 
         function closeMobileChat() {
+            pfCloseContactDetailDrawer();
             document.getElementById('inbox-list-panel').classList.remove('hidden');
             document.getElementById('inbox-chat-panel').classList.add('hidden');
+            document.body.classList.remove('pf-mobile-chat-open');
         }
+
+        function pfToggleContactDetailDrawer() {
+            const p = document.getElementById('inbox-detail-panel');
+            const b = document.getElementById('inbox-detail-backdrop');
+            if (!p) return;
+            const open = p.classList.toggle('pf-detail-drawer-open');
+            if (b) b.classList.toggle('hidden', !open);
+        }
+
+        function pfCloseContactDetailDrawer() {
+            const p = document.getElementById('inbox-detail-panel');
+            const b = document.getElementById('inbox-detail-backdrop');
+            if (p) p.classList.remove('pf-detail-drawer-open');
+            if (b) b.classList.add('hidden');
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                const lp = document.getElementById('inbox-list-panel');
+                const cp = document.getElementById('inbox-chat-panel');
+                if (lp) lp.classList.remove('hidden');
+                if (cp) { cp.classList.remove('hidden'); cp.classList.add('flex'); }
+                document.body.classList.remove('pf-mobile-chat-open');
+            }
+            if (window.innerWidth >= 1280) {
+                pfCloseContactDetailDrawer();
+            }
+        });
 
         function pfRenderMsgStatus(m) {
             const detail = escapeHtml(m.statusDetail || '');
@@ -14232,6 +14644,8 @@
             root.setAttribute('data-theme', next);
             root.classList.remove('dark', 'light');
             root.classList.add(next);
+            const tcMeta = document.getElementById('pf-theme-color-meta');
+            if (tcMeta) tcMeta.setAttribute('content', next === 'light' ? '#ffffff' : '#070908');
             if (opts.persist !== false) {
                 try { localStorage.setItem(PF_THEME_KEY, next); } catch (_) {}
             }
