@@ -4914,12 +4914,22 @@
                     <button type="button" id="wb-tab-btn-meta" onclick="switchWbTab('meta')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition">
                         <i class="fa-brands fa-meta mr-1 text-sky-400"></i>Suscripción Meta (WABA)
                     </button>
+                    <button type="button" id="wb-tab-btn-token" onclick="switchWbTab('token')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-amber-300 border border-amber-500/35 shrink-0 transition">
+                        <i class="fa-solid fa-key mr-1 text-amber-400"></i>Token Meta
+                        <span id="wb-tab-token-badge" class="hidden ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-bold"></span>
+                    </button>
                 </div>
             </div>
 
             <div class="flex-1 overflow-y-auto p-5 space-y-4">
                 <!-- TAB 1: CONEXIÓN Y PRUEBAS -->
                 <div id="wb-panel-conn" class="space-y-4">
+                    <div id="wb-conn-token-alert" class="hidden p-3 rounded-xl bg-rose-950/50 border border-rose-500/45 text-[11px] text-rose-100 flex flex-wrap items-center justify-between gap-2">
+                        <span id="wb-conn-token-alert-text" class="min-w-0 flex-1"><i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i>El token de Meta venció o está por vencer.</span>
+                        <button type="button" onclick="switchWbTab('token')" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold shrink-0 transition">
+                            <i class="fa-solid fa-key mr-1"></i>Actualizar Token Meta
+                        </button>
+                    </div>
                     <!-- Asistente de URL Base Vercel -->
                     <div class="p-3 rounded-xl bg-[#0d1110] border border-emerald-500/25 space-y-2">
                         <label for="wb-base-url" class="block font-bold text-emerald-300 text-[11px]">URL Base de tu backend Vercel (atajo rápido)</label>
@@ -4997,8 +5007,8 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-slate-300 mb-1">BRIDGE_API_KEY / Bearer Token (opcional)</label>
-                            <input id="wb-api-key" type="password" placeholder="Vacío si no definiste BRIDGE_API_KEY en Vercel" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                            <label class="block font-semibold text-slate-300 mb-1">BRIDGE_API_KEY (opcional · <span class="text-amber-300">NO pongas el token EAA aquí</span>)</label>
+                            <input id="wb-api-key" type="password" placeholder="Vacío si no definiste BRIDGE_API_KEY — el token Meta va en la pestaña Token Meta" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
                         </div>
                         <div class="flex flex-col justify-end gap-1.5 pb-0.5">
                             <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold">
@@ -5165,6 +5175,128 @@
                             Escribe tu <strong>WABA ID</strong> y pulsa <strong>Verificar WABA</strong> para comprobar los números registrados y si la app está suscrita para recibir sus mensajes.
                         </div>
                     </div>
+                </div>
+
+                <!-- TAB 4: TOKEN META (ACTUALIZAR SIN REDEPLOY + AUTO-EXTENSIÓN + GUÍA PERMANENTE) -->
+                <div id="wb-panel-token" class="hidden space-y-4">
+                    <div class="p-3 rounded-xl bg-amber-950/35 border border-amber-500/40 text-[11px] text-amber-100 leading-relaxed flex gap-2.5">
+                        <i class="fa-solid fa-circle-info text-amber-400 mt-0.5 shrink-0"></i>
+                        <div class="space-y-1">
+                            <strong class="text-amber-200 block">Importante sobre la renovación automática en Meta:</strong>
+                            <span>Poder enviar la plantilla <code>hello_world</code> usa un token <em>ya válido</em>; <strong>Meta no permite regenerar un token temporal vencido por API</strong>. Para dejar de ir a Meta cada 2 horas tienes 2 soluciones reales:</span>
+                            <ul class="list-disc list-inside text-amber-100/90 space-y-0.5">
+                                <li><strong>Recomendada (definitiva):</strong> Crear un <strong>Token Permanente de Usuario del Sistema</strong> (nunca expira).</li>
+                                <li><strong>Auto-extensión (~60 días):</strong> Configurar <code>META_APP_ID</code> + <code>META_APP_SECRET</code> y pegar un token corto aún vigente: PulseFlow lo intercambia por uno de ~60 días (<code>fb_exchange_token</code>) y lo guarda en Redis sin redesplegar Vercel.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de estado actual del token -->
+                    <div id="wb-token-status-card" class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span id="wb-tok-st-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                                <span id="wb-tok-st-title" class="font-bold text-white text-xs">Sin verificar</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="pfLoadWaTokenStatus(true, true)" class="px-2.5 py-1 rounded-lg bg-[#070908] hover:bg-slate-800 text-sky-300 border border-sky-500/35 text-[10.5px] font-bold transition">
+                                    <i class="fa-solid fa-magnifying-glass mr-1"></i>Verificar en Meta
+                                </button>
+                                <button type="button" onclick="pfExchangeWaMetaToken()" class="px-2.5 py-1 rounded-lg bg-violet-950/70 hover:bg-violet-900 text-violet-200 border border-violet-500/40 text-[10.5px] font-bold transition">
+                                    <i class="fa-solid fa-arrows-rotate mr-1"></i>Extender a ~60d
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
+                            <div class="p-2 rounded-lg bg-black/50 border border-slate-800">
+                                <span class="text-slate-500 block">Origen activo</span>
+                                <strong id="wb-tok-st-source" class="text-slate-200 font-mono">—</strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/50 border border-slate-800">
+                                <span class="text-slate-500 block">Token enmascarado</span>
+                                <strong id="wb-tok-st-preview" class="text-emerald-300 font-mono truncate block">—</strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/50 border border-slate-800">
+                                <span class="text-slate-500 block">Expiración</span>
+                                <strong id="wb-tok-st-exp" class="text-amber-300 font-mono">—</strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/50 border border-slate-800">
+                                <span class="text-slate-500 block">App ID / Secret</span>
+                                <strong id="wb-tok-st-app" class="text-slate-200 font-mono">—</strong>
+                            </div>
+                        </div>
+                        <p id="wb-tok-st-meta-line" class="text-[10.5px] text-slate-400">Pulsa <strong>Verificar en Meta</strong> para inspeccionar tipo, permisos y fecha de vencimiento.</p>
+                        <div id="wb-tok-st-err" class="hidden p-2.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-200 text-[10.5px] leading-snug"></div>
+                    </div>
+
+                    <!-- Formulario para actualizar token en Redis (sin redeploy de Vercel) -->
+                    <form onsubmit="pfSaveWaMetaToken(event)" class="p-3.5 rounded-xl bg-[#0d1110] border border-emerald-500/30 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-emerald-300 text-[11px]"><i class="fa-solid fa-shield-halved mr-1"></i>Guardar o reemplazar Token Meta en Redis (sin redeploy)</span>
+                            <span class="text-[10px] text-slate-400">Solo SuperAdmin / Admin Empresa</span>
+                        </div>
+
+                        <div>
+                            <label for="wb-tok-new" class="block font-semibold text-slate-300 mb-1">Nuevo WHATSAPP_ACCESS_TOKEN (empieza por <code>EAA...</code>)</label>
+                            <div class="relative">
+                                <input id="wb-tok-new" type="password" autocomplete="off" spellcheck="false" oninput="pfPreviewPastedWaToken(this.value)" placeholder="Pega aquí tu token (limpia espacios, comillas y 'Bearer ' automáticamente)" class="w-full rounded-xl px-3 pr-10 py-2 text-xs font-mono">
+                                <button type="button" onclick="pfTogglePasswordVis('wb-tok-new', this)" aria-label="Mostrar u ocultar token" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-regular fa-eye text-xs"></i></button>
+                            </div>
+                            <p id="wb-tok-new-hint" class="text-[10px] text-slate-500 mt-1">Déjalo vacío si solo quieres guardar App ID / App Secret o Phone Number ID.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label for="wb-tok-phone-id" class="block font-semibold text-slate-300 mb-1">Phone Number ID (opcional)</label>
+                                <input id="wb-tok-phone-id" type="text" autocomplete="off" placeholder="Conserva el de Vercel" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label for="wb-tok-app-id" class="block font-semibold text-slate-300 mb-1">META_APP_ID (opcional)</label>
+                                <input id="wb-tok-app-id" type="text" autocomplete="off" placeholder="Para auto-extensión 60d" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label for="wb-tok-app-secret" class="block font-semibold text-slate-300 mb-1">META_APP_SECRET (opcional)</label>
+                                <input id="wb-tok-app-secret" type="password" autocomplete="off" placeholder="Se guarda solo en servidor" class="w-full rounded-xl px-3 py-2 text-xs font-mono">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[10.5px]">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-emerald-300 font-semibold">
+                                <input id="wb-tok-validate-first" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5">
+                                <span>Validar contra Meta antes de reemplazar el token actual</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-sky-300 font-semibold">
+                                <input id="wb-tok-auto-exchange" type="checkbox" checked class="accent-sky-500 w-3.5 h-3.5">
+                                <span>Extender automáticamente tokens cortos a ~60 días (si hay App ID/Secret)</span>
+                            </label>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                            <button type="button" onclick="pfClearSavedWaToken()" class="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-950/75 text-rose-300 border border-rose-500/30 text-[10.5px] font-semibold transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i>Volver a variable Vercel
+                            </button>
+                            <button type="submit" id="wb-tok-save-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i><span>Guardar y Validar Token</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Guía rápida Token Permanente (Usuario del Sistema) -->
+                    <details class="rounded-xl bg-[#070908] border border-slate-800 overflow-hidden">
+                        <summary class="px-3.5 py-2.5 cursor-pointer text-[11px] font-bold text-emerald-300 hover:text-white select-none flex items-center justify-between">
+                            <span><i class="fa-solid fa-infinity mr-1.5"></i>Cómo generar un Token Permanente en Meta (no expira nunca)</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-slate-500"></i>
+                        </summary>
+                        <div class="px-4 pb-3.5 pt-2 border-t border-slate-800 text-[10.5px] text-slate-300 space-y-1.5 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>Abre <strong>Meta Business Suite → Configuración del negocio</strong> (<em>business.facebook.com/settings</em>).</li>
+                                <li>Ve a <strong>Usuarios → Usuarios del sistema</strong> y pulsa <strong>Agregar</strong> (nombre ej. <code>PulseFlow Bot</code>, rol <strong>Administrador</strong>).</li>
+                                <li>Pulsa <strong>Agregar activos</strong>: asigna tu <strong>App</strong> (Control total) y tu <strong>Cuenta de WhatsApp Business (WABA)</strong> (Control total).</li>
+                                <li>Pulsa <strong>Generar nuevo token</strong> → elige tu App → caducidad <strong>Nunca</strong> → marca <code>whatsapp_business_messaging</code> y <code>whatsapp_business_management</code>.</li>
+                                <li>Copia el token <code>EAA...</code> y pégalo arriba en <strong>Guardar y Validar Token</strong> (listo para siempre, sin volver a Meta ni redesplegar Vercel).</li>
+                            </ol>
+                        </div>
+                    </details>
                 </div>
             </div>
 
@@ -10057,7 +10189,7 @@
 
         function pfExplainMetaError(code, fallbackMsg) {
             const map = {
-                190: 'Token expirado o inválido (WHATSAPP_ACCESS_TOKEN). Genera uno nuevo o un System User Token permanente en Meta.',
+                190: 'Token expirado o inválido. Abre Conectar WhatsApp → pestaña "Token Meta" para pegar uno nuevo, extenderlo a ~60 días o usar un Token Permanente de Usuario del Sistema.',
                 131005: 'Acceso denegado en Meta: el token no tiene permiso sobre ese Phone Number ID (revisa WHATSAPP_ACCESS_TOKEN y WHATSAPP_PHONE_NUMBER_ID en Vercel).',
                 131026: 'Meta no pudo entregar el mensaje a este número (puede no tener WhatsApp o tener bloqueados mensajes de empresa).',
                 131030: 'Número no autorizado en la lista de pruebas de Meta. Agrégalo en "Para" (Recipients) en Meta Developers.',
@@ -11337,7 +11469,7 @@
 
         function switchWbTab(tab) {
             waBridgeRuntime.activeTab = tab;
-            ['conn', 'log', 'meta'].forEach(k => {
+            ['conn', 'log', 'meta', 'token'].forEach(k => {
                 const panel = document.getElementById(`wb-panel-${k}`);
                 const btn = document.getElementById(`wb-tab-btn-${k}`);
                 if (panel) panel.classList.toggle('hidden', k !== tab);
@@ -11357,6 +11489,8 @@
                 }
                 if (tab === 'meta' && (document.getElementById('wb-waba-id')?.value || waBridgeConfig.wabaId)) {
                     checkWabaStatusFromUi(true);
+                } else if (tab === 'token') {
+                    pfLoadWaTokenStatus(false, false);
                 }
             }
         }
@@ -11530,6 +11664,257 @@
             }
 
             box.innerHTML = htmlOut || `<div class="p-4 text-slate-400 border border-slate-800 rounded-xl">Sin datos devueltos por Meta.</div>`;
+        }
+
+
+        function pfGetWaBridgeBaseUrlForToken() {
+            return (document.getElementById('wb-send-url')?.value || document.getElementById('wb-receive-url')?.value || waBridgeConfig.sendUrl || waBridgeConfig.receiveUrl || '/api/wa-bridge').trim();
+        }
+
+        async function pfWaAdminFetch(method = 'GET', payload = null, query = '') {
+            const urlBase = pfGetWaBridgeBaseUrlForToken();
+            if (!urlBase || pfIsRelativeOnFile(urlBase)) {
+                return { ok: false, status: 0, data: { error: 'Configura primero tu URL HTTPS de Vercel.' } };
+            }
+            const headers = { 'Accept': 'application/json', 'X-Requested-With': 'PulseFlow' };
+            const sessTok = typeof pfLoadSessionToken === 'function' ? pfLoadSessionToken() : '';
+            if (sessTok) headers['Authorization'] = `Bearer ${sessTok}`;
+            if (waBridgeConfig.apiKey && waBridgeConfig.apiKey.trim()) {
+                headers['X-API-Key'] = waBridgeConfig.apiKey.trim();
+            }
+            const opts = { method, credentials: 'same-origin', cache: 'no-store', headers };
+            if (payload !== null) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            const sep = urlBase.includes('?') ? '&' : '?';
+            const fullUrl = query ? `${urlBase}${sep}${query.replace(/^[?&]/, '')}` : urlBase;
+            try {
+                const r = await fetch(fullUrl, opts);
+                const raw = await r.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch (_) { data = { error: raw.slice(0, 220) || `HTTP ${r.status}` }; }
+                return { ok: r.ok && data.ok !== false, status: r.status, data };
+            } catch (err) {
+                return { ok: false, status: 0, data: { error: err?.message || 'Error de red' } };
+            }
+        }
+
+        function pfFormatRemainingTime(ts) {
+            if (!ts) return 'Sin datos';
+            if (ts.isPermanent) return 'Permanente (nunca)';
+            if (ts.isExpired) return 'EXPIRADO';
+            const mins = ts.remainingMinutes;
+            if (mins === null || mins === undefined) return 'Sin debug_token';
+            if (mins < 60) return `Expira en ${Math.max(0, mins)} min`;
+            if (mins < 48 * 60) return `Expira en ${(mins / 60).toFixed(1)} h`;
+            return `Expira en ${Math.round(mins / 1440)} día(s)`;
+        }
+
+        function pfRenderWaTokenStatusBadge(ts, metaCheck = null) {
+            const tabBadge = document.getElementById('wb-tab-token-badge');
+            const alertBox = document.getElementById('wb-conn-token-alert');
+            const alertTxt = document.getElementById('wb-conn-token-alert-text');
+            const isBad = Boolean((ts && ts.isExpired) || (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190));
+            const isWarn = Boolean(ts && !isBad && (ts.expiringSoon || !ts.hasToken));
+            const isPerm = Boolean(ts && ts.isPermanent && !isBad);
+
+            if (tabBadge) {
+                if (isBad) {
+                    tabBadge.textContent = '!';
+                    tabBadge.className = 'ml-1 px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-bold';
+                } else if (isWarn) {
+                    tabBadge.textContent = 'Pronto';
+                    tabBadge.className = 'ml-1 px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[9px] font-bold';
+                } else if (isPerm) {
+                    tabBadge.textContent = '∞';
+                    tabBadge.className = 'ml-1 px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[9px] font-bold';
+                } else {
+                    tabBadge.className = 'hidden';
+                }
+            }
+            if (alertBox && alertTxt) {
+                if (isBad) {
+                    alertBox.classList.remove('hidden');
+                    alertBox.className = 'p-3 rounded-xl bg-rose-950/50 border border-rose-500/45 text-[11px] text-rose-100 flex flex-wrap items-center justify-between gap-2';
+                    alertTxt.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i><strong>Token Meta vencido o rechazado (error 190).</strong> Pega un token nuevo o usa un Token Permanente de Usuario del Sistema.';
+                } else if (ts && ts.expiringSoon) {
+                    alertBox.classList.remove('hidden');
+                    alertBox.className = 'p-3 rounded-xl bg-amber-950/45 border border-amber-500/45 text-[11px] text-amber-100 flex flex-wrap items-center justify-between gap-2';
+                    alertTxt.innerHTML = `<i class="fa-solid fa-clock text-amber-400 mr-1.5"></i><strong>Tu Token Meta ${escapeHtml(pfFormatRemainingTime(ts))}.</strong> Abre <em>Token Meta</em> para extenderlo o reemplazarlo por uno permanente.`;
+                } else {
+                    alertBox.classList.add('hidden');
+                }
+            }
+        }
+
+        function pfRenderWaTokenStatusCard(ts, metaCheck = null) {
+            if (!ts) return;
+            const dot = document.getElementById('wb-tok-st-dot');
+            const title = document.getElementById('wb-tok-st-title');
+            const src = document.getElementById('wb-tok-st-source');
+            const prev = document.getElementById('wb-tok-st-preview');
+            const exp = document.getElementById('wb-tok-st-exp');
+            const app = document.getElementById('wb-tok-st-app');
+            const metaLine = document.getElementById('wb-tok-st-meta-line');
+            const errBox = document.getElementById('wb-tok-st-err');
+            const autoChk = document.getElementById('wb-tok-auto-exchange');
+
+            const isBad = Boolean(ts.isExpired || (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190));
+            const isOk = Boolean(ts.hasToken && !isBad && (!metaCheck || metaCheck.ok));
+
+            if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isBad ? 'bg-rose-500' : (ts.expiringSoon ? 'bg-amber-400' : (isOk ? 'bg-emerald-400 pf-pulse-dot' : 'bg-slate-500'))}`;
+            if (title) {
+                title.textContent = !ts.hasToken
+                    ? 'Sin WHATSAPP_ACCESS_TOKEN configurado'
+                    : isBad
+                        ? 'Token vencido o inválido en Meta'
+                        : ts.isPermanent
+                            ? 'Token Permanente Activo (sin vencimiento)'
+                            : ts.expiringSoon
+                                ? `Token próximo a vencer (${pfFormatRemainingTime(ts)})`
+                                : 'Token Meta activo';
+            }
+            if (src) src.textContent = ts.tokenSource === 'redis' ? `Redis (${ts.persistence})` : (ts.tokenSource === 'env' ? 'Variable Vercel' : 'Ninguno');
+            if (prev) prev.textContent = ts.tokenPreview || '—';
+            if (exp) {
+                exp.textContent = pfFormatRemainingTime(ts);
+                exp.className = `font-mono ${isBad ? 'text-rose-400' : (ts.isPermanent ? 'text-emerald-300' : 'text-amber-300')}`;
+            }
+            if (app) app.textContent = ts.canAutoExchange ? `${ts.appIdPreview || 'ID OK'} · Secret OK` : (ts.hasAppId ? 'Falta Secret' : 'No config.');
+            if (autoChk) autoChk.checked = ts.autoExchange !== false;
+            if (metaLine) {
+                const bits = [];
+                if (ts.tokenType && ts.tokenType !== 'unknown') bits.push(`Tipo: ${ts.tokenType}`);
+                if (ts.phoneNumberIdSuffix) bits.push(`Phone ID: …${ts.phoneNumberIdSuffix} (${ts.phoneSource})`);
+                if (metaCheck && metaCheck.ok && metaCheck.displayPhoneNumber) bits.push(`Emisor: ${metaCheck.displayPhoneNumber}`);
+                if (ts.lastRotatedAt) bits.push(`Rotado: ${ts.lastRotatedAt.slice(0, 16).replace('T', ' ')} UTC`);
+                if (ts.scopes && ts.scopes.length) bits.push(`Permisos: ${ts.scopes.slice(0, 3).join(', ')}`);
+                metaLine.textContent = bits.length ? bits.join(' · ') : 'Pulsa "Verificar en Meta" para inspeccionar tipo, permisos y vencimiento.';
+            }
+            if (errBox) {
+                const errText = (metaCheck && !metaCheck.ok ? (metaCheck.hint || metaCheck.error) : '') || ts.lastError || '';
+                if (errText) {
+                    errBox.classList.remove('hidden');
+                    errBox.textContent = errText;
+                } else {
+                    errBox.classList.add('hidden');
+                }
+            }
+            pfRenderWaTokenStatusBadge(ts, metaCheck);
+        }
+
+        function pfPreviewPastedWaToken(val) {
+            const hint = document.getElementById('wb-tok-new-hint');
+            if (!hint) return;
+            const clean = String(val || '').trim().replace(/^["']|["']$/g, '').replace(/^bearer\s+/i, '').replace(/\s+/g, '');
+            if (!clean) {
+                hint.textContent = 'Déjalo vacío si solo quieres guardar App ID / App Secret o Phone Number ID.';
+                hint.className = 'text-[10px] text-slate-500 mt-1';
+            } else if (/^\d+$/.test(clean)) {
+                hint.textContent = '⚠ Eso son solo números (parece Phone Number ID o WABA ID, no un token EAA...).';
+                hint.className = 'text-[10px] text-rose-400 font-semibold mt-1';
+            } else if (!clean.startsWith('EAA')) {
+                hint.textContent = `⚠ Normalmente un token de Meta empieza por "EAA" (detectados ${clean.length} caracteres).`;
+                hint.className = 'text-[10px] text-amber-300 font-semibold mt-1';
+            } else {
+                hint.textContent = `✓ Formato válido (${clean.length} caracteres · se limpiará automáticamente al guardar).`;
+                hint.className = 'text-[10px] text-emerald-400 font-semibold mt-1';
+            }
+        }
+
+        async function pfLoadWaTokenStatus(doDebug = false, showFeedback = false) {
+            const title = document.getElementById('wb-tok-st-title');
+            if (title && showFeedback) title.textContent = 'Consultando estado en Meta...';
+            const res = await pfWaAdminFetch('GET', null, `action=token_status${doDebug ? '&debug=1' : ''}&_t=${Date.now()}`);
+            if (!res.ok) {
+                const errTxt = res.data?.error || `HTTP ${res.status}`;
+                const errBox = document.getElementById('wb-tok-st-err');
+                if (errBox) { errBox.classList.remove('hidden'); errBox.textContent = errTxt; }
+                if (showFeedback) showToast(errTxt, 'warning');
+                return;
+            }
+            pfRenderWaTokenStatusCard(res.data.tokenStatus, res.data.metaCheck || null);
+            pfSetWbLog({ action: 'TOKEN_STATUS', response: res.data });
+            if (showFeedback) {
+                const mc = res.data.metaCheck;
+                if (mc && !mc.ok) showToast(mc.hint || mc.error || 'Error validando token en Meta', 'error');
+                else showToast('Estado del token Meta actualizado', 'success');
+            }
+        }
+
+        async function pfSaveWaMetaToken(ev) {
+            if (ev) ev.preventDefault();
+            const btn = document.getElementById('wb-tok-save-btn');
+            const accessToken = (document.getElementById('wb-tok-new')?.value || '').trim();
+            const phoneNumberId = (document.getElementById('wb-tok-phone-id')?.value || '').trim();
+            const appId = (document.getElementById('wb-tok-app-id')?.value || '').trim();
+            const appSecret = (document.getElementById('wb-tok-app-secret')?.value || '').trim();
+            const validateFirst = Boolean(document.getElementById('wb-tok-validate-first')?.checked);
+            const autoExchange = Boolean(document.getElementById('wb-tok-auto-exchange')?.checked);
+
+            if (btn) btn.disabled = true;
+            pfSetWbLog('Validando y guardando Token Meta en Redis...');
+            try {
+                const res = await pfWaAdminFetch('POST', {
+                    action: 'save_token',
+                    accessToken,
+                    phoneNumberId,
+                    appId,
+                    appSecret,
+                    validateFirst,
+                    autoExchange
+                }, 'action=save_token');
+                pfSetWbLog({ action: 'SAVE_TOKEN', httpStatus: res.status, response: res.data });
+                if (!res.ok) {
+                    const msg = res.data?.hint || res.data?.error || `HTTP ${res.status}`;
+                    const errBox = document.getElementById('wb-tok-st-err');
+                    if (errBox) { errBox.classList.remove('hidden'); errBox.textContent = msg; }
+                    showToast(msg, 'error');
+                    return;
+                }
+                if (accessToken) document.getElementById('wb-tok-new').value = '';
+                if (appSecret) document.getElementById('wb-tok-app-secret').value = '';
+                pfPreviewPastedWaToken('');
+                pfRenderWaTokenStatusCard(res.data.tokenStatus, res.data.metaCheck || null);
+                showToast(res.data.message || 'Token Meta guardado y validado.', 'success');
+                if (res.data.exchangeWarning) {
+                    showToast(res.data.exchangeWarning, 'warning');
+                }
+                logAudit('Seguridad/Auth', 'Info', 'Token Meta WhatsApp actualizado en Redis (sin redeploy).');
+                testWaBridgeHealth();
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function pfExchangeWaMetaToken() {
+            const appId = (document.getElementById('wb-tok-app-id')?.value || '').trim();
+            const appSecret = (document.getElementById('wb-tok-app-secret')?.value || '').trim();
+            pfSetWbLog('Intentando extender el token activo vía Meta fb_exchange_token (~60 días)...');
+            const res = await pfWaAdminFetch('POST', { action: 'exchange_token', appId, appSecret }, 'action=exchange_token');
+            pfSetWbLog({ action: 'EXCHANGE_TOKEN', httpStatus: res.status, response: res.data });
+            if (res.data?.tokenStatus) pfRenderWaTokenStatusCard(res.data.tokenStatus, null);
+            if (!res.ok) {
+                showToast(res.data?.error || `HTTP ${res.status}`, 'error');
+                return;
+            }
+            if (appSecret) document.getElementById('wb-tok-app-secret').value = '';
+            showToast(res.data.message || 'Token procesado.', res.data.exchanged ? 'success' : 'info');
+            testWaBridgeHealth();
+        }
+
+        async function pfClearSavedWaToken() {
+            if (!confirm('¿Borrar el token guardado en Redis para volver a usar WHATSAPP_ACCESS_TOKEN de Vercel?')) return;
+            const res = await pfWaAdminFetch('POST', { action: 'clear_saved_token', clearPhoneId: false }, 'action=clear_saved_token');
+            pfSetWbLog({ action: 'CLEAR_SAVED_TOKEN', response: res.data });
+            if (!res.ok) {
+                showToast(res.data?.error || 'No se pudo limpiar el override en Redis', 'error');
+                return;
+            }
+            pfRenderWaTokenStatusCard(res.data.tokenStatus, null);
+            showToast(res.data.message || 'Override eliminado; usando variable de Vercel.', 'info');
+            testWaBridgeHealth();
         }
 
         async function checkWabaStatusFromUi(silent = false) {
@@ -11856,6 +12241,10 @@
                 const r = await fetch(healthUrl, { cache: 'no-store' });
                 const data = await r.json().catch(() => ({}));
                 if (data && data.persistence) waBridgeRuntime.persistence = data.persistence;
+                if (data && data.tokenMeta) {
+                    waBridgeRuntime.tokenMeta = data.tokenMeta;
+                    if (typeof pfRenderWaTokenStatusBadge === 'function') pfRenderWaTokenStatusBadge(data.tokenMeta, data.metaCheck);
+                }
                 const metaOk = !data.metaCheck || Boolean(data.metaCheck.ok);
                 waBridgeRuntime.connected = r.ok && Boolean(data.ok);
                 waBridgeRuntime.hasError = !waBridgeRuntime.connected || !metaOk;
