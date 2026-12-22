@@ -1,8 +1,8 @@
 // api/auth.js
 // Autenticación empresarial y lista blanca (RBAC) para PulseFlow Enterprise (Vercel ESM).
 // Sin dependencias externas: usa Node.js crypto (scrypt async + HMAC-SHA256 + timingSafeEqual) y Upstash Redis REST.
-// v2: Soporte multi-dispositivo reforzado (SameSite=Lax + fallback Bearer token + CORS/Origin normalizado
-//     + diagnóstico Redis real + límites NAT de oficina + scrypt asíncrono).
+// v3: Seguridad estricta de acceso manual (cookie HttpOnly SOLO de sesión sin Max-Age persistente
+//     + soporte multi-dispositivo Bearer/SameSite=Lax + diagnóstico Redis real + scrypt asíncrono).
 //
 // Variables de entorno requeridas en Vercel:
 //   - AUTH_SESSION_SECRET   (cadena aleatoria de 32+ caracteres)
@@ -336,12 +336,13 @@ function extractToken(req) {
 }
 
 function setSessionCookie(req, res, token) {
+  // Sin Max-Age/Expires: cookie estrictamente de sesión (se elimina al cerrar el navegador).
+  // El vencimiento máximo real (SESSION_TTL_SEC) se valida siempre en servidor (Redis + exp JWT).
   const parts = [
     `${COOKIE_NAME}=${encodeURIComponent(token)}`,
     "Path=/",
     "HttpOnly",
-    "SameSite=Lax",
-    `Max-Age=${SESSION_TTL_SEC}`
+    "SameSite=Lax"
   ];
   if (isHttpsRequest(req)) parts.push("Secure");
   res.setHeader("Set-Cookie", parts.join("; "));
@@ -791,7 +792,7 @@ export default async function handler(req, res) {
       const effectivePersistence = hasRedis() && redisPingOk ? "redis" : "memory";
       return res.status(cfg.ok ? 200 : 503).json({
         ok: cfg.ok,
-        authVersion: "v2",
+        authVersion: "v3",
         configured: cfg.ok,
         missing: cfg.missing,
         persistence: effectivePersistence,
@@ -802,7 +803,8 @@ export default async function handler(req, res) {
         bootstrapAdminIssue: bootDiag.issue,
         hasAllowlistUsers: userCount > 0,
         userCount,
-        sessionTtlSec: SESSION_TTL_SEC
+        sessionTtlSec: SESSION_TTL_SEC,
+        sessionCookieMode: "session_only"
       });
     }
 
