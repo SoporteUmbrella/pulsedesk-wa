@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" id="pf-theme-color-meta" content="#070908">
+    <meta name="color-scheme" content="dark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,18 +13,14 @@
     <link id="pf-dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M21 48V17h14c7.5 0 12.5 4.8 12.5 11.5S42.5 40 35 40H26' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 30h8l3.5-8 4.5 15 3.5-7H40' fill='none' stroke='%23a7f3d0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script>
         (function(){
-            try {
-                var saved = localStorage.getItem('pf_theme_v1');
-                var mode = (saved === 'light' || saved === 'dark') ? saved : 'dark';
-                var root = document.documentElement;
-                root.setAttribute('data-theme', mode);
-                root.classList.remove('dark', 'light');
-                root.classList.add(mode);
-                var tc = document.getElementById('pf-theme-color-meta');
-                if (tc) tc.setAttribute('content', mode === 'light' ? '#ffffff' : '#070908');
-            } catch (_) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
+            // Siempre inicia en tema oscuro (negro). Solo cambia cuando el usuario pulsa el botón.
+            try { localStorage.removeItem('pf_theme_v1'); } catch (_) {}
+            var root = document.documentElement;
+            root.setAttribute('data-theme', 'dark');
+            root.classList.remove('light');
+            root.classList.add('dark');
+            var tc = document.getElementById('pf-theme-color-meta');
+            if (tc) tc.setAttribute('content', '#070908');
         })();
     </script>
     <!-- Tailwind CSS -->
@@ -2471,76 +2468,37 @@
 
 
         /* =====================================================================
-           v37 · LOGIN CON OLAS CORPORATIVAS DUALES + PULIDO VISUAL SIN FALLAS
+           v38 · LOGIN OBSIDIAN/ALABASTER SILK WAVES + TEMA NEGRO POR DEFECTO
+           (Canvas 2D armónico + Auroras + Vidrio esmerilado ejecutivo)
            ===================================================================== */
 
-        /* --- Paleta de olas corporativas y fondo por tema --- */
         html[data-theme="dark"] {
-            --pf-auth-bg-1: #020605;
-            --pf-auth-bg-2: #06120e;
-            --pf-auth-bg-3: #040a09;
-            --pf-auth-grid-dot: rgba(52, 211, 153, 0.14);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.22);
-            --pf-auth-aurora-b: rgba(13, 148, 136, 0.18);
-            --pf-w-top-1a: rgba(6, 78, 59, 0.44);
-            --pf-w-top-1b: rgba(15, 118, 110, 0.28);
-            --pf-w-top-2a: rgba(4, 120, 87, 0.28);
-            --pf-w-top-2b: rgba(16, 185, 129, 0.20);
-            --pf-w-1a: rgba(6, 78, 59, 0.36);
-            --pf-w-1b: rgba(15, 118, 110, 0.28);
-            --pf-w-2a: rgba(4, 120, 87, 0.38);
-            --pf-w-2b: rgba(5, 150, 105, 0.30);
-            --pf-w-3a: rgba(13, 148, 136, 0.30);
-            --pf-w-3b: rgba(6, 95, 70, 0.46);
-            --pf-w-4a: rgba(2, 44, 34, 0.72);
-            --pf-w-4b: rgba(3, 15, 12, 0.88);
-            --pf-w-crest-a: #047857;
-            --pf-w-crest-b: #34d399;
-            --pf-w-crest-c: #14b8a6;
+            --pf-auth-base-1: #020504;
+            --pf-auth-base-2: #04110d;
+            --pf-auth-base-3: #020706;
+            --pf-auth-grid-dot: rgba(52, 211, 153, 0.16);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.28);
+            --pf-auth-aurora-b: rgba(13, 148, 136, 0.24);
+            --pf-auth-aurora-c: rgba(5, 150, 105, 0.16);
+            --pf-auth-vignette: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(2, 6, 5, 0.14) 0%, rgba(1, 3, 2, 0.56) 100%);
         }
         html[data-theme="light"] {
-            --pf-auth-bg-1: #f7fbf9;
-            --pf-auth-bg-2: #e7f3ee;
-            --pf-auth-bg-3: #f2f8f5;
-            --pf-auth-grid-dot: rgba(5, 150, 105, 0.16);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.18);
-            --pf-auth-aurora-b: rgba(20, 184, 166, 0.15);
-            --pf-w-top-1a: rgba(167, 243, 208, 0.56);
-            --pf-w-top-1b: rgba(153, 246, 228, 0.42);
-            --pf-w-top-2a: rgba(52, 211, 153, 0.26);
-            --pf-w-top-2b: rgba(20, 184, 166, 0.22);
-            --pf-w-1a: rgba(209, 250, 229, 0.74);
-            --pf-w-1b: rgba(204, 251, 241, 0.64);
-            --pf-w-2a: rgba(110, 231, 183, 0.48);
-            --pf-w-2b: rgba(94, 234, 212, 0.36);
-            --pf-w-3a: rgba(16, 185, 129, 0.32);
-            --pf-w-3b: rgba(13, 148, 136, 0.28);
-            --pf-w-4a: rgba(5, 150, 105, 0.22);
-            --pf-w-4b: rgba(15, 118, 110, 0.32);
-            --pf-w-crest-a: #10b981;
-            --pf-w-crest-b: #059669;
-            --pf-w-crest-c: #0d9488;
+            --pf-auth-base-1: #f8fbfa;
+            --pf-auth-base-2: #e7f2ed;
+            --pf-auth-base-3: #f2f7f5;
+            --pf-auth-grid-dot: rgba(5, 150, 105, 0.18);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.22);
+            --pf-auth-aurora-b: rgba(14, 165, 233, 0.13);
+            --pf-auth-aurora-c: rgba(20, 184, 166, 0.18);
+            --pf-auth-vignette: radial-gradient(ellipse 72% 66% at 50% 50%, rgba(255, 255, 255, 0.34) 0%, rgba(214, 232, 224, 0.32) 100%);
         }
-        /* Clases stop-color compatibilidad total Chrome / Safari / Firefox */
-        .pf-stop-t1a { stop-color: var(--pf-w-top-1a); }
-        .pf-stop-t1b { stop-color: var(--pf-w-top-1b); }
-        .pf-stop-t2a { stop-color: var(--pf-w-top-2a); }
-        .pf-stop-t2b { stop-color: var(--pf-w-top-2b); }
-        .pf-stop-1a  { stop-color: var(--pf-w-1a); }
-        .pf-stop-1b  { stop-color: var(--pf-w-1b); }
-        .pf-stop-2a  { stop-color: var(--pf-w-2a); }
-        .pf-stop-2b  { stop-color: var(--pf-w-2b); }
-        .pf-stop-3a  { stop-color: var(--pf-w-3a); }
-        .pf-stop-3b  { stop-color: var(--pf-w-3b); }
-        .pf-stop-4a  { stop-color: var(--pf-w-4a); }
-        .pf-stop-4b  { stop-color: var(--pf-w-4b); }
-        .pf-stop-ca  { stop-color: var(--pf-w-crest-a); }
-        .pf-stop-cb  { stop-color: var(--pf-w-crest-b); }
-        .pf-stop-cc  { stop-color: var(--pf-w-crest-c); }
 
-        /* --- Escenario y olas fluidas del Login (100% seamless en cualquier ancho) --- */
+        /* --- Lienzo de inicio de sesión --- */
         #auth-overlay {
-            background: linear-gradient(155deg, var(--pf-auth-bg-1) 0%, var(--pf-auth-bg-2) 52%, var(--pf-auth-bg-3) 100%) !important;
+            background:
+                radial-gradient(ellipse 80% 58% at 14% 90%, var(--pf-auth-aurora-a), transparent 62%),
+                radial-gradient(ellipse 74% 56% at 86% 12%, var(--pf-auth-aurora-b), transparent 58%),
+                linear-gradient(155deg, var(--pf-auth-base-1) 0%, var(--pf-auth-base-2) 50%, var(--pf-auth-base-3) 100%) !important;
             isolation: isolate;
         }
         .pf-auth-wave-bg {
@@ -2551,82 +2509,83 @@
             pointer-events: none;
             background: transparent;
         }
+        #pf-auth-wave-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
         .pf-auth-grid {
             position: absolute;
             inset: 0;
             background-image: radial-gradient(var(--pf-auth-grid-dot) 1px, transparent 1px);
-            background-size: 26px 26px;
-            -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 35%, transparent 100%);
-            mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 35%, transparent 100%);
-            opacity: 0.78;
+            background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 50%, #000 28%, transparent 100%);
+            mask-image: radial-gradient(ellipse 82% 74% at 50% 50%, #000 28%, transparent 100%);
+            opacity: 0.72;
         }
         .pf-auth-aurora {
             position: absolute;
             border-radius: 9999px;
-            filter: blur(78px);
+            filter: blur(88px);
             will-change: transform, opacity;
         }
         .pf-auth-aurora-a {
-            width: min(56vw, 680px);
-            height: min(56vw, 680px);
-            top: -16%;
-            left: -10%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, transparent 70%);
-            animation: pfAuroraFloat 18s ease-in-out infinite alternate;
+            width: min(58vw, 720px);
+            height: min(58vw, 720px);
+            bottom: -24%;
+            left: -14%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, transparent 68%);
+            animation: pfAuroraDriftA 20s ease-in-out infinite alternate;
         }
         .pf-auth-aurora-b {
-            width: min(52vw, 640px);
-            height: min(52vw, 640px);
-            bottom: -14%;
-            right: -8%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, transparent 70%);
-            animation: pfAuroraFloat 22s ease-in-out infinite alternate-reverse;
+            width: min(54vw, 660px);
+            height: min(54vw, 660px);
+            top: -22%;
+            right: -12%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, transparent 68%);
+            animation: pfAuroraDriftB 24s ease-in-out infinite alternate;
         }
-        .pf-wave-strip {
+        .pf-auth-aurora-c {
+            width: min(42vw, 520px);
+            height: min(42vw, 520px);
+            top: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, var(--pf-auth-aurora-c) 0%, transparent 72%);
+            opacity: 0.7;
+            animation: pfAuroraPulse 14s ease-in-out infinite alternate;
+        }
+        .pf-auth-vignette {
             position: absolute;
-            left: 0;
-            width: 200%;
+            inset: 0;
+            background: var(--pf-auth-vignette);
             pointer-events: none;
-            will-change: transform;
         }
-        .pf-wave-top {
-            top: 0;
-            height: clamp(120px, 23vh, 230px);
-            opacity: 0.94;
+        @keyframes pfAuroraDriftA {
+            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+            100% { transform: translate3d(52px, -34px, 0) scale(1.12); opacity: 1; }
         }
-        .pf-wave-bottom {
-            bottom: 0;
-            height: clamp(210px, 43vh, 420px);
+        @keyframes pfAuroraDriftB {
+            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+            100% { transform: translate3d(-44px, 38px, 0) scale(1.1); opacity: 1; }
         }
-        .pf-anim-l-38 { animation: pfWaveSlideL 38s linear infinite; }
-        .pf-anim-r-28 { animation: pfWaveSlideR 28s linear infinite; }
-        .pf-anim-l-36 { animation: pfWaveSlideL 36s linear infinite; }
-        .pf-anim-r-26 { animation: pfWaveSlideR 26s linear infinite; }
-        .pf-anim-l-19 { animation: pfWaveSlideL 19s linear infinite; }
-        .pf-anim-r-30 { animation: pfWaveSlideR 30s linear infinite; }
-
-        @keyframes pfWaveSlideL {
-            0%   { transform: translate3d(0%, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-        @keyframes pfWaveSlideR {
-            0%   { transform: translate3d(-50%, 0, 0); }
-            100% { transform: translate3d(0%, 0, 0); }
-        }
-        @keyframes pfAuroraFloat {
-            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
-            100% { transform: translate3d(38px, 24px, 0) scale(1.08); opacity: 1; }
+        @keyframes pfAuroraPulse {
+            0%   { transform: translateX(-50%) scale(0.94); opacity: 0.5; }
+            100% { transform: translateX(-50%) scale(1.08); opacity: 0.85; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .pf-wave-strip, .pf-auth-aurora { animation: none !important; }
+            .pf-auth-aurora { animation: none !important; }
         }
 
         /* --- Tarjeta de Login Glassmorphism Ejecutiva --- */
         #auth-overlay .pf-auth-card {
             position: relative;
-            backdrop-filter: blur(24px) saturate(145%);
-            -webkit-backdrop-filter: blur(24px) saturate(145%);
-            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            backdrop-filter: blur(26px) saturate(155%);
+            -webkit-backdrop-filter: blur(26px) saturate(155%);
+            transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
         }
         #auth-overlay .pf-auth-card::before {
             content: '';
@@ -2635,54 +2594,70 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #059669 0%, #34d399 45%, #14b8a6 78%, #047857 100%);
-            opacity: 0.94;
+            background: linear-gradient(90deg, #047857 0%, #10b981 26%, #5eead4 52%, #059669 78%, #047857 100%);
+            background-size: 220% 100%;
+            animation: pfAuthRimShimmer 9s linear infinite;
             pointer-events: none;
         }
+        @keyframes pfAuthRimShimmer {
+            0%   { background-position: 0% 0%; }
+            100% { background-position: 220% 0%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #auth-overlay .pf-auth-card::before { animation: none !important; }
+        }
         html[data-theme="dark"] #auth-overlay .pf-auth-card {
-            background: rgba(8, 14, 12, 0.82) !important;
-            border: 1px solid rgba(52, 211, 153, 0.22) !important;
+            background: linear-gradient(165deg, rgba(10, 18, 15, 0.84) 0%, rgba(5, 10, 8, 0.88) 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.24) !important;
             box-shadow:
-                0 32px 72px -20px rgba(0, 0, 0, 0.88),
+                0 34px 80px -20px rgba(0, 0, 0, 0.92),
+                0 0 60px -24px rgba(16, 185, 129, 0.28),
                 0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-                0 1px 0 rgba(167, 243, 208, 0.14) inset !important;
+                0 1px 0 rgba(167, 243, 208, 0.16) inset !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card {
-            background: rgba(255, 255, 255, 0.86) !important;
-            border: 1px solid rgba(5, 150, 105, 0.18) !important;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 251, 249, 0.86) 100%) !important;
+            border: 1px solid rgba(5, 150, 105, 0.22) !important;
             box-shadow:
-                0 28px 66px -24px rgba(15, 23, 42, 0.22),
-                0 8px 24px -14px rgba(5, 150, 105, 0.18),
-                0 1px 0 rgba(255, 255, 255, 0.95) inset !important;
+                0 30px 72px -24px rgba(15, 23, 42, 0.24),
+                0 12px 32px -18px rgba(5, 150, 105, 0.22),
+                0 0 0 1px rgba(255, 255, 255, 0.9) inset !important;
+        }
+        html[data-theme="dark"] .pf-auth-logo-mark {
+            box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.65), 0 0 0 4px rgba(16, 185, 129, 0.12);
+        }
+        html[data-theme="light"] .pf-auth-logo-mark {
+            box-shadow: 0 8px 22px -8px rgba(5, 150, 105, 0.45), 0 0 0 4px rgba(16, 185, 129, 0.14);
         }
         html[data-theme="dark"] #auth-overlay .pf-auth-card input {
-            background-color: rgba(4, 9, 8, 0.78) !important;
-            border-color: rgba(148, 163, 184, 0.20) !important;
+            background-color: rgba(3, 8, 7, 0.82) !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card input {
-            background-color: rgba(255, 255, 255, 0.94) !important;
-            border-color: #c5d6ce !important;
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border-color: #c2d4cc !important;
         }
         #auth-overlay #auth-login-submit {
             background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
             color: #ffffff !important;
-            box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
         #auth-overlay #auth-login-submit:hover:not(:disabled) {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-            transform: translateY(-0.5px);
+            transform: translateY(-1px);
+            box-shadow: 0 16px 30px -10px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
         #auth-overlay #auth-login-submit:active:not(:disabled) {
             transform: translateY(0);
         }
         html[data-theme="dark"] #auth-overlay #auth-diag-panel,
         html[data-theme="dark"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
-            background-color: rgba(6, 12, 10, 0.72) !important;
+            background-color: rgba(5, 11, 9, 0.76) !important;
             border-color: rgba(148, 163, 184, 0.16) !important;
         }
         html[data-theme="light"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
-            background-color: rgba(244, 249, 246, 0.85) !important;
-            border-color: #d4e0db !important;
+            background-color: rgba(242, 248, 245, 0.90) !important;
+            border-color: #d0ddd7 !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card button[onclick="backToLogin()"] {
             background-color: #e8f0ec !important;
@@ -2693,24 +2668,39 @@
             background-color: #dce7e2 !important;
         }
         .pf-auth-trust-foot {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             letter-spacing: 0.015em;
         }
         html[data-theme="dark"] .pf-auth-trust-foot {
-            background: rgba(6, 14, 11, 0.56);
-            border: 1px solid rgba(52, 211, 153, 0.22);
+            background: rgba(5, 13, 10, 0.68);
+            border: 1px solid rgba(52, 211, 153, 0.25);
             color: #a7f3d0;
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.75);
         }
         html[data-theme="light"] .pf-auth-trust-foot {
-            background: rgba(255, 255, 255, 0.74);
-            border: 1px solid rgba(5, 150, 105, 0.22);
+            background: rgba(255, 255, 255, 0.80);
+            border: 1px solid rgba(5, 150, 105, 0.24);
             color: #065f46;
-            box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.18);
+            box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.20);
         }
         #pf-theme-toggle-auth {
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        html[data-theme="dark"] #pf-theme-toggle-auth {
+            background-color: rgba(10, 18, 15, 0.72) !important;
+            border-color: rgba(52, 211, 153, 0.28) !important;
+            color: #fde68a !important;
+        }
+        html[data-theme="dark"] #pf-theme-toggle-auth:hover {
+            background-color: rgba(6, 78, 59, 0.55) !important;
+            border-color: rgba(52, 211, 153, 0.55) !important;
+        }
+        html[data-theme="light"] #pf-theme-toggle-auth {
+            background-color: rgba(255, 255, 255, 0.90) !important;
+            border-color: rgba(5, 150, 105, 0.28) !important;
+            color: #065f46 !important;
         }
         html[data-theme="light"] #pf-theme-toggle-auth .pf-theme-icon,
         html[data-theme="light"] #pf-theme-toggle-header .pf-theme-icon,
@@ -3271,113 +3261,24 @@
     <!-- PANTALLA DE ACCESO EMPRESARIAL (LISTA BLANCA + SCRYPT /api/auth)      -->
     <!-- ===================================================================== -->
     <div id="auth-overlay" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-4 overflow-y-auto">
-        <!-- Fondo creativo de olas corporativas reactivo al tema Claro / Oscuro -->
+        <!-- Fondo premium interactivo: olas de seda armónicas + pulsos luminosos + auroras -->
         <div class="pf-auth-wave-bg" aria-hidden="true">
             <div class="pf-auth-aurora pf-auth-aurora-a"></div>
             <div class="pf-auth-aurora pf-auth-aurora-b"></div>
+            <div class="pf-auth-aurora pf-auth-aurora-c"></div>
             <div class="pf-auth-grid"></div>
-
-            <!-- Olas superiores fluidas -->
-            <div class="pf-wave-strip pf-wave-top pf-anim-l-38">
-                <svg viewBox="0 0 2880 260" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveTopGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-t1a" />
-                            <stop offset="50%" class="pf-stop-t1b" />
-                            <stop offset="100%" class="pf-stop-t1a" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveTopGrad1)" d="M0.0,161.70 C20.0,165.84 40.0,169.13 60.0,171.24 C80.0,173.35 100.0,174.27 120.0,174.35 C140.0,174.43 160.0,173.26 180.0,171.73 C200.0,170.21 220.0,167.64 240.0,165.18 C260.0,162.72 280.0,159.63 300.0,156.99 C320.0,154.35 340.0,151.55 360.0,149.34 C380.0,147.13 400.0,145.18 420.0,143.71 C440.0,142.23 460.0,141.27 480.0,140.48 C500.0,139.69 520.0,139.44 540.0,138.97 C560.0,138.51 580.0,138.37 600.0,137.68 C620.0,136.99 640.0,136.28 660.0,134.83 C680.0,133.38 700.0,131.52 720.0,128.99 C740.0,126.45 760.0,123.23 780.0,119.62 C800.0,116.01 820.0,111.62 840.0,107.34 C860.0,103.05 880.0,98.15 900.0,93.90 C920.0,89.64 940.0,85.17 960.0,81.82 C980.0,78.47 1000.0,75.43 1020.0,73.79 C1040.0,72.15 1060.0,71.36 1080.0,71.97 C1100.0,72.58 1120.0,74.46 1140.0,77.44 C1160.0,80.42 1180.0,84.84 1200.0,89.83 C1220.0,94.83 1240.0,101.15 1260.0,107.40 C1280.0,113.64 1300.0,120.82 1320.0,127.32 C1340.0,133.82 1360.0,140.67 1380.0,146.40 C1400.0,152.13 1420.0,157.56 1440.0,161.70 C1460.0,165.84 1480.0,169.13 1500.0,171.24 C1520.0,173.35 1540.0,174.27 1560.0,174.35 C1580.0,174.43 1600.0,173.26 1620.0,171.73 C1640.0,170.21 1660.0,167.64 1680.0,165.18 C1700.0,162.72 1720.0,159.63 1740.0,156.99 C1760.0,154.35 1780.0,151.55 1800.0,149.34 C1820.0,147.13 1840.0,145.18 1860.0,143.71 C1880.0,142.23 1900.0,141.27 1920.0,140.48 C1940.0,139.69 1960.0,139.44 1980.0,138.97 C2000.0,138.51 2020.0,138.37 2040.0,137.68 C2060.0,136.99 2080.0,136.28 2100.0,134.83 C2120.0,133.38 2140.0,131.52 2160.0,128.99 C2180.0,126.45 2200.0,123.23 2220.0,119.62 C2240.0,116.01 2260.0,111.62 2280.0,107.34 C2300.0,103.05 2320.0,98.15 2340.0,93.90 C2360.0,89.64 2380.0,85.17 2400.0,81.82 C2420.0,78.47 2440.0,75.43 2460.0,73.79 C2480.0,72.15 2500.0,71.36 2520.0,71.97 C2540.0,72.58 2560.0,74.46 2580.0,77.44 C2600.0,80.42 2620.0,84.84 2640.0,89.83 C2660.0,94.83 2680.0,101.15 2700.0,107.40 C2720.0,113.64 2740.0,120.82 2760.0,127.32 C2780.0,133.82 2800.0,140.67 2820.0,146.40 C2840.0,152.13 2860.0,157.56 2880.0,161.70 L2880,0 L0,0 Z"></path>
-                </svg>
-            </div>
-            <div class="pf-wave-strip pf-wave-top pf-anim-r-28">
-                <svg viewBox="0 0 2880 260" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveTopGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-t2a" />
-                            <stop offset="50%" class="pf-stop-t2b" />
-                            <stop offset="100%" class="pf-stop-t2a" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveTopGrad2)" d="M0.0,115.35 C20.0,115.98 40.0,116.22 60.0,115.56 C80.0,114.89 100.0,113.51 120.0,111.36 C140.0,109.21 160.0,106.15 180.0,102.64 C200.0,99.14 220.0,94.73 240.0,90.33 C260.0,85.94 280.0,80.86 300.0,76.27 C320.0,71.69 340.0,66.81 360.0,62.81 C380.0,58.81 400.0,55.00 420.0,52.27 C440.0,49.54 460.0,47.45 480.0,46.41 C500.0,45.38 520.0,45.31 540.0,46.05 C560.0,46.80 580.0,48.62 600.0,50.87 C620.0,53.12 640.0,56.34 660.0,59.54 C680.0,62.74 700.0,66.60 720.0,70.07 C740.0,73.54 760.0,77.26 780.0,80.35 C800.0,83.45 820.0,86.37 840.0,88.63 C860.0,90.89 880.0,92.66 900.0,93.93 C920.0,95.20 940.0,95.83 960.0,96.24 C980.0,96.65 1000.0,96.47 1020.0,96.39 C1040.0,96.31 1060.0,95.86 1080.0,95.77 C1100.0,95.67 1120.0,95.52 1140.0,95.82 C1160.0,96.12 1180.0,96.67 1200.0,97.59 C1220.0,98.52 1240.0,99.88 1260.0,101.37 C1280.0,102.87 1300.0,104.82 1320.0,106.56 C1340.0,108.30 1360.0,110.34 1380.0,111.80 C1400.0,113.27 1420.0,114.72 1440.0,115.35 C1460.0,115.98 1480.0,116.22 1500.0,115.56 C1520.0,114.89 1540.0,113.51 1560.0,111.36 C1580.0,109.21 1600.0,106.15 1620.0,102.64 C1640.0,99.14 1660.0,94.73 1680.0,90.33 C1700.0,85.94 1720.0,80.86 1740.0,76.27 C1760.0,71.69 1780.0,66.81 1800.0,62.81 C1820.0,58.81 1840.0,55.00 1860.0,52.27 C1880.0,49.54 1900.0,47.45 1920.0,46.41 C1940.0,45.38 1960.0,45.31 1980.0,46.05 C2000.0,46.80 2020.0,48.62 2040.0,50.87 C2060.0,53.12 2080.0,56.34 2100.0,59.54 C2120.0,62.74 2140.0,66.60 2160.0,70.07 C2180.0,73.54 2200.0,77.26 2220.0,80.35 C2240.0,83.45 2260.0,86.37 2280.0,88.63 C2300.0,90.89 2320.0,92.66 2340.0,93.93 C2360.0,95.20 2380.0,95.83 2400.0,96.24 C2420.0,96.65 2440.0,96.47 2460.0,96.39 C2480.0,96.31 2500.0,95.86 2520.0,95.77 C2540.0,95.67 2560.0,95.52 2580.0,95.82 C2600.0,96.12 2620.0,96.67 2640.0,97.59 C2660.0,98.52 2680.0,99.88 2700.0,101.37 C2720.0,102.87 2740.0,104.82 2760.0,106.56 C2780.0,108.30 2800.0,110.34 2820.0,111.80 C2840.0,113.27 2860.0,114.72 2880.0,115.35 L2880,0 L0,0 Z"></path>
-                </svg>
-            </div>
-
-            <!-- Olas inferiores en capas + crestas luminosas (evocan el pulso PulseFlow) -->
-            <div class="pf-wave-strip pf-wave-bottom pf-anim-l-36">
-                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveBotGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" class="pf-stop-1a" />
-                            <stop offset="50%" class="pf-stop-1b" />
-                            <stop offset="100%" class="pf-stop-1a" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveBotGrad1)" d="M0.0,149.61 C20.0,155.07 40.0,159.88 60.0,163.36 C80.0,166.83 100.0,169.16 120.0,170.45 C140.0,171.73 160.0,171.68 180.0,171.09 C200.0,170.51 220.0,168.71 240.0,166.94 C260.0,165.18 280.0,162.60 300.0,160.51 C320.0,158.42 340.0,156.06 360.0,154.39 C380.0,152.73 400.0,151.32 420.0,150.53 C440.0,149.74 460.0,149.56 480.0,149.66 C500.0,149.76 520.0,150.55 540.0,151.13 C560.0,151.72 580.0,152.79 600.0,153.16 C620.0,153.54 640.0,153.97 660.0,153.38 C680.0,152.79 700.0,151.74 720.0,149.61 C740.0,147.47 760.0,144.44 780.0,140.58 C800.0,136.72 820.0,131.73 840.0,126.45 C860.0,121.16 880.0,114.82 900.0,108.87 C920.0,102.91 940.0,96.29 960.0,90.73 C980.0,85.17 1000.0,79.57 1020.0,75.51 C1040.0,71.45 1060.0,68.06 1080.0,66.39 C1100.0,64.73 1120.0,64.35 1140.0,65.53 C1160.0,66.71 1180.0,69.55 1200.0,73.45 C1220.0,77.35 1240.0,82.96 1260.0,88.91 C1280.0,94.86 1300.0,102.21 1320.0,109.16 C1340.0,116.11 1360.0,123.86 1380.0,130.60 C1400.0,137.34 1420.0,144.15 1440.0,149.61 C1460.0,155.07 1480.0,159.88 1500.0,163.36 C1520.0,166.83 1540.0,169.16 1560.0,170.45 C1580.0,171.73 1600.0,171.68 1620.0,171.09 C1640.0,170.51 1660.0,168.71 1680.0,166.94 C1700.0,165.18 1720.0,162.60 1740.0,160.51 C1760.0,158.42 1780.0,156.06 1800.0,154.39 C1820.0,152.73 1840.0,151.32 1860.0,150.53 C1880.0,149.74 1900.0,149.56 1920.0,149.66 C1940.0,149.76 1960.0,150.55 1980.0,151.13 C2000.0,151.72 2020.0,152.79 2040.0,153.16 C2060.0,153.54 2080.0,153.97 2100.0,153.38 C2120.0,152.79 2140.0,151.74 2160.0,149.61 C2180.0,147.47 2200.0,144.44 2220.0,140.58 C2240.0,136.72 2260.0,131.73 2280.0,126.45 C2300.0,121.16 2320.0,114.82 2340.0,108.87 C2360.0,102.91 2380.0,96.29 2400.0,90.73 C2420.0,85.17 2440.0,79.57 2460.0,75.51 C2480.0,71.45 2500.0,68.06 2520.0,66.39 C2540.0,64.73 2560.0,64.35 2580.0,65.53 C2600.0,66.71 2620.0,69.55 2640.0,73.45 C2660.0,77.35 2680.0,82.96 2700.0,88.91 C2720.0,94.86 2740.0,102.21 2760.0,109.16 C2780.0,116.11 2800.0,123.86 2820.0,130.60 C2840.0,137.34 2860.0,144.15 2880.0,149.61 L2880,420 L0,420 Z"></path>
-                </svg>
-            </div>
-            <div class="pf-wave-strip pf-wave-bottom pf-anim-r-26">
-                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveBotGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-2a" />
-                            <stop offset="50%" class="pf-stop-2b" />
-                            <stop offset="100%" class="pf-stop-2a" />
-                        </linearGradient>
-                        <linearGradient id="pfWaveCrestGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-ca" stop-opacity="0.18" />
-                            <stop offset="25%" class="pf-stop-cb" stop-opacity="0.88" />
-                            <stop offset="50%" class="pf-stop-cc" stop-opacity="0.38" />
-                            <stop offset="75%" class="pf-stop-cb" stop-opacity="0.88" />
-                            <stop offset="100%" class="pf-stop-ca" stop-opacity="0.18" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveBotGrad2)" d="M0.0,229.21 C20.0,225.86 40.0,221.34 60.0,216.84 C80.0,212.35 100.0,207.05 120.0,202.25 C140.0,197.45 160.0,192.35 180.0,188.03 C200.0,183.71 220.0,179.61 240.0,176.34 C260.0,173.08 280.0,170.42 300.0,168.44 C320.0,166.46 340.0,165.28 360.0,164.47 C380.0,163.65 400.0,163.59 420.0,163.54 C440.0,163.48 460.0,163.95 480.0,164.13 C500.0,164.31 520.0,164.67 540.0,164.60 C560.0,164.53 580.0,164.30 600.0,163.71 C620.0,163.13 640.0,162.16 660.0,161.08 C680.0,160.01 700.0,158.51 720.0,157.29 C740.0,156.06 760.0,154.57 780.0,153.73 C800.0,152.89 820.0,152.12 840.0,152.25 C860.0,152.39 880.0,152.98 900.0,154.55 C920.0,156.12 940.0,158.49 960.0,161.66 C980.0,164.83 1000.0,169.00 1020.0,173.56 C1040.0,178.12 1060.0,183.65 1080.0,189.04 C1100.0,194.42 1120.0,200.50 1140.0,205.89 C1160.0,211.27 1180.0,216.88 1200.0,221.37 C1220.0,225.86 1240.0,230.01 1260.0,232.82 C1280.0,235.64 1300.0,237.60 1320.0,238.28 C1340.0,238.96 1360.0,238.42 1380.0,236.91 C1400.0,235.40 1420.0,232.55 1440.0,229.21 C1460.0,225.86 1480.0,221.34 1500.0,216.84 C1520.0,212.35 1540.0,207.05 1560.0,202.25 C1580.0,197.45 1600.0,192.35 1620.0,188.03 C1640.0,183.71 1660.0,179.61 1680.0,176.34 C1700.0,173.08 1720.0,170.42 1740.0,168.44 C1760.0,166.46 1780.0,165.28 1800.0,164.47 C1820.0,163.65 1840.0,163.59 1860.0,163.54 C1880.0,163.48 1900.0,163.95 1920.0,164.13 C1940.0,164.31 1960.0,164.67 1980.0,164.60 C2000.0,164.53 2020.0,164.30 2040.0,163.71 C2060.0,163.13 2080.0,162.16 2100.0,161.08 C2120.0,160.01 2140.0,158.51 2160.0,157.29 C2180.0,156.06 2200.0,154.57 2220.0,153.73 C2240.0,152.89 2260.0,152.12 2280.0,152.25 C2300.0,152.39 2320.0,152.98 2340.0,154.55 C2360.0,156.12 2380.0,158.49 2400.0,161.66 C2420.0,164.83 2440.0,169.00 2460.0,173.56 C2480.0,178.12 2500.0,183.65 2520.0,189.04 C2540.0,194.42 2560.0,200.50 2580.0,205.89 C2600.0,211.27 2620.0,216.88 2640.0,221.37 C2660.0,225.86 2680.0,230.01 2700.0,232.82 C2720.0,235.64 2740.0,237.60 2760.0,238.28 C2780.0,238.96 2800.0,238.42 2820.0,236.91 C2840.0,235.40 2860.0,232.55 2880.0,229.21 L2880,420 L0,420 Z"></path>
-                    <path fill="none" stroke="url(#pfWaveCrestGrad1)" stroke-width="2.2" d="M0.0,226.21 C20.0,222.86 40.0,218.34 60.0,213.84 C80.0,209.35 100.0,204.05 120.0,199.25 C140.0,194.45 160.0,189.35 180.0,185.03 C200.0,180.71 220.0,176.61 240.0,173.34 C260.0,170.08 280.0,167.42 300.0,165.44 C320.0,163.46 340.0,162.28 360.0,161.47 C380.0,160.65 400.0,160.59 420.0,160.54 C440.0,160.48 460.0,160.95 480.0,161.13 C500.0,161.31 520.0,161.67 540.0,161.60 C560.0,161.53 580.0,161.30 600.0,160.71 C620.0,160.13 640.0,159.16 660.0,158.08 C680.0,157.01 700.0,155.51 720.0,154.29 C740.0,153.06 760.0,151.57 780.0,150.73 C800.0,149.89 820.0,149.12 840.0,149.25 C860.0,149.39 880.0,149.98 900.0,151.55 C920.0,153.12 940.0,155.49 960.0,158.66 C980.0,161.83 1000.0,166.00 1020.0,170.56 C1040.0,175.12 1060.0,180.65 1080.0,186.04 C1100.0,191.42 1120.0,197.50 1140.0,202.89 C1160.0,208.27 1180.0,213.88 1200.0,218.37 C1220.0,222.86 1240.0,227.01 1260.0,229.82 C1280.0,232.64 1300.0,234.60 1320.0,235.28 C1340.0,235.96 1360.0,235.42 1380.0,233.91 C1400.0,232.40 1420.0,229.55 1440.0,226.21 C1460.0,222.86 1480.0,218.34 1500.0,213.84 C1520.0,209.35 1540.0,204.05 1560.0,199.25 C1580.0,194.45 1600.0,189.35 1620.0,185.03 C1640.0,180.71 1660.0,176.61 1680.0,173.34 C1700.0,170.08 1720.0,167.42 1740.0,165.44 C1760.0,163.46 1780.0,162.28 1800.0,161.47 C1820.0,160.65 1840.0,160.59 1860.0,160.54 C1880.0,160.48 1900.0,160.95 1920.0,161.13 C1940.0,161.31 1960.0,161.67 1980.0,161.60 C2000.0,161.53 2020.0,161.30 2040.0,160.71 C2060.0,160.13 2080.0,159.16 2100.0,158.08 C2120.0,157.01 2140.0,155.51 2160.0,154.29 C2180.0,153.06 2200.0,151.57 2220.0,150.73 C2240.0,149.89 2260.0,149.12 2280.0,149.25 C2300.0,149.39 2320.0,149.98 2340.0,151.55 C2360.0,153.12 2380.0,155.49 2400.0,158.66 C2420.0,161.83 2440.0,166.00 2460.0,170.56 C2480.0,175.12 2500.0,180.65 2520.0,186.04 C2540.0,191.42 2560.0,197.50 2580.0,202.89 C2600.0,208.27 2620.0,213.88 2640.0,218.37 C2660.0,222.86 2680.0,227.01 2700.0,229.82 C2720.0,232.64 2740.0,234.60 2760.0,235.28 C2780.0,235.96 2800.0,235.42 2820.0,233.91 C2840.0,232.40 2860.0,229.55 2880.0,226.21"></path>
-                </svg>
-            </div>
-            <div class="pf-wave-strip pf-wave-bottom pf-anim-l-19">
-                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveBotGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-3a" />
-                            <stop offset="50%" class="pf-stop-3b" />
-                            <stop offset="100%" class="pf-stop-3a" />
-                        </linearGradient>
-                        <linearGradient id="pfWaveCrestGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-ca" stop-opacity="0.14" />
-                            <stop offset="25%" class="pf-stop-cb" stop-opacity="0.70" />
-                            <stop offset="50%" class="pf-stop-cc" stop-opacity="0.30" />
-                            <stop offset="75%" class="pf-stop-cb" stop-opacity="0.70" />
-                            <stop offset="100%" class="pf-stop-ca" stop-opacity="0.14" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveBotGrad3)" d="M0.0,236.29 C20.0,235.96 40.0,235.73 60.0,235.06 C80.0,234.40 100.0,233.53 120.0,232.28 C140.0,231.04 160.0,229.39 180.0,227.59 C200.0,225.80 220.0,223.55 240.0,221.51 C260.0,219.47 280.0,217.12 300.0,215.34 C320.0,213.57 340.0,211.78 360.0,210.85 C380.0,209.92 400.0,209.36 420.0,209.78 C440.0,210.19 460.0,211.33 480.0,213.34 C500.0,215.34 520.0,218.30 540.0,221.83 C560.0,225.35 580.0,229.86 600.0,234.47 C620.0,239.09 640.0,244.50 660.0,249.53 C680.0,254.55 700.0,259.99 720.0,264.61 C740.0,269.24 760.0,273.79 780.0,277.27 C800.0,280.76 820.0,283.68 840.0,285.50 C860.0,287.33 880.0,288.22 900.0,288.20 C920.0,288.18 940.0,287.05 960.0,285.37 C980.0,283.69 1000.0,280.96 1020.0,278.11 C1040.0,275.25 1060.0,271.62 1080.0,268.24 C1100.0,264.87 1120.0,261.11 1140.0,257.88 C1160.0,254.66 1180.0,251.46 1200.0,248.88 C1220.0,246.29 1240.0,244.09 1260.0,242.38 C1280.0,240.68 1300.0,239.54 1320.0,238.64 C1340.0,237.75 1360.0,237.42 1380.0,237.02 C1400.0,236.63 1420.0,236.62 1440.0,236.29 C1460.0,235.96 1480.0,235.73 1500.0,235.06 C1520.0,234.40 1540.0,233.53 1560.0,232.28 C1580.0,231.04 1600.0,229.39 1620.0,227.59 C1640.0,225.80 1660.0,223.55 1680.0,221.51 C1700.0,219.47 1720.0,217.12 1740.0,215.34 C1760.0,213.57 1780.0,211.78 1800.0,210.85 C1820.0,209.92 1840.0,209.36 1860.0,209.78 C1880.0,210.19 1900.0,211.33 1920.0,213.34 C1940.0,215.34 1960.0,218.30 1980.0,221.83 C2000.0,225.35 2020.0,229.86 2040.0,234.47 C2060.0,239.09 2080.0,244.50 2100.0,249.53 C2120.0,254.55 2140.0,259.99 2160.0,264.61 C2180.0,269.24 2200.0,273.79 2220.0,277.27 C2240.0,280.76 2260.0,283.68 2280.0,285.50 C2300.0,287.33 2320.0,288.22 2340.0,288.20 C2360.0,288.18 2380.0,287.05 2400.0,285.37 C2420.0,283.69 2440.0,280.96 2460.0,278.11 C2480.0,275.25 2500.0,271.62 2520.0,268.24 C2540.0,264.87 2560.0,261.11 2580.0,257.88 C2600.0,254.66 2620.0,251.46 2640.0,248.88 C2660.0,246.29 2680.0,244.09 2700.0,242.38 C2720.0,240.68 2740.0,239.54 2760.0,238.64 C2780.0,237.75 2800.0,237.42 2820.0,237.02 C2840.0,236.63 2860.0,236.62 2880.0,236.29 L2880,420 L0,420 Z"></path>
-                    <path fill="none" stroke="url(#pfWaveCrestGrad2)" stroke-width="1.7" d="M0.0,233.29 C20.0,232.96 40.0,232.73 60.0,232.06 C80.0,231.40 100.0,230.53 120.0,229.28 C140.0,228.04 160.0,226.39 180.0,224.59 C200.0,222.80 220.0,220.55 240.0,218.51 C260.0,216.47 280.0,214.12 300.0,212.34 C320.0,210.57 340.0,208.78 360.0,207.85 C380.0,206.92 400.0,206.36 420.0,206.78 C440.0,207.19 460.0,208.33 480.0,210.34 C500.0,212.34 520.0,215.30 540.0,218.83 C560.0,222.35 580.0,226.86 600.0,231.47 C620.0,236.09 640.0,241.50 660.0,246.53 C680.0,251.55 700.0,256.99 720.0,261.61 C740.0,266.24 760.0,270.79 780.0,274.27 C800.0,277.76 820.0,280.68 840.0,282.50 C860.0,284.33 880.0,285.22 900.0,285.20 C920.0,285.18 940.0,284.05 960.0,282.37 C980.0,280.69 1000.0,277.96 1020.0,275.11 C1040.0,272.25 1060.0,268.62 1080.0,265.24 C1100.0,261.87 1120.0,258.11 1140.0,254.88 C1160.0,251.66 1180.0,248.46 1200.0,245.88 C1220.0,243.29 1240.0,241.09 1260.0,239.38 C1280.0,237.68 1300.0,236.54 1320.0,235.64 C1340.0,234.75 1360.0,234.42 1380.0,234.02 C1400.0,233.63 1420.0,233.62 1440.0,233.29 C1460.0,232.96 1480.0,232.73 1500.0,232.06 C1520.0,231.40 1540.0,230.53 1560.0,229.28 C1580.0,228.04 1600.0,226.39 1620.0,224.59 C1640.0,222.80 1660.0,220.55 1680.0,218.51 C1700.0,216.47 1720.0,214.12 1740.0,212.34 C1760.0,210.57 1780.0,208.78 1800.0,207.85 C1820.0,206.92 1840.0,206.36 1860.0,206.78 C1880.0,207.19 1900.0,208.33 1920.0,210.34 C1940.0,212.34 1960.0,215.30 1980.0,218.83 C2000.0,222.35 2020.0,226.86 2040.0,231.47 C2060.0,236.09 2080.0,241.50 2100.0,246.53 C2120.0,251.55 2140.0,256.99 2160.0,261.61 C2180.0,266.24 2200.0,270.79 2220.0,274.27 C2240.0,277.76 2260.0,280.68 2280.0,282.50 C2300.0,284.33 2320.0,285.22 2340.0,285.20 C2360.0,285.18 2380.0,284.05 2400.0,282.37 C2420.0,280.69 2440.0,277.96 2460.0,275.11 C2480.0,272.25 2500.0,268.62 2520.0,265.24 C2540.0,261.87 2560.0,258.11 2580.0,254.88 C2600.0,251.66 2620.0,248.46 2640.0,245.88 C2660.0,243.29 2680.0,241.09 2700.0,239.38 C2720.0,237.68 2740.0,236.54 2760.0,235.64 C2780.0,234.75 2800.0,234.42 2820.0,234.02 C2840.0,233.63 2860.0,233.62 2880.0,233.29"></path>
-                </svg>
-            </div>
-            <div class="pf-wave-strip pf-wave-bottom pf-anim-r-30">
-                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
-                    <defs>
-                        <linearGradient id="pfWaveBotGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" class="pf-stop-4a" />
-                            <stop offset="50%" class="pf-stop-4b" />
-                            <stop offset="100%" class="pf-stop-4a" />
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#pfWaveBotGrad4)" d="M0.0,293.40 C20.0,293.77 40.0,293.92 60.0,294.05 C80.0,294.17 100.0,294.07 120.0,294.13 C140.0,294.19 160.0,294.14 180.0,294.43 C200.0,294.72 220.0,295.08 240.0,295.86 C260.0,296.65 280.0,297.70 300.0,299.15 C320.0,300.60 340.0,302.45 360.0,304.55 C380.0,306.65 400.0,309.20 420.0,311.74 C440.0,314.27 460.0,317.18 480.0,319.77 C500.0,322.37 520.0,325.13 540.0,327.33 C560.0,329.52 580.0,331.60 600.0,332.95 C620.0,334.30 640.0,335.24 660.0,335.44 C680.0,335.64 700.0,335.19 720.0,334.13 C740.0,333.07 760.0,331.26 780.0,329.09 C800.0,326.92 820.0,324.03 840.0,321.09 C860.0,318.16 880.0,314.69 900.0,311.48 C920.0,308.27 940.0,304.80 960.0,301.83 C980.0,298.85 1000.0,295.94 1020.0,293.63 C1040.0,291.31 1060.0,289.34 1080.0,287.92 C1100.0,286.50 1120.0,285.61 1140.0,285.13 C1160.0,284.64 1180.0,284.73 1200.0,285.00 C1220.0,285.28 1240.0,286.04 1260.0,286.76 C1280.0,287.49 1300.0,288.52 1320.0,289.36 C1340.0,290.19 1360.0,291.11 1380.0,291.79 C1400.0,292.46 1420.0,293.02 1440.0,293.40 C1460.0,293.77 1480.0,293.92 1500.0,294.05 C1520.0,294.17 1540.0,294.07 1560.0,294.13 C1580.0,294.19 1600.0,294.14 1620.0,294.43 C1640.0,294.72 1660.0,295.08 1680.0,295.86 C1700.0,296.65 1720.0,297.70 1740.0,299.15 C1760.0,300.60 1780.0,302.45 1800.0,304.55 C1820.0,306.65 1840.0,309.20 1860.0,311.74 C1880.0,314.27 1900.0,317.18 1920.0,319.77 C1940.0,322.37 1960.0,325.13 1980.0,327.33 C2000.0,329.52 2020.0,331.60 2040.0,332.95 C2060.0,334.30 2080.0,335.24 2100.0,335.44 C2120.0,335.64 2140.0,335.19 2160.0,334.13 C2180.0,333.07 2200.0,331.26 2220.0,329.09 C2240.0,326.92 2260.0,324.03 2280.0,321.09 C2300.0,318.16 2320.0,314.69 2340.0,311.48 C2360.0,308.27 2380.0,304.80 2400.0,301.83 C2420.0,298.85 2440.0,295.94 2460.0,293.63 C2480.0,291.31 2500.0,289.34 2520.0,287.92 C2540.0,286.50 2560.0,285.61 2580.0,285.13 C2600.0,284.64 2620.0,284.73 2640.0,285.00 C2660.0,285.28 2680.0,286.04 2700.0,286.76 C2720.0,287.49 2740.0,288.52 2760.0,289.36 C2780.0,290.19 2800.0,291.11 2820.0,291.79 C2840.0,292.46 2860.0,293.02 2880.0,293.40 L2880,420 L0,420 Z"></path>
-                </svg>
-            </div>
+            <canvas id="pf-auth-wave-canvas"></canvas>
+            <div class="pf-auth-vignette"></div>
         </div>
         <div class="pf-auth-stage my-auto w-full max-w-md relative z-10 flex flex-col items-center gap-3.5">
         <div class="pf-auth-card bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden">
             <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-auth" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 text-[11px] font-bold">
                 <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
-                <span class="pf-theme-label hidden sm:inline">Claro</span>
+                <span class="pf-theme-label">Claro</span>
             </button>
             <!-- Cabecera con Logo Oficial PulseFlow (P + onda) -->
-            <div class="flex items-center gap-3.5 mb-5 pr-20">
-                <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-lg ring-1 ring-emerald-400/40 shrink-0 bg-[#047857]">
+            <div class="flex items-center gap-3.5 mb-5 pr-24">
+                <div class="pf-auth-logo-mark w-11 h-11 rounded-2xl overflow-hidden shadow-lg ring-1 ring-emerald-400/50 shrink-0 bg-[#047857]">
                     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAqBUlEQVR42rV9acxl2VXdXvvcN31jTV1DV89dbfdguz20DcZGwA8bgolBZkgQCkQiIYIMQBRFiiJFDJIRSgL8iUTiQMIUiBwIxA7Yxjax205jYhu6PTRdPZW7a67qqm/+3nv33r3y4+wzvK/aUv6kVLaqq9733r3nnrP32muvvR5W//ifikBEIEIRgUBIgYDxf1SJv6AQASAiYkIJIhQAUCGF8TUiAogQIFUoFMR/QHxzanwD/8v4qQAsfmpI76SgEALR+Dfw14uQpIio+PUChAjo76nxswgRUaTLgkBETMqLmN6QEt8JEDJdHPwTafHuTcTor0L88Pwa0P9M5qsTEYFBRChk/lwRSlwUUsSEIMRApPfyG+HCD8Q3EearFYiQSC8AFSyr6pfGg2+RflBAKsC8Ogd/+ROL6ygUYby9uF75UhkfnYqvCPy6KIwvtHIpsHIZ9DXyNcg3jOqCSYhAGZcbYiIGUMXfKr2WlLTeSkH8dEKIdN3if44X6f+cF67eAIr4g+lxo14dUozpNst1xoOz+EIcWE2liBjFfIEgvYilDcb82GHpPymklY1gAgJGstoZlvYSGY+qpDumEKyff1x0pLcSpcAg1AMXC8tbGn7OmZYvXkw8I2S5gAO//Hbi5qZQxMAD6+h7Kr8rNR1wE1p84OnqNT29/MQE9JgSAwTiRo2b0d8znm0hhRbfIR8upsvInw/Gv2dcy/gRknc+8xYjBabVJpe0RvH0gflt08eZ6IE1YoxCZU0pBKuYKMirlH+rB0+B+nX6OYqBS4j4NIC0j3wB0ipbWb5XeWQEyk3Wu5l+bIEYHuMScyFILO4CCk1ITY9H0m8I4YsrkHQuJQbHW6/Kqq2Z4srCoVq8ExUTMYEgLpaHFrGFqMYqChqFhPo+FcTjDTEgHyPkH6CYgnH3x+QGpPUFCZarzZFMmc5Sjkc5W1AgOdXEQCtqgElJpH6RQhL2Kk8O6WeRP2dhjSD5zUTUP4TVklo6CGX9kQOQxn1k8chTqjgHQ/0T+TCmdFznufgCwFL+95v3uwfTi5hjOVV8t6Q9XlYWRMyqYkKLx1/jCks6DK+ezerdyoP/xhRoIBSxGOtUBLB4+6y2n5aYLaCJP3tL10spa22+W0rs62UxnCGdIIVJuQMyASHGNULGKjmbU5TIj8czEQTEQkoU+IGggFyMxiKk9NXf6ML6lcgJSSCPvndUBKKgSo8czH2dYkSXOvrAkD4aoFAhcXHFNO6yktD7hcujxXDcpxyc94vlhJPit2rEYAvhVkU8ivtRQQzVnhSNfYRifnE9Sh48mNdyahF4IC9xsClPNsY/MwHMlykGDiYQW0UiD3iEOrqFh1mIEH1EwClmxg1iQhHVCJKQ8lr6nxFpI9QROsWDElYRb8FDcoUSHfyRTGjXAYajACFxAI8yweCc/XgAKmWIWIXKfLfV/o/4MOW1erdafGrqP+mrGU+/RHzl2RuEn0cPNw6+gJjGWKCNlygePShChQFWjrzvGia8xvzgAF95SD5YaYkSyIe8WlxiPlwpKUd4KhUstPwfKZYAprdEN1XROhajXELOR1DGDECHV/F1lgFjvGKgDjTpZ+MjUSlpRlL6shL9qQS8Vlw4g5qPSH6cTCCTAmMuwwp4Y36O6YfpSSkliYin89uZZfgrfYRquSZljJRxE8Qknv6FUm/VuIE81yYEXDAtUxiDiqglzG1e7TChU09wMTNz4bCXCmMxCqtfWVWsGGjmQSpHrsVcfQuSk8YhrFezBJBCj6ZEJchQLhYPDgFTQKDAISRFI6ggREvJDYHQcjpKNT5iUAUcEKvEMtyrH9T7MVXjVIe7KEgUAmPOoFgAqnkRvRbJpSjT5i0PNzMaC4clPimwHGLLH0THRL5+jh9ZYjcFVGWKUKzrI5YjWEeK/DkWExlq1B4rtVwVV1vRrwQJPBSugTFSpPXhApjRDPFJsiorKNJnGOc1oLJKaRW6yUcuZkf688ynM0ZWI8wpjpS2cvEReRtREQ/DnqApYvk+8ylTocZNboSxhq2escrDinmtHCsvKwgxFd81eaNrPms5jsRqy88oSxXtS+lhJJUcIkosUCsU9eeYiu70WLiQ9FglUluII0yls6bby1s2wUw4NDHEIj3WGL4dTNBHqiMtBEk61FMp5WV92WBK85Zzqe8GL2ukRgVUihggmvJzSTvsWUFQIwvmj78aJpYgIpqccZGOb6Z4kCIKejDQI4CvqFNjpUBHOr/1x0WO0BknrfFU3P1I8NkJLEoTn78u1DQq6FPsRAp4ZOS3IhLK9b7vRfVwV51oMBdiEALKCMOsVJ+gNGplJ3utWAWKGIPpUTp+LEWAiFHB/KmAKgvDqYIZ+956ChS+TPGWTBlzNVAYBqRaK5cOcZOoaiOqEgZQUgxm4nUZSUvpmhUkFQmasHmu0COCTH/qI31cUnzv9csthS2bDNATYk78NBlBDGAZXKFmnk0Y8l3HfQ0IoWjZ783md4wPHWmWYq7L7xqfQwTNgpzOCoURy2w6KuMU7S7nG91sm/sCDsJwHAZxdToVIRiPLlNBnT/LJEbduHop+ZqIAkHMRKuqHSBNoJIzXjqfDWvCNNac8N0otLyVKtTutaGneE0BixBQFa31A9N/c+Z7fvCOxw4Plx0jvArGqFMGKhJsgbpprdvo9y9Mbz47vf753Zef2Dn35dnlmcwnzXgoTZuqLWgVNHMRmyNXVWYLaYAAYqxglYiARqgs0ufA+gd/OvcVHKamE5GfMAvsBKAEFSVnJg4VEBHVztrffPRHvvf2N8r/h19T657YOvfBV/7qjza/dNE2l5pxEO29yGbV6Ej7WmNRjIUHlCGk491U7SEtopY1CuPvf3viCFCdyrjYmVuSDIggmps15W0BEQmCrXb/bxx5+Oce/q6OfalVPdDQ0sNl5j/F6bZFnvMAxqCzicKhhnvHR95z5OH3HXp0YPrkzsUtmU6age91vhrtQ82syIE86PeRKhIgdXQSNhaKxrd2cBwhP+llYUwpxgSTUyXnidEgqf3Qi1Cgyt7eduieSJIp4CHFj4EEaABU/HeI/1/9za2/AxCgAdpAY2zqaT3t3smRf33vd3/ywZ/4zqXXbs12Iar0FppDSmRgSRTiQKRCoqAnVQ9DfW4BQcz3UxPRBEHJNcZC6mWmApE2ApATEkVzLRGzEYbaIBXb+YH1tAA9104/Mt3c7tvGaQSqSAM20gdhAIJIgAVSISrSqK5ocwyTo83keFhqoM6BSlwpvmn1jg8/9A/e/7WP/syVjw4Gg0a0Y5ciNDJVglQgZVjoQZReFsDjbnrqJXyzKdV7OTXInJ53GYTqTEsM8nmNhOWYqfSaGdZ6fea0BnxytvOvNs9f134kaGhDIEAasTFsKDYQDkUamK8XqWDoI7ZEg3AbJg8PjjwyPLYeRg7hoLH0/Jd3f/trl47//XO/tx/6kTWtGoQ0pi6uEwSxfOTiOUQEcdUFJz7JQ3xTusBxCyhSWYeEqVEqxpT7E/sfPzZCJJOqmZlzQyu2Jy0Nv7L7yuZwfFobSK/CgYYxbEQbCYfCITiADMUaYYA1Io1IQKyZurl1mzZ9fH7+i/Mrjw6Pf+Po9oEq42MTdLTvu+1N683SDzz/67PGArWPFVDOkPl+HMfHugt1SGIh81lgrUjjZHKsyL116Xm+MKlCgh7czT/P2URE1qj6uEX2d8PmQXjB+EK3v7l5brufBhAiCmlEBpBGpAGDMEAUEsQgEiAKNNBJMzw+Xjk9PnzbcH3O/ma3/9n5hUv9zrsn9xwK45ifArS1/l2HX/sb9/zQ3zr3m2wQLPKr3r4rDYi8VrcAD3gnqc/do/jvTemOI22jWOB5KkSJ+RHdK1CWr+L0dKFLng5Xv9d3Ew1b1j37wkdfufFsQGPOWosoErjNKUVEI4mUmyE6apqjw9UzyyceO3bm9YdOh0Yutjsf3Dv73ZMzx5uluAYDDXP27z32hl+cvecnL/zh+mBZaGaOoAthmzKvpBu8BTorIjPhMBJNwgOoGJGI+zM495ZOrDFhUXohyM1SpFaUUmgoZbm0tH22AzQ3dq5tbLw8Hi5HohApTjp4QoT58IX2ml0yXXN1uv3y7s3Hr5994+E7vveOt92/cvLyfOtDe8+9b/m1h8MoXswAoaf9k9Pf9sTO135v66/WB0uRA/To4Bx/jo+JhIFVGMArJ6RyPdIgzJxIZO/gwINVnVxoBKc+qn4AUyYQ89aglMa9zGj7tJZdiFwnKWbWG2k0g1kQAWEW/9asJ/v4j2Y0I0kOgLXBcDxovrj1tZ/7yh/80fkvnBqudsqP75+b01guUUTkF+/+7tO6NrMWdevRcjvWbySW3rBIBVdsGzN/rLEvlhpghfGSikTDYsPRG3eRYmFNcHnTETV72dGmYjPpZ9InwUDm8QjB1Lqbs52bs925Wd1khnmyTWjGevRGWdIRGv3tlz79gec/eXgwuczdz88uqsBoIhKgPfu7xod/+vi3Trt5TOTqXS8kJjApKFJrBJSKjK+EHxQI1Jk0q+QNWRPEdIhSnxOCkPaVmDkGS2e61u30wl7YiU3Z7aPrxMRMzOs7UIJg1s3vHxz59w/+4Pvvf+9hnXSsgg+dqC4tKaqDM+raZOWjV7/8H1/81LHR8lPza1f7PU0PXkUp/Hsn3/7Q8MQ+WxHQfL8AqUN9oJfkDfGqL13QCjXptZjZLxYSMHetaqJfqz3JnCNzSzQudSfsxTrhlP2+9XPpY+qTSCSKCCWY/Oojf/vH7nnHv3jgXe9/4D2zbn5QeWZVheA6CJC0nmujpT+9+qWPXfrSeDR8cn6Fon3q3xm5Ppj88NG3tvNZSARXVDyRCtOsQHFRSOTQiYKzRUjNXQ2NkQE9lQQUAlcA+dIlwFgR4VrUCUSUXABOzvoCWSds2e9LN2U3pUlm2ykQ2bf5a1ZOvO3Iva31Pe0dh+8/jElHS6Rk5DuAHpnZ9h1NkGK0pcHov53/3IXdG1c5vWnT/GQjzPveo288Glba2M9N4pgYGWLzhr1kbRzjY0srmRtPwqQvjDiHrtXw+AImikXELPfMve3MImn0XnLuNIhIS86Nc7Gptbsy32UbgSwQMxbmffvw8qlRCHFTHx2tnRiut9Z7D4mVPqSvGN/cO6c0DPvWfvjCF1v0l7otgbRiIlDAhA9Mbnvnyr17NtcYFazq9yO1oWN/3FuWFCI2i0pnXkyLTIJIrxArrdT4k5rp/QVxmJHmiKy08T3B93N2e+z2pZtaN7NWTGhF7CGdvXH1ThHZ79qdfr7SDM9Mbmv7zjeL1Qui6ElLCgLn3rUnJ2H01Mb5Z3aubKDt2LfiDLORAnn3+oPS9zmAFoY1bmfvKcRaAKCm2y2aCAF0oVXCzMl5XRplcSk2FdGJCqK+MSXZcgpI6URa9jOxHXY3bT6VXkOItSN6j/GjMHrdodtF5LNXX3xm+/pA8Nq1kzTCkJun4jq2qOMsggKN/IcQojNrn7j+7Ka0c/a99F2qHEXkLct3LmHY0w6IRmHx1pBIeJWYb8yLeD+JhFAVi21bkmJUF5a6sgN+gnP/3FWSleKn1BkdOROZi83Zz9izGdzoZpf3NpoQFIBoIFraqdH6/SsnKPKxG2ef37smIg8sn9CodqTURGDi7zwelTwrIG0QBme3Ll2ZbrVivbFjn3femeXjp3Stoym01kbGJXZyXQC1SJul8FQqVZCNlw1ZB+kUukXe2JC6NjEGA7TYoPGa1TwEJc4OYpCZ9FPpG+FAm8eff+rz575yfb7dDAdDDWam1Hk7u2/1tuPj1U32X9h46ch4hSJ3Lx9dkmEvBoEZNSgg874baKMp/6vBkOpkY+SYNtrdi9Mb7cq9vYiKTmQQH9aRsHR6vH5ub3MMuiQidUESC51q+cxixFvSXIzHVk7GOraoGBNoUd2mEBcpytQbyYx8lj5QOBebsu+C/trTn/qjZ/73drv/xpXbj4Tl3b5TgJCu7x9ZvX2kg6uzrWd2Lz23fWVXuD5ePTJciVtAga5r2649Nlgx6+fsFZXCspJHB8Gc3aXZpkF7sZZW+D/I8Wa1p4lo1XSWBBOROnGpv+bCq0R3EkKnO5gFGqSoJvEgyo6KgvGkCI/VPB2qWqJ4GY+Y7XM+bJpPXnj6t89++vTqsV998w+9+dDpm930p774u5+6fnZlPFHow+unReTprcvX253zs5uXu/21weT2yaELWzdHzbBjtxLGP/7gdzx6+O6vbl34d8/8yUa3P9AQYzwsdcqiRtJkc75PsBOCfSSC4nZZD0vCHsjyU6lbA94BR9LkM0kAHMPTxwUqCgRCMWNuwicVWqrpjUWCbLl9np+IiNFEhxhCwu8///luPv2Je9757tvOzNGdnKz91GvfNTS01q+Plu5bOz4TPrV5wcxe3t+8NNsMTbhz6RiNDbA/m33H6Td9y6lH9qx9y7Ez33nHY7O2LVMMqYbK3dG+6yBozVomTaCIiAwRUovZK0EnEVk62pUOt/SLU2iGapG1Ox3LSl6dYKbrw7yKMJNSwVIFCgRVKIZh8NLeK09ce+HXn/705zZefODQne+7+y3XbHdjvn9tvn3m0Mk3HL17d7Z3x/jw7UuHN2z21OZ5Rbg53bow22jBu1eOwYTGpWb84OG7rs22CbkwvfnIsXtPLh1q+14zyia1WqMRgonNpe8d/CEVg51YDCPGSt2QQUwWVWdFVFo4l44py3BF7nuIGMzK/IGJqKj6rqpkWxQI9rv51mx/az7dnO13Kr/74hPf/9Ff+pUnPzSb7v/kg++6fbx6dbb7z/7ig5dmu6vN+FtPPcSuvXf5+GQ4emW+/czm5VFotvv953evz2nHJ+tjDGZtd8fSkdtXjkzZ/9n5p262u2vDyaNH79ud7rXWd9Z3seY3Q+8zN4eb5Tn7OTsRqlNTEJHdvgWQ5gjgzEqVd1Hp2V3GTpS6P2sUo+KbWnOzmhppIqRBVBQUQ+K/hRDMrHtw5cSJ8VoXQ5RCFWLsu/5dd73+++5+E0Q//PKXPnH+C99175vPrB77htvuH+j4/rXjovrS/s2L85tD1e2uP7d9dYft0cn62mByfb515tDpUTO6Nt36Hy9+bjheemgwesPxM9emm5f3N6KOqZe+7XujUWSgzd3LR6bsWvZMMurIwl2b7yDpj1gEUN6TySq3IiPJvQkvwq0RK218mOQkCijFIrEa38qclUSqm7HTTt959P4Pv/sfL4dhyWMivVhLioYg+IuN8//h+c80k+VPXX762+983anVw69fv+P08mER+erW5c12ujqaQPX5nWvb3Wx5OF4bLr8y337o2J0GObd9dcP2P/HyX548dGQ0aL7l3jdtz/b22un2bHdjvrsx3dme7W3Mdg9jcs/y0T1r52IBURJCFeza/NJ0q5HgJVNMRRZrDWjp4ZSufGlBJG5N0zBALASSztIbIKm1kZgMKxq/ROGrxhZ04ksYQ5SIXZlt/+cXnviRz3zgymxrNFr+3M2vPbd7PQT9nvseO7lyZFfmZzcvWm8gGujFvVdudHs6aA4vra0OV04uH2utf/rGSxA5v3319595/NL+zWk/I62jtWRPQkUV825+z+TIodHyXj9vlWM0OUGd279xvt0YQGNgonMfPtQgqaVamjpxG6VoqxQlG6EIVCqpI8soUsxWIAwKiCrFSBVQ0NNWBuM/f+XFb/qfv3hsuGIqGkVoNFW1Qbgw3X7u5vlAe/DM6/etffFrzz5x5bn3rrz5G06dgYQr7c7TWxeboOxtgObGbPvSbOuu4Ykjk9V75dRkuHRjvvP85oUgOhoMz954+aXNK4eWViHozTrr+0gvAVN2bz1+fxfQ9fOJDdbCOPX08OXti5vd/mqYmFgq0J3VdS68CBWo5jRLkSAgxiCr/ksTnd1TwoKux0h1zYswki4qIhxq8/TO1d6uRLkPGxWa9Z0EXZ2sveHUa9aP33bHfQ+cv3Du3AvPfObC03/zvje37JumuTHbObd5dYTGaAFhdza7sLtx+9qJ9dHK6ngV0Bd2rl/evjnSofU2DoOevLpzQ+KBB0BR1ZZ259LRt594zXa7T+ExWV7SJstF/2zzbFR/5MAjib1I+hGowEiq93JYdcpic7GpKHaXsnqXrSdDpPYFgMTwpEnT4TpKitgkDBBc5bLTzX74td/83nvecq3fPTJZnY8GH51fbDsuj5Ymw8kXN176zKWzbzv1wB67D73w+a35/rgZkaaQtu8u7b5ys5+ePnTKgC1rz21c3m/ny+OJkDQCaLRBbLUjUlnazqbvOfPG1Wa8204hcnq4GrdPAK7Pdz9+8+xIhxbV2j6RF4VSfS2v98ZA1WxAVGSZCKSRuodjCxOZ0lvcR6QHtfhirduvgoQ8LKi23fz2wfo7j515uds08Ll2i107GYzGEhBAkV/4wh8+euTunX7/K6+cHzVD5zVogLy8fX2jny0NJ51wo9t//uaFplE6RQvx+t1jR6O6Pd979Ohdbz5572a7Z5A7ZPlEWI4SCRX88bWvvrB3fW201HlpXs1x5WnMVF8qvW+sWdxfJG6uBcr8aZEeRYU0FQsDXTSoJmxQSapS2Gqtn7OltQOEoWAkzZI0+9rEsDdn//jlvw7QyWCQFGIkEBiubd2cW7fdtyHodLZ/det6o40LatOYVIRiIYT9rj29cuQHHnnHlJ0IV6x50/hk7I9HSuC3Ln4Oql4mJbkRNNXzYK2pTHM1scPuGkK4rlmEZpkZiyMmZVyMXqKmOJ+Fu4Wop/SpeFUBG8UIzRjNWJsxwrI2KwjjuL9JkCuD8WQwSn0no4BmTWiu7L7yzPWXhpOJNeHJi38962ahdCPLHE8Q3ZvNDg8mP/y6b1luxvvWzti/ZXDqSJjEIUsVfOTa05/afn61GVs1+EZEXpS1smxhiM8iBhAQmoSkjRfgvUE1NwuTXiZCS02iI62Wx3WLrtaK0zyEUBuRkaCBDkSWpVmRMNFmJEHIyFqYdT7xKxJTX2wIm/FPv/zp+47ftdPun792sRk0ErdD0o1BQeF+O71j7dh7H3n70nhpq9sbIrwt3PHw8FimhPet/fnn/yQyFf0BrRAkiu/gggKWNnRU6fRGTWJ6xN580qLTTFSLmtDyIIYVvUxpilgkJZDWnGlYVkUHIiPBQMJYdAXNSJqJNFmnBonvrim3KADSgoae9pXzZ1V10AxoAgWARmjC3jiftYNB+Ma7H/rGux8SxY1uelQGb9NTbx+djgVjy36A8EvPf/LPt188PF7pozZLs54/kegWZ/RTzZ76WkzjQpEOi8xdkwSnTLNazt55W0cdeStjak8jppLIoaIbVhBiFqiNyIDaQIcISxgs6WCCEJlTgcUx+iAgpc8AUwjphDoIIwG7zhAnX2LQUBkPBqePHn/ozrvvWD+637dL1twmk29qTr99dDoAItLTBgj/6/pzv/C1j60Nl3pLqckkxzEy3glASg+q1pM9hCUlf1byWVMD7Dz6lUg3v/nUkQIsjeBEzJnER+4dEGl/EiIDoIEOocvSLEkzkiaFRMcx7XymqpOl5RBCSR0+E6Qu/4ZoEybL42Prh04eOrQ+WQmi6OREWLkDK481Jx8aHIvRIwq0Xtx55Uef+p1OZUD0YEniWYJaNFVpgkBLkvGalaWcAqJ4QSTuZ38XE8JyynO1FlKf2UQCUurNbVCtVEEUkQHCADpGWEazJIOJhNzJgUjXz08cv+euex9eWp6MAhpIAFUsSN8QjcjAP56ABEWAjqgjC0F1JQzvw/o3DE8db5aZGtwN9OLexvd98QNf626sNpMuitoTd+inIbPCZfrXqWpvS/phi/MxXr4lfVA9t+fdsJLqHBqiCOpScy1NL6mLjLPSOggCdCi6hGYJYQyVhDpn0/27733kdQ99c4+u7WctOioNHNAxsgp6ERU0wEAgvRBisAmG9+PQo4Pj9w0OZ4DR0xroC9vXvv/zv/bk/NJaM26tQ9Aq95WxjdxyLyNoHms1byEUVQBF0hGLOkeX/4hEAC4i0JRoI5WtSQIfuZHYFIlKULXigyLSAI2gEV1CWAphhEARhDDf3zt18sx9D75j2s5n0ja0sQLWB0oDCZAgomIxWQToGOGQjo+H5bvC2gPh8KlmJfc7jAaggX7q2rM/+pe/fc42DjXLM7apvyC1Psc3Th81jqzrB0gi2ctJYPbxaKoxmxTwpXgZsJp9cToDebZRvARwXYdZVb0FURUMgLHqKpoh0bVdb93Jk2de8/pv63rbYfu2sPYjy6ePhKF3fCvhTGR1gmCMZkmbptIxxBYzIAE6t/7fnv34+5//WBu4HiaddbHD4zevcsD3xFusoR6Uz9sp1phwTXraYA2T4nBBqJ6aFdYZVVQ1zY7CE39yyakGZ1IPsmrTDaAjNI3JoZWjy+snJ8PmzCPfphI2bfZYWPvZ9desheb/RT+eu5YQBoT46Z+4/Nc/d/ZPPr3x3MpoaQJ1ZTYlSGw+MondkVFu4rMln/eq0ZacD4qYjIxAkcXNYWFsKxk/sIz1JFBeHGx6n9NKc7oL0r8JmlUdgjw1Wn39m9/bBwjsejd9a1j5+fXXrGnoaCroiy5Nbmk+QFMJH9962refuPzMB1787EdfeXquPDReNfa9JSEIzGLPA/WjT84gdBAGf6ALXhjIBYL3Kk0pjcgilcbc8PUcHks60zJy6mOfmai0ND1LH+TMnxqAE2F83eZ3oXnf5Nhv7F7eQffYYPlnD51ZD42RSqjC9QVf/xfNrsx2n7p5/tPXnvvIla8+tXOxg60Ox0No1/cuSClDtXRjiKTDTRRzUoyr90V40IjIBVeWhuuiTjrPbDlxUk5gNQLtbbBqiKFkscwCL9jy+K81HQxFp2J/d/W2x4ZL2+zeOT60rJ71VfXq3vavnf1s5NtYT7mL9MadbnpluvXy3s0X9l+5NN9u2TXNcGkwCkCfJIgUirp8FSyNaUTlQGyUByWKt1Y1QoM60fnUOJFm6rVBkbEctGdwB5X4gIRZS+/Hq0c8akiiPFEV8FbHlTHCWILBvmmyXhtVAbrbzf/Op//Tx84/idGQKZumkbPkTABtQhiGsDQYKkYmYmTnmgxE4sYYOQuLkL4CpUlHa0lU5kUFpLYli1sOLE3URIs1nruKHopuV1ZLCOK1pPGENOYeIWWZlUsCKhxQ2icnBI3So5CG6Hr2P/r4b3zs+jPHDh0z630ysJL/xZFFdzoAjdZTIB6RjAIzaHChnFuCwUiUetvLUkDVjMpkgsRFZ544vK01axFpnwYsRmVcMP5BVulJaWaAxoBaKksxJP6IWWTGBTsJ/1AtDVoLqv/o8d/5ry9+/ujKeptb6mrxLLs4guZuOgtz20anNiEJDcXXx/VN0SbfQrxU8xlX941ikq8k2XxqEC54GlmVpVH10pDMYJJrTRTPuJSxZ/GCSP3oBYXt17dW82AXoD/7hQ/96nOPH56stV3PPkltEjMVIQVM1LKdVsLAKfG7L5tJ9nFxk5xibpDtLjIvpurmCWrmj5Pm0+ZphpwLhnll5JeipLKEdlYBI+kDRSMsjz07886021gwiYpJ+ToWdL1ZgP7ykx//mSf/+NB4pbe82qiG7n1kuo+6bXPVt7KaxPclM/fosL6k4iTTrE5EUf2ISLB0YuLTRcpbJnCvpsW5eeYBK99YyaKCRfCaJs5T21+QVAyF8KcR0Ge3rnhpuzAXR5Kt9UH19579P//8L/5gfbhk5mNw1Rqh9METTRq3ktSzYK54l8xMSS+0PHZXrJ7AyocwioTo5WS9CSilcQ+3LSujCYBowqp+JFED4vIZrEthqWz34h32ZivDyX8/91efu/ziIITKZixK9jDQ8LGXv/pjT/zOaDwWxjH1xKD1B/acX0oOkWXVrHYh8rlekWgPkxXOaQbnVWxeLKYs7YvSsnbNIhfcAsPo29+aEI3WI2dAPXme/L6QBotSAHSiKGUuhe513UdefOrO1cN3rh4LxXrRtrv5bz39xI9/5r+0QYZaiUeRFV9JhV8LcjLeysM7i7M6rDzNasMtaFrebD6DLML2t9HFTOKlqivonO3B6i//w8phTFiM7ty5rbTiy4Wk6VZNLeeA7PYRNMyt69nds3J0LUygqiqicnO+99zWtfFg2ISGKIUtUTE1kXnTLAIr48XO9IG5BPLZXBaVu4O0bIbm+MJpegWKcalWnkHJ0gKl8BfnaoXNgkwmaxayW1gerSYr99PKtklF8pRZnPoxG6gOZfzS7kbPG0jGdxqwOl6i0SKxW8UAlMpbKVavXrYPygajLDk8YSzSYh85dn2YzkOc6zJIRNGZemBpBkIURgtMuCcLFn1zNqmCZ7bmADIWr7qKOaUBGYj6/KqvmY8SOfVLG+kAylyLGKLmyFUP5veYNK2GGP9jcRclxsI6pDjA1XgmI0HOonet+qSRCPPHKxT0sXxd8LdbMK/oxfFrRJtptd1oEragJxNx39V03xUfkiWLWX1nLGPnln2lHO+YRahhJkazanrB/fzymVj0/GH14jTux+wYyAw3Ufnt+GGiuVAwu2bG4TRLngpencUUgTyko310IWL298rT8jjgeOAohvl4g9UQRplbqYx0AMQuTvEVTlLT1GtBEeTn2LrQTfJ5k3RjLEhVUpWTZOXxn1BmASqzMMrC8GlGvFHDnnupMR4YK28Kt/rJE/PF7NaqgfoI81LmK0NAB/11Fwx//GY8UfSCyrrRo0BCJVhk1OL4j6Nn80PGXDhb5bfkzk/xVQKLU4SUaEJkxUQNrKcGrBqxYTkr9dN2qyhANOb+OokqigMZagfKykUxI/yEsyscX+agehbPSx/KQDFhspyTFiSCtdcDF9z6itCL5rbfebAptSuoaZvmgZrkj5rdr4vDXr2PJBszRzhGy34EVcBJlSgW5t+TYF4qs+akxncBrWVZ6IJXmhkrP70M08jKVCnPNuRpEUcHXOCSXKGTNxJLuqvmIZh0K+CCCao36cBqur9O1oQUM0a3cfImZdbwe6MxOrnFK7QcerAolFUhslkm04bShXgkxZ7QAw5h5jRy/GlLh8TDjR3AzCk5+haDVQ6zaY+g3mzMPmpVWZSbyKW9kN+hPO8oIfYH6dE6h9o4/OO7QQ84dzrwsJw9pTKLl6rm8OlU1MazrO2znbatHKjpw3epXytWHYooMSr+J8UiPanrcwm8qD+JevhSiwuMagZW13KLt130qy3myV4WgBbdlkwM6EWs6mRJ5YXuDuiF2mF0vEYdm1n6KwvGiEamswZCepqlaWIvJ5ErLLVFIwLTymKXuSpm0cjHA+dOK+V455LNKttXpnGTuq5kBleShyfRu/qbRlpl5XpgBy1EeCz4l5YDn6cVuWj5nRXsxUPe4ZO6eZq4eShRe8HlLekpn5A+29ZmD4TKCzgSIPFiLHG06SUaHU2zLZzneJXKtiU7GKNyvvYzVQKihxd99dQd65jYrk8pwrJFvU//L3jTWSZ5MxNuhT1D9eUPtZl3shusGN4q0lHInsmMM3ZskGiuVIaTIRGMualRz9NmJ4p6dKFOnUiDYpVvXnaTpL56m4W504VbPWHh32GQ0l0ep4/hvgAE9/jN3npJkMJkL52UUXESZJFYZWUwDgn5CykyAikrX1vn+SxbfKJlDA7Ja1UqfqgETcMtscpvUBdAW/Uiy7EAta4zJwgUM7/qmyCSaChN/ZI0g/u5E2ZFXlPNQ+QB/wWPDMs+hNm6XupB5XQTWuqPmvOwhUZoqXGJGsXlZUrf/lHjYUQJuR2wiS4eqgccySusLSJgcC+KRWfGknq5MA8d63dLSv6E1KQ+eLrAtfhUWm53KsuMQKJ2k98hi9tGoSZYwaC6e5zzbN1ldh4SB76NQyteEHKLlymlejgmi9xI9t9nzfhh0XDeVViWtXYeOMu9JjLbN0XPygRRhS4x9VDlLIYgt+eqaVs/4oWEdBDiNLFlyz3XaMY9XSxiWXmYH9wXX4djl0Vr4uoo0d0ik8TTraPryy2LxQyXPD5U0Cl7QFT0EIueMFYuZtmJtHwJCxeTvDskHHyEQlpmVeuDVbzskBAEQGCR/K2/zSV/YcQt30dBhy9IuqEFP3hDmUReBB2sp0S9qnIDIqYoCtZfncQFf2z/YhBEWC7e26Da4jdxFLv0ODRdgml2oqKZkXEgPE67V6c1zx8mr34rNaymhPYq9uWv9uf4fU08GO7zt4jESQEuMielspdkKcNqu2mOoKVYk2rKlKi/Fsq5aaLyD8m9kMhzwaNeErkqsfidLyVDS9J35++YSV4tjkK1JsVFVCTcYs5dkn1qa2hJe5W1RsJ1cjBmW0kbRpGertRM1gfFlLn6GqZktpOVzFo8byvJl+THy/qWQePi1QOsvpambPliH19EKixe8v8XMuzhOPBnVc0AAAAASUVORK5CYII=" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="44" height="44">
                 </div>
                 <div class="min-w-0">
@@ -17619,17 +17520,11 @@
         // =====================================================================
         // CONTROLADOR DE TEMA (OSCURO OBSIDIAN ↔ CLARO DAYLIGHT EMERALD PRO)
         // =====================================================================
-        const PF_THEME_KEY = 'pf_theme_v1';
+        // Control estrictamente manual: siempre inicia en 'dark' y jamás cambia solo
         let pfThemeAnimTimer = null;
 
         function pfGetTheme() {
-            const cur = document.documentElement.getAttribute('data-theme');
-            if (cur === 'light' || cur === 'dark') return cur;
-            try {
-                const saved = localStorage.getItem(PF_THEME_KEY);
-                if (saved === 'light' || saved === 'dark') return saved;
-            } catch (_) {}
-            return 'dark';
+            return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
         }
         window.pfIsLightTheme = function() { return pfGetTheme() === 'light'; };
 
@@ -17659,17 +17554,21 @@
                 pfThemeAnimTimer = setTimeout(() => {
                     root.classList.remove('pf-theme-animating');
                     pfThemeAnimTimer = null;
-                }, 280);
+                }, 300);
             }
             root.setAttribute('data-theme', next);
             root.classList.remove('dark', 'light');
             root.classList.add(next);
             const tcMeta = document.getElementById('pf-theme-color-meta');
-            if (tcMeta) tcMeta.setAttribute('content', next === 'light' ? '#ffffff' : '#070908');
-            if (opts.persist !== false) {
-                try { localStorage.setItem(PF_THEME_KEY, next); } catch (_) {}
-            }
+            if (tcMeta) tcMeta.setAttribute('content', next === 'light' ? '#eef5f1' : '#070908');
+            const csMeta = document.querySelector('meta[name="color-scheme"]');
+            if (csMeta) csMeta.setAttribute('content', next);
             pfUpdateThemeToggleUI(next);
+            try {
+                if (typeof window.pfSyncAuthWaveTheme === 'function') {
+                    window.pfSyncAuthWaveTheme(next);
+                }
+            } catch (_) {}
             // Redibujar gráficos Chart.js activos para adaptar ejes, leyendas y bordes
             try {
                 if (appState && appState.currentView === 'reports' && typeof renderReports === 'function') {
@@ -17682,17 +17581,12 @@
                 }
             } catch (_) {}
         }
-        window.pfSetTheme = function(mode) { pfApplyTheme(mode, { animate: true, persist: true }); };
+        window.pfSetTheme = function(mode) { pfApplyTheme(mode, { animate: true }); };
         window.pfToggleTheme = function() {
             const next = pfGetTheme() === 'light' ? 'dark' : 'light';
-            pfApplyTheme(next, { animate: true, persist: true });
+            pfApplyTheme(next, { animate: true });
             showToast(next === 'light' ? 'Tema claro activado ☀️' : 'Tema oscuro activado 🌙', 'info');
         };
-        window.addEventListener('storage', (ev) => {
-            if (ev.key === PF_THEME_KEY && (ev.newValue === 'light' || ev.newValue === 'dark')) {
-                pfApplyTheme(ev.newValue, { animate: true, persist: false });
-            }
-        });
 
 
         // =====================================================================
@@ -36348,6 +36242,425 @@
       } else {
         setTimeout(bootIncidentsUI, 120);
       }
+    })();
+    </script>
+    <script>
+    (function initPulseFlowAuthWaves() {
+      const canvas = document.getElementById('pf-auth-wave-canvas');
+      const overlay = document.getElementById('auth-overlay');
+      if (!canvas || !overlay || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+      let lastTs = 0;
+      let time = 0;
+      let running = false;
+
+      // Interpolación suave entre Oscuro (0) y Claro (1)
+      let targetMix = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
+      let themeMix = targetMix;
+
+      // Parallax sutil del cursor
+      let ptrTargetX = 0;
+      let ptrTargetY = 0;
+      let ptrX = 0;
+      let ptrY = 0;
+
+      // Micro-partículas flotantes deterministas / elegantes
+      const PARTICLE_COUNT = 34;
+      const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => {
+        const s = Math.sin(idx * 12.9898 + 4.1414) * 43758.5453;
+        const r1 = s - Math.floor(s);
+        const s2 = Math.sin(idx * 78.233 + 1.234) * 43758.5453;
+        const r2 = s2 - Math.floor(s2);
+        const s3 = Math.sin(idx * 39.425 + 9.87) * 43758.5453;
+        const r3 = s3 - Math.floor(s3);
+        return {
+          u: r1,
+          v: 0.14 + r2 * 0.78,
+          size: 0.85 + r3 * 1.65,
+          speed: 0.008 + r2 * 0.014,
+          phase: r1 * Math.PI * 2,
+          driftY: 6 + r3 * 14,
+          huePick: idx % 3
+        };
+      });
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function rgba(cDark, cLight, m, alphaOverride) {
+        const r = Math.round(lerp(cDark[0], cLight[0], m));
+        const g = Math.round(lerp(cDark[1], cLight[1], m));
+        const b = Math.round(lerp(cDark[2], cLight[2], m));
+        const a = alphaOverride !== undefined ? alphaOverride : lerp(cDark[3], cLight[3], m);
+        return `rgba(${r},${g},${b},${a.toFixed(3)})`;
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!running) drawFrame(time);
+      }
+
+      // Evalúa una onda suave tipo cinta de seda que cruza todo el viewport
+      function evalRibbonY(u, cfg, t, px, py) {
+        const slope = (cfg.yEnd - cfg.yStart) * u;
+        const w1 = Math.sin(u * cfg.freq1 + t * cfg.spd1 + cfg.ph1) * cfg.amp1;
+        const w2 = Math.sin(u * cfg.freq2 - t * cfg.spd2 + cfg.ph2) * cfg.amp2;
+        const w3 = Math.cos(u * cfg.freq3 + t * cfg.spd3 + cfg.ph3) * cfg.amp3;
+        const arch = Math.sin(u * Math.PI) * cfg.arch;
+        const ptrPull = py * cfg.pWeight * Math.sin((u - px * 0.15) * Math.PI);
+        return (cfg.yStart + slope + arch) * height + w1 + w2 + w3 + ptrPull;
+      }
+
+      function drawFilledRibbon(cfg, t, darkStops, lightStops, m, steps) {
+        ctx.beginPath();
+        ctx.moveTo(0, height + 2);
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = u * width;
+          const y = evalRibbonY(u, cfg, t, ptrX, ptrY);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, height + 2);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, height * 0.45, width, height);
+        grad.addColorStop(0.0, rgba(darkStops[0], lightStops[0], m));
+        grad.addColorStop(0.5, rgba(darkStops[1], lightStops[1], m));
+        grad.addColorStop(1.0, rgba(darkStops[2], lightStops[2], m));
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      function drawTopFilledWave(cfg, t, darkStops, lightStops, m, steps) {
+        ctx.beginPath();
+        ctx.moveTo(0, -2);
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = u * width;
+          const y = evalRibbonY(u, cfg, t, ptrX, ptrY);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, -2);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, 0, width, height * 0.35);
+        grad.addColorStop(0.0, rgba(darkStops[0], lightStops[0], m));
+        grad.addColorStop(0.5, rgba(darkStops[1], lightStops[1], m));
+        grad.addColorStop(1.0, rgba(darkStops[2], lightStops[2], m));
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Dibuja un paquete de fibras sedosas que se retuercen suavemente en 3D
+      function drawSilkMesh(count, baseCfg, spreadFactor, twistSpeed, strokeDark, strokeLight, m, steps, lineWidthBase) {
+        for (let s = 0; s < count; s++) {
+          const frac = count > 1 ? s / (count - 1) : 0.5;
+          const centered = frac - 0.5; // -0.5 .. +0.5
+          const env = 1 - Math.abs(centered) * 1.45; // más brillante en el centro de la cinta
+          const alphaScale = Math.max(0.24, env);
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const x = u * width;
+            // Efecto de torsión orgánica (la cinta se abre y se cierra elegantemente)
+            const twist = Math.sin(u * Math.PI * 1.65 - time * twistSpeed + baseCfg.twistPhase) * spreadFactor * height;
+            const braid = Math.cos(u * Math.PI * 2.2 + time * (twistSpeed * 0.72) + baseCfg.twistPhase * 1.3) * (spreadFactor * 0.34) * height;
+            const offset = centered * (twist + braid + height * baseCfg.baseSpread);
+            const y = evalRibbonY(u, baseCfg, time, ptrX, ptrY) + offset;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          const grad = ctx.createLinearGradient(0, 0, width, 0);
+          grad.addColorStop(0.0, rgba(strokeDark[0], strokeLight[0], m, lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale * 0.35));
+          grad.addColorStop(0.22, rgba(strokeDark[0], strokeLight[0], m, lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale));
+          grad.addColorStop(0.55, rgba(strokeDark[1], strokeLight[1], m, lerp(strokeDark[1][3], strokeLight[1][3], m) * alphaScale));
+          grad.addColorStop(0.84, rgba(strokeDark[2], strokeLight[2], m, lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale));
+          grad.addColorStop(1.0, rgba(strokeDark[2], strokeLight[2], m, lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale * 0.35));
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = lineWidthBase + (1 - Math.abs(centered)) * 0.55;
+          ctx.stroke();
+        }
+      }
+
+      // Dibuja un pulso luminoso (identidad PulseFlow) viajando sobre una curva
+      function drawTravelingPulse(cfg, offsetCentered, spreadFactor, twistSpeed, speed, phaseOffset, tailLen, coreDark, coreLight, m) {
+        const progress = ((time * speed + phaseOffset) % 1.28) - 0.14;
+        const steps = 42;
+        const uStart = Math.max(0, progress - tailLen);
+        const uEnd = Math.min(1, progress);
+        if (uEnd <= uStart + 0.005) return;
+
+        const pointAt = (u) => {
+          const twist = Math.sin(u * Math.PI * 1.65 - time * twistSpeed + cfg.twistPhase) * spreadFactor * height;
+          const braid = Math.cos(u * Math.PI * 2.2 + time * (twistSpeed * 0.72) + cfg.twistPhase * 1.3) * (spreadFactor * 0.34) * height;
+          const offset = offsetCentered * (twist + braid + height * cfg.baseSpread);
+          return { x: u * width, y: evalRibbonY(u, cfg, time, ptrX, ptrY) + offset };
+        };
+
+        const p0 = pointAt(uStart);
+        const p1 = pointAt(uEnd);
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        for (let i = 1; i <= steps; i++) {
+          const u = uStart + (uEnd - uStart) * (i / steps);
+          const pt = pointAt(u);
+          ctx.lineTo(pt.x, pt.y);
+        }
+
+        const grad = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
+        grad.addColorStop(0.0, rgba(coreDark, coreLight, m, 0));
+        grad.addColorStop(0.65, rgba(coreDark, coreLight, m, lerp(0.55, 0.42, m)));
+        grad.addColorStop(1.0, rgba(coreDark, coreLight, m, lerp(0.95, 0.85, m)));
+        ctx.strokeStyle = grad;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = lerp(2.6, 2.2, m);
+        ctx.stroke();
+
+        // Cabeza luminosa del pulso
+        const head = pointAt(uEnd);
+        const haloR = lerp(18, 15, m);
+        const halo = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, haloR);
+        halo.addColorStop(0.0, rgba([167, 243, 208, 0.95], [5, 150, 105, 0.72], m));
+        halo.addColorStop(0.35, rgba(coreDark, coreLight, m, lerp(0.45, 0.28, m)));
+        halo.addColorStop(1.0, rgba(coreDark, coreLight, m, 0));
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = rgba([236, 253, 245, 0.98], [4, 120, 87, 0.92], m);
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawParticles(t, m) {
+        const palDark = [
+          [52, 211, 153],
+          [45, 212, 191],
+          [167, 243, 208]
+        ];
+        const palLight = [
+          [5, 150, 105],
+          [13, 148, 136],
+          [4, 120, 87]
+        ];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const u = (p.u + t * p.speed) % 1;
+          const x = u * width + ptrX * 8;
+          const y = p.v * height + Math.sin(t * 0.7 + p.phase) * p.driftY + ptrY * 6;
+          const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.4 + p.phase * 2));
+          const colD = palDark[p.huePick];
+          const colL = palLight[p.huePick];
+          const a = tw * lerp(0.46, 0.30, m);
+
+          ctx.fillStyle = rgba([colD[0], colD[1], colD[2], a], [colL[0], colL[1], colL[2], a], m);
+          ctx.beginPath();
+          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawFrame(t) {
+        if (!width || !height) return;
+        ctx.clearRect(0, 0, width, height);
+        const m = themeMix;
+        const steps = width < 640 ? 52 : 84;
+        const ampScale = Math.min(1.15, Math.max(0.65, height / 820));
+
+        // 1. Olas superiores sutiles (enmarcan la parte alta del acceso)
+        const topBackCfg = {
+          yStart: 0.16, yEnd: 0.08, arch: 0.04,
+          freq1: 4.2, spd1: 0.24, ph1: 0.5, amp1: 26 * ampScale,
+          freq2: 7.4, spd2: 0.16, ph2: 1.8, amp2: 11 * ampScale,
+          freq3: 2.3, spd3: 0.12, ph3: 0.2, amp3: 8 * ampScale,
+          pWeight: 10
+        };
+        drawTopFilledWave(
+          topBackCfg, t,
+          [[6, 78, 59, 0.34], [15, 118, 110, 0.22], [4, 120, 87, 0.18]],
+          [[167, 243, 208, 0.50], [153, 246, 228, 0.34], [209, 250, 229, 0.42]],
+          m, steps
+        );
+
+        // 2. Fibra sedosa superior diagonal (equilibra arriba y abajo con aire corporativo)
+        const upperMeshCfg = {
+          yStart: 0.22, yEnd: 0.14, arch: -0.08,
+          freq1: 3.8, spd1: 0.28, ph1: 1.1, amp1: 22 * ampScale,
+          freq2: 6.8, spd2: 0.19, ph2: 2.7, amp2: 9 * ampScale,
+          freq3: 2.1, spd3: 0.14, ph3: 0.6, amp3: 6 * ampScale,
+          pWeight: 14, baseSpread: 0.055, twistPhase: 0.7
+        };
+        drawSilkMesh(
+          9, upperMeshCfg, 0.095, 0.32,
+          [[16, 185, 129, 0.30], [45, 212, 191, 0.26], [52, 211, 153, 0.24]],
+          [[5, 150, 105, 0.24], [13, 148, 136, 0.22], [16, 185, 129, 0.20]],
+          m, steps, 0.85
+        );
+
+        // 3. Cintas rellenas inferiores cruzadas en profundidad (diagonal ascendente + contracorriente)
+        const botBackCfg = {
+          yStart: 0.74, yEnd: 0.55, arch: -0.04,
+          freq1: 4.5, spd1: 0.25, ph1: 0.2, amp1: 34 * ampScale,
+          freq2: 8.2, spd2: 0.17, ph2: 2.1, amp2: 14 * ampScale,
+          freq3: 2.6, spd3: 0.11, ph3: 1.0, amp3: 10 * ampScale,
+          pWeight: 16
+        };
+        drawFilledRibbon(
+          botBackCfg, t,
+          [[6, 78, 59, 0.38], [15, 118, 110, 0.32], [4, 120, 87, 0.26]],
+          [[209, 250, 229, 0.62], [153, 246, 228, 0.44], [167, 243, 208, 0.52]],
+          m, steps
+        );
+
+        const botMidCfg = {
+          yStart: 0.66, yEnd: 0.78, arch: 0.03,
+          freq1: 3.9, spd1: 0.31, ph1: 2.3, amp1: 28 * ampScale,
+          freq2: 7.5, spd2: 0.22, ph2: 0.6, amp2: 13 * ampScale,
+          freq3: 2.9, spd3: 0.13, ph3: 1.7, amp3: 8 * ampScale,
+          pWeight: 22
+        };
+        drawFilledRibbon(
+          botMidCfg, t,
+          [[4, 120, 87, 0.34], [13, 148, 136, 0.28], [6, 78, 59, 0.42]],
+          [[110, 231, 183, 0.34], [94, 234, 212, 0.28], [52, 211, 153, 0.32]],
+          m, steps
+        );
+
+        // 4. Cinta protagonista de 18 fibras armónicas entrelazadas (efecto seda 3D)
+        const heroMeshCfg = {
+          yStart: 0.76, yEnd: 0.56, arch: -0.055,
+          freq1: 4.1, spd1: 0.30, ph1: 0.85, amp1: 32 * ampScale,
+          freq2: 7.6, spd2: 0.20, ph2: 2.4, amp2: 12 * ampScale,
+          freq3: 2.4, spd3: 0.15, ph3: 0.3, amp3: 9 * ampScale,
+          pWeight: 26, baseSpread: 0.085, twistPhase: 1.9
+        };
+        drawSilkMesh(
+          18, heroMeshCfg, 0.16, 0.36,
+          [[16, 185, 129, 0.52], [45, 212, 191, 0.46], [110, 231, 183, 0.48]],
+          [[4, 120, 87, 0.36], [13, 148, 136, 0.34], [5, 150, 105, 0.38]],
+          m, steps, 0.95
+        );
+
+        // 5. Contra-cinta fina inferior para mayor riqueza visual
+        const lowMeshCfg = {
+          yStart: 0.84, yEnd: 0.78, arch: -0.03,
+          freq1: 4.6, spd1: 0.34, ph1: 3.1, amp1: 22 * ampScale,
+          freq2: 8.8, spd2: 0.23, ph2: 1.2, amp2: 9 * ampScale,
+          freq3: 2.2, spd3: 0.14, ph3: 2.1, amp3: 6 * ampScale,
+          pWeight: 18, baseSpread: 0.048, twistPhase: 3.2
+        };
+        drawSilkMesh(
+          8, lowMeshCfg, 0.075, 0.42,
+          [[52, 211, 153, 0.38], [20, 184, 166, 0.32], [5, 150, 105, 0.34]],
+          [[6, 95, 70, 0.26], [15, 118, 110, 0.24], [5, 150, 105, 0.26]],
+          m, steps, 0.85
+        );
+
+        // 6. Ancla frontal sutil en la base inferior
+        const botFrontCfg = {
+          yStart: 0.90, yEnd: 0.84, arch: 0.02,
+          freq1: 3.4, spd1: 0.21, ph1: 4.2, amp1: 18 * ampScale,
+          freq2: 6.9, spd2: 0.15, ph2: 0.9, amp2: 7 * ampScale,
+          freq3: 2.0, spd3: 0.09, ph3: 1.5, amp3: 5 * ampScale,
+          pWeight: 8
+        };
+        drawFilledRibbon(
+          botFrontCfg, t,
+          [[2, 44, 34, 0.62], [3, 28, 22, 0.72], [2, 16, 13, 0.82]],
+          [[5, 150, 105, 0.16], [13, 148, 136, 0.20], [4, 120, 87, 0.22]],
+          m, steps
+        );
+
+        // 7. Pulsos luminosos viajando a lo largo de la cinta protagonista (firma PulseFlow)
+        drawTravelingPulse(heroMeshCfg, 0.0,   0.16, 0.36, 0.13, 0.08, 0.20, [110, 231, 183, 1], [5, 150, 105, 1], m);
+        drawTravelingPulse(heroMeshCfg, -0.26, 0.16, 0.36, 0.095, 0.64, 0.17, [45, 212, 191, 1], [13, 148, 136, 1], m);
+        drawTravelingPulse(upperMeshCfg, 0.05, 0.095, 0.32, 0.08, 0.35, 0.16, [52, 211, 153, 1], [4, 120, 87, 1], m);
+
+        // 8. Micro-partículas flotantes sutiles
+        drawParticles(t, m);
+      }
+
+      function tick(ts) {
+        if (!running) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+        time += dt;
+        // Transición suave de color al alternar tema manual + parallax suave
+        themeMix += (targetMix - themeMix) * Math.min(1, dt * 7.5);
+        ptrX += (ptrTargetX - ptrX) * Math.min(1, dt * 4.0);
+        ptrY += (ptrTargetY - ptrY) * Math.min(1, dt * 4.0);
+        drawFrame(time);
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function shouldRun() {
+        return !prefersReduced && !document.hidden && !overlay.classList.contains('hidden');
+      }
+
+      function syncLoop() {
+        if (shouldRun()) {
+          if (!running) {
+            running = true;
+            lastTs = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        } else {
+          running = false;
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          if (!overlay.classList.contains('hidden')) {
+            themeMix = targetMix;
+            drawFrame(time);
+          }
+        }
+      }
+
+      window.pfSyncAuthWaveTheme = function(mode) {
+        targetMix = mode === 'light' ? 1 : 0;
+        if (!running) {
+          themeMix = targetMix;
+          drawFrame(time);
+        }
+      };
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pointermove', (ev) => {
+        if (!running || !width || !height) return;
+        ptrTargetX = (ev.clientX / width - 0.5) * 2;
+        ptrTargetY = (ev.clientY / height - 0.5) * 2;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        ptrTargetX = 0;
+        ptrTargetY = 0;
+      }, { passive: true });
+      document.addEventListener('visibilitychange', syncLoop);
+
+      if (typeof MutationObserver === 'function') {
+        const obs = new MutationObserver(syncLoop);
+        obs.observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      resize();
+      drawFrame(1.4); // Primer fotograma inmediatamente armonioso
+      time = 1.4;
+      syncLoop();
     })();
     </script>
 </body>
