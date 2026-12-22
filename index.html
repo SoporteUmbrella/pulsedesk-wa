@@ -727,7 +727,11 @@
             background: #ffffff !important;
             color: #0f172a !important;
         }
-        #pf-quote-preview-paper * { color: inherit; }
+        #pf-quote-preview-paper thead tr,
+        #pf-quote-preview-paper thead th {
+            background: #0f172a !important;
+            color: #ffffff !important;
+        }
         html[data-theme="light"] #pf-bcv-modal-rate { color: #047857 !important; }
 
 
@@ -1121,8 +1125,8 @@
                 radial-gradient(circle at 82% 85%, rgba(14, 165, 233, 0.11), transparent 42%),
                 #eef4f1 !important;
         }
-        html[data-theme="light"] #auth-overlay > div {
-            box-shadow: 0 28px 70px -22px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+        html[data-theme="light"] #auth-overlay .pf-auth-card {
+            box-shadow: 0 30px 75px -24px rgba(15, 23, 42, 0.20), 0 2px 10px -2px rgba(5, 150, 105, 0.08), 0 0 0 1px rgba(5, 150, 105, 0.14) !important;
         }
 
         /* --- Fondos semánticos suaves (badges, alerts, banners, KPI icons) --- */
@@ -2465,6 +2469,403 @@
             box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
         }
 
+
+        /* =====================================================================
+           v37 · LOGIN CON OLAS CORPORATIVAS DUALES + PULIDO VISUAL SIN FALLAS
+           ===================================================================== */
+
+        /* --- Paleta de olas corporativas y fondo por tema --- */
+        html[data-theme="dark"] {
+            --pf-auth-bg-1: #020605;
+            --pf-auth-bg-2: #06120e;
+            --pf-auth-bg-3: #040a09;
+            --pf-auth-grid-dot: rgba(52, 211, 153, 0.14);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.22);
+            --pf-auth-aurora-b: rgba(13, 148, 136, 0.18);
+            --pf-w-top-1a: rgba(6, 78, 59, 0.44);
+            --pf-w-top-1b: rgba(15, 118, 110, 0.28);
+            --pf-w-top-2a: rgba(4, 120, 87, 0.28);
+            --pf-w-top-2b: rgba(16, 185, 129, 0.20);
+            --pf-w-1a: rgba(6, 78, 59, 0.36);
+            --pf-w-1b: rgba(15, 118, 110, 0.28);
+            --pf-w-2a: rgba(4, 120, 87, 0.38);
+            --pf-w-2b: rgba(5, 150, 105, 0.30);
+            --pf-w-3a: rgba(13, 148, 136, 0.30);
+            --pf-w-3b: rgba(6, 95, 70, 0.46);
+            --pf-w-4a: rgba(2, 44, 34, 0.72);
+            --pf-w-4b: rgba(3, 15, 12, 0.88);
+            --pf-w-crest-a: #047857;
+            --pf-w-crest-b: #34d399;
+            --pf-w-crest-c: #14b8a6;
+        }
+        html[data-theme="light"] {
+            --pf-auth-bg-1: #f7fbf9;
+            --pf-auth-bg-2: #e7f3ee;
+            --pf-auth-bg-3: #f2f8f5;
+            --pf-auth-grid-dot: rgba(5, 150, 105, 0.16);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.18);
+            --pf-auth-aurora-b: rgba(20, 184, 166, 0.15);
+            --pf-w-top-1a: rgba(167, 243, 208, 0.56);
+            --pf-w-top-1b: rgba(153, 246, 228, 0.42);
+            --pf-w-top-2a: rgba(52, 211, 153, 0.26);
+            --pf-w-top-2b: rgba(20, 184, 166, 0.22);
+            --pf-w-1a: rgba(209, 250, 229, 0.74);
+            --pf-w-1b: rgba(204, 251, 241, 0.64);
+            --pf-w-2a: rgba(110, 231, 183, 0.48);
+            --pf-w-2b: rgba(94, 234, 212, 0.36);
+            --pf-w-3a: rgba(16, 185, 129, 0.32);
+            --pf-w-3b: rgba(13, 148, 136, 0.28);
+            --pf-w-4a: rgba(5, 150, 105, 0.22);
+            --pf-w-4b: rgba(15, 118, 110, 0.32);
+            --pf-w-crest-a: #10b981;
+            --pf-w-crest-b: #059669;
+            --pf-w-crest-c: #0d9488;
+        }
+        /* Clases stop-color compatibilidad total Chrome / Safari / Firefox */
+        .pf-stop-t1a { stop-color: var(--pf-w-top-1a); }
+        .pf-stop-t1b { stop-color: var(--pf-w-top-1b); }
+        .pf-stop-t2a { stop-color: var(--pf-w-top-2a); }
+        .pf-stop-t2b { stop-color: var(--pf-w-top-2b); }
+        .pf-stop-1a  { stop-color: var(--pf-w-1a); }
+        .pf-stop-1b  { stop-color: var(--pf-w-1b); }
+        .pf-stop-2a  { stop-color: var(--pf-w-2a); }
+        .pf-stop-2b  { stop-color: var(--pf-w-2b); }
+        .pf-stop-3a  { stop-color: var(--pf-w-3a); }
+        .pf-stop-3b  { stop-color: var(--pf-w-3b); }
+        .pf-stop-4a  { stop-color: var(--pf-w-4a); }
+        .pf-stop-4b  { stop-color: var(--pf-w-4b); }
+        .pf-stop-ca  { stop-color: var(--pf-w-crest-a); }
+        .pf-stop-cb  { stop-color: var(--pf-w-crest-b); }
+        .pf-stop-cc  { stop-color: var(--pf-w-crest-c); }
+
+        /* --- Escenario y olas fluidas del Login (100% seamless en cualquier ancho) --- */
+        #auth-overlay {
+            background: linear-gradient(155deg, var(--pf-auth-bg-1) 0%, var(--pf-auth-bg-2) 52%, var(--pf-auth-bg-3) 100%) !important;
+            isolation: isolate;
+        }
+        .pf-auth-wave-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: transparent;
+        }
+        .pf-auth-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(var(--pf-auth-grid-dot) 1px, transparent 1px);
+            background-size: 26px 26px;
+            -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 35%, transparent 100%);
+            mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 35%, transparent 100%);
+            opacity: 0.78;
+        }
+        .pf-auth-aurora {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(78px);
+            will-change: transform, opacity;
+        }
+        .pf-auth-aurora-a {
+            width: min(56vw, 680px);
+            height: min(56vw, 680px);
+            top: -16%;
+            left: -10%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, transparent 70%);
+            animation: pfAuroraFloat 18s ease-in-out infinite alternate;
+        }
+        .pf-auth-aurora-b {
+            width: min(52vw, 640px);
+            height: min(52vw, 640px);
+            bottom: -14%;
+            right: -8%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, transparent 70%);
+            animation: pfAuroraFloat 22s ease-in-out infinite alternate-reverse;
+        }
+        .pf-wave-strip {
+            position: absolute;
+            left: 0;
+            width: 200%;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .pf-wave-top {
+            top: 0;
+            height: clamp(120px, 23vh, 230px);
+            opacity: 0.94;
+        }
+        .pf-wave-bottom {
+            bottom: 0;
+            height: clamp(210px, 43vh, 420px);
+        }
+        .pf-anim-l-38 { animation: pfWaveSlideL 38s linear infinite; }
+        .pf-anim-r-28 { animation: pfWaveSlideR 28s linear infinite; }
+        .pf-anim-l-36 { animation: pfWaveSlideL 36s linear infinite; }
+        .pf-anim-r-26 { animation: pfWaveSlideR 26s linear infinite; }
+        .pf-anim-l-19 { animation: pfWaveSlideL 19s linear infinite; }
+        .pf-anim-r-30 { animation: pfWaveSlideR 30s linear infinite; }
+
+        @keyframes pfWaveSlideL {
+            0%   { transform: translate3d(0%, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes pfWaveSlideR {
+            0%   { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0%, 0, 0); }
+        }
+        @keyframes pfAuroraFloat {
+            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+            100% { transform: translate3d(38px, 24px, 0) scale(1.08); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pf-wave-strip, .pf-auth-aurora { animation: none !important; }
+        }
+
+        /* --- Tarjeta de Login Glassmorphism Ejecutiva --- */
+        #auth-overlay .pf-auth-card {
+            position: relative;
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        #auth-overlay .pf-auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #059669 0%, #34d399 45%, #14b8a6 78%, #047857 100%);
+            opacity: 0.94;
+            pointer-events: none;
+        }
+        html[data-theme="dark"] #auth-overlay .pf-auth-card {
+            background: rgba(8, 14, 12, 0.82) !important;
+            border: 1px solid rgba(52, 211, 153, 0.22) !important;
+            box-shadow:
+                0 32px 72px -20px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+                0 1px 0 rgba(167, 243, 208, 0.14) inset !important;
+        }
+        html[data-theme="light"] #auth-overlay .pf-auth-card {
+            background: rgba(255, 255, 255, 0.86) !important;
+            border: 1px solid rgba(5, 150, 105, 0.18) !important;
+            box-shadow:
+                0 28px 66px -24px rgba(15, 23, 42, 0.22),
+                0 8px 24px -14px rgba(5, 150, 105, 0.18),
+                0 1px 0 rgba(255, 255, 255, 0.95) inset !important;
+        }
+        html[data-theme="dark"] #auth-overlay .pf-auth-card input {
+            background-color: rgba(4, 9, 8, 0.78) !important;
+            border-color: rgba(148, 163, 184, 0.20) !important;
+        }
+        html[data-theme="light"] #auth-overlay .pf-auth-card input {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border-color: #c5d6ce !important;
+        }
+        #auth-overlay #auth-login-submit {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        #auth-overlay #auth-login-submit:hover:not(:disabled) {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            transform: translateY(-0.5px);
+        }
+        #auth-overlay #auth-login-submit:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        html[data-theme="dark"] #auth-overlay #auth-diag-panel,
+        html[data-theme="dark"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
+            background-color: rgba(6, 12, 10, 0.72) !important;
+            border-color: rgba(148, 163, 184, 0.16) !important;
+        }
+        html[data-theme="light"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
+            background-color: rgba(244, 249, 246, 0.85) !important;
+            border-color: #d4e0db !important;
+        }
+        html[data-theme="light"] #auth-overlay .pf-auth-card button[onclick="backToLogin()"] {
+            background-color: #e8f0ec !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd8d2 !important;
+        }
+        html[data-theme="light"] #auth-overlay .pf-auth-card button[onclick="backToLogin()"]:hover {
+            background-color: #dce7e2 !important;
+        }
+        .pf-auth-trust-foot {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            letter-spacing: 0.015em;
+        }
+        html[data-theme="dark"] .pf-auth-trust-foot {
+            background: rgba(6, 14, 11, 0.56);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            color: #a7f3d0;
+        }
+        html[data-theme="light"] .pf-auth-trust-foot {
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid rgba(5, 150, 105, 0.22);
+            color: #065f46;
+            box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.18);
+        }
+        #pf-theme-toggle-auth {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        html[data-theme="light"] #pf-theme-toggle-auth .pf-theme-icon,
+        html[data-theme="light"] #pf-theme-toggle-header .pf-theme-icon,
+        html[data-theme="light"] #pf-theme-toggle-sidebar .pf-theme-icon {
+            color: #047857 !important;
+        }
+
+        /* =====================================================================
+           CORRECCIÓN COMPLETA DE BOTONES SÓLIDOS CON TEXTO BLANCO (TEMA CLARO)
+           ===================================================================== */
+        html[data-theme="light"] .bg-amber-600\/90,
+        html[data-theme="light"] .bg-amber-600\/90 *,
+        html[data-theme="light"] .bg-emerald-600\/80,
+        html[data-theme="light"] .bg-emerald-600\/80 *,
+        html[data-theme="light"] .bg-emerald-600\/90,
+        html[data-theme="light"] .bg-emerald-600\/90 *,
+        html[data-theme="light"] .bg-sky-700\/80,
+        html[data-theme="light"] .bg-sky-700\/80 *,
+        html[data-theme="light"] .bg-violet-600,
+        html[data-theme="light"] .bg-violet-600 *,
+        html[data-theme="light"] .bg-violet-600\/80,
+        html[data-theme="light"] .bg-violet-600\/80 *,
+        html[data-theme="light"] .bg-pink-600,
+        html[data-theme="light"] .bg-pink-600 *,
+        html[data-theme="light"] .bg-teal-600,
+        html[data-theme="light"] .bg-teal-600 *,
+        html[data-theme="light"] .bg-brand-700,
+        html[data-theme="light"] .bg-brand-700 *,
+        html[data-theme="light"] .bg-forest-500,
+        html[data-theme="light"] .bg-forest-500 *,
+        html[data-theme="light"] .hover\:bg-emerald-500:hover,
+        html[data-theme="light"] .hover\:bg-emerald-500:hover *,
+        html[data-theme="light"] .hover\:bg-forest-500:hover,
+        html[data-theme="light"] .hover\:bg-forest-500:hover *,
+        html[data-theme="light"] .hover\:bg-amber-500:hover,
+        html[data-theme="light"] .hover\:bg-amber-500:hover *,
+        html[data-theme="light"] .hover\:bg-sky-500:hover,
+        html[data-theme="light"] .hover\:bg-sky-500:hover *,
+        html[data-theme="light"] .hover\:bg-sky-600:hover,
+        html[data-theme="light"] .hover\:bg-sky-600:hover *,
+        html[data-theme="light"] .hover\:bg-violet-500:hover,
+        html[data-theme="light"] .hover\:bg-violet-500:hover *,
+        html[data-theme="light"] .hover\:bg-pink-500:hover,
+        html[data-theme="light"] .hover\:bg-pink-500:hover *,
+        html[data-theme="light"] .hover\:bg-rose-500:hover,
+        html[data-theme="light"] .hover\:bg-rose-500:hover *,
+        html[data-theme="light"] .hover\:bg-teal-600:hover,
+        html[data-theme="light"] .hover\:bg-teal-600:hover * {
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-secondary-action-btn {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+            border: 1px solid #1e293b !important;
+        }
+        html[data-theme="light"] .pf-secondary-action-btn *,
+        html[data-theme="light"] .pf-secondary-action-btn:hover * {
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-secondary-action-btn:hover {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+        /* Sandbox warning bubble + escalation pill legibility */
+        html[data-theme="light"] .pf-sandbox-warn-bubble {
+            background-color: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.45) !important;
+            color: #78350f !important;
+        }
+        html[data-theme="light"] .pf-sandbox-warn-bubble .text-amber-300,
+        html[data-theme="light"] .pf-sandbox-warn-bubble button {
+            color: #92400e !important;
+        }
+        html[data-theme="light"] .gemini-gradient .bg-amber-950\/75 {
+            background-color: rgba(120, 53, 15, 0.85) !important;
+            border-color: rgba(253, 230, 138, 0.6) !important;
+            color: #fef3c7 !important;
+        }
+        /* Legacy inline modals polished in both themes */
+        html[data-theme="dark"] #pdAdminCardActionModal [style*="background:#0f172a"],
+        html[data-theme="dark"] #pdMetaWebhookModal [style*="background:#0f172a"] {
+            background: #080d0b !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+            box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.9) !important;
+        }
+        html[data-theme="light"] #pdAdminCardActionModal [style*="border:1px solid #334155"],
+        html[data-theme="light"] #pdMetaWebhookModal [style*="border:1px solid #334155"] {
+            border-color: #cbd8d2 !important;
+        }
+
+        /* --- Acabado uniforme en vistas internas y modales (ambos temas) --- */
+        html[data-theme="dark"] #view-pulsedesk,
+        html[data-theme="dark"] #view-ai-training,
+        html[data-theme="dark"] #view-users,
+        html[data-theme="dark"] #view-audit,
+        html[data-theme="dark"] #view-reports,
+        html[data-theme="dark"] #view-catalog,
+        html[data-theme="dark"] #view-campaigns,
+        html[data-theme="dark"] #view-saas {
+            background-color: var(--pf-dark-canvas) !important;
+        }
+        html[data-theme="dark"] #view-json {
+            background: radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.08), transparent 44%), var(--pf-dark-canvas) !important;
+        }
+        html[data-theme="light"] #view-pulsedesk,
+        html[data-theme="light"] #view-ai-training,
+        html[data-theme="light"] #view-users,
+        html[data-theme="light"] #view-audit,
+        html[data-theme="light"] #view-reports,
+        html[data-theme="light"] #view-catalog,
+        html[data-theme="light"] #view-campaigns,
+        html[data-theme="light"] #view-saas,
+        html[data-theme="light"] #view-inbox {
+            background-color: var(--pf-bg-canvas) !important;
+        }
+        html[data-theme="light"] #pf-inc-subtabs {
+            box-shadow: var(--pf-shadow-card);
+            border-color: var(--pf-border) !important;
+        }
+        html[data-theme="dark"] #pf-inc-subtabs {
+            background-color: #080d0b !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        html[data-theme="dark"] [id^="modal-"] > div {
+            background-color: #080d0b !important;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+            box-shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        }
+        html[data-theme="light"] [id^="modal-"] > div {
+            border-color: rgba(15, 23, 42, 0.09) !important;
+            box-shadow: 0 26px 64px -20px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(5, 150, 105, 0.10) !important;
+        }
+        #modal-media-lightbox > div {
+            background-color: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] main > div.sticky {
+            background: rgba(8, 13, 11, 0.92) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        html[data-theme="light"] main > div.sticky {
+            background: rgba(255, 255, 255, 0.93) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-color: var(--pf-border) !important;
+            box-shadow: 0 2px 12px -10px rgba(15, 23, 42, 0.18);
+        }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid rgba(16, 185, 129, 0.55);
+            outline-offset: 1px;
+        }
+
         /* =====================================================================
            ADAPTACIÓN MÓVIL & TABLET (SIN AFECTAR PC / DESKTOP >= 1024px)
            ===================================================================== */
@@ -2712,7 +3113,7 @@
                 padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) !important;
                 align-items: center !important;
             }
-            #auth-overlay > div {
+            #auth-overlay .pf-auth-card {
                 padding: 1.25rem !important;
                 border-radius: 1.25rem !important;
             }
@@ -2869,8 +3270,107 @@
     <!-- ===================================================================== -->
     <!-- PANTALLA DE ACCESO EMPRESARIAL (LISTA BLANCA + SCRYPT /api/auth)      -->
     <!-- ===================================================================== -->
-    <div id="auth-overlay" class="fixed inset-0 z-[90] flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden my-auto">
+    <div id="auth-overlay" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-4 overflow-y-auto">
+        <!-- Fondo creativo de olas corporativas reactivo al tema Claro / Oscuro -->
+        <div class="pf-auth-wave-bg" aria-hidden="true">
+            <div class="pf-auth-aurora pf-auth-aurora-a"></div>
+            <div class="pf-auth-aurora pf-auth-aurora-b"></div>
+            <div class="pf-auth-grid"></div>
+
+            <!-- Olas superiores fluidas -->
+            <div class="pf-wave-strip pf-wave-top pf-anim-l-38">
+                <svg viewBox="0 0 2880 260" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveTopGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-t1a" />
+                            <stop offset="50%" class="pf-stop-t1b" />
+                            <stop offset="100%" class="pf-stop-t1a" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveTopGrad1)" d="M0.0,161.70 C20.0,165.84 40.0,169.13 60.0,171.24 C80.0,173.35 100.0,174.27 120.0,174.35 C140.0,174.43 160.0,173.26 180.0,171.73 C200.0,170.21 220.0,167.64 240.0,165.18 C260.0,162.72 280.0,159.63 300.0,156.99 C320.0,154.35 340.0,151.55 360.0,149.34 C380.0,147.13 400.0,145.18 420.0,143.71 C440.0,142.23 460.0,141.27 480.0,140.48 C500.0,139.69 520.0,139.44 540.0,138.97 C560.0,138.51 580.0,138.37 600.0,137.68 C620.0,136.99 640.0,136.28 660.0,134.83 C680.0,133.38 700.0,131.52 720.0,128.99 C740.0,126.45 760.0,123.23 780.0,119.62 C800.0,116.01 820.0,111.62 840.0,107.34 C860.0,103.05 880.0,98.15 900.0,93.90 C920.0,89.64 940.0,85.17 960.0,81.82 C980.0,78.47 1000.0,75.43 1020.0,73.79 C1040.0,72.15 1060.0,71.36 1080.0,71.97 C1100.0,72.58 1120.0,74.46 1140.0,77.44 C1160.0,80.42 1180.0,84.84 1200.0,89.83 C1220.0,94.83 1240.0,101.15 1260.0,107.40 C1280.0,113.64 1300.0,120.82 1320.0,127.32 C1340.0,133.82 1360.0,140.67 1380.0,146.40 C1400.0,152.13 1420.0,157.56 1440.0,161.70 C1460.0,165.84 1480.0,169.13 1500.0,171.24 C1520.0,173.35 1540.0,174.27 1560.0,174.35 C1580.0,174.43 1600.0,173.26 1620.0,171.73 C1640.0,170.21 1660.0,167.64 1680.0,165.18 C1700.0,162.72 1720.0,159.63 1740.0,156.99 C1760.0,154.35 1780.0,151.55 1800.0,149.34 C1820.0,147.13 1840.0,145.18 1860.0,143.71 C1880.0,142.23 1900.0,141.27 1920.0,140.48 C1940.0,139.69 1960.0,139.44 1980.0,138.97 C2000.0,138.51 2020.0,138.37 2040.0,137.68 C2060.0,136.99 2080.0,136.28 2100.0,134.83 C2120.0,133.38 2140.0,131.52 2160.0,128.99 C2180.0,126.45 2200.0,123.23 2220.0,119.62 C2240.0,116.01 2260.0,111.62 2280.0,107.34 C2300.0,103.05 2320.0,98.15 2340.0,93.90 C2360.0,89.64 2380.0,85.17 2400.0,81.82 C2420.0,78.47 2440.0,75.43 2460.0,73.79 C2480.0,72.15 2500.0,71.36 2520.0,71.97 C2540.0,72.58 2560.0,74.46 2580.0,77.44 C2600.0,80.42 2620.0,84.84 2640.0,89.83 C2660.0,94.83 2680.0,101.15 2700.0,107.40 C2720.0,113.64 2740.0,120.82 2760.0,127.32 C2780.0,133.82 2800.0,140.67 2820.0,146.40 C2840.0,152.13 2860.0,157.56 2880.0,161.70 L2880,0 L0,0 Z"></path>
+                </svg>
+            </div>
+            <div class="pf-wave-strip pf-wave-top pf-anim-r-28">
+                <svg viewBox="0 0 2880 260" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveTopGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-t2a" />
+                            <stop offset="50%" class="pf-stop-t2b" />
+                            <stop offset="100%" class="pf-stop-t2a" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveTopGrad2)" d="M0.0,115.35 C20.0,115.98 40.0,116.22 60.0,115.56 C80.0,114.89 100.0,113.51 120.0,111.36 C140.0,109.21 160.0,106.15 180.0,102.64 C200.0,99.14 220.0,94.73 240.0,90.33 C260.0,85.94 280.0,80.86 300.0,76.27 C320.0,71.69 340.0,66.81 360.0,62.81 C380.0,58.81 400.0,55.00 420.0,52.27 C440.0,49.54 460.0,47.45 480.0,46.41 C500.0,45.38 520.0,45.31 540.0,46.05 C560.0,46.80 580.0,48.62 600.0,50.87 C620.0,53.12 640.0,56.34 660.0,59.54 C680.0,62.74 700.0,66.60 720.0,70.07 C740.0,73.54 760.0,77.26 780.0,80.35 C800.0,83.45 820.0,86.37 840.0,88.63 C860.0,90.89 880.0,92.66 900.0,93.93 C920.0,95.20 940.0,95.83 960.0,96.24 C980.0,96.65 1000.0,96.47 1020.0,96.39 C1040.0,96.31 1060.0,95.86 1080.0,95.77 C1100.0,95.67 1120.0,95.52 1140.0,95.82 C1160.0,96.12 1180.0,96.67 1200.0,97.59 C1220.0,98.52 1240.0,99.88 1260.0,101.37 C1280.0,102.87 1300.0,104.82 1320.0,106.56 C1340.0,108.30 1360.0,110.34 1380.0,111.80 C1400.0,113.27 1420.0,114.72 1440.0,115.35 C1460.0,115.98 1480.0,116.22 1500.0,115.56 C1520.0,114.89 1540.0,113.51 1560.0,111.36 C1580.0,109.21 1600.0,106.15 1620.0,102.64 C1640.0,99.14 1660.0,94.73 1680.0,90.33 C1700.0,85.94 1720.0,80.86 1740.0,76.27 C1760.0,71.69 1780.0,66.81 1800.0,62.81 C1820.0,58.81 1840.0,55.00 1860.0,52.27 C1880.0,49.54 1900.0,47.45 1920.0,46.41 C1940.0,45.38 1960.0,45.31 1980.0,46.05 C2000.0,46.80 2020.0,48.62 2040.0,50.87 C2060.0,53.12 2080.0,56.34 2100.0,59.54 C2120.0,62.74 2140.0,66.60 2160.0,70.07 C2180.0,73.54 2200.0,77.26 2220.0,80.35 C2240.0,83.45 2260.0,86.37 2280.0,88.63 C2300.0,90.89 2320.0,92.66 2340.0,93.93 C2360.0,95.20 2380.0,95.83 2400.0,96.24 C2420.0,96.65 2440.0,96.47 2460.0,96.39 C2480.0,96.31 2500.0,95.86 2520.0,95.77 C2540.0,95.67 2560.0,95.52 2580.0,95.82 C2600.0,96.12 2620.0,96.67 2640.0,97.59 C2660.0,98.52 2680.0,99.88 2700.0,101.37 C2720.0,102.87 2740.0,104.82 2760.0,106.56 C2780.0,108.30 2800.0,110.34 2820.0,111.80 C2840.0,113.27 2860.0,114.72 2880.0,115.35 L2880,0 L0,0 Z"></path>
+                </svg>
+            </div>
+
+            <!-- Olas inferiores en capas + crestas luminosas (evocan el pulso PulseFlow) -->
+            <div class="pf-wave-strip pf-wave-bottom pf-anim-l-36">
+                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveBotGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" class="pf-stop-1a" />
+                            <stop offset="50%" class="pf-stop-1b" />
+                            <stop offset="100%" class="pf-stop-1a" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveBotGrad1)" d="M0.0,149.61 C20.0,155.07 40.0,159.88 60.0,163.36 C80.0,166.83 100.0,169.16 120.0,170.45 C140.0,171.73 160.0,171.68 180.0,171.09 C200.0,170.51 220.0,168.71 240.0,166.94 C260.0,165.18 280.0,162.60 300.0,160.51 C320.0,158.42 340.0,156.06 360.0,154.39 C380.0,152.73 400.0,151.32 420.0,150.53 C440.0,149.74 460.0,149.56 480.0,149.66 C500.0,149.76 520.0,150.55 540.0,151.13 C560.0,151.72 580.0,152.79 600.0,153.16 C620.0,153.54 640.0,153.97 660.0,153.38 C680.0,152.79 700.0,151.74 720.0,149.61 C740.0,147.47 760.0,144.44 780.0,140.58 C800.0,136.72 820.0,131.73 840.0,126.45 C860.0,121.16 880.0,114.82 900.0,108.87 C920.0,102.91 940.0,96.29 960.0,90.73 C980.0,85.17 1000.0,79.57 1020.0,75.51 C1040.0,71.45 1060.0,68.06 1080.0,66.39 C1100.0,64.73 1120.0,64.35 1140.0,65.53 C1160.0,66.71 1180.0,69.55 1200.0,73.45 C1220.0,77.35 1240.0,82.96 1260.0,88.91 C1280.0,94.86 1300.0,102.21 1320.0,109.16 C1340.0,116.11 1360.0,123.86 1380.0,130.60 C1400.0,137.34 1420.0,144.15 1440.0,149.61 C1460.0,155.07 1480.0,159.88 1500.0,163.36 C1520.0,166.83 1540.0,169.16 1560.0,170.45 C1580.0,171.73 1600.0,171.68 1620.0,171.09 C1640.0,170.51 1660.0,168.71 1680.0,166.94 C1700.0,165.18 1720.0,162.60 1740.0,160.51 C1760.0,158.42 1780.0,156.06 1800.0,154.39 C1820.0,152.73 1840.0,151.32 1860.0,150.53 C1880.0,149.74 1900.0,149.56 1920.0,149.66 C1940.0,149.76 1960.0,150.55 1980.0,151.13 C2000.0,151.72 2020.0,152.79 2040.0,153.16 C2060.0,153.54 2080.0,153.97 2100.0,153.38 C2120.0,152.79 2140.0,151.74 2160.0,149.61 C2180.0,147.47 2200.0,144.44 2220.0,140.58 C2240.0,136.72 2260.0,131.73 2280.0,126.45 C2300.0,121.16 2320.0,114.82 2340.0,108.87 C2360.0,102.91 2380.0,96.29 2400.0,90.73 C2420.0,85.17 2440.0,79.57 2460.0,75.51 C2480.0,71.45 2500.0,68.06 2520.0,66.39 C2540.0,64.73 2560.0,64.35 2580.0,65.53 C2600.0,66.71 2620.0,69.55 2640.0,73.45 C2660.0,77.35 2680.0,82.96 2700.0,88.91 C2720.0,94.86 2740.0,102.21 2760.0,109.16 C2780.0,116.11 2800.0,123.86 2820.0,130.60 C2840.0,137.34 2860.0,144.15 2880.0,149.61 L2880,420 L0,420 Z"></path>
+                </svg>
+            </div>
+            <div class="pf-wave-strip pf-wave-bottom pf-anim-r-26">
+                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveBotGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-2a" />
+                            <stop offset="50%" class="pf-stop-2b" />
+                            <stop offset="100%" class="pf-stop-2a" />
+                        </linearGradient>
+                        <linearGradient id="pfWaveCrestGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-ca" stop-opacity="0.18" />
+                            <stop offset="25%" class="pf-stop-cb" stop-opacity="0.88" />
+                            <stop offset="50%" class="pf-stop-cc" stop-opacity="0.38" />
+                            <stop offset="75%" class="pf-stop-cb" stop-opacity="0.88" />
+                            <stop offset="100%" class="pf-stop-ca" stop-opacity="0.18" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveBotGrad2)" d="M0.0,229.21 C20.0,225.86 40.0,221.34 60.0,216.84 C80.0,212.35 100.0,207.05 120.0,202.25 C140.0,197.45 160.0,192.35 180.0,188.03 C200.0,183.71 220.0,179.61 240.0,176.34 C260.0,173.08 280.0,170.42 300.0,168.44 C320.0,166.46 340.0,165.28 360.0,164.47 C380.0,163.65 400.0,163.59 420.0,163.54 C440.0,163.48 460.0,163.95 480.0,164.13 C500.0,164.31 520.0,164.67 540.0,164.60 C560.0,164.53 580.0,164.30 600.0,163.71 C620.0,163.13 640.0,162.16 660.0,161.08 C680.0,160.01 700.0,158.51 720.0,157.29 C740.0,156.06 760.0,154.57 780.0,153.73 C800.0,152.89 820.0,152.12 840.0,152.25 C860.0,152.39 880.0,152.98 900.0,154.55 C920.0,156.12 940.0,158.49 960.0,161.66 C980.0,164.83 1000.0,169.00 1020.0,173.56 C1040.0,178.12 1060.0,183.65 1080.0,189.04 C1100.0,194.42 1120.0,200.50 1140.0,205.89 C1160.0,211.27 1180.0,216.88 1200.0,221.37 C1220.0,225.86 1240.0,230.01 1260.0,232.82 C1280.0,235.64 1300.0,237.60 1320.0,238.28 C1340.0,238.96 1360.0,238.42 1380.0,236.91 C1400.0,235.40 1420.0,232.55 1440.0,229.21 C1460.0,225.86 1480.0,221.34 1500.0,216.84 C1520.0,212.35 1540.0,207.05 1560.0,202.25 C1580.0,197.45 1600.0,192.35 1620.0,188.03 C1640.0,183.71 1660.0,179.61 1680.0,176.34 C1700.0,173.08 1720.0,170.42 1740.0,168.44 C1760.0,166.46 1780.0,165.28 1800.0,164.47 C1820.0,163.65 1840.0,163.59 1860.0,163.54 C1880.0,163.48 1900.0,163.95 1920.0,164.13 C1940.0,164.31 1960.0,164.67 1980.0,164.60 C2000.0,164.53 2020.0,164.30 2040.0,163.71 C2060.0,163.13 2080.0,162.16 2100.0,161.08 C2120.0,160.01 2140.0,158.51 2160.0,157.29 C2180.0,156.06 2200.0,154.57 2220.0,153.73 C2240.0,152.89 2260.0,152.12 2280.0,152.25 C2300.0,152.39 2320.0,152.98 2340.0,154.55 C2360.0,156.12 2380.0,158.49 2400.0,161.66 C2420.0,164.83 2440.0,169.00 2460.0,173.56 C2480.0,178.12 2500.0,183.65 2520.0,189.04 C2540.0,194.42 2560.0,200.50 2580.0,205.89 C2600.0,211.27 2620.0,216.88 2640.0,221.37 C2660.0,225.86 2680.0,230.01 2700.0,232.82 C2720.0,235.64 2740.0,237.60 2760.0,238.28 C2780.0,238.96 2800.0,238.42 2820.0,236.91 C2840.0,235.40 2860.0,232.55 2880.0,229.21 L2880,420 L0,420 Z"></path>
+                    <path fill="none" stroke="url(#pfWaveCrestGrad1)" stroke-width="2.2" d="M0.0,226.21 C20.0,222.86 40.0,218.34 60.0,213.84 C80.0,209.35 100.0,204.05 120.0,199.25 C140.0,194.45 160.0,189.35 180.0,185.03 C200.0,180.71 220.0,176.61 240.0,173.34 C260.0,170.08 280.0,167.42 300.0,165.44 C320.0,163.46 340.0,162.28 360.0,161.47 C380.0,160.65 400.0,160.59 420.0,160.54 C440.0,160.48 460.0,160.95 480.0,161.13 C500.0,161.31 520.0,161.67 540.0,161.60 C560.0,161.53 580.0,161.30 600.0,160.71 C620.0,160.13 640.0,159.16 660.0,158.08 C680.0,157.01 700.0,155.51 720.0,154.29 C740.0,153.06 760.0,151.57 780.0,150.73 C800.0,149.89 820.0,149.12 840.0,149.25 C860.0,149.39 880.0,149.98 900.0,151.55 C920.0,153.12 940.0,155.49 960.0,158.66 C980.0,161.83 1000.0,166.00 1020.0,170.56 C1040.0,175.12 1060.0,180.65 1080.0,186.04 C1100.0,191.42 1120.0,197.50 1140.0,202.89 C1160.0,208.27 1180.0,213.88 1200.0,218.37 C1220.0,222.86 1240.0,227.01 1260.0,229.82 C1280.0,232.64 1300.0,234.60 1320.0,235.28 C1340.0,235.96 1360.0,235.42 1380.0,233.91 C1400.0,232.40 1420.0,229.55 1440.0,226.21 C1460.0,222.86 1480.0,218.34 1500.0,213.84 C1520.0,209.35 1540.0,204.05 1560.0,199.25 C1580.0,194.45 1600.0,189.35 1620.0,185.03 C1640.0,180.71 1660.0,176.61 1680.0,173.34 C1700.0,170.08 1720.0,167.42 1740.0,165.44 C1760.0,163.46 1780.0,162.28 1800.0,161.47 C1820.0,160.65 1840.0,160.59 1860.0,160.54 C1880.0,160.48 1900.0,160.95 1920.0,161.13 C1940.0,161.31 1960.0,161.67 1980.0,161.60 C2000.0,161.53 2020.0,161.30 2040.0,160.71 C2060.0,160.13 2080.0,159.16 2100.0,158.08 C2120.0,157.01 2140.0,155.51 2160.0,154.29 C2180.0,153.06 2200.0,151.57 2220.0,150.73 C2240.0,149.89 2260.0,149.12 2280.0,149.25 C2300.0,149.39 2320.0,149.98 2340.0,151.55 C2360.0,153.12 2380.0,155.49 2400.0,158.66 C2420.0,161.83 2440.0,166.00 2460.0,170.56 C2480.0,175.12 2500.0,180.65 2520.0,186.04 C2540.0,191.42 2560.0,197.50 2580.0,202.89 C2600.0,208.27 2620.0,213.88 2640.0,218.37 C2660.0,222.86 2680.0,227.01 2700.0,229.82 C2720.0,232.64 2740.0,234.60 2760.0,235.28 C2780.0,235.96 2800.0,235.42 2820.0,233.91 C2840.0,232.40 2860.0,229.55 2880.0,226.21"></path>
+                </svg>
+            </div>
+            <div class="pf-wave-strip pf-wave-bottom pf-anim-l-19">
+                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveBotGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-3a" />
+                            <stop offset="50%" class="pf-stop-3b" />
+                            <stop offset="100%" class="pf-stop-3a" />
+                        </linearGradient>
+                        <linearGradient id="pfWaveCrestGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-ca" stop-opacity="0.14" />
+                            <stop offset="25%" class="pf-stop-cb" stop-opacity="0.70" />
+                            <stop offset="50%" class="pf-stop-cc" stop-opacity="0.30" />
+                            <stop offset="75%" class="pf-stop-cb" stop-opacity="0.70" />
+                            <stop offset="100%" class="pf-stop-ca" stop-opacity="0.14" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveBotGrad3)" d="M0.0,236.29 C20.0,235.96 40.0,235.73 60.0,235.06 C80.0,234.40 100.0,233.53 120.0,232.28 C140.0,231.04 160.0,229.39 180.0,227.59 C200.0,225.80 220.0,223.55 240.0,221.51 C260.0,219.47 280.0,217.12 300.0,215.34 C320.0,213.57 340.0,211.78 360.0,210.85 C380.0,209.92 400.0,209.36 420.0,209.78 C440.0,210.19 460.0,211.33 480.0,213.34 C500.0,215.34 520.0,218.30 540.0,221.83 C560.0,225.35 580.0,229.86 600.0,234.47 C620.0,239.09 640.0,244.50 660.0,249.53 C680.0,254.55 700.0,259.99 720.0,264.61 C740.0,269.24 760.0,273.79 780.0,277.27 C800.0,280.76 820.0,283.68 840.0,285.50 C860.0,287.33 880.0,288.22 900.0,288.20 C920.0,288.18 940.0,287.05 960.0,285.37 C980.0,283.69 1000.0,280.96 1020.0,278.11 C1040.0,275.25 1060.0,271.62 1080.0,268.24 C1100.0,264.87 1120.0,261.11 1140.0,257.88 C1160.0,254.66 1180.0,251.46 1200.0,248.88 C1220.0,246.29 1240.0,244.09 1260.0,242.38 C1280.0,240.68 1300.0,239.54 1320.0,238.64 C1340.0,237.75 1360.0,237.42 1380.0,237.02 C1400.0,236.63 1420.0,236.62 1440.0,236.29 C1460.0,235.96 1480.0,235.73 1500.0,235.06 C1520.0,234.40 1540.0,233.53 1560.0,232.28 C1580.0,231.04 1600.0,229.39 1620.0,227.59 C1640.0,225.80 1660.0,223.55 1680.0,221.51 C1700.0,219.47 1720.0,217.12 1740.0,215.34 C1760.0,213.57 1780.0,211.78 1800.0,210.85 C1820.0,209.92 1840.0,209.36 1860.0,209.78 C1880.0,210.19 1900.0,211.33 1920.0,213.34 C1940.0,215.34 1960.0,218.30 1980.0,221.83 C2000.0,225.35 2020.0,229.86 2040.0,234.47 C2060.0,239.09 2080.0,244.50 2100.0,249.53 C2120.0,254.55 2140.0,259.99 2160.0,264.61 C2180.0,269.24 2200.0,273.79 2220.0,277.27 C2240.0,280.76 2260.0,283.68 2280.0,285.50 C2300.0,287.33 2320.0,288.22 2340.0,288.20 C2360.0,288.18 2380.0,287.05 2400.0,285.37 C2420.0,283.69 2440.0,280.96 2460.0,278.11 C2480.0,275.25 2500.0,271.62 2520.0,268.24 C2540.0,264.87 2560.0,261.11 2580.0,257.88 C2600.0,254.66 2620.0,251.46 2640.0,248.88 C2660.0,246.29 2680.0,244.09 2700.0,242.38 C2720.0,240.68 2740.0,239.54 2760.0,238.64 C2780.0,237.75 2800.0,237.42 2820.0,237.02 C2840.0,236.63 2860.0,236.62 2880.0,236.29 L2880,420 L0,420 Z"></path>
+                    <path fill="none" stroke="url(#pfWaveCrestGrad2)" stroke-width="1.7" d="M0.0,233.29 C20.0,232.96 40.0,232.73 60.0,232.06 C80.0,231.40 100.0,230.53 120.0,229.28 C140.0,228.04 160.0,226.39 180.0,224.59 C200.0,222.80 220.0,220.55 240.0,218.51 C260.0,216.47 280.0,214.12 300.0,212.34 C320.0,210.57 340.0,208.78 360.0,207.85 C380.0,206.92 400.0,206.36 420.0,206.78 C440.0,207.19 460.0,208.33 480.0,210.34 C500.0,212.34 520.0,215.30 540.0,218.83 C560.0,222.35 580.0,226.86 600.0,231.47 C620.0,236.09 640.0,241.50 660.0,246.53 C680.0,251.55 700.0,256.99 720.0,261.61 C740.0,266.24 760.0,270.79 780.0,274.27 C800.0,277.76 820.0,280.68 840.0,282.50 C860.0,284.33 880.0,285.22 900.0,285.20 C920.0,285.18 940.0,284.05 960.0,282.37 C980.0,280.69 1000.0,277.96 1020.0,275.11 C1040.0,272.25 1060.0,268.62 1080.0,265.24 C1100.0,261.87 1120.0,258.11 1140.0,254.88 C1160.0,251.66 1180.0,248.46 1200.0,245.88 C1220.0,243.29 1240.0,241.09 1260.0,239.38 C1280.0,237.68 1300.0,236.54 1320.0,235.64 C1340.0,234.75 1360.0,234.42 1380.0,234.02 C1400.0,233.63 1420.0,233.62 1440.0,233.29 C1460.0,232.96 1480.0,232.73 1500.0,232.06 C1520.0,231.40 1540.0,230.53 1560.0,229.28 C1580.0,228.04 1600.0,226.39 1620.0,224.59 C1640.0,222.80 1660.0,220.55 1680.0,218.51 C1700.0,216.47 1720.0,214.12 1740.0,212.34 C1760.0,210.57 1780.0,208.78 1800.0,207.85 C1820.0,206.92 1840.0,206.36 1860.0,206.78 C1880.0,207.19 1900.0,208.33 1920.0,210.34 C1940.0,212.34 1960.0,215.30 1980.0,218.83 C2000.0,222.35 2020.0,226.86 2040.0,231.47 C2060.0,236.09 2080.0,241.50 2100.0,246.53 C2120.0,251.55 2140.0,256.99 2160.0,261.61 C2180.0,266.24 2200.0,270.79 2220.0,274.27 C2240.0,277.76 2260.0,280.68 2280.0,282.50 C2300.0,284.33 2320.0,285.22 2340.0,285.20 C2360.0,285.18 2380.0,284.05 2400.0,282.37 C2420.0,280.69 2440.0,277.96 2460.0,275.11 C2480.0,272.25 2500.0,268.62 2520.0,265.24 C2540.0,261.87 2560.0,258.11 2580.0,254.88 C2600.0,251.66 2620.0,248.46 2640.0,245.88 C2660.0,243.29 2680.0,241.09 2700.0,239.38 C2720.0,237.68 2740.0,236.54 2760.0,235.64 C2780.0,234.75 2800.0,234.42 2820.0,234.02 C2840.0,233.63 2860.0,233.62 2880.0,233.29"></path>
+                </svg>
+            </div>
+            <div class="pf-wave-strip pf-wave-bottom pf-anim-r-30">
+                <svg viewBox="0 0 2880 420" preserveAspectRatio="none" class="w-full h-full block">
+                    <defs>
+                        <linearGradient id="pfWaveBotGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pf-stop-4a" />
+                            <stop offset="50%" class="pf-stop-4b" />
+                            <stop offset="100%" class="pf-stop-4a" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#pfWaveBotGrad4)" d="M0.0,293.40 C20.0,293.77 40.0,293.92 60.0,294.05 C80.0,294.17 100.0,294.07 120.0,294.13 C140.0,294.19 160.0,294.14 180.0,294.43 C200.0,294.72 220.0,295.08 240.0,295.86 C260.0,296.65 280.0,297.70 300.0,299.15 C320.0,300.60 340.0,302.45 360.0,304.55 C380.0,306.65 400.0,309.20 420.0,311.74 C440.0,314.27 460.0,317.18 480.0,319.77 C500.0,322.37 520.0,325.13 540.0,327.33 C560.0,329.52 580.0,331.60 600.0,332.95 C620.0,334.30 640.0,335.24 660.0,335.44 C680.0,335.64 700.0,335.19 720.0,334.13 C740.0,333.07 760.0,331.26 780.0,329.09 C800.0,326.92 820.0,324.03 840.0,321.09 C860.0,318.16 880.0,314.69 900.0,311.48 C920.0,308.27 940.0,304.80 960.0,301.83 C980.0,298.85 1000.0,295.94 1020.0,293.63 C1040.0,291.31 1060.0,289.34 1080.0,287.92 C1100.0,286.50 1120.0,285.61 1140.0,285.13 C1160.0,284.64 1180.0,284.73 1200.0,285.00 C1220.0,285.28 1240.0,286.04 1260.0,286.76 C1280.0,287.49 1300.0,288.52 1320.0,289.36 C1340.0,290.19 1360.0,291.11 1380.0,291.79 C1400.0,292.46 1420.0,293.02 1440.0,293.40 C1460.0,293.77 1480.0,293.92 1500.0,294.05 C1520.0,294.17 1540.0,294.07 1560.0,294.13 C1580.0,294.19 1600.0,294.14 1620.0,294.43 C1640.0,294.72 1660.0,295.08 1680.0,295.86 C1700.0,296.65 1720.0,297.70 1740.0,299.15 C1760.0,300.60 1780.0,302.45 1800.0,304.55 C1820.0,306.65 1840.0,309.20 1860.0,311.74 C1880.0,314.27 1900.0,317.18 1920.0,319.77 C1940.0,322.37 1960.0,325.13 1980.0,327.33 C2000.0,329.52 2020.0,331.60 2040.0,332.95 C2060.0,334.30 2080.0,335.24 2100.0,335.44 C2120.0,335.64 2140.0,335.19 2160.0,334.13 C2180.0,333.07 2200.0,331.26 2220.0,329.09 C2240.0,326.92 2260.0,324.03 2280.0,321.09 C2300.0,318.16 2320.0,314.69 2340.0,311.48 C2360.0,308.27 2380.0,304.80 2400.0,301.83 C2420.0,298.85 2440.0,295.94 2460.0,293.63 C2480.0,291.31 2500.0,289.34 2520.0,287.92 C2540.0,286.50 2560.0,285.61 2580.0,285.13 C2600.0,284.64 2620.0,284.73 2640.0,285.00 C2660.0,285.28 2680.0,286.04 2700.0,286.76 C2720.0,287.49 2740.0,288.52 2760.0,289.36 C2780.0,290.19 2800.0,291.11 2820.0,291.79 C2840.0,292.46 2860.0,293.02 2880.0,293.40 L2880,420 L0,420 Z"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="pf-auth-stage my-auto w-full max-w-md relative z-10 flex flex-col items-center gap-3.5">
+        <div class="pf-auth-card bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden">
             <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-auth" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 text-[11px] font-bold">
                 <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 <span class="pf-theme-label hidden sm:inline">Claro</span>
@@ -3011,6 +3511,13 @@
                     <i class="fa-solid fa-arrow-left mr-1"></i> Volver a Iniciar Sesión
                 </button>
             </div>
+        </div>
+        <div class="pf-auth-trust-foot flex items-center justify-center gap-2 text-[10.5px] font-medium px-3.5 py-1.5 rounded-full select-none">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Acceso Corporativo Cifrado</span>
+            <span aria-hidden="true" class="opacity-45">·</span>
+            <span>Umbrella Technology LLC</span>
+        </div>
         </div>
     </div>
 
@@ -4361,7 +4868,7 @@
                                     <p class="text-[11px] text-slate-400">Define cómo habla, cotiza y escala tu agente en todos los canales.</p>
                                 </div>
                                 <button type="button" onclick="pfOptimizePromptWithAI()" id="ai-optimize-btn" class="px-3 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-sparkles"></i><span>Mejorar Prompt con IA</span>
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i><span>Mejorar Prompt con IA</span>
                                 </button>
                             </div>
 
@@ -6618,7 +7125,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 overflow-x-auto">
                     <button type="button" id="drv-tab-btn-conn" onclick="switchDriveTab('conn')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 text-white shrink-0 transition"><i class="fa-solid fa-plug mr-1"></i>Conexión y Pruebas</button>
-                    <button type="button" id="drv-tab-btn-vault" onclick="switchDriveTab('vault')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-shield-check mr-1 text-emerald-400"></i>Bóveda &amp; Verificación <span id="drv-vault-badge" class="ml-1 px-1.5 py-0.2 rounded-full bg-emerald-600/80 text-white text-[9px] font-bold">0</span></button>
+                    <button type="button" id="drv-tab-btn-vault" onclick="switchDriveTab('vault')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-shield-halved mr-1 text-emerald-400"></i>Bóveda &amp; Verificación <span id="drv-vault-badge" class="ml-1 px-1.5 py-0.2 rounded-full bg-emerald-600/80 text-white text-[9px] font-bold">0</span></button>
                     <button type="button" id="drv-tab-btn-guide" onclick="switchDriveTab('guide')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-book mr-1 text-sky-400"></i>Guía Google Cloud</button>
                 </div>
             </div>
@@ -7152,7 +7659,7 @@
             </div>
             <div class="px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-end gap-2 shrink-0">
                 <button type="button" onclick="closeModal('modal-quote-pdf')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Cerrar</button>
-                <button type="button" onclick="pfDownloadQuotePdf()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold"><i class="fa-solid fa-download mr-1"></i>Descargar PDF</button>
+                <button type="button" onclick="pfDownloadQuotePdf()" class="pf-secondary-action-btn px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold transition"><i class="fa-solid fa-download mr-1"></i>Descargar PDF</button>
                 <button type="button" onclick="pfSendQuotePdfToChat()" class="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al Chat + Drive/Gmail</button>
             </div>
         </div>
@@ -14973,7 +15480,7 @@
                 temperature: 0.4,
                 maxOutputTokens: 500
             });
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-sparkles"></i><span>Mejorar Prompt con IA</span>'; }
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Mejorar Prompt con IA</span>'; }
             if (!res || !res.ok || !res.text) {
                 showToast(`No se pudo optimizar: ${(res && res.error) || 'Error Gemini'}`, 'error');
                 return;
@@ -15212,11 +15719,11 @@
                 ? `${resAi.source} · ${resAi.model} · ${resAi.latencyMs} ms${tokCount ? ` · ${tokCount} tok` : ''}`
                 : `${resAi.source} · ${resAi.error}`;
             const escBanner = escalated
-                ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-user-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
+                ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
                 : '';
             const copyBtn = `<button type="button" onclick="copyText(this.dataset.txt)" data-txt="${escapeHtml(cleanText).replace(/"/g, '&quot;')}" title="Copiar respuesta" class="ml-2 text-white/75 hover:text-white"><i class="fa-regular fa-copy"></i></button>`;
 
-            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient' : 'bg-amber-950/80 border border-amber-500/45'} text-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold text-emerald-50/90 mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
+            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient text-white' : 'pf-sandbox-warn-bubble bg-amber-950/80 border border-amber-500/45 text-amber-100'} rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold ${resAi.ok ? 'text-emerald-50/90' : 'text-amber-300'} mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
             box.scrollTop = box.scrollHeight;
             btn.disabled = false; btn.textContent = 'Probar';
         }
