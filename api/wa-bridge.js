@@ -1,6 +1,7 @@
 // api/wa-bridge.js
 // Backend unificado y atómico para Meta WhatsApp Cloud API en Vercel (ESM).
 // Requiere en package.json: "type": "module"
+// Actualizado: envío nativo de imágenes (image), documentos (document/file), audios (audio), plantillas y texto.
 
 function cleanEnv(name, fallback = "") {
   const raw = process.env[name];
@@ -16,6 +17,7 @@ const GRAPH_VERSION = cleanEnv("WHATSAPP_GRAPH_VERSION", "v21.0");
 const MAX_MESSAGES = 200;
 const MAX_STATUSES = 200;
 const MAX_WEBHOOK_LOGS = 40;
+const MAX_MEDIA_BYTES = 3.3 * 1024 * 1024; // ~3.3 MB binario (~4.4 MB JSON base64 bajo límite de Vercel)
 const SEEN_TTL_SEC = 60 * 60 * 24 * 7; // 7 días de deduplicación atómica en Redis
 
 const REDIS_URL = cleanEnv("UPSTASH_REDIS_REST_URL", cleanEnv("KV_REST_API_URL")).replace(/\/+$/, "");
@@ -275,6 +277,74 @@ function normalizeTs(rawTs) {
   return Date.now();
 }
 
+function sanitizeFilename(name, fallback = "archivo") {
+  const cleaned = String(name || fallback)
+    .trim()
+    .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+    .slice(0, 140);
+  return cleaned || fallback;
+}
+
+function inferMediaMimeType(filename, rawMime, waType) {
+  const cleanRaw = String(rawMime || "").split(";")[0].trim().toLowerCase();
+  if (cleanRaw && cleanRaw !== "application/octet-stream") return cleanRaw;
+
+  const ext = (String(filename || "").split(".").pop() || "").toLowerCase();
+  const map = {
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    webp: "image/webp",
+    gif: "image/gif",
+    bmp: "image/bmp",
+    pdf: "application/pdf",
+    doc: "application/msword",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    xls: "application/vnd.ms-excel",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ppt: "application/vnd.ms-powerpoint",
+    pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    csv: "text/csv",
+    txt: "text/plain",
+    json: "application/json",
+    xml: "application/xml",
+    rtf: "application/rtf",
+    zip: "application/zip",
+    mp3: "audio/mpeg",
+    ogg: "audio/ogg",
+    m4a: "audio/mp4",
+    wav: "audio/wav",
+    aac: "audio/aac",
+    amr: "audio/amr"
+  };
+  if (map[ext]) return map[ext];
+  return waType === "image" ? "image/jpeg" : (cleanRaw || "application/octet-stream");
+}
+
+function parseDataUrlStrict(rawStr, fallbackMime = "application/octet-stream") {
+  const s = String(rawStr || "").trim();
+  if (!s) return null;
+  if (s.startsWith("data:")) {
+    const comma = s.indexOf(",");
+    if (comma < 0) return null;
+    const header = s.slice(5, comma);
+    const mimePart = header.split(";")[0].trim().toLowerCase();
+    const b64 = s.slice(comma + 1).replace(/\s+/g, "");
+    if (!b64) return null;
+    const buffer = Buffer.from(b64, "base64");
+    return {
+      mime: mimePart || String(fallbackMime || "application/octet-stream").split(";")[0].trim().toLowerCase(),
+      buffer
+    };
+  }
+  const b64 = s.replace(/\s+/g, "");
+  const buffer = Buffer.from(b64, "base64");
+  return {
+    mime: String(fallbackMime || "application/octet-stream").split(";")[0].trim().toLowerCase(),
+    buffer
+  };
+}
+
 function resolveAudioFormat(mimeType, buffer) {
   const m = String(mimeType || "").toLowerCase();
   const isWebmBytes =
@@ -299,6 +369,9 @@ function explainMetaCode(code, fallbackMsg) {
     131026: "Meta no pudo entregar el mensaje al número destino (verifica que tenga WhatsApp activo).",
     131030: "En modo prueba de Meta, el número destino debe estar agregado a la lista de destinatarios permitidos ('Para').",
     131047: "Ventana de 24h cerrada: el cliente no te ha escrito recientemente. Envía una plantilla aprobada (ej. hello_world).",
+    131051: "Tipo de archivo o mensaje no soportado por WhatsApp Cloud API.",
+    131052: "Meta no pudo descargar el archivo multimedia desde la URL indicada.",
+    131053: "Error subiendo archivo multimedia a Meta (verifica MIME type válido: JPG/PNG para fotos; PDF/DOCX/XLSX/PPTX/TXT para documentos).",
     132000: "Los parámetros de la plantilla no coinciden con la plantilla aprobada en Meta.",
     132001: "No existe esa plantilla en ese idioma (prueba hello_world con en_US).",
     100: "Parámetro inválido en Meta Graph API (revisa WHATSAPP_PHONE_NUMBER_ID, WABA ID o número destino con código de país)."
@@ -672,22 +745,16 @@ async function recordDirectIncomingObject(body) {
   return { added, persistence };
 }
 
-async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataUrl, mimeType }) {
-  const rawStr = String(audioDataUrl || "").trim();
-  const match = rawStr.match(/^data:([^;]+);base64,(.+)$/);
-  const rawMime = (match && match[1]) || String(mimeType || "audio/ogg").split(";")[0].trim();
-  const base64Data = (match ? match[2] : rawStr).replace(/\s+/g, "");
-
-  if (!base64Data) {
-    return { ok: false, status: 400, error: "El contenido de audio base64 está vacío" };
+async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataUrl, mimeType, filename }) {
+  const parsed = parseDataUrlStrict(audioDataUrl, mimeType || "audio/ogg");
+  if (!parsed || !parsed.buffer || parsed.buffer.length === 0) {
+    return { ok: false, status: 400, error: "El contenido de audio base64 está vacío o es inválido" };
+  }
+  if (parsed.buffer.length > MAX_MEDIA_BYTES) {
+    return { ok: false, status: 413, error: "El audio supera el límite directo serverless (~3.3 MB)." };
   }
 
-  const audioBuffer = Buffer.from(base64Data, "base64");
-  if (!audioBuffer || audioBuffer.length === 0) {
-    return { ok: false, status: 400, error: "No se pudo decodificar el archivo de audio" };
-  }
-
-  const fmt = resolveAudioFormat(rawMime, audioBuffer);
+  const fmt = resolveAudioFormat(parsed.mime || mimeType, parsed.buffer);
   if (!fmt.supported) {
     return {
       ok: false,
@@ -696,13 +763,14 @@ async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataU
     };
   }
 
-  const fileName = `nota_de_voz.${fmt.ext}`;
+  const fileName = sanitizeFilename(filename, `nota_de_voz.${fmt.ext}`);
   const formData = new FormData();
   formData.append("messaging_product", "whatsapp");
+  formData.append("type", fmt.type);
   if (typeof File !== "undefined") {
-    formData.append("file", new File([audioBuffer], fileName, { type: fmt.type }), fileName);
+    formData.append("file", new File([parsed.buffer], fileName, { type: fmt.type }), fileName);
   } else {
-    formData.append("file", new Blob([audioBuffer], { type: fmt.type }), fileName);
+    formData.append("file", new Blob([parsed.buffer], { type: fmt.type }), fileName);
   }
 
   const uploadResp = await fetch(
@@ -750,7 +818,120 @@ async function sendWhatsAppAudioNote({ token, phoneNumberId, cleanTo, audioDataU
     return { ok: false, status: sendResp.status || 400, error: info.message, code: info.code, hint: info.hint, details: sendData };
   }
 
-  return { ok: true, status: 200, data: sendData };
+  return {
+    ok: true,
+    status: 200,
+    sentType: "audio",
+    methodUsed: "media+messages",
+    mediaId: String(uploadData.id),
+    wamid: (sendData && Array.isArray(sendData.messages) && sendData.messages[0] && sendData.messages[0].id) || "",
+    data: sendData
+  };
+}
+
+// Envío nativo de imágenes (image) y documentos (document/file) vía Meta Media API + Messages API
+async function sendWhatsAppMedia({ token, phoneNumberId, cleanTo, kind, dataUrl, mediaUrl, mimeType, filename, caption }) {
+  let waType = kind === "image" ? "image" : "document";
+  const safeCaption = String(caption || "").trim().slice(0, 1024);
+  const safeFilename = sanitizeFilename(filename, waType === "image" ? "imagen.jpg" : "archivo");
+  const rawData = String(dataUrl || "").trim();
+  const publicUrl = String(mediaUrl || "").trim();
+
+  let mediaId = "";
+  let methodUsed = "media+messages";
+  let mediaPayload;
+
+  if (rawData) {
+    const parsed = parseDataUrlStrict(rawData, mimeType);
+    if (!parsed || !parsed.buffer || parsed.buffer.length === 0) {
+      return { ok: false, status: 400, error: "El archivo o imagen base64 está vacío o es inválido." };
+    }
+    if (parsed.buffer.length > MAX_MEDIA_BYTES) {
+      return { ok: false, status: 413, error: "El archivo supera el límite serverless directo (~3.3 MB)." };
+    }
+
+    let finalMime = inferMediaMimeType(safeFilename, parsed.mime || mimeType, waType);
+
+    // Meta WhatsApp Cloud API solo acepta image/jpeg e image/png para mensajes type:"image".
+    // Si llega un formato exótico (webp/gif/svg/bmp/etc.) desde un cliente sin convertir, se envía como documento íntegro.
+    if (waType === "image" && finalMime !== "image/jpeg" && finalMime !== "image/png") {
+      waType = "document";
+    }
+
+    const formData = new FormData();
+    formData.append("messaging_product", "whatsapp");
+    formData.append("type", finalMime);
+    if (typeof File !== "undefined") {
+      formData.append("file", new File([parsed.buffer], safeFilename, { type: finalMime }), safeFilename);
+    } else {
+      formData.append("file", new Blob([parsed.buffer], { type: finalMime }), safeFilename);
+    }
+
+    const uploadResp = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/media`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData
+      }
+    );
+    const uploadData = await uploadResp.json().catch(() => ({}));
+    if (!uploadResp.ok || !uploadData.id) {
+      const info = explainMetaCode(
+        uploadData.error && uploadData.error.code,
+        (uploadData.error && uploadData.error.message) || `Error al subir ${waType} a Meta (${finalMime})`
+      );
+      return { ok: false, status: uploadResp.status || 502, error: info.message, code: info.code, hint: info.hint, details: uploadData };
+    }
+
+    mediaId = String(uploadData.id);
+    mediaPayload = waType === "document"
+      ? { id: mediaId, filename: safeFilename, ...(safeCaption ? { caption: safeCaption } : {}) }
+      : { id: mediaId, ...(safeCaption ? { caption: safeCaption } : {}) };
+  } else if (/^https?:\/\//i.test(publicUrl)) {
+    methodUsed = "link+messages";
+    mediaPayload = waType === "document"
+      ? { link: publicUrl, filename: safeFilename, ...(safeCaption ? { caption: safeCaption } : {}) }
+      : { link: publicUrl, ...(safeCaption ? { caption: safeCaption } : {}) };
+  } else {
+    return { ok: false, status: 400, error: "Falta dataUrl base64 o mediaUrl HTTPS pública para enviar el adjunto." };
+  }
+
+  const sendResp = await fetch(
+    `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: cleanTo,
+        type: waType,
+        [waType]: mediaPayload
+      })
+    }
+  );
+  const sendData = await sendResp.json().catch(() => ({}));
+  if (!sendResp.ok) {
+    const info = explainMetaCode(
+      sendData.error && sendData.error.code,
+      (sendData.error && sendData.error.message) || `Error al enviar ${waType} por WhatsApp`
+    );
+    return { ok: false, status: sendResp.status || 502, error: info.message, code: info.code, hint: info.hint, details: sendData };
+  }
+
+  return {
+    ok: true,
+    status: 200,
+    sentType: waType,
+    methodUsed,
+    mediaId,
+    wamid: (sendData && Array.isArray(sendData.messages) && sendData.messages[0] && sendData.messages[0].id) || "",
+    data: sendData
+  };
 }
 
 async function sendWhatsAppTemplate({ token, phoneNumberId, cleanTo, templateName, languageCode, components }) {
@@ -795,7 +976,13 @@ async function sendWhatsAppTemplate({ token, phoneNumberId, cleanTo, templateNam
     return { ok: false, status: sendResp.status || 400, error: info.message, code: info.code, hint: info.hint, details: sendData };
   }
 
-  return { ok: true, status: 200, data: sendData };
+  return {
+    ok: true,
+    status: 200,
+    sentType: "template",
+    wamid: (sendData && Array.isArray(sendData.messages) && sendData.messages[0] && sendData.messages[0].id) || "",
+    data: sendData
+  };
 }
 
 async function markWhatsAppMessageRead({ token, phoneNumberId, messageId }) {
@@ -1011,6 +1198,7 @@ export default async function handler(req, res) {
       ok: true,
       service: "wa-bridge",
       graphVersion: GRAPH_VERSION,
+      mediaUploadSupported: true,
       persistence,
       configured: {
         hasToken: Boolean(token),
@@ -1172,7 +1360,7 @@ export default async function handler(req, res) {
         body.direction === "inbound" ||
         body.direction === "incoming" ||
         body.event === "incoming_message" ||
-        (body.from && !cleanTo && !body.audioDataUrl));
+        (body.from && !cleanTo && !body.audioDataUrl && !body.dataUrl && !body.imageDataUrl && !body.documentDataUrl));
 
     if (isExplicitIncoming) {
       const result = await recordDirectIncomingObject(body);
@@ -1200,6 +1388,7 @@ export default async function handler(req, res) {
 
     try {
       const { type, audioDataUrl, mimeType, templateName, languageCode, components } = body;
+      const msgType = String(type || "").trim().toLowerCase();
       const rawText =
         body.text && typeof body.text === "object"
           ? body.text.body
@@ -1213,7 +1402,7 @@ export default async function handler(req, res) {
         });
       }
 
-      if (type === "audio" || audioDataUrl) {
+      if (msgType === "audio" || audioDataUrl) {
         if (!audioDataUrl) {
           return res.status(400).json({ ok: false, error: "Falta el audio (audioDataUrl)" });
         }
@@ -1222,7 +1411,8 @@ export default async function handler(req, res) {
           phoneNumberId,
           cleanTo,
           audioDataUrl,
-          mimeType
+          mimeType,
+          filename: body.filename
         });
         if (!audioResult.ok) {
           return res.status(audioResult.status || 500).json({
@@ -1233,10 +1423,69 @@ export default async function handler(req, res) {
             details: audioResult.details
           });
         }
-        return res.status(200).json({ ok: true, data: audioResult.data });
+        return res.status(200).json({
+          ok: true,
+          sentType: audioResult.sentType,
+          methodUsed: audioResult.methodUsed,
+          mediaId: audioResult.mediaId,
+          wamid: audioResult.wamid,
+          data: audioResult.data
+        });
       }
 
-      if (type === "template" || templateName || (body.template && body.template.name)) {
+      const nestedMediaObj =
+        (msgType === "image" && body.image && typeof body.image === "object" ? body.image : null) ||
+        ((msgType === "document" || msgType === "file") && body.document && typeof body.document === "object" ? body.document : null) ||
+        null;
+      const isMediaRequest =
+        msgType === "image" ||
+        msgType === "document" ||
+        msgType === "file" ||
+        Boolean(body.imageDataUrl) ||
+        Boolean(body.documentDataUrl) ||
+        Boolean(nestedMediaObj);
+
+      if (isMediaRequest) {
+        const mediaKind = (msgType === "image" || Boolean(body.imageDataUrl)) ? "image" : "document";
+        const mediaDataUrl = body.dataUrl || body.imageDataUrl || body.documentDataUrl || "";
+        const mediaUrl = body.mediaUrl || (nestedMediaObj && nestedMediaObj.link) || "";
+        const mediaCaption =
+          body.caption !== undefined
+            ? body.caption
+            : (nestedMediaObj && nestedMediaObj.caption !== undefined ? nestedMediaObj.caption : cleanText);
+        const mediaFilename = body.filename || (nestedMediaObj && nestedMediaObj.filename) || "";
+
+        const mediaResult = await sendWhatsAppMedia({
+          token,
+          phoneNumberId,
+          cleanTo,
+          kind: mediaKind,
+          dataUrl: mediaDataUrl,
+          mediaUrl,
+          mimeType,
+          filename: mediaFilename,
+          caption: mediaCaption
+        });
+        if (!mediaResult.ok) {
+          return res.status(mediaResult.status || 500).json({
+            ok: false,
+            error: mediaResult.error,
+            code: mediaResult.code || null,
+            hint: mediaResult.hint || "",
+            details: mediaResult.details
+          });
+        }
+        return res.status(200).json({
+          ok: true,
+          sentType: mediaResult.sentType,
+          methodUsed: mediaResult.methodUsed,
+          mediaId: mediaResult.mediaId,
+          wamid: mediaResult.wamid,
+          data: mediaResult.data
+        });
+      }
+
+      if (msgType === "template" || templateName || (body.template && body.template.name)) {
         const tplResult = await sendWhatsAppTemplate({
           token,
           phoneNumberId,
@@ -1254,7 +1503,12 @@ export default async function handler(req, res) {
             details: tplResult.details
           });
         }
-        return res.status(200).json({ ok: true, data: tplResult.data });
+        return res.status(200).json({
+          ok: true,
+          sentType: tplResult.sentType,
+          wamid: tplResult.wamid,
+          data: tplResult.data
+        });
       }
 
       if (!cleanText) {
@@ -1300,7 +1554,12 @@ export default async function handler(req, res) {
         });
       }
 
-      return res.status(200).json({ ok: true, data });
+      return res.status(200).json({
+        ok: true,
+        sentType: "text",
+        wamid: (data && Array.isArray(data.messages) && data.messages[0] && data.messages[0].id) || "",
+        data
+      });
     } catch (err) {
       return res.status(500).json({ ok: false, error: err.message || "Error de red" });
     }
