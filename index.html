@@ -559,6 +559,75 @@
             outline: none;
             box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
         }
+        /* ===== CONECTORES DRIVE / GMAIL / INSTAGRAM & ADJUNTOS (v31) ===== */
+        #modal-drive input, #modal-drive select, #modal-drive textarea,
+        #modal-gmail input, #modal-gmail select, #modal-gmail textarea,
+        #modal-instagram input, #modal-instagram select, #modal-instagram textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        #modal-drive input:focus, #modal-drive select:focus, #modal-drive textarea:focus,
+        #modal-gmail input:focus, #modal-gmail select:focus, #modal-gmail textarea:focus,
+        #modal-instagram input:focus, #modal-instagram select:focus, #modal-instagram textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+        }
+        html[data-theme="light"] #modal-drive input:not([type="checkbox"]),
+        html[data-theme="light"] #modal-drive select,
+        html[data-theme="light"] #modal-drive textarea,
+        html[data-theme="light"] #modal-gmail input:not([type="checkbox"]),
+        html[data-theme="light"] #modal-gmail select,
+        html[data-theme="light"] #modal-gmail textarea,
+        html[data-theme="light"] #modal-instagram input:not([type="checkbox"]),
+        html[data-theme="light"] #modal-instagram select,
+        html[data-theme="light"] #modal-instagram textarea,
+        html[data-theme="light"] #pf-att-gmail-to {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd8d2 !important;
+        }
+        #pf-attach-menu {
+            box-shadow: 0 18px 42px -12px rgba(0,0,0,0.85), 0 0 0 1px rgba(16,185,129,0.18);
+        }
+        html[data-theme="light"] #pf-attach-menu {
+            background-color: #ffffff !important;
+            border-color: #d4e0db !important;
+            box-shadow: 0 18px 40px -14px rgba(15,23,42,0.22) !important;
+        }
+        html[data-theme="light"] #pf-attachment-preview-bar {
+            background-color: #f4f9f6 !important;
+            border-color: #a7f3d0 !important;
+        }
+        #inbox-chat-panel.pf-drag-over #pf-drag-drop-overlay {
+            display: flex !important;
+        }
+        .pf-file-card {
+            background: rgba(0, 0, 0, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.85rem;
+            padding: 0.6rem 0.7rem;
+            margin-top: 0.35rem;
+        }
+        .pf-bubble-in .pf-file-card {
+            background: rgba(16, 185, 129, 0.06);
+            border-color: #1f332c;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-file-card {
+            background: #f4f9f6 !important;
+            border-color: #d4e0db !important;
+        }
+        .pf-verify-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
 
         /* ===== PANEL DE NOTIFICACIONES GLOBAL (z-[92], ABRIBLE EN TODO MÓDULO) ===== */
         #pf-notif-backdrop {
@@ -2205,10 +2274,10 @@
                 <span class="hidden xl:inline">Conectar Gmail</span>
                 <span id="dot-ch-gmail" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <button onclick="openChannelConnector('tiktok')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-brands fa-tiktok w-5 text-center text-sm text-slate-200"></i>
-                <span class="hidden xl:inline">Conectar TikTok</span>
-                <span id="dot-ch-tiktok" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
+            <button type="button" onclick="openChannelConnector('drive')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition">
+                <i class="fa-brands fa-google-drive w-5 text-center text-sm text-amber-400"></i>
+                <span class="hidden xl:inline">Conectar Google Drive</span>
+                <span id="dot-ch-drive" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600" title="Almacenamiento y verificación de archivos"></span>
             </button>
             <button onclick="openChannelConnector('instagram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition">
                 <i class="fa-brands fa-instagram w-5 text-center text-sm text-pink-500"></i>
@@ -2274,7 +2343,7 @@
             <button type="button" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
             <button type="button" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
             <button type="button" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('tiktok');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-tiktok w-5 text-center text-slate-200"></i> Conectar TikTok</button>
+            <button type="button" onclick="toggleMobileNav(); openChannelConnector('drive');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="fa-brands fa-google-drive w-5 text-center text-amber-400"></i> Conectar Google Drive</button>
             <button type="button" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
             <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Entrenamiento IA</button>
@@ -2391,6 +2460,7 @@
                         <button onclick="setChannelFilter('tiktok')" id="f-ch-tiktok" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-tiktok text-slate-100 mr-1"></i>TikTok</button>
                         <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-telegram text-sky-400 mr-1"></i>TG</button>
                         <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-facebook-messenger text-blue-400 mr-1"></i>MSG</button>
+                        <button onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-solid fa-envelope text-rose-400 mr-1"></i>Mail</button>
                     </div>
                     <!-- Filtro Área -->
                     <select id="area-filter" onchange="renderChatList()" class="w-full text-xs font-semibold bg-[#0d1110] border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-emerald-500">
@@ -2405,7 +2475,13 @@
             </section>
 
             <!-- Chat Activo -->
-            <section id="inbox-chat-panel" class="hidden md:flex flex-1 flex-col bg-black min-w-0">
+            <section id="inbox-chat-panel" class="hidden md:flex flex-1 flex-col bg-black min-w-0 relative" ondragover="pfHandleChatDragOver(event)" ondragleave="pfHandleChatDragLeave(event)" ondrop="pfHandleChatDrop(event)">
+                <!-- Overlay Drag & Drop -->
+                <div id="pf-drag-drop-overlay" class="hidden absolute inset-0 z-40 bg-emerald-950/85 backdrop-blur-xs border-2 border-dashed border-emerald-400 flex-col items-center justify-center gap-2 text-emerald-100 pointer-events-none">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-emerald-300"></i>
+                    <p class="text-sm font-extrabold">Suelta la imagen, audio o archivo aquí</p>
+                    <p class="text-[11px] text-emerald-200/85">Podrás enviarlo al chat, almacenarlo en Google Drive y verificarlo por Gmail</p>
+                </div>
                 <!-- Cabecera limpia sin solapamiento ni botones duplicados de API -->
                 <div class="h-16 bg-[#070908] border-b border-slate-800 px-4 flex items-center justify-between shrink-0 gap-3 overflow-hidden">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
@@ -2478,12 +2554,66 @@
                             <button type="button" onclick="stopAndSendVoiceRecording()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar audio</button>
                         </div>
                     </div>
-                    <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2">
-                        <textarea id="message-input" rows="2" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleSendMessage(event);}" placeholder="Escribe un mensaje (Enter envía, Shift+Enter nueva línea)..." class="flex-1 resize-none bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition"></textarea>
-                        <button type="button" id="btn-voice-record" onclick="toggleVoiceRecording()" title="Grabar y enviar nota de voz por WhatsApp" class="h-[60px] w-12 bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl transition flex items-center justify-center shrink-0">
+                    <!-- Inputs ocultos para Imágenes, Audios y Archivos -->
+                    <input id="pf-file-image" type="file" accept="image/*" class="hidden" onchange="pfHandleAttachmentPicked(event, 'image')">
+                    <input id="pf-file-audio" type="file" accept="audio/*" class="hidden" onchange="pfHandleAttachmentPicked(event, 'audio')">
+                    <input id="pf-file-doc" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.json,.zip,.rar,.ppt,.pptx,application/pdf,application/json,text/plain,*/*" class="hidden" onchange="pfHandleAttachmentPicked(event, 'document')">
+
+                    <!-- Vista previa de adjunto pendiente + opciones Drive / Gmail -->
+                    <div id="pf-attachment-preview-bar" class="hidden rounded-xl bg-[#0b1311] border border-emerald-500/40 p-2.5 text-xs space-y-2">
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div id="pf-att-preview-content" class="flex items-center gap-2.5 min-w-0 flex-1"></div>
+                            <button type="button" onclick="pfClearPendingAttachment()" title="Quitar adjunto" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 flex items-center justify-center shrink-0 transition">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div id="pf-att-verify-options" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1.5 border-t border-slate-800/80 text-[11px]">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-amber-300 font-semibold">
+                                <input id="pf-att-send-drive" type="checkbox" checked class="accent-amber-500 w-3.5 h-3.5 rounded">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>Almacenar y verificar en Drive</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-rose-300 font-semibold">
+                                <input id="pf-att-send-gmail" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5 rounded">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Respaldar y verificar en Gmail</span>
+                            </label>
+                            <input id="pf-att-gmail-to" type="email" placeholder="Correo destino Gmail (opcional)" class="rounded-lg px-2 py-1 text-[10.5px] border bg-[#0d1110] border-slate-700 w-48 sm:w-56">
+                            <span id="pf-att-sha-badge" class="font-mono text-[9.5px] text-emerald-300/90 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded-full truncate max-w-[200px]">SHA-256: calculando...</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2 relative">
+                        <!-- Botón de Adjuntar con menú desplegable -->
+                        <div class="relative shrink-0">
+                            <button type="button" id="btn-attach-menu" onclick="pfToggleAttachMenu(event)" title="Enviar imagen, audio o archivo (verificado en Drive/Gmail)" class="h-[60px] w-11 bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl transition flex items-center justify-center">
+                                <i class="fa-solid fa-paperclip text-sm"></i>
+                            </button>
+                            <div id="pf-attach-menu" class="hidden absolute left-0 bottom-[66px] w-56 rounded-2xl bg-[#070908] border border-slate-700/90 p-1.5 z-50 space-y-0.5 text-xs">
+                                <button type="button" onclick="pfPickAttachment('image')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+                                    <i class="fa-regular fa-image text-emerald-400 w-4 text-center"></i>
+                                    <span><strong class="block text-xs">Enviar Imagen</strong><span class="text-[10px] text-slate-400">JPG, PNG, WEBP, GIF</span></span>
+                                </button>
+                                <button type="button" onclick="pfPickAttachment('audio')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-sky-950/70 text-slate-100 flex items-center gap-2.5 transition">
+                                    <i class="fa-solid fa-file-audio text-sky-400 w-4 text-center"></i>
+                                    <span><strong class="block text-xs">Subir Audio</strong><span class="text-[10px] text-slate-400">MP3, OGG, WAV, M4A</span></span>
+                                </button>
+                                <button type="button" onclick="pfPickAttachment('document')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-950/60 text-slate-100 flex items-center gap-2.5 transition">
+                                    <i class="fa-solid fa-file-arrow-up text-amber-400 w-4 text-center"></i>
+                                    <span><strong class="block text-xs">Enviar Archivo</strong><span class="text-[10px] text-slate-400">PDF, Office, ZIP → Drive + Gmail</span></span>
+                                </button>
+                                <div class="border-t border-slate-800 my-1"></div>
+                                <button type="button" onclick="pfCloseAttachMenu(); openDriveConnectModal('vault');" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-slate-800 text-amber-300 font-semibold flex items-center gap-2.5 transition">
+                                    <i class="fa-brands fa-google-drive w-4 text-center"></i>
+                                    <span>Abrir Bóveda &amp; Verificación</span>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="message-input" rows="2" onpaste="pfHandleChatPaste(event)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleSendMessage(event);}" placeholder="Escribe un mensaje o pega/arrastra imagen, audio o archivo..." class="flex-1 resize-none bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition"></textarea>
+                        <button type="button" id="btn-voice-record" onclick="toggleVoiceRecording()" title="Grabar nota de voz" class="h-[60px] w-11 bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl transition flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-microphone text-sm"></i>
                         </button>
-                        <button type="submit" id="btn-send-message" class="h-[60px] px-5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 shrink-0 shadow-sm">
+                        <button type="submit" id="btn-send-message" class="h-[60px] px-4 sm:px-5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2 shrink-0 shadow-sm">
                             <span id="btn-send-label">Enviar</span><i class="fa-solid fa-paper-plane text-xs"></i>
                         </button>
                     </form>
@@ -3699,14 +3829,14 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-server text-emerald-400"></i>Estado Real de APIs del Servidor (Producción)</h3>
-                            <p class="text-xs text-slate-400">Comprobación en vivo con latencia de <code>api/auth.js</code>, <code>api/wa-bridge.js</code>, <code>api/tg-bridge.js</code> y <code>api/gemini.js</code> · <span id="pf-apis-last-check" class="font-mono text-slate-500">Sin verificar</span></p>
+                            <p class="text-xs text-slate-400">Comprobación en vivo con latencia de las 7 APIs: <code>auth</code>, <code>wa-bridge</code>, <code>tg-bridge</code>, <code>gemini</code>, <code>drive-bridge</code>, <code>gmail-bridge</code> e <code>ig-bridge</code> · <span id="pf-apis-last-check" class="font-mono text-slate-500">Sin verificar</span></p>
                         </div>
                         <button type="button" onclick="pfCheckAllServerApisStatus(true)" class="px-3 py-1.5 bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-heart-pulse"></i><span>Verificar APIs</span>
                         </button>
                     </div>
                     <div id="pf-server-apis-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 text-xs">
-                        <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 col-span-full">Pulsa <strong>Verificar APIs</strong> para comprobar <code>api/auth.js</code>, <code>api/wa-bridge.js</code>, <code>api/tg-bridge.js</code> y <code>api/gemini.js</code>.</div>
+                        <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 col-span-full">Pulsa <strong>Verificar APIs</strong> para comprobar <code>auth</code>, <code>wa-bridge</code>, <code>tg-bridge</code>, <code>gemini</code>, <code>drive-bridge</code>, <code>gmail-bridge</code> e <code>ig-bridge</code>.</div>
                     </div>
                 </div>
 
@@ -4280,6 +4410,7 @@
                             <option value="telegram">Telegram</option>
                             <option value="tiktok">TikTok</option>
                             <option value="messenger">Messenger</option>
+                            <option value="gmail">Gmail (Correo)</option>
                         </select>
                     </div>
                     <div>
@@ -5238,7 +5369,481 @@
         </div>
     </div>
 
-    <!-- Modal Conexión de Canales (Gmail, TikTok, Instagram) -->
+
+    <!-- Modal: Conectar Google Drive & Bóveda de Verificación de Archivos (/api/drive-bridge) -->
+    <div id="modal-drive" onclick="if(event.target===this) closeModal('modal-drive')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[70] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-amber-500/35 overflow-hidden text-xs">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/55 to-[#070908] shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-google-drive text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Google Drive API v3 · Almacenamiento &amp; Verificación</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Sube archivos del chat, calcula SHA-256 + MD5 y verifica su integridad real en la nube</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-drive')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="px-5 pt-3 pb-2 bg-[#070908] border-b border-slate-800 space-y-2.5 shrink-0">
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="drv-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                        <span id="drv-status-text" class="font-bold text-slate-200 truncate">Sin configurar</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400 shrink-0 flex-wrap">
+                        <span>Almacén: <strong id="drv-stat-store" class="text-amber-300">—</strong></span>
+                        <span>Modo: <strong id="drv-stat-mode" class="text-sky-300">—</strong></span>
+                        <span>Subidos: <strong id="drv-stat-uploads" class="text-emerald-300">0</strong></span>
+                        <span>Verificados: <strong id="drv-stat-verified" class="text-emerald-400">0</strong></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto">
+                    <button type="button" id="drv-tab-btn-conn" onclick="switchDriveTab('conn')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 text-white shrink-0 transition"><i class="fa-solid fa-plug mr-1"></i>Conexión y Pruebas</button>
+                    <button type="button" id="drv-tab-btn-vault" onclick="switchDriveTab('vault')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-shield-check mr-1 text-emerald-400"></i>Bóveda &amp; Verificación <span id="drv-vault-badge" class="ml-1 px-1.5 py-0.2 rounded-full bg-emerald-600/80 text-white text-[9px] font-bold">0</span></button>
+                    <button type="button" id="drv-tab-btn-guide" onclick="switchDriveTab('guide')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-book mr-1 text-sky-400"></i>Guía Google Cloud</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- TAB 1: CONEXIÓN -->
+                <div id="drv-panel-conn" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Método de autenticación Google Drive</label>
+                            <select id="drv-auth-mode" onchange="pfSyncDriveAuthModeUI()" class="w-full rounded-xl px-3 py-2 text-xs font-semibold border">
+                                <option value="oauth2">OAuth 2.0 (Client ID + Secret + Refresh Token)</option>
+                                <option value="service_account">Cuenta de Servicio (Service Account JSON)</option>
+                                <option value="access_token">Access Token temporal (Pruebas rápidas)</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col justify-end gap-1.5 pb-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-amber-300 font-semibold">
+                                <input id="drv-shared-oauth" type="checkbox" class="accent-amber-500 w-3.5 h-3.5">
+                                <span>Reutilizar credenciales OAuth de Gmail</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold">
+                                <input id="drv-auto-upload" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5">
+                                <span>Auto-subir archivos adjuntos del chat</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="drv-fields-oauth2" class="p-3.5 rounded-xl bg-[#0d1110] border border-amber-500/25 space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Google OAuth Client ID</label>
+                                <input id="drv-client-id" type="text" placeholder="12345-xxx.apps.googleusercontent.com" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Client Secret (vacío para conservar)</label>
+                                <input id="drv-client-secret" type="password" placeholder="GOCSPX-..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Refresh Token (scope <code>drive</code> o <code>drive.file</code>)</label>
+                            <input id="drv-refresh-token" type="password" placeholder="1//0g..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                    </div>
+
+                    <div id="drv-fields-sa" class="hidden p-3.5 rounded-xl bg-[#0d1110] border border-sky-500/25 space-y-2">
+                        <label class="block text-[10.5px] font-semibold text-slate-300">JSON completo de Service Account (vacío para conservar el guardado)</label>
+                        <textarea id="drv-sa-json" rows="4" placeholder='{"type":"service_account","client_email":"...@...iam.gserviceaccount.com","private_key":"-----BEGIN PRIVATE KEY-----..."}' class="w-full rounded-xl p-2.5 text-[10.5px] font-mono border"></textarea>
+                    </div>
+
+                    <div id="drv-fields-token" class="hidden p-3.5 rounded-xl bg-[#0d1110] border border-slate-700 space-y-2">
+                        <label class="block text-[10.5px] font-semibold text-slate-300">Access Token temporal (OAuth Playground)</label>
+                        <input id="drv-access-token" type="password" placeholder="ya29.a0..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                        <div class="sm:col-span-5">
+                            <label class="block font-semibold text-slate-300 mb-1">ID de Carpeta destino (opcional)</label>
+                            <input id="drv-folder-id" type="text" placeholder="Ej. 1AbCdEf... (o crea una en 1 clic)" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block font-semibold text-slate-300 mb-1">Nombre de carpeta</label>
+                            <input id="drv-folder-name" type="text" value="PulseFlow Enterprise · Archivos" class="w-full rounded-xl px-3 py-2 text-xs border">
+                        </div>
+                        <button type="button" onclick="pfCreateDriveFolderFromUi()" class="sm:col-span-3 h-[34px] px-3 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-bold transition">
+                            <i class="fa-solid fa-folder-plus mr-1"></i>Crear carpeta
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                            <input id="drv-auto-verify" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5">
+                            <span>Verificar integridad SHA-256 + tamaño automáticamente tras subir</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+                            <input id="drv-link-readable" type="checkbox" class="accent-sky-500 w-3.5 h-3.5">
+                            <span>Permitir lectura con enlace (necesario para enviar adjuntos por Instagram Graph API)</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="testDriveHealth()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-amber-300 border border-amber-500/35 font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Diagnóstico Drive</button>
+                        <button type="button" onclick="testDriveUploadVerify()" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-300 border border-emerald-500/35 font-bold transition"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Probar subida + verificación</button>
+                        <button type="button" onclick="pfLoadDriveVault(true); switchDriveTab('vault');" class="px-3 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900/75 text-sky-300 border border-sky-500/35 font-semibold transition"><i class="fa-solid fa-shield-halved mr-1"></i>Ver bóveda verificada</button>
+                    </div>
+
+                    <pre id="drv-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-amber-200/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Configura tus credenciales de Google Drive (o define GOOGLE_DRIVE_* / GOOGLE_SERVICE_ACCOUNT_JSON en Vercel) y pulsa "Diagnóstico Drive"...</pre>
+                </div>
+
+                <!-- TAB 2: BÓVEDA & VERIFICACIÓN -->
+                <div id="drv-panel-vault" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-400">Registro real de archivos almacenados en Google Drive con huella <code class="text-emerald-300">SHA-256</code> y estado de respaldo en Gmail.</p>
+                        <div class="flex gap-1.5">
+                            <label class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                                <i class="fa-solid fa-upload"></i><span>Subir archivo</span>
+                                <input type="file" class="hidden" onchange="pfManualUploadToDriveVault(event)">
+                            </label>
+                            <button type="button" onclick="pfLoadDriveVault(true)" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 font-bold transition"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+                        </div>
+                    </div>
+                    <div id="drv-vault-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                        <div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Aún no hay archivos registrados en la bóveda de Drive.</div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: GUÍA -->
+                <div id="drv-panel-guide" class="hidden space-y-3 text-[11px] text-slate-300 leading-relaxed">
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+                        <strong class="text-amber-300 block">Opción A (Recomendada): OAuth 2.0 compartido con Gmail</strong>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                            <li>En <strong class="text-white">Google Cloud Console</strong>, crea o selecciona un proyecto y habilita <strong>Google Drive API</strong> y <strong>Gmail API</strong>.</li>
+                            <li>Crea credenciales <strong>OAuth 2.0 Client ID (Web)</strong> y genera un <strong>Refresh Token</strong> con los scopes:<br><code class="text-emerald-300 break-all">https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly</code></li>
+                            <li>Pega Client ID, Client Secret y Refresh Token aquí (o en Vercel como <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code>, <code>GOOGLE_REFRESH_TOKEN</code>). Luego activa <em>"Reutilizar credenciales OAuth"</em> en Gmail o Drive.</li>
+                        </ol>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+                        <strong class="text-sky-300 block">Opción B: Cuenta de Servicio (solo Google Drive)</strong>
+                        <p class="text-slate-400">Crea una <strong>Service Account</strong>, descarga su clave JSON, comparte tu carpeta de Google Drive con el correo <code>client_email</code> (Editor) y pega el JSON aquí o en Vercel como <code>GOOGLE_SERVICE_ACCOUNT_JSON</code>.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-950/35 border border-amber-500/35 text-amber-200">
+                        <i class="fa-solid fa-circle-info mr-1"></i>Archivo serverless requerido en GitHub/Vercel: <code>api/drive-bridge.js</code>. Límite por subida directa: ~<strong>3.5 MB</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#070908] flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[10.5px] text-slate-500">Verificación: SHA-256 (cliente/servidor) + MD5/size en Drive.</span>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('modal-drive')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
+                    <button type="button" onclick="saveDriveSettings()" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Conectar Gmail API v1 & Verificación de Archivos (/api/gmail-bridge) -->
+    <div id="modal-gmail" onclick="if(event.target===this) closeModal('modal-gmail')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[70] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-rose-500/35 overflow-hidden text-xs">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-rose-950/60 to-[#070908] shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-envelope text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Gmail API v1 · Respaldo, Adjuntos &amp; Verificación</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Envía correos con adjuntos reales, enlace Drive y cabecera criptográfica X-PulseFlow-SHA256</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-gmail')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="px-5 pt-3 pb-2 bg-[#070908] border-b border-slate-800 space-y-2.5 shrink-0">
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="gml-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                        <span id="gml-status-text" class="font-bold text-slate-200 truncate">Sin configurar</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400 shrink-0 flex-wrap">
+                        <span>Almacén: <strong id="gml-stat-store" class="text-amber-300">—</strong></span>
+                        <span>Enviados: <strong id="gml-stat-sent" class="text-sky-300">0</strong></span>
+                        <span>Verificados: <strong id="gml-stat-verified" class="text-emerald-400">0</strong></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto">
+                    <button type="button" id="gml-tab-btn-conn" onclick="switchGmailTab('conn')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white shrink-0 transition"><i class="fa-solid fa-plug mr-1"></i>Conexión y Pruebas</button>
+                    <button type="button" id="gml-tab-btn-mail" onclick="switchGmailTab('mail')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-inbox mr-1 text-emerald-400"></i>Buzón &amp; Verificación</button>
+                    <button type="button" id="gml-tab-btn-guide" onclick="switchGmailTab('guide')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-book mr-1 text-sky-400"></i>Guía OAuth2</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- TAB 1 -->
+                <div id="gml-panel-conn" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Correo Gmail emisor</label>
+                            <input id="gml-sender" type="email" placeholder="soporte@tuempresa.com" class="w-full rounded-xl px-3 py-2 text-xs border">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Correo de respaldo / verificación de archivos</label>
+                            <input id="gml-archive" type="email" placeholder="archivos@tuempresa.com" class="w-full rounded-xl px-3 py-2 text-xs border">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-rose-500/25 space-y-2.5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-amber-300 font-semibold">
+                            <input id="gml-shared-oauth" type="checkbox" class="accent-amber-500 w-3.5 h-3.5">
+                            <span>Reutilizar Client ID, Secret y Refresh Token de Google Drive</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Google OAuth Client ID</label>
+                                <input id="gml-client-id" type="text" placeholder="12345-xxx.apps.googleusercontent.com" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Client Secret (vacío para conservar)</label>
+                                <input id="gml-client-secret" type="password" placeholder="GOCSPX-..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Refresh Token (gmail.send + gmail.readonly)</label>
+                                <input id="gml-refresh-token" type="password" placeholder="1//0g..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Prefijo de asunto</label>
+                                <input id="gml-prefix" type="text" value="[PulseFlow Enterprise]" class="w-full rounded-xl px-3 py-2 text-xs border">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Access Token temporal (opcional para pruebas)</label>
+                            <input id="gml-access-token" type="password" placeholder="ya29.a0..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-rose-300 font-semibold">
+                            <input id="gml-auto-send" type="checkbox" checked class="accent-rose-500 w-3.5 h-3.5">
+                            <span>Auto-respaldar archivos del chat en Gmail</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold">
+                            <input id="gml-auto-verify" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5">
+                            <span>Verificar presencia y cabecera SHA-256 tras enviar</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="testGmailHealth()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-rose-300 border border-rose-500/35 font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Diagnóstico Gmail</button>
+                        <button type="button" onclick="testGmailSend()" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-300 border border-emerald-500/35 font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar correo de prueba</button>
+                        <button type="button" onclick="pfLoadGmailMessages(true); switchGmailTab('mail');" class="px-3 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900/75 text-sky-300 border border-sky-500/35 font-semibold transition"><i class="fa-solid fa-inbox mr-1"></i>Ver buzón / recibos</button>
+                    </div>
+
+                    <pre id="gml-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-rose-200/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Configura tus credenciales OAuth2 de Gmail (o activa "Reutilizar credenciales de Google Drive") y pulsa "Diagnóstico Gmail"...</pre>
+
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <span class="block font-bold text-slate-300 uppercase text-[10px] tracking-wider">Envío rápido de prueba</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input id="gml-quick-to" type="email" placeholder="destino@ejemplo.com" class="sm:col-span-5 rounded-xl px-3 py-2 text-xs border">
+                            <input id="gml-quick-subj" type="text" placeholder="Asunto de prueba" value="Prueba Gmail API desde PulseFlow" class="sm:col-span-4 rounded-xl px-3 py-2 text-xs border">
+                            <button type="button" onclick="testGmailSend()" class="sm:col-span-3 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: BUZÓN / VERIFICACIÓN -->
+                <div id="gml-panel-mail" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-400">Correos de respaldo enviados y verificación en tiempo real desde <code>gmail.googleapis.com</code>.</p>
+                        <button type="button" onclick="pfLoadGmailMessages(true)" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 font-bold transition"><i class="fa-solid fa-rotate mr-1"></i>Sincronizar buzón</button>
+                    </div>
+                    <div id="gml-registry-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                        <div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Sin registros de envío todavía.</div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: GUÍA -->
+                <div id="gml-panel-guide" class="hidden space-y-3 text-[11px] text-slate-300 leading-relaxed">
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+                        <strong class="text-rose-300 block">Configuración OAuth2 para Gmail API + Google Drive juntos</strong>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                            <li>En <strong class="text-white">Google Cloud Console</strong> habilita <strong>Gmail API</strong> y <strong>Google Drive API</strong>.</li>
+                            <li>Usa un <strong>Refresh Token</strong> autorizado con los scopes:<br><code class="text-emerald-300 break-all">https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/drive.file</code></li>
+                            <li>En Vercel puedes definir <code>GMAIL_CLIENT_ID</code>, <code>GMAIL_CLIENT_SECRET</code>, <code>GMAIL_REFRESH_TOKEN</code>, <code>GMAIL_SENDER_EMAIL</code> y <code>GMAIL_ARCHIVE_EMAIL</code> (o usar variables compartidas <code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code> / <code>GOOGLE_REFRESH_TOKEN</code>).</li>
+                        </ol>
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-950/35 border border-rose-500/35 text-rose-200">
+                        <i class="fa-solid fa-circle-info mr-1"></i>Archivo serverless requerido en GitHub/Vercel: <code>api/gmail-bridge.js</code>. Adjunta archivo real + enlace Google Drive + cabecera <code>X-PulseFlow-SHA256</code>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#070908] flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[10.5px] text-slate-500">Verifica existencia en Enviados/Buzón y huella SHA-256.</span>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('modal-gmail')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
+                    <button type="button" onclick="saveGmailSettings()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Conectar Instagram Direct (Meta Graph API + Webhook /api/ig-bridge) -->
+    <div id="modal-instagram" onclick="if(event.target===this) closeModal('modal-instagram')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[70] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-pink-500/35 overflow-hidden text-xs">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-pink-950/60 to-[#070908] shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl ig-gradient text-white flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Instagram Direct · Meta Graph API &amp; Webhook</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Recibe y responde DMs, imágenes, audios y archivos con webhook verificado en Redis</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-instagram')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="px-5 pt-3 pb-2 bg-[#070908] border-b border-slate-800 space-y-2.5 shrink-0">
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="ig-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+                        <span id="ig-status-text" class="font-bold text-slate-200 truncate">Sin configurar</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400 shrink-0 flex-wrap">
+                        <span>Almacén: <strong id="ig-stat-store" class="text-amber-300">—</strong></span>
+                        <span>Webhooks: <strong id="ig-stat-wh" class="text-violet-300">0</strong></span>
+                        <span>Recibidos: <strong id="ig-stat-in" class="text-emerald-300">0</strong></span>
+                        <span>Enviados: <strong id="ig-stat-out" class="text-pink-300">0</strong></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto">
+                    <button type="button" id="ig-tab-btn-conn" onclick="switchIgTab('conn')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-pink-600 text-white shrink-0 transition"><i class="fa-solid fa-plug mr-1"></i>Conexión y Pruebas</button>
+                    <button type="button" id="ig-tab-btn-log" onclick="switchIgTab('log')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-wave-square mr-1 text-violet-400"></i>Monitor de Webhook</button>
+                    <button type="button" id="ig-tab-btn-guide" onclick="switchIgTab('guide')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-meta mr-1 text-sky-400"></i>Guía Meta App</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- TAB 1 -->
+                <div id="ig-panel-conn" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Tipo de integración Meta</label>
+                            <select id="ig-api-host" class="w-full rounded-xl px-3 py-2 text-xs font-semibold border">
+                                <option value="facebook">Página Facebook vinculada (graph.facebook.com)</option>
+                                <option value="instagram">Instagram Login directo (graph.instagram.com)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Versión Graph API</label>
+                            <input id="ig-graph-ver" type="text" value="v21.0" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">IG User ID (Instagram Business)</label>
+                            <input id="ig-user-id" type="text" placeholder="Ej. 17841400000000000" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Facebook Page ID (si aplica)</label>
+                            <input id="ig-page-id" type="text" placeholder="Ej. 102030405060" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-pink-500/25 space-y-2.5">
+                        <div>
+                            <label class="block font-semibold text-slate-300 mb-1">Page / Instagram Access Token (vacío para conservar)</label>
+                            <input id="ig-access-token" type="password" placeholder="EAAG... o IGAA..." class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">Verify Token (Webhook GET)</label>
+                                <input id="ig-verify-token" type="text" value="pulseflow_ig_verify_2026" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">App Secret (opcional · valida firma HMAC)</label>
+                                <input id="ig-app-secret" type="password" placeholder="Opcional" class="w-full rounded-xl px-3 py-2 text-xs font-mono border">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-1.5">
+                        <label class="block text-[10.5px] font-semibold text-slate-400">URL de Callback para configurar en Meta Developers</label>
+                        <div class="flex gap-1.5">
+                            <input id="ig-webhook-url-display" type="text" readonly class="flex-1 rounded-xl px-3 py-1.5 text-xs font-mono border">
+                            <button type="button" onclick="copyText(document.getElementById('ig-webhook-url-display').value)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold shrink-0"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-pink-300 font-semibold"><input id="ig-enabled" type="checkbox" checked class="accent-pink-500 w-3.5 h-3.5"><span>Sincronización activa</span></label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300"><input id="ig-autocreate" type="checkbox" checked class="accent-pink-500 w-3.5 h-3.5"><span>Crear chat al recibir DM nuevo</span></label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300"><input id="ig-autoreply-ai" type="checkbox" class="accent-emerald-500 w-3.5 h-3.5"><span>Responder automático con Piloto IA</span></label>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="testIgHealth()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-pink-300 border border-pink-500/35 font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Diagnóstico Graph API</button>
+                        <button type="button" onclick="pollIgBridgeNow(true)" class="px-3 py-1.5 rounded-lg bg-pink-950/70 hover:bg-pink-900/75 text-pink-200 border border-pink-500/35 font-bold transition"><i class="fa-solid fa-rotate mr-1"></i>Sincronizar DMs</button>
+                        <button type="button" onclick="testIgReceiveRoundtrip()" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-300 border border-emerald-500/35 font-bold transition"><i class="fa-solid fa-vial mr-1"></i>Probar recepción real</button>
+                    </div>
+
+                    <pre id="ig-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-pink-200/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Configura tus credenciales de Instagram Business / Graph API y pulsa "Diagnóstico Graph API"...</pre>
+                </div>
+
+                <!-- TAB 2: MONITOR -->
+                <div id="ig-panel-log" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-400">Eventos entrantes en <code>/api/ig-webhook</code>.</p>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="pfLoadIgWebhookLog(true)" class="px-2.5 py-1.5 rounded-lg bg-pink-950/70 hover:bg-pink-900/75 text-pink-200 border border-pink-500/35 font-bold"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+                            <button type="button" onclick="pfClearIgWebhookLog()" class="px-2.5 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-950/70 text-rose-300 border border-rose-500/30 font-semibold">Limpiar</button>
+                        </div>
+                    </div>
+                    <div id="ig-webhook-log-list" class="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+                        <div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Sin eventos de webhook registrados.</div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: GUÍA -->
+                <div id="ig-panel-guide" class="hidden space-y-3 text-[11px] text-slate-300 leading-relaxed">
+                    <div class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+                        <strong class="text-pink-300 block">Pasos en Meta Developers (Instagram Messaging)</strong>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                            <li>Crea una App en <strong class="text-white">developers.facebook.com</strong> y agrega el producto <strong>Instagram / Messenger API</strong>.</li>
+                            <li>Concede permisos <code>instagram_basic</code>, <code>instagram_manage_messages</code> y <code>pages_messaging</code> (o el equivalente en Instagram Login).</li>
+                            <li>En <strong>Webhooks</strong>, registra <code>https://tu-app.vercel.app/api/ig-webhook</code> con el <strong>Verify Token</strong> de este modal y suscríbete al campo <code>messages</code>.</li>
+                            <li>Para enviar archivos/imágenes desde el chat hacia Instagram, activa <em>"Permitir lectura con enlace"</em> en <strong>Conectar Google Drive</strong> para generar URL HTTPS pública.</li>
+                        </ol>
+                    </div>
+                    <div class="p-3 rounded-xl bg-pink-950/35 border border-pink-500/35 text-pink-200">
+                        <i class="fa-solid fa-circle-info mr-1"></i>Archivos serverless requeridos: <code>api/ig-bridge.js</code> y <code>api/ig-webhook.js</code>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-800 bg-[#070908] flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[10.5px] text-slate-500">Soporta texto, imágenes, audios y archivos por URL HTTPS.</span>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('modal-instagram')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
+                    <button type="button" onclick="saveIgSettings()" class="px-5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Lightbox de Imágenes del Chat -->
+    <div id="modal-media-lightbox" onclick="if(event.target===this) closeModal('modal-media-lightbox')" class="hidden fixed inset-0 bg-black/90 backdrop-blur-xs z-[95] flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+            <div class="w-full flex items-center justify-between text-white text-xs">
+                <span id="pf-lightbox-title" class="font-bold truncate">Vista previa</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="pf-lightbox-download" download class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-download mr-1"></i>Descargar</a>
+                    <button type="button" onclick="closeModal('modal-media-lightbox')" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <img id="pf-lightbox-img" src="" alt="Vista ampliada" class="max-h-[82vh] max-w-full rounded-xl border border-slate-700 shadow-2xl object-contain">
+        </div>
+    </div>
+
+    <!-- Modal Conexión de Canales (Genérico respaldo) -->
     <div id="modal-channel-connect" class="hidden fixed inset-0 bg-black/80 z-[65] flex items-center justify-center p-4">
         <div class="bg-obsidian-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -5476,7 +6081,8 @@
             instagram: { name: 'Instagram', icon: 'fa-brands fa-instagram', bg: 'ig-gradient', pill: 'bg-pink-950/75 text-pink-300 border border-pink-500/40' },
             tiktok: { name: 'TikTok', icon: 'fa-brands fa-tiktok', bg: 'bg-slate-800', pill: 'bg-slate-800/90 text-slate-100 border border-slate-600/60' },
             telegram: { name: 'Telegram', icon: 'fa-brands fa-telegram', bg: 'bg-telegram', pill: 'bg-sky-950/80 text-sky-300 border border-sky-500/40' },
-            messenger: { name: 'Messenger', icon: 'fa-brands fa-facebook-messenger', bg: 'bg-messenger', pill: 'bg-blue-950/80 text-blue-300 border border-blue-500/40' }
+            messenger: { name: 'Messenger', icon: 'fa-brands fa-facebook-messenger', bg: 'bg-messenger', pill: 'bg-blue-950/80 text-blue-300 border border-blue-500/40' },
+            gmail: { name: 'Gmail', icon: 'fa-solid fa-envelope', bg: 'bg-rose-600', pill: 'bg-rose-950/80 text-rose-300 border border-rose-500/40' }
         };
 
         const MODEL_TEMPLATES = {
@@ -5528,7 +6134,7 @@
             return [
                 { id: 'wa', name: 'Meta WhatsApp Cloud API', key: `EAAG_${prefix}_WA_9281aX`, rotatedAt: 'Hoy 09:00 AM' },
                 { id: 'ig', name: 'Instagram Direct Graph API', key: `IGQV_${prefix}_IG_4410bZ`, rotatedAt: 'Hoy 09:00 AM' },
-                { id: 'tk', name: 'TikTok Business Messaging', key: `TTBK_${prefix}_TK_7732cM`, rotatedAt: 'Ayer 04:15 PM' },
+                { id: 'gd', name: 'Google Drive API v3 (OAuth / SA)', key: `GDRV_${prefix}_DR_7732cM`, rotatedAt: 'Hoy 09:00 AM' },
                 { id: 'tg', name: 'Telegram Bot API Token', key: `7192:${prefix}_TG_AAH91k`, rotatedAt: '15 Dic 2026' }
             ];
         }
@@ -5997,6 +6603,7 @@
             if (pfAuthState.idleTimer) { clearInterval(pfAuthState.idleTimer); pfAuthState.idleTimer = null; }
             if (pfAuthState.heartbeatTimer) { clearInterval(pfAuthState.heartbeatTimer); pfAuthState.heartbeatTimer = null; }
             if (pfAuthState.lockoutTimer) { clearInterval(pfAuthState.lockoutTimer); pfAuthState.lockoutTimer = null; }
+            if (typeof pfIgState !== 'undefined' && pfIgState.timer) { clearInterval(pfIgState.timer); pfIgState.timer = null; }
         }
 
         function pfTouchActivity() {
@@ -6085,6 +6692,10 @@
             if (typeof pfRefreshGeminiStatus === 'function') {
                 setTimeout(() => pfRefreshGeminiStatus(false), 300);
             }
+            if (typeof pfRefreshDriveStatus === 'function') setTimeout(() => pfRefreshDriveStatus(false), 500);
+            if (typeof pfRefreshGmailStatus === 'function') setTimeout(() => pfRefreshGmailStatus(false), 580);
+            if (typeof pfRefreshIgStatus === 'function') setTimeout(() => pfRefreshIgStatus(false), 660);
+            if (typeof restartIgBridgeTimer === 'function') { try { restartIgBridgeTimer(); } catch (_) {} }
             if (typeof pfLoadTrainingFromServer === 'function') {
                 setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 400);
             }
@@ -7120,14 +7731,14 @@
         async function pfCheckAllServerApisStatus(showToastFeedback = false) {
             const grid = document.getElementById('pf-server-apis-grid');
             if (!grid) return;
-            grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando api/auth.js, api/wa-bridge.js, api/tg-bridge.js y api/gemini.js...</div>`;
+            grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando las 7 APIs serverless...</div>`;
 
             const timed = async (fn) => {
                 const t0 = Date.now();
                 const res = await fn();
                 return Object.assign({}, res, { ms: Date.now() - t0 });
             };
-            const [authRes, waRes, tgRes, gmRes] = await Promise.all([
+            const [authRes, waRes, tgRes, gmRes, drvRes, gmlRes, igRes] = await Promise.all([
                 timed(() => pfAuthFetch('GET', null, '?action=status')),
                 timed(async () => {
                     const base = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
@@ -7140,7 +7751,10 @@
                     } catch (e) { return { ok: false, status: 0, data: { error: e?.message || 'Error de red' } }; }
                 }),
                 timed(() => (typeof pfTgBridgeFetch === 'function' ? pfTgBridgeFetch('GET', null, '?action=health') : Promise.resolve({ ok: false, status: 404, data: {} }))),
-                timed(() => pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } }))
+                timed(() => pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } })),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} })))
             ]);
 
             const card = (title, ok, badge, ms, lines, btnHtml) => `
@@ -7185,7 +7799,22 @@
                     `Modelo: <span class="text-slate-200 font-mono">${escapeHtml(pfGeminiConfig.model || '—')}</span>`,
                     `Clave: <span class="text-slate-200">${escapeHtml(pfGeminiRuntime.keySource || 'none')}</span>`,
                     `Llamadas: <span class="text-slate-200">${escapeHtml(String(pfGeminiRuntime.stats?.totalCalls || 0))}</span>`
-                ], `<button type="button" onclick="openGeminiConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">Configurar Gemini IA</button>`)
+                ], `<button type="button" onclick="openGeminiConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-emerald-500/35 text-[10px] font-bold text-emerald-300">Configurar Gemini IA</button>`),
+                card('api/drive-bridge.js', Boolean(drvRes.ok && drvRes.data?.config?.configured), drvRes.ok && drvRes.data?.config?.configured ? 'OK' : (drvRes.status === 404 ? 'Falta' : 'Sin enlace'), drvRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(drvRes.data?.persistence || '—')}</span>`,
+                    `Modo: <span class="text-slate-200">${escapeHtml(drvRes.data?.config?.authMode || '—')}</span>`,
+                    `Archivos: <span class="text-slate-200">${escapeHtml(String(drvRes.data?.fileCount ?? 0))}</span>`
+                ], `<button type="button" onclick="openDriveConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-amber-500/35 text-[10px] font-bold text-amber-300">Abrir Google Drive</button>`),
+                card('api/gmail-bridge.js', Boolean(gmlRes.ok && gmlRes.data?.config?.configured), gmlRes.ok && gmlRes.data?.config?.configured ? 'OK' : (gmlRes.status === 404 ? 'Falta' : 'Sin enlace'), gmlRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(gmlRes.data?.persistence || '—')}</span>`,
+                    `Emisor: <span class="text-slate-200 truncate">${escapeHtml(gmlRes.data?.config?.senderEmail || '—')}</span>`,
+                    `Respaldos: <span class="text-slate-200">${escapeHtml(String(gmlRes.data?.messageCount ?? 0))}</span>`
+                ], `<button type="button" onclick="openGmailConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-rose-500/35 text-[10px] font-bold text-rose-300">Abrir Gmail API</button>`),
+                card('api/ig-bridge.js', Boolean(igRes.ok && igRes.data?.config?.hasToken), igRes.ok && igRes.data?.config?.hasToken ? 'OK' : (igRes.status === 404 ? 'Falta' : 'Sin token'), igRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(igRes.data?.persistence || '—')}</span>`,
+                    `Webhooks: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.webhookEvents ?? 0))}</span>`,
+                    `In/Out: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.totalIn ?? 0))}/${escapeHtml(String(igRes.data?.stats?.totalOut ?? 0))}</span>`
+                ], `<button type="button" onclick="openIgConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-pink-500/35 text-[10px] font-bold text-pink-300">Abrir Instagram</button>`)
             ].join('');
 
             if (showToastFeedback) showToast('Estado de APIs del servidor actualizado.', 'info');
@@ -11251,8 +11880,8 @@
                 return;
             }
             const c = getChat();
-            if (!c || (c.channel !== 'whatsapp' && c.channel !== 'telegram')) {
-                showToast('Las notas de voz se envían en chats de WhatsApp o Telegram.', 'info');
+            if (!c) {
+                showToast('Selecciona un chat antes de grabar una nota de voz.', 'info');
                 return;
             }
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
@@ -11283,16 +11912,27 @@
                     reader.onloadend = async () => {
                         const dataUrl = String(reader.result || '');
                         const isTgVoice = c.channel === 'telegram';
+                        const isWaVoice = c.channel === 'whatsapp';
                         const tgVoiceTarget = isTgVoice && typeof pfGetTgChatTarget === 'function' ? pfGetTgChatTarget(c) : '';
                         const willSend = isTgVoice
                             ? (Boolean(tgVoiceTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled())
-                            : window.pfIsWaSendEnabled();
+                            : (isWaVoice ? window.pfIsWaSendEnabled() : false);
+                        const voiceExt = finalMime.includes('ogg') ? 'ogg' : (finalMime.includes('mp4') ? 'm4a' : 'webm');
+                        const voiceFn = `nota_voz_${Date.now()}.${voiceExt}`;
+                        const voiceSha = typeof pfComputeSha256FromDataUrl === 'function' ? await pfComputeSha256FromDataUrl(dataUrl) : '';
+                        const localCacheId = `loc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                        if (typeof pfCacheMediaBinary === 'function') await pfCacheMediaBinary(localCacheId, dataUrl, finalMime, voiceFn);
                         const msgObj = {
                             sender: 'agent',
                             senderName: (getCurrentUser() && getCurrentUser().name) || 'Agente',
                             text: `[Nota de voz · ${pfFormatVoiceTimer(durSec)}]`,
                             type: 'audio',
-                            mediaProvider: isTgVoice ? 'telegram' : 'whatsapp',
+                            mimeType: finalMime,
+                            filename: voiceFn,
+                            size: blob.size,
+                            sha256: voiceSha,
+                            localCacheId,
+                            mediaProvider: isTgVoice ? 'telegram' : (isWaVoice ? 'whatsapp' : c.channel),
                             time: getTime(),
                             fullTime: getFullDateTime(),
                             timestampMs: Date.now(),
@@ -11301,6 +11941,10 @@
                         c.lastActivityMs = msgObj.timestampMs;
                         c.messages.push(msgObj);
                         renderActiveChat(); renderChatList(); pfSaveAppState();
+                        // Opcional: si Google Drive está configurado con auto-subida, respaldar y verificar también la nota de voz
+                        if (typeof pfDriveConfig !== 'undefined' && pfDriveConfig.autoUploadFiles && pfDriveState.configured) {
+                            pfStoreAndVerifyAttachment(c, msgObj, dataUrl, { sendDrive: true, sendGmail: false });
+                        }
 
                         if (willSend) {
                             if (isTgVoice) {
@@ -11323,7 +11967,7 @@
                                     if (res.savedMessage && res.savedMessage.receivedAtMs) msgObj.timestampMs = res.savedMessage.receivedAtMs;
                                 }
                                 showToast(res.ok ? 'Nota de voz enviada por Telegram' : `Error audio TG: ${res.reason}`, res.ok ? 'success' : 'error');
-                            } else {
+                            } else if (isWaVoice) {
                                 const res = await pfSendViaWaBridge(c.waPhone || c.phone, '', { type: 'audio', audioDataUrl: dataUrl, mimeType: finalMime, senderRole: 'agent', senderName: msgObj.senderName });
                                 msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
                                 msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'Audio enviado') : res.reason;
@@ -11390,7 +12034,7 @@
 
         function setChannelFilter(ch) {
             appState.channelFilter = ch;
-            ['all', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'messenger'].forEach(c => {
+            ['all', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'messenger', 'gmail'].forEach(c => {
                 const b = document.getElementById(`f-ch-${c}`);
                 if (b) b.className = c === ch
                     ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0'
@@ -11534,6 +12178,9 @@
                 const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(m.location.lat)},${encodeURIComponent(m.location.lng)}`;
                 extra += `<div class="mt-1.5"><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition"><i class="fa-solid fa-location-dot mr-1"></i>Abrir en Google Maps</a></div>`;
             }
+            if (typeof pfRenderRichAttachmentCard === 'function') {
+                extra += pfRenderRichAttachmentCard(m);
+            }
             if (!m.mediaId) return extra;
             const safeId = escapeHtml(m.mediaId);
             const safeType = escapeHtml(m.type || 'document');
@@ -11553,7 +12200,7 @@
             const c = getChat();
             const msgBox = document.getElementById('chat-messages-container');
             const voiceBtn = document.getElementById('btn-voice-record');
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || (c.channel !== 'whatsapp' && c.channel !== 'telegram') || appState.composerMode !== 'agent');
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || appState.composerMode !== 'agent');
 
             const winPill = document.getElementById('composer-wa-window-pill');
             if (winPill) {
@@ -11649,7 +12296,7 @@
             if (agentBtn) agentBtn.className = mode === 'agent' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
             if (passBtn) passBtn.className = mode === 'passenger' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
             if (sendLbl) sendLbl.textContent = mode === 'agent' ? 'Enviar' : 'Simular';
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || (c.channel !== 'whatsapp' && c.channel !== 'telegram') || mode !== 'agent');
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || mode !== 'agent');
             if (inp) inp.placeholder = mode === 'agent'
                 ? 'Escribe un mensaje (Enter envía, Shift+Enter nueva línea)...'
                 : 'Simula mensaje entrante del CLIENTE (llamará a Gemini IA)...';
@@ -11657,9 +12304,14 @@
 
         async function handleSendMessage(e) {
             e.preventDefault();
-            const inp = document.getElementById('message-input'), txt = inp.value.trim(), c = getChat();
-            if (!txt || !c) return;
-            inp.value = '';
+            const inp = document.getElementById('message-input'), txt = (inp?.value || '').trim(), c = getChat();
+            const pendingAtt = (typeof pfPendingAttachment !== 'undefined' && pfPendingAttachment) ? pfPendingAttachment : null;
+            if ((!txt && !pendingAtt) || !c) return;
+            if (inp) inp.value = '';
+            if (pendingAtt && typeof pfSendPendingAttachment === 'function') {
+                await pfSendPendingAttachment(c, txt, pendingAtt);
+                return;
+            }
             if (appState.composerMode === 'agent') {
                 const isWa = c.channel === 'whatsapp' && pfOnlyDigits(c.waPhone || c.phone).length >= 7 && window.pfIsWaSendEnabled();
                 const tgTarget = (c.channel === 'telegram' && typeof pfGetTgChatTarget === 'function') ? pfGetTgChatTarget(c) : '';
@@ -14689,9 +15341,20 @@
                 openTgBridgeModal();
                 return;
             }
+            if (channel === 'drive') {
+                openDriveConnectModal();
+                return;
+            }
+            if (channel === 'gmail') {
+                openGmailConnectModal();
+                return;
+            }
+            if (channel === 'instagram') {
+                openIgConnectModal();
+                return;
+            }
             const meta = {
                 gmail: { title: 'Conectar Gmail (Correo Corporativo)', icon: 'fa-solid fa-envelope text-rose-400' },
-                tiktok: { title: 'Conectar TikTok Business', icon: 'fa-brands fa-tiktok text-white' },
                 instagram: { title: 'Conectar Instagram Direct', icon: 'fa-brands fa-instagram text-pink-500' }
             }[channel] || { title: 'Conectar Canal', icon: 'fa-solid fa-plug text-emerald-400' };
 
@@ -14802,6 +15465,1136 @@
             }
         });
 
+
+        // =====================================================================
+        // MÓDULO v31: GOOGLE DRIVE, GMAIL API, INSTAGRAM DIRECT, ADJUNTOS & VERIFICACIÓN SHA-256
+        // =====================================================================
+        const PF_DRIVE_PREF_KEY = 'pulseflow_drive_prefs_v1';
+        const PF_GMAIL_PREF_KEY = 'pulseflow_gmail_prefs_v1';
+        const PF_IG_PREF_KEY = 'pulseflow_ig_prefs_v1';
+        const PF_IG_SEEN_KEY = 'pulseflow_ig_seen_ids_v1';
+
+        const pfDriveState = { configured: false, authMode: 'oauth2', folderId: '', folderName: 'PulseFlow Enterprise · Archivos', persistence: 'unknown', files: [], stats: {} };
+        const pfDriveConfig = { autoUploadFiles: true, autoVerifyFiles: true, makeLinkReadable: false };
+        const pfGmailState = { configured: false, senderEmail: '', archiveEmail: '', subjectPrefix: '[PulseFlow Enterprise]', persistence: 'unknown', registry: [], liveMessages: [], stats: {} };
+        const pfGmailConfig = { autoSendFiles: true, autoVerifyFiles: true };
+        const pfIgState = { configured: false, hasToken: false, igUserId: '', pageId: '', verifyToken: 'pulseflow_ig_verify_2026', apiHost: 'facebook', graphVersion: 'v21.0', persistence: 'unknown', stats: {}, timer: null, seenIds: new Set() };
+
+        // Cache en memoria + IndexedDB para no saturar localStorage con binarios base64
+        const pfMediaMemCache = new Map(); // cacheId -> { dataUrl, mimeType, filename }
+        let pfPendingAttachment = null;    // { kind, file, filename, mimeType, size, dataUrl, sha256 }
+
+        function pfFormatBytes(b) {
+            const n = Number(b || 0);
+            if (!n) return '0 B';
+            if (n < 1024) return `${n} B`;
+            if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+            return `${(n / 1024 / 1024).toFixed(2)} MB`;
+        }
+
+        function pfOpenMediaIdb() {
+            return new Promise((resolve) => {
+                if (!('indexedDB' in window)) { resolve(null); return; }
+                try {
+                    const req = indexedDB.open('pf_media_cache_v1', 1);
+                    req.onupgradeneeded = (ev) => {
+                        const db = ev.target.result;
+                        if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                } catch (_) { resolve(null); }
+            });
+        }
+
+        async function pfCacheMediaBinary(cacheId, dataUrl, mimeType, filename) {
+            if (!cacheId || !dataUrl) return;
+            pfMediaMemCache.set(cacheId, { dataUrl, mimeType, filename });
+            try {
+                const db = await pfOpenMediaIdb();
+                if (!db) return;
+                const tx = db.transaction('blobs', 'readwrite');
+                tx.objectStore('blobs').put({ id: cacheId, dataUrl, mimeType, filename, savedAt: Date.now() });
+            } catch (_) {}
+        }
+
+        async function pfGetCachedMediaBinary(cacheId) {
+            if (!cacheId) return null;
+            if (pfMediaMemCache.has(cacheId)) return pfMediaMemCache.get(cacheId);
+            try {
+                const db = await pfOpenMediaIdb();
+                if (!db) return null;
+                return await new Promise((resolve) => {
+                    const tx = db.transaction('blobs', 'readonly');
+                    const req = tx.objectStore('blobs').get(cacheId);
+                    req.onsuccess = () => {
+                        if (req.result && req.result.dataUrl) {
+                            pfMediaMemCache.set(cacheId, req.result);
+                            resolve(req.result);
+                        } else resolve(null);
+                    };
+                    req.onerror = () => resolve(null);
+                });
+            } catch (_) { return null; }
+        }
+
+        function pfDataUrlToArrayBuffer(dataUrl) {
+            const comma = String(dataUrl || '').indexOf(',');
+            if (comma < 0) return new ArrayBuffer(0);
+            const bin = atob(dataUrl.slice(comma + 1));
+            const out = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out.buffer;
+        }
+
+        async function pfComputeSha256FromDataUrl(dataUrl) {
+            try {
+                if (!crypto || !crypto.subtle) return '';
+                const ab = pfDataUrlToArrayBuffer(dataUrl);
+                const digest = await crypto.subtle.digest('SHA-256', ab);
+                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch (_) { return ''; }
+        }
+
+        function pfReadFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(String(r.result || ''));
+                r.onerror = () => reject(new Error('No se pudo leer el archivo'));
+                r.readAsDataURL(file);
+            });
+        }
+
+        async function pfApiJsonFetch(basePath, method = 'GET', payload = null, query = '') {
+            if (location.protocol === 'file:') {
+                return { ok: false, status: 0, data: { error: 'Modo local (file://). Despliega en HTTPS (Vercel) para usar las APIs.' } };
+            }
+            const headers = { 'Accept': 'application/json', 'X-Requested-With': 'PulseFlow' };
+            const tok = typeof pfLoadSessionToken === 'function' ? pfLoadSessionToken() : '';
+            if (tok) headers['Authorization'] = `Bearer ${tok}`;
+            const opts = { method, credentials: 'same-origin', cache: 'no-store', headers };
+            if (payload !== null) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            try {
+                const resp = await fetch(`${basePath}${query}`, opts);
+                const raw = await resp.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch (_) { data = { error: raw.slice(0, 180) || `HTTP ${resp.status}` }; }
+                return { ok: resp.ok && data.ok !== false, status: resp.status, data };
+            } catch (err) {
+                return { ok: false, status: 0, data: { error: err?.message || 'Error de red' } };
+            }
+        }
+
+        function pfSetChannelDot(id, colorCls) {
+            const el = document.getElementById(id);
+            if (el) el.className = `hidden xl:inline-block ml-auto w-2 h-2 rounded-full ${colorCls}`;
+        }
+
+        // ------------------------- ADJUNTOS EN COMPOSER -------------------------
+        function pfToggleAttachMenu(ev) {
+            if (ev) ev.stopPropagation();
+            const m = document.getElementById('pf-attach-menu');
+            if (m) m.classList.toggle('hidden');
+        }
+        function pfCloseAttachMenu() {
+            document.getElementById('pf-attach-menu')?.classList.add('hidden');
+        }
+        document.addEventListener('click', (e) => {
+            const m = document.getElementById('pf-attach-menu');
+            const b = document.getElementById('btn-attach-menu');
+            if (m && !m.classList.contains('hidden') && !m.contains(e.target) && (!b || !b.contains(e.target))) {
+                m.classList.add('hidden');
+            }
+        });
+
+        function pfPickAttachment(kind) {
+            pfCloseAttachMenu();
+            const id = kind === 'image' ? 'pf-file-image' : (kind === 'audio' ? 'pf-file-audio' : 'pf-file-doc');
+            const el = document.getElementById(id);
+            if (el) { el.value = ''; el.click(); }
+        }
+
+        function pfHandleChatDragOver(ev) {
+            if (!getChat()) return;
+            ev.preventDefault();
+            document.getElementById('inbox-chat-panel')?.classList.add('pf-drag-over');
+        }
+        function pfHandleChatDragLeave(ev) {
+            if (ev.currentTarget && !ev.currentTarget.contains(ev.relatedTarget)) {
+                document.getElementById('inbox-chat-panel')?.classList.remove('pf-drag-over');
+            }
+        }
+        function pfHandleChatDrop(ev) {
+            ev.preventDefault();
+            document.getElementById('inbox-chat-panel')?.classList.remove('pf-drag-over');
+            const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+            if (f) pfStageAttachmentFile(f);
+        }
+        function pfHandleChatPaste(ev) {
+            const items = ev.clipboardData && ev.clipboardData.items;
+            if (!items) return;
+            for (const it of items) {
+                if (it.kind === 'file') {
+                    const f = it.getAsFile();
+                    if (f) { ev.preventDefault(); pfStageAttachmentFile(f); return; }
+                }
+            }
+        }
+
+        function pfHandleAttachmentPicked(ev, hintKind) {
+            const f = ev.target && ev.target.files && ev.target.files[0];
+            if (f) pfStageAttachmentFile(f, hintKind);
+        }
+
+        async function pfStageAttachmentFile(file, hintKind = '') {
+            if (!file) return;
+            if (file.size > 3.5 * 1024 * 1024) {
+                showToast(`El archivo pesa ${pfFormatBytes(file.size)}. El máximo directo por Vercel es ~3.5 MB.`, 'warning');
+                return;
+            }
+            const mime = file.type || (hintKind === 'image' ? 'image/jpeg' : (hintKind === 'audio' ? 'audio/mpeg' : 'application/octet-stream'));
+            const kind = mime.startsWith('image/') ? 'image' : (mime.startsWith('audio/') ? 'audio' : (hintKind || 'document'));
+            try {
+                const dataUrl = await pfReadFileAsDataUrl(file);
+                pfPendingAttachment = {
+                    kind,
+                    filename: file.name || (kind === 'image' ? 'imagen.jpg' : (kind === 'audio' ? 'audio.mp3' : 'archivo')),
+                    mimeType: mime,
+                    size: file.size || 0,
+                    dataUrl,
+                    sha256: ''
+                };
+                pfRenderPendingAttachmentBar();
+                const sha = await pfComputeSha256FromDataUrl(dataUrl);
+                if (pfPendingAttachment && pfPendingAttachment.dataUrl === dataUrl) {
+                    pfPendingAttachment.sha256 = sha;
+                    const badge = document.getElementById('pf-att-sha-badge');
+                    if (badge) badge.textContent = sha ? `SHA-256: ${sha.slice(0, 12)}…` : 'SHA-256: N/D';
+                }
+            } catch (err) {
+                showToast(err.message || 'Error leyendo archivo adjunto.', 'error');
+            }
+        }
+
+        function pfRenderPendingAttachmentBar() {
+            const bar = document.getElementById('pf-attachment-preview-bar');
+            const cont = document.getElementById('pf-att-preview-content');
+            const drvChk = document.getElementById('pf-att-send-drive');
+            const gmlChk = document.getElementById('pf-att-send-gmail');
+            const gmlTo = document.getElementById('pf-att-gmail-to');
+            const shaEl = document.getElementById('pf-att-sha-badge');
+            if (!bar || !cont) return;
+            if (!pfPendingAttachment) { bar.classList.add('hidden'); return; }
+            const a = pfPendingAttachment;
+            bar.classList.remove('hidden');
+            if (a.kind === 'image') {
+                cont.innerHTML = `<img src="${a.dataUrl}" class="w-12 h-12 rounded-lg object-cover border border-emerald-500/40 shrink-0"><div class="min-w-0"><p class="font-bold text-white truncate">${escapeHtml(a.filename)}</p><p class="text-[10.5px] text-emerald-300">Imagen · ${pfFormatBytes(a.size)}</p></div>`;
+            } else if (a.kind === 'audio') {
+                cont.innerHTML = `<div class="w-10 h-10 rounded-lg bg-sky-950/70 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-audio text-base"></i></div><div class="min-w-0 flex-1"><p class="font-bold text-white truncate">${escapeHtml(a.filename)}</p><audio controls src="${a.dataUrl}" class="h-7 max-w-[240px] mt-1"></audio></div>`;
+            } else {
+                cont.innerHTML = `<div class="w-10 h-10 rounded-lg bg-amber-950/70 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-lines text-base"></i></div><div class="min-w-0"><p class="font-bold text-white truncate">${escapeHtml(a.filename)}</p><p class="text-[10.5px] text-amber-300">Archivo · ${pfFormatBytes(a.size)} · ${escapeHtml(a.mimeType)}</p></div>`;
+            }
+            if (drvChk) drvChk.checked = a.kind === 'document' ? Boolean(pfDriveConfig.autoUploadFiles) : Boolean(pfDriveState.configured && pfDriveConfig.autoUploadFiles);
+            if (gmlChk) gmlChk.checked = a.kind === 'document' ? Boolean(pfGmailConfig.autoSendFiles) : false;
+            if (gmlTo) {
+                const c = getChat();
+                if (!gmlTo.value) {
+                    gmlTo.value = (c && c.channel === 'gmail' && String(c.phone || '').includes('@'))
+                        ? c.phone
+                        : (pfGmailState.archiveEmail || pfGmailState.senderEmail || '');
+                }
+            }
+            if (shaEl) shaEl.textContent = a.sha256 ? `SHA-256: ${a.sha256.slice(0, 12)}…` : 'SHA-256: calculando...';
+        }
+
+        function pfClearPendingAttachment() {
+            pfPendingAttachment = null;
+            document.getElementById('pf-attachment-preview-bar')?.classList.add('hidden');
+            ['pf-file-image', 'pf-file-audio', 'pf-file-doc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        }
+
+        function pfOpenLightbox(src, title = 'Imagen') {
+            const img = document.getElementById('pf-lightbox-img');
+            const ttl = document.getElementById('pf-lightbox-title');
+            const dl = document.getElementById('pf-lightbox-download');
+            if (img) img.src = src;
+            if (ttl) ttl.textContent = title;
+            if (dl) { dl.href = src; dl.download = title || 'imagen.jpg'; }
+            openModal('modal-media-lightbox');
+        }
+
+        function pfRenderRichAttachmentCard(m) {
+            if (!m || !['image', 'audio', 'document', 'file'].includes(m.type) || (!m.localCacheId && !m.drive && !m.gmail && !m.sha256 && !m.mediaUrl)) {
+                return '';
+            }
+            const safeFn = escapeHtml(m.filename || (m.type === 'image' ? 'imagen' : (m.type === 'audio' ? 'audio' : 'archivo')));
+            const safeId = escapeHtml(m.localCacheId || '');
+            const safeMsgTs = escapeHtml(String(m.timestampMs || ''));
+            const cached = m.localCacheId ? pfMediaMemCache.get(m.localCacheId) : null;
+            const inlineSrc = (cached && cached.dataUrl) || (m.mediaUrl && /^https?:\/\//i.test(m.mediaUrl) ? m.mediaUrl : '');
+            let body = '';
+
+            if (m.type === 'image' && inlineSrc) {
+                body += `<img src="${inlineSrc}" alt="${safeFn}" onclick="pfOpenLightbox(this.src,'${safeFn}')" class="max-w-[230px] max-h-[210px] rounded-xl mt-1.5 border border-white/20 cursor-pointer object-cover">`;
+            } else if (m.type === 'audio' && inlineSrc) {
+                body += `<audio controls src="${inlineSrc}" class="h-8 max-w-[235px] mt-1.5"></audio>`;
+            } else if (m.localCacheId && !inlineSrc && !m.mediaId) {
+                body += `<div class="mt-1.5"><button type="button" onclick="pfLoadCachedMediaInline(this,'${safeId}','${escapeHtml(m.type)}','${safeFn}')" class="px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-emerald-200 border border-white/20 text-[10.5px] font-semibold"><i class="fa-solid fa-folder-open mr-1"></i>Abrir ${safeFn}</button></div>`;
+            }
+
+            // Tarjeta de metadatos + verificación Drive / Gmail para archivos (o cualquier adjunto con huella/respaldo)
+            const hasVerifyMeta = m.type === 'document' || m.type === 'file' || m.sha256 || m.drive || m.gmail;
+            if (hasVerifyMeta) {
+                const iconCls = m.type === 'image' ? 'fa-file-image text-emerald-300' : (m.type === 'audio' ? 'fa-file-audio text-sky-300' : 'fa-file-lines text-amber-300');
+                const shaShort = m.sha256 ? `${m.sha256.slice(0, 12)}…` : '';
+                const drv = m.drive;
+                const gml = m.gmail;
+                const drvBadge = drv && drv.id
+                    ? `<a href="${escapeHtml(drv.webViewLink || '#')}" target="_blank" rel="noopener noreferrer" class="pf-verify-pill ${drv.verified ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50' : 'bg-amber-500/25 text-amber-200 border border-amber-400/50'}" title="Drive ID: ${escapeHtml(drv.id)}"><i class="fa-brands fa-google-drive"></i>${drv.verified ? 'Drive ✓ Verificado' : 'Drive · Subido'}</a>`
+                    : (drv && drv.status === 'uploading'
+                        ? `<span class="pf-verify-pill bg-amber-500/20 text-amber-200 border border-amber-400/40"><i class="fa-solid fa-spinner fa-spin"></i>Subiendo Drive…</span>`
+                        : (drv && drv.error ? `<span class="pf-verify-pill bg-rose-500/25 text-rose-200 border border-rose-400/40" title="${escapeHtml(drv.error)}"><i class="fa-solid fa-triangle-exclamation"></i>Drive: pendiente</span>` : ''));
+                const gmlBadge = gml && gml.id
+                    ? `<span class="pf-verify-pill ${gml.verified ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50' : 'bg-sky-500/25 text-sky-200 border border-sky-400/50'}" title="Gmail ID: ${escapeHtml(gml.id)} · Para: ${escapeHtml(gml.to || '')}"><i class="fa-solid fa-envelope"></i>${gml.verified ? 'Gmail ✓ Verificado' : 'Gmail · Enviado'}</span>`
+                    : (gml && gml.status === 'sending'
+                        ? `<span class="pf-verify-pill bg-rose-500/20 text-rose-200 border border-rose-400/40"><i class="fa-solid fa-spinner fa-spin"></i>Enviando Gmail…</span>`
+                        : (gml && gml.error ? `<span class="pf-verify-pill bg-rose-500/25 text-rose-200 border border-rose-400/40" title="${escapeHtml(gml.error)}"><i class="fa-solid fa-triangle-exclamation"></i>Gmail: pendiente</span>` : ''));
+
+                const actions = [];
+                if (m.localCacheId) actions.push(`<button type="button" onclick="pfDownloadCachedMedia('${safeId}','${safeFn}')" class="px-2 py-0.5 rounded bg-black/35 hover:bg-black/55 border border-white/15 text-[9.5px] font-semibold"><i class="fa-solid fa-download mr-1"></i>Descargar</button>`);
+                if (!(drv && drv.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', true, false)" class="px-2 py-0.5 rounded bg-amber-950/65 hover:bg-amber-900/80 border border-amber-400/35 text-amber-200 text-[9.5px] font-bold"><i class="fa-brands fa-google-drive mr-1"></i>Subir Drive</button>`);
+                if (!(gml && gml.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', false, true)" class="px-2 py-0.5 rounded bg-rose-950/65 hover:bg-rose-900/80 border border-rose-400/35 text-rose-200 text-[9.5px] font-bold"><i class="fa-solid fa-envelope mr-1"></i>Enviar Gmail</button>`);
+                if ((drv && drv.id) || (gml && gml.id)) actions.push(`<button type="button" onclick="pfVerifyMessageAttachment('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-emerald-950/75 hover:bg-emerald-900/90 border border-emerald-400/45 text-emerald-200 text-[9.5px] font-bold"><i class="fa-solid fa-shield-check mr-1"></i>Verificar</button>`);
+
+                body += `
+                    <div class="pf-file-card text-[10.5px] space-y-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <i class="fa-solid ${iconCls} text-sm shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold truncate">${safeFn}</p>
+                                <p class="text-[9.5px] opacity-80">${m.size ? pfFormatBytes(m.size) : ''} ${shaShort ? `· <span class="font-mono">SHA-256: ${escapeHtml(shaShort)}</span>` : ''}</p>
+                            </div>
+                        </div>
+                        ${(drvBadge || gmlBadge) ? `<div class="flex flex-wrap gap-1">${drvBadge}${gmlBadge}</div>` : ''}
+                        ${actions.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${actions.join('')}</div>` : ''}
+                    </div>`;
+            }
+            return body;
+        }
+
+        async function pfLoadCachedMediaInline(btn, cacheId, type, filename) {
+            const cached = await pfGetCachedMediaBinary(cacheId);
+            if (!cached || !cached.dataUrl) {
+                showToast('El archivo binario ya no está en la caché local de este navegador (usa el enlace de Google Drive).', 'info');
+                return;
+            }
+            const wrap = btn.parentElement;
+            if (type === 'image') {
+                wrap.innerHTML = `<img src="${cached.dataUrl}" alt="${escapeHtml(filename)}" onclick="pfOpenLightbox(this.src,'${escapeHtml(filename)}')" class="max-w-[230px] rounded-xl border border-white/20 cursor-pointer">`;
+            } else if (type === 'audio') {
+                wrap.innerHTML = `<audio controls autoplay src="${cached.dataUrl}" class="h-8 max-w-[235px]"></audio>`;
+            } else {
+                pfDownloadCachedMedia(cacheId, filename);
+            }
+        }
+
+        async function pfDownloadCachedMedia(cacheId, filename) {
+            const cached = await pfGetCachedMediaBinary(cacheId);
+            if (!cached || !cached.dataUrl) { showToast('Descarga desde el enlace de Google Drive si el archivo fue enviado en otra sesión.', 'info'); return; }
+            const a = document.createElement('a');
+            a.href = cached.dataUrl;
+            a.download = filename || cached.filename || 'archivo';
+            a.click();
+        }
+
+        async function pfStoreAndVerifyAttachment(chat, msgObj, dataUrl, opts = {}) {
+            const sendDrive = Boolean(opts.sendDrive);
+            const sendGmail = Boolean(opts.sendGmail);
+            const gmailTo = String(opts.gmailTo || pfGmailState.archiveEmail || pfGmailState.senderEmail || '').trim();
+            if (!msgObj.sha256) msgObj.sha256 = await pfComputeSha256FromDataUrl(dataUrl);
+
+            let driveFile = null;
+            if (sendDrive) {
+                msgObj.drive = { status: 'uploading', verified: false };
+                renderActiveChat();
+                const dRes = await pfApiJsonFetch('/api/drive-bridge', 'POST', {
+                    action: 'upload',
+                    filename: msgObj.filename || 'archivo',
+                    mimeType: msgObj.mimeType || 'application/octet-stream',
+                    dataUrl,
+                    sha256Client: msgObj.sha256,
+                    chatId: chat.id,
+                    clientName: chat.name,
+                    channel: chat.channel,
+                    autoVerify: true
+                });
+                if (dRes.ok && dRes.data?.file) {
+                    driveFile = dRes.data.file;
+                    msgObj.drive = {
+                        id: driveFile.id,
+                        webViewLink: driveFile.webViewLink,
+                        md5: driveFile.md5,
+                        sha256: driveFile.sha256,
+                        verified: Boolean(driveFile.verified),
+                        lastVerifiedAt: driveFile.lastVerifiedAt || new Date().toISOString()
+                    };
+                    pfDriveState.stats.totalUploads = Number(pfDriveState.stats.totalUploads || 0) + 1;
+                    logAudit('CRM', 'Info', `Archivo almacenado en Google Drive (${driveFile.verified ? 'Verificado SHA-256' : 'Subido'}): ${msgObj.filename}.`);
+                    showToast(driveFile.verified ? `Drive: ${msgObj.filename} subido y verificado ✓` : `Drive: ${msgObj.filename} almacenado.`, 'success');
+                } else {
+                    const errTxt = (dRes.data && dRes.data.error) || `HTTP ${dRes.status}`;
+                    msgObj.drive = { status: 'error', verified: false, error: errTxt };
+                    showToast(`Google Drive: ${errTxt}`, 'warning');
+                }
+                renderActiveChat(); pfSaveAppState();
+            }
+
+            if (sendGmail) {
+                msgObj.gmail = { status: 'sending', verified: false };
+                renderActiveChat();
+                const gRes = await pfApiJsonFetch('/api/gmail-bridge', 'POST', {
+                    action: 'send',
+                    to: gmailTo,
+                    subject: `${pfGmailState.subjectPrefix || '[PulseFlow Enterprise]'} Archivo · ${msgObj.filename} · ${chat.name}`,
+                    text: msgObj.text || `Archivo respaldado desde chat con ${chat.name}.`,
+                    filename: msgObj.filename,
+                    mimeType: msgObj.mimeType,
+                    dataUrl,
+                    sha256: msgObj.sha256,
+                    driveFileId: driveFile ? driveFile.id : (msgObj.drive?.id || ''),
+                    driveLink: driveFile ? driveFile.webViewLink : (msgObj.drive?.webViewLink || ''),
+                    chatId: chat.id,
+                    clientName: chat.name,
+                    channel: chat.channel,
+                    autoVerify: true
+                });
+                if (gRes.ok && gRes.data?.message) {
+                    const gm = gRes.data.message;
+                    msgObj.gmail = {
+                        id: gm.id,
+                        to: gm.to,
+                        verified: Boolean(gm.verified),
+                        lastVerifiedAt: gm.lastVerifiedAt || new Date().toISOString()
+                    };
+                    if (driveFile && driveFile.id) {
+                        pfApiJsonFetch('/api/drive-bridge', 'POST', { action: 'link_gmail', id: driveFile.id, gmailMessageId: gm.id, gmailVerified: gm.verified });
+                    }
+                    logAudit('CRM', 'Info', `Archivo respaldado en Gmail (${gm.verified ? 'Verificado' : 'Enviado'}) → ${gm.to}: ${msgObj.filename}.`);
+                    showToast(gm.verified ? `Gmail: respaldo enviado y verificado ✓` : `Gmail: respaldo enviado (${gm.to}).`, 'success');
+                } else {
+                    const errTxt = (gRes.data && gRes.data.error) || `HTTP ${gRes.status}`;
+                    msgObj.gmail = { status: 'error', verified: false, error: errTxt };
+                    showToast(`Gmail: ${errTxt}`, 'warning');
+                }
+                renderActiveChat(); pfSaveAppState();
+            }
+            return { driveFile };
+        }
+
+        async function pfSendPendingAttachment(chat, captionTxt, att) {
+            const sendDrive = Boolean(document.getElementById('pf-att-send-drive')?.checked);
+            const sendGmail = Boolean(document.getElementById('pf-att-send-gmail')?.checked);
+            const gmailTo = String(document.getElementById('pf-att-gmail-to')?.value || '').trim();
+            pfClearPendingAttachment();
+
+            const curU = getCurrentUser();
+            const tsMs = Date.now();
+            const cacheId = `loc_${tsMs}_${Math.random().toString(36).slice(2, 6)}`;
+            await pfCacheMediaBinary(cacheId, att.dataUrl, att.mimeType, att.filename);
+            const sha256 = att.sha256 || await pfComputeSha256FromDataUrl(att.dataUrl);
+
+            const isTg = chat.channel === 'telegram' && typeof pfGetTgChatTarget === 'function' && Boolean(pfGetTgChatTarget(chat)) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
+            const isWa = chat.channel === 'whatsapp' && pfOnlyDigits(chat.waPhone || chat.phone).length >= 7 && window.pfIsWaSendEnabled && window.pfIsWaSendEnabled();
+            const isIg = chat.channel === 'instagram' && Boolean(pfIgState.hasToken);
+            const isGmailChat = chat.channel === 'gmail';
+
+            const label = captionTxt || (att.kind === 'image' ? `[Imagen: ${att.filename}]` : (att.kind === 'audio' ? `[Audio: ${att.filename}]` : `[Archivo: ${att.filename}]`));
+            const msgObj = {
+                sender: 'agent',
+                senderName: (curU && curU.name) || 'Agente',
+                text: label,
+                type: att.kind === 'image' ? 'image' : (att.kind === 'audio' ? 'audio' : 'document'),
+                filename: att.filename,
+                mimeType: att.mimeType,
+                size: att.size,
+                sha256,
+                localCacheId: cacheId,
+                mediaProvider: chat.channel,
+                time: getTime(),
+                fullTime: getFullDateTime(),
+                timestampMs: tsMs,
+                status: (isTg || isWa || isIg || isGmailChat) ? 'sending' : 'local_only'
+            };
+            chat.lastActivityMs = tsMs;
+            chat.messages.push(msgObj);
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+
+            // 1. Almacenar & verificar en Drive + Gmail si se solicitó
+            let driveInfo = null;
+            if (sendDrive || (sendGmail && !isGmailChat)) {
+                const pipe = await pfStoreAndVerifyAttachment(chat, msgObj, att.dataUrl, {
+                    sendDrive,
+                    sendGmail: sendGmail && !isGmailChat,
+                    gmailTo
+                });
+                driveInfo = pipe.driveFile;
+            }
+
+            // 2. Enviar por el canal del chat activo
+            if (isGmailChat) {
+                const dest = String(chat.phone || '').includes('@') ? chat.phone : gmailTo;
+                const gRes = await pfApiJsonFetch('/api/gmail-bridge', 'POST', {
+                    action: 'send',
+                    to: dest,
+                    subject: captionTxt ? `${pfGmailState.subjectPrefix || '[PulseFlow]'} ${captionTxt.slice(0, 80)}` : `${pfGmailState.subjectPrefix || '[PulseFlow]'} ${att.filename}`,
+                    text: label,
+                    filename: att.filename,
+                    mimeType: att.mimeType,
+                    dataUrl: att.dataUrl,
+                    sha256,
+                    driveFileId: driveInfo ? driveInfo.id : '',
+                    driveLink: driveInfo ? driveInfo.webViewLink : '',
+                    chatId: chat.id,
+                    clientName: chat.name,
+                    channel: 'gmail',
+                    autoVerify: true
+                });
+                if (gRes.ok && gRes.data?.message) {
+                    msgObj.status = 'sent_api';
+                    msgObj.statusDetail = `Gmail ID: ${gRes.data.message.id}`;
+                    msgObj.gmail = { id: gRes.data.message.id, to: gRes.data.message.to, verified: Boolean(gRes.data.message.verified), lastVerifiedAt: gRes.data.message.lastVerifiedAt };
+                    showToast('Correo con adjunto enviado por Gmail', 'success');
+                } else {
+                    msgObj.status = 'failed';
+                    msgObj.statusDetail = gRes.data?.error || 'Error Gmail API';
+                    showToast(`Gmail: ${msgObj.statusDetail}`, 'error');
+                }
+            } else if (isTg) {
+                const tgTarget = pfGetTgChatTarget(chat);
+                const capWithDrive = driveInfo && driveInfo.webViewLink ? `${label}\nDrive (SHA-256 ${sha256.slice(0, 8)}): ${driveInfo.webViewLink}` : label;
+                const res = att.kind === 'audio'
+                    ? await pfSendViaTgBridge(tgTarget, '', { type: 'audio', audioDataUrl: att.dataUrl, mimeType: att.mimeType, durationLabel: label, senderRole: 'agent', senderName: msgObj.senderName })
+                    : await pfSendViaTgBridge(tgTarget, '', { type: att.kind === 'image' ? 'image' : 'document', dataUrl: att.dataUrl, mimeType: att.mimeType, filename: att.filename, caption: capWithDrive, senderRole: 'agent', senderName: msgObj.senderName });
+                msgObj.status = res.ok ? 'sent_api' : 'failed';
+                msgObj.statusDetail = res.ok ? `Telegram #${res.messageId || 'OK'}` : (res.reason || 'Error Telegram');
+                if (res.ok && res.messageId) {
+                    msgObj.tgMessageId = String(res.messageId);
+                    msgObj.externalId = `tg-out-${res.chatId || tgTarget}-${res.messageId}`;
+                    if (res.mediaId) msgObj.mediaId = res.mediaId;
+                }
+                showToast(res.ok ? `${att.kind === 'image' ? 'Imagen' : (att.kind === 'audio' ? 'Audio' : 'Archivo')} enviado por Telegram` : `Telegram: ${msgObj.statusDetail}`, res.ok ? 'success' : 'error');
+            } else if (isWa) {
+                let res;
+                if (att.kind === 'audio') {
+                    res = await pfSendViaWaBridge(chat.waPhone || chat.phone, '', { type: 'audio', audioDataUrl: att.dataUrl, mimeType: att.mimeType, senderRole: 'agent', senderName: msgObj.senderName });
+                } else {
+                    const waText = driveInfo && driveInfo.webViewLink
+                        ? `${label}\n📎 ${att.filename}\n🔗 ${driveInfo.webViewLink}\n🔐 SHA-256: ${sha256.slice(0, 12)}`
+                        : `${label} (Archivo adjunto: ${att.filename} — conecta Google Drive para compartir el enlace verificable)`;
+                    res = await pfSendViaWaBridge(chat.waPhone || chat.phone, waText, { senderRole: 'agent', senderName: msgObj.senderName });
+                }
+                msgObj.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                msgObj.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'Enviado WA') : (res.reason || 'Error WA');
+                showToast(res.ok ? 'Enviado por WhatsApp' : `WhatsApp: ${msgObj.statusDetail}`, res.ok ? 'success' : 'error');
+            } else if (isIg) {
+                const igId = chat.igUserId || pfOnlyDigits(chat.phone);
+                const res = await pfApiJsonFetch('/api/ig-bridge', 'POST', {
+                    action: 'send',
+                    recipientId: igId,
+                    type: driveInfo && driveInfo.webViewLink ? att.kind : 'text',
+                    mediaUrl: driveInfo && driveInfo.webViewLink ? driveInfo.webViewLink : '',
+                    text: driveInfo && driveInfo.webViewLink ? `${label}\n${driveInfo.webViewLink}` : label,
+                    senderName: msgObj.senderName
+                });
+                msgObj.status = res.ok ? 'sent_api' : 'failed';
+                msgObj.statusDetail = res.ok ? `IG ID: ${res.data?.messageId || 'OK'}` : (res.data?.error || 'Error IG');
+                showToast(res.ok ? 'Enviado por Instagram Direct' : `Instagram: ${msgObj.statusDetail}`, res.ok ? 'success' : 'error');
+            }
+
+            if (typeof pfRecordJsonSyncEvent === 'function') {
+                pfRecordJsonSyncEvent({
+                    type: 'outbound_chat',
+                    targetTab: 'chats',
+                    targetId: chat.id,
+                    label: `Adjunto ${att.kind} (${att.filename}) en ${chat.name}`
+                });
+            }
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+        }
+
+        async function pfManualRouteMsgToDriveGmail(tsStr, doDrive, doGmail) {
+            const c = getChat();
+            if (!c) return;
+            const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
+            if (!msgObj || !msgObj.localCacheId) { showToast('Archivo binario no disponible localmente.', 'warning'); return; }
+            const cached = await pfGetCachedMediaBinary(msgObj.localCacheId);
+            if (!cached || !cached.dataUrl) { showToast('Caché expirada en este navegador.', 'warning'); return; }
+            await pfStoreAndVerifyAttachment(c, msgObj, cached.dataUrl, { sendDrive: doDrive, sendGmail: doGmail });
+        }
+
+        async function pfVerifyMessageAttachment(tsStr) {
+            const c = getChat();
+            if (!c) return;
+            const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
+            if (!msgObj) return;
+            const results = [];
+            if (msgObj.drive && msgObj.drive.id) {
+                const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', { action: 'verify', id: msgObj.drive.id, sha256: msgObj.sha256, size: msgObj.size });
+                msgObj.drive.verified = Boolean(r.ok && r.data?.verified);
+                msgObj.drive.lastVerifiedAt = new Date().toISOString();
+                results.push(`Drive: ${msgObj.drive.verified ? 'VERIFICADO ✓' : (r.data?.error || 'no coincide')}`);
+            }
+            if (msgObj.gmail && msgObj.gmail.id) {
+                const r = await pfApiJsonFetch('/api/gmail-bridge', 'POST', { action: 'verify', id: msgObj.gmail.id, sha256: msgObj.sha256, filename: msgObj.filename });
+                msgObj.gmail.verified = Boolean(r.ok && r.data?.verified);
+                msgObj.gmail.lastVerifiedAt = new Date().toISOString();
+                results.push(`Gmail: ${msgObj.gmail.verified ? 'VERIFICADO ✓' : (r.data?.error || 'no coincide')}`);
+            }
+            renderActiveChat(); pfSaveAppState();
+            showToast(results.length ? results.join(' · ') : 'No hay IDs de Drive o Gmail para verificar.', 'info');
+        }
+
+        // ------------------------- GOOGLE DRIVE CONNECTOR -------------------------
+        function switchDriveTab(tab) {
+            ['conn', 'vault', 'guide'].forEach(t => {
+                document.getElementById(`drv-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`drv-tab-btn-${t}`);
+                if (btn) btn.className = t === tab
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 text-white shrink-0 transition'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition';
+            });
+            if (tab === 'vault') pfLoadDriveVault(false);
+        }
+
+        function pfSyncDriveAuthModeUI() {
+            const mode = document.getElementById('drv-auth-mode')?.value || 'oauth2';
+            document.getElementById('drv-fields-oauth2')?.classList.toggle('hidden', mode !== 'oauth2');
+            document.getElementById('drv-fields-sa')?.classList.toggle('hidden', mode !== 'service_account');
+            document.getElementById('drv-fields-token')?.classList.toggle('hidden', mode !== 'access_token');
+        }
+
+        function pfLoadDrivePrefs() {
+            try {
+                const p = JSON.parse(localStorage.getItem(PF_DRIVE_PREF_KEY) || 'null');
+                if (p) Object.assign(pfDriveConfig, p);
+            } catch (_) {}
+        }
+
+        async function openDriveConnectModal(startTab = 'conn') {
+            openModal('modal-drive');
+            switchDriveTab(startTab);
+            await pfRefreshDriveStatus(true);
+            pfSyncDriveAuthModeUI();
+        }
+
+        async function pfRefreshDriveStatus(populateForm = false) {
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=status');
+            if (!r.ok) {
+                pfSetChannelDot('dot-ch-drive', 'bg-slate-500');
+                const txt = document.getElementById('drv-status-text');
+                if (txt) txt.textContent = r.status === 404 ? 'Falta desplegar api/drive-bridge.js' : (r.data?.error || 'Sin enlace servidor');
+                return r;
+            }
+            const c = r.data.config || {};
+            pfDriveState.configured = Boolean(c.configured);
+            pfDriveState.authMode = c.authMode || 'oauth2';
+            pfDriveState.folderId = c.folderId || '';
+            pfDriveState.folderName = c.folderName || 'PulseFlow Enterprise · Archivos';
+            pfDriveState.persistence = r.data.persistence || 'memory';
+            pfDriveState.stats = r.data.stats || {};
+            pfDriveConfig.autoUploadFiles = c.autoUploadFiles !== false;
+            pfDriveConfig.autoVerifyFiles = c.autoVerifyFiles !== false;
+            pfDriveConfig.makeLinkReadable = Boolean(c.makeLinkReadable);
+            pfSetChannelDot('dot-ch-drive', c.configured ? 'bg-emerald-500' : 'bg-amber-400');
+
+            const dot = document.getElementById('drv-status-dot');
+            const txt = document.getElementById('drv-status-text');
+            if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${c.configured ? 'bg-emerald-400' : 'bg-amber-400'}`;
+            if (txt) txt.textContent = c.configured ? `Conectado (${c.authMode} · ${c.credentialSource})` : 'Sin credenciales (configurar abajo)';
+            const sSt = document.getElementById('drv-stat-store'); if (sSt) sSt.textContent = pfDriveState.persistence;
+            const sMo = document.getElementById('drv-stat-mode'); if (sMo) sMo.textContent = c.authMode || '—';
+            const sUp = document.getElementById('drv-stat-uploads'); if (sUp) sUp.textContent = String(r.data.fileCount ?? pfDriveState.stats.totalUploads ?? 0);
+            const sVe = document.getElementById('drv-stat-verified'); if (sVe) sVe.textContent = String(pfDriveState.stats.totalVerified ?? 0);
+            const vb = document.getElementById('drv-vault-badge'); if (vb) vb.textContent = String(r.data.fileCount ?? 0);
+
+            if (populateForm) {
+                const am = document.getElementById('drv-auth-mode'); if (am) am.value = c.authMode || 'oauth2';
+                const so = document.getElementById('drv-shared-oauth'); if (so) so.checked = Boolean(c.useSharedGoogleOAuth);
+                const au = document.getElementById('drv-auto-upload'); if (au) au.checked = c.autoUploadFiles !== false;
+                const av = document.getElementById('drv-auto-verify'); if (av) av.checked = c.autoVerifyFiles !== false;
+                const lr = document.getElementById('drv-link-readable'); if (lr) lr.checked = Boolean(c.makeLinkReadable);
+                const fi = document.getElementById('drv-folder-id'); if (fi) fi.value = c.folderId || '';
+                const fn = document.getElementById('drv-folder-name'); if (fn) fn.value = c.folderName || 'PulseFlow Enterprise · Archivos';
+                pfSyncDriveAuthModeUI();
+            }
+            return r;
+        }
+
+        async function saveDriveSettings() {
+            const payload = {
+                action: 'save_config',
+                authMode: document.getElementById('drv-auth-mode')?.value || 'oauth2',
+                clientId: document.getElementById('drv-client-id')?.value.trim() || '',
+                clientSecret: document.getElementById('drv-client-secret')?.value.trim() || '',
+                refreshToken: document.getElementById('drv-refresh-token')?.value.trim() || '',
+                serviceAccountJson: document.getElementById('drv-sa-json')?.value.trim() || '',
+                accessToken: document.getElementById('drv-access-token')?.value.trim() || '',
+                folderId: document.getElementById('drv-folder-id')?.value.trim() || '',
+                folderName: document.getElementById('drv-folder-name')?.value.trim() || 'PulseFlow Enterprise · Archivos',
+                useSharedGoogleOAuth: Boolean(document.getElementById('drv-shared-oauth')?.checked),
+                autoUploadFiles: Boolean(document.getElementById('drv-auto-upload')?.checked),
+                autoVerifyFiles: Boolean(document.getElementById('drv-auto-verify')?.checked),
+                makeLinkReadable: Boolean(document.getElementById('drv-link-readable')?.checked)
+            };
+            Object.assign(pfDriveConfig, { autoUploadFiles: payload.autoUploadFiles, autoVerifyFiles: payload.autoVerifyFiles, makeLinkReadable: payload.makeLinkReadable });
+            try { localStorage.setItem(PF_DRIVE_PREF_KEY, JSON.stringify(pfDriveConfig)); } catch (_) {}
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', payload);
+            const log = document.getElementById('drv-raw-log');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(`Drive: ${r.data?.error || 'Error guardando'}`, 'error'); return; }
+            ['drv-client-secret', 'drv-refresh-token', 'drv-sa-json', 'drv-access-token'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            await pfRefreshDriveStatus(true);
+            showToast(`Google Drive guardado (${r.data.persistence}).`, 'success');
+        }
+
+        async function testDriveHealth() {
+            const log = document.getElementById('drv-raw-log');
+            if (log) log.textContent = 'Consultando Google Drive API v3...';
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=health');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            const ok = Boolean(r.data?.driveCheck?.ok);
+            pfSetChannelDot('dot-ch-drive', ok ? 'bg-emerald-500' : 'bg-amber-400');
+            showToast(ok ? `Drive OK: ${r.data.driveCheck.email || 'Conectado'}` : `Drive: ${r.data?.driveCheck?.error || r.data?.error || 'Error'}`, ok ? 'success' : 'warning');
+        }
+
+        async function pfCreateDriveFolderFromUi() {
+            const name = document.getElementById('drv-folder-name')?.value.trim() || 'PulseFlow Enterprise · Archivos';
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', { action: 'create_folder', folderName: name });
+            const log = document.getElementById('drv-raw-log');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(r.data?.error || 'Error creando carpeta', 'error'); return; }
+            const fi = document.getElementById('drv-folder-id'); if (fi) fi.value = r.data.folder.id;
+            showToast(`Carpeta creada en Drive: ${r.data.folder.name}`, 'success');
+        }
+
+        async function testDriveUploadVerify() {
+            const log = document.getElementById('drv-raw-log');
+            if (log) log.textContent = 'Subiendo archivo de verificación y comprobando SHA-256...';
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', { action: 'test_upload' });
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(r.data?.error || 'Fallo prueba subida Drive', 'error'); return; }
+            showToast(r.data.file?.verified ? 'Prueba OK: archivo subido y verificado ✓' : 'Archivo subido a Drive.', 'success');
+            pfRefreshDriveStatus(false);
+        }
+
+        async function pfManualUploadToDriveVault(ev) {
+            const f = ev.target && ev.target.files && ev.target.files[0];
+            if (!f) return;
+            try {
+                const dataUrl = await pfReadFileAsDataUrl(f);
+                const sha = await pfComputeSha256FromDataUrl(dataUrl);
+                const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', {
+                    action: 'upload', filename: f.name, mimeType: f.type || 'application/octet-stream',
+                    dataUrl, sha256Client: sha, channel: 'boveda', clientName: 'Carga directa'
+                });
+                if (!r.ok) { showToast(r.data?.error || 'Error subiendo a Drive', 'error'); return; }
+                showToast(`Subido y ${r.data.file?.verified ? 'verificado ✓' : 'almacenado'}: ${f.name}`, 'success');
+                pfLoadDriveVault(true);
+            } finally { ev.target.value = ''; }
+        }
+
+        async function pfLoadDriveVault(showFeedback = false) {
+            const list = document.getElementById('drv-vault-list');
+            if (!list) return;
+            list.innerHTML = `<div class="p-4 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Consultando bóveda en Google Drive...</div>`;
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=files&sync=1');
+            if (!r.ok) {
+                list.innerHTML = `<div class="p-4 text-center text-amber-300 border border-amber-500/35 rounded-xl">${escapeHtml(r.data?.error || 'No se pudo consultar api/drive-bridge.js')}</div>`;
+                return;
+            }
+            const files = Array.isArray(r.data.files) ? r.data.files : [];
+            const vb = document.getElementById('drv-vault-badge'); if (vb) vb.textContent = String(files.length);
+            if (!files.length) {
+                list.innerHTML = `<div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Aún no hay archivos subidos por PulseFlow a Google Drive.</div>`;
+                return;
+            }
+            list.innerHTML = files.map(f => `
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <strong class="text-white truncate">${escapeHtml(f.name || 'archivo')}</strong>
+                            <span class="pf-verify-pill ${f.verified ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-amber-950 text-amber-300 border border-amber-500/40'}">${f.verified ? 'Verificado ✓' : 'Pendiente'}</span>
+                            ${f.gmailMessageId ? `<span class="pf-verify-pill bg-rose-950 text-rose-200 border border-rose-500/35"><i class="fa-solid fa-envelope"></i>Gmail</span>` : ''}
+                        </div>
+                        <p class="font-mono text-[9.5px] text-slate-400 truncate mt-0.5">SHA-256: ${escapeHtml((f.sha256 || '').slice(0, 20))}… · ${pfFormatBytes(f.size)} · ${escapeHtml(f.clientName || f.channel || '')}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="pfVerifyDriveVaultFile('${escapeHtml(f.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 font-bold">Verificar</button>
+                        <a href="${escapeHtml(f.webViewLink || '#')}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-950/75 hover:bg-amber-900 text-amber-300 border border-amber-500/35 font-bold">Abrir</a>
+                        <button type="button" onclick="copyText('${escapeHtml(f.webViewLink || '')}')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center" title="Copiar enlace"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>`).join('');
+            if (showFeedback) showToast(`Bóveda actualizada (${files.length} archivo(s)).`, 'info');
+        }
+
+        async function pfVerifyDriveVaultFile(id) {
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', { action: 'verify', id });
+            showToast(r.ok && r.data?.verified ? 'Integridad verificada en Google Drive ✓' : (r.data?.error || 'Falló la verificación'), r.ok && r.data?.verified ? 'success' : 'warning');
+            pfLoadDriveVault(false);
+        }
+
+        // ------------------------- GMAIL API CONNECTOR -------------------------
+        function switchGmailTab(tab) {
+            ['conn', 'mail', 'guide'].forEach(t => {
+                document.getElementById(`gml-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`gml-tab-btn-${t}`);
+                if (btn) btn.className = t === tab
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white shrink-0 transition'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition';
+            });
+            if (tab === 'mail') pfLoadGmailMessages(false);
+        }
+
+        function pfLoadGmailPrefs() {
+            try {
+                const p = JSON.parse(localStorage.getItem(PF_GMAIL_PREF_KEY) || 'null');
+                if (p) Object.assign(pfGmailConfig, p);
+            } catch (_) {}
+        }
+
+        async function openGmailConnectModal(startTab = 'conn') {
+            openModal('modal-gmail');
+            switchGmailTab(startTab);
+            await pfRefreshGmailStatus(true);
+        }
+
+        async function pfRefreshGmailStatus(populateForm = false) {
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=status');
+            if (!r.ok) {
+                pfSetChannelDot('dot-ch-gmail', 'bg-slate-500');
+                const txt = document.getElementById('gml-status-text');
+                if (txt) txt.textContent = r.status === 404 ? 'Falta desplegar api/gmail-bridge.js' : (r.data?.error || 'Sin enlace servidor');
+                return r;
+            }
+            const c = r.data.config || {};
+            pfGmailState.configured = Boolean(c.configured);
+            pfGmailState.senderEmail = c.senderEmail || '';
+            pfGmailState.archiveEmail = c.archiveEmail || '';
+            pfGmailState.subjectPrefix = c.subjectPrefix || '[PulseFlow Enterprise]';
+            pfGmailState.persistence = r.data.persistence || 'memory';
+            pfGmailState.stats = r.data.stats || {};
+            pfGmailConfig.autoSendFiles = c.autoSendFiles !== false;
+            pfGmailConfig.autoVerifyFiles = c.autoVerifyFiles !== false;
+            pfSetChannelDot('dot-ch-gmail', c.configured ? 'bg-emerald-500' : 'bg-amber-400');
+
+            const dot = document.getElementById('gml-status-dot');
+            const txt = document.getElementById('gml-status-text');
+            if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${c.configured ? 'bg-emerald-400' : 'bg-amber-400'}`;
+            if (txt) txt.textContent = c.configured ? `Conectado (${c.senderEmail || c.credentialSource})` : 'Sin credenciales OAuth2';
+            const st = document.getElementById('gml-stat-store'); if (st) st.textContent = pfGmailState.persistence;
+            const sn = document.getElementById('gml-stat-sent'); if (sn) sn.textContent = String(r.data.messageCount ?? pfGmailState.stats.totalSent ?? 0);
+            const sv = document.getElementById('gml-stat-verified'); if (sv) sv.textContent = String(pfGmailState.stats.totalVerified ?? 0);
+
+            if (populateForm) {
+                const sEl = document.getElementById('gml-sender'); if (sEl) sEl.value = c.senderEmail || '';
+                const aEl = document.getElementById('gml-archive'); if (aEl) aEl.value = c.archiveEmail || '';
+                const pEl = document.getElementById('gml-prefix'); if (pEl) pEl.value = c.subjectPrefix || '[PulseFlow Enterprise]';
+                const so = document.getElementById('gml-shared-oauth'); if (so) so.checked = Boolean(c.useSharedGoogleOAuth);
+                const as = document.getElementById('gml-auto-send'); if (as) as.checked = c.autoSendFiles !== false;
+                const av = document.getElementById('gml-auto-verify'); if (av) av.checked = c.autoVerifyFiles !== false;
+                const qt = document.getElementById('gml-quick-to'); if (qt && !qt.value) qt.value = c.archiveEmail || c.senderEmail || '';
+            }
+            return r;
+        }
+
+        async function saveGmailSettings() {
+            const payload = {
+                action: 'save_config',
+                senderEmail: document.getElementById('gml-sender')?.value.trim() || '',
+                archiveEmail: document.getElementById('gml-archive')?.value.trim() || '',
+                subjectPrefix: document.getElementById('gml-prefix')?.value.trim() || '[PulseFlow Enterprise]',
+                clientId: document.getElementById('gml-client-id')?.value.trim() || '',
+                clientSecret: document.getElementById('gml-client-secret')?.value.trim() || '',
+                refreshToken: document.getElementById('gml-refresh-token')?.value.trim() || '',
+                accessToken: document.getElementById('gml-access-token')?.value.trim() || '',
+                useSharedGoogleOAuth: Boolean(document.getElementById('gml-shared-oauth')?.checked),
+                autoSendFiles: Boolean(document.getElementById('gml-auto-send')?.checked),
+                autoVerifyFiles: Boolean(document.getElementById('gml-auto-verify')?.checked)
+            };
+            Object.assign(pfGmailConfig, { autoSendFiles: payload.autoSendFiles, autoVerifyFiles: payload.autoVerifyFiles });
+            try { localStorage.setItem(PF_GMAIL_PREF_KEY, JSON.stringify(pfGmailConfig)); } catch (_) {}
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'POST', payload);
+            const log = document.getElementById('gml-raw-log');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(`Gmail: ${r.data?.error || 'Error guardando'}`, 'error'); return; }
+            ['gml-client-secret', 'gml-refresh-token', 'gml-access-token'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            await pfRefreshGmailStatus(true);
+            showToast(`Gmail API guardado (${r.data.persistence}).`, 'success');
+        }
+
+        async function testGmailHealth() {
+            const log = document.getElementById('gml-raw-log');
+            if (log) log.textContent = 'Consultando perfil de Gmail API...';
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=health');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            const ok = Boolean(r.data?.gmailCheck?.ok);
+            pfSetChannelDot('dot-ch-gmail', ok ? 'bg-emerald-500' : 'bg-amber-400');
+            showToast(ok ? `Gmail OK: ${r.data.gmailCheck.emailAddress}` : `Gmail: ${r.data?.gmailCheck?.error || r.data?.error || 'Error'}`, ok ? 'success' : 'warning');
+        }
+
+        async function testGmailSend() {
+            const to = document.getElementById('gml-quick-to')?.value.trim() || pfGmailState.archiveEmail || pfGmailState.senderEmail || '';
+            const log = document.getElementById('gml-raw-log');
+            if (log) log.textContent = 'Enviando correo de prueba y verificando en Gmail...';
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'POST', { action: 'test_send', to });
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(r.data?.error || 'Error enviando prueba Gmail', 'error'); return; }
+            showToast(r.data.message?.verified ? 'Prueba enviada y verificada en Gmail ✓' : 'Correo enviado por Gmail.', 'success');
+            pfRefreshGmailStatus(false);
+        }
+
+        async function pfLoadGmailMessages(showFeedback = false) {
+            const list = document.getElementById('gml-registry-list');
+            if (!list) return;
+            list.innerHTML = `<div class="p-4 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Consultando buzón Gmail...</div>`;
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=messages&sync=1');
+            if (!r.ok) {
+                list.innerHTML = `<div class="p-4 text-center text-amber-300 border border-amber-500/35 rounded-xl">${escapeHtml(r.data?.error || 'No se pudo consultar api/gmail-bridge.js')}</div>`;
+                return;
+            }
+            const reg = Array.isArray(r.data.registry) ? r.data.registry : [];
+            const live = Array.isArray(r.data.liveMessages) ? r.data.liveMessages : [];
+            if (!reg.length && !live.length) {
+                list.innerHTML = `<div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Sin mensajes registrados todavía.</div>`;
+                return;
+            }
+            const rows = [];
+            if (reg.length) {
+                rows.push(`<p class="text-[10px] font-bold uppercase text-emerald-400 px-1">Respaldos PulseFlow (${reg.length})</p>`);
+                reg.forEach(m => rows.push(`
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <strong class="text-white truncate">${escapeHtml(m.subject || 'Sin asunto')}</strong>
+                                <span class="pf-verify-pill ${m.verified ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-sky-950 text-sky-300 border border-sky-500/40'}">${m.verified ? 'Verificado ✓' : 'Enviado'}</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 truncate">Para: ${escapeHtml(m.to || '')} ${m.filename ? `· Adjunto: ${escapeHtml(m.filename)}` : ''} ${m.sha256 ? `· SHA-256: ${escapeHtml(m.sha256.slice(0, 12))}…` : ''}</p>
+                        </div>
+                        <button type="button" onclick="pfVerifyGmailMsg('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/35 font-bold shrink-0">Verificar</button>
+                    </div>`));
+            }
+            if (live.length) {
+                rows.push(`<p class="text-[10px] font-bold uppercase text-sky-400 px-1 pt-2">Recientes en buzón Gmail (${live.length})</p>`);
+                live.slice(0, 10).forEach(m => rows.push(`
+                    <div class="p-2.5 rounded-xl bg-[#0a0f0d] border border-slate-800/80 text-[10.5px]">
+                        <div class="flex items-center justify-between gap-2"><strong class="text-slate-100 truncate">${escapeHtml(m.subject || '')}</strong><span class="text-[9.5px] text-slate-500 shrink-0">${escapeHtml((m.date || '').slice(0, 16))}</span></div>
+                        <p class="text-slate-400 truncate">${escapeHtml(m.from || '')} — ${escapeHtml(m.snippet || '')}</p>
+                    </div>`));
+            }
+            list.innerHTML = rows.join('');
+            if (showFeedback) showToast('Buzón y recibos Gmail actualizados.', 'info');
+        }
+
+        async function pfVerifyGmailMsg(id) {
+            const r = await pfApiJsonFetch('/api/gmail-bridge', 'POST', { action: 'verify', id });
+            showToast(r.ok && r.data?.verified ? 'Respaldo verificado en Gmail ✓' : (r.data?.error || 'Falló la verificación'), r.ok && r.data?.verified ? 'success' : 'warning');
+            pfLoadGmailMessages(false);
+        }
+
+        // ------------------------- INSTAGRAM DIRECT CONNECTOR -------------------------
+        function switchIgTab(tab) {
+            ['conn', 'log', 'guide'].forEach(t => {
+                document.getElementById(`ig-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`ig-tab-btn-${t}`);
+                if (btn) btn.className = t === tab
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-pink-600 text-white shrink-0 transition'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition';
+            });
+            if (tab === 'log') pfLoadIgWebhookLog(false);
+        }
+
+        async function openIgConnectModal(startTab = 'conn') {
+            openModal('modal-instagram');
+            const whEl = document.getElementById('ig-webhook-url-display');
+            if (whEl) whEl.value = `${location.origin.startsWith('http') ? location.origin : 'https://pulsedesk-wa.vercel.app'}/api/ig-webhook`;
+            switchIgTab(startTab);
+            await pfRefreshIgStatus(true);
+        }
+
+        async function pfRefreshIgStatus(populateForm = false) {
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=status');
+            if (!r.ok) {
+                pfSetChannelDot('dot-ch-instagram', 'bg-slate-500');
+                const txt = document.getElementById('ig-status-text');
+                if (txt) txt.textContent = r.status === 404 ? 'Falta desplegar api/ig-bridge.js' : (r.data?.error || 'Sin enlace servidor');
+                return r;
+            }
+            const c = r.data.config || {};
+            pfIgState.hasToken = Boolean(c.hasToken);
+            pfIgState.configured = Boolean(c.hasToken);
+            pfIgState.igUserId = c.igUserId || '';
+            pfIgState.pageId = c.pageId || '';
+            pfIgState.verifyToken = c.verifyToken || 'pulseflow_ig_verify_2026';
+            pfIgState.apiHost = c.apiHost || 'facebook';
+            pfIgState.graphVersion = c.graphVersion || 'v21.0';
+            pfIgState.persistence = r.data.persistence || 'memory';
+            pfIgState.stats = r.data.stats || {};
+            pfSetChannelDot('dot-ch-instagram', c.hasToken ? 'bg-pink-500' : 'bg-slate-500');
+
+            const dot = document.getElementById('ig-status-dot');
+            const txt = document.getElementById('ig-status-text');
+            if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${c.hasToken ? 'bg-pink-400' : 'bg-slate-500'}`;
+            if (txt) txt.textContent = c.hasToken ? `Conectado (${c.apiHost} · ${c.tokenPreview})` : 'Sin Access Token';
+            const st = document.getElementById('ig-stat-store'); if (st) st.textContent = pfIgState.persistence;
+            const sw = document.getElementById('ig-stat-wh'); if (sw) sw.textContent = String(pfIgState.stats.webhookEvents || 0);
+            const si = document.getElementById('ig-stat-in'); if (si) si.textContent = String(pfIgState.stats.totalIn || 0);
+            const so = document.getElementById('ig-stat-out'); if (so) so.textContent = String(pfIgState.stats.totalOut || 0);
+
+            if (populateForm) {
+                const ah = document.getElementById('ig-api-host'); if (ah) ah.value = c.apiHost || 'facebook';
+                const gv = document.getElementById('ig-graph-ver'); if (gv) gv.value = c.graphVersion || 'v21.0';
+                const ui = document.getElementById('ig-user-id'); if (ui) ui.value = c.igUserId || '';
+                const pi = document.getElementById('ig-page-id'); if (pi) pi.value = c.pageId || '';
+                const vt = document.getElementById('ig-verify-token'); if (vt) vt.value = c.verifyToken || 'pulseflow_ig_verify_2026';
+                const en = document.getElementById('ig-enabled'); if (en) en.checked = c.enabled !== false;
+                const ac = document.getElementById('ig-autocreate'); if (ac) ac.checked = c.autoCreateChat !== false;
+                const ai = document.getElementById('ig-autoreply-ai'); if (ai) ai.checked = Boolean(c.autoReplyAi);
+            }
+            return r;
+        }
+
+        async function saveIgSettings() {
+            const payload = {
+                action: 'save_config',
+                apiHost: document.getElementById('ig-api-host')?.value || 'facebook',
+                graphVersion: document.getElementById('ig-graph-ver')?.value.trim() || 'v21.0',
+                igUserId: document.getElementById('ig-user-id')?.value.trim() || '',
+                pageId: document.getElementById('ig-page-id')?.value.trim() || '',
+                accessToken: document.getElementById('ig-access-token')?.value.trim() || '',
+                verifyToken: document.getElementById('ig-verify-token')?.value.trim() || 'pulseflow_ig_verify_2026',
+                appSecret: document.getElementById('ig-app-secret')?.value.trim() || '',
+                enabled: Boolean(document.getElementById('ig-enabled')?.checked),
+                autoCreateChat: Boolean(document.getElementById('ig-autocreate')?.checked),
+                autoReplyAi: Boolean(document.getElementById('ig-autoreply-ai')?.checked)
+            };
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'POST', payload);
+            const log = document.getElementById('ig-raw-log');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(`Instagram: ${r.data?.error || 'Error'}`, 'error'); return; }
+            ['ig-access-token', 'ig-app-secret'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            await pfRefreshIgStatus(true);
+            restartIgBridgeTimer();
+            showToast(`Instagram Direct guardado (${r.data.persistence}).`, 'success');
+        }
+
+        async function testIgHealth() {
+            const log = document.getElementById('ig-raw-log');
+            if (log) log.textContent = 'Consultando Meta Graph API...';
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=health');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            const ok = Boolean(r.data?.igCheck?.ok);
+            pfSetChannelDot('dot-ch-instagram', ok ? 'bg-pink-500' : 'bg-amber-400');
+            showToast(ok ? `Instagram OK: @${r.data.igCheck.username}` : `Instagram: ${r.data?.igCheck?.error || r.data?.error || 'Error'}`, ok ? 'success' : 'warning');
+        }
+
+        async function testIgReceiveRoundtrip() {
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'POST', { action: 'test_receive' });
+            const log = document.getElementById('ig-raw-log');
+            if (log) log.textContent = JSON.stringify(r.data, null, 2);
+            if (!r.ok) { showToast(r.data?.error || 'Error test Instagram', 'error'); return; }
+            await pollIgBridgeNow(true);
+        }
+
+        async function pfLoadIgWebhookLog(showFeedback = false) {
+            const el = document.getElementById('ig-webhook-log-list');
+            if (!el) return;
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=webhook_log');
+            const logs = r.ok && Array.isArray(r.data.logs) ? r.data.logs : [];
+            if (!logs.length) {
+                el.innerHTML = `<div class="p-6 text-center text-slate-500 border border-dashed border-slate-800 rounded-xl">Sin eventos de webhook registrados.</div>`;
+                return;
+            }
+            el.innerHTML = logs.map(l => `
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 text-[10.5px] flex justify-between gap-2">
+                    <div><strong class="text-pink-300">${escapeHtml(l.status || 'ok')}</strong> · <span class="text-slate-200">${escapeHtml(l.summary || '')}</span></div>
+                    <span class="font-mono text-slate-500 shrink-0">${escapeHtml((l.at || '').slice(11, 19))}</span>
+                </div>`).join('');
+            if (showFeedback) showToast('Monitor de webhook IG actualizado.', 'info');
+        }
+
+        async function pfClearIgWebhookLog() {
+            await pfApiJsonFetch('/api/ig-bridge', 'POST', { action: 'clear_webhook_log' });
+            pfLoadIgWebhookLog(false);
+        }
+
+        function restartIgBridgeTimer() {
+            if (pfIgState.timer) { clearInterval(pfIgState.timer); pfIgState.timer = null; }
+            if (pfAuthState.authenticated && pfIgState.hasToken) {
+                pfIgState.timer = setInterval(() => {
+                    if (pfAuthState.authenticated && pfIgState.hasToken) pollIgBridgeNow(false);
+                }, 8000);
+            }
+        }
+
+        async function pollIgBridgeNow(showFeedback = false) {
+            if (!pfAuthState.authenticated) return;
+            const r = await pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=messages');
+            if (!r.ok) { if (showFeedback) showToast(`IG: ${r.data?.error || 'Sin enlace'}`, 'warning'); return; }
+            const msgs = Array.isArray(r.data.messages) ? r.data.messages : [];
+            const t = getTenant();
+            let added = 0;
+            msgs.forEach(item => {
+                if (!item || !item.id || pfIgState.seenIds.has(item.id)) return;
+                pfIgState.seenIds.add(item.id);
+                let chat = t.chats.find(c => c.channel === 'instagram' && (String(c.igUserId || '') === String(item.igUserId || '') || String(c.phone || '') === `IG:${item.igUserId}`));
+                if (!chat && item.direction === 'inbound') {
+                    chat = {
+                        id: `ig-${item.igUserId || Date.now()}`,
+                        name: item.senderName || `Instagram ${String(item.igUserId || '').slice(-4)}`,
+                        phone: `IG:${item.igUserId}`,
+                        igUserId: String(item.igUserId || ''),
+                        city: 'Instagram Direct',
+                        channel: 'instagram',
+                        area: 'Ventas',
+                        assignee: 'Agente IA',
+                        aiEnabled: false,
+                        unread: 0,
+                        notes: 'Chat sincronizado vía Instagram Direct Graph API.',
+                        messages: []
+                    };
+                    t.chats.unshift(chat);
+                }
+                if (!chat) return;
+                if (chat.messages.some(m => m.externalId === item.id)) return;
+                chat.messages.push({
+                    externalId: item.id,
+                    sender: item.direction === 'inbound' ? 'passenger' : 'agent',
+                    senderName: item.senderName || '',
+                    text: item.text || '',
+                    type: item.type || 'text',
+                    mediaUrl: item.mediaUrl || '',
+                    mediaProvider: 'instagram',
+                    time: item.timeLabel || getTime(),
+                    timestampMs: Number(item.receivedAtMs || Date.now()),
+                    source: item.source || 'Instagram'
+                });
+                chat.lastActivityMs = Number(item.receivedAtMs || Date.now());
+                if (item.direction === 'inbound' && appState.selectedChatId !== chat.id) chat.unread = (chat.unread || 0) + 1;
+                added += 1;
+            });
+            if (added > 0) {
+                pfSaveAppState();
+                renderChatList();
+                renderActiveChat();
+                if (showFeedback) showToast(`${added} mensaje(s) sincronizado(s) de Instagram.`, 'success');
+            } else if (showFeedback) {
+                showToast('Instagram sincronizado (sin mensajes nuevos).', 'info');
+            }
+        }
+
         function pfBootPulseFlow() {
             if (window.__pfBootDone) return;
             window.__pfBootDone = true;
@@ -14810,6 +16603,8 @@
             try { pfLoadWaBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadWaBridgeConfig:', e); }
             try { if (typeof pfLoadTgBridgeConfig === 'function') pfLoadTgBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadTgBridgeConfig:', e); }
             try { pfLoadGeminiPrefs(); } catch (e) { console.warn('[PulseFlow] pfLoadGeminiPrefs:', e); }
+            try { if (typeof pfLoadDrivePrefs === 'function') pfLoadDrivePrefs(); } catch (_) {}
+            try { if (typeof pfLoadGmailPrefs === 'function') pfLoadGmailPrefs(); } catch (_) {}
             try { pfLoadSoundPref(); } catch (e) { console.warn('[PulseFlow] pfLoadSoundPref:', e); }
             try { if (typeof pfSyncNotifQuickToggles === 'function') pfSyncNotifQuickToggles(); } catch (_) {}
             try { if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges(); } catch (_) {}
