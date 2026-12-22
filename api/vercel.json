@@ -1,7 +1,7 @@
 {
   "crons": [
     {
-      "path": "/api/bcv?refresh=1",
+      "path": "/api/gemini?service=bcv&refresh=1",
       "schedule": "0 13 * * 1-5"
     }
   ]
