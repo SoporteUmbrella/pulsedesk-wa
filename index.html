@@ -8142,41 +8142,82 @@
             return out;
         }
 
-        const PF_RBAC_MATRIX = {
-            inbox:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-            pulsedesk:   ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-            json:        ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-            reports:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
-            audit:       ['SuperAdmin', 'Admin Empresa', 'Supervisor'],
-            'ai-training': ['SuperAdmin', 'Admin Empresa'],
-            users:       ['SuperAdmin', 'Admin Empresa']
-        };
+       const PF_ADMIN_ROLES = ['SuperAdmin', 'Admin Empresa'];
+const PF_RBAC_MATRIX = {
+    inbox:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+    pulsedesk:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+    json:          ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+    reports:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
+    audit:         ['SuperAdmin', 'Admin Empresa'],
+    'ai-training': ['SuperAdmin', 'Admin Empresa'],
+    users:         ['SuperAdmin', 'Admin Empresa'],
+    saas:          ['SuperAdmin', 'Admin Empresa'],
+    channels:      ['SuperAdmin', 'Admin Empresa'],
+    'new-tenant':  ['SuperAdmin', 'Admin Empresa']
+};
 
-        function pfCanAccessView(view) {
-            const allowed = PF_RBAC_MATRIX[view];
-            if (!allowed) return true;
-            if (!pfAuthState.authenticated || !pfAuthState.user) return false;
-            return allowed.includes(pfAuthState.user.role);
-        }
+function pfIsAdminRole() {
+    if (typeof pfAuthState === 'undefined' || !pfAuthState.authenticated || !pfAuthState.user) return false;
+    return PF_ADMIN_ROLES.includes(pfAuthState.user.role);
+}
 
-        function pfApplyRbacMenuVisibility() {
-            const map = {
-                'nav-ai-training': 'ai-training',
-                'nav-users': 'users',
-                'nav-audit': 'audit',
-                'nav-reports': 'reports',
-                'nav-saas': 'users'
-            };
-            Object.entries(map).forEach(([id, view]) => {
-                const el = document.getElementById(id);
-                if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
-            });
-            // Ocultar también en menú móvil si coincide el onclick
-            document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
-                const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
-                if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
-            });
-        }
+function pfRequireAdmin(actionLabel = 'este módulo') {
+    if (pfIsAdminRole()) return true;
+    const roleName = (pfAuthState && pfAuthState.user && pfAuthState.user.role) || 'No autorizado';
+    if (typeof logAudit === 'function') {
+        try { logAudit('Seguridad/Auth', 'Advertencia', `Acceso bloqueado a ${actionLabel} para rol ${roleName}.`); } catch (_) {}
+    }
+    if (typeof showToast === 'function') {
+        showToast(`Acceso restringido: solo SuperAdmin o Admin Empresa pueden abrir ${actionLabel}.`, 'warning');
+    }
+    return false;
+}
+
+function pfApplyRbacMenuVisibility() {
+    const isAdmin = pfIsAdminRole();
+    const map = {
+        'nav-ai-training': 'ai-training',
+        'nav-users': 'users',
+        'nav-audit': 'audit',
+        'nav-reports': 'reports',
+        'nav-saas': 'saas'
+    };
+    Object.entries(map).forEach(([id, view]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
+    });
+
+    // Etiquetar con data-pf-admin-only="channels" los encabezados y los 6 botones (PC y móvil) + bóveda Drive
+    document.querySelectorAll('[data-pf-admin-only]').forEach(el => {
+        const key = el.getAttribute('data-pf-admin-only') || 'channels';
+        el.classList.toggle('hidden', !pfCanAccessView(key));
+    });
+
+    document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
+        const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
+        if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
+    });
+
+    const hasAdminPanel = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
+    document.getElementById('sidebar-admin-heading')?.classList.toggle('hidden', !hasAdminPanel);
+    document.getElementById('mobile-admin-heading')?.classList.toggle('hidden', !hasAdminPanel);
+
+    ['openWaConnectBtn', 'openSettingsBtn', 'quickOpenConnectBtn'].forEach(id => {
+        document.getElementById(id)?.classList.toggle('hidden', !isAdmin);
+    });
+
+    ['inbox-wa-live-bar', 'inbox-tg-live-bar'].forEach(id => {
+        const bar = document.getElementById(id);
+        if (!bar) return;
+        if (isAdmin) bar.removeAttribute('data-pf-readonly');
+        else bar.setAttribute('data-pf-readonly', '1');
+    });
+
+    if (pfAuthState.authenticated && appState && appState.currentView && !pfCanAccessView(appState.currentView)) {
+        appState.currentView = 'inbox';
+        try { switchView('inbox'); } catch (_) {}
+    }
+}
 
         function pfGetAuthApiUrl(query = '') {
             if (location.protocol === 'file:') return '';
