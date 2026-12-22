@@ -519,6 +519,28 @@
             border-color: #10b981 !important;
             box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
         }
+        #auth-overlay input:-webkit-autofill,
+        #auth-overlay input:-webkit-autofill:hover,
+        #auth-overlay input:-webkit-autofill:focus,
+        #auth-overlay input:-webkit-autofill:active {
+            -webkit-text-fill-color: #f8fafc !important;
+            caret-color: #f8fafc !important;
+            -webkit-box-shadow: 0 0 0 1000px #0d1110 inset !important;
+            box-shadow: 0 0 0 1000px #0d1110 inset !important;
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            transition: background-color 9999s ease-in-out 0s;
+        }
+        html[data-theme="light"] #auth-overlay input:-webkit-autofill,
+        html[data-theme="light"] #auth-overlay input:-webkit-autofill:hover,
+        html[data-theme="light"] #auth-overlay input:-webkit-autofill:focus,
+        html[data-theme="light"] #auth-overlay input:-webkit-autofill:active {
+            -webkit-text-fill-color: #0f172a !important;
+            caret-color: #0f172a !important;
+            -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+            box-shadow: 0 0 0 1000px #ffffff inset !important;
+            border-color: #059669 !important;
+            transition: background-color 9999s ease-in-out 0s;
+        }
         #modal-change-own-password input,
         #modal-admin-reset-pw input,
         #modal-user input,
@@ -2006,12 +2028,15 @@
 
             <!-- Vista 1: Login estricto (SIN registro público, SIN acceso rápido demo) -->
             <div id="auth-login-view" class="space-y-4">
-                <form id="auth-login-form" action="javascript:void(0);" onsubmit="return handleLogin(event)" autocomplete="off" class="space-y-3.5 text-xs">
+                <form id="auth-login-form" action="javascript:void(0);" method="post" onsubmit="return handleLogin(event)" autocomplete="on" class="space-y-3.5 text-xs">
                     <div>
                         <label for="login-email" class="block font-bold text-slate-300 mb-1">Correo Corporativo Autorizado</label>
                         <div class="relative">
-                            <i class="fa-solid fa-envelope text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                            <input id="login-email" name="pf_manual_user" type="email" value="" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Escribe tu correo autorizado" class="w-full border rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none">
+                            <i class="fa-solid fa-envelope text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs pointer-events-none"></i>
+                            <input id="login-email" name="email" type="email" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuario@empresa.com" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
+                            <button type="button" id="login-email-clear" onclick="pfClearLoginInputs(true); document.getElementById('login-email')?.focus();" title="Limpiar para elegir otra cuenta guardada" aria-label="Limpiar correo y contraseña" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
                         </div>
                     </div>
                     <div>
@@ -2020,8 +2045,8 @@
                             <button type="button" onclick="openRecoveryFlow()" class="text-emerald-400 hover:underline font-semibold">¿Olvidaste tu contraseña?</button>
                         </div>
                         <div class="relative">
-                            <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                            <input id="login-password" name="pf_manual_key" type="password" value="" required autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other" onkeyup="pfCheckCapsLock(event)" onkeydown="pfCheckCapsLock(event)" placeholder="Escribe tu contraseña" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
+                            <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs pointer-events-none"></i>
+                            <input id="login-password" name="password" type="password" required autocomplete="current-password" onkeyup="pfCheckCapsLock(event)" onkeydown="pfCheckCapsLock(event)" placeholder="••••••••••" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
                             <button type="button" onclick="pfTogglePasswordVis('login-password', this)" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-white flex items-center justify-center transition">
                                 <i class="fa-regular fa-eye text-xs"></i>
                             </button>
@@ -2032,6 +2057,9 @@
                         <i id="auth-login-spinner" class="hidden fa-solid fa-spinner fa-spin"></i>
                         <span id="auth-login-label">Iniciar Sesión</span>
                     </button>
+                    <p class="text-[10.5px] text-slate-400 text-center leading-snug">
+                        <i class="fa-solid fa-key text-emerald-400/80 mr-1"></i>Pulsa el campo de correo para ver tus cuentas guardadas en Google / navegador.
+                    </p>
                 </form>
 
                 <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
@@ -2040,7 +2068,7 @@
                             <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
                             <span>Verificando servidor...</span>
                         </span>
-                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Ingreso manual · scrypt</span>
+                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Sin auto-ingreso · scrypt</span>
                     </div>
                     <div class="rounded-xl bg-[#0b0f0e] border border-slate-800/90 overflow-hidden">
                         <button type="button" onclick="pfToggleAuthDiagPanel()" class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-300 hover:text-emerald-300 transition">
@@ -5688,6 +5716,13 @@
             return pfAuthState.sessionToken || '';
         }
 
+        function pfSyncLoginClearBtn() {
+            const em = document.getElementById('login-email');
+            const clr = document.getElementById('login-email-clear');
+            if (!clr) return;
+            clr.classList.toggle('hidden', !em || !String(em.value || '').length);
+        }
+
         function pfClearLoginInputs(resetTouched = true) {
             const em = document.getElementById('login-email');
             const pw = document.getElementById('login-password');
@@ -5701,7 +5736,22 @@
             if (fcpK) fcpK.value = '';
             const caps = document.getElementById('auth-capslock-warn');
             if (caps) caps.classList.add('hidden');
+            pfSyncLoginClearBtn();
             if (resetTouched) pfLoginFormTouched = false;
+        }
+
+        function pfOfferSaveCredential(email, password, displayName) {
+            // Permite que Google Password Manager / Chromium ofrezca guardar o actualizar la cuenta tras login vía fetch()
+            try {
+                if (email && password && typeof window.PasswordCredential === 'function' && navigator.credentials && typeof navigator.credentials.store === 'function') {
+                    const cred = new window.PasswordCredential({
+                        id: String(email).trim(),
+                        password: String(password),
+                        name: String(displayName || email).trim()
+                    });
+                    navigator.credentials.store(cred).catch(() => {});
+                }
+            } catch (_) {}
         }
 
         function pfBindManualLoginGuard() {
@@ -5710,15 +5760,21 @@
             ['login-email', 'login-password'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                ['keydown', 'paste', 'pointerdown'].forEach(evName => {
-                    el.addEventListener(evName, () => { pfLoginFormTouched = true; }, { passive: true });
+                ['input', 'change', 'keydown', 'paste', 'pointerdown'].forEach(evName => {
+                    el.addEventListener(evName, () => {
+                        pfLoginFormTouched = true;
+                        pfSyncLoginClearBtn();
+                    }, { passive: true });
                 });
             });
-            // Evitar que el navegador muestre un usuario/sesión en caché al usar Atrás/Adelante (bfcache)
+            // Sincronizar botón de limpiar cuando el navegador muestra sugerencia / autocompletado
+            setTimeout(pfSyncLoginClearBtn, 150);
+            setTimeout(pfSyncLoginClearBtn, 700);
+            // Evitar que el navegador muestre el panel desbloqueado al usar Atrás/Adelante (bfcache), sin borrar Google Password Manager
             window.addEventListener('pageshow', () => {
                 if (!pfAuthState.authenticated) {
                     pfSetWorkspaceLocked(true);
-                    if (!pfLoginFormTouched) pfClearLoginInputs(false);
+                    pfSyncLoginClearBtn();
                 }
             });
         }
@@ -6146,28 +6202,19 @@
         }
 
         async function pfCheckServerSessionOnBoot() {
-            // Política de seguridad estricta: NUNCA auto-iniciar sesión ni precargar usuario al abrir o recargar la página.
+            // Política de seguridad: NUNCA auto-iniciar sesión automáticamente al abrir o recargar la página.
+            // Se conserva intacto el selector de cuentas guardadas en Google / navegador (autocomplete standard).
             pfAuthState.authenticated = false;
             pfAuthState.user = null;
             pfAuthState.serverUsers = [];
             appState.currentUserId = null;
             pfSaveSessionToken('');
             pfBindManualLoginGuard();
-            pfClearLoginInputs(true);
             try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
-
-            // Re-limpiar si el navegador intenta autocompletar usuario/clave antes de que el usuario escriba
-            [60, 260, 650].forEach(ms => {
-                setTimeout(() => {
-                    if (!pfAuthState.authenticated && !pfLoginFormTouched) {
-                        pfClearLoginInputs(false);
-                    }
-                }, ms);
-            });
+            pfSyncLoginClearBtn();
 
             await pfRefreshAuthStatusDiag(false);
-            // Si PF_AUTO_LOGIN_ALLOWED es false (por defecto), se exige ingreso manual de usuario y contraseña siempre.
             if (!PF_AUTO_LOGIN_ALLOWED) return;
         }
 
@@ -6249,9 +6296,12 @@
                 return;
             }
 
-            pfClearLoginInputs(true);
+            pfOfferSaveCredential(email, password, user.name);
             try {
                 pfEnterWorkspace(user);
+                setTimeout(() => {
+                    if (pfAuthState.authenticated) pfClearLoginInputs(true);
+                }, 350);
                 showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
             } catch (uiErr) {
                 pfSetWorkspaceLocked(false);
@@ -6275,6 +6325,9 @@
             if (btn) btn.disabled = false;
             if (!res.ok) { pfShowAuthError((res.data && res.data.error) || 'No se pudo cambiar la contraseña.'); return; }
             if (res.data && res.data.token) pfSaveSessionToken(res.data.token);
+            if (res.data && res.data.user) {
+                pfOfferSaveCredential(res.data.user.email, nw, res.data.user.name);
+            }
             document.getElementById('fcp-current').value = '';
             document.getElementById('fcp-new').value = '';
             document.getElementById('fcp-confirm').value = '';
@@ -6284,6 +6337,11 @@
 
         async function pfLogout(reasonMsg = '') {
             try { await pfAuthFetch('POST', { action: 'logout' }); } catch (_) {}
+            try {
+                if (navigator.credentials && typeof navigator.credentials.preventSilentAccess === 'function') {
+                    navigator.credentials.preventSilentAccess();
+                }
+            } catch (_) {}
             try { if (typeof pfNotifState !== 'undefined' && pfNotifState.bc) pfNotifState.bc.postMessage({ type: 'auth_logout' }); } catch (_) {}
             pfForceLockSession(reasonMsg);
             if (reasonMsg) showToast(reasonMsg, 'warning');
