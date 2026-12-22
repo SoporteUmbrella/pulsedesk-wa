@@ -1767,6 +1767,704 @@
             color: #047857 !important;
         }
 
+
+        /* =====================================================================
+           v36 · PULIDO EJECUTIVO DUAL (OBSIDIAN EMERALD PRO + DAYLIGHT PRO)
+           Corrige TODOS los contrastes de botones/badges en tema claro y eleva
+           profundidad, nitidez y acabados en ambos temas.
+           ===================================================================== */
+
+        /* --- Base tipográfica y scrollbars refinados (ambos temas) --- */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        .font-mono,
+        #statTotal, #statPending, #statInProgress, #statResolved, #pf-inc-kpi-urgent,
+        #of-pd-kpi, #pf-header-bcv-label, #sidebar-unread-badge, #sidebar-pd-badge,
+        #sidebar-json-badge, #sidebar-users-badge, #sidebar-audit-badge {
+            font-variant-numeric: tabular-nums;
+        }
+        .pf-bubble-btn {
+            cursor: pointer;
+            line-height: 1.3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+        .pf-bubble-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* =====================================================================
+           1. REFINAMIENTO TEMA OSCURO ("OBSIDIAN EMERALD PRO")
+           ===================================================================== */
+        html[data-theme="dark"] {
+            --pf-dark-canvas: #040706;
+            --pf-dark-surface: #080d0b;
+            --pf-dark-elevated: #0e1513;
+            --pf-dark-border: rgba(148, 163, 184, 0.14);
+            --pf-dark-border-strong: rgba(16, 185, 129, 0.30);
+        }
+        html[data-theme="dark"] ::-webkit-scrollbar { width: 7px; height: 7px; }
+        html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+            background: rgba(52, 211, 153, 0.22);
+            border: 2px solid transparent;
+            background-clip: content-box;
+            border-radius: 9999px;
+        }
+        html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.55);
+            border: 1px solid transparent;
+            background-clip: content-box;
+        }
+        html[data-theme="dark"] body {
+            background-color: var(--pf-dark-canvas) !important;
+        }
+        html[data-theme="dark"] aside.bg-slate-900 {
+            background: linear-gradient(180deg, #09100e 0%, #070b0a 100%) !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+            box-shadow: inset -1px 0 0 rgba(16, 185, 129, 0.06);
+        }
+        html[data-theme="dark"] header.bg-white {
+            background: linear-gradient(180deg, #0a110f 0%, #080d0b 100%) !important;
+            border-color: rgba(148, 163, 184, 0.15) !important;
+            box-shadow: 0 1px 0 rgba(16, 185, 129, 0.05), 0 8px 24px -18px rgba(0, 0, 0, 0.9);
+        }
+        html[data-theme="dark"] #inbox-list-panel,
+        html[data-theme="dark"] #inbox-detail-panel {
+            background-color: #080d0b !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        html[data-theme="dark"] #inbox-chat-panel > div:first-child,
+        html[data-theme="dark"] #inbox-composer-wrap {
+            background-color: #080d0b !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        html[data-theme="dark"] .chat-bg,
+        html[data-theme="dark"] .chat-surface-dark {
+            background:
+                radial-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px),
+                linear-gradient(180deg, #030605 0%, #050908 100%) !important;
+            background-size: 20px 20px, 100% 100% !important;
+        }
+        html[data-theme="dark"] .pf-bubble-in {
+            background: linear-gradient(180deg, #101916 0%, #0c1311 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.14) !important;
+            box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+        }
+        html[data-theme="dark"] .pf-bubble-agent {
+            background: linear-gradient(145deg, #067a58 0%, #056649 52%, #04523b 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.32) !important;
+            box-shadow: 0 6px 18px -8px rgba(4, 120, 87, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+        }
+        html[data-theme="dark"] .pf-bubble-ai {
+            background: linear-gradient(145deg, #058a62 0%, #066e5f 55%, #0d5c55 100%) !important;
+            border: 1px solid rgba(110, 231, 183, 0.32) !important;
+            box-shadow: 0 6px 18px -8px rgba(15, 118, 110, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        }
+        html[data-theme="dark"] #chat-list-container > div.bg-emerald-950\/45 {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.03) 100%) !important;
+            border-left-color: #10b981 !important;
+        }
+        html[data-theme="dark"] #chat-list-container > div:hover {
+            background-color: rgba(16, 185, 129, 0.06) !important;
+        }
+        html[data-theme="dark"] aside .nav-btn.bg-brand-600 {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        }
+        html[data-theme="dark"] .pf-admin-card,
+        html[data-theme="dark"] .pf-admin-kpi {
+            border-color: rgba(148, 163, 184, 0.14);
+            box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+        }
+        html[data-theme="dark"] input:focus,
+        html[data-theme="dark"] select:focus,
+        html[data-theme="dark"] textarea:focus {
+            border-color: rgba(16, 185, 129, 0.68) !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16) !important;
+        }
+        html[data-theme="dark"] .pf-file-card {
+            background: rgba(2, 24, 19, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        html[data-theme="dark"] .pf-bubble-btn {
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+        }
+        html[data-theme="dark"] .pf-bubble-agent .pf-bubble-btn-amber,
+        html[data-theme="dark"] .pf-bubble-ai .pf-bubble-btn-amber {
+            background-color: rgba(120, 53, 15, 0.82) !important;
+            border-color: rgba(251, 191, 36, 0.45) !important;
+            color: #fef3c7 !important;
+        }
+        html[data-theme="dark"] .pf-bubble-agent .pf-bubble-btn-rose,
+        html[data-theme="dark"] .pf-bubble-ai .pf-bubble-btn-rose {
+            background-color: rgba(136, 19, 55, 0.82) !important;
+            border-color: rgba(251, 113, 133, 0.45) !important;
+            color: #ffe4e6 !important;
+        }
+        html[data-theme="dark"] .pf-bubble-agent .pf-bubble-btn-sky,
+        html[data-theme="dark"] .pf-bubble-ai .pf-bubble-btn-sky {
+            background-color: rgba(12, 74, 110, 0.85) !important;
+            border-color: rgba(125, 211, 252, 0.48) !important;
+            color: #e0f2fe !important;
+        }
+        html[data-theme="dark"] .pf-bubble-agent .pf-bubble-btn-emerald,
+        html[data-theme="dark"] .pf-bubble-ai .pf-bubble-btn-emerald {
+            background-color: rgba(6, 78, 59, 0.85) !important;
+            border-color: rgba(110, 231, 183, 0.48) !important;
+            color: #d1fae5 !important;
+        }
+        html[data-theme="dark"] #pf-header-bcv-pill,
+        html[data-theme="dark"] #header-user-badge,
+        html[data-theme="dark"] #pf-theme-toggle-header,
+        html[data-theme="dark"] #pf-notif-bell-btn {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+        html[data-theme="dark"] .pf-sla-breach {
+            box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+        }
+
+        /* =====================================================================
+           2. CORRECCIONES CRÍTICAS Y PULIDO TEMA CLARO ("DAYLIGHT EMERALD PRO")
+           ===================================================================== */
+        html[data-theme="light"] {
+            --pf-bg-canvas: #eef3f0;
+            --pf-bg-surface: #ffffff;
+            --pf-bg-subtle: #f4f8f6;
+            --pf-bg-chip: #e8f0ec;
+            --pf-bg-hover: #dde8e2;
+            --pf-bg-active: #e2f5ec;
+            --pf-border: #d2dfd9;
+            --pf-border-soft: #e2ebe7;
+            --pf-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -10px rgba(15, 23, 42, 0.08);
+        }
+        html[data-theme="light"] ::-webkit-scrollbar { width: 7px; height: 7px; }
+        html[data-theme="light"] ::-webkit-scrollbar-thumb {
+            background: #c1cfc9;
+            border: 2px solid transparent;
+            background-clip: content-box;
+            border-radius: 9999px;
+        }
+        html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+            border: 1px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* --- Mapeo COMPLETO de familias faltantes (CYAN, VIOLET, PINK, ROSE, AMBER, TEAL, INDIGO, EMERALD, SKY, BLUE) --- */
+        html[data-theme="light"] .bg-cyan-950\/50,
+        html[data-theme="light"] .bg-cyan-950\/75,
+        html[data-theme="light"] .bg-cyan-950\/80 {
+            background-color: #ecfeff !important;
+        }
+        html[data-theme="light"] .bg-cyan-900\/60,
+        html[data-theme="light"] .hover\:bg-cyan-900\/60:hover {
+            background-color: #cffafe !important;
+            color: #155e75 !important;
+        }
+        html[data-theme="light"] .text-cyan-300,
+        html[data-theme="light"] .text-cyan-400 {
+            color: #0e7490 !important;
+        }
+        html[data-theme="light"] .border-cyan-500\/35,
+        html[data-theme="light"] .border-cyan-500\/40 {
+            border-color: rgba(8, 145, 178, 0.34) !important;
+        }
+
+        html[data-theme="light"] .bg-violet-950\/45,
+        html[data-theme="light"] .bg-violet-900,
+        html[data-theme="light"] .bg-violet-900\/70 {
+            background-color: #f3e8ff !important;
+        }
+        html[data-theme="light"] .hover\:bg-violet-900:hover,
+        html[data-theme="light"] .hover\:bg-violet-900\/70:hover {
+            background-color: #e9d5ff !important;
+            color: #5b21b6 !important;
+        }
+        html[data-theme="light"] .text-violet-200 {
+            color: #6d28d9 !important;
+        }
+        html[data-theme="light"] .border-violet-500\/45,
+        html[data-theme="light"] .border-violet-500\/70,
+        html[data-theme="light"] .border-violet-700\/60 {
+            border-color: rgba(124, 58, 237, 0.34) !important;
+        }
+
+        html[data-theme="light"] .bg-pink-950\/35,
+        html[data-theme="light"] .bg-pink-950\/70 {
+            background-color: #fdf2f8 !important;
+        }
+        html[data-theme="light"] .bg-pink-900\/75,
+        html[data-theme="light"] .hover\:bg-pink-900\/75:hover {
+            background-color: #fce7f3 !important;
+            color: #9d174d !important;
+        }
+        html[data-theme="light"] .text-pink-200,
+        html[data-theme="light"] .text-pink-200\/90,
+        html[data-theme="light"] .text-pink-300 {
+            color: #be185d !important;
+        }
+        html[data-theme="light"] .border-pink-500\/25,
+        html[data-theme="light"] .border-pink-500\/35 {
+            border-color: rgba(219, 39, 119, 0.32) !important;
+        }
+
+        html[data-theme="light"] .bg-rose-950\/35,
+        html[data-theme="light"] .bg-rose-950\/85 {
+            background-color: #fff1f2 !important;
+        }
+        html[data-theme="light"] .bg-rose-900\/70,
+        html[data-theme="light"] .hover\:bg-rose-900\/70:hover,
+        html[data-theme="light"] .hover\:bg-rose-950\/75:hover {
+            background-color: #ffe4e6 !important;
+            color: #9f1239 !important;
+        }
+        html[data-theme="light"] .text-rose-200\/90,
+        html[data-theme="light"] .text-rose-200\/95 {
+            color: #be123c !important;
+        }
+        html[data-theme="light"] .border-rose-400,
+        html[data-theme="light"] .border-rose-400\/35,
+        html[data-theme="light"] .border-rose-400\/40,
+        html[data-theme="light"] .border-rose-500\/70 {
+            border-color: rgba(225, 29, 72, 0.38) !important;
+        }
+
+        html[data-theme="light"] .bg-amber-900\/75,
+        html[data-theme="light"] .hover\:bg-amber-900\/75:hover {
+            background-color: #fde68a !important;
+            color: #92400e !important;
+        }
+        html[data-theme="light"] .text-amber-100\/90,
+        html[data-theme="light"] .text-amber-200\/90 {
+            color: #92400e !important;
+        }
+        html[data-theme="light"] .border-amber-400\/35,
+        html[data-theme="light"] .border-amber-400\/40,
+        html[data-theme="light"] .border-amber-400\/50,
+        html[data-theme="light"] .border-amber-500\/25,
+        html[data-theme="light"] .border-amber-500\/30 {
+            border-color: rgba(217, 119, 6, 0.34) !important;
+        }
+        html[data-theme="light"] .hover\:text-amber-200:hover {
+            color: #92400e !important;
+        }
+
+        html[data-theme="light"] .text-emerald-200\/80,
+        html[data-theme="light"] .text-emerald-200\/85,
+        html[data-theme="light"] .text-emerald-400\/80 {
+            color: #047857 !important;
+        }
+        html[data-theme="light"] .border-emerald-400,
+        html[data-theme="light"] .border-emerald-400\/45,
+        html[data-theme="light"] .border-emerald-400\/50,
+        html[data-theme="light"] .border-emerald-500\/50 {
+            border-color: rgba(5, 150, 105, 0.42) !important;
+        }
+
+        html[data-theme="light"] .text-sky-500 {
+            color: #0284c7 !important;
+        }
+        html[data-theme="light"] .border-sky-400\/35,
+        html[data-theme="light"] .border-sky-400\/50 {
+            border-color: rgba(2, 132, 199, 0.36) !important;
+        }
+        html[data-theme="light"] .hover\:bg-sky-800:hover {
+            background-color: #0369a1 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="light"] .text-blue-300 {
+            color: #1d4ed8 !important;
+        }
+        html[data-theme="light"] .text-indigo-100,
+        html[data-theme="light"] .text-indigo-200,
+        html[data-theme="light"] .text-indigo-300 {
+            color: #4338ca !important;
+        }
+        html[data-theme="light"] .text-teal-300 {
+            color: #0f766e !important;
+        }
+        html[data-theme="light"] .border-teal-800\/60 {
+            border-color: rgba(15, 118, 110, 0.32) !important;
+        }
+
+        /* --- Superficies y sombras limpias en tema claro --- */
+        html[data-theme="light"] header.bg-white {
+            background: rgba(255, 255, 255, 0.96) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-color: var(--pf-border) !important;
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 6px 18px -14px rgba(15, 23, 42, 0.14);
+        }
+        html[data-theme="light"] aside.bg-slate-900 {
+            background: linear-gradient(180deg, #ffffff 0%, #f9fcfa 100%) !important;
+            border-color: var(--pf-border) !important;
+            box-shadow: 1px 0 0 rgba(15, 23, 42, 0.03), 6px 0 20px -18px rgba(15, 23, 42, 0.16);
+        }
+        html[data-theme="light"] #inbox-list-panel,
+        html[data-theme="light"] #inbox-detail-panel {
+            background-color: #ffffff !important;
+            border-color: var(--pf-border) !important;
+        }
+        html[data-theme="light"] #inbox-chat-panel > div:first-child {
+            background-color: #ffffff !important;
+            border-color: var(--pf-border) !important;
+            box-shadow: 0 2px 10px -8px rgba(15, 23, 42, 0.15);
+            z-index: 5;
+        }
+        html[data-theme="light"] #inbox-composer-wrap {
+            background-color: #ffffff !important;
+            border-color: var(--pf-border) !important;
+            box-shadow: 0 -4px 16px -12px rgba(15, 23, 42, 0.14);
+        }
+        html[data-theme="light"] input:focus,
+        html[data-theme="light"] select:focus,
+        html[data-theme="light"] textarea:focus {
+            border-color: #059669 !important;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14) !important;
+        }
+
+        /* --- Badges y Pills de alto contraste en tema claro --- */
+        html[data-theme="light"] .pf-sla-ok {
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+            border: 1px solid #34d399 !important;
+        }
+        html[data-theme="light"] .pf-sla-warn {
+            background: #fef3c7 !important;
+            color: #92400e !important;
+            border: 1px solid #f59e0b !important;
+        }
+        html[data-theme="light"] .pf-sla-breach {
+            background: #ffe4e6 !important;
+            color: #9f1239 !important;
+            border: 1px solid #fb7185 !important;
+            animation: none !important;
+        }
+        html[data-theme="light"] #chat-list-container > div.bg-emerald-950\/45 {
+            background: linear-gradient(90deg, #e1f5eb 0%, #f1faf5 100%) !important;
+            border-left-color: #059669 !important;
+        }
+        html[data-theme="light"] #chat-list-container > div:hover {
+            background-color: #f3f8f6 !important;
+        }
+        html[data-theme="light"] #sidebar-users-badge,
+        html[data-theme="light"] #sidebar-audit-badge,
+        html[data-theme="light"] #sidebar-json-badge {
+            background-color: #ebf2ee !important;
+            border-color: #c9d8d1 !important;
+            color: #1e293b !important;
+        }
+        html[data-theme="light"] #composer-catalog-btn {
+            background-color: #ecfeff !important;
+            color: #0e7490 !important;
+            border-color: rgba(8, 145, 178, 0.36) !important;
+        }
+        html[data-theme="light"] #composer-catalog-btn:hover {
+            background-color: #cffafe !important;
+            color: #155e75 !important;
+        }
+        html[data-theme="light"] #pf-header-bcv-pill {
+            background-color: #fffbeb !important;
+            color: #92400e !important;
+            border-color: rgba(217, 119, 6, 0.40) !important;
+        }
+        html[data-theme="light"] #pf-header-bcv-pill:hover {
+            background-color: #fef3c7 !important;
+        }
+        html[data-theme="light"] #pf-header-bcv-pill i {
+            color: #d97706 !important;
+        }
+
+        /* =====================================================================
+           3. SOLUCIÓN DEFINITIVA: BOTONES, TARJETAS Y BADGES DENTRO DE BURBUJAS
+           (Evita texto blanco sobre crema/rosa/celeste claro en tema blanco)
+           ===================================================================== */
+        html[data-theme="light"] .pf-bubble-agent,
+        html[data-theme="light"] #jsonChatWindow .pd-wa-bubble-agent {
+            background: linear-gradient(145deg, #058a60 0%, #047451 55%, #065f46 100%) !important;
+            border: 1px solid #047857 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px -8px rgba(4, 120, 87, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        }
+        html[data-theme="light"] .pf-bubble-ai {
+            background: linear-gradient(145deg, #058a60 0%, #0b6e61 55%, #0f766e 100%) !important;
+            border: 1px solid #0f766e !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px -8px rgba(15, 118, 110, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        }
+
+        /* Tarjeta de archivo adjunto dentro de burbujas verdes enviadas */
+        html[data-theme="light"] .pf-bubble-agent .pf-file-card,
+        html[data-theme="light"] .pf-bubble-ai .pf-file-card {
+            background: rgba(2, 44, 34, 0.36) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-file-card .text-amber-300,
+        html[data-theme="light"] .pf-bubble-ai .pf-file-card .text-amber-300 { color: #fde68a !important; }
+        html[data-theme="light"] .pf-bubble-agent .pf-file-card .text-sky-300,
+        html[data-theme="light"] .pf-bubble-ai .pf-file-card .text-sky-300 { color: #bae6fd !important; }
+        html[data-theme="light"] .pf-bubble-agent .pf-file-card .text-emerald-300,
+        html[data-theme="light"] .pf-bubble-ai .pf-file-card .text-emerald-300 { color: #a7f3d0 !important; }
+
+        /* Botones de acción dentro de burbujas verdes (tema claro: jewel pills nítidos!) */
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-neutral,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-neutral,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-black/35"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-black/35"],
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-black/40"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-black/40"] {
+            background-color: rgba(2, 24, 19, 0.50) !important;
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-neutral:hover,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-neutral:hover {
+            background-color: rgba(2, 24, 19, 0.72) !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-amber,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-amber,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-amber-950"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-amber-950"] {
+            background-color: #b45309 !important;
+            border-color: rgba(253, 230, 138, 0.65) !important;
+            color: #fffbeb !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-amber:hover,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-amber:hover,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-amber-950"]:hover,
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-amber-950"]:hover {
+            background-color: #d97706 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-rose,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-rose,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-rose-950"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-rose-950"] {
+            background-color: #be123c !important;
+            border-color: rgba(253, 164, 175, 0.65) !important;
+            color: #fff1f2 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-rose:hover,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-rose:hover,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-rose-950"]:hover,
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-rose-950"]:hover {
+            background-color: #e11d48 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-sky,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-sky,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-sky-950"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-sky-950"] {
+            background-color: #0369a1 !important;
+            border-color: rgba(186, 230, 253, 0.65) !important;
+            color: #f0f9ff !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-sky:hover,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-sky:hover,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-sky-950"]:hover,
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-sky-950"]:hover {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-emerald,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-emerald,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-emerald-950"],
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-emerald-950"] {
+            background-color: #064e3b !important;
+            border-color: rgba(110, 231, 183, 0.62) !important;
+            color: #ecfdf5 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-bubble-btn-emerald:hover,
+        html[data-theme="light"] .pf-bubble-ai .pf-bubble-btn-emerald:hover,
+        html[data-theme="light"] .pf-bubble-agent [class*="bg-emerald-950"]:hover,
+        html[data-theme="light"] .pf-bubble-ai [class*="bg-emerald-950"]:hover {
+            background-color: #047857 !important;
+            color: #ffffff !important;
+        }
+
+        /* Badges de verificación Drive / Gmail dentro de burbujas verdes */
+        html[data-theme="light"] .pf-bubble-agent .pf-verify-pill,
+        html[data-theme="light"] .pf-bubble-ai .pf-verify-pill {
+            color: #ffffff !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-verify-pill[class*="bg-emerald-500"],
+        html[data-theme="light"] .pf-bubble-ai .pf-verify-pill[class*="bg-emerald-500"] {
+            background-color: rgba(6, 78, 59, 0.85) !important;
+            border-color: rgba(110, 231, 183, 0.62) !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-verify-pill[class*="bg-amber-500"],
+        html[data-theme="light"] .pf-bubble-ai .pf-verify-pill[class*="bg-amber-500"] {
+            background-color: rgba(146, 64, 14, 0.88) !important;
+            border-color: rgba(253, 230, 138, 0.62) !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-verify-pill[class*="bg-rose-500"],
+        html[data-theme="light"] .pf-bubble-ai .pf-verify-pill[class*="bg-rose-500"] {
+            background-color: rgba(159, 18, 57, 0.88) !important;
+            border-color: rgba(253, 164, 175, 0.62) !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-verify-pill[class*="bg-sky-500"],
+        html[data-theme="light"] .pf-bubble-ai .pf-verify-pill[class*="bg-sky-500"] {
+            background-color: rgba(3, 105, 161, 0.88) !important;
+            border-color: rgba(186, 230, 253, 0.62) !important;
+        }
+
+        /* Botones dentro de burbujas ENTRANTES blancas (cliente) */
+        html[data-theme="light"] .pf-bubble-in .pf-bubble-btn-neutral {
+            background-color: #edf2f0 !important;
+            border-color: #cbd5d0 !important;
+            color: #1e293b !important;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-bubble-btn-neutral:hover {
+            background-color: #dfe8e4 !important;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-transcript-box {
+            background-color: #f0f9ff !important;
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-receipt-box {
+            background-color: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.42) !important;
+            color: #451a03 !important;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-receipt-box.dup {
+            background-color: #fff1f2 !important;
+            border-color: rgba(225, 29, 72, 0.55) !important;
+            color: #4c0519 !important;
+        }
+
+        /* Cajas de transcripción y comprobante dentro de burbujas VERDES */
+        html[data-theme="light"] .pf-bubble-agent .pf-transcript-box,
+        html[data-theme="light"] .pf-bubble-ai .pf-transcript-box {
+            background-color: rgba(12, 74, 110, 0.52) !important;
+            border-color: rgba(186, 230, 253, 0.48) !important;
+            color: #f8fafc !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-transcript-label,
+        html[data-theme="light"] .pf-bubble-ai .pf-transcript-label {
+            color: #bae6fd !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-receipt-box,
+        html[data-theme="light"] .pf-bubble-ai .pf-receipt-box {
+            background-color: rgba(69, 26, 3, 0.58) !important;
+            border-color: rgba(253, 224, 71, 0.52) !important;
+            color: #fef3c7 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-receipt-box.dup,
+        html[data-theme="light"] .pf-bubble-ai .pf-receipt-box.dup {
+            background-color: rgba(136, 19, 55, 0.72) !important;
+            border-color: rgba(253, 164, 175, 0.65) !important;
+            color: #fff1f2 !important;
+        }
+
+        /* Tarjeta de catálogo dentro de burbujas verdes (blanco nítido con precios de color) */
+        html[data-theme="light"] .pf-bubble-agent .pf-catalog-chat-card,
+        html[data-theme="light"] .pf-bubble-ai .pf-catalog-chat-card {
+            background: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.75) !important;
+            box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.35);
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-catalog-chat-card *,
+        html[data-theme="light"] .pf-bubble-ai .pf-catalog-chat-card * {
+            color: #334155 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-catalog-chat-card strong.block,
+        html[data-theme="light"] .pf-bubble-ai .pf-catalog-chat-card strong.block {
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-catalog-chat-card strong.text-emerald-300,
+        html[data-theme="light"] .pf-bubble-ai .pf-catalog-chat-card strong.text-emerald-300 {
+            color: #047857 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-catalog-chat-card span.text-amber-300,
+        html[data-theme="light"] .pf-bubble-ai .pf-catalog-chat-card span.text-amber-300 {
+            color: #b45309 !important;
+        }
+
+        /* Error de envío dentro de burbujas verdes */
+        html[data-theme="light"] .pf-bubble-agent .bg-black\/30 button,
+        html[data-theme="light"] .pf-bubble-ai .bg-black\/30 button {
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .bg-black\/30.rounded-lg,
+        html[data-theme="light"] .pf-bubble-ai .bg-black\/30.rounded-lg {
+            background-color: rgba(15, 23, 42, 0.38) !important;
+            border: 1px solid rgba(253, 164, 175, 0.38);
+            color: #ffe4e6 !important;
+        }
+
+        /* Badges bg-black/25 o bg-black/35 fuera de burbujas/gradientes en tema claro */
+        html[data-theme="light"] .bg-black\/25,
+        html[data-theme="light"] .bg-black\/30,
+        html[data-theme="light"] .bg-black\/35,
+        html[data-theme="light"] .bg-black\/40 {
+            background-color: #f1f5f3 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] .gemini-gradient .bg-black\/25,
+        html[data-theme="light"] .gemini-gradient .bg-black\/30,
+        html[data-theme="light"] .ig-gradient .bg-black\/25,
+        html[data-theme="light"] .ig-gradient .bg-black\/30 {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+        }
+
+        /* Botón cerrar sesión en header en tema claro */
+        html[data-theme="light"] header button[onclick="pfLogout()"] {
+            background-color: #f4f8f6 !important;
+            border-color: var(--pf-border) !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] header button[onclick="pfLogout()"]:hover {
+            background-color: #ffe4e6 !important;
+            border-color: rgba(225, 29, 72, 0.38) !important;
+            color: #be123c !important;
+        }
+        /* Card de usuario en pie de sidebar en tema claro */
+        html[data-theme="light"] aside .bg-slate-800\/80 {
+            background-color: #f4f8f6 !important;
+            border-color: var(--pf-border) !important;
+        }
+        /* Botones de toggle Piloto IA más nítidos en claro */
+        html[data-theme="light"] label[title="Activar respuesta automática con IA"] {
+            background-color: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.32) !important;
+        }
+        html[data-theme="light"] label[title="Activar respuesta automática con IA"] span.after\:bg-white {
+            background-color: #94a3b8 !important;
+        }
+        html[data-theme="light"] label[title="Activar respuesta automática con IA"] input:checked + span {
+            background-color: #059669 !important;
+        }
+        html[data-theme="light"] label[title="Activar respuesta automática con IA"] span.after\:bg-white::after {
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+        }
+        /* Toasts con borde y sombra refinada */
+        html[data-theme="light"] #toast-container > div,
+        html[data-theme="light"] #pdToastContainer > div {
+            box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.28) !important;
+        }
+        html[data-theme="dark"] #toast-container > div,
+        html[data-theme="dark"] #pdToastContainer > div {
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+        }
+
         /* =====================================================================
            ADAPTACIÓN MÓVIL & TABLET (SIN AFECTAR PC / DESKTOP >= 1024px)
            ===================================================================== */
@@ -2576,13 +3274,13 @@
                         <input id="chat-search" type="text" oninput="renderChatList()" placeholder="Buscar cliente, número o mensaje..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
                     </div>
                     <!-- Filtro Canal -->
-                    <div class="flex gap-1 overflow-x-auto pb-0.5">
-                        <button onclick="setChannelFilter('all')" id="f-ch-all" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0">Todos</button>
-                        <button onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-whatsapp text-whatsapp mr-1"></i>WA</button>
-                        <button onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i>IG</button>
-                        <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-telegram text-sky-400 mr-1"></i>TG</button>
-                        <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-facebook-messenger text-blue-400 mr-1"></i>MSG</button>
-                        <button onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-solid fa-envelope text-rose-400 mr-1"></i>Mail</button>
+                    <div class="flex flex-wrap gap-1 pb-0.5">
+                        <button onclick="setChannelFilter('all')" id="f-ch-all" class="px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white shrink-0 transition">Todos</button>
+                        <button onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-whatsapp text-whatsapp mr-1"></i>WA</button>
+                        <button onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i>IG</button>
+                        <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-telegram text-sky-400 mr-1"></i>TG</button>
+                        <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-facebook-messenger text-blue-400 mr-1"></i>MSG</button>
+                        <button onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-envelope text-rose-400 mr-1"></i>Mail</button>
                     </div>
                     <!-- Filtro Área -->
                     <select id="area-filter" onchange="renderChatList()" class="w-full text-xs font-semibold bg-[#0d1110] border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-emerald-500">
@@ -2665,7 +3363,7 @@
                         <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
                             <button type="button" id="composer-wa-window-pill" onclick="handleWaWindowPillClick()" class="hidden px-2.5 py-1 rounded-lg text-[10px] font-bold border transition items-center gap-1 shrink-0"></button>
                             <button type="button" onclick="openQuickRepliesModal()" title="Atajos /slash con variables" class="text-[10.5px] font-bold text-slate-200 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-bolt text-amber-400"></i><span class="hidden sm:inline">/Atajos</span></button>
-                            <button type="button" onclick="openCatalogPickerModal()" title="Enviar producto o paquete del catálogo" class="text-[10.5px] font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-store"></i><span class="hidden sm:inline">Catálogo</span></button>
+                            <button type="button" id="composer-catalog-btn" onclick="openCatalogPickerModal()" title="Enviar producto o paquete del catálogo" class="text-[10.5px] font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-store"></i><span class="hidden sm:inline">Catálogo</span></button>
                             <button type="button" onclick="openAiToolsRunnerModal()" title="Ejecutar Agente IA con Function Calling" class="text-[10.5px] font-bold text-violet-300 bg-violet-950/60 hover:bg-violet-900/70 border border-violet-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-screwdriver-wrench"></i><span class="hidden sm:inline">IA Tools</span></button>
                             <button type="button" onclick="suggestAIReply()" id="btn-suggest-ai" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir IA
@@ -13005,8 +13703,8 @@
             ['all', 'whatsapp', 'instagram', 'telegram', 'messenger', 'gmail'].forEach(c => {
                 const b = document.getElementById(`f-ch-${c}`);
                 if (b) b.className = c === ch
-                    ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0'
-                    : 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0';
+                    ? 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white shrink-0 transition'
+                    : 'px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition';
             });
             renderChatList();
         }
@@ -13146,7 +13844,7 @@
             let extra = '';
             if (m.location && Number.isFinite(Number(m.location.lat)) && Number.isFinite(Number(m.location.lng))) {
                 const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(m.location.lat)},${encodeURIComponent(m.location.lng)}`;
-                extra += `<div class="mt-1.5"><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition"><i class="fa-solid fa-location-dot mr-1"></i>Abrir en Google Maps</a></div>`;
+                extra += `<div class="mt-1.5"><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="pf-bubble-btn pf-bubble-btn-sky inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition"><i class="fa-solid fa-location-dot mr-1"></i>Abrir en Google Maps</a></div>`;
             }
             if (typeof pfRenderRichAttachmentCard === 'function') {
                 extra += pfRenderRichAttachmentCard(m);
@@ -13162,8 +13860,8 @@
             const safeProv = escapeHtml(m.mediaProvider || '');
             const isTgMedia = safeProv === 'telegram';
             const btnCls = isTgMedia
-                ? 'px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition'
-                : 'px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold transition';
+                ? 'pf-bubble-btn pf-bubble-btn-sky px-2.5 py-1 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition'
+                : 'pf-bubble-btn pf-bubble-btn-emerald px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/35 text-[11px] font-semibold transition';
             const icon = safeType === 'audio' ? 'fa-play' : (safeType === 'video' ? 'fa-video' : (safeType === 'image' || safeType === 'sticker' ? 'fa-image' : 'fa-paperclip'));
             const label = safeType === 'audio' ? 'Escuchar nota de voz' : (safeType === 'video' ? 'Reproducir video' : (safeType === 'image' ? 'Ver imagen' : (safeType === 'sticker' ? 'Ver sticker' : `Descargar ${safeFn || 'archivo'}`)));
             return extra + `<div class="mt-1.5"><button type="button" onclick="pfOpenIncomingMedia(this,'${safeId}','${safeType}','${safeMime}','${safeFn}','${safeProv}')" class="${btnCls}"><i class="fa-solid ${icon} mr-1"></i>${label}</button></div>`;
@@ -16833,7 +17531,7 @@
             } else if (m.type === 'audio' && inlineSrc) {
                 body += `<audio controls src="${inlineSrc}" class="h-8 max-w-[235px] mt-1.5"></audio>`;
             } else if (m.localCacheId && !inlineSrc && !m.mediaId) {
-                body += `<div class="mt-1.5"><button type="button" onclick="pfLoadCachedMediaInline(this,'${safeId}','${escapeHtml(m.type)}','${safeFn}')" class="px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-emerald-200 border border-white/20 text-[10.5px] font-semibold"><i class="fa-solid fa-folder-open mr-1"></i>Abrir ${safeFn}</button></div>`;
+                body += `<div class="mt-1.5"><button type="button" onclick="pfLoadCachedMediaInline(this,'${safeId}','${escapeHtml(m.type)}','${safeFn}')" class="pf-bubble-btn pf-bubble-btn-neutral px-2.5 py-1 rounded-lg bg-black/40 hover:bg-black/60 text-emerald-200 border border-white/20 text-[10.5px] font-semibold transition"><i class="fa-solid fa-folder-open mr-1"></i>Abrir ${safeFn}</button></div>`;
             }
 
             // Tarjeta de metadatos + verificación Drive / Gmail para archivos (o cualquier adjunto con huella/respaldo)
@@ -16855,12 +17553,12 @@
                         : (gml && gml.error ? `<span class="pf-verify-pill bg-rose-500/25 text-rose-200 border border-rose-400/40" title="${escapeHtml(gml.error)}"><i class="fa-solid fa-triangle-exclamation"></i>Gmail: pendiente</span>` : ''));
 
                 const actions = [];
-                if (m.localCacheId) actions.push(`<button type="button" onclick="pfDownloadCachedMedia('${safeId}','${safeFn}')" class="px-2 py-0.5 rounded bg-black/35 hover:bg-black/55 border border-white/15 text-[9.5px] font-semibold"><i class="fa-solid fa-download mr-1"></i>Descargar</button>`);
-                if (m.type === 'audio' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfTranscribeMessageAudio('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-sky-950/75 hover:bg-sky-900 border border-sky-400/40 text-sky-200 text-[9.5px] font-bold"><i class="fa-solid fa-waveform-lines mr-1"></i>Transcribir IA</button>`);
-                if (m.type === 'image' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfAnalyzeMessageReceipt('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-amber-950/75 hover:bg-amber-900 border border-amber-400/40 text-amber-200 text-[9.5px] font-bold"><i class="fa-solid fa-receipt mr-1"></i>Analizar Comprobante</button>`);
-                if (!(drv && drv.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', true, false)" class="px-2 py-0.5 rounded bg-amber-950/65 hover:bg-amber-900/80 border border-amber-400/35 text-amber-200 text-[9.5px] font-bold"><i class="fa-brands fa-google-drive mr-1"></i>Subir Drive</button>`);
-                if (!(gml && gml.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', false, true)" class="px-2 py-0.5 rounded bg-rose-950/65 hover:bg-rose-900/80 border border-rose-400/35 text-rose-200 text-[9.5px] font-bold"><i class="fa-solid fa-envelope mr-1"></i>Enviar Gmail</button>`);
-                if ((drv && drv.id) || (gml && gml.id)) actions.push(`<button type="button" onclick="pfVerifyMessageAttachment('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-emerald-950/75 hover:bg-emerald-900/90 border border-emerald-400/45 text-emerald-200 text-[9.5px] font-bold"><i class="fa-solid fa-shield-check mr-1"></i>Verificar</button>`);
+                if (m.localCacheId) actions.push(`<button type="button" onclick="pfDownloadCachedMedia('${safeId}','${safeFn}')" class="pf-bubble-btn pf-bubble-btn-neutral px-2 py-1 rounded-md bg-black/35 hover:bg-black/55 border border-white/20 text-[9.5px] font-semibold transition"><i class="fa-solid fa-download mr-1"></i>Descargar</button>`);
+                if (m.type === 'audio' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfTranscribeMessageAudio('${safeMsgTs}')" class="pf-bubble-btn pf-bubble-btn-sky px-2 py-1 rounded-md bg-sky-950/75 hover:bg-sky-900 border border-sky-400/40 text-sky-200 text-[9.5px] font-bold transition"><i class="fa-solid fa-wave-square mr-1"></i>Transcribir IA</button>`);
+                if (m.type === 'image' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfAnalyzeMessageReceipt('${safeMsgTs}')" class="pf-bubble-btn pf-bubble-btn-amber px-2 py-1 rounded-md bg-amber-950/75 hover:bg-amber-900 border border-amber-400/40 text-amber-200 text-[9.5px] font-bold transition"><i class="fa-solid fa-receipt mr-1"></i>Analizar Comprobante</button>`);
+                if (!(drv && drv.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', true, false)" class="pf-bubble-btn pf-bubble-btn-amber px-2 py-1 rounded-md bg-amber-950/65 hover:bg-amber-900/80 border border-amber-400/35 text-amber-200 text-[9.5px] font-bold transition"><i class="fa-brands fa-google-drive mr-1"></i>Subir Drive</button>`);
+                if (!(gml && gml.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', false, true)" class="pf-bubble-btn pf-bubble-btn-rose px-2 py-1 rounded-md bg-rose-950/65 hover:bg-rose-900/80 border border-rose-400/35 text-rose-200 text-[9.5px] font-bold transition"><i class="fa-solid fa-envelope mr-1"></i>Enviar Gmail</button>`);
+                if ((drv && drv.id) || (gml && gml.id)) actions.push(`<button type="button" onclick="pfVerifyMessageAttachment('${safeMsgTs}')" class="pf-bubble-btn pf-bubble-btn-emerald px-2 py-1 rounded-md bg-emerald-950/75 hover:bg-emerald-900/90 border border-emerald-400/45 text-emerald-200 text-[9.5px] font-bold transition"><i class="fa-solid fa-shield-halved mr-1"></i>Verificar</button>`);
 
                 body += `
                     <div class="pf-file-card text-[10.5px] space-y-1.5">
@@ -18200,7 +18898,7 @@
         function pfRenderV32MessageExtras(m) {
             let out = '';
             if (m.transcript) {
-                out += `<div class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-black/30 border border-sky-400/35 text-[10.5px] leading-snug"><strong class="text-sky-300"><i class="fa-solid fa-closed-captioning mr-1"></i>Transcripción IA:</strong> <span class="italic">${escapeHtml(m.transcript)}</span></div>`;
+                out += `<div class="pf-transcript-box mt-1.5 px-2.5 py-1.5 rounded-lg bg-black/30 border border-sky-400/35 text-[10.5px] leading-snug"><strong class="pf-transcript-label text-sky-300"><i class="fa-solid fa-closed-captioning mr-1"></i>Transcripción IA:</strong> <span class="italic">${escapeHtml(m.transcript)}</span></div>`;
             }
             if (m.receipt) {
                 const rc = m.receipt;
