@@ -1,7 +1,15 @@
 // api/wa-bridge.js
 // Backend unificado y atómico para Meta WhatsApp Cloud API en Vercel (ESM).
 // Requiere en package.json: "type": "module"
-// Actualizado: envío nativo de imágenes (image), documentos (document/file), audios (audio), plantillas y texto.
+// Actualizado: envío nativo de imágenes (image), documentos (document/file), audios (audio),
+//              gestor seguro de Token Meta en Redis (sin redeploy) y auto-extensión OAuth (~60 días).
+
+import {
+  ADMIN_ROLES,
+  authenticateRequest,
+  isOriginTrustedForMutation,
+  isServerConfigured
+} from "./auth.js";
 
 function cleanEnv(name, fallback = "") {
   const raw = process.env[name];
@@ -27,6 +35,7 @@ const REDIS_KEYS = {
   INCOMING_LIST: "pulsedesk:wa:incoming:list:v2",
   STATUSES_LIST: "pulsedesk:wa:statuses:list:v2",
   WEBHOOK_LOG_LIST: "pulsedesk:wa:webhook_log:v1",
+  TOKEN_CONFIG: "pulsedesk:wa:token_config:v1",
   SEEN_PREFIX: "pulsedesk:wa:seen:v2:",
   // Claves legadas (solo lectura para no perder mensajes previos)
   LEGACY_INCOMING: "pulsedesk:wa:incoming:v1",
@@ -39,7 +48,8 @@ const memStore =
     incoming: [],
     statuses: [],
     webhookLogs: [],
-    seenIds: []
+    seenIds: [],
+    tokenConfig: null
   });
 
 if (memStore.seenIds instanceof Set) {
@@ -193,7 +203,7 @@ export function applyCors(req, res) {
   }
 
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, Cache-Control, Pragma");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, X-Requested-With, Cache-Control, Pragma");
   res.setHeader("Access-Control-Max-Age", "86400");
 }
 
@@ -1012,6 +1022,431 @@ async function markWhatsAppMessageRead({ token, phoneNumberId, messageId }) {
   return { ok: true, status: 200, data };
 }
 
+
+// =============================================================================
+// GESTOR DE TOKEN META EN REDIS + INSPECCIÓN (debug_token) + AUTO-EXTENSIÓN
+// =============================================================================
+function sanitizeMetaToken(raw) {
+  let s = String(raw || "").trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    s = s.slice(1, -1).trim();
+  }
+  s = s.replace(/^bearer\s+/i, "").replace(/\s+/g, "");
+  return s;
+}
+
+function maskToken(tok) {
+  const s = String(tok || "").trim();
+  if (!s) return "";
+  if (s.length <= 14) return "••••••••";
+  return `${s.slice(0, 7)}••••${s.slice(-5)}`;
+}
+
+async function readRawTokenConfig() {
+  if (hasRedis()) {
+    try {
+      const raw = await redisCommand(["GET", REDIS_KEYS.TOKEN_CONFIG]);
+      if (raw) {
+        const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (parsed && typeof parsed === "object") {
+          memStore.tokenConfig = parsed;
+          return parsed;
+        }
+      }
+    } catch (err) {
+      console.warn("[wa-bridge] Fallback lectura token_config a memoria:", err.message);
+    }
+  }
+  return memStore.tokenConfig && typeof memStore.tokenConfig === "object"
+    ? memStore.tokenConfig
+    : {};
+}
+
+async function writeRawTokenConfig(record) {
+  memStore.tokenConfig = record;
+  if (!hasRedis()) return "memory";
+  try {
+    await redisCommand(["SET", REDIS_KEYS.TOKEN_CONFIG, JSON.stringify(record)]);
+    return "redis";
+  } catch (err) {
+    console.warn("[wa-bridge] Fallback escritura token_config a memoria:", err.message);
+    return "memory";
+  }
+}
+
+async function loadTokenConfig() {
+  const saved = await readRawTokenConfig();
+  const envToken = sanitizeMetaToken(cleanEnv("WHATSAPP_ACCESS_TOKEN"));
+  const envPhoneId = cleanEnv("WHATSAPP_PHONE_NUMBER_ID").replace(/\D/g, "");
+  const envWabaId = cleanEnv("WHATSAPP_WABA_ID").replace(/\D/g, "");
+  const envAppId = cleanEnv("META_APP_ID", cleanEnv("WHATSAPP_APP_ID")).replace(/\D/g, "");
+  const envAppSecret = cleanEnv("META_APP_SECRET");
+
+  const savedToken = sanitizeMetaToken(saved.accessToken || "");
+  const savedPhoneId = String(saved.phoneNumberId || "").replace(/\D/g, "");
+  const savedWabaId = String(saved.wabaId || "").replace(/\D/g, "");
+  const savedAppId = String(saved.appId || "").replace(/\D/g, "");
+  const savedAppSecret = String(saved.appSecret || "").trim();
+
+  const accessToken = savedToken || envToken;
+  const phoneNumberId = savedPhoneId || envPhoneId;
+  const wabaId = savedWabaId || envWabaId;
+  const appId = savedAppId || envAppId;
+  const appSecret = savedAppSecret || envAppSecret;
+
+  return {
+    rawSaved: saved,
+    accessToken,
+    tokenSource: savedToken ? "redis" : (envToken ? "env" : "none"),
+    phoneNumberId,
+    phoneSource: savedPhoneId ? "redis" : (envPhoneId ? "env" : "none"),
+    wabaId,
+    appId,
+    appIdSource: savedAppId ? "redis" : (envAppId ? "env" : "none"),
+    appSecret,
+    appSecretSource: savedAppSecret ? "redis" : (envAppSecret ? "env" : "none"),
+    autoExchange: saved.autoExchange !== false,
+    tokenType: String(saved.tokenType || "unknown"),
+    isPermanent: saved.isPermanent === true ? true : (saved.isPermanent === false ? false : null),
+    expiresAtMs: Number(saved.expiresAtMs || 0),
+    dataAccessExpiresAtMs: Number(saved.dataAccessExpiresAtMs || 0),
+    scopes: Array.isArray(saved.scopes) ? saved.scopes : [],
+    lastRotatedAt: String(saved.lastRotatedAt || ""),
+    lastAutoRenewAttemptAtMs: Number(saved.lastAutoRenewAttemptAtMs || 0),
+    lastCheckAt: String(saved.lastCheckAt || ""),
+    lastError: String(saved.lastError || ""),
+    lastErrorCode: saved.lastErrorCode || null,
+    updatedAt: String(saved.updatedAt || ""),
+    updatedBy: String(saved.updatedBy || "")
+  };
+}
+
+function publicTokenStatus(cfg) {
+  const expMs = Number(cfg.expiresAtMs || 0);
+  const now = Date.now();
+  const hasExp = expMs > 0;
+  const remainingMs = hasExp ? expMs - now : null;
+  const isExpired = Boolean((hasExp && remainingMs <= 0) || Number(cfg.lastErrorCode) === 190);
+  const expiringSoon = Boolean(hasExp && remainingMs > 0 && remainingMs < 7 * 24 * 3600 * 1000);
+  return {
+    hasToken: Boolean(cfg.accessToken),
+    tokenSource: cfg.tokenSource,
+    tokenPreview: maskToken(cfg.accessToken),
+    tokenLength: cfg.accessToken ? cfg.accessToken.length : 0,
+    tokenStartsWithEAA: Boolean(cfg.accessToken && cfg.accessToken.startsWith("EAA")),
+    hasPhoneNumberId: Boolean(cfg.phoneNumberId),
+    phoneSource: cfg.phoneSource,
+    phoneNumberIdSuffix: cfg.phoneNumberId ? cfg.phoneNumberId.slice(-4) : "",
+    hasWabaId: Boolean(cfg.wabaId),
+    wabaIdSuffix: cfg.wabaId ? cfg.wabaId.slice(-4) : "",
+    hasAppId: Boolean(cfg.appId),
+    appIdSource: cfg.appIdSource,
+    appIdPreview: cfg.appId ? (cfg.appId.length > 7 ? `${cfg.appId.slice(0, 4)}••••${cfg.appId.slice(-3)}` : cfg.appId) : "",
+    hasAppSecret: Boolean(cfg.appSecret),
+    appSecretSource: cfg.appSecretSource,
+    autoExchange: cfg.autoExchange !== false,
+    canAutoExchange: Boolean(cfg.appId && cfg.appSecret),
+    tokenType: cfg.tokenType || "unknown",
+    isPermanent: cfg.isPermanent === true,
+    expiresAtMs: expMs,
+    expiresAtIso: hasExp ? new Date(expMs).toISOString() : "",
+    remainingMinutes: remainingMs !== null ? Math.round(remainingMs / 60000) : null,
+    expiringSoon,
+    isExpired,
+    scopes: Array.isArray(cfg.scopes) ? cfg.scopes : [],
+    lastRotatedAt: cfg.lastRotatedAt || "",
+    lastCheckAt: cfg.lastCheckAt || "",
+    lastError: cfg.lastError || "",
+    lastErrorCode: cfg.lastErrorCode || null,
+    updatedAt: cfg.updatedAt || "",
+    updatedBy: cfg.updatedBy || "",
+    persistence: hasRedis() ? "redis" : "memory"
+  };
+}
+
+async function inspectMetaToken(token, appId, appSecret) {
+  if (!token) return { ok: false, error: "Sin token para inspeccionar." };
+  if (!appId || !appSecret) {
+    return { ok: false, skipped: true, reason: "Faltan META_APP_ID y META_APP_SECRET para consultar debug_token." };
+  }
+  try {
+    const url =
+      `https://graph.facebook.com/${GRAPH_VERSION}/debug_token` +
+      `?input_token=${encodeURIComponent(token)}` +
+      `&access_token=${encodeURIComponent(`${appId}|${appSecret}`)}`;
+    const resp = await fetch(url);
+    const json = await resp.json().catch(() => ({}));
+    if (!resp.ok || json.error || !json.data) {
+      const explained = explainMetaCode(
+        json.error && json.error.code,
+        (json.error && json.error.message) || `HTTP ${resp.status} en debug_token`
+      );
+      return { ok: false, httpStatus: resp.status, code: explained.code, error: explained.message, hint: explained.hint };
+    }
+    const d = json.data;
+    const rawExp = Number(d.expires_at || 0);
+    const rawDataExp = Number(d.data_access_expires_at || 0);
+    const tokType = String(d.type || "unknown").toUpperCase();
+    return {
+      ok: true,
+      isValid: Boolean(d.is_valid),
+      tokenType: tokType,
+      appId: String(d.app_id || ""),
+      scopes: Array.isArray(d.scopes) ? d.scopes : [],
+      expiresAtMs: rawExp > 0 ? rawExp * 1000 : 0,
+      isPermanent: rawExp === 0 && Boolean(d.is_valid),
+      dataAccessExpiresAtMs: rawDataExp > 0 ? rawDataExp * 1000 : 0,
+      errorMsg: (d.error && d.error.message) || "",
+      errorCode: (d.error && d.error.code) || null
+    };
+  } catch (err) {
+    return { ok: false, error: err.message || "Error de red en debug_token" };
+  }
+}
+
+async function exchangeMetaLongLivedToken(currentToken, appId, appSecret) {
+  if (!currentToken) return { ok: false, status: 400, error: "Falta el token actual para extender." };
+  if (!appId || !appSecret) {
+    return {
+      ok: false,
+      status: 400,
+      error: "Configura META_APP_ID y META_APP_SECRET (en la pestaña Token Meta o en Vercel) para poder extender un token corto a ~60 días."
+    };
+  }
+  try {
+    const url =
+      `https://graph.facebook.com/${GRAPH_VERSION}/oauth/access_token` +
+      `?grant_type=fb_exchange_token` +
+      `&client_id=${encodeURIComponent(appId)}` +
+      `&client_secret=${encodeURIComponent(appSecret)}` +
+      `&fb_exchange_token=${encodeURIComponent(currentToken)}`;
+    const resp = await fetch(url);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.error || !data.access_token) {
+      const explained = explainMetaCode(
+        data.error && data.error.code,
+        (data.error && data.error.message) || `HTTP ${resp.status} en oauth/access_token`
+      );
+      return {
+        ok: false,
+        status: resp.status || 400,
+        code: explained.code,
+        error: explained.message,
+        hint: explained.hint || "Solo los tokens de usuario cortos aún vigentes pueden extenderse vía fb_exchange_token. Si tu token ya venció o es de prueba temporal del panel de WhatsApp, genera un Token Permanente de Usuario del Sistema."
+      };
+    }
+    const newTok = sanitizeMetaToken(data.access_token);
+    const expiresInSec = Number(data.expires_in || 0);
+    let expiresAtMs = expiresInSec > 0 ? Date.now() + expiresInSec * 1000 : 0;
+    let isPermanent = false;
+    let tokenType = "USER";
+    let scopes = [];
+    const insp = await inspectMetaToken(newTok, appId, appSecret);
+    if (insp.ok) {
+      if (insp.expiresAtMs > 0) expiresAtMs = insp.expiresAtMs;
+      isPermanent = insp.isPermanent;
+      tokenType = insp.tokenType || tokenType;
+      scopes = insp.scopes || [];
+    }
+    return {
+      ok: true,
+      accessToken: newTok,
+      expiresInSec,
+      expiresAtMs,
+      isPermanent,
+      tokenType,
+      scopes
+    };
+  } catch (err) {
+    return { ok: false, status: 502, error: err.message || "Error de red extendiendo token en Meta" };
+  }
+}
+
+async function maybeAutoRenewActiveToken(cfg, force = false) {
+  if (!cfg || !cfg.accessToken || !cfg.appId || !cfg.appSecret) {
+    return { attempted: false, skipped: true, reason: "missing_app_creds" };
+  }
+  if (!force && cfg.autoExchange === false) {
+    return { attempted: false, skipped: true, reason: "auto_exchange_disabled" };
+  }
+  if (!force && cfg.isPermanent === true) {
+    return { attempted: false, skipped: true, reason: "permanent" };
+  }
+
+  const now = Date.now();
+  const expMs = Number(cfg.expiresAtMs || 0);
+  const remainingMs = expMs > 0 ? expMs - now : null;
+  const lastAttempt = Number(cfg.lastAutoRenewAttemptAtMs || 0);
+
+  if (!force) {
+    if (expMs > 0 && remainingMs > 7 * 24 * 3600 * 1000) {
+      return { attempted: false, skipped: true, reason: "still_fresh" };
+    }
+    const cooldownMs =
+      expMs > 0 && remainingMs <= 0
+        ? 60 * 60 * 1000
+        : expMs > 0 && remainingMs <= 6 * 3600 * 1000
+          ? 20 * 60 * 1000
+          : expMs > 0
+            ? 6 * 3600 * 1000
+            : 12 * 3600 * 1000;
+    if (lastAttempt > 0 && now - lastAttempt < cooldownMs) {
+      return { attempted: false, skipped: true, reason: "cooldown" };
+    }
+  }
+
+  const nextSaved = Object.assign({}, cfg.rawSaved, {
+    lastAutoRenewAttemptAtMs: now,
+    lastCheckAt: new Date(now).toISOString()
+  });
+
+  const insp = await inspectMetaToken(cfg.accessToken, cfg.appId, cfg.appSecret);
+  if (insp.ok) {
+    nextSaved.tokenType = insp.tokenType;
+    nextSaved.scopes = insp.scopes;
+    nextSaved.expiresAtMs = insp.expiresAtMs;
+    nextSaved.dataAccessExpiresAtMs = insp.dataAccessExpiresAtMs;
+    nextSaved.isPermanent = insp.isPermanent;
+
+    if (insp.isPermanent) {
+      nextSaved.lastError = "";
+      nextSaved.lastErrorCode = null;
+      await writeRawTokenConfig(nextSaved);
+      Object.assign(cfg, {
+        rawSaved: nextSaved,
+        tokenType: insp.tokenType,
+        scopes: insp.scopes,
+        expiresAtMs: 0,
+        isPermanent: true,
+        lastCheckAt: nextSaved.lastCheckAt,
+        lastError: "",
+        lastErrorCode: null,
+        lastAutoRenewAttemptAtMs: now
+      });
+      return { attempted: true, ok: true, skipped: true, reason: "Token permanente de Usuario del Sistema: no caduca ni requiere renovación." };
+    }
+
+    if (!insp.isValid) {
+      nextSaved.lastError = insp.errorMsg || "Token inválido o expirado en Meta.";
+      nextSaved.lastErrorCode = insp.errorCode || 190;
+      await writeRawTokenConfig(nextSaved);
+      Object.assign(cfg, {
+        rawSaved: nextSaved,
+        isPermanent: false,
+        lastError: nextSaved.lastError,
+        lastErrorCode: nextSaved.lastErrorCode,
+        lastCheckAt: nextSaved.lastCheckAt,
+        lastAutoRenewAttemptAtMs: now
+      });
+      return { attempted: true, ok: false, code: nextSaved.lastErrorCode, error: nextSaved.lastError };
+    }
+
+    if (!force && insp.expiresAtMs > 0 && (insp.expiresAtMs - now) > 50 * 24 * 3600 * 1000) {
+      nextSaved.lastError = "";
+      nextSaved.lastErrorCode = null;
+      await writeRawTokenConfig(nextSaved);
+      Object.assign(cfg, { rawSaved: nextSaved, expiresAtMs: insp.expiresAtMs, isPermanent: false, lastCheckAt: nextSaved.lastCheckAt, lastError: "", lastErrorCode: null });
+      return { attempted: true, ok: true, skipped: true, reason: "El token ya es de larga duración (>50 días restantes)." };
+    }
+  }
+
+  const ex = await exchangeMetaLongLivedToken(cfg.accessToken, cfg.appId, cfg.appSecret);
+  if (!ex.ok) {
+    nextSaved.lastError = ex.hint || ex.error;
+    nextSaved.lastErrorCode = ex.code || null;
+    await writeRawTokenConfig(nextSaved);
+    Object.assign(cfg, { rawSaved: nextSaved, lastError: nextSaved.lastError, lastErrorCode: nextSaved.lastErrorCode, lastCheckAt: nextSaved.lastCheckAt, lastAutoRenewAttemptAtMs: now });
+    return { attempted: true, ok: false, code: ex.code, error: ex.error, hint: ex.hint };
+  }
+
+  if (cfg.phoneNumberId) {
+    const chk = await checkMetaCredentials(ex.accessToken, cfg.phoneNumberId);
+    if (!chk.ok) {
+      nextSaved.lastError = `Intercambio devuelto pero falló validación: ${chk.hint || chk.error}`;
+      nextSaved.lastErrorCode = chk.code || null;
+      await writeRawTokenConfig(nextSaved);
+      return { attempted: true, ok: false, code: chk.code, error: nextSaved.lastError };
+    }
+  }
+
+  nextSaved.accessToken = ex.accessToken;
+  nextSaved.expiresAtMs = ex.expiresAtMs;
+  nextSaved.isPermanent = ex.isPermanent;
+  nextSaved.tokenType = ex.tokenType || nextSaved.tokenType || "USER";
+  if (ex.scopes && ex.scopes.length) nextSaved.scopes = ex.scopes;
+  nextSaved.lastRotatedAt = new Date(now).toISOString();
+  nextSaved.lastError = "";
+  nextSaved.lastErrorCode = null;
+  await writeRawTokenConfig(nextSaved);
+
+  Object.assign(cfg, {
+    rawSaved: nextSaved,
+    accessToken: ex.accessToken,
+    tokenSource: "redis",
+    expiresAtMs: ex.expiresAtMs,
+    isPermanent: ex.isPermanent,
+    tokenType: nextSaved.tokenType,
+    scopes: nextSaved.scopes || [],
+    lastRotatedAt: nextSaved.lastRotatedAt,
+    lastCheckAt: nextSaved.lastCheckAt,
+    lastError: "",
+    lastErrorCode: null,
+    lastAutoRenewAttemptAtMs: now
+  });
+
+  return { attempted: true, ok: true, exchanged: true, expiresAtMs: ex.expiresAtMs, isPermanent: ex.isPermanent };
+}
+
+async function recordTokenFailureIf190(cfg, errCode, errMsg) {
+  if (Number(errCode) !== 190 || !cfg) return;
+  const now = Date.now();
+  const prevAt = cfg.lastCheckAt ? Date.parse(cfg.lastCheckAt) : 0;
+  if (prevAt > 0 && now - prevAt < 5 * 60 * 1000 && Number(cfg.lastErrorCode) === 190) return;
+  const nextSaved = Object.assign({}, cfg.rawSaved, {
+    lastError: String(errMsg || "Token Meta expirado o inválido (error 190).").slice(0, 300),
+    lastErrorCode: 190,
+    lastCheckAt: new Date(now).toISOString()
+  });
+  await writeRawTokenConfig(nextSaved);
+}
+
+async function requireAdminOrBridgeAuth(req, res, isMutation = false) {
+  const srv = isServerConfigured();
+  if (srv.ok) {
+    const auth = await authenticateRequest(req);
+    if (!auth) {
+      res.status(401).json({
+        ok: false,
+        code: "UNAUTHORIZED",
+        error: "Debes iniciar sesión como SuperAdmin o Admin Empresa para gestionar el token de Meta."
+      });
+      return null;
+    }
+    if (!ADMIN_ROLES.has(auth.user.role)) {
+      res.status(403).json({
+        ok: false,
+        code: "FORBIDDEN",
+        error: "Solo SuperAdmin o Admin Empresa pueden actualizar o renovar el token de Meta."
+      });
+      return null;
+    }
+    if (isMutation && !isOriginTrustedForMutation(req)) {
+      res.status(403).json({
+        ok: false,
+        code: "CSRF_BLOCKED",
+        error: "Origen o cabecera de seguridad no autorizada."
+      });
+      return null;
+    }
+    return auth;
+  }
+  if (!isAuthorized(req)) {
+    res.status(401).json({ ok: false, error: "No autorizado (revisa BRIDGE_API_KEY / sesión)." });
+    return null;
+  }
+  return { user: { name: "Admin (API Key)", role: "Admin" } };
+}
+
 async function checkMetaCredentials(token, phoneNumberId) {
   if (!token || !phoneNumberId) {
     return { ok: false, error: "Falta WHATSAPP_ACCESS_TOKEN o WHATSAPP_PHONE_NUMBER_ID en Vercel" };
@@ -1182,9 +1617,13 @@ export default async function handler(req, res) {
   }
 
   const action = String((req.query && req.query.action) || "").trim().toLowerCase();
-  const token = cleanEnv("WHATSAPP_ACCESS_TOKEN");
-  const phoneNumberId = cleanEnv("WHATSAPP_PHONE_NUMBER_ID");
-  const envWabaId = cleanEnv("WHATSAPP_WABA_ID");
+  const tokenCfg = await loadTokenConfig();
+  if (action !== "token_status") {
+    try { await maybeAutoRenewActiveToken(tokenCfg, false); } catch (_) {}
+  }
+  const token = tokenCfg.accessToken;
+  const phoneNumberId = tokenCfg.phoneNumberId;
+  const envWabaId = tokenCfg.wabaId;
 
   // Diagnóstico completo (no expone secretos)
   if (req.method === "GET" && action === "health") {
@@ -1202,17 +1641,22 @@ export default async function handler(req, res) {
       persistence,
       configured: {
         hasToken: Boolean(token),
+        tokenSource: tokenCfg.tokenSource,
         tokenLength: token.length,
         tokenStartsWithEAA: token.startsWith("EAA"),
         hasPhoneNumberId: Boolean(phoneNumberId),
+        phoneSource: tokenCfg.phoneSource,
         phoneNumberIdSuffix: phoneNumberId ? phoneNumberId.slice(-4) : "",
         hasWabaId: Boolean(envWabaId),
         wabaIdSuffix: envWabaId ? envWabaId.slice(-4) : "",
         hasVerifyToken: Boolean(cleanEnv("META_VERIFY_TOKEN")),
-        hasAppSecret: Boolean(cleanEnv("META_APP_SECRET")),
+        hasAppId: Boolean(tokenCfg.appId),
+        hasAppSecret: Boolean(tokenCfg.appSecret),
+        canAutoExchange: Boolean(tokenCfg.appId && tokenCfg.appSecret),
         hasBridgeApiKey: Boolean(cleanEnv("BRIDGE_API_KEY")),
         hasRedis: hasRedis()
       },
+      tokenMeta: publicTokenStatus(tokenCfg),
       incomingCount: incoming.length,
       statusCount: statuses.length,
       webhookStats: summarizeWebhookLogs(webhookLogs, phoneNumberId),
@@ -1227,10 +1671,275 @@ export default async function handler(req, res) {
         targetWaba ? checkWabaWebhookSubscription(token, targetWaba, phoneNumberId) : Promise.resolve(null)
       ]);
       result.metaCheck = metaCheck;
+      if (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190) {
+        await recordTokenFailureIf190(tokenCfg, 190, metaCheck.hint || metaCheck.error);
+        result.tokenMeta = publicTokenStatus(await loadTokenConfig());
+      }
       if (wabaCheck) result.wabaCheck = wabaCheck;
     }
 
     return res.status(200).json(result);
+  }
+
+  // Estado detallado del token Meta (solo Admin autenticado / API key si auth no está configurado)
+  if (req.method === "GET" && action === "token_status") {
+    const adminAuth = await requireAdminOrBridgeAuth(req, res, false);
+    if (!adminAuth) return;
+    const doDebug = String((req.query && req.query.debug) || "") === "1";
+    let metaCheck = null;
+    if (doDebug && tokenCfg.accessToken) {
+      if (tokenCfg.appId && tokenCfg.appSecret) {
+        const insp = await inspectMetaToken(tokenCfg.accessToken, tokenCfg.appId, tokenCfg.appSecret);
+        if (insp.ok) {
+          const updated = Object.assign({}, tokenCfg.rawSaved, {
+            tokenType: insp.tokenType,
+            scopes: insp.scopes,
+            expiresAtMs: insp.expiresAtMs,
+            dataAccessExpiresAtMs: insp.dataAccessExpiresAtMs,
+            isPermanent: insp.isPermanent,
+            lastCheckAt: new Date().toISOString(),
+            lastError: insp.isValid ? "" : (insp.errorMsg || "Token inválido en Meta."),
+            lastErrorCode: insp.isValid ? null : (insp.errorCode || 190)
+          });
+          await writeRawTokenConfig(updated);
+          Object.assign(tokenCfg, {
+            rawSaved: updated,
+            tokenType: updated.tokenType,
+            scopes: updated.scopes,
+            expiresAtMs: updated.expiresAtMs,
+            isPermanent: updated.isPermanent,
+            lastCheckAt: updated.lastCheckAt,
+            lastError: updated.lastError,
+            lastErrorCode: updated.lastErrorCode
+          });
+        }
+      }
+      if (tokenCfg.phoneNumberId) {
+        metaCheck = await checkMetaCredentials(tokenCfg.accessToken, tokenCfg.phoneNumberId);
+        if (!metaCheck.ok && Number(metaCheck.code) === 190) {
+          await recordTokenFailureIf190(tokenCfg, 190, metaCheck.hint || metaCheck.error);
+          tokenCfg.lastErrorCode = 190;
+          tokenCfg.lastError = metaCheck.hint || metaCheck.error;
+        }
+      }
+    }
+    return res.status(200).json({
+      ok: true,
+      tokenStatus: publicTokenStatus(tokenCfg),
+      metaCheck
+    });
+  }
+
+  // Si la query indica acción admin de token, validar auth antes de leer el body
+  const tokenAdminActions = ["save_token", "exchange_token", "clear_saved_token"];
+  let earlyPostBody = null;
+  let earlyAction = "";
+  if (req.method === "POST") {
+    if (tokenAdminActions.includes(action)) {
+      const preAuth = await requireAdminOrBridgeAuth(req, res, true);
+      if (!preAuth) return;
+      earlyPostBody = await readParsedBody(req);
+      earlyAction = action;
+    } else {
+      earlyPostBody = await readParsedBody(req);
+      earlyAction = String((earlyPostBody && earlyPostBody.action) || "").trim().toLowerCase();
+    }
+  }
+
+  if (req.method === "POST" && tokenAdminActions.includes(earlyAction)) {
+    const adminAuth = await requireAdminOrBridgeAuth(req, res, true);
+    if (!adminAuth) return;
+    const actorLabel = `${adminAuth.user.name} (${adminAuth.user.role})`;
+    const nowIso = new Date().toISOString();
+
+    if (earlyAction === "clear_saved_token") {
+      const clearAll = Boolean(earlyPostBody.clearAll);
+      const nextSaved = clearAll ? {} : Object.assign({}, tokenCfg.rawSaved, {
+        accessToken: "",
+        phoneNumberId: earlyPostBody.clearPhoneId ? "" : (tokenCfg.rawSaved.phoneNumberId || ""),
+        tokenType: "unknown",
+        isPermanent: null,
+        expiresAtMs: 0,
+        lastError: "",
+        lastErrorCode: null,
+        updatedAt: nowIso,
+        updatedBy: actorLabel
+      });
+      const persistence = await writeRawTokenConfig(nextSaved);
+      const refreshed = await loadTokenConfig();
+      return res.status(200).json({
+        ok: true,
+        persistence,
+        message: clearAll ? "Configuración de Redis borrada; usando variables de Vercel." : "Token override borrado; usando WHATSAPP_ACCESS_TOKEN de Vercel.",
+        tokenStatus: publicTokenStatus(refreshed)
+      });
+    }
+
+    if (earlyAction === "exchange_token") {
+      const bodyAppId = String(earlyPostBody.appId || "").replace(/\D/g, "");
+      const bodyAppSecret = String(earlyPostBody.appSecret || "").trim();
+      const workCfg = Object.assign({}, tokenCfg, {
+        appId: bodyAppId || tokenCfg.appId,
+        appSecret: bodyAppSecret || tokenCfg.appSecret
+      });
+      if (bodyAppId || bodyAppSecret) {
+        const preSaved = Object.assign({}, tokenCfg.rawSaved, {
+          ...(bodyAppId ? { appId: bodyAppId } : {}),
+          ...(bodyAppSecret ? { appSecret: bodyAppSecret } : {}),
+          updatedAt: nowIso,
+          updatedBy: actorLabel
+        });
+        await writeRawTokenConfig(preSaved);
+        workCfg.rawSaved = preSaved;
+      }
+      if (!workCfg.accessToken) {
+        return res.status(400).json({ ok: false, error: "No hay ningún token activo para extender. Pega primero un token válido." });
+      }
+      if (!workCfg.appId || !workCfg.appSecret) {
+        return res.status(400).json({ ok: false, error: "Ingresa META_APP_ID y META_APP_SECRET (o defínelos en Vercel) para poder extender a ~60 días." });
+      }
+      const resEx = await maybeAutoRenewActiveToken(workCfg, true);
+      const refreshed = await loadTokenConfig();
+      if (!resEx.ok) {
+        return res.status(400).json({
+          ok: false,
+          code: resEx.code || null,
+          error: resEx.hint || resEx.error || "No se pudo extender el token en Meta.",
+          tokenStatus: publicTokenStatus(refreshed)
+        });
+      }
+      return res.status(200).json({
+        ok: true,
+        exchanged: Boolean(resEx.exchanged),
+        skipped: Boolean(resEx.skipped),
+        message: resEx.exchanged
+          ? `¡Token extendido y guardado en Redis!${resEx.expiresAtMs ? ` Expira: ${new Date(resEx.expiresAtMs).toISOString().slice(0, 10)}.` : ""}`
+          : (resEx.reason || "Token verificado."),
+        tokenStatus: publicTokenStatus(refreshed)
+      });
+    }
+
+    // save_token
+    const rawTok = sanitizeMetaToken(earlyPostBody.accessToken || "");
+    const rawPhoneId = String(earlyPostBody.phoneNumberId || "").replace(/\D/g, "");
+    const rawWabaId = String(earlyPostBody.wabaId || "").replace(/\D/g, "");
+    const rawAppId = String(earlyPostBody.appId || "").replace(/\D/g, "");
+    const rawAppSecret = String(earlyPostBody.appSecret || "").trim();
+    const autoExchange = earlyPostBody.autoExchange !== undefined ? Boolean(earlyPostBody.autoExchange) : (tokenCfg.autoExchange !== false);
+    const validateFirst = earlyPostBody.validateFirst !== false;
+
+    if (rawTok) {
+      if (/^\d+$/.test(rawTok)) {
+        return res.status(400).json({
+          ok: false,
+          error: "Pegaste solo números (eso parece un Phone Number ID o WABA ID), no un Access Token de Meta (empieza por EAA...)."
+        });
+      }
+      if (rawTok.length < 20) {
+        return res.status(400).json({
+          ok: false,
+          error: "El token parece demasiado corto o incompleto. Copia el token completo desde Meta (empieza por EAA...)."
+        });
+      }
+    }
+    if (rawPhoneId && (rawPhoneId.length < 6 || rawPhoneId.length > 25)) {
+      return res.status(400).json({ ok: false, error: "Phone Number ID inválido (debe ser solo dígitos)." });
+    }
+
+    let candidateToken = rawTok || tokenCfg.accessToken;
+    const candidatePhoneId = rawPhoneId || tokenCfg.phoneNumberId;
+    const candidateAppId = rawAppId || tokenCfg.appId;
+    const candidateAppSecret = earlyPostBody.clearAppSecret ? "" : (rawAppSecret || tokenCfg.appSecret);
+
+    if (!candidateToken) {
+      return res.status(400).json({ ok: false, error: "Pega tu nuevo WHATSAPP_ACCESS_TOKEN (empieza por EAA...)." });
+    }
+
+    let metaCheck = null;
+    if (validateFirst && candidatePhoneId) {
+      metaCheck = await checkMetaCredentials(candidateToken, candidatePhoneId);
+      if (!metaCheck.ok) {
+        return res.status(400).json({
+          ok: false,
+          code: metaCheck.code || null,
+          error: metaCheck.hint || metaCheck.error || "Meta rechazó el nuevo token.",
+          hint: metaCheck.hint || "",
+          metaCheck,
+          preservedPrevious: true
+        });
+      }
+    }
+
+    let exchanged = false;
+    let exchangeWarning = "";
+    let tokenType = rawTok ? "unknown" : tokenCfg.tokenType;
+    let isPermanent = rawTok ? null : tokenCfg.isPermanent;
+    let expiresAtMs = rawTok ? 0 : tokenCfg.expiresAtMs;
+    let dataAccessExpiresAtMs = rawTok ? 0 : tokenCfg.dataAccessExpiresAtMs;
+    let scopes = rawTok ? [] : tokenCfg.scopes;
+
+    if (candidateAppId && candidateAppSecret) {
+      const insp = await inspectMetaToken(candidateToken, candidateAppId, candidateAppSecret);
+      if (insp.ok) {
+        tokenType = insp.tokenType;
+        isPermanent = insp.isPermanent;
+        expiresAtMs = insp.expiresAtMs;
+        dataAccessExpiresAtMs = insp.dataAccessExpiresAtMs;
+        scopes = insp.scopes;
+      }
+      if (autoExchange && !isPermanent && (expiresAtMs === 0 || (expiresAtMs - Date.now()) < 50 * 24 * 3600 * 1000)) {
+        const ex = await exchangeMetaLongLivedToken(candidateToken, candidateAppId, candidateAppSecret);
+        if (ex.ok) {
+          const exChk = candidatePhoneId ? await checkMetaCredentials(ex.accessToken, candidatePhoneId) : { ok: true };
+          if (exChk.ok) {
+            candidateToken = ex.accessToken;
+            expiresAtMs = ex.expiresAtMs;
+            isPermanent = ex.isPermanent;
+            tokenType = ex.tokenType || tokenType;
+            if (ex.scopes && ex.scopes.length) scopes = ex.scopes;
+            metaCheck = exChk.id ? exChk : metaCheck;
+            exchanged = true;
+          } else {
+            exchangeWarning = `Se extendió pero falló la validación final: ${exChk.hint || exChk.error}. Se conservó el token original válido.`;
+          }
+        } else {
+          exchangeWarning = ex.hint || ex.error || "Meta no permitió extender este token; se guardó tal cual.";
+        }
+      }
+    }
+
+    const nextSaved = Object.assign({}, tokenCfg.rawSaved, {
+      accessToken: rawTok ? candidateToken : (exchanged ? candidateToken : (tokenCfg.rawSaved.accessToken || "")),
+      phoneNumberId: rawPhoneId ? rawPhoneId : (tokenCfg.rawSaved.phoneNumberId || ""),
+      wabaId: rawWabaId ? rawWabaId : (tokenCfg.rawSaved.wabaId || ""),
+      appId: rawAppId ? rawAppId : (tokenCfg.rawSaved.appId || ""),
+      appSecret: earlyPostBody.clearAppSecret ? "" : (rawAppSecret ? rawAppSecret : (tokenCfg.rawSaved.appSecret || "")),
+      autoExchange,
+      tokenType,
+      isPermanent,
+      expiresAtMs,
+      dataAccessExpiresAtMs,
+      scopes,
+      lastRotatedAt: (rawTok || exchanged) ? nowIso : (tokenCfg.lastRotatedAt || ""),
+      lastCheckAt: nowIso,
+      lastError: "",
+      lastErrorCode: null,
+      updatedAt: nowIso,
+      updatedBy: actorLabel
+    });
+    const persistence = await writeRawTokenConfig(nextSaved);
+    const refreshed = await loadTokenConfig();
+    return res.status(200).json({
+      ok: true,
+      persistence,
+      exchanged,
+      exchangeWarning,
+      message: exchanged
+        ? `Token validado, extendido a larga duración y guardado en ${persistence}.`
+        : (rawTok ? `Nuevo token validado y guardado en ${persistence} (sin redeploy de Vercel).` : `Configuración de token guardada en ${persistence}.`),
+      tokenStatus: publicTokenStatus(refreshed),
+      metaCheck
+    });
   }
 
   if (!isAuthorized(req)) {
@@ -1299,7 +2008,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST") {
-    const body = await readParsedBody(req);
+    const body = earlyPostBody || (await readParsedBody(req));
 
     if (body && body.action === "clear_webhook_log") {
       const persistence = await clearWebhookLogs();
@@ -1415,6 +2124,7 @@ export default async function handler(req, res) {
           filename: body.filename
         });
         if (!audioResult.ok) {
+          await recordTokenFailureIf190(tokenCfg, audioResult.code, audioResult.hint || audioResult.error);
           return res.status(audioResult.status || 500).json({
             ok: false,
             error: audioResult.error,
@@ -1467,6 +2177,7 @@ export default async function handler(req, res) {
           caption: mediaCaption
         });
         if (!mediaResult.ok) {
+          await recordTokenFailureIf190(tokenCfg, mediaResult.code, mediaResult.hint || mediaResult.error);
           return res.status(mediaResult.status || 500).json({
             ok: false,
             error: mediaResult.error,
@@ -1495,6 +2206,7 @@ export default async function handler(req, res) {
           components: components || (body.template && body.template.components) || undefined
         });
         if (!tplResult.ok) {
+          await recordTokenFailureIf190(tokenCfg, tplResult.code, tplResult.hint || tplResult.error);
           return res.status(tplResult.status || 500).json({
             ok: false,
             error: tplResult.error,
@@ -1545,6 +2257,7 @@ export default async function handler(req, res) {
           data.error && data.error.code,
           (data.error && data.error.message) || "Error al enviar por WhatsApp"
         );
+        await recordTokenFailureIf190(tokenCfg, explained.code, explained.hint || explained.message);
         return res.status(resp.status).json({
           ok: false,
           error: explained.message,
