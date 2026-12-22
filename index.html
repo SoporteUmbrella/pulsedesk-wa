@@ -2947,26 +2947,62 @@
             color: #ffffff !important;
         }
 
-        /* Drawer lateral de detalles del contacto en móvil/tablet (< 1280px) */
-        @media (max-width: 1279px) {
-            #inbox-detail-panel.pf-detail-drawer-open {
-                display: flex !important;
-                position: fixed !important;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                z-index: 66 !important;
-                width: min(320px, 88vw) !important;
-                padding-top: calc(1rem + env(safe-area-inset-top)) !important;
-                padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
-                box-shadow: -18px 0 42px -12px rgba(0, 0, 0, 0.72);
-                border-left: 1px solid #1e293b !important;
-                animation: pfDrawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            html[data-theme="light"] #inbox-detail-panel.pf-detail-drawer-open {
-                box-shadow: -18px 0 42px -12px rgba(15, 23, 42, 0.22) !important;
-                border-left-color: #d4e0db !important;
-            }
+        /* Drawer lateral de información del contacto (PC, tablet y móvil — estilo WhatsApp Web) */
+        #inbox-detail-panel.pf-detail-drawer-open {
+            display: flex !important;
+            position: fixed !important;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 66 !important;
+            width: min(344px, 90vw) !important;
+            padding-top: calc(1rem + env(safe-area-inset-top)) !important;
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+            box-shadow: -22px 0 54px -14px rgba(0, 0, 0, 0.78);
+            border-left: 1px solid rgba(52, 211, 153, 0.26) !important;
+            animation: pfDrawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html[data-theme="light"] #inbox-detail-panel.pf-detail-drawer-open {
+            box-shadow: -22px 0 48px -14px rgba(15, 23, 42, 0.24) !important;
+            border-left-color: #cbd8d2 !important;
+        }
+        html[data-theme="light"] #inbox-detail-backdrop {
+            background-color: rgba(15, 23, 42, 0.32) !important;
+        }
+        html[data-theme="light"] #active-chat-profile-btn:hover {
+            background-color: #f1f6f4 !important;
+            border-color: #d4e0db !important;
+        }
+        #active-chat-profile-btn.pf-detail-btn-active {
+            background-color: rgba(6, 78, 59, 0.35) !important;
+            border-color: rgba(52, 211, 153, 0.45) !important;
+        }
+        html[data-theme="light"] #active-chat-profile-btn.pf-detail-btn-active {
+            background-color: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.40) !important;
+        }
+        #btn-toggle-detail-drawer.pf-detail-btn-active {
+            background-color: #059669 !important;
+            border-color: #34d399 !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] #btn-toggle-detail-drawer.pf-detail-btn-active {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        /* Acabado uniforme en botones de filtro de canal 3×2 */
+        .pf-ch-pill {
+            min-height: 30px;
+            line-height: 1.1;
+        }
+        .pf-ch-pill i {
+            font-size: 11px;
+        }
+        html[data-theme="light"] .pf-ch-pill.bg-emerald-600 {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
         }
 
         /* Tablet + móvil (< 1024px): espacio inferior para no tapar contenido con la barra móvil */
@@ -4095,14 +4131,14 @@
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
                         <input id="chat-search" type="text" oninput="renderChatList()" placeholder="Buscar cliente, número o mensaje..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
                     </div>
-                    <!-- Filtro Canal -->
-                    <div class="flex flex-wrap gap-1 pb-0.5">
-                        <button onclick="setChannelFilter('all')" id="f-ch-all" class="px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white shrink-0 transition">Todos</button>
-                        <button onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-whatsapp text-whatsapp mr-1"></i>WA</button>
-                        <button onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i>IG</button>
-                        <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-telegram text-sky-400 mr-1"></i>TG</button>
-                        <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-brands fa-facebook-messenger text-blue-400 mr-1"></i>MSG</button>
-                        <button onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition"><i class="fa-solid fa-envelope text-rose-400 mr-1"></i>Mail</button>
+                    <!-- Filtro Canal (cuadrícula simétrica 3×2 sin botones huérfanos) -->
+                    <div id="channel-filter-grid" class="grid grid-cols-3 gap-1.5 pb-0.5">
+                        <button type="button" onclick="setChannelFilter('all')" id="f-ch-all" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white border border-emerald-500/70 inline-flex items-center justify-center gap-1 whitespace-nowrap transition shadow-sm"><i class="fa-solid fa-layer-group text-[9.5px]"></i><span>Todos</span></button>
+                        <button type="button" onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition"><i class="fa-brands fa-whatsapp text-whatsapp"></i><span>WA</span></button>
+                        <button type="button" onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition"><i class="fa-brands fa-instagram text-pink-400"></i><span>IG</span></button>
+                        <button type="button" onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition"><i class="fa-brands fa-telegram text-sky-400"></i><span>TG</span></button>
+                        <button type="button" onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition"><i class="fa-brands fa-facebook-messenger text-blue-400"></i><span>MSG</span></button>
+                        <button type="button" onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition"><i class="fa-solid fa-envelope text-rose-400"></i><span>Mail</span></button>
                     </div>
                     <!-- Filtro Área -->
                     <select id="area-filter" onchange="renderChatList()" class="w-full text-xs font-semibold bg-[#0d1110] border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-emerald-500">
@@ -4126,20 +4162,23 @@
                 </div>
                 <!-- Cabecera limpia sin solapamiento ni botones duplicados de API -->
                 <div class="h-16 bg-[#070908] border-b border-slate-800 px-4 flex items-center justify-between shrink-0 gap-3 overflow-hidden">
-                    <div class="flex items-center gap-2.5 min-w-[140px] flex-1 overflow-hidden">
-                        <button onclick="closeMobileChat()" class="md:hidden p-2 -ml-2 text-slate-400 hover:text-white shrink-0"><i class="fa-solid fa-arrow-left"></i></button>
-                        <div id="active-chat-avatar" class="w-9 h-9 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-xs">--</div>
-                        <div class="min-w-0 flex-1 overflow-hidden">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <h2 id="active-chat-name" class="font-bold text-white text-sm truncate min-w-0">--</h2>
-                                <span id="active-chat-channel-badge" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                    <div class="flex items-center gap-1.5 min-w-[140px] flex-1 overflow-hidden">
+                        <button type="button" onclick="closeMobileChat()" class="md:hidden p-2 -ml-2 text-slate-400 hover:text-white shrink-0" aria-label="Volver a la lista de chats"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" id="active-chat-profile-btn" onclick="pfToggleContactDetailDrawer()" aria-expanded="false" aria-controls="inbox-detail-panel" title="Ver perfil e información de esta conversación" class="group flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden text-left rounded-xl px-2 py-1 -ml-1 border border-transparent hover:bg-[#0d1110] hover:border-slate-800 transition cursor-pointer">
+                            <div id="active-chat-avatar" class="w-9 h-9 rounded-full bg-emerald-950/90 border border-emerald-500/40 group-hover:border-emerald-400/70 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-xs transition">--</div>
+                            <div class="min-w-0 flex-1 overflow-hidden">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <h2 id="active-chat-name" class="font-bold text-white group-hover:text-emerald-300 text-sm truncate min-w-0 transition">--</h2>
+                                    <span id="active-chat-channel-badge" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate mt-0.5 flex items-center gap-1.5 min-w-0">
+                                    <span id="active-chat-sub" class="truncate">--</span>
+                                    <span class="text-slate-600 shrink-0">•</span>
+                                    <span id="active-chat-area-badge" class="text-emerald-400/90 font-semibold shrink-0">--</span>
+                                    <span class="hidden sm:inline-flex items-center gap-0.5 text-[9.5px] text-slate-500 group-hover:text-emerald-400 ml-1 shrink-0 transition"><i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+                                </p>
                             </div>
-                            <p class="text-[11px] text-slate-400 truncate mt-0.5 flex items-center gap-1.5 min-w-0">
-                                <span id="active-chat-sub" class="truncate">--</span>
-                                <span class="text-slate-600 shrink-0">•</span>
-                                <span id="active-chat-area-badge" class="text-emerald-400/90 font-semibold shrink-0">--</span>
-                            </p>
-                        </div>
+                        </button>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <label title="Activar respuesta automática con IA" class="inline-flex items-center gap-1 cursor-pointer bg-emerald-950/50 border border-emerald-500/35 px-2 py-1.5 rounded-xl hover:bg-emerald-950/80 transition shrink-0">
@@ -4158,7 +4197,7 @@
                         <button type="button" id="btn-chat-select-mode" onclick="pfToggleMsgSelectMode()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Seleccionar mensajes (copiar, editar, reenviar, eliminar)"><i class="fa-solid fa-list-check"></i></button>
                         <button type="button" id="btn-chat-search-toggle" onclick="pfToggleInChatSearchBar()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Buscar o filtrar destacados en este chat"><i class="fa-solid fa-magnifying-glass"></i></button>
                         <button onclick="downloadActiveChatJSON()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
-                        <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="xl:hidden w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Detalles del contacto y notas" aria-label="Detalles del contacto"><i class="fa-solid fa-circle-info"></i></button>
+                        <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Ver información y notas del contacto" aria-label="Información del contacto"><i class="fa-solid fa-circle-info"></i></button>
                     </div>
                 </div>
 
@@ -4341,13 +4380,13 @@
                 </div>
             </section>
 
-            <!-- Backdrop móvil/tablet para detalles del contacto -->
-            <div id="inbox-detail-backdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[65] xl:hidden" onclick="pfCloseContactDetailDrawer()"></div>
-            <!-- Panel Derecho: Solo datos del cliente y gestión CRM -->
-            <aside id="inbox-detail-panel" class="hidden xl:flex flex-col w-64 2xl:w-72 bg-[#070908] border-l border-slate-800 overflow-y-auto shrink-0 p-4 space-y-4">
-                <div class="flex items-center justify-between gap-2 pb-2 xl:hidden">
-                    <span class="text-xs font-extrabold text-white">Detalles del Contacto</span>
-                    <button type="button" onclick="pfCloseContactDetailDrawer()" class="w-7 h-7 rounded-lg bg-[#0d1110] border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center" aria-label="Cerrar detalles"><i class="fa-solid fa-xmark text-xs"></i></button>
+            <!-- Backdrop del panel deslizante de información del contacto (PC, tablet y móvil) -->
+            <div id="inbox-detail-backdrop" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[65]" onclick="pfCloseContactDetailDrawer()"></div>
+            <!-- Panel Derecho (oculto por defecto; se abre al hacer clic en el perfil de la conversación) -->
+            <aside id="inbox-detail-panel" class="hidden flex-col bg-[#070908] border-l border-slate-800 overflow-y-auto shrink-0 p-4 space-y-4" role="dialog" aria-label="Información de la conversación">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                    <span class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-address-card text-emerald-400"></i>Info del Contacto</span>
+                    <button type="button" onclick="pfCloseContactDetailDrawer()" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition" title="Cerrar (Esc)" aria-label="Cerrar información del contacto"><i class="fa-solid fa-xmark text-xs"></i></button>
                 </div>
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
                     <div id="detail-avatar" class="w-11 h-11 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-center shrink-0">--</div>
@@ -9066,6 +9105,7 @@
             pfStopAuthTimers();
             backToLogin();
             pfClearLoginInputs(true);
+            if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             try { pfApplyRbacMenuVisibility(); } catch (_) {}
             try { renderUserWidgets(); } catch (_) {}
@@ -9436,6 +9476,7 @@
         }
 
         function switchTenant(id) {
+            if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             appState.currentTenantId = id;
             appState.selectedChatId = getTenant().chats[0]?.id || null;
@@ -14793,6 +14834,7 @@
             const t = getTenant();
             t.chats = t.chats.filter(x => x.id !== c.id);
             appState.selectedChatId = t.chats[0]?.id || null;
+            if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             pfSaveAppState();
             renderChatList();
@@ -14811,8 +14853,8 @@
             ['all', 'whatsapp', 'instagram', 'telegram', 'messenger', 'gmail'].forEach(c => {
                 const b = document.getElementById(`f-ch-${c}`);
                 if (b) b.className = c === ch
-                    ? 'px-2 py-1 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white shrink-0 transition'
-                    : 'px-1.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0 transition';
+                    ? 'pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white border border-emerald-500/70 inline-flex items-center justify-center gap-1 whitespace-nowrap transition shadow-sm'
+                    : 'pf-ch-pill w-full py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-[#0d1110] hover:bg-slate-800/80 text-slate-300 border border-slate-800 inline-flex items-center justify-center gap-1 whitespace-nowrap transition';
             });
             renderChatList();
         }
@@ -14910,12 +14952,30 @@
             document.body.classList.remove('pf-mobile-chat-open');
         }
 
-        function pfToggleContactDetailDrawer() {
+        function pfSyncDetailDrawerTriggerState(open) {
+            const profBtn = document.getElementById('active-chat-profile-btn');
+            const infoBtn = document.getElementById('btn-toggle-detail-drawer');
+            if (profBtn) {
+                profBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                profBtn.classList.toggle('pf-detail-btn-active', Boolean(open));
+            }
+            if (infoBtn) {
+                infoBtn.classList.toggle('pf-detail-btn-active', Boolean(open));
+            }
+        }
+
+        function pfToggleContactDetailDrawer(forceState) {
             const p = document.getElementById('inbox-detail-panel');
             const b = document.getElementById('inbox-detail-backdrop');
             if (!p) return;
-            const open = p.classList.toggle('pf-detail-drawer-open');
-            if (b) b.classList.toggle('hidden', !open);
+            const willOpen = typeof forceState === 'boolean' ? forceState : !p.classList.contains('pf-detail-drawer-open');
+            if (willOpen && typeof getChat === 'function' && !getChat()) {
+                if (typeof showToast === 'function') showToast('Selecciona primero una conversación.', 'info');
+                return;
+            }
+            p.classList.toggle('pf-detail-drawer-open', willOpen);
+            if (b) b.classList.toggle('hidden', !willOpen);
+            pfSyncDetailDrawerTriggerState(willOpen);
         }
 
         function pfCloseContactDetailDrawer() {
@@ -14923,6 +14983,7 @@
             const b = document.getElementById('inbox-detail-backdrop');
             if (p) p.classList.remove('pf-detail-drawer-open');
             if (b) b.classList.add('hidden');
+            pfSyncDetailDrawerTriggerState(false);
         }
 
         window.addEventListener('resize', () => {
@@ -14932,9 +14993,6 @@
                 if (lp) lp.classList.remove('hidden');
                 if (cp) { cp.classList.remove('hidden'); cp.classList.add('flex'); }
                 document.body.classList.remove('pf-mobile-chat-open');
-            }
-            if (window.innerWidth >= 1280) {
-                pfCloseContactDetailDrawer();
             }
         });
 
@@ -38290,6 +38348,8 @@
         const del = document.getElementById('modal-msg-delete');
         if (fwd && !fwd.classList.contains('hidden')) { closeModal('modal-msg-forward'); return; }
         if (del && !del.classList.contains('hidden')) { closeModal('modal-msg-delete'); return; }
+        const detP = document.getElementById('inbox-detail-panel');
+        if (detP && detP.classList.contains('pf-detail-drawer-open') && typeof pfCloseContactDetailDrawer === 'function') { pfCloseContactDetailDrawer(); return; }
         if (window.pfMsgUI && window.pfMsgUI.selectMode) { pfExitMsgSelectMode(); }
       }
     });
