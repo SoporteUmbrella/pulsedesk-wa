@@ -3560,6 +3560,40 @@
             background-color: #ffe4e6;
             color: #be123c;
         }
+
+        /* Destacado de coincidencias de búsqueda dentro del chat */
+        .pf-search-hl {
+            background-color: rgba(251, 191, 36, 0.34);
+            color: inherit;
+            border-radius: 0.25rem;
+            padding: 0 0.14rem;
+            box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-search-hl {
+            background-color: #fde68a;
+            color: #0f172a;
+            box-shadow: 0 0 0 1px #f59e0b;
+        }
+        #btn-chat-select-mode.pf-select-active {
+            background-color: #059669 !important;
+            border-color: #34d399 !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] #btn-chat-select-mode.pf-select-active {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+
+        /* =====================================================================
+           v40 · BLOQUEO RBAC ESTRICTO (IMPOSIBLE DE ANULAR POR xl:block / flex)
+           ===================================================================== */
+        .pf-rbac-hidden,
+        [data-pf-rbac-denied="1"] {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -3841,54 +3875,54 @@
                 <span id="sidebar-notif-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
             </button>
 
-            <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
-            <button type="button" id="sidebar-ch-gemini" data-pf-admin-only="channels" onclick="openChannelConnector('gemini')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition">
+            <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
+            <button type="button" id="sidebar-ch-gemini" data-pf-admin-only="channels" onclick="openChannelConnector('gemini')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Conectar Gemini IA</span>
                 <span id="dot-ch-gemini" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura Google Gemini IA para producción"></span>
             </button>
-            <button id="sidebar-ch-whatsapp" data-pf-admin-only="channels" onclick="openChannelConnector('whatsapp')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition">
+            <button id="sidebar-ch-whatsapp" data-pf-admin-only="channels" onclick="openChannelConnector('whatsapp')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-whatsapp w-5 text-center text-sm text-whatsapp"></i>
                 <span class="hidden xl:inline">Conectar WhatsApp</span>
                 <span id="dot-ch-whatsapp" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura o verifica tu API de WhatsApp"></span>
             </button>
-            <button id="sidebar-ch-telegram" data-pf-admin-only="channels" onclick="openChannelConnector('telegram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition">
+            <button id="sidebar-ch-telegram" data-pf-admin-only="channels" onclick="openChannelConnector('telegram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-telegram w-5 text-center text-sm text-telegram"></i>
                 <span class="hidden xl:inline">Conectar Telegram</span>
                 <span id="dot-ch-telegram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-sky-500"></span>
             </button>
-            <button id="sidebar-ch-gmail" data-pf-admin-only="channels" onclick="openChannelConnector('gmail')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition">
+            <button id="sidebar-ch-gmail" data-pf-admin-only="channels" onclick="openChannelConnector('gmail')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-envelope w-5 text-center text-sm text-rose-400"></i>
                 <span class="hidden xl:inline">Conectar Gmail</span>
                 <span id="dot-ch-gmail" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <button type="button" id="sidebar-ch-drive" data-pf-admin-only="channels" onclick="openChannelConnector('drive')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition">
+            <button type="button" id="sidebar-ch-drive" data-pf-admin-only="channels" onclick="openChannelConnector('drive')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-google-drive w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Conectar Google Drive</span>
                 <span id="dot-ch-drive" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600" title="Almacenamiento y verificación de archivos"></span>
             </button>
-            <button id="sidebar-ch-instagram" data-pf-admin-only="channels" onclick="openChannelConnector('instagram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition">
+            <button id="sidebar-ch-instagram" data-pf-admin-only="channels" onclick="openChannelConnector('instagram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-instagram w-5 text-center text-sm text-pink-500"></i>
                 <span class="hidden xl:inline">Conectar Instagram</span>
                 <span id="dot-ch-instagram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <p id="sidebar-admin-heading" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
-            <button onclick="switchView('ai-training')" id="nav-ai-training" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <p id="sidebar-admin-heading" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Panel Admin &amp; IA</p>
+            <button onclick="switchView('ai-training')" id="nav-ai-training" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-brain w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Entrenamiento IA</span>
                 <span id="sidebar-ai-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Estado de conexión Gemini IA"></span>
             </button>
-            <button onclick="switchView('users')" id="nav-users" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('users')" id="nav-users" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-users-gear w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Usuarios &amp; Revocación</span>
                 <span id="sidebar-users-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('audit')" id="nav-audit" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-shield-halved w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Historial Auditoría</span>
                 <span id="sidebar-audit-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('reports')" id="nav-reports" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
@@ -3901,7 +3935,7 @@
                 <i class="fa-solid fa-bullhorn w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Campañas &amp; Broadcasts</span>
             </button>
-            <button onclick="switchView('saas')" id="nav-saas" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('saas')" id="nav-saas" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-cubes w-5 text-center text-sm text-cyan-400"></i>
                 <span class="hidden xl:inline">SaaS · Marca &amp; Webhooks</span>
             </button>
@@ -3939,22 +3973,22 @@
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
-            <p id="mobile-channels-heading" data-pf-admin-only="channels" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('drive');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="fa-brands fa-google-drive w-5 text-center text-amber-400"></i> Conectar Google Drive</button>
-            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
-            <p id="mobile-admin-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
-            <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Entrenamiento IA</button>
-            <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
-            <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
-            <button onclick="switchView('reports'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
+            <p id="mobile-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('drive');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-google-drive w-5 text-center text-amber-400"></i> Conectar Google Drive</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
+            <p id="mobile-admin-heading" class="pf-rbac-hidden px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Panel Admin &amp; IA</p>
+            <button onclick="switchView('ai-training'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Entrenamiento IA</button>
+            <button onclick="switchView('users'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
+            <button onclick="switchView('audit'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
+            <button onclick="switchView('reports'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
             <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; SaaS</p>
             <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
-            <button onclick="switchView('saas'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
+            <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
             <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
             <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
             <button onclick="toggleMobileNav(); pfLogout();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
@@ -3976,7 +4010,7 @@
                         <i class="fa-solid fa-building mr-1 text-brand-600"></i>Empresa:
                     </span>
                     <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[140px] sm:max-w-[175px] 2xl:max-w-[230px] truncate min-w-0"></select>
-                    <button id="btn-new-tenant-header" data-pf-admin-only="new-tenant" onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap">
+                    <button id="btn-new-tenant-header" data-pf-admin-only="new-tenant" onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="pf-rbac-hidden ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap" data-pf-rbac-denied="1" aria-hidden="true">
                         <i class="fa-solid fa-plus"></i><span class="hidden 2xl:inline">Nueva Empresa</span><span class="hidden xl:inline 2xl:hidden">Nueva</span>
                     </button>
                 </div>
@@ -4289,8 +4323,8 @@
                                     <i class="fa-solid fa-file-arrow-up text-amber-400 w-4 text-center"></i>
                                     <span><strong class="block text-xs">Enviar Archivo</strong><span class="text-[10px] text-slate-400">PDF, Office, ZIP → Drive + Gmail</span></span>
                                 </button>
-                                <div id="attach-open-drive-divider" data-pf-admin-only="channels" class="border-t border-slate-800 my-1"></div>
-                                <button id="attach-open-drive-vault-btn" data-pf-admin-only="channels" type="button" onclick="pfCloseAttachMenu(); openDriveConnectModal('vault');" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-slate-800 text-amber-300 font-semibold flex items-center gap-2.5 transition">
+                                <div id="attach-open-drive-divider" data-pf-admin-only="channels" class="pf-rbac-hidden border-t border-slate-800 my-1" data-pf-rbac-denied="1" aria-hidden="true"></div>
+                                <button id="attach-open-drive-vault-btn" data-pf-admin-only="channels" type="button" onclick="pfCloseAttachMenu(); openDriveConnectModal('vault');" class="pf-rbac-hidden w-full text-left px-3 py-1.5 rounded-xl hover:bg-slate-800 text-amber-300 font-semibold flex items-center gap-2.5 transition" data-pf-rbac-denied="1" aria-hidden="true">
                                     <i class="fa-brands fa-google-drive w-4 text-center"></i>
                                     <span>Abrir Bóveda &amp; Verificación</span>
                                 </button>
@@ -4397,10 +4431,10 @@
         </div>
 
         <button
-          id="openWaConnectBtn"
+          id="openWaConnectBtn" data-pf-admin-only="channels"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 transition"
-        >
+          class="pf-rbac-hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 transition"
+         data-pf-rbac-denied="1" aria-hidden="true">
           <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i>
           <span class="hidden sm:inline">WhatsApp API</span>
         </button>
@@ -4437,7 +4471,7 @@
               <i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i>
               <span><strong class="block text-xs">Historial de incidencias (.json)</strong><span class="text-[10px] text-slate-400">Tickets cerrados / archivados</span></span>
             </button>
-            <button type="button" data-json-export="full" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition">
+            <button type="button" data-json-export="full" data-pf-admin-only="audit" class="pf-rbac-hidden w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 transition" data-pf-rbac-denied="1" aria-hidden="true">
               <i class="fa-solid fa-database text-emerald-300 w-4 text-center"></i>
               <span><strong class="block text-xs">Respaldo completo (.json)</strong><span class="text-[10px] text-slate-400">Incidencias + Historial + Chats</span></span>
             </button>
@@ -4470,11 +4504,11 @@
         </button>
 
         <button
-          id="openSettingsBtn"
+          id="openSettingsBtn" data-pf-admin-only="channels"
           type="button"
           title="Ajustes de IA (Gemini API)"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
-        >
+          class="pf-rbac-hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
+         data-pf-rbac-denied="1" aria-hidden="true">
           <i class="fa-solid fa-sliders text-emerald-400"></i>
           <span class="hidden md:inline">Ajustes IA</span>
           <span id="aiModeDot" class="w-2 h-2 rounded-full bg-emerald-500" title="Parser inteligente local listo"></span>
@@ -4707,10 +4741,10 @@
         </button>
 
         <button
-          id="quickOpenConnectBtn"
+          id="quickOpenConnectBtn" data-pf-admin-only="channels"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-forest-600 hover:bg-forest-500 text-white transition"
-        >
+          class="pf-rbac-hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-forest-600 hover:bg-forest-500 text-white transition"
+         data-pf-rbac-denied="1" aria-hidden="true">
           <span>Configurar conexión</span>
         </button>
       </div>
@@ -4997,7 +5031,7 @@
                         <button type="button" onclick="downloadCurrentJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
                             <i class="fa-solid fa-download"></i><span>Descargar .JSON</span>
                         </button>
-                        <button type="button" onclick="downloadFullSystemBackupJSON()" class="px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Descargar respaldo completo: chats + incidencias + historial + IA + auditoría">
+                        <button type="button" data-pf-admin-only="audit" onclick="downloadFullSystemBackupJSON()" class="pf-rbac-hidden px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Descargar respaldo completo: chats + incidencias + historial + IA + auditoría" data-pf-rbac-denied="1" aria-hidden="true">
                             <i class="fa-solid fa-database"></i><span class="hidden sm:inline">Todo</span>
                         </button>
                     </div>
@@ -5006,7 +5040,7 @@
 
             <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
                 <!-- Tarjetas de conexión en vivo (Tabs principales) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div id="json-tabs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                     <button type="button" onclick="selectJsonType('chats')" id="json-tab-chats" class="pf-json-card-tab pf-json-card-tab-active p-4 rounded-2xl text-left flex items-start justify-between gap-3">
                         <div class="min-w-0 space-y-1">
                             <div class="flex items-center gap-2">
@@ -5038,7 +5072,7 @@
                         </div>
                     </button>
 
-                    <button type="button" onclick="selectJsonType('ai')" id="json-tab-ai" class="pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                    <button type="button" onclick="selectJsonType('ai')" id="json-tab-ai" data-pf-admin-only="ai-training" class="pf-rbac-hidden pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3" data-pf-rbac-denied="1" aria-hidden="true">
                         <div class="min-w-0 space-y-1">
                             <span class="text-xs font-extrabold text-white block">Configuración IA &amp; RAG</span>
                             <p class="text-[11px] text-slate-400 truncate">Prompt y Base de Conocimiento</p>
@@ -5052,7 +5086,7 @@
                         </div>
                     </button>
 
-                    <button type="button" onclick="selectJsonType('reports')" id="json-tab-reports" class="pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3">
+                    <button type="button" onclick="selectJsonType('reports')" id="json-tab-reports" data-pf-admin-only="reports" class="pf-rbac-hidden pf-json-card-tab p-4 rounded-2xl text-left flex items-start justify-between gap-3" data-pf-rbac-denied="1" aria-hidden="true">
                         <div class="min-w-0 space-y-1">
                             <span class="text-xs font-extrabold text-white block">Reportes &amp; Auditoría</span>
                             <p class="text-[11px] text-slate-400 truncate">Métricas por área y logs</p>
@@ -8548,8 +8582,20 @@
             });
         }
 
+        const PF_ADMIN_MODALS = new Set([
+            'modal-new-tenant',
+            'modal-gemini-connect',
+            'modal-wabridge',
+            'modal-tgbridge',
+            'modal-drive',
+            'modal-gmail',
+            'modal-instagram',
+            'modal-kb',
+            'modal-user',
+            'modal-admin-reset-pw'
+        ]);
         function openModal(id) {
-            if (id === 'modal-new-tenant' && !pfRequireAdmin('crear nuevas empresas')) return;
+            if (PF_ADMIN_MODALS.has(id) && !pfRequireAdmin(`el panel "${id}"`)) return;
             const el = document.getElementById(id);
             if (el) el.classList.remove('hidden');
         }
@@ -8683,7 +8729,7 @@
             inbox:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             pulsedesk:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             json:          ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-            reports:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
+            reports:       ['SuperAdmin', 'Admin Empresa'],
             audit:         ['SuperAdmin', 'Admin Empresa'],
             'ai-training': ['SuperAdmin', 'Admin Empresa'],
             users:         ['SuperAdmin', 'Admin Empresa'],
@@ -8716,6 +8762,26 @@
             return false;
         }
 
+        function pfSetRbacElVisible(el, allowed) {
+            if (!el) return;
+            const show = Boolean(allowed);
+            el.classList.toggle('pf-rbac-hidden', !show);
+            if (!show) {
+                el.setAttribute('data-pf-rbac-denied', '1');
+                el.setAttribute('aria-hidden', 'true');
+                el.classList.add('hidden');
+            } else {
+                el.removeAttribute('data-pf-rbac-denied');
+                el.removeAttribute('aria-hidden');
+                // Mantener "hidden xl:block" en encabezados de escritorio cuando sí se permiten
+                if (el.id === 'sidebar-channels-heading' || el.id === 'sidebar-admin-heading') {
+                    el.classList.add('hidden');
+                } else {
+                    el.classList.remove('hidden');
+                }
+            }
+        }
+
         function pfApplyRbacMenuVisibility() {
             const isAdmin = pfIsAdminRole();
             const map = {
@@ -8726,32 +8792,41 @@
                 'nav-saas': 'saas'
             };
             Object.entries(map).forEach(([id, view]) => {
-                const el = document.getElementById(id);
-                if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
+                pfSetRbacElVisible(document.getElementById(id), pfCanAccessView(view));
             });
 
-            // Ocultar sección "Canales & Conexiones", "Nueva Empresa", bóveda Drive, etc. para roles no admin
+            // Ocultar encabezados y controles con data-pf-admin-only (inmune a Tailwind xl:block y flex)
             document.querySelectorAll('[data-pf-admin-only]').forEach(el => {
                 const key = el.getAttribute('data-pf-admin-only') || 'channels';
-                el.classList.toggle('hidden', !pfCanAccessView(key));
+                pfSetRbacElVisible(el, pfCanAccessView(key));
             });
 
             // Ocultar también en menú móvil según switchView(...)
             document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
                 const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
-                if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
+                if (m && m[1]) pfSetRbacElVisible(btn, pfCanAccessView(m[1]));
             });
 
-            // Ocultar encabezado "Panel Admin & IA" si el rol no tiene acceso a ningún módulo debajo
+            // Encabezados "Canales & Conexiones" y "Panel Admin & IA" (inmune a Tailwind xl:block)
+            const hasChannels = pfCanAccessView('channels');
+            pfSetRbacElVisible(document.getElementById('sidebar-channels-heading'), hasChannels);
+            pfSetRbacElVisible(document.getElementById('mobile-channels-heading'), hasChannels);
+
             const hasAnyAdminPanelItem = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
-            document.getElementById('sidebar-admin-heading')?.classList.toggle('hidden', !hasAnyAdminPanelItem);
-            document.getElementById('mobile-admin-heading')?.classList.toggle('hidden', !hasAnyAdminPanelItem);
+            pfSetRbacElVisible(document.getElementById('sidebar-admin-heading'), hasAnyAdminPanelItem);
+            pfSetRbacElVisible(document.getElementById('mobile-admin-heading'), hasAnyAdminPanelItem);
 
-            // Ocultar controles de configuración técnica en Centro de Incidencias para no-admins
+            // Controles de configuración técnica en Centro de Incidencias
             ['openWaConnectBtn', 'openSettingsBtn', 'quickOpenConnectBtn'].forEach(id => {
-                const btn = document.getElementById(id);
-                if (btn) btn.classList.toggle('hidden', !isAdmin);
+                pfSetRbacElVisible(document.getElementById(id), isAdmin);
             });
+
+            // Ajustar rejilla de tarjetas de Centro JSON: 4 columnas para admin, 2 para no-admin
+            const jsonGrid = document.getElementById('json-tabs-grid');
+            if (jsonGrid) {
+                jsonGrid.classList.toggle('lg:grid-cols-4', isAdmin);
+                jsonGrid.classList.toggle('lg:grid-cols-2', !isAdmin);
+            }
 
             // Barras de estado WA/TG en Bandeja: visibles en solo lectura para agentes, clicables solo para admins
             ['inbox-wa-live-bar', 'inbox-tg-live-bar'].forEach(id => {
@@ -8765,6 +8840,18 @@
                     bar.title = 'Estado en vivo (solo lectura · configuración reservada a administradores)';
                 }
             });
+
+            // Si un no-admin estaba en una pestaña JSON restringida, moverlo a Conversaciones
+            if (pfAuthState.authenticated && appState) {
+                if (appState.currentJsonType === 'ai' && !pfCanAccessView('ai-training')) {
+                    appState.currentJsonType = 'chats';
+                    appState.selectedJsonItemId = 'ALL';
+                }
+                if (appState.currentJsonType === 'reports' && !pfCanAccessView('reports')) {
+                    appState.currentJsonType = 'chats';
+                    appState.selectedJsonItemId = 'ALL';
+                }
+            }
 
             // Si el usuario estaba en una vista que su rol ya no puede ver, redirigir a Bandeja
             if (pfAuthState.authenticated && appState && appState.currentView && !pfCanAccessView(appState.currentView)) {
@@ -8980,6 +9067,7 @@
             backToLogin();
             pfClearLoginInputs(true);
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
+            try { pfApplyRbacMenuVisibility(); } catch (_) {}
             try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
             if (reasonMsg) pfShowAuthError(reasonMsg);
@@ -9008,11 +9096,12 @@
             pfAuthState.authenticated = true;
             pfAuthState.user = userObj;
             appState.currentUserId = userObj.id;
+            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
             pfSetWorkspaceLocked(false);
             pfShowAuthError('');
-            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
             try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
             try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
             try { pfStartAuthTimers(); } catch (e) { console.warn('[PulseFlow] authTimers:', e); }
             try { restartWaBridgeTimer(); } catch (e) { console.warn('[PulseFlow] waTimer:', e); }
             if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
@@ -9347,6 +9436,7 @@
         }
 
         function switchTenant(id) {
+            if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             appState.currentTenantId = id;
             appState.selectedChatId = getTenant().chats[0]?.id || null;
             if (typeof pfSandboxHistory !== 'undefined') pfSandboxHistory = [];
@@ -9396,9 +9486,13 @@
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
-                if (btn) btn.className = v === view
-                    ? 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm'
-                    : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
+                if (btn) {
+                    const allowed = pfCanAccessView(v);
+                    const activeCls = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm';
+                    const idleCls = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
+                    btn.className = (v === view ? activeCls : idleCls) + (allowed ? '' : ' hidden pf-rbac-hidden');
+                    if (typeof pfSetRbacElVisible === 'function') pfSetRbacElVisible(btn, allowed);
+                }
             });
             if (view === 'inbox' && typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
             if (view === 'json') selectJsonType(appState.currentJsonType || 'chats', appState.selectedJsonItemId || 'ALL');
@@ -9791,6 +9885,7 @@
         }
 
         async function pfListGeminiModelsFromUi() {
+            if (!pfRequireAdmin('listar modelos Gemini IA')) return;
             const mode = document.getElementById('gm-mode')?.value || pfGeminiConfig.mode;
             const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
             const logEl = document.getElementById('gm-test-log');
@@ -9841,6 +9936,7 @@
         }
 
         async function pfTestGeminiConnection() {
+            if (!pfRequireAdmin('probar conexión Gemini IA')) return;
             const mode = document.getElementById('gm-mode')?.value || pfGeminiConfig.mode;
             const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
             const model = (document.getElementById('gm-model-custom')?.value || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
@@ -10073,6 +10169,7 @@
         }
 
         async function pfCheckAllServerApisStatus(showToastFeedback = false) {
+            if (!pfRequireAdmin('verificar APIs del servidor')) return;
             const grid = document.getElementById('pf-server-apis-grid');
             if (!grid) return;
             grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-400 text-center"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Comprobando las 7 APIs serverless...</div>`;
@@ -14696,6 +14793,7 @@
             const t = getTenant();
             t.chats = t.chats.filter(x => x.id !== c.id);
             appState.selectedChatId = t.chats[0]?.id || null;
+            if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             pfSaveAppState();
             renderChatList();
             renderActiveChat();
@@ -14939,15 +15037,8 @@
                 msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs gap-2"><i class="fa-regular fa-comment-dots text-2xl text-emerald-500/40"></i><p>No hay mensajes en este chat aún.<br>Escribe abajo para enviar${c.channel === 'whatsapp' ? ' por API de WhatsApp' : (c.channel === 'telegram' ? ' por Telegram Bot API' : '')}.</p></div>`;
             } else {
                 const uiSt = window.pfMsgUI || { selectMode: false, selectedIds: new Set(), filterStarredOnly: false, inChatQuery: '' };
-                const qInChat = String(uiSt.inChatQuery || '').trim().toLowerCase();
-                const visibleMsgs = c.messages.filter(m => {
-                    if (uiSt.filterStarredOnly && (!m.starred || m.deleted)) return false;
-                    if (qInChat) {
-                        const hay = `${m.text || ''} ${m.senderName || ''} ${m.filename || ''}`.toLowerCase();
-                        return hay.includes(qInChat);
-                    }
-                    return true;
-                });
+                const qInChat = String(uiSt.inChatQuery || '').trim();
+                const visibleMsgs = (typeof pfGetVisibleMsgList === 'function') ? pfGetVisibleMsgList(c) : c.messages;
 
                 if (!visibleMsgs.length) {
                     msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-400 text-xs gap-2"><i class="fa-solid ${uiSt.filterStarredOnly ? 'fa-star text-amber-400/50' : 'fa-magnifying-glass text-emerald-400/50'} text-2xl"></i><p>${uiSt.filterStarredOnly ? 'Aún no hay mensajes destacados en este chat.' : 'No se encontraron mensajes que coincidan con tu búsqueda.'}</p><button type="button" onclick="pfCloseInChatSearchBar()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Mostrar todos</button></div>`;
@@ -14999,7 +15090,7 @@
                             return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-internal rounded-xl px-3.5 py-2 shadow-sm text-xs"><div class="flex items-center justify-between gap-2 text-[10px] font-bold mb-0.5"><span><i class="fa-solid fa-lock mr-1"></i>Nota interna · ${escapeHtml(m.senderName || 'Equipo')} (solo visible aquí)</span><span class="opacity-75">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span></div>${quoteHtml}<p class="whitespace-pre-line leading-relaxed">${typeof pfHighlightMentions === 'function' ? pfHighlightMentions(m.text) : escapeHtml(m.text)}</p></div>${actionsHtml}</div></div>`;
                         }
                         if (m.sender === 'passenger') {
-                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}">${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-1 mt-1"><span class="text-[10px] text-slate-400">${starBadge}${editedBadge}${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div>${actionsHtml}</div></div>`;
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}">${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-1 mt-1"><span class="text-[10px] text-slate-400">${starBadge}${editedBadge}${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div>${actionsHtml}</div></div>`;
                         }
                         let failNote = '';
                         if ((m.status === 'failed' || m.status === 'error') && m.statusDetail) {
@@ -15019,10 +15110,10 @@
                             failNote = `<div class="text-[10px] text-rose-200/95 bg-black/30 rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"><div><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</div>${actionBtn}</div>`;
                         }
                         if (m.sender === 'ai') {
-                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
                         }
                         const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (m.senderName || getCurrentUser()?.name || 'Agente');
-                        return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
+                        return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
                     }).join('');
                     if (preserveScroll) {
                         msgBox.scrollTop = prevScrollTop;
@@ -15603,6 +15694,8 @@
 
         function selectJsonType(type, itemId = null) {
             if (type === 'pipeline') type = 'incidents';
+            if (type === 'ai' && !pfRequireAdmin('JSON de Configuración IA & RAG')) return;
+            if (type === 'reports' && !pfRequireAdmin('JSON de Reportes & Auditoría')) return;
             appState.currentJsonType = type;
             appState.selectedJsonItemId = itemId || 'ALL';
             ['chats', 'incidents', 'ai', 'reports'].forEach(k => {
@@ -15877,6 +15970,7 @@
             reader.onload = () => {
                 try {
                     const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (parsed && (parsed.aiConfig || parsed.auditLog || parsed.kb) && !pfRequireAdmin('importar configuración IA o auditoría')) return;
                     const t = getTenant();
                     let importedDesc = '';
 
@@ -15940,6 +16034,7 @@
         }
 
         function downloadFullSystemBackupJSON() {
+            if (!pfRequireAdmin('descargar respaldo completo del sistema')) return;
             const t = getTenant();
             if (window.__pfIncidentsApi && window.__pfIncidentsApi.exportFullBackupJson) {
                 window.__pfIncidentsApi.exportFullBackupJson(t);
@@ -15960,6 +16055,7 @@
         let pfRevealedApiKeys = {};
 
         function pfUpdateAdminSidebarBadges() {
+            if (typeof pfIsAdminRole === 'function' && !pfIsAdminRole()) return;
             const uBadge = document.getElementById('sidebar-users-badge');
             const aBadge = document.getElementById('sidebar-audit-badge');
             const t = getTenant();
@@ -16064,6 +16160,7 @@
         }
 
         async function pfOptimizePromptWithAI() {
+            if (!pfRequireAdmin('optimizar Prompt con IA')) return;
             if (!window.pfIsGeminiConnected()) {
                 showToast('Primero conecta tu API Key en "Conectar Gemini IA".', 'warning', () => openGeminiConnectModal());
                 return;
@@ -16095,6 +16192,7 @@
         // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
         // =====================================================================
         function renderAITraining(skipRemote = false) {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('ai-training')) return;
             const t = getTenant(), ai = t.aiConfig;
             document.getElementById('ai-tenant-name').textContent = t.name;
             document.getElementById('ai-business-model').value = ai.model;
@@ -16140,6 +16238,7 @@
         }
 
         async function loadBusinessModelTemplate() {
+            if (!pfRequireAdmin('cargar plantilla de Entrenamiento IA')) return;
             const model = document.getElementById('ai-business-model').value;
             const tpl = MODEL_TEMPLATES[model];
             if (!tpl) return;
@@ -16237,11 +16336,13 @@
         }
 
         function exportKBJson() {
+            if (!pfRequireAdmin('exportar Base de Conocimiento IA')) return;
             const t = getTenant();
             downloadJSONFile({ tenant: t.name, model: t.aiConfig.model, kb: t.aiConfig.kb || [] }, `kb_${t.id}.json`);
         }
 
         async function importKBJson(ev) {
+            if (!pfRequireAdmin('importar Base de Conocimiento IA')) return;
             const file = ev.target && ev.target.files && ev.target.files[0];
             if (!file) return;
             try {
@@ -16450,6 +16551,7 @@
         }
 
         function exportUsersCSV() {
+            if (!pfRequireAdmin('exportar Usuarios CSV')) return;
             const list = pfAuthState.serverUsers || [];
             if (!list.length) { showToast('Primero actualiza la lista de usuarios.', 'info'); return; }
             const rows = [['Nombre', 'Correo', 'Rol', 'Area', 'Estado', 'Debe_Cambiar_Clave', 'TokenVersion', 'Ultimo_Acceso', 'Ultima_IP'], ...list.map(u => [
@@ -16459,6 +16561,7 @@
         }
 
         async function renderUsersPanel() {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('users')) return;
             const t = getTenant();
             document.getElementById('users-tenant-name').textContent = t.name;
             const tbody = document.getElementById('users-table-body');
@@ -16574,6 +16677,7 @@
         }
 
         async function revokeUserSessions(email) {
+            if (!pfRequireAdmin('revocar sesiones de usuario')) return;
             const res = await pfAuthFetch('POST', { action: 'revoke_sessions', email });
             if (!res.ok) { showToast((res.data && res.data.error) || 'No se pudieron revocar sesiones.', 'error'); return; }
             logAudit('Seguridad/Auth', 'Crítico', `Sesiones revocadas en servidor para ${email}.`);
@@ -16697,6 +16801,7 @@
         }
 
         function renderAuditLog(skipRemote = false) {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('audit')) return;
             const all = pfGetCombinedAuditLogs();
             const kTot = document.getElementById('audit-kpi-total');
             const kCrit = document.getElementById('audit-kpi-critical');
@@ -16737,10 +16842,12 @@
         }
 
         function exportAuditJSON() {
+            if (!pfRequireAdmin('exportar Auditoría JSON')) return;
             const logs = pfGetFilteredAuditLogs();
             downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), count: logs.length, auditLog: logs }, `auditoria_${getTenant().id}.json`);
         }
         function exportAuditCSV() {
+            if (!pfRequireAdmin('exportar Auditoría CSV')) return;
             const logs = pfGetFilteredAuditLogs();
             const rows = [['Fecha', 'Fuente', 'Usuario', 'Modulo', 'Severidad', 'IP', 'Detalle'], ...logs.map(l => [l.ts, l.source, `"${String(l.user).replace(/"/g, '""')}"`, l.module, l.severity, l.ip || '', `"${String(l.detail).replace(/"/g, '""')}"`])];
             downloadBlob(rows.map(r => r.join(',')).join('\n'), `auditoria_${getTenant().id}.csv`, 'text/csv');
@@ -16765,6 +16872,7 @@
         }
 
         function renderReports() {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('reports')) return;
             const t = getTenant(), rows = getScaledAreaRows();
             document.getElementById('reports-tenant-name').textContent = t.name;
 
@@ -16882,8 +16990,9 @@
             });
         }
 
-        function exportReportJSON() { downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), report: getScaledAreaRows() }, `reporte_areas_${getTenant().id}.json`); }
+        function exportReportJSON() { if (!pfRequireAdmin('exportar Reportes JSON')) return; downloadJSONFile({ tenant: getTenant().name, exportedAt: new Date().toISOString(), report: getScaledAreaRows() }, `reporte_areas_${getTenant().id}.json`); }
         function exportReportCSV() {
+            if (!pfRequireAdmin('exportar Reportes CSV')) return;
             const rows = [['Area', 'Conversaciones', 'Conversiones', 'FRT_seg', 'Resolucion_IA_%', 'SLA_%', 'Ingresos_USD'], ...getScaledAreaRows().map(r => [r.area, r.conv, r.conversions, r.frt, r.aiRate, r.sla, r.rev])];
             downloadBlob(rows.map(r => r.join(',')).join('\n'), `reporte_areas_${getTenant().id}.csv`, 'text/csv');
         }
@@ -20687,6 +20796,7 @@
         }
 
         async function renderSaasView() {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('saas')) return;
             const t = getTenant();
             const ext = pfEnsureTenantExt(t);
             // Populate branding + payments + routing
@@ -20732,6 +20842,7 @@
         }
 
         async function pfApplyTenantPlanPreset(planName) {
+            if (!pfRequireAdmin('modificar planes SaaS')) return;
             const p = PF_PLAN_PRESETS[planName];
             if (!p) return;
             await pfSaveTenantExtSection('plan', Object.assign({}, p));
@@ -20761,6 +20872,7 @@
 
         async function pfSaveBrandingSettings(e) {
             e.preventDefault();
+            if (!pfRequireAdmin('guardar Marca Blanca')) return;
             const b = {
                 name: document.getElementById('wl-brand-name').value.trim(),
                 subdomain: document.getElementById('wl-subdomain').value.trim(),
@@ -20794,6 +20906,7 @@
         }
 
         async function pfSaveRoutingSettings() {
+            if (!pfRequireAdmin('guardar Routing & SLA')) return;
             const data = {
                 strategy: document.getElementById('rt-strategy').value,
                 slaWarnMin: Math.max(1, Number(document.getElementById('rt-sla-warn').value || 5)),
@@ -37437,11 +37550,32 @@
       return chat.messages.filter(m => {
         if (ui.filterStarredOnly && (!m.starred || m.deleted)) return false;
         if (q) {
+          if (m.deleted) return false;
           const hay = `${m.text || ''} ${m.senderName || ''} ${m.filename || ''}`.toLowerCase();
           return hay.includes(q);
         }
         return true;
       });
+    }
+
+    window.pfFormatMsgTextSafe = function(rawText, query) {
+      const s = String(rawText || '');
+      const q = String(query || '').trim();
+      if (!q) return escapeHtml(s);
+      const safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        const re = new RegExp(`(${safeQ})`, 'ig');
+        return s.split(re).map((part, idx) => (idx % 2 === 1) ? `<mark class="pf-search-hl">${escapeHtml(part)}</mark>` : escapeHtml(part)).join('');
+      } catch (_) {
+        return escapeHtml(s);
+      }
+    };
+
+    function pfSyncSelectModeBtn(active) {
+      const selBtn = document.getElementById('btn-chat-select-mode');
+      if (!selBtn) return;
+      selBtn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
+      selBtn.classList.toggle('pf-select-active', Boolean(active));
     }
 
     function pfGetMsgSenderLabel(chat, m) {
@@ -37544,8 +37678,7 @@
       if (sendLbl && typeof appState !== 'undefined') {
         sendLbl.textContent = appState.composerMode === 'agent' ? 'Enviar' : (appState.composerMode === 'internal' ? 'Guardar nota' : 'Simular');
       }
-      const selBtn = document.getElementById('btn-chat-select-mode');
-      if (selBtn) selBtn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfSyncSelectModeBtn(false);
       pfShowComposerForm(true);
     };
 
@@ -37618,7 +37751,7 @@
       pfCloseMsgContextMenu();
       ui.selectMode = true;
       ui.preserveScroll = true;
-      document.getElementById('btn-chat-select-mode')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfSyncSelectModeBtn(true);
       pfShowComposerForm(false);
       renderActiveChat();
     };
@@ -37634,7 +37767,7 @@
       ui.selectedIds.add(msgId);
       ui.lastSelectedId = msgId;
       ui.preserveScroll = true;
-      document.getElementById('btn-chat-select-mode')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfSyncSelectModeBtn(true);
       pfShowComposerForm(false);
       renderActiveChat();
     };
@@ -37645,7 +37778,7 @@
       ui.selectedIds.clear();
       ui.lastSelectedId = null;
       ui.preserveScroll = true;
-      document.getElementById('btn-chat-select-mode')?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfSyncSelectModeBtn(false);
       document.getElementById('pf-msg-multiselect-bar')?.classList.add('hidden');
       pfShowComposerForm(true);
       renderActiveChat();
@@ -38042,15 +38175,21 @@
         const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
 
         const itemsToSend = [];
-        if (note) itemsToSend.push({ text: note, forwarded: false, catalogCard: null });
-        msgs.forEach(m => itemsToSend.push({
-          text: m.text || (m.filename ? `[Archivo reenviado: ${m.filename}]` : (m.catalogCard ? `${m.catalogCard.name} — $${Number(m.catalogCard.priceUsd || 0).toFixed(2)}` : '')),
-          forwarded: showTag,
-          catalogCard: m.catalogCard ? { ...m.catalogCard } : null
-        }));
+        if (note) itemsToSend.push({ text: note, forwarded: false, catalogCard: null, location: null });
+        msgs.forEach(m => {
+          const locText = (m.location && Number.isFinite(Number(m.location.lat)) && Number.isFinite(Number(m.location.lng)))
+            ? `Ubicación: https://www.google.com/maps?q=${encodeURIComponent(m.location.lat)},${encodeURIComponent(m.location.lng)}`
+            : '';
+          itemsToSend.push({
+            text: m.text || locText || (m.filename ? `[Archivo reenviado: ${m.filename}]` : (m.catalogCard ? `${m.catalogCard.name} — $${Number(m.catalogCard.priceUsd || 0).toFixed(2)}` : '')),
+            forwarded: showTag,
+            catalogCard: m.catalogCard ? { ...m.catalogCard } : null,
+            location: m.location ? { ...m.location } : null
+          });
+        });
 
         for (const item of itemsToSend) {
-          if (!item.text && !item.catalogCard) continue;
+          if (!item.text && !item.catalogCard && !item.location) continue;
           const nowMs = Date.now();
           const newMsg = {
             id: pfGenerateMsgId(),
@@ -38062,6 +38201,7 @@
             timestampMs: nowMs,
             forwarded: item.forwarded,
             ...(item.catalogCard ? { catalogCard: item.catalogCard } : {}),
+            ...(item.location ? { location: item.location } : {}),
             status: (isWa || isTg) ? 'sending' : 'local_only'
           };
           dest.messages.push(newMsg);
