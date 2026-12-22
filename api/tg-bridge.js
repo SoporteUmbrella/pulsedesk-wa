@@ -1043,6 +1043,83 @@ export default async function handler(req, res) {
         });
       }
 
+      if (msgType === "image" || msgType === "photo" || msgType === "document" || msgType === "file") {
+        const isImg = msgType === "image" || msgType === "photo";
+        const rawData = body.dataUrl || body.imageDataUrl || body.fileDataUrl || "";
+        const parsed = dataUrlToBufferAndMime(rawData, body.mimeType || (isImg ? "image/jpeg" : "application/octet-stream"));
+        if (!parsed) {
+          return res.status(400).json({ ok: false, error: "Imagen o archivo inválido o excede 3.5 MB." });
+        }
+        const safeFn = String(body.filename || (isImg ? "imagen.jpg" : "archivo")).replace(/[\\/:*?"<>|\r\n]+/g, "_").slice(0, 120) || (isImg ? "imagen.jpg" : "archivo");
+        const caption = String(body.caption || body.text || "").trim().slice(0, 1020);
+        const fd = new FormData();
+        fd.append("chat_id", chatId);
+        fd.append(isImg ? "photo" : "document", new Blob([parsed.buf], { type: parsed.mime }), safeFn);
+        if (caption) fd.append("caption", caption);
+        let out = await tgApiCall(cfg.botToken, isImg ? "sendPhoto" : "sendDocument", fd, true, 30000);
+        let methodUsed = isImg ? "sendPhoto" : "sendDocument";
+        if (!out.ok && isImg) {
+          const fdFb = new FormData();
+          fdFb.append("chat_id", chatId);
+          fdFb.append("document", new Blob([parsed.buf], { type: parsed.mime }), safeFn);
+          if (caption) fdFb.append("caption", caption);
+          out = await tgApiCall(cfg.botToken, "sendDocument", fdFb, true, 30000);
+          methodUsed = "sendDocument";
+        }
+        if (!out.ok) {
+          return res.status(out.httpStatus || 502).json({
+            ok: false,
+            code: out.errorCode,
+            error: explainTgError(out.errorCode, out.description),
+            raw: out.raw
+          });
+        }
+        const resMediaChat = out.result && out.result.chat ? out.result.chat : null;
+        const canonicalMediaChatId = String((resMediaChat && resMediaChat.id !== undefined) ? resMediaChat.id : chatId);
+        const sentMediaMsgId = out.result && out.result.message_id ? String(out.result.message_id) : String(Date.now());
+        const photosArr = out.result && Array.isArray(out.result.photo) ? out.result.photo : [];
+        const docObj = out.result && out.result.document ? out.result.document : null;
+        const outMediaId = String((photosArr.length ? photosArr[photosArr.length - 1].file_id : "") || (docObj && docObj.file_id) || "");
+        const mediaSenderRole = body.senderRole === "ai" ? "ai" : "agent";
+        const mediaSenderName = String(body.senderName || (auth && auth.user && auth.user.name) || (mediaSenderRole === "ai" ? "Agente IA" : "Agente")).trim().slice(0, 100);
+        const mediaTsSec = Number((out.result && out.result.date) || 0);
+        const mediaLabels = formatTimeLabels(mediaTsSec > 0 ? new Date(mediaTsSec * 1000) : new Date());
+        const savedMediaMsg = {
+          id: `tg-out-${canonicalMediaChatId}-${sentMediaMsgId}`,
+          updateId: 0,
+          messageId: Number(sentMediaMsgId) || Date.now(),
+          channel: "telegram",
+          chatId: canonicalMediaChatId,
+          username: String((resMediaChat && resMediaChat.username) || (chatId.startsWith("@") ? chatId.slice(1) : "")).trim(),
+          chatName: extractTgChatDisplayName(resMediaChat, canonicalMediaChatId),
+          senderName: mediaSenderName,
+          senderRole: mediaSenderRole,
+          text: caption || (isImg ? `[Imagen: ${safeFn}]` : `[Archivo: ${safeFn}]`),
+          type: isImg ? "image" : "document",
+          mediaId: outMediaId,
+          mediaProvider: "telegram",
+          mimeType: parsed.mime,
+          filename: safeFn,
+          location: null,
+          direction: "outbound",
+          status: "sent_api",
+          source: mediaSenderRole === "ai" ? "Telegram Piloto IA" : "Telegram Bot",
+          ...mediaLabels
+        };
+        await pushStoredMessage(savedMediaMsg);
+        meta.sentCount = Number(meta.sentCount || 0) + 1;
+        await saveMeta(meta);
+        return res.status(200).json({
+          ok: true,
+          methodUsed,
+          chatId: canonicalMediaChatId,
+          messageId: sentMediaMsgId,
+          mediaId: outMediaId,
+          savedMessage: savedMediaMsg,
+          data: out.result
+        });
+      }
+
       const text = String(body.text || body.message || "").trim().slice(0, 4096);
       if (!text) {
         return res.status(400).json({ ok: false, error: "El mensaje de texto está vacío." });
