@@ -2480,53 +2480,53 @@
     <!-- ===================================================================== -->
     <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-        <!-- Header Superior -->
-        <header class="h-16 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0 z-20 gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-bars"></i></button>
+        <!-- Header Superior (responsive sin solapamientos en 1280px+) -->
+        <header class="h-16 bg-white border-b border-slate-200 px-3 xl:px-4 flex items-center justify-between shrink-0 z-20 gap-2 overflow-hidden">
+            <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+                <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0"><i class="fa-solid fa-bars"></i></button>
                 <!-- Selector Multiempresa -->
-                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 min-w-0">
-                    <span class="hidden md:inline-flex items-center px-2 text-[11px] font-bold text-slate-500 uppercase">
-                        <i class="fa-solid fa-building mr-1.5 text-brand-600"></i>Empresa:
+                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 min-w-0 max-w-full">
+                    <span class="hidden 2xl:inline-flex items-center px-2 text-[10.5px] font-bold text-slate-500 uppercase shrink-0">
+                        <i class="fa-solid fa-building mr-1 text-brand-600"></i>Empresa:
                     </span>
-                    <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2.5 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[220px] sm:max-w-xs truncate"></select>
-                    <button onclick="openModal('modal-new-tenant')" class="ml-1.5 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0">
-                        <i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Nueva Empresa</span>
+                    <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[140px] sm:max-w-[175px] 2xl:max-w-[230px] truncate min-w-0"></select>
+                    <button onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i><span class="hidden 2xl:inline">Nueva Empresa</span><span class="hidden xl:inline 2xl:hidden">Nueva</span>
                     </button>
                 </div>
             </div>
 
             <!-- Controles de Usuario / Sesión -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="header-user-badge" onclick="openChangeOwnPasswordModal()" title="Cuenta autenticada — pulsa para cambiar tu contraseña" class="hidden md:flex items-center gap-2 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2.5 py-1.5 transition shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="header-user-badge" onclick="openChangeOwnPasswordModal()" title="Cuenta autenticada — pulsa para cambiar tu contraseña" class="hidden md:flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2 py-1.5 transition shrink-0">
                     <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
-                    <span id="header-user-name" class="text-xs font-bold text-white max-w-[140px] truncate">—</span>
+                    <span id="header-user-name" class="hidden 2xl:inline text-xs font-bold text-white max-w-[140px] truncate">—</span>
                     <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
                 </button>
-                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0">
+                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-coins text-amber-400 text-[11px]"></i>
                     <span id="pf-header-bcv-label" class="font-mono whitespace-nowrap">BCV: —</span>
                 </button>
-                <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0">
+                <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden 2xl:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
-                    <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Activar alertas PC</span>
+                    <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Alertas PC</span>
                 </button>
-                <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 flex items-center justify-center shrink-0">
+                <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 flex items-center justify-center shrink-0">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 </button>
                 <div id="pf-notif-center-wrap" class="relative shrink-0">
-                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones (Alt+N) — disponible en todos los módulos" class="relative w-9 h-9 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
+                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones (Alt+N) — disponible en todos los módulos" class="relative w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
                         <i id="pf-notif-bell-icon" class="fa-solid fa-bell text-xs"></i>
-                        <span id="pf-notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#070908]">0</span>
+                        <span id="pf-notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#070908]">0</span>
                     </button>
                 </div>
-                <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition">
+                <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition whitespace-nowrap shrink-0">
                     <i class="fa-solid fa-ticket"></i>
-                    <span>Incidencias:</span>
+                    <span class="hidden 2xl:inline">Incidencias:</span>
                     <span id="of-pd-kpi">0</span>
                 </button>
-                <button type="button" onclick="pfLogout()" class="px-3 py-1.5 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Cerrar Sesión</span>
+                <button type="button" onclick="pfLogout()" title="Cerrar Sesión" class="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-right-from-bracket"></i><span class="hidden xl:inline">Salir</span>
                 </button>
             </div>
         </header>
@@ -2580,7 +2580,6 @@
                         <button onclick="setChannelFilter('all')" id="f-ch-all" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0">Todos</button>
                         <button onclick="setChannelFilter('whatsapp')" id="f-ch-whatsapp" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-whatsapp text-whatsapp mr-1"></i>WA</button>
                         <button onclick="setChannelFilter('instagram')" id="f-ch-instagram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i>IG</button>
-                        <button onclick="setChannelFilter('tiktok')" id="f-ch-tiktok" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-tiktok text-slate-100 mr-1"></i>TikTok</button>
                         <button onclick="setChannelFilter('telegram')" id="f-ch-telegram" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-telegram text-sky-400 mr-1"></i>TG</button>
                         <button onclick="setChannelFilter('messenger')" id="f-ch-messenger" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-brands fa-facebook-messenger text-blue-400 mr-1"></i>MSG</button>
                         <button onclick="setChannelFilter('gmail')" id="f-ch-gmail" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0"><i class="fa-solid fa-envelope text-rose-400 mr-1"></i>Mail</button>
@@ -2607,7 +2606,7 @@
                 </div>
                 <!-- Cabecera limpia sin solapamiento ni botones duplicados de API -->
                 <div class="h-16 bg-[#070908] border-b border-slate-800 px-4 flex items-center justify-between shrink-0 gap-3 overflow-hidden">
-                    <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+                    <div class="flex items-center gap-2.5 min-w-[140px] flex-1 overflow-hidden">
                         <button onclick="closeMobileChat()" class="md:hidden p-2 -ml-2 text-slate-400 hover:text-white shrink-0"><i class="fa-solid fa-arrow-left"></i></button>
                         <div id="active-chat-avatar" class="w-9 h-9 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-xs">--</div>
                         <div class="min-w-0 flex-1 overflow-hidden">
@@ -2622,20 +2621,20 @@
                             </p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <label title="Activar respuesta automática con IA" class="inline-flex items-center gap-1.5 cursor-pointer bg-emerald-950/50 border border-emerald-500/35 px-2.5 py-1.5 rounded-xl hover:bg-emerald-950/80 transition shrink-0">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <label title="Activar respuesta automática con IA" class="inline-flex items-center gap-1 cursor-pointer bg-emerald-950/50 border border-emerald-500/35 px-2 py-1.5 rounded-xl hover:bg-emerald-950/80 transition shrink-0">
                             <i class="fa-solid fa-wand-magic-sparkles text-emerald-400 text-[11px]"></i>
-                            <span class="hidden sm:inline text-[11px] font-bold text-emerald-300 whitespace-nowrap">Piloto IA</span>
+                            <span class="hidden 2xl:inline text-[11px] font-bold text-emerald-300 whitespace-nowrap">Piloto IA</span>
                             <input type="checkbox" id="ai-autopilot-toggle" onchange="toggleChatAI(this.checked)" class="sr-only peer">
                             <span class="w-7 h-4 bg-slate-700 rounded-full relative transition shrink-0 peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-3"></span>
                         </label>
-                        <span id="active-chat-sentiment-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0"></span>
-                        <span id="active-chat-sla-badge" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0"></span>
-                        <button type="button" onclick="openQuoteModalForActiveChat()" title="Generar Cotización en PDF (USD + Bs. BCV)" class="px-2.5 py-1.5 bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-file-pdf"></i><span class="hidden 2xl:inline">Cotizar PDF</span></button>
-                        <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shrink-0">
-                            <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Crear Incidencia</span><span class="hidden lg:inline 2xl:hidden">Incidencia</span>
+                        <span id="active-chat-sentiment-badge" class="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0"></span>
+                        <span id="active-chat-sla-badge" class="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0"></span>
+                        <button type="button" onclick="openQuoteModalForActiveChat()" title="Generar Cotización en PDF (USD + Bs. BCV)" class="h-8 px-2 bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-file-pdf"></i><span class="hidden 2xl:inline">PDF</span></button>
+                        <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="h-8 px-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 whitespace-nowrap shadow-sm shrink-0">
+                            <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Incidencia</span>
                         </button>
-                        <button onclick="openActiveChatInJsonCenter()" class="px-2.5 h-8 inline-flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden xl:inline">JSON</span></button>
+                        <button onclick="openActiveChatInJsonCenter()" class="w-8 h-8 2xl:w-auto 2xl:px-2.5 inline-flex items-center justify-center gap-1 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden 2xl:inline">JSON</span></button>
                         <button onclick="downloadActiveChatJSON()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
                         <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="xl:hidden w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Detalles del contacto y notas" aria-label="Detalles del contacto"><i class="fa-solid fa-circle-info"></i></button>
                     </div>
@@ -4233,8 +4232,6 @@
                 </div>
             </div>
         </main>
-    </div>
-
 
         <!-- ================================================================= -->
         <!-- VISTA 8: CATÁLOGO INTERACTIVO & COTIZADOR PDF (USD + Bs. BCV)     -->
@@ -4403,7 +4400,7 @@
                             <div><label class="block font-semibold text-slate-300 mb-1">RIF / Tax ID</label><input id="wl-rif" type="text" placeholder="J-50123456-7 / EIN" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
                         </div>
                         <div><label class="block font-semibold text-slate-300 mb-1">URL del Logo o subir imagen</label><div class="flex gap-2"><input id="wl-logo-url" type="text" placeholder="https://... o sube archivo" class="flex-1 rounded-xl px-3 py-2 border"><input type="file" accept="image/*" onchange="pfHandleWlLogoUpload(event)" class="w-32 rounded-xl px-2 py-1.5 border text-[10px]"></div></div>
-                        <p class="text-[10.5px] text-slate-400">Al guardar, el logo, nombre y color se aplican al encabezado, menú lateral y a todas las cotizaciones PDF de esta empresa. El endpoint <code>/api/saas-config?action=resolve_host</code> permite mapear el subdominio automáticamente en Vercel.</p>
+                        <p class="text-[10.5px] text-slate-400">Al guardar, el logo, nombre y color se aplican al encabezado, menú lateral y a todas las cotizaciones PDF de esta empresa. El endpoint <code>/api/gemini?service=saas-config&action=resolve_host</code> permite mapear el subdominio automáticamente en Vercel.</p>
                         <div class="flex justify-end gap-2">
                             <button type="button" onclick="pfResetBranding()" class="px-3.5 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Restaurar PulseFlow</button>
                             <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Aplicar Marca Blanca</button>
@@ -4489,6 +4486,8 @@
                 </div>
             </div>
         </main>
+    </div>
+
 
     <!-- ===================================================================== -->
     <!-- MODALES                                                               -->
@@ -4797,7 +4796,6 @@
                             <option value="whatsapp" selected>WhatsApp</option>
                             <option value="instagram">Instagram</option>
                             <option value="telegram">Telegram</option>
-                            <option value="tiktok">TikTok</option>
                             <option value="messenger">Messenger</option>
                             <option value="gmail">Gmail (Correo)</option>
                         </select>
@@ -8263,9 +8261,9 @@
                 timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
                 timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
                 timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
-                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/bcv', 'GET', null, '?action=rate') : Promise.resolve({ ok: false, status: 404, data: {} }))),
-                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/webhooks-out', 'GET', null, '?action=list') : Promise.resolve({ ok: false, status: 404, data: {} }))),
-                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/saas-config', 'GET', null, '?action=tenant_bundle') : Promise.resolve({ ok: false, status: 404, data: {} })))
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gemini', 'GET', null, '?service=bcv&action=rate') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gemini', 'GET', null, '?service=webhooks-out&action=list') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gemini', 'GET', null, '?service=saas-config&action=tenant_bundle') : Promise.resolve({ ok: false, status: 404, data: {} })))
             ]);
 
             const card = (title, ok, badge, ms, lines, btnHtml) => `
@@ -8326,15 +8324,15 @@
                     `Webhooks: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.webhookEvents ?? 0))}</span>`,
                     `In/Out: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.totalIn ?? 0))}/${escapeHtml(String(igRes.data?.stats?.totalOut ?? 0))}</span>`
                 ], `<button type="button" onclick="openIgConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-pink-500/35 text-[10px] font-bold text-pink-300">Abrir Instagram</button>`),
-                card('api/bcv.js', Boolean(bcvRes.ok && bcvRes.data?.rate?.usd), bcvRes.ok && bcvRes.data?.rate?.usd ? 'OK' : (bcvRes.status === 404 ? 'Falta' : 'Manual'), bcvRes.ms, [
+                card('gemini.js → BCV', Boolean(bcvRes.ok && bcvRes.data?.rate?.usd), bcvRes.ok && bcvRes.data?.rate?.usd ? 'OK' : (bcvRes.status === 404 ? 'Falta' : 'Manual'), bcvRes.ms, [
                     `Tasa USD: <span class="text-amber-300 font-mono">${escapeHtml(bcvRes.data?.rate?.usd ? bcvRes.data.rate.usd + ' Bs.' : '—')}</span>`,
                     `Fuente: <span class="text-slate-200">${escapeHtml(bcvRes.data?.rate?.source || '—')}</span>`
                 ], `<button type="button" onclick="openBcvModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-amber-500/35 text-[10px] font-bold text-amber-300">Abrir BCV</button>`),
-                card('api/webhooks-out.js', Boolean(whoRes.ok), whoRes.ok ? 'OK' : 'Falta', whoRes.ms, [
+                card('gemini.js → Webhooks', Boolean(whoRes.ok), whoRes.ok ? 'OK' : 'Falta', whoRes.ms, [
                     `Almacén: <span class="text-slate-200">${escapeHtml(whoRes.data?.persistence || '—')}</span>`,
                     `Hooks: <span class="text-slate-200">${escapeHtml(String((whoRes.data?.hooks || []).length))}</span>`
                 ], `<button type="button" onclick="switchView('saas'); switchSaasTab('webhooks');" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-violet-500/35 text-[10px] font-bold text-violet-300">Webhooks</button>`),
-                card('api/saas-config.js', Boolean(saasRes.ok), saasRes.ok ? 'OK' : 'Falta', saasRes.ms, [
+                card('gemini.js → SaaS', Boolean(saasRes.ok), saasRes.ok ? 'OK' : 'Falta', saasRes.ms, [
                     `Almacén: <span class="text-slate-200">${escapeHtml(saasRes.data?.persistence || '—')}</span>`,
                     `White-Label / Cuotas: <span class="text-emerald-300">Activo</span>`
                 ], `<button type="button" onclick="switchView('saas')" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-cyan-500/35 text-[10px] font-bold text-cyan-300">Abrir SaaS</button>`)
@@ -10808,6 +10806,17 @@
                     pfMarkMessageReadOnMeta(msg.id, { msgObj: pushedMsg });
                 }
                 waBridgeRuntime.receivedCount += 1;
+                if (typeof pfRunSentimentGuardOnMessage === 'function' && pushedMsg.text) {
+                    pfRunSentimentGuardOnMessage(chat, pushedMsg.text, pushedMsg);
+                }
+                if (typeof pfGetTenantRouting === 'function') {
+                    const rtWa = pfGetTenantRouting();
+                    if (pushedMsg.type === 'audio' && pushedMsg.mediaId && rtWa.autoTranscribeVoice && window.pfIsGeminiConnected && window.pfIsGeminiConnected()) {
+                        setTimeout(() => pfTranscribeMessageAudio(pushedMsg.timestampMs, chat), 450);
+                    } else if (pushedMsg.type === 'image' && pushedMsg.mediaId && rtWa.autoAnalyzeReceipt && window.pfIsGeminiConnected && window.pfIsGeminiConnected()) {
+                        setTimeout(() => pfAnalyzeMessageReceipt(pushedMsg.timestampMs, chat), 550);
+                    }
+                }
                 logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (${chat.phone}).`);
             }
             if (typeof pfRecordJsonSyncEvent === 'function') {
@@ -12560,7 +12569,7 @@
 
         function setChannelFilter(ch) {
             appState.channelFilter = ch;
-            ['all', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'messenger', 'gmail'].forEach(c => {
+            ['all', 'whatsapp', 'instagram', 'telegram', 'messenger', 'gmail'].forEach(c => {
                 const b = document.getElementById(`f-ch-${c}`);
                 if (b) b.className = c === ch
                     ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shrink-0'
@@ -12708,6 +12717,9 @@
             }
             if (typeof pfRenderRichAttachmentCard === 'function') {
                 extra += pfRenderRichAttachmentCard(m);
+            }
+            if (typeof pfRenderV32MessageExtras === 'function') {
+                extra += pfRenderV32MessageExtras(m);
             }
             if (!m.mediaId) return extra;
             const safeId = escapeHtml(m.mediaId);
@@ -15096,6 +15108,17 @@
                     tgBridgeConfig.defaultChatId = String(msg.chatId);
                     pfSaveTgBridgeConfig();
                 }
+                if (typeof pfRunSentimentGuardOnMessage === 'function' && pushedMsg.text) {
+                    pfRunSentimentGuardOnMessage(chat, pushedMsg.text, pushedMsg);
+                }
+                if (typeof pfGetTenantRouting === 'function') {
+                    const rtTg = pfGetTenantRouting();
+                    if (pushedMsg.type === 'audio' && pushedMsg.mediaId && rtTg.autoTranscribeVoice && window.pfIsGeminiConnected && window.pfIsGeminiConnected()) {
+                        setTimeout(() => pfTranscribeMessageAudio(pushedMsg.timestampMs, chat), 450);
+                    } else if (pushedMsg.type === 'image' && pushedMsg.mediaId && rtTg.autoAnalyzeReceipt && window.pfIsGeminiConnected && window.pfIsGeminiConnected()) {
+                        setTimeout(() => pfAnalyzeMessageReceipt(pushedMsg.timestampMs, chat), 550);
+                    }
+                }
                 logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (TG:${msg.chatId}).`);
             }
 
@@ -16324,7 +16347,6 @@
                         ${actions.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${actions.join('')}</div>` : ''}
                     </div>`;
             }
-            if (typeof pfRenderV32MessageExtras === 'function') body += pfRenderV32MessageExtras(m);
             return body;
         }
 
@@ -17206,7 +17228,7 @@
             const ext = pfEnsureTenantExt(t);
             ext[section] = data;
             pfSaveTenantExtLocal(t);
-            return pfApiJsonFetch('/api/saas-config', 'POST', { action: 'save_tenant_section', tenantId: t.id, section, data });
+            return pfApiJsonFetch('/api/gemini', 'POST', { service: 'saas-config', action: 'save_tenant_section', tenantId: t.id, section, data });
         }
 
         function pfGetTenantRouting() {
@@ -17259,8 +17281,8 @@
 
         async function pfRefreshBcvRate(force = false) {
             const r = force
-                ? await pfApiJsonFetch('/api/bcv', 'POST', { action: 'refresh' })
-                : await pfApiJsonFetch('/api/bcv', 'GET', null, '?action=rate');
+                ? await pfApiJsonFetch('/api/gemini', 'POST', { service: 'bcv', action: 'refresh' })
+                : await pfApiJsonFetch('/api/gemini', 'GET', null, '?service=bcv&action=rate');
             if (r.ok && r.data && r.data.rate && Number(r.data.rate.usd) > 0) {
                 Object.assign(pfBcvState, r.data.rate);
                 try { localStorage.setItem(PF_BCV_KEY, JSON.stringify(pfBcvState)); } catch (_) {}
@@ -17270,7 +17292,7 @@
                     showToast(`Tasa BCV actualizada: ${pfBcvState.usd.toFixed(4)} Bs./USD`, 'success');
                 }
             } else if (force) {
-                showToast(r.data?.error || 'No se pudo conectar con /api/bcv. Puedes fijarla manualmente.', 'warning');
+                showToast(r.data?.error || 'No se pudo conectar con /api/gemini?service=bcv. Puedes fijarla manualmente.', 'warning');
             }
         }
 
@@ -17301,7 +17323,7 @@
             Object.assign(pfBcvState, rec);
             try { localStorage.setItem(PF_BCV_KEY, JSON.stringify(pfBcvState)); } catch (_) {}
             pfUpdateBcvUI();
-            const r = await pfApiJsonFetch('/api/bcv', 'POST', { action: 'set_manual', usd: val });
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', { service: 'bcv', action: 'set_manual', usd: val });
             pfDispatchOutboundWebhook('bcv.updated', pfBcvState);
             logAudit('CRM', 'Info', `Tasa BCV fijada manualmente en ${val.toFixed(4)} Bs./USD.`);
             showToast(r.ok ? `Tasa BCV guardada en servidor: ${val.toFixed(4)} Bs.` : `Tasa guardada localmente: ${val.toFixed(4)} Bs.`, 'success');
@@ -17311,7 +17333,7 @@
         async function pfDispatchOutboundWebhook(event, data = {}) {
             try {
                 const t = getTenant();
-                await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'dispatch', tenantId: t.id, event, data });
+                await pfApiJsonFetch('/api/gemini', 'POST', { service: 'webhooks-out', action: 'dispatch', tenantId: t.id, event, data });
             } catch (_) {}
         }
 
@@ -17319,7 +17341,8 @@
             e.preventDefault();
             const t = getTenant();
             const events = Array.from(document.querySelectorAll('#who-events-grid input:checked')).map(x => x.value);
-            const r = await pfApiJsonFetch('/api/webhooks-out', 'POST', {
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', {
+                service: 'webhooks-out',
                 action: 'save',
                 tenantId: t.id,
                 name: document.getElementById('who-name').value.trim(),
@@ -17339,8 +17362,8 @@
         async function pfLoadOutboundWebhooks(toast = false) {
             const t = getTenant();
             const [rH, rL] = await Promise.all([
-                pfApiJsonFetch('/api/webhooks-out', 'GET', null, `?action=list&tenantId=${encodeURIComponent(t.id)}`),
-                pfApiJsonFetch('/api/webhooks-out', 'GET', null, `?action=logs&tenantId=${encodeURIComponent(t.id)}`)
+                pfApiJsonFetch('/api/gemini', 'GET', null, `?service=webhooks-out&action=list&tenantId=${encodeURIComponent(t.id)}`),
+                pfApiJsonFetch('/api/gemini', 'GET', null, `?service=webhooks-out&action=logs&tenantId=${encodeURIComponent(t.id)}`)
             ]);
             const el = document.getElementById('who-list');
             const logsEl = document.getElementById('who-logs');
@@ -17362,14 +17385,14 @@
 
         async function pfTestOutboundWebhook(id) {
             const t = getTenant();
-            const r = await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'test', tenantId: t.id, id });
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', { service: 'webhooks-out', action: 'test', tenantId: t.id, id });
             showToast(r.ok ? 'Webhook entregado correctamente (HTTP 2xx) ✓' : `Fallo entrega: ${r.data?.delivery?.error || r.data?.error || 'Error'}`, r.ok ? 'success' : 'warning');
             pfLoadOutboundWebhooks(false);
         }
 
         async function pfDeleteOutboundWebhook(id) {
             const t = getTenant();
-            await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'delete', tenantId: t.id, id });
+            await pfApiJsonFetch('/api/gemini', 'POST', { service: 'webhooks-out', action: 'delete', tenantId: t.id, id });
             pfLoadOutboundWebhooks(false);
         }
 
@@ -17584,7 +17607,7 @@
                     critico: ['bg-rose-950/85 text-rose-200 border-rose-500/70', '🚨 Escalar']
                 };
                 const [cls, lbl] = map[sent] || map.neutral;
-                sEl.className = `hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ${cls}`;
+                sEl.className = `hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ${cls}`;
                 sEl.textContent = lbl;
             }
             if (slEl) {
@@ -17593,7 +17616,7 @@
                 if (!mins) { slEl.className = 'hidden'; }
                 else {
                     const cls = mins >= rt.slaBreachMin ? 'pf-sla-breach' : (mins >= rt.slaWarnMin ? 'pf-sla-warn' : 'pf-sla-ok');
-                    slEl.className = `hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0 ${cls}`;
+                    slEl.className = `hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0 ${cls}`;
                     slEl.textContent = `SLA ${mins}m`;
                 }
             }
@@ -17693,8 +17716,8 @@
             showToast('Nota de voz transcrita con Gemini Audio ✓', 'ai');
         }
 
-        async function pfTranscribeMessageAudio(tsStr) {
-            const c = getChat(); if (!c) return;
+        async function pfTranscribeMessageAudio(tsStr, explicitChat = null) {
+            const c = explicitChat || getChat(); if (!c) return;
             const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
             if (!msgObj) return;
             showToast('Transcribiendo nota de voz con Gemini Audio...', 'info');
@@ -17703,8 +17726,8 @@
             await pfTranscribeDataUrl(c, msgObj, bin.dataUrl, bin.mimeType);
         }
 
-        async function pfAnalyzeMessageReceipt(tsStr) {
-            const c = getChat(); if (!c) return;
+        async function pfAnalyzeMessageReceipt(tsStr, explicitChat = null) {
+            const c = explicitChat || getChat(); if (!c) return;
             const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
             if (!msgObj) return;
             showToast('Analizando comprobante con Visión IA (anti-duplicado)...', 'info');
@@ -18407,7 +18430,7 @@
             pfRefreshBcvRate(false);
             pfApplyTenantBranding();
             // Sincronizar bundle SaaS de la empresa activa desde Redis
-            pfApiJsonFetch('/api/saas-config', 'GET', null, `?action=tenant_bundle&tenantId=${encodeURIComponent(getTenant().id)}`).then(r => {
+            pfApiJsonFetch('/api/gemini', 'GET', null, `?service=saas-config&action=tenant_bundle&tenantId=${encodeURIComponent(getTenant().id)}`).then(r => {
                 if (r.ok && r.data && r.data.data && Object.keys(r.data.data).length) {
                     const t = getTenant();
                     t.ext = Object.assign(pfEnsureTenantExt(t), r.data.data);
