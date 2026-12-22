@@ -2006,12 +2006,12 @@
 
             <!-- Vista 1: Login estricto (SIN registro público, SIN acceso rápido demo) -->
             <div id="auth-login-view" class="space-y-4">
-                <form id="auth-login-form" action="javascript:void(0);" onsubmit="return handleLogin(event)" autocomplete="on" class="space-y-3.5 text-xs">
+                <form id="auth-login-form" action="javascript:void(0);" onsubmit="return handleLogin(event)" autocomplete="off" class="space-y-3.5 text-xs">
                     <div>
                         <label for="login-email" class="block font-bold text-slate-300 mb-1">Correo Corporativo Autorizado</label>
                         <div class="relative">
                             <i class="fa-solid fa-envelope text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                            <input id="login-email" name="email" type="email" required autocomplete="username" placeholder="usuario@empresa.com" class="w-full border rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none">
+                            <input id="login-email" name="pf_manual_user" type="email" value="" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Escribe tu correo autorizado" class="w-full border rounded-xl pl-9 pr-3.5 py-2.5 text-sm focus:outline-none">
                         </div>
                     </div>
                     <div>
@@ -2021,7 +2021,7 @@
                         </div>
                         <div class="relative">
                             <i class="fa-solid fa-lock text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-                            <input id="login-password" name="password" type="password" required autocomplete="current-password" onkeyup="pfCheckCapsLock(event)" onkeydown="pfCheckCapsLock(event)" placeholder="••••••••••" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
+                            <input id="login-password" name="pf_manual_key" type="password" value="" required autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other" onkeyup="pfCheckCapsLock(event)" onkeydown="pfCheckCapsLock(event)" placeholder="Escribe tu contraseña" class="w-full border rounded-xl pl-9 pr-10 py-2.5 text-sm focus:outline-none">
                             <button type="button" onclick="pfTogglePasswordVis('login-password', this)" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-white flex items-center justify-center transition">
                                 <i class="fa-regular fa-eye text-xs"></i>
                             </button>
@@ -2040,7 +2040,7 @@
                             <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
                             <span>Verificando servidor...</span>
                         </span>
-                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>TLS · scrypt</span>
+                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Ingreso manual · scrypt</span>
                     </div>
                     <div class="rounded-xl bg-[#0b0f0e] border border-slate-800/90 overflow-hidden">
                         <button type="button" onclick="pfToggleAuthDiagPanel()" class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-300 hover:text-emerald-300 transition">
@@ -2212,10 +2212,10 @@
         <!-- Usuario Activo en Sidebar -->
         <div class="p-3 border-t border-slate-800">
             <div class="bg-slate-800/80 rounded-xl p-2.5 flex items-center gap-2.5">
-                <div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0">AD</div>
+                <div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0">--</div>
                 <div class="hidden xl:block min-w-0 flex-1">
-                    <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Carlos Mendoza</p>
-                    <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">SuperAdmin</p>
+                    <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Sin sesión</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">No autenticado</p>
                 </div>
                 <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-sidebar" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="hidden xl:flex p-1.5 text-amber-300 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
@@ -5505,19 +5505,15 @@
             ];
         }
 
-        function makeDefaultUsers(domain) {
-            return [
-                { id: 'u1', name: 'Carlos Mendoza', email: `admin@${domain}`, role: 'SuperAdmin', area: 'Operaciones', status: 'Activo', sessions: 2, lastAccess: 'Hace 2 min' },
-                { id: 'u2', name: 'María González', email: `maria@${domain}`, role: 'Agente Ventas', area: 'Ventas', status: 'Activo', sessions: 1, lastAccess: 'Hace 10 min' },
-                { id: 'u3', name: 'José Ramírez', email: `jose@${domain}`, role: 'Agente Soporte', area: 'Soporte', status: 'Activo', sessions: 3, lastAccess: 'Hace 25 min' },
-                { id: 'u4', name: 'Elena Vargas', email: `elena@${domain}`, role: 'Analista', area: 'Facturación', status: 'Activo', sessions: 1, lastAccess: 'Hoy 10:15 AM' }
-            ];
+        function makeDefaultUsers() {
+            // Sin usuarios precargados ni demo: los usuarios reales viven exclusivamente en /api/auth (Redis)
+            return [];
         }
 
         let appState = {
             currentView: 'inbox',
             currentTenantId: 'umbrella-tech',
-            currentUserId: 'u1',
+            currentUserId: null,
             selectedChatId: 'c1',
             channelFilter: 'all',
             composerMode: 'agent',
@@ -5571,7 +5567,7 @@
         // UTILIDADES & AUDITORÍA AUTOMÁTICA
         // =====================================================================
         const getTenant = () => appState.tenants[appState.currentTenantId];
-        const getCurrentUser = () => (typeof pfAuthState !== 'undefined' && pfAuthState.user) ? pfAuthState.user : (getTenant().users.find(u => u.id === appState.currentUserId) || { id: 'anon', name: 'No autenticado', email: '', role: 'Sin acceso', area: '' });
+        const getCurrentUser = () => (typeof pfAuthState !== 'undefined' && pfAuthState.user) ? pfAuthState.user : { id: 'anon', name: 'No autenticado', email: '', role: 'Sin acceso', area: '' };
         const getChat = () => getTenant().chats.find(c => c.id === appState.selectedChatId) || getTenant().chats[0] || null;
         const getInitials = n => n.replace('@', '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
         const getTime = () => new Date().toLocaleTimeString('es-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
@@ -5673,21 +5669,78 @@
             lockoutTimer: null
         };
 
+        // Seguridad estricta: el token de sesión vive SOLO en memoria RAM (no se guarda en sessionStorage ni localStorage)
+        // para impedir inicio de sesión automático al recargar o reabrir la página.
+        const PF_AUTO_LOGIN_ALLOWED = false;
+        let pfLoginFormTouched = false;
+
+        function pfPurgeStoredSessionTokens() {
+            try { sessionStorage.removeItem(PF_SESSION_TOKEN_KEY); } catch (_) {}
+            try { localStorage.removeItem(PF_SESSION_TOKEN_KEY); } catch (_) {}
+        }
+
         function pfSaveSessionToken(tok) {
             pfAuthState.sessionToken = String(tok || '').trim();
-            try {
-                if (pfAuthState.sessionToken) sessionStorage.setItem(PF_SESSION_TOKEN_KEY, pfAuthState.sessionToken);
-                else sessionStorage.removeItem(PF_SESSION_TOKEN_KEY);
-            } catch (_) {}
+            pfPurgeStoredSessionTokens();
         }
 
         function pfLoadSessionToken() {
-            if (pfAuthState.sessionToken) return pfAuthState.sessionToken;
-            try {
-                const t = sessionStorage.getItem(PF_SESSION_TOKEN_KEY) || '';
-                pfAuthState.sessionToken = t;
-                return t;
-            } catch (_) { return ''; }
+            return pfAuthState.sessionToken || '';
+        }
+
+        function pfClearLoginInputs(resetTouched = true) {
+            const em = document.getElementById('login-email');
+            const pw = document.getElementById('login-password');
+            if (em) em.value = '';
+            if (pw) pw.value = '';
+            const fcpC = document.getElementById('fcp-current');
+            const fcpN = document.getElementById('fcp-new');
+            const fcpK = document.getElementById('fcp-confirm');
+            if (fcpC) fcpC.value = '';
+            if (fcpN) fcpN.value = '';
+            if (fcpK) fcpK.value = '';
+            const caps = document.getElementById('auth-capslock-warn');
+            if (caps) caps.classList.add('hidden');
+            if (resetTouched) pfLoginFormTouched = false;
+        }
+
+        function pfBindManualLoginGuard() {
+            if (window.__pfManualLoginGuardBound) return;
+            window.__pfManualLoginGuardBound = true;
+            ['login-email', 'login-password'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                ['keydown', 'paste', 'pointerdown'].forEach(evName => {
+                    el.addEventListener(evName, () => { pfLoginFormTouched = true; }, { passive: true });
+                });
+            });
+            // Evitar que el navegador muestre un usuario/sesión en caché al usar Atrás/Adelante (bfcache)
+            window.addEventListener('pageshow', () => {
+                if (!pfAuthState.authenticated) {
+                    pfSetWorkspaceLocked(true);
+                    if (!pfLoginFormTouched) pfClearLoginInputs(false);
+                }
+            });
+        }
+
+        function pfGetAssignableAgents() {
+            const out = ['Agente IA'];
+            const seen = new Set(out);
+            const pushName = (raw) => {
+                const n = String(raw || '').trim();
+                if (!n || n === 'No autenticado' || seen.has(n)) return;
+                seen.add(n);
+                out.push(n);
+            };
+            if (pfAuthState && pfAuthState.user && pfAuthState.user.name) pushName(pfAuthState.user.name);
+            if (pfAuthState && Array.isArray(pfAuthState.serverUsers)) {
+                pfAuthState.serverUsers.forEach(u => { if (u && u.status !== 'Suspendido') pushName(u.name); });
+            }
+            const t = getTenant();
+            if (t && Array.isArray(t.users)) {
+                t.users.forEach(u => { if (u && u.name) pushName(u.name); });
+            }
+            return out;
         }
 
         const PF_RBAC_MATRIX = {
@@ -5925,11 +5978,12 @@
             pfAuthState.authenticated = false;
             pfAuthState.user = null;
             pfAuthState.serverUsers = [];
+            appState.currentUserId = null;
             pfSaveSessionToken('');
             pfStopAuthTimers();
             backToLogin();
-            const pwInp = document.getElementById('login-password');
-            if (pwInp) pwInp.value = '';
+            pfClearLoginInputs(true);
+            try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
             if (reasonMsg) pfShowAuthError(reasonMsg);
         }
@@ -5943,6 +5997,7 @@
             document.getElementById('auth-recovery-view')?.classList.add('hidden');
             document.getElementById('auth-change-pass-view')?.classList.add('hidden');
             pfShowAuthError('');
+            pfClearLoginInputs(true);
         }
 
         function openRecoveryFlow() {
@@ -6091,24 +6146,29 @@
         }
 
         async function pfCheckServerSessionOnBoot() {
+            // Política de seguridad estricta: NUNCA auto-iniciar sesión ni precargar usuario al abrir o recargar la página.
+            pfAuthState.authenticated = false;
+            pfAuthState.user = null;
+            pfAuthState.serverUsers = [];
+            appState.currentUserId = null;
+            pfSaveSessionToken('');
+            pfBindManualLoginGuard();
+            pfClearLoginInputs(true);
+            try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
-            const st = await pfRefreshAuthStatusDiag(false);
-            if (!st || !pfAuthState.serverReady) return;
 
-            // Verificar si ya existe cookie HttpOnly o token Bearer en esta sesión
-            const me = await pfAuthFetch('GET', null, '?action=me');
-            if (me.ok && me.data && me.data.user) {
-                if (me.data.user.mustChangePassword) {
-                    pfAuthState.user = me.data.user;
-                    document.getElementById('auth-login-view')?.classList.add('hidden');
-                    document.getElementById('auth-change-pass-view')?.classList.remove('hidden');
-                    pfRenderPwChecklist('', 'fcp-checklist');
-                    return;
-                }
-                pfEnterWorkspace(me.data.user);
-            } else if (me.status === 401) {
-                pfSaveSessionToken('');
-            }
+            // Re-limpiar si el navegador intenta autocompletar usuario/clave antes de que el usuario escriba
+            [60, 260, 650].forEach(ms => {
+                setTimeout(() => {
+                    if (!pfAuthState.authenticated && !pfLoginFormTouched) {
+                        pfClearLoginInputs(false);
+                    }
+                }, ms);
+            });
+
+            await pfRefreshAuthStatusDiag(false);
+            // Si PF_AUTO_LOGIN_ALLOWED es false (por defecto), se exige ingreso manual de usuario y contraseña siempre.
+            if (!PF_AUTO_LOGIN_ALLOWED) return;
         }
 
         function pfStartLockoutCountdown(seconds) {
@@ -6189,8 +6249,7 @@
                 return;
             }
 
-            const pwEl = document.getElementById('login-password');
-            if (pwEl) pwEl.value = '';
+            pfClearLoginInputs(true);
             try {
                 pfEnterWorkspace(user);
                 showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
@@ -6275,11 +6334,12 @@
             const sr = document.getElementById('sidebar-user-role');
             const hn = document.getElementById('header-user-name');
             const hr = document.getElementById('header-user-role');
-            if (av) av.textContent = getInitials(u.name || 'U');
-            if (sn) sn.textContent = u.name || 'Usuario';
-            if (sr) sr.textContent = u.role || '—';
-            if (hn) hn.textContent = u.name || 'Usuario';
-            if (hr) hr.textContent = u.role || '—';
+            const isAuthed = typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && pfAuthState.user;
+            if (av) av.textContent = isAuthed ? getInitials(u.name || 'U') : '--';
+            if (sn) sn.textContent = isAuthed ? (u.name || 'Usuario') : 'Sin sesión';
+            if (sr) sr.textContent = isAuthed ? (u.role || '—') : 'No autenticado';
+            if (hn) hn.textContent = isAuthed ? (u.name || 'Usuario') : '—';
+            if (hr) hr.textContent = isAuthed ? (u.role || '—') : '—';
         }
 
         function switchTenant(id) {
@@ -9074,6 +9134,16 @@
                                 }
                             });
                         }
+                        // Quitar usuarios demo precargados heredados (la lista blanca real vive en /api/auth)
+                        if (Array.isArray(tenant.users) && tenant.users.length > 0) {
+                            const demoUserRx = /^(admin|maria|jose|elena)@(umbrella\.(com\.ve|us)|[a-z0-9-]+\.com)$/i;
+                            const demoNameRx = /^(carlos mendoza|mar[ií]a gonz[aá]lez|jos[eé] ram[ií]rez|elena vargas)$/i;
+                            const nextUsers = tenant.users.filter(u => !(u && ['u1', 'u2', 'u3', 'u4'].includes(u.id) && demoUserRx.test(String(u.email || '')) && demoNameRx.test(String(u.name || ''))));
+                            if (nextUsers.length !== tenant.users.length) {
+                                tenant.users = nextUsers;
+                                migratedCompany = true;
+                            }
+                        }
                         // Reactivar escucha en chats de WhatsApp que hayan quedado en false desde v4
                         (tenant.chats || []).forEach(c => {
                             if (c && c.channel === 'whatsapp') c.waBridgeListen = true;
@@ -10842,7 +10912,7 @@
         }
 
         function openNewChatModal(defaultChannel = 'whatsapp') {
-            const agents = ['Agente IA', ...getTenant().users.map(u => u.name)];
+            const agents = pfGetAssignableAgents();
             document.getElementById('nc-assignee').innerHTML = agents.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
             document.getElementById('nc-name').value = '';
             document.getElementById('nc-phone').value = '';
@@ -11500,7 +11570,7 @@
             if (djf && typeof pfBuildChatJsonFilename === 'function') djf.textContent = pfBuildChatJsonFilename(c);
             if (djm) djm.textContent = `${(c.messages || []).length} mensaje(s) · reflejado en vivo`;
 
-            const agents = ['Agente IA', ...getTenant().users.map(u => u.name)];
+            const agents = pfGetAssignableAgents();
             document.getElementById('detail-assignee').innerHTML = agents.map(a => `<option value="${escapeHtml(a)}" ${a === c.assignee ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
             updateWaBridgeIndicators();
         }
