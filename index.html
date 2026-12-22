@@ -3180,6 +3180,386 @@
                 display: none;
             }
         }
+
+        /* =====================================================================
+           v39 · RBAC ESTRICTO ADMIN + ACCIONES & SELECCIÓN MÚLTIPLE DE MENSAJES
+           (Estilo WhatsApp PRO / Telegram Desktop · Dual Theme Obsidian/Daylight)
+           ===================================================================== */
+        .pf-msg-row {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.45rem;
+            padding: 0.14rem 0.25rem;
+            border-radius: 0.9rem;
+            transition: background-color 0.14s ease, box-shadow 0.2s ease;
+        }
+        .pf-msg-row.pf-msg-out { justify-content: flex-end; }
+        .pf-msg-row.pf-msg-in  { justify-content: flex-start; }
+        .pf-msg-row.pf-msg-mid { justify-content: center; }
+        .pf-msg-row.pf-msg-selectable { cursor: pointer; user-select: none; }
+        .pf-msg-row.pf-msg-selectable:hover { background-color: rgba(16, 185, 129, 0.08); }
+        .pf-msg-row.pf-msg-selected {
+            background-color: rgba(16, 185, 129, 0.17) !important;
+            box-shadow: inset 3px 0 0 #10b981;
+        }
+        html[data-theme="light"] .pf-msg-row.pf-msg-selected {
+            background-color: rgba(5, 150, 105, 0.14) !important;
+            box-shadow: inset 3px 0 0 #059669;
+        }
+        @keyframes pfMsgFlash {
+            0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.72); background-color: rgba(16, 185, 129, 0.30); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); background-color: transparent; }
+        }
+        .pf-msg-row.pf-msg-flash { animation: pfMsgFlash 1.6s ease-out; }
+
+        /* Checkbox circular estilo WhatsApp */
+        .pf-msg-check {
+            width: 21px;
+            height: 21px;
+            border-radius: 9999px;
+            border: 1.8px solid rgba(148, 163, 184, 0.58);
+            background-color: rgba(7, 9, 8, 0.70);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            align-self: center;
+            margin-right: 0.15rem;
+            color: transparent;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        html[data-theme="light"] .pf-msg-check {
+            background-color: rgba(255, 255, 255, 0.94);
+            border-color: #94a3b8;
+        }
+        .pf-msg-row.pf-msg-selected .pf-msg-check {
+            background-color: #10b981 !important;
+            border-color: #10b981 !important;
+            color: #022c22 !important;
+            transform: scale(1.06);
+        }
+        html[data-theme="light"] .pf-msg-row.pf-msg-selected .pf-msg-check {
+            background-color: #059669 !important;
+            border-color: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        /* Wrapper burbuja + barra de acciones flotante */
+        .pf-msg-bubble-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            max-width: 82%;
+            min-width: 0;
+        }
+        .pf-msg-row.pf-msg-mid .pf-msg-bubble-wrap { max-width: 88%; }
+        .pf-msg-row.pf-msg-out .pf-msg-bubble-wrap { flex-direction: row-reverse; }
+        @media (max-width: 767px) {
+            .pf-msg-bubble-wrap { max-width: 90%; }
+        }
+        .pf-msg-bubble-wrap > .pf-bubble-in,
+        .pf-msg-bubble-wrap > .pf-bubble-agent,
+        .pf-msg-bubble-wrap > .pf-bubble-ai,
+        .pf-msg-bubble-wrap > .pf-bubble-internal {
+            max-width: 100% !important;
+        }
+
+        /* Barra flotante de acciones rápidas (hover PC + menú táctil/contextual) */
+        .pf-msg-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+            padding: 3px;
+            border-radius: 9999px;
+            background: rgba(9, 15, 13, 0.96);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(2px) scale(0.95);
+            transition: opacity 0.14s ease, transform 0.14s ease;
+            flex-shrink: 0;
+            z-index: 12;
+        }
+        .pf-msg-row:hover .pf-msg-actions,
+        .pf-msg-row:focus-within .pf-msg-actions,
+        .pf-msg-row.pf-actions-open .pf-msg-actions {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+        .pf-msg-row.pf-msg-selectable .pf-msg-actions { display: none !important; }
+        .pf-msg-row.pf-msg-selectable .pf-msg-bubble-wrap button,
+        .pf-msg-row.pf-msg-selectable .pf-msg-bubble-wrap a,
+        .pf-msg-row.pf-msg-selectable .pf-msg-bubble-wrap audio,
+        .pf-msg-row.pf-msg-selectable .pf-msg-bubble-wrap video { pointer-events: none; }
+        html[data-theme="light"] .pf-msg-actions {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #cbd8d2 !important;
+            box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.26) !important;
+        }
+        .pf-msg-act-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #cbd5e1;
+            background: transparent;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+        }
+        .pf-msg-act-btn:hover {
+            background-color: rgba(16, 185, 129, 0.22);
+            color: #34d399;
+            transform: scale(1.06);
+        }
+        .pf-msg-act-btn.pf-act-star.is-starred { color: #fbbf24 !important; }
+        .pf-msg-act-btn.pf-act-del:hover {
+            background-color: rgba(244, 63, 94, 0.22);
+            color: #fda4af;
+        }
+        html[data-theme="light"] .pf-msg-act-btn { color: #475569; }
+        html[data-theme="light"] .pf-msg-act-btn:hover {
+            background-color: #e6f5ee;
+            color: #047857;
+        }
+        html[data-theme="light"] .pf-msg-act-btn.pf-act-del:hover {
+            background-color: #ffe4e6;
+            color: #be123c;
+        }
+        /* Botón discreto táctil / móvil */
+        .pf-msg-touch-btn {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #94a3b8;
+            flex-shrink: 0;
+            background: rgba(15, 23, 20, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        html[data-theme="light"] .pf-msg-touch-btn {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #cbd8d2;
+            color: #475569;
+        }
+        @media (hover: none), (max-width: 767px) {
+            .pf-msg-touch-btn { display: inline-flex; }
+            .pf-msg-row.pf-msg-selectable .pf-msg-touch-btn { display: none !important; }
+            .pf-msg-actions {
+                position: absolute;
+                bottom: calc(100% + 4px);
+                right: 0;
+            }
+            .pf-msg-row:first-child .pf-msg-actions {
+                bottom: auto;
+                top: calc(100% + 4px);
+            }
+            .pf-msg-row.pf-msg-in .pf-msg-actions { left: 0; right: auto; }
+        }
+
+        /* Bloque citado (Reply) dentro de la burbuja */
+        .pf-msg-quote {
+            border-left: 3px solid #34d399;
+            background: rgba(0, 0, 0, 0.24);
+            border-radius: 0.55rem;
+            padding: 0.32rem 0.52rem;
+            margin-bottom: 0.42rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.12s ease;
+        }
+        .pf-msg-quote:hover { background: rgba(0, 0, 0, 0.34); }
+        .pf-bubble-in .pf-msg-quote {
+            background: rgba(16, 185, 129, 0.08);
+            border-left-color: #10b981;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-msg-quote {
+            background: #eef6f2;
+            border-left-color: #059669;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-msg-quote,
+        html[data-theme="light"] .pf-bubble-ai .pf-msg-quote {
+            background: rgba(2, 44, 34, 0.30);
+            border-left-color: #a7f3d0;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-msg-quote .pf-quote-author {
+            color: #047857 !important;
+        }
+        html[data-theme="light"] .pf-bubble-agent .pf-msg-quote .pf-quote-author,
+        html[data-theme="light"] .pf-bubble-ai .pf-msg-quote .pf-quote-author {
+            color: #a7f3d0 !important;
+        }
+
+        /* Etiquetas de reenviado / eliminado */
+        .pf-msg-fwd-tag {
+            font-size: 10px;
+            font-style: italic;
+            opacity: 0.85;
+            margin-bottom: 0.22rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .pf-msg-deleted-text {
+            font-style: italic;
+            opacity: 0.74;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Barra de selección múltiple & banners de Responder / Editar */
+        #pf-msg-multiselect-bar {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.36) 0%, rgba(9, 15, 13, 0.96) 100%);
+            border-top: 1px solid rgba(16, 185, 129, 0.40);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        html[data-theme="light"] #pf-msg-multiselect-bar {
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%) !important;
+            border-top-color: rgba(5, 150, 105, 0.34) !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] #pf-msg-multiselect-bar .pf-ms-btn {
+            background-color: #f1f6f4 !important;
+            border-color: #cbd8d2 !important;
+            color: #1e293b !important;
+        }
+        html[data-theme="light"] #pf-msg-multiselect-bar .pf-ms-btn:hover:not(:disabled) {
+            background-color: #e2f2ea !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] #pf-msg-multiselect-bar .pf-ms-btn-del {
+            background-color: #fff1f2 !important;
+            border-color: rgba(225, 29, 72, 0.32) !important;
+            color: #be123c !important;
+        }
+        html[data-theme="light"] #pf-msg-multiselect-bar .pf-ms-btn-del:hover {
+            background-color: #ffe4e6 !important;
+        }
+        #pf-chat-msg-toolbar {
+            background: rgba(7, 13, 11, 0.94);
+            border-bottom: 1px solid rgba(52, 211, 153, 0.16);
+        }
+        html[data-theme="light"] #pf-chat-msg-toolbar {
+            background: #f4f9f6 !important;
+            border-bottom-color: #d4e0db !important;
+        }
+        #inbox-wa-live-bar[data-pf-readonly="1"],
+        #inbox-tg-live-bar[data-pf-readonly="1"] {
+            cursor: default !important;
+            opacity: 0.92;
+        }
+        #inbox-wa-live-bar[data-pf-readonly="1"]:hover,
+        #inbox-tg-live-bar[data-pf-readonly="1"]:hover {
+            background-color: #0d1110 !important;
+            border-color: #1e293b !important;
+        }
+        html[data-theme="light"] #inbox-wa-live-bar[data-pf-readonly="1"]:hover,
+        html[data-theme="light"] #inbox-tg-live-bar[data-pf-readonly="1"]:hover {
+            background-color: #f5f9f7 !important;
+            border-color: #d4e0db !important;
+        }
+        #pf-forward-chat-list label {
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+        }
+        #pf-forward-chat-list label:hover {
+            background-color: rgba(16, 185, 129, 0.10);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        html[data-theme="light"] #modal-msg-forward .pf-fwd-item,
+        html[data-theme="light"] #modal-msg-delete .pf-del-opt {
+            background-color: #f4f9f6 !important;
+            border-color: #d4e0db !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] #modal-msg-forward input[type="text"],
+        html[data-theme="light"] #modal-msg-forward textarea {
+            background-color: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] #pf-reply-preview-bar {
+            background-color: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.38) !important;
+            color: #064e3b !important;
+        }
+        html[data-theme="light"] #pf-edit-mode-bar {
+            background-color: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.42) !important;
+            color: #78350f !important;
+        }
+        html[data-theme="light"] #btn-chat-select-mode.bg-emerald-600 {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        #chat-messages-container {
+            overflow-x: hidden;
+        }
+        /* Menú contextual rápido al hacer clic derecho sobre un mensaje */
+        #pf-msg-ctx-menu {
+            position: fixed;
+            z-index: 95;
+            min-width: 196px;
+            border-radius: 0.9rem;
+            padding: 0.35rem;
+            background: rgba(8, 14, 12, 0.97);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        html[data-theme="light"] #pf-msg-ctx-menu {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #cbd8d2 !important;
+            box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.25) !important;
+        }
+        #pf-msg-ctx-menu button {
+            width: 100%;
+            text-align: left;
+            padding: 0.45rem 0.65rem;
+            border-radius: 0.6rem;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+        #pf-msg-ctx-menu button:hover {
+            background-color: rgba(16, 185, 129, 0.18);
+            color: #ffffff;
+        }
+        #pf-msg-ctx-menu button.pf-ctx-del:hover {
+            background-color: rgba(244, 63, 94, 0.20);
+            color: #fda4af;
+        }
+        html[data-theme="light"] #pf-msg-ctx-menu button {
+            color: #1e293b;
+        }
+        html[data-theme="light"] #pf-msg-ctx-menu button:hover {
+            background-color: #e6f5ee;
+            color: #065f46;
+        }
+        html[data-theme="light"] #pf-msg-ctx-menu button.pf-ctx-del:hover {
+            background-color: #ffe4e6;
+            color: #be123c;
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -3461,38 +3841,38 @@
                 <span id="sidebar-notif-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
             </button>
 
-            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
-            <button type="button" onclick="openChannelConnector('gemini')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition">
+            <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
+            <button type="button" id="sidebar-ch-gemini" data-pf-admin-only="channels" onclick="openChannelConnector('gemini')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition">
                 <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Conectar Gemini IA</span>
                 <span id="dot-ch-gemini" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura Google Gemini IA para producción"></span>
             </button>
-            <button onclick="openChannelConnector('whatsapp')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition">
+            <button id="sidebar-ch-whatsapp" data-pf-admin-only="channels" onclick="openChannelConnector('whatsapp')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition">
                 <i class="fa-brands fa-whatsapp w-5 text-center text-sm text-whatsapp"></i>
                 <span class="hidden xl:inline">Conectar WhatsApp</span>
                 <span id="dot-ch-whatsapp" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura o verifica tu API de WhatsApp"></span>
             </button>
-            <button onclick="openChannelConnector('telegram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition">
+            <button id="sidebar-ch-telegram" data-pf-admin-only="channels" onclick="openChannelConnector('telegram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition">
                 <i class="fa-brands fa-telegram w-5 text-center text-sm text-telegram"></i>
                 <span class="hidden xl:inline">Conectar Telegram</span>
                 <span id="dot-ch-telegram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-sky-500"></span>
             </button>
-            <button onclick="openChannelConnector('gmail')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition">
+            <button id="sidebar-ch-gmail" data-pf-admin-only="channels" onclick="openChannelConnector('gmail')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition">
                 <i class="fa-solid fa-envelope w-5 text-center text-sm text-rose-400"></i>
                 <span class="hidden xl:inline">Conectar Gmail</span>
                 <span id="dot-ch-gmail" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <button type="button" onclick="openChannelConnector('drive')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition">
+            <button type="button" id="sidebar-ch-drive" data-pf-admin-only="channels" onclick="openChannelConnector('drive')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition">
                 <i class="fa-brands fa-google-drive w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Conectar Google Drive</span>
                 <span id="dot-ch-drive" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600" title="Almacenamiento y verificación de archivos"></span>
             </button>
-            <button onclick="openChannelConnector('instagram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition">
+            <button id="sidebar-ch-instagram" data-pf-admin-only="channels" onclick="openChannelConnector('instagram')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition">
                 <i class="fa-brands fa-instagram w-5 text-center text-sm text-pink-500"></i>
                 <span class="hidden xl:inline">Conectar Instagram</span>
                 <span id="dot-ch-instagram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin & IA</p>
+            <p id="sidebar-admin-heading" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
             <button onclick="switchView('ai-training')" id="nav-ai-training" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-brain w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Entrenamiento IA</span>
@@ -3559,14 +3939,14 @@
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
-            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('drive');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="fa-brands fa-google-drive w-5 text-center text-amber-400"></i> Conectar Google Drive</button>
-            <button type="button" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
-            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
+            <p id="mobile-channels-heading" data-pf-admin-only="channels" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Canales &amp; Conexiones</p>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('telegram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-telegram w-5 text-center text-telegram"></i> Conectar Telegram</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gmail');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-envelope w-5 text-center text-rose-400"></i> Conectar Gmail</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('drive');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="fa-brands fa-google-drive w-5 text-center text-amber-400"></i> Conectar Google Drive</button>
+            <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('instagram');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-brands fa-instagram w-5 text-center text-pink-500"></i> Conectar Instagram</button>
+            <p id="mobile-admin-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Panel Admin &amp; IA</p>
             <button onclick="switchView('ai-training'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-brain w-5 text-center text-emerald-400"></i> Entrenamiento IA</button>
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
@@ -3596,7 +3976,7 @@
                         <i class="fa-solid fa-building mr-1 text-brand-600"></i>Empresa:
                     </span>
                     <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[140px] sm:max-w-[175px] 2xl:max-w-[230px] truncate min-w-0"></select>
-                    <button onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap">
+                    <button id="btn-new-tenant-header" data-pf-admin-only="new-tenant" onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap">
                         <i class="fa-solid fa-plus"></i><span class="hidden 2xl:inline">Nueva Empresa</span><span class="hidden xl:inline 2xl:hidden">Nueva</span>
                     </button>
                 </div>
@@ -3661,14 +4041,14 @@
                     </div>
                     <!-- Estado en vivo de recepción WhatsApp y Telegram -->
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="openWaBridgeModal()" id="inbox-wa-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de WhatsApp API">
+                        <button type="button" onclick="if(!pfIsAdminRole()){showToast('Solo lectura: la configuración de WhatsApp API está reservada a SuperAdmin / Admin Empresa.','info');return;} openWaBridgeModal()" id="inbox-wa-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800/80 border border-slate-800 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de WhatsApp API">
                             <span class="flex items-center gap-1.5 min-w-0">
                                 <span id="inbox-wa-live-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
                                 <span id="inbox-wa-live-text" class="font-semibold text-slate-300 truncate">WA: iniciando...</span>
                             </span>
                             <span id="inbox-wa-live-count" class="hidden 2xl:inline font-mono text-[9px] text-emerald-400 shrink-0"></span>
                         </button>
-                        <button type="button" onclick="openTgBridgeModal()" id="inbox-tg-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de Telegram Bot API">
+                        <button type="button" onclick="if(!pfIsAdminRole()){showToast('Solo lectura: la configuración de Telegram API está reservada a SuperAdmin / Admin Empresa.','info');return;} openTgBridgeModal()" id="inbox-tg-live-bar" class="w-full px-2 py-1.5 rounded-lg bg-[#0d1110] hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-1 text-[10px] transition text-left min-w-0" title="Abrir configuración de Telegram Bot API">
                             <span class="flex items-center gap-1.5 min-w-0">
                                 <span id="inbox-tg-live-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
                                 <span id="inbox-tg-live-text" class="font-semibold text-slate-300 truncate">TG: configurar</span>
@@ -3741,13 +4121,68 @@
                             <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Incidencia</span>
                         </button>
                         <button onclick="openActiveChatInJsonCenter()" class="w-8 h-8 2xl:w-auto 2xl:px-2.5 inline-flex items-center justify-center gap-1 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden 2xl:inline">JSON</span></button>
+                        <button type="button" id="btn-chat-select-mode" onclick="pfToggleMsgSelectMode()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Seleccionar mensajes (copiar, editar, reenviar, eliminar)"><i class="fa-solid fa-list-check"></i></button>
+                        <button type="button" id="btn-chat-search-toggle" onclick="pfToggleInChatSearchBar()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Buscar o filtrar destacados en este chat"><i class="fa-solid fa-magnifying-glass"></i></button>
                         <button onclick="downloadActiveChatJSON()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
                         <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="xl:hidden w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Detalles del contacto y notas" aria-label="Detalles del contacto"><i class="fa-solid fa-circle-info"></i></button>
                     </div>
                 </div>
 
+                <!-- Barra discreta de búsqueda y filtro de destacados dentro del chat -->
+                <div id="pf-chat-msg-toolbar" class="hidden px-3.5 py-2 flex flex-wrap items-center gap-2 text-xs shrink-0">
+                    <div class="relative flex-1 min-w-[160px]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-[10.5px]"></i>
+                        <input id="pf-inchat-search-input" type="text" oninput="pfSetInChatSearch(this.value)" placeholder="Buscar texto dentro de este chat..." class="w-full pl-7 pr-7 py-1.5 rounded-lg bg-[#0d1110] border border-slate-800 text-[11.5px] text-slate-100 placeholder-slate-500 focus:outline-none">
+                        <button type="button" onclick="pfSetInChatSearch(''); const i=document.getElementById('pf-inchat-search-input'); if(i) i.value='';" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-[10px]" id="pf-inchat-search-clear"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <button type="button" id="pf-inchat-star-filter-btn" onclick="pfToggleStarredFilter()" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-300 text-[11px] font-bold inline-flex items-center gap-1 transition shrink-0">
+                        <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                        <span>Destacados</span>
+                        <span id="pf-inchat-star-count" class="font-mono text-[10px] opacity-80">0</span>
+                    </button>
+                    <button type="button" onclick="pfToggleMsgSelectMode(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/65 hover:bg-emerald-900/75 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1 transition shrink-0">
+                        <i class="fa-solid fa-square-check text-[10px]"></i><span>Seleccionar</span>
+                    </button>
+                    <button type="button" onclick="pfCloseInChatSearchBar()" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center shrink-0" title="Cerrar barra">
+                        <i class="fa-solid fa-xmark text-[11px]"></i>
+                    </button>
+                </div>
+
                 <!-- Mensajes -->
-                <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 chat-bg"></div>
+                <div id="chat-messages-container" class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-2 chat-bg"></div>
+
+                <!-- Barra de acciones en modo Selección Múltiple (estilo WhatsApp PRO) -->
+                <div id="pf-msg-multiselect-bar" class="hidden px-3.5 py-2.5 shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs z-10">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="pfExitMsgSelectMode()" title="Cancelar selección (Esc)" class="pf-ms-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <div class="leading-tight">
+                            <strong id="pf-ms-count" class="text-emerald-300 text-xs block">0 seleccionados</strong>
+                            <button type="button" onclick="pfToggleSelectAllMsgs()" id="pf-ms-toggle-all" class="text-[10.5px] text-slate-400 hover:text-emerald-300 font-semibold underline">Seleccionar todos</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="pfBulkCopySelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Copiar seleccionados">
+                            <i class="fa-regular fa-copy text-emerald-400"></i><span class="hidden sm:inline">Copiar</span>
+                        </button>
+                        <button type="button" onclick="pfBulkEditSelectedMsg()" id="pf-ms-edit-btn" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Editar mensaje (disponible con 1 seleccionado)">
+                            <i class="fa-solid fa-pen text-amber-400"></i><span class="hidden sm:inline">Editar</span>
+                        </button>
+                        <button type="button" onclick="pfOpenForwardModalForSelected()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-sky-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Reenviar seleccionados a otros chats">
+                            <i class="fa-solid fa-share text-sky-400"></i><span class="hidden sm:inline">Reenviar</span>
+                        </button>
+                        <button type="button" onclick="pfBulkStarSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Destacar / quitar estrella">
+                            <i class="fa-solid fa-star text-amber-400"></i><span class="hidden sm:inline">Destacar</span>
+                        </button>
+                        <button type="button" onclick="pfCreateIncidentFromSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Crear incidencia con los mensajes elegidos">
+                            <i class="fa-solid fa-ticket"></i><span class="hidden md:inline">Incidencia</span>
+                        </button>
+                        <button type="button" onclick="pfOpenDeleteModalForSelected()" class="pf-ms-btn-del px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-500/45 text-rose-200 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Eliminar mensajes seleccionados">
+                            <i class="fa-solid fa-trash-can"></i><span class="hidden sm:inline">Eliminar</span>
+                        </button>
+                    </div>
+                </div>
 
                 <!-- Indicador IA -->
                 <div id="ai-typing-indicator" class="hidden px-4 py-2 bg-emerald-950/60 border-t border-emerald-500/25 flex items-center gap-2 text-xs font-semibold text-emerald-300">
@@ -3818,6 +4253,22 @@
                         </div>
                     </div>
 
+                    <!-- Vista previa: Responder / Citar mensaje -->
+                    <div id="pf-reply-preview-bar" class="hidden rounded-xl bg-emerald-950/45 border border-emerald-500/40 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0 flex-1 border-l-2 border-emerald-400 pl-2.5">
+                            <p id="pf-reply-preview-author" class="text-[10.5px] font-bold text-emerald-300 truncate"><i class="fa-solid fa-reply mr-1"></i>Respondiendo a...</p>
+                            <p id="pf-reply-preview-text" class="text-[11px] text-slate-300 truncate"></p>
+                        </div>
+                        <button type="button" onclick="pfClearReplyTo()" class="w-6 h-6 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center shrink-0" title="Cancelar respuesta"><i class="fa-solid fa-xmark text-xs"></i></button>
+                    </div>
+                    <!-- Vista previa: Modo Edición de mensaje (estilo WhatsApp / Telegram) -->
+                    <div id="pf-edit-mode-bar" class="hidden rounded-xl bg-amber-950/45 border border-amber-500/45 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0 flex-1 border-l-2 border-amber-400 pl-2.5">
+                            <p class="text-[10.5px] font-bold text-amber-300 truncate"><i class="fa-solid fa-pen mr-1"></i>Editando mensaje <span id="pf-edit-remote-note" class="font-normal opacity-80"></span></p>
+                            <p id="pf-edit-mode-original" class="text-[11px] text-slate-300 truncate"></p>
+                        </div>
+                        <button type="button" onclick="pfCancelEditMsg()" class="px-2 py-1 rounded-lg bg-black/30 hover:bg-black/50 text-amber-200 text-[10.5px] font-bold shrink-0">Cancelar</button>
+                    </div>
                     <div id="pf-composer-autocomplete" class="hidden rounded-2xl bg-[#070908] border border-slate-700 p-1.5 max-h-52 overflow-y-auto space-y-0.5 text-xs"></div>
                     <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2 relative">
                         <!-- Botón de Adjuntar con menú desplegable -->
@@ -3838,8 +4289,8 @@
                                     <i class="fa-solid fa-file-arrow-up text-amber-400 w-4 text-center"></i>
                                     <span><strong class="block text-xs">Enviar Archivo</strong><span class="text-[10px] text-slate-400">PDF, Office, ZIP → Drive + Gmail</span></span>
                                 </button>
-                                <div class="border-t border-slate-800 my-1"></div>
-                                <button type="button" onclick="pfCloseAttachMenu(); openDriveConnectModal('vault');" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-slate-800 text-amber-300 font-semibold flex items-center gap-2.5 transition">
+                                <div id="attach-open-drive-divider" data-pf-admin-only="channels" class="border-t border-slate-800 my-1"></div>
+                                <button id="attach-open-drive-vault-btn" data-pf-admin-only="channels" type="button" onclick="pfCloseAttachMenu(); openDriveConnectModal('vault');" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-slate-800 text-amber-300 font-semibold flex items-center gap-2.5 transition">
                                     <i class="fa-brands fa-google-drive w-4 text-center"></i>
                                     <span>Abrir Bóveda &amp; Verificación</span>
                                 </button>
@@ -7783,6 +8234,87 @@
     </div>
 
 
+
+    <!-- Menú contextual (clic derecho sobre burbuja) -->
+    <div id="pf-msg-ctx-menu" class="hidden" role="menu" aria-label="Acciones del mensaje"></div>
+
+    <!-- Modal: Reenviar Mensaje(s) a cualquier chat / canal -->
+    <div id="modal-msg-forward" class="hidden fixed inset-0 bg-black/75 z-[85] flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-msg-forward')">
+        <div class="bg-[#070908] border border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[86vh]" onclick="event.stopPropagation()">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-sky-950/75 border border-sky-500/40 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-share text-xs"></i></span>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-white text-sm truncate">Reenviar mensaje(s)</h3>
+                        <p id="pf-fwd-subtitle" class="text-[11px] text-slate-400 truncate">Elige uno o varios chats de destino</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-msg-forward')" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 space-y-3 overflow-y-auto flex-1 text-xs">
+                <div id="pf-fwd-preview-box" class="pf-fwd-item p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-1 max-h-28 overflow-y-auto"></div>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px]"></i>
+                    <input id="pf-fwd-search" type="text" oninput="pfRenderForwardTargets()" placeholder="Buscar contacto, teléfono o canal..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#0d1110] border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
+                </div>
+                <div id="pf-forward-chat-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+                <div>
+                    <label for="pf-fwd-note" class="block font-bold text-slate-300 mb-1">Comentario adicional (opcional)</label>
+                    <textarea id="pf-fwd-note" rows="2" placeholder="Ej. Te comparto esta información de tu reserva..." class="w-full rounded-xl bg-[#0d1110] border border-slate-800 p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none"></textarea>
+                </div>
+                <label class="inline-flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer font-semibold">
+                    <input id="pf-fwd-tag-chk" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5">
+                    <span>Mostrar etiqueta <em>"Reenviado"</em> dentro de la burbuja</span>
+                </label>
+            </div>
+            <div class="px-5 py-3 bg-[#0d1110] border-t border-slate-800 flex items-center justify-between gap-2 shrink-0 text-xs">
+                <span id="pf-fwd-selected-label" class="text-slate-400 font-semibold">0 destino(s)</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeModal('modal-msg-forward')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Cancelar</button>
+                    <button type="button" id="pf-fwd-submit-btn" onclick="pfExecuteForwardMessages()" disabled class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-paper-plane text-[11px]"></i><span>Reenviar ahora</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmar eliminación de mensaje(s) -->
+    <div id="modal-msg-delete" class="hidden fixed inset-0 bg-black/75 z-[85] flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-msg-delete')">
+        <div class="bg-[#070908] border border-slate-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden text-xs" onclick="event.stopPropagation()">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-rose-950/75 border border-rose-500/45 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></span>
+                    <h3 id="pf-del-modal-title" class="font-extrabold text-white text-sm">¿Eliminar mensaje?</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-msg-delete')" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p id="pf-del-modal-desc" class="text-slate-300 leading-relaxed">Elige cómo deseas eliminar este mensaje en PulseFlow CRM:</p>
+                <div id="pf-del-remote-warn" class="hidden p-2.5 rounded-xl bg-amber-950/45 border border-amber-500/40 text-amber-200 text-[11px] leading-snug">
+                    <i class="fa-solid fa-circle-info mr-1"></i>Nota: Meta WhatsApp / Telegram conservan la copia ya entregada en el teléfono del cliente; el cambio aplica a tu Bandeja PulseFlow y Centro JSON.
+                </div>
+                <button type="button" onclick="pfConfirmDeleteMsgs('soft')" class="pf-del-opt w-full text-left p-3 rounded-xl bg-[#0d1110] hover:bg-amber-950/40 border border-slate-800 hover:border-amber-500/40 transition flex items-start gap-2.5">
+                    <i class="fa-solid fa-ban text-amber-400 mt-0.5 shrink-0"></i>
+                    <span>
+                        <strong class="block text-white">Marcar como &ldquo;Mensaje eliminado&rdquo;</strong>
+                        <span class="text-[10.5px] text-slate-400">Oculta el contenido pero deja rastro visible del horario en la línea de tiempo.</span>
+                    </span>
+                </button>
+                <button type="button" onclick="pfConfirmDeleteMsgs('hard')" class="pf-del-opt w-full text-left p-3 rounded-xl bg-rose-950/35 hover:bg-rose-950/65 border border-rose-500/35 hover:border-rose-500/65 transition flex items-start gap-2.5">
+                    <i class="fa-solid fa-trash-can text-rose-400 mt-0.5 shrink-0"></i>
+                    <span>
+                        <strong class="block text-rose-200">Eliminar definitivamente del chat</strong>
+                        <span class="text-[10.5px] text-slate-400">Borra el registro por completo de la conversación y del JSON sincronizado.</span>
+                    </span>
+                </button>
+            </div>
+            <div class="px-5 py-3 bg-[#0d1110] border-t border-slate-800 flex justify-end">
+                <button type="button" onclick="closeModal('modal-msg-delete')" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Barra de navegación inferior para teléfonos y tablets (solo < 1024px; oculta en PC) -->
     <nav id="pf-mobile-bottom-nav" class="lg:hidden" aria-label="Navegación móvil rápida">
         <button type="button" id="mbn-inbox" onclick="switchView('inbox')" class="pf-mbn-active">
@@ -8016,7 +8548,11 @@
             });
         }
 
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function openModal(id) {
+            if (id === 'modal-new-tenant' && !pfRequireAdmin('crear nuevas empresas')) return;
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
         function toggleMobileNav() { document.getElementById('mobile-nav-overlay').classList.toggle('hidden'); }
 
@@ -8142,82 +8678,100 @@
             return out;
         }
 
-       const PF_ADMIN_ROLES = ['SuperAdmin', 'Admin Empresa'];
-const PF_RBAC_MATRIX = {
-    inbox:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-    pulsedesk:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-    json:          ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
-    reports:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
-    audit:         ['SuperAdmin', 'Admin Empresa'],
-    'ai-training': ['SuperAdmin', 'Admin Empresa'],
-    users:         ['SuperAdmin', 'Admin Empresa'],
-    saas:          ['SuperAdmin', 'Admin Empresa'],
-    channels:      ['SuperAdmin', 'Admin Empresa'],
-    'new-tenant':  ['SuperAdmin', 'Admin Empresa']
-};
+        const PF_ADMIN_ROLES = ['SuperAdmin', 'Admin Empresa'];
+        const PF_RBAC_MATRIX = {
+            inbox:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            pulsedesk:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            json:          ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            reports:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Analista'],
+            audit:         ['SuperAdmin', 'Admin Empresa'],
+            'ai-training': ['SuperAdmin', 'Admin Empresa'],
+            users:         ['SuperAdmin', 'Admin Empresa'],
+            saas:          ['SuperAdmin', 'Admin Empresa'],
+            channels:      ['SuperAdmin', 'Admin Empresa'],
+            'new-tenant':  ['SuperAdmin', 'Admin Empresa']
+        };
 
-function pfIsAdminRole() {
-    if (typeof pfAuthState === 'undefined' || !pfAuthState.authenticated || !pfAuthState.user) return false;
-    return PF_ADMIN_ROLES.includes(pfAuthState.user.role);
-}
+        function pfIsAdminRole() {
+            if (typeof pfAuthState === 'undefined' || !pfAuthState.authenticated || !pfAuthState.user) return false;
+            return PF_ADMIN_ROLES.includes(pfAuthState.user.role);
+        }
 
-function pfRequireAdmin(actionLabel = 'este módulo') {
-    if (pfIsAdminRole()) return true;
-    const roleName = (pfAuthState && pfAuthState.user && pfAuthState.user.role) || 'No autorizado';
-    if (typeof logAudit === 'function') {
-        try { logAudit('Seguridad/Auth', 'Advertencia', `Acceso bloqueado a ${actionLabel} para rol ${roleName}.`); } catch (_) {}
-    }
-    if (typeof showToast === 'function') {
-        showToast(`Acceso restringido: solo SuperAdmin o Admin Empresa pueden abrir ${actionLabel}.`, 'warning');
-    }
-    return false;
-}
+        function pfCanAccessView(view) {
+            const allowed = PF_RBAC_MATRIX[view];
+            if (!allowed) return true;
+            if (!pfAuthState.authenticated || !pfAuthState.user) return false;
+            return allowed.includes(pfAuthState.user.role);
+        }
 
-function pfApplyRbacMenuVisibility() {
-    const isAdmin = pfIsAdminRole();
-    const map = {
-        'nav-ai-training': 'ai-training',
-        'nav-users': 'users',
-        'nav-audit': 'audit',
-        'nav-reports': 'reports',
-        'nav-saas': 'saas'
-    };
-    Object.entries(map).forEach(([id, view]) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
-    });
+        function pfRequireAdmin(actionLabel = 'este módulo') {
+            if (pfIsAdminRole()) return true;
+            const roleName = (pfAuthState && pfAuthState.user && pfAuthState.user.role) || 'No autorizado';
+            if (typeof logAudit === 'function') {
+                try { logAudit('Seguridad/Auth', 'Advertencia', `Acceso bloqueado a ${actionLabel} para rol ${roleName} (solo SuperAdmin / Admin Empresa).`); } catch (_) {}
+            }
+            if (typeof showToast === 'function') {
+                showToast(`Acceso restringido: solo SuperAdmin o Admin Empresa pueden abrir ${actionLabel}.`, 'warning');
+            }
+            return false;
+        }
 
-    // Etiquetar con data-pf-admin-only="channels" los encabezados y los 6 botones (PC y móvil) + bóveda Drive
-    document.querySelectorAll('[data-pf-admin-only]').forEach(el => {
-        const key = el.getAttribute('data-pf-admin-only') || 'channels';
-        el.classList.toggle('hidden', !pfCanAccessView(key));
-    });
+        function pfApplyRbacMenuVisibility() {
+            const isAdmin = pfIsAdminRole();
+            const map = {
+                'nav-ai-training': 'ai-training',
+                'nav-users': 'users',
+                'nav-audit': 'audit',
+                'nav-reports': 'reports',
+                'nav-saas': 'saas'
+            };
+            Object.entries(map).forEach(([id, view]) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !pfCanAccessView(view));
+            });
 
-    document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
-        const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
-        if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
-    });
+            // Ocultar sección "Canales & Conexiones", "Nueva Empresa", bóveda Drive, etc. para roles no admin
+            document.querySelectorAll('[data-pf-admin-only]').forEach(el => {
+                const key = el.getAttribute('data-pf-admin-only') || 'channels';
+                el.classList.toggle('hidden', !pfCanAccessView(key));
+            });
 
-    const hasAdminPanel = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
-    document.getElementById('sidebar-admin-heading')?.classList.toggle('hidden', !hasAdminPanel);
-    document.getElementById('mobile-admin-heading')?.classList.toggle('hidden', !hasAdminPanel);
+            // Ocultar también en menú móvil según switchView(...)
+            document.querySelectorAll('#mobile-nav-overlay button[onclick*="switchView("]').forEach(btn => {
+                const m = (btn.getAttribute('onclick') || '').match(/switchView\('([^']+)'\)/);
+                if (m && m[1]) btn.classList.toggle('hidden', !pfCanAccessView(m[1]));
+            });
 
-    ['openWaConnectBtn', 'openSettingsBtn', 'quickOpenConnectBtn'].forEach(id => {
-        document.getElementById(id)?.classList.toggle('hidden', !isAdmin);
-    });
+            // Ocultar encabezado "Panel Admin & IA" si el rol no tiene acceso a ningún módulo debajo
+            const hasAnyAdminPanelItem = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
+            document.getElementById('sidebar-admin-heading')?.classList.toggle('hidden', !hasAnyAdminPanelItem);
+            document.getElementById('mobile-admin-heading')?.classList.toggle('hidden', !hasAnyAdminPanelItem);
 
-    ['inbox-wa-live-bar', 'inbox-tg-live-bar'].forEach(id => {
-        const bar = document.getElementById(id);
-        if (!bar) return;
-        if (isAdmin) bar.removeAttribute('data-pf-readonly');
-        else bar.setAttribute('data-pf-readonly', '1');
-    });
+            // Ocultar controles de configuración técnica en Centro de Incidencias para no-admins
+            ['openWaConnectBtn', 'openSettingsBtn', 'quickOpenConnectBtn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.classList.toggle('hidden', !isAdmin);
+            });
 
-    if (pfAuthState.authenticated && appState && appState.currentView && !pfCanAccessView(appState.currentView)) {
-        appState.currentView = 'inbox';
-        try { switchView('inbox'); } catch (_) {}
-    }
-}
+            // Barras de estado WA/TG en Bandeja: visibles en solo lectura para agentes, clicables solo para admins
+            ['inbox-wa-live-bar', 'inbox-tg-live-bar'].forEach(id => {
+                const bar = document.getElementById(id);
+                if (!bar) return;
+                if (isAdmin) {
+                    bar.removeAttribute('data-pf-readonly');
+                    bar.title = id.includes('wa') ? 'Abrir configuración de WhatsApp API' : 'Abrir configuración de Telegram Bot API';
+                } else {
+                    bar.setAttribute('data-pf-readonly', '1');
+                    bar.title = 'Estado en vivo (solo lectura · configuración reservada a administradores)';
+                }
+            });
+
+            // Si el usuario estaba en una vista que su rol ya no puede ver, redirigir a Bandeja
+            if (pfAuthState.authenticated && appState && appState.currentView && !pfCanAccessView(appState.currentView)) {
+                appState.currentView = 'inbox';
+                try { switchView('inbox'); } catch (_) {}
+            }
+        }
 
         function pfGetAuthApiUrl(query = '') {
             if (location.protocol === 'file:') return '';
@@ -8425,6 +8979,7 @@ function pfApplyRbacMenuVisibility() {
             pfStopAuthTimers();
             backToLogin();
             pfClearLoginInputs(true);
+            if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
             if (reasonMsg) pfShowAuthError(reasonMsg);
@@ -8803,6 +9358,7 @@ function pfApplyRbacMenuVisibility() {
 
         function createNewTenant(e) {
             e.preventDefault();
+            if (!pfRequireAdmin('crear nuevas empresas')) return;
             const name = document.getElementById('nt-name').value.trim();
             const model = document.getElementById('nt-model').value;
             const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Math.floor(Math.random() * 99);
@@ -8832,7 +9388,7 @@ function pfApplyRbacMenuVisibility() {
         function switchView(view) {
             if (view === 'kanban') view = 'pulsedesk';
             if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView(view)) {
-                showToast('Tu rol no tiene permiso para acceder a esta sección.', 'warning');
+                pfRequireAdmin(`la vista "${view}"`);
                 return;
             }
             appState.currentView = view;
@@ -9109,6 +9665,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function openGeminiConnectModal() {
+            if (!pfRequireAdmin('la configuración de Gemini IA')) return;
             const isAdmin = pfIsGeminiAdmin();
             const notice = document.getElementById('gm-readonly-notice');
             if (notice) notice.classList.toggle('hidden', isAdmin);
@@ -9147,6 +9704,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function pfSaveGeminiConfigFromModal() {
+            if (!pfRequireAdmin('guardar Gemini IA')) return;
             const mode = document.getElementById('gm-mode')?.value || 'server';
             const enabled = Boolean(document.getElementById('gm-enabled')?.checked);
             const fallbackLocal = Boolean(document.getElementById('gm-fallback-local')?.checked);
@@ -9211,6 +9769,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function pfClearSavedGeminiKey() {
+            if (!pfRequireAdmin('eliminar clave Gemini IA')) return;
             const logEl = document.getElementById('gm-test-log');
             if (pfGeminiConfig.mode === 'direct') {
                 pfGeminiConfig.directApiKey = '';
@@ -13278,6 +13837,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function openWaBridgeModal(runHealthCheck = false, initialTab = 'conn') {
+            if (!pfRequireAdmin('la configuración de WhatsApp API')) return;
             document.getElementById('wb-base-url').value = waBridgeConfig.baseUrl || PF_DEFAULT_BASE || '';
             document.getElementById('wb-mode').value = waBridgeConfig.mode || 'wabridge';
             document.getElementById('wb-interval').value = String(waBridgeConfig.pollIntervalSec ?? 5);
@@ -13308,6 +13868,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function saveWaBridgeSettings() {
+            if (!pfRequireAdmin('guardar WhatsApp API')) return;
             const sendUrlEnabled = Boolean(document.getElementById('wb-send-enabled')?.checked);
             const receiveUrlEnabled = Boolean(document.getElementById('wb-receive-enabled')?.checked);
             const webhookUrlEnabled = Boolean(document.getElementById('wb-webhook-enabled')?.checked);
@@ -14200,7 +14761,7 @@ function pfApplyRbacMenuVisibility() {
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex justify-between items-center gap-2"><h4 class="font-bold text-xs text-white truncate">${escapeHtml(c.name)}</h4><span class="text-[10px] text-slate-500 shrink-0">${last?.time || ''}</span></div>
-                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(last?.text || 'Sin mensajes aún...')}</p>
+                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${last?.deleted ? '<i class="fa-solid fa-ban mr-1 opacity-70"></i>Mensaje eliminado' : escapeHtml(last?.text || (last?.mediaId ? '📎 Archivo adjunto' : 'Sin mensajes aún...'))}</p>
                         <div class="flex items-center justify-between gap-2 mt-1.5">
                             <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-slate-300 truncate">${c.escalatedAlert ? '🚨 ' : ''}${escapeHtml(c.area)} • ${escapeHtml(c.assignee)}</span>${slaChip}
                             ${c.unread > 0 ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
@@ -14211,6 +14772,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function selectChat(id) {
+            if (typeof pfResetMsgUIState === 'function' && appState.selectedChatId !== id) pfResetMsgUIState();
             appState.selectedChatId = id;
             const c = getChat();
             if (c) {
@@ -14355,37 +14917,122 @@ function pfApplyRbacMenuVisibility() {
             document.getElementById('ai-autopilot-toggle').checked = Boolean(c.aiEnabled);
             if (typeof pfUpdateChatHeaderBadges === 'function') pfUpdateChatHeaderBadges(c);
 
+            if (typeof pfEnsureMessageIds === 'function') pfEnsureMessageIds(c);
+            const isAdminNow = typeof pfIsAdminRole === 'function' ? pfIsAdminRole() : false;
+            const starTotal = (c.messages || []).filter(m => m && m.starred && !m.deleted).length;
+            const starCntEl = document.getElementById('pf-inchat-star-count');
+            const starBtnEl = document.getElementById('pf-inchat-star-filter-btn');
+            if (starCntEl) starCntEl.textContent = String(starTotal);
+            if (starBtnEl) {
+                const activeStarF = window.pfMsgUI && window.pfMsgUI.filterStarredOnly;
+                starBtnEl.className = activeStarF
+                    ? 'px-2.5 py-1.5 rounded-lg bg-amber-600 text-white border border-amber-400 text-[11px] font-bold inline-flex items-center gap-1 transition shrink-0'
+                    : 'px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-300 text-[11px] font-bold inline-flex items-center gap-1 transition shrink-0';
+            }
+
+            const prevScrollHeight = msgBox.scrollHeight;
+            const prevScrollTop = msgBox.scrollTop;
+            const wasNearBottom = (prevScrollHeight - prevScrollTop - msgBox.clientHeight) < 140;
+            const preserveScroll = window.pfMsgUI && window.pfMsgUI.preserveScroll;
+
             if (!c.messages || !c.messages.length) {
                 msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs gap-2"><i class="fa-regular fa-comment-dots text-2xl text-emerald-500/40"></i><p>No hay mensajes en este chat aún.<br>Escribe abajo para enviar${c.channel === 'whatsapp' ? ' por API de WhatsApp' : (c.channel === 'telegram' ? ' por Telegram Bot API' : '')}.</p></div>`;
             } else {
-                msgBox.innerHTML = c.messages.map(m => {
-                    if (m.sender === 'internal') {
-                        return `<div class="flex justify-center"><div class="max-w-[85%] pf-bubble-internal rounded-xl px-3.5 py-2 shadow-sm text-xs"><div class="flex items-center justify-between gap-2 text-[10px] font-bold mb-0.5"><span><i class="fa-solid fa-lock mr-1"></i>Nota interna · ${escapeHtml(m.senderName || 'Equipo')} (solo visible aquí)</span><span class="opacity-75">${escapeHtml(m.time || '')}</span></div><p class="whitespace-pre-line leading-relaxed">${typeof pfHighlightMentions === 'function' ? pfHighlightMentions(m.text) : escapeHtml(m.text)}</p></div></div>`;
+                const uiSt = window.pfMsgUI || { selectMode: false, selectedIds: new Set(), filterStarredOnly: false, inChatQuery: '' };
+                const qInChat = String(uiSt.inChatQuery || '').trim().toLowerCase();
+                const visibleMsgs = c.messages.filter(m => {
+                    if (uiSt.filterStarredOnly && (!m.starred || m.deleted)) return false;
+                    if (qInChat) {
+                        const hay = `${m.text || ''} ${m.senderName || ''} ${m.filename || ''}`.toLowerCase();
+                        return hay.includes(qInChat);
                     }
-                    if (m.sender === 'passenger') {
-                        return `<div class="flex justify-start"><div class="max-w-[78%] pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-2 mt-1"><span class="text-[10px] text-slate-400">${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div></div>`;
-                    }
-                    let failNote = '';
-                    if ((m.status === 'failed' || m.status === 'error') && m.statusDetail) {
-                        const codeNum = Number(m.errorCode || 0);
-                        let actionBtn = '';
-                        if (codeNum === 131047 || String(m.statusDetail).includes('131047')) {
-                            actionBtn = `<button type="button" onclick="pfRetryChatWithTemplate('${escapeHtml(c.id)}')" class="mt-1.5 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar plantilla hello_world</button>`;
-                        } else if (c.channel === 'telegram') {
-                            actionBtn = `<button type="button" onclick="openTgBridgeModal()" class="mt-1.5 px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold transition"><i class="fa-brands fa-telegram mr-1"></i>Revisar Telegram API</button>`;
-                        } else if (codeNum === 131005 || codeNum === 190 || codeNum === 100 || /131005|190/.test(String(m.statusDetail))) {
-                            actionBtn = `<button type="button" onclick="openWaBridgeModal(true)" class="mt-1.5 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Revisar y probar API</button>`;
+                    return true;
+                });
+
+                if (!visibleMsgs.length) {
+                    msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-400 text-xs gap-2"><i class="fa-solid ${uiSt.filterStarredOnly ? 'fa-star text-amber-400/50' : 'fa-magnifying-glass text-emerald-400/50'} text-2xl"></i><p>${uiSt.filterStarredOnly ? 'Aún no hay mensajes destacados en este chat.' : 'No se encontraron mensajes que coincidan con tu búsqueda.'}</p><button type="button" onclick="pfCloseInChatSearchBar()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Mostrar todos</button></div>`;
+                } else {
+                    msgBox.innerHTML = visibleMsgs.map(m => {
+                        const mid = escapeHtml(m.id);
+                        const isSel = Boolean(uiSt.selectMode && uiSt.selectedIds.has(m.id));
+                        const alignCls = m.sender === 'internal' ? 'pf-msg-mid' : (m.sender === 'passenger' ? 'pf-msg-in' : 'pf-msg-out');
+                        const rowCls = `pf-msg-row ${alignCls}${uiSt.selectMode ? ' pf-msg-selectable' : ''}${isSel ? ' pf-msg-selected' : ''}`;
+                        const checkHtml = uiSt.selectMode
+                            ? `<span class="pf-msg-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>`
+                            : '';
+                        const rowClick = uiSt.selectMode
+                            ? `onclick="pfToggleMsgSelection(this.dataset.msgId, event)"`
+                            : `ondblclick="pfQuickDblClickMsg(this.dataset.msgId, event)" oncontextmenu="pfOpenMsgContextMenu(this.dataset.msgId, event)"`;
+                        const fwdTag = m.forwarded && !m.deleted
+                            ? `<div class="pf-msg-fwd-tag"><i class="fa-solid fa-share text-[9px]"></i><span>Reenviado</span></div>`
+                            : '';
+                        const quoteHtml = (m.replyTo && !m.deleted)
+                            ? `<button type="button" data-quote-id="${escapeHtml(m.replyTo.id || '')}" onclick="event.stopPropagation(); pfScrollToMsg(this.dataset.quoteId)" class="pf-msg-quote w-full block"><span class="pf-quote-author block text-[9.5px] font-bold text-emerald-300 truncate">${escapeHtml(m.replyTo.senderName || 'Mensaje')}</span><span class="block text-[10.5px] opacity-85 truncate">${escapeHtml(String(m.replyTo.text || '').slice(0, 110))}</span></button>`
+                            : '';
+                        const origTip = m.originalText ? `&#10;Original: ${escapeHtml(String(m.originalText).slice(0, 180))}` : '';
+                        const editedBadge = m.editedAt && !m.deleted
+                            ? `<span class="text-[9.5px] opacity-75 italic mr-1" title="Editado${m.editedBy ? ' por ' + escapeHtml(m.editedBy) : ''} · ${escapeHtml(m.editedAt)}${origTip}">(editado)</span>`
+                            : '';
+                        const starBadge = m.starred && !m.deleted
+                            ? `<i class="fa-solid fa-star text-amber-400 text-[9.5px] mr-1" title="Mensaje destacado"></i>`
+                            : '';
+                        const actionsHtml = !uiSt.selectMode ? `
+                            <button type="button" class="pf-msg-touch-btn" onclick="event.stopPropagation(); pfToggleRowActionsMenu(this)" title="Opciones del mensaje" aria-label="Opciones del mensaje"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            <div class="pf-msg-actions" onclick="event.stopPropagation()">
+                                ${!m.deleted ? `<button type="button" class="pf-msg-act-btn" onclick="pfStartReplyToMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Responder / Citar"><i class="fa-solid fa-reply"></i></button>` : ''}
+                                ${!m.deleted ? `<button type="button" class="pf-msg-act-btn" onclick="pfCopySingleMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Copiar texto"><i class="fa-regular fa-copy"></i></button>` : ''}
+                                ${!m.deleted ? `<button type="button" class="pf-msg-act-btn" onclick="pfStartEditMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Editar mensaje"><i class="fa-solid fa-pen"></i></button>` : ''}
+                                ${!m.deleted ? `<button type="button" class="pf-msg-act-btn" onclick="pfOpenForwardSingleMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Reenviar a otro chat"><i class="fa-solid fa-share"></i></button>` : ''}
+                                ${!m.deleted ? `<button type="button" class="pf-msg-act-btn pf-act-star${m.starred ? ' is-starred' : ''}" onclick="pfToggleMsgStar(this.closest('.pf-msg-row').dataset.msgId)" title="${m.starred ? 'Quitar destacado' : 'Destacar mensaje'}"><i class="${m.starred ? 'fa-solid' : 'fa-regular'} fa-star"></i></button>` : ''}
+                                <button type="button" class="pf-msg-act-btn" onclick="pfEnterSelectWithMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Seleccionar varios"><i class="fa-regular fa-square-check"></i></button>
+                                <button type="button" class="pf-msg-act-btn pf-act-del" onclick="pfOpenDeleteSingleMsg(this.closest('.pf-msg-row').dataset.msgId)" title="Eliminar"><i class="fa-regular fa-trash-can"></i></button>
+                            </div>` : '';
+
+                        if (m.deleted) {
+                            const delBaseCls = m.sender === 'internal'
+                                ? 'pf-bubble-internal rounded-xl px-3.5 py-2'
+                                : (m.sender === 'passenger' ? 'pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2' : (m.sender === 'ai' ? 'pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2' : 'pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2'));
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="${delBaseCls} shadow-sm text-xs"><p class="pf-msg-deleted-text"><i class="fa-solid fa-ban"></i><span>Mensaje eliminado${m.deletedBy ? ' por ' + escapeHtml(m.deletedBy) : ''}</span></p><div class="flex items-center justify-end mt-0.5"><span class="text-[9.5px] opacity-70">${escapeHtml(m.time || '')}</span></div></div>${actionsHtml}</div></div>`;
                         }
-                        failNote = `<div class="text-[10px] text-rose-200/95 bg-black/30 rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"><div><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</div>${actionBtn}</div>`;
+
+                        if (m.sender === 'internal') {
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-internal rounded-xl px-3.5 py-2 shadow-sm text-xs"><div class="flex items-center justify-between gap-2 text-[10px] font-bold mb-0.5"><span><i class="fa-solid fa-lock mr-1"></i>Nota interna · ${escapeHtml(m.senderName || 'Equipo')} (solo visible aquí)</span><span class="opacity-75">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span></div>${quoteHtml}<p class="whitespace-pre-line leading-relaxed">${typeof pfHighlightMentions === 'function' ? pfHighlightMentions(m.text) : escapeHtml(m.text)}</p></div>${actionsHtml}</div></div>`;
+                        }
+                        if (m.sender === 'passenger') {
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}">${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-1 mt-1"><span class="text-[10px] text-slate-400">${starBadge}${editedBadge}${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div>${actionsHtml}</div></div>`;
+                        }
+                        let failNote = '';
+                        if ((m.status === 'failed' || m.status === 'error') && m.statusDetail) {
+                            const codeNum = Number(m.errorCode || 0);
+                            let actionBtn = '';
+                            if (codeNum === 131047 || String(m.statusDetail).includes('131047')) {
+                                actionBtn = `<button type="button" onclick="event.stopPropagation(); pfRetryChatWithTemplate('${escapeHtml(c.id)}')" class="mt-1.5 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar plantilla hello_world</button>`;
+                            } else if (c.channel === 'telegram') {
+                                actionBtn = isAdminNow
+                                    ? `<button type="button" onclick="event.stopPropagation(); openTgBridgeModal()" class="mt-1.5 px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold transition"><i class="fa-brands fa-telegram mr-1"></i>Revisar Telegram API</button>`
+                                    : `<span class="mt-1 block text-[9.5px] opacity-85">Contacta a un administrador para revisar Telegram API.</span>`;
+                            } else if (codeNum === 131005 || codeNum === 190 || codeNum === 100 || /131005|190/.test(String(m.statusDetail))) {
+                                actionBtn = isAdminNow
+                                    ? `<button type="button" onclick="event.stopPropagation(); openWaBridgeModal(true)" class="mt-1.5 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-heart-pulse mr-1"></i>Revisar y probar API</button>`
+                                    : `<span class="mt-1 block text-[9.5px] opacity-85">Contacta a un administrador para revisar WhatsApp API.</span>`;
+                            }
+                            failNote = `<div class="text-[10px] text-rose-200/95 bg-black/30 rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"><div><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(m.statusDetail)}</div>${actionBtn}</div>`;
+                        }
+                        if (m.sender === 'ai') {
+                            return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
+                        }
+                        const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (m.senderName || getCurrentUser()?.name || 'Agente');
+                        return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
+                    }).join('');
+                    if (preserveScroll) {
+                        msgBox.scrollTop = prevScrollTop;
+                        window.pfMsgUI.preserveScroll = false;
+                    } else if (wasNearBottom || !uiSt.selectMode) {
+                        msgBox.scrollTop = msgBox.scrollHeight;
                     }
-                    if (m.sender === 'ai') {
-                        return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
-                    }
-                    const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (m.senderName || getCurrentUser()?.name || 'Agente');
-                    return `<div class="flex justify-end"><div class="max-w-[78%] pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div></div>`;
-                }).join('');
-                msgBox.scrollTop = msgBox.scrollHeight;
+                }
             }
+            if (typeof pfSyncMultiSelectBarUI === 'function') pfSyncMultiSelectBarUI();
 
             document.getElementById('detail-avatar').textContent = getInitials(c.name);
             document.getElementById('detail-name').textContent = c.name;
@@ -14431,6 +15078,11 @@ function pfApplyRbacMenuVisibility() {
         async function handleSendMessage(e) {
             e.preventDefault();
             const inp = document.getElementById('message-input'), txt = (inp?.value || '').trim(), c = getChat();
+            if (typeof pfMsgUI !== 'undefined' && pfMsgUI.editingMsgId) {
+                if (!txt) { showToast('El mensaje editado no puede quedar vacío.', 'warning'); return; }
+                pfCommitEditMsg(txt);
+                return;
+            }
             const pendingAtt = (typeof pfPendingAttachment !== 'undefined' && pfPendingAttachment) ? pfPendingAttachment : null;
             if ((!txt && !pendingAtt) || !c) return;
             if (inp) inp.value = '';
@@ -14448,14 +15100,18 @@ function pfApplyRbacMenuVisibility() {
                 const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
                 const curSendU = getCurrentUser();
                 const sendNowMs = Date.now();
+                const replySnap = (typeof pfMsgUI !== 'undefined' && pfMsgUI.replyToMsg) ? { ...pfMsgUI.replyToMsg } : null;
+                if (typeof pfClearReplyTo === 'function') pfClearReplyTo();
                 const msgObj = {
+                    id: (typeof pfGenerateMsgId === 'function') ? pfGenerateMsgId() : ('msg-' + sendNowMs + '-' + Math.floor(Math.random() * 10000)),
                     sender: 'agent',
                     senderName: (curSendU && curSendU.name) || 'Agente',
                     text: txt,
                     time: getTime(),
                     fullTime: getFullDateTime(),
                     timestampMs: sendNowMs,
-                    status: (isWa || isTg) ? 'sending' : 'local_only'
+                    status: (isWa || isTg) ? 'sending' : 'local_only',
+                    ...(replySnap ? { replyTo: replySnap } : {})
                 };
                 c.lastActivityMs = sendNowMs;
                 c.messages.push(msgObj);
@@ -14509,7 +15165,9 @@ function pfApplyRbacMenuVisibility() {
             } else {
                 c.lastActivityMs = Date.now();
                 c.lastInboundMs = Date.now();
-                const simMsg = { sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación' };
+                const simReplySnap = (typeof pfMsgUI !== 'undefined' && pfMsgUI.replyToMsg) ? { ...pfMsgUI.replyToMsg } : null;
+                if (typeof pfClearReplyTo === 'function') pfClearReplyTo();
+                const simMsg = { id: (typeof pfGenerateMsgId === 'function') ? pfGenerateMsgId() : ('msg-' + Date.now() + '-' + Math.floor(Math.random() * 10000)), sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación', ...(simReplySnap ? { replyTo: simReplySnap } : {}) };
                 c.messages.push(simMsg);
                 if (typeof pfRunSentimentGuardOnMessage === 'function') pfRunSentimentGuardOnMessage(c, txt, simMsg);
                 if (typeof pfRecordJsonSyncEvent === 'function') {
@@ -15496,6 +16154,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function saveAITrainingConfig() {
+            if (!pfRequireAdmin('guardar Entrenamiento IA')) return;
             const t = getTenant(), ai = t.aiConfig;
             ai.model = document.getElementById('ai-business-model').value;
             ai.prompt = document.getElementById('ai-system-prompt').value.trim();
@@ -15520,6 +16179,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function openKBModal(idx = null) {
+            if (!pfRequireAdmin('editar Base de Conocimiento IA')) return;
             document.getElementById('kb-edit-idx').value = idx !== null ? idx : '';
             const cEl = document.getElementById('kb-content');
             if (idx !== null) {
@@ -15537,6 +16197,7 @@ function pfApplyRbacMenuVisibility() {
 
         async function saveKBItem(e) {
             e.preventDefault();
+            if (!pfRequireAdmin('guardar Base de Conocimiento IA')) return;
             const t = getTenant();
             const idx = document.getElementById('kb-edit-idx').value;
             const item = { topic: document.getElementById('kb-topic').value.trim(), content: document.getElementById('kb-content').value.trim() };
@@ -15567,6 +16228,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function deleteKBItem(idx) {
+            if (!pfRequireAdmin('eliminar elemento de Base de Conocimiento IA')) return;
             const t = getTenant();
             const removed = t.aiConfig.kb.splice(idx, 1)[0];
             renderAITraining(true);
@@ -15830,6 +16492,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function openUserModal(email = null) {
+            if (!pfRequireAdmin('gestionar Usuarios & Revocación')) return;
             const editEl = document.getElementById('usr-edit-email');
             const emailEl = document.getElementById('usr-email');
             const pwWrap = document.getElementById('usr-temp-pw-wrap');
@@ -17117,6 +17780,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function openTgBridgeModal() {
+            if (!pfRequireAdmin('la configuración de Telegram Bot API')) return;
             const isAdmin = pfIsTgAdmin();
             document.getElementById('tg-readonly-notice')?.classList.toggle('hidden', isAdmin);
             const saveBtn = document.getElementById('tg-save-btn');
@@ -17174,6 +17838,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function saveTgBridgeSettings() {
+            if (!pfRequireAdmin('guardar Telegram API')) return;
             const mode = document.getElementById('tg-mode')?.value || 'server';
             const pollIntervalSec = Number(document.getElementById('tg-interval')?.value ?? 5);
             const rawToken = (document.getElementById('tg-bot-token')?.value || '').trim();
@@ -17500,6 +18165,7 @@ function pfApplyRbacMenuVisibility() {
         // CONECTORES DE CANALES DESDE EL MENÚ LATERAL (WA, TG, GMAIL, TIKTOK, IG)
         // =====================================================================
         function openChannelConnector(channel) {
+            if (!pfRequireAdmin('Canales & Conexiones')) return;
             if (channel === 'gemini') {
                 openGeminiConnectModal();
                 return;
@@ -18340,6 +19006,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function openDriveConnectModal(startTab = 'conn') {
+            if (!pfRequireAdmin('Google Drive & Bóveda')) return;
             openModal('modal-drive');
             switchDriveTab(startTab);
             await pfRefreshDriveStatus(true);
@@ -18390,6 +19057,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function saveDriveSettings() {
+            if (!pfRequireAdmin('guardar Google Drive')) return;
             const payload = {
                 action: 'save_config',
                 authMode: document.getElementById('drv-auth-mode')?.value || 'oauth2',
@@ -18522,6 +19190,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function openGmailConnectModal(startTab = 'conn') {
+            if (!pfRequireAdmin('Gmail API')) return;
             openModal('modal-gmail');
             switchGmailTab(startTab);
             await pfRefreshGmailStatus(true);
@@ -18567,6 +19236,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function saveGmailSettings() {
+            if (!pfRequireAdmin('guardar Gmail API')) return;
             const payload = {
                 action: 'save_config',
                 senderEmail: document.getElementById('gml-sender')?.value.trim() || '',
@@ -18673,6 +19343,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function openIgConnectModal(startTab = 'conn') {
+            if (!pfRequireAdmin('Instagram Direct API')) return;
             openModal('modal-instagram');
             const whEl = document.getElementById('ig-webhook-url-display');
             if (whEl) whEl.value = `${location.origin.startsWith('http') ? location.origin : 'https://pulsedesk-wa.vercel.app'}/api/ig-webhook`;
@@ -18723,6 +19394,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         async function saveIgSettings() {
+            if (!pfRequireAdmin('guardar Instagram API')) return;
             const payload = {
                 action: 'save_config',
                 apiHost: document.getElementById('ig-api-host')?.value || 'facebook',
@@ -19095,13 +19767,17 @@ function pfApplyRbacMenuVisibility() {
         function pfPostInternalNoteToChat(chat, txt) {
             const u = getCurrentUser();
             const tsMs = Date.now();
+            const intReplySnap = (typeof pfMsgUI !== 'undefined' && pfMsgUI.replyToMsg) ? { ...pfMsgUI.replyToMsg } : null;
+            if (typeof pfClearReplyTo === 'function') pfClearReplyTo();
             chat.messages.push({
+                id: (typeof pfGenerateMsgId === 'function') ? pfGenerateMsgId() : ('msg-' + tsMs + '-' + Math.floor(Math.random() * 10000)),
                 sender: 'internal',
                 senderName: (u && u.name) || 'Agente',
                 text: txt,
                 time: getTime(),
                 fullTime: getFullDateTime(),
-                timestampMs: tsMs
+                timestampMs: tsMs,
+                ...(intReplySnap ? { replyTo: intReplySnap } : {})
             });
             chat.lastActivityMs = tsMs;
             const mentions = (txt.match(/@([A-Za-zÀ-ÿ0-9_.-]+)/g) || []);
@@ -19173,7 +19849,7 @@ function pfApplyRbacMenuVisibility() {
         }
 
         function pfHandleComposerKeydown(event) {
-            if (event.key === 'Escape') { pfHideAutocomplete(); return; }
+            if (event.key === 'Escape') { pfHideAutocomplete(); if (typeof pfMsgUI !== 'undefined' && pfMsgUI.editingMsgId) { pfCancelEditMsg(); return; } if (typeof pfMsgUI !== 'undefined' && pfMsgUI.replyToMsg) { pfClearReplyTo(); return; } return; }
             if (event.key === 'Enter' && !event.shiftKey) {
                 const box = document.getElementById('pf-composer-autocomplete');
                 if (box && !box.classList.contains('hidden')) {
@@ -22008,6 +22684,7 @@ function pfApplyRbacMenuVisibility() {
     });
 
     function openWaConnectModal() {
+      if (typeof pfRequireAdmin === 'function' && !pfRequireAdmin('la configuración de WhatsApp API')) return;
       dom.waModeSelect.value = state.waConfig.mode || 'simulation';
       dom.waPhoneNumberId.value = state.waConfig.phoneNumberId || '';
       dom.waRelayUrl.value = state.waConfig.relayUrl || '';
@@ -22370,6 +23047,7 @@ function pfApplyRbacMenuVisibility() {
     dom.threadModal.addEventListener('click', (e) => { if (e.target === dom.threadModal) closeThreadModal(); });
 
     dom.openSettingsBtn.addEventListener('click', () => {
+      if (typeof pfRequireAdmin === 'function' && !pfRequireAdmin('Ajustes de IA')) return;
       dom.geminiApiKeyInput.value = state.geminiApiKey || '';
       dom.settingsModal.classList.remove('hidden');
       dom.settingsModal.classList.add('flex');
@@ -36703,6 +37381,778 @@ function pfApplyRbacMenuVisibility() {
       time = 1.4;
       syncLoop();
     })();
+    </script>
+    <script>
+    // =========================================================================
+    // MÓDULO v39 · ACCIONES DE MENSAJES & SELECCIÓN MÚLTIPLE (ESTILO WHATSAPP PRO)
+    // =========================================================================
+    window.pfMsgUI = {
+      selectMode: false,
+      selectedIds: new Set(),
+      lastSelectedId: null,
+      replyToMsg: null,
+      editingMsgId: null,
+      forwardMsgIds: [],
+      deleteMsgIds: [],
+      filterStarredOnly: false,
+      inChatQuery: '',
+      preserveScroll: false
+    };
+
+    window.pfGenerateMsgId = function() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return 'msg-' + window.crypto.randomUUID();
+      }
+      return `msg-${Date.now()}-${Math.floor(Math.random() * 1000000)}`;
+    };
+
+    window.pfEnsureMessageIds = function(chat) {
+      if (!chat || !Array.isArray(chat.messages)) return;
+      let changed = false;
+      const used = new Set();
+      chat.messages.forEach((m, idx) => {
+        if (!m || typeof m !== 'object') return;
+        let cand = m.id ? String(m.id) : String(m.externalId || m.wamid || (m.tgMessageId ? `tg-${m.tgMessageId}` : `msg-${chat.id || 'c'}-${m.timestampMs || 0}-${idx}`));
+        cand = cand.replace(/[^a-zA-Z0-9_.:-]/g, '_');
+        if (!cand || used.has(cand)) {
+          cand = `msg-${chat.id || 'c'}-${m.timestampMs || Date.now()}-${idx}`;
+          while (used.has(cand)) cand += '_x';
+        }
+        used.add(cand);
+        if (m.id !== cand) { m.id = cand; changed = true; }
+      });
+      return changed;
+    };
+
+    function pfFindMsgById(chat, msgId) {
+      if (!chat || !Array.isArray(chat.messages) || !msgId) return null;
+      pfEnsureMessageIds(chat);
+      return chat.messages.find(m => m && m.id === msgId) || null;
+    }
+
+    function pfGetVisibleMsgList(chat) {
+      if (!chat || !Array.isArray(chat.messages)) return [];
+      const ui = window.pfMsgUI;
+      const q = String(ui.inChatQuery || '').trim().toLowerCase();
+      return chat.messages.filter(m => {
+        if (ui.filterStarredOnly && (!m.starred || m.deleted)) return false;
+        if (q) {
+          const hay = `${m.text || ''} ${m.senderName || ''} ${m.filename || ''}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function pfGetMsgSenderLabel(chat, m) {
+      if (!m) return 'Mensaje';
+      if (m.sender === 'passenger') return chat?.name || 'Cliente';
+      if (m.sender === 'ai') return 'Agente IA (Gemini)';
+      if (m.sender === 'internal') return `Nota interna (${m.senderName || 'Equipo'})`;
+      return m.senderName || (typeof getCurrentUser === 'function' ? getCurrentUser()?.name : '') || 'Agente';
+    }
+
+    async function pfCopyRawText(text, successMsg = 'Copiado al portapapeles') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (typeof showToast === 'function') showToast(successMsg, 'success');
+      } catch (_) {
+        if (typeof showToast === 'function') showToast('No se pudo copiar automáticamente.', 'warning');
+      }
+    }
+
+    function pfShowComposerForm(show) {
+      const wrap = document.getElementById('inbox-composer-wrap');
+      if (wrap) wrap.classList.toggle('hidden', !show);
+    }
+
+    window.pfCloseMsgContextMenu = function() {
+      const menu = document.getElementById('pf-msg-ctx-menu');
+      if (menu) menu.classList.add('hidden');
+    };
+
+    window.pfOpenMsgContextMenu = function(msgId, ev) {
+      if (window.pfMsgUI.selectMode) return;
+      const c = typeof getChat === 'function' ? getChat() : null;
+      const m = pfFindMsgById(c, msgId);
+      const menu = document.getElementById('pf-msg-ctx-menu');
+      if (!m || !menu) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+
+      const items = [];
+      if (!m.deleted) {
+        items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfStartReplyToMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-solid fa-reply text-emerald-400 w-4 text-center"></i><span>Responder / Citar</span></button>`);
+        items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfCopySingleMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-regular fa-copy text-emerald-300 w-4 text-center"></i><span>Copiar texto</span></button>`);
+        items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfStartEditMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-solid fa-pen text-amber-400 w-4 text-center"></i><span>Editar mensaje</span></button>`);
+        items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfOpenForwardSingleMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-solid fa-share text-sky-400 w-4 text-center"></i><span>Reenviar...</span></button>`);
+        items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfToggleMsgStar(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="${m.starred ? 'fa-solid' : 'fa-regular'} fa-star text-amber-400 w-4 text-center"></i><span>${m.starred ? 'Quitar destacado' : 'Destacar mensaje'}</span></button>`);
+      }
+      items.push(`<button type="button" onclick="pfCloseMsgContextMenu(); pfEnterSelectWithMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-regular fa-square-check text-emerald-400 w-4 text-center"></i><span>Seleccionar mensajes</span></button>`);
+      items.push(`<div class="my-1 border-t border-slate-800/80"></div>`);
+      items.push(`<button type="button" class="pf-ctx-del text-rose-300" onclick="pfCloseMsgContextMenu(); pfOpenDeleteSingleMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-regular fa-trash-can text-rose-400 w-4 text-center"></i><span>Eliminar</span></button>`);
+      menu.dataset.msgId = m.id;
+      menu.innerHTML = items.join('');
+      menu.classList.remove('hidden');
+
+      const mw = menu.offsetWidth || 200;
+      const mh = menu.offsetHeight || 240;
+      const left = Math.min(ev.clientX, window.innerWidth - mw - 10);
+      const top = Math.min(ev.clientY, window.innerHeight - mh - 10);
+      menu.style.left = `${Math.max(8, left)}px`;
+      menu.style.top = `${Math.max(8, top)}px`;
+    };
+
+    window.pfQuickDblClickMsg = function(msgId, ev) {
+      if (window.pfMsgUI.selectMode) return;
+      if (ev.target && ev.target.closest && ev.target.closest('button, a, audio, video, input, textarea')) return;
+      pfStartReplyToMsg(msgId);
+    };
+
+    window.pfResetMsgUIState = function() {
+      const ui = window.pfMsgUI;
+      ui.selectMode = false;
+      ui.selectedIds.clear();
+      ui.lastSelectedId = null;
+      ui.replyToMsg = null;
+      ui.editingMsgId = null;
+      ui.forwardMsgIds = [];
+      ui.deleteMsgIds = [];
+      ui.filterStarredOnly = false;
+      ui.inChatQuery = '';
+      ui.preserveScroll = false;
+      pfCloseMsgContextMenu();
+      document.getElementById('pf-reply-preview-bar')?.classList.add('hidden');
+      document.getElementById('pf-edit-mode-bar')?.classList.add('hidden');
+      document.getElementById('pf-msg-multiselect-bar')?.classList.add('hidden');
+      document.getElementById('pf-chat-msg-toolbar')?.classList.add('hidden');
+      const si = document.getElementById('pf-inchat-search-input');
+      if (si) si.value = '';
+      document.getElementById('pf-inchat-search-clear')?.classList.add('hidden');
+      const sendLbl = document.getElementById('btn-send-label');
+      if (sendLbl && typeof appState !== 'undefined') {
+        sendLbl.textContent = appState.composerMode === 'agent' ? 'Enviar' : (appState.composerMode === 'internal' ? 'Guardar nota' : 'Simular');
+      }
+      const selBtn = document.getElementById('btn-chat-select-mode');
+      if (selBtn) selBtn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfShowComposerForm(true);
+    };
+
+    window.pfToggleRowActionsMenu = function(btn) {
+      const row = btn && btn.closest('.pf-msg-row');
+      if (!row) return;
+      const already = row.classList.contains('pf-actions-open');
+      document.querySelectorAll('.pf-msg-row.pf-actions-open').forEach(r => r.classList.remove('pf-actions-open'));
+      if (!already) row.classList.add('pf-actions-open');
+    };
+
+    document.addEventListener('click', (ev) => {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('.pf-msg-actions, .pf-msg-touch-btn')) {
+        document.querySelectorAll('.pf-msg-row.pf-actions-open').forEach(r => r.classList.remove('pf-actions-open'));
+      }
+      if (!ev.target || !ev.target.closest || !ev.target.closest('#pf-msg-ctx-menu')) {
+        pfCloseMsgContextMenu();
+      }
+    });
+
+    // --- Búsqueda y filtro de destacados dentro del chat ---
+    window.pfToggleInChatSearchBar = function() {
+      const tb = document.getElementById('pf-chat-msg-toolbar');
+      if (!tb) return;
+      const willOpen = tb.classList.contains('hidden');
+      tb.classList.toggle('hidden', !willOpen);
+      if (willOpen) {
+        setTimeout(() => document.getElementById('pf-inchat-search-input')?.focus(), 40);
+      } else {
+        pfCloseInChatSearchBar();
+      }
+    };
+
+    window.pfCloseInChatSearchBar = function() {
+      const ui = window.pfMsgUI;
+      ui.inChatQuery = '';
+      ui.filterStarredOnly = false;
+      const si = document.getElementById('pf-inchat-search-input');
+      if (si) si.value = '';
+      document.getElementById('pf-inchat-search-clear')?.classList.add('hidden');
+      document.getElementById('pf-chat-msg-toolbar')?.classList.add('hidden');
+      renderActiveChat();
+    };
+
+    window.pfSetInChatSearch = function(val) {
+      window.pfMsgUI.inChatQuery = String(val || '');
+      document.getElementById('pf-inchat-search-clear')?.classList.toggle('hidden', !window.pfMsgUI.inChatQuery.trim());
+      window.pfMsgUI.preserveScroll = true;
+      renderActiveChat();
+    };
+
+    window.pfToggleStarredFilter = function() {
+      window.pfMsgUI.filterStarredOnly = !window.pfMsgUI.filterStarredOnly;
+      document.getElementById('pf-chat-msg-toolbar')?.classList.remove('hidden');
+      renderActiveChat();
+    };
+
+    // --- Modo Selección Múltiple ---
+    window.pfToggleMsgSelectMode = function(forceOn) {
+      const c = typeof getChat === 'function' ? getChat() : null;
+      if (!c || !Array.isArray(c.messages) || !c.messages.length) {
+        showToast('Este chat no tiene mensajes para seleccionar.', 'info');
+        return;
+      }
+      const ui = window.pfMsgUI;
+      const next = typeof forceOn === 'boolean' ? forceOn : !ui.selectMode;
+      if (!next) { pfExitMsgSelectMode(); return; }
+      pfCancelEditMsg();
+      pfClearReplyTo();
+      pfCloseMsgContextMenu();
+      ui.selectMode = true;
+      ui.preserveScroll = true;
+      document.getElementById('btn-chat-select-mode')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfShowComposerForm(false);
+      renderActiveChat();
+    };
+
+    window.pfEnterSelectWithMsg = function(msgId) {
+      const c = getChat();
+      if (!c) return;
+      pfCancelEditMsg();
+      pfClearReplyTo();
+      const ui = window.pfMsgUI;
+      ui.selectMode = true;
+      ui.selectedIds.clear();
+      ui.selectedIds.add(msgId);
+      ui.lastSelectedId = msgId;
+      ui.preserveScroll = true;
+      document.getElementById('btn-chat-select-mode')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+      pfShowComposerForm(false);
+      renderActiveChat();
+    };
+
+    window.pfExitMsgSelectMode = function() {
+      const ui = window.pfMsgUI;
+      ui.selectMode = false;
+      ui.selectedIds.clear();
+      ui.lastSelectedId = null;
+      ui.preserveScroll = true;
+      document.getElementById('btn-chat-select-mode')?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
+      document.getElementById('pf-msg-multiselect-bar')?.classList.add('hidden');
+      pfShowComposerForm(true);
+      renderActiveChat();
+    };
+
+    window.pfToggleMsgSelection = function(msgId, ev) {
+      const c = getChat();
+      if (!c) return;
+      pfEnsureMessageIds(c);
+      const ui = window.pfMsgUI;
+      if (ev && ev.shiftKey && ui.lastSelectedId && ui.lastSelectedId !== msgId) {
+        const visibleIds = pfGetVisibleMsgList(c).map(m => m.id);
+        const a = visibleIds.indexOf(ui.lastSelectedId);
+        const b = visibleIds.indexOf(msgId);
+        if (a !== -1 && b !== -1) {
+          const [start, end] = a < b ? [a, b] : [b, a];
+          for (let i = start; i <= end; i++) ui.selectedIds.add(visibleIds[i]);
+        }
+      } else {
+        if (ui.selectedIds.has(msgId)) ui.selectedIds.delete(msgId);
+        else ui.selectedIds.add(msgId);
+      }
+      ui.lastSelectedId = msgId;
+      ui.preserveScroll = true;
+      renderActiveChat();
+    };
+
+    window.pfToggleSelectAllMsgs = function() {
+      const c = getChat();
+      if (!c || !c.messages.length) return;
+      pfEnsureMessageIds(c);
+      const ui = window.pfMsgUI;
+      const targetIds = pfGetVisibleMsgList(c).map(m => m.id);
+      const allSelected = targetIds.length > 0 && targetIds.every(id => ui.selectedIds.has(id));
+      if (allSelected) targetIds.forEach(id => ui.selectedIds.delete(id));
+      else targetIds.forEach(id => ui.selectedIds.add(id));
+      ui.preserveScroll = true;
+      renderActiveChat();
+    };
+
+    window.pfSyncMultiSelectBarUI = function() {
+      const bar = document.getElementById('pf-msg-multiselect-bar');
+      if (!bar) return;
+      const ui = window.pfMsgUI;
+      if (!ui.selectMode) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      const c = getChat();
+      const n = ui.selectedIds.size;
+      const cntEl = document.getElementById('pf-ms-count');
+      if (cntEl) cntEl.textContent = n === 1 ? '1 mensaje seleccionado' : `${n} mensajes seleccionados`;
+      const togEl = document.getElementById('pf-ms-toggle-all');
+      if (togEl && c) {
+        const vis = pfGetVisibleMsgList(c);
+        togEl.textContent = (vis.length > 0 && vis.every(m => ui.selectedIds.has(m.id))) ? 'Quitar selección' : 'Seleccionar todos';
+      }
+      const editBtn = document.getElementById('pf-ms-edit-btn');
+      if (editBtn) {
+        let canEdit = false;
+        if (n === 1 && c) {
+          const singleId = Array.from(ui.selectedIds)[0];
+          const m = pfFindMsgById(c, singleId);
+          canEdit = Boolean(m && !m.deleted);
+        }
+        editBtn.disabled = !canEdit;
+      }
+      pfShowComposerForm(false);
+    };
+
+    function pfGetSelectedMsgsOrdered() {
+      const c = getChat();
+      if (!c) return [];
+      pfEnsureMessageIds(c);
+      return c.messages.filter(m => window.pfMsgUI.selectedIds.has(m.id));
+    }
+
+    // --- Copiar ---
+    window.pfCopySingleMsg = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m || m.deleted) return;
+      const txt = m.text || (m.filename ? `[Archivo: ${m.filename}]` : '');
+      pfCopyRawText(txt, 'Mensaje copiado');
+    };
+
+    window.pfBulkCopySelectedMsgs = function() {
+      const c = getChat();
+      const list = pfGetSelectedMsgsOrdered().filter(m => !m.deleted);
+      if (!list.length) { showToast('Selecciona al menos un mensaje para copiar.', 'warning'); return; }
+      if (list.length === 1) {
+        pfCopyRawText(list[0].text || `[Archivo: ${list[0].filename || 'adjunto'}]`, 'Mensaje copiado');
+      } else {
+        const formatted = list.map(m => `[${m.fullTime || m.time || ''}] ${pfGetMsgSenderLabel(c, m)}: ${m.text || (m.filename ? '[Archivo: ' + m.filename + ']' : '')}`).join('\n');
+        pfCopyRawText(formatted, `${list.length} mensajes copiados`);
+      }
+    };
+
+    // --- Responder / Citar ---
+    window.pfStartReplyToMsg = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m || m.deleted) return;
+      pfCancelEditMsg();
+      const senderName = pfGetMsgSenderLabel(c, m);
+      const previewTxt = m.text || (m.filename ? `📎 ${m.filename}` : 'Adjunto');
+      window.pfMsgUI.replyToMsg = { id: m.id, sender: m.sender, senderName, text: previewTxt.slice(0, 180) };
+      document.getElementById('pf-reply-preview-author').innerHTML = `<i class="fa-solid fa-reply mr-1"></i>Respondiendo a ${escapeHtml(senderName)}`;
+      document.getElementById('pf-reply-preview-text').textContent = previewTxt.slice(0, 140);
+      document.getElementById('pf-reply-preview-bar')?.classList.remove('hidden');
+      const inp = document.getElementById('message-input');
+      if (inp) inp.focus();
+    };
+
+    window.pfClearReplyTo = function() {
+      window.pfMsgUI.replyToMsg = null;
+      document.getElementById('pf-reply-preview-bar')?.classList.add('hidden');
+    };
+
+    window.pfScrollToMsg = function(msgId) {
+      if (!msgId) return;
+      const safeSel = (window.CSS && typeof CSS.escape === 'function') ? CSS.escape(msgId) : msgId.replace(/"/g, '\\"');
+      const el = document.querySelector(`#chat-messages-container .pf-msg-row[data-msg-id="${safeSel}"]`);
+      if (!el) { showToast('Mensaje original no visible (verifica el filtro o si fue borrado).', 'info'); return; }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('pf-msg-flash');
+      void el.offsetWidth;
+      el.classList.add('pf-msg-flash');
+    };
+
+    // --- Editar mensaje inline (estilo WhatsApp / Telegram) ---
+    window.pfStartEditMsg = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m || m.deleted) return;
+      pfClearReplyTo();
+      if (window.pfMsgUI.selectMode) pfExitMsgSelectMode();
+      window.pfMsgUI.editingMsgId = m.id;
+      const origEl = document.getElementById('pf-edit-mode-original');
+      const noteEl = document.getElementById('pf-edit-remote-note');
+      if (origEl) origEl.textContent = m.text || (m.filename ? `📎 ${m.filename}` : '');
+      if (noteEl) {
+        const isDeliveredRemote = Boolean((m.wamid || m.tgMessageId) && (m.status === 'sent_api' || m.status === 'delivered' || m.status === 'read'));
+        noteEl.textContent = isDeliveredRemote ? '· (cambio en PulseFlow CRM y JSON)' : '';
+      }
+      document.getElementById('pf-edit-mode-bar')?.classList.remove('hidden');
+      const sendLbl = document.getElementById('btn-send-label');
+      if (sendLbl) sendLbl.textContent = 'Guardar';
+      const inp = document.getElementById('message-input');
+      if (inp) {
+        inp.value = m.text || '';
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    };
+
+    window.pfBulkEditSelectedMsg = function() {
+      const list = pfGetSelectedMsgsOrdered();
+      if (list.length !== 1 || list[0].deleted) return;
+      pfStartEditMsg(list[0].id);
+    };
+
+    window.pfCancelEditMsg = function() {
+      if (!window.pfMsgUI.editingMsgId) return;
+      window.pfMsgUI.editingMsgId = null;
+      document.getElementById('pf-edit-mode-bar')?.classList.add('hidden');
+      const sendLbl = document.getElementById('btn-send-label');
+      if (sendLbl && typeof appState !== 'undefined') {
+        sendLbl.textContent = appState.composerMode === 'agent' ? 'Enviar' : (appState.composerMode === 'internal' ? 'Guardar nota' : 'Simular');
+      }
+      const inp = document.getElementById('message-input');
+      if (inp) inp.value = '';
+    };
+
+    window.pfCommitEditMsg = function(newText) {
+      const c = getChat();
+      const id = window.pfMsgUI.editingMsgId;
+      const m = pfFindMsgById(c, id);
+      if (!c || !m) { pfCancelEditMsg(); return; }
+      const cleaned = String(newText || '').trim();
+      if (!cleaned) { showToast('El texto no puede quedar vacío.', 'warning'); return; }
+      if (cleaned !== m.text) {
+        if (!m.originalText) m.originalText = m.text || '';
+        m.text = cleaned;
+        m.editedAt = getFullDateTime();
+        m.editedBy = (typeof getCurrentUser === 'function' ? getCurrentUser()?.name : '') || 'Agente';
+        pfSaveAppState();
+        if (typeof pfRecordJsonSyncEvent === 'function') {
+          pfRecordJsonSyncEvent({ type: 'edit_msg', targetTab: 'chats', targetId: c.id, label: `Mensaje editado en ${c.name}: "${cleaned.slice(0, 36)}"` });
+        }
+        if (typeof logAudit === 'function') {
+          logAudit('CRM', 'Info', `Mensaje editado en chat de ${c.name} por ${m.editedBy}.`);
+        }
+        showToast('Mensaje editado correctamente', 'success');
+      }
+      pfCancelEditMsg();
+      window.pfMsgUI.preserveScroll = true;
+      renderActiveChat();
+      renderChatList();
+    };
+
+    // --- Destacar (Estrella) ---
+    window.pfToggleMsgStar = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m || m.deleted) return;
+      m.starred = !m.starred;
+      pfSaveAppState();
+      window.pfMsgUI.preserveScroll = true;
+      renderActiveChat();
+      showToast(m.starred ? 'Mensaje destacado ⭐' : 'Destacado quitado', 'info');
+    };
+
+    window.pfBulkStarSelectedMsgs = function() {
+      const list = pfGetSelectedMsgsOrdered().filter(m => !m.deleted);
+      if (!list.length) return;
+      const allStarred = list.every(m => m.starred);
+      list.forEach(m => { m.starred = !allStarred; });
+      pfSaveAppState();
+      window.pfMsgUI.preserveScroll = true;
+      renderActiveChat();
+      showToast(allStarred ? `Quitado destacado de ${list.length} mensaje(s)` : `${list.length} mensaje(s) destacado(s) ⭐`, 'success');
+    };
+
+    // --- Eliminar (1 o varios: soft tombstone vs hard delete) ---
+    window.pfOpenDeleteSingleMsg = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m) return;
+      window.pfMsgUI.deleteMsgIds = [msgId];
+      pfPrepareDeleteModal(c, [m]);
+    };
+
+    window.pfOpenDeleteModalForSelected = function() {
+      const c = getChat();
+      const list = pfGetSelectedMsgsOrdered();
+      if (!list.length) { showToast('Selecciona al menos un mensaje para eliminar.', 'warning'); return; }
+      window.pfMsgUI.deleteMsgIds = list.map(m => m.id);
+      pfPrepareDeleteModal(c, list);
+    };
+
+    function pfPrepareDeleteModal(chat, list) {
+      const n = list.length;
+      document.getElementById('pf-del-modal-title').textContent = n === 1 ? '¿Eliminar este mensaje?' : `¿Eliminar ${n} mensajes?`;
+      document.getElementById('pf-del-modal-desc').textContent = n === 1
+        ? `Elige cómo eliminar el mensaje en el chat con ${chat?.name || 'este contacto'}:`
+        : `Se aplicará la acción a ${n} mensajes seleccionados en el chat con ${chat?.name || 'este contacto'}:`;
+      const hasRemote = list.some(m => (m.wamid || m.tgMessageId) && m.status !== 'local_only');
+      document.getElementById('pf-del-remote-warn')?.classList.toggle('hidden', !hasRemote);
+      openModal('modal-msg-delete');
+    }
+
+    window.pfConfirmDeleteMsgs = function(mode) {
+      const c = getChat();
+      const ids = window.pfMsgUI.deleteMsgIds || [];
+      if (!c || !ids.length) { closeModal('modal-msg-delete'); return; }
+      pfEnsureMessageIds(c);
+      const idSet = new Set(ids);
+      const actor = (typeof getCurrentUser === 'function' ? getCurrentUser()?.name : '') || 'Agente';
+
+      if (mode === 'soft') {
+        c.messages.forEach(m => {
+          if (idSet.has(m.id)) {
+            m.deleted = true;
+            m.deletedAt = getFullDateTime();
+            m.deletedBy = actor;
+            m.text = '';
+            m.starred = false;
+            delete m.mediaId;
+            delete m.mediaUrl;
+            delete m.transcript;
+            delete m.receipt;
+            delete m.catalogCard;
+            delete m.replyTo;
+          }
+        });
+      } else {
+        c.messages = c.messages.filter(m => !idSet.has(m.id));
+      }
+
+      if (typeof pfRecordJsonSyncEvent === 'function') {
+        pfRecordJsonSyncEvent({ type: 'delete_msg', targetTab: 'chats', targetId: c.id, label: `${ids.length} mensaje(s) ${mode === 'soft' ? 'marcado(s) como eliminado(s)' : 'borrado(s)'} en ${c.name}` });
+      }
+      if (typeof logAudit === 'function') {
+        logAudit('CRM', 'Advertencia', `${ids.length} mensaje(s) ${mode === 'soft' ? 'ocultado(s)' : 'eliminado(s) definitivamente'} en chat de ${c.name} por ${actor}.`);
+      }
+
+      closeModal('modal-msg-delete');
+      window.pfMsgUI.deleteMsgIds = [];
+      if (window.pfMsgUI.selectMode) pfExitMsgSelectMode();
+      else {
+        window.pfMsgUI.preserveScroll = true;
+        renderActiveChat();
+      }
+      renderChatList();
+      pfSaveAppState();
+      showToast(mode === 'soft' ? `${ids.length} mensaje(s) marcado(s) como eliminado(s)` : `${ids.length} mensaje(s) eliminado(s)`, 'info');
+    };
+
+    // --- Reenviar (1 o varios mensajes hacia 1 o varios chats de cualquier canal) ---
+    window.pfOpenForwardSingleMsg = function(msgId) {
+      const c = getChat();
+      const m = pfFindMsgById(c, msgId);
+      if (!m || m.deleted) return;
+      window.pfMsgUI.forwardMsgIds = [msgId];
+      pfOpenForwardModalUI([m]);
+    };
+
+    window.pfOpenForwardModalForSelected = function() {
+      const list = pfGetSelectedMsgsOrdered().filter(m => !m.deleted);
+      if (!list.length) { showToast('Selecciona al menos un mensaje válido para reenviar.', 'warning'); return; }
+      window.pfMsgUI.forwardMsgIds = list.map(m => m.id);
+      pfOpenForwardModalUI(list);
+    };
+
+    function pfOpenForwardModalUI(list) {
+      const c = getChat();
+      document.getElementById('pf-fwd-subtitle').textContent = list.length === 1
+        ? `Reenviando 1 mensaje desde ${c?.name || 'chat'}`
+        : `Reenviando ${list.length} mensajes en orden cronológico`;
+      document.getElementById('pf-fwd-preview-box').innerHTML = list.map(m =>
+        `<div class="text-[11px] text-slate-200 truncate"><strong class="text-emerald-300">${escapeHtml(pfGetMsgSenderLabel(c, m))}:</strong> ${escapeHtml(m.text || (m.filename ? '📎 ' + m.filename : 'Adjunto'))}</div>`
+      ).join('');
+      const s = document.getElementById('pf-fwd-search');
+      if (s) s.value = '';
+      const n = document.getElementById('pf-fwd-note');
+      if (n) n.value = '';
+      window.__pfFwdTargets = new Set();
+      pfRenderForwardTargets();
+      openModal('modal-msg-forward');
+    }
+
+    window.pfRenderForwardTargets = function() {
+      const box = document.getElementById('pf-forward-chat-list');
+      if (!box) return;
+      const t = getTenant();
+      const q = (document.getElementById('pf-fwd-search')?.value || '').trim().toLowerCase();
+      const targets = window.__pfFwdTargets || new Set();
+      const activeId = appState.selectedChatId;
+      const rows = (t.chats || []).filter(ch => {
+        if (!q) return true;
+        return `${ch.name || ''} ${ch.phone || ''} ${ch.channel || ''} ${ch.area || ''}`.toLowerCase().includes(q);
+      });
+      if (!rows.length) {
+        box.innerHTML = `<p class="text-center text-slate-500 py-6">No hay chats que coincidan.</p>`;
+      } else {
+        box.innerHTML = rows.map(ch => {
+          const cm = (typeof CHANNEL_META !== 'undefined' && CHANNEL_META[ch.channel]) || { icon: 'fa-solid fa-comment', bg: 'bg-slate-700', name: ch.channel || 'Chat' };
+          const checked = targets.has(ch.id);
+          return `<label class="pf-fwd-item flex items-center gap-2.5 p-2 rounded-xl bg-[#0d1110] border ${checked ? 'border-emerald-500/60' : 'border-slate-800'} cursor-pointer">
+            <input type="checkbox" value="${escapeHtml(ch.id)}" ${checked ? 'checked' : ''} onchange="pfToggleFwdTarget(this.value, this.checked)" class="accent-emerald-500 w-3.5 h-3.5 shrink-0">
+            <span class="w-7 h-7 rounded-full ${cm.bg} text-white flex items-center justify-center text-[10px] shrink-0"><i class="${cm.icon}"></i></span>
+            <span class="min-w-0 flex-1">
+              <strong class="block text-xs text-white truncate">${escapeHtml(ch.name)}${ch.id === activeId ? ' <span class="text-[9.5px] text-emerald-400 font-normal">(actual)</span>' : ''}</strong>
+              <span class="block text-[10px] text-slate-400 truncate">${escapeHtml(cm.name)} · ${escapeHtml(ch.phone || ch.area || '')}</span>
+            </span>
+          </label>`;
+        }).join('');
+      }
+      const lbl = document.getElementById('pf-fwd-selected-label');
+      const btn = document.getElementById('pf-fwd-submit-btn');
+      if (lbl) lbl.textContent = `${targets.size} destino(s) seleccionado(s)`;
+      if (btn) btn.disabled = targets.size === 0;
+    };
+
+    window.pfToggleFwdTarget = function(chatId, on) {
+      if (!window.__pfFwdTargets) window.__pfFwdTargets = new Set();
+      if (on) window.__pfFwdTargets.add(chatId);
+      else window.__pfFwdTargets.delete(chatId);
+      pfRenderForwardTargets();
+    };
+
+    window.pfExecuteForwardMessages = async function() {
+      const srcChat = getChat();
+      const targetIds = Array.from(window.__pfFwdTargets || []);
+      const ids = window.pfMsgUI.forwardMsgIds || [];
+      if (!srcChat || !targetIds.length || !ids.length) return;
+      pfEnsureMessageIds(srcChat);
+      const msgs = srcChat.messages.filter(m => ids.includes(m.id) && !m.deleted).map(m => ({ ...m }));
+      if (!msgs.length) return;
+
+      const note = (document.getElementById('pf-fwd-note')?.value || '').trim();
+      const showTag = Boolean(document.getElementById('pf-fwd-tag-chk')?.checked);
+      const curU = (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+      const senderName = (curU && curU.name) || 'Agente';
+      const t = getTenant();
+      const btn = document.getElementById('pf-fwd-submit-btn');
+      if (btn) btn.disabled = true;
+
+      let sentCount = 0;
+      for (const tid of targetIds) {
+        const dest = (t.chats || []).find(ch => ch.id === tid);
+        if (!dest) continue;
+        const isWa = dest.channel === 'whatsapp' && typeof pfOnlyDigits === 'function' && pfOnlyDigits(dest.waPhone || dest.phone).length >= 7 && window.pfIsWaSendEnabled && window.pfIsWaSendEnabled();
+        const tgTarget = (dest.channel === 'telegram' && typeof pfGetTgChatTarget === 'function') ? pfGetTgChatTarget(dest) : '';
+        const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
+
+        const itemsToSend = [];
+        if (note) itemsToSend.push({ text: note, forwarded: false, catalogCard: null });
+        msgs.forEach(m => itemsToSend.push({
+          text: m.text || (m.filename ? `[Archivo reenviado: ${m.filename}]` : (m.catalogCard ? `${m.catalogCard.name} — $${Number(m.catalogCard.priceUsd || 0).toFixed(2)}` : '')),
+          forwarded: showTag,
+          catalogCard: m.catalogCard ? { ...m.catalogCard } : null
+        }));
+
+        for (const item of itemsToSend) {
+          if (!item.text && !item.catalogCard) continue;
+          const nowMs = Date.now();
+          const newMsg = {
+            id: pfGenerateMsgId(),
+            sender: 'agent',
+            senderName,
+            text: item.text,
+            time: getTime(),
+            fullTime: getFullDateTime(),
+            timestampMs: nowMs,
+            forwarded: item.forwarded,
+            ...(item.catalogCard ? { catalogCard: item.catalogCard } : {}),
+            status: (isWa || isTg) ? 'sending' : 'local_only'
+          };
+          dest.messages.push(newMsg);
+          dest.lastActivityMs = nowMs;
+          sentCount += 1;
+
+          if (isWa) {
+            try {
+              const res = await pfSendViaWaBridge(dest.waPhone || dest.phone, item.text, { senderRole: 'agent', senderName });
+              if (res.ok) {
+                newMsg.status = res.wamid ? 'sent_api' : 'sent_bridge';
+                newMsg.wamid = res.wamid || '';
+                newMsg.statusDetail = res.wamid ? `Meta ID: ${res.wamid}` : `HTTP ${res.httpStatus} Bridge`;
+              } else {
+                newMsg.status = 'failed';
+                newMsg.errorCode = res.code || null;
+                newMsg.statusDetail = res.reason || 'Error enviando por WhatsApp API';
+              }
+            } catch (_) {
+              newMsg.status = 'failed';
+            }
+          } else if (isTg) {
+            try {
+              const res = await pfSendViaTgBridge(tgTarget, item.text, { senderRole: 'agent', senderName });
+              if (res.ok) {
+                newMsg.status = 'sent_api';
+                if (res.messageId) newMsg.tgMessageId = String(res.messageId);
+                newMsg.statusDetail = res.messageId ? `Telegram msg #${res.messageId}` : 'Enviado por Telegram Bot';
+              } else {
+                newMsg.status = 'failed';
+                newMsg.errorCode = res.code || null;
+                newMsg.statusDetail = res.reason || 'Error enviando por Telegram API';
+              }
+            } catch (_) {
+              newMsg.status = 'failed';
+            }
+          }
+        }
+      }
+
+      if (typeof pfRecordJsonSyncEvent === 'function') {
+        pfRecordJsonSyncEvent({ type: 'forward_msg', targetTab: 'chats', targetId: srcChat.id, label: `${msgs.length} mensaje(s) reenviado(s) a ${targetIds.length} chat(s)` });
+      }
+      if (typeof logAudit === 'function') {
+        logAudit('CRM', 'Info', `${msgs.length} mensaje(s) reenviado(s) desde ${srcChat.name} hacia ${targetIds.length} destino(s) por ${senderName}.`);
+      }
+
+      pfSaveAppState();
+      closeModal('modal-msg-forward');
+      if (btn) btn.disabled = false;
+      window.pfMsgUI.forwardMsgIds = [];
+      if (window.pfMsgUI.selectMode) pfExitMsgSelectMode();
+      renderChatList();
+      renderActiveChat();
+      showToast(`Reenviado (${sentCount} envío(s) en ${targetIds.length} chat(s))`, 'success');
+    };
+
+    // --- Crear Incidencia únicamente con los mensajes seleccionados ---
+    window.pfCreateIncidentFromSelectedMsgs = function() {
+      const c = getChat();
+      const list = pfGetSelectedMsgsOrdered().filter(m => !m.deleted);
+      if (!c || !list.length) { showToast('Selecciona al menos un mensaje para crear la incidencia.', 'warning'); return; }
+      if (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.createFromChat === 'function') {
+        const subsetChat = { ...c, messages: list };
+        const chLabel = (typeof CHANNEL_META !== 'undefined' && CHANNEL_META[c.channel]?.name) || c.channel;
+        const created = window.__pfIncidentsApi.createFromChat(subsetChat, chLabel);
+        if (created) {
+          logAudit('CRM', 'Info', `Incidencia ${created.id} creada con ${list.length} mensaje(s) seleccionado(s) de ${c.name}.`);
+          pfExitMsgSelectMode();
+          showToast(`Incidencia creada con ${list.length} mensaje(s) — clic para abrir`, 'success', () => {
+            switchView('pulsedesk');
+            if (window.__pfIncidentsApi.openThread) window.__pfIncidentsApi.openThread(created.id);
+          });
+          return;
+        }
+      }
+      showToast('No se pudo crear la incidencia desde los mensajes seleccionados.', 'warning');
+    };
+
+    // Atajo global Esc para salir del modo selección / cerrar modales / menú contextual
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const ctx = document.getElementById('pf-msg-ctx-menu');
+        if (ctx && !ctx.classList.contains('hidden')) { pfCloseMsgContextMenu(); return; }
+        const fwd = document.getElementById('modal-msg-forward');
+        const del = document.getElementById('modal-msg-delete');
+        if (fwd && !fwd.classList.contains('hidden')) { closeModal('modal-msg-forward'); return; }
+        if (del && !del.classList.contains('hidden')) { closeModal('modal-msg-delete'); return; }
+        if (window.pfMsgUI && window.pfMsgUI.selectMode) { pfExitMsgSelectMode(); }
+      }
+    });
     </script>
 </body>
 </html>
