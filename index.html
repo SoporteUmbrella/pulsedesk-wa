@@ -629,6 +629,108 @@
             line-height: 1.3;
         }
 
+        /* ===== PULSEFLOW ENTERPRISE v32: MULTIMODAL, VE, MARKETING & SAAS ===== */
+        :root {
+            --pf-accent: #10b981;
+            --pf-accent-dark: #059669;
+        }
+        .pf-bubble-internal {
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.58) 0%, rgba(69, 26, 3, 0.65) 100%) !important;
+            border: 1px dashed rgba(251, 191, 36, 0.58) !important;
+            color: #fef3c7 !important;
+        }
+        html[data-theme="light"] .pf-bubble-internal {
+            background: #fffbeb !important;
+            border: 1px dashed #d97706 !important;
+            color: #78350f !important;
+        }
+        .pf-chat-escalated {
+            background-color: rgba(136, 19, 55, 0.22) !important;
+            border-left: 3px solid #f43f5e !important;
+        }
+        html[data-theme="light"] .pf-chat-escalated {
+            background-color: #fff1f2 !important;
+            border-left: 3px solid #e11d48 !important;
+        }
+        #pf-composer-autocomplete {
+            box-shadow: 0 18px 42px -12px rgba(0,0,0,0.9), 0 0 0 1px rgba(16,185,129,0.22);
+        }
+        html[data-theme="light"] #pf-composer-autocomplete {
+            background-color: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            box-shadow: 0 18px 40px -14px rgba(15,23,42,0.24) !important;
+        }
+        .pf-sla-ok { background: rgba(6,78,59,0.55); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+        .pf-sla-warn { background: rgba(120,53,15,0.55); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+        .pf-sla-breach { background: rgba(136,19,55,0.65); color: #fda4af; border: 1px solid rgba(244,63,94,0.55); animation: pfPulse 1.4s ease-in-out infinite; }
+        html[data-theme="light"] .pf-sla-ok { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+        html[data-theme="light"] .pf-sla-warn { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+        html[data-theme="light"] .pf-sla-breach { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+        .pf-catalog-chat-card {
+            background: rgba(0, 0, 0, 0.30);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 0.9rem;
+            overflow: hidden;
+            margin-top: 0.35rem;
+            max-width: 265px;
+        }
+        html[data-theme="light"] .pf-bubble-in .pf-catalog-chat-card {
+            background: #ffffff !important;
+            border-color: #d4e0db !important;
+        }
+        .pf-receipt-box {
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-radius: 0.85rem;
+            padding: 0.6rem 0.72rem;
+            margin-top: 0.4rem;
+            font-size: 10.5px;
+        }
+        .pf-receipt-box.dup {
+            border-color: rgba(244, 63, 94, 0.72) !important;
+            background: rgba(136, 19, 55, 0.36) !important;
+        }
+        #view-catalog input, #view-catalog select, #view-catalog textarea,
+        #view-campaigns input, #view-campaigns select, #view-campaigns textarea,
+        #view-saas input, #view-saas select, #view-saas textarea,
+        #modal-bcv input, #modal-quote-pdf input, #modal-quote-pdf select, #modal-quote-pdf textarea,
+        #modal-quick-replies input, #modal-quick-replies textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        html[data-theme="light"] #view-catalog input:not([type="checkbox"]),
+        html[data-theme="light"] #view-catalog select,
+        html[data-theme="light"] #view-catalog textarea,
+        html[data-theme="light"] #view-campaigns input:not([type="checkbox"]),
+        html[data-theme="light"] #view-campaigns select,
+        html[data-theme="light"] #view-campaigns textarea,
+        html[data-theme="light"] #view-saas input:not([type="checkbox"]):not([type="color"]),
+        html[data-theme="light"] #view-saas select,
+        html[data-theme="light"] #view-saas textarea,
+        html[data-theme="light"] #modal-bcv input,
+        html[data-theme="light"] #modal-quote-pdf input:not([type="checkbox"]),
+        html[data-theme="light"] #modal-quote-pdf select,
+        html[data-theme="light"] #modal-quote-pdf textarea,
+        html[data-theme="light"] #modal-quick-replies input,
+        html[data-theme="light"] #modal-quick-replies textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd8d2 !important;
+        }
+        html[data-theme="light"] #view-catalog,
+        html[data-theme="light"] #view-campaigns,
+        html[data-theme="light"] #view-saas {
+            background-color: var(--pf-bg-canvas) !important;
+        }
+        #pf-quote-preview-paper {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+        #pf-quote-preview-paper * { color: inherit; }
+        html[data-theme="light"] #pf-bcv-modal-rate { color: #047857 !important; }
+
+
         /* ===== PANEL DE NOTIFICACIONES GLOBAL (z-[92], ABRIBLE EN TODO MÓDULO) ===== */
         #pf-notif-backdrop {
             position: fixed;
@@ -2304,6 +2406,19 @@
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
+            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; SaaS</p>
+            <button onclick="switchView('catalog')" id="nav-catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-store w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Catálogo &amp; Cotizador</span>
+            </button>
+            <button onclick="switchView('campaigns')" id="nav-campaigns" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-bullhorn w-5 text-center text-sm text-amber-400"></i>
+                <span class="hidden xl:inline">Campañas &amp; Broadcasts</span>
+            </button>
+            <button onclick="switchView('saas')" id="nav-saas" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-cubes w-5 text-center text-sm text-cyan-400"></i>
+                <span class="hidden xl:inline">SaaS · Marca &amp; Webhooks</span>
+            </button>
         </nav>
 
         <!-- Usuario Activo en Sidebar -->
@@ -2350,6 +2465,10 @@
             <button onclick="switchView('users'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
+            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; SaaS</p>
+            <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
+            <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
+            <button onclick="switchView('saas'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
             <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
             <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
             <button onclick="toggleMobileNav(); pfLogout();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
@@ -2383,6 +2502,10 @@
                     <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
                     <span id="header-user-name" class="text-xs font-bold text-white max-w-[140px] truncate">—</span>
                     <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
+                </button>
+                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0">
+                    <i class="fa-solid fa-coins text-amber-400 text-[11px]"></i>
+                    <span id="pf-header-bcv-label" class="font-mono whitespace-nowrap">BCV: —</span>
                 </button>
                 <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
@@ -2506,6 +2629,9 @@
                             <input type="checkbox" id="ai-autopilot-toggle" onchange="toggleChatAI(this.checked)" class="sr-only peer">
                             <span class="w-7 h-4 bg-slate-700 rounded-full relative transition shrink-0 peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-3"></span>
                         </label>
+                        <span id="active-chat-sentiment-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0"></span>
+                        <span id="active-chat-sla-badge" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0"></span>
+                        <button type="button" onclick="openQuoteModalForActiveChat()" title="Generar Cotización en PDF (USD + Bs. BCV)" class="px-2.5 py-1.5 bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-file-pdf"></i><span class="hidden 2xl:inline">Cotizar PDF</span></button>
                         <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm shrink-0">
                             <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Crear Incidencia</span><span class="hidden lg:inline 2xl:hidden">Incidencia</span>
                         </button>
@@ -2534,10 +2660,14 @@
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="inline-flex bg-[#0d1110] p-0.5 rounded-xl border border-slate-800">
                             <button type="button" id="mode-agent-btn" onclick="setComposerMode('agent')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"><i class="fa-solid fa-headset mr-1"></i>Agente</button>
-                            <button type="button" id="mode-passenger-btn" onclick="setComposerMode('passenger')" class="px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition"><i class="fa-solid fa-user mr-1"></i>Simular cliente</button>
+                            <button type="button" id="mode-internal-btn" onclick="setComposerMode('internal')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition"><i class="fa-solid fa-lock mr-1"></i>Nota interna</button>
+                            <button type="button" id="mode-passenger-btn" onclick="setComposerMode('passenger')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition"><i class="fa-solid fa-user mr-1"></i>Simular cliente</button>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
                             <button type="button" id="composer-wa-window-pill" onclick="handleWaWindowPillClick()" class="hidden px-2.5 py-1 rounded-lg text-[10px] font-bold border transition items-center gap-1 shrink-0"></button>
+                            <button type="button" onclick="openQuickRepliesModal()" title="Atajos /slash con variables" class="text-[10.5px] font-bold text-slate-200 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-bolt text-amber-400"></i><span class="hidden sm:inline">/Atajos</span></button>
+                            <button type="button" onclick="openCatalogPickerModal()" title="Enviar producto o paquete del catálogo" class="text-[10.5px] font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-store"></i><span class="hidden sm:inline">Catálogo</span></button>
+                            <button type="button" onclick="openAiToolsRunnerModal()" title="Ejecutar Agente IA con Function Calling" class="text-[10.5px] font-bold text-violet-300 bg-violet-950/60 hover:bg-violet-900/70 border border-violet-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-screwdriver-wrench"></i><span class="hidden sm:inline">IA Tools</span></button>
                             <button type="button" onclick="suggestAIReply()" id="btn-suggest-ai" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir IA
                             </button>
@@ -2583,6 +2713,7 @@
                         </div>
                     </div>
 
+                    <div id="pf-composer-autocomplete" class="hidden rounded-2xl bg-[#070908] border border-slate-700 p-1.5 max-h-52 overflow-y-auto space-y-0.5 text-xs"></div>
                     <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2 relative">
                         <!-- Botón de Adjuntar con menú desplegable -->
                         <div class="relative shrink-0">
@@ -2609,7 +2740,7 @@
                                 </button>
                             </div>
                         </div>
-                        <textarea id="message-input" rows="2" onpaste="pfHandleChatPaste(event)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleSendMessage(event);}" placeholder="Escribe un mensaje o pega/arrastra imagen, audio o archivo..." class="flex-1 resize-none bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition"></textarea>
+                        <textarea id="message-input" rows="2" oninput="pfHandleComposerInput(event)" onpaste="pfHandleChatPaste(event)" onkeydown="pfHandleComposerKeydown(event)" placeholder="Escribe mensaje, /pagomovil para atajos, @agente en nota interna..." class="flex-1 resize-none bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition"></textarea>
                         <button type="button" id="btn-voice-record" onclick="toggleVoiceRecording()" title="Grabar nota de voz" class="h-[60px] w-11 bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl transition flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-microphone text-sm"></i>
                         </button>
@@ -3198,6 +3329,7 @@
           <option value="ALL">Estado: Todos</option>
           <option value="Pendiente">Pendiente</option>
           <option value="En Proceso">En Proceso</option>
+          <option value="Pago por conciliar">Pago por conciliar</option>
           <option value="Resuelto">Resuelto</option>
         </select>
 
@@ -4103,6 +4235,261 @@
         </main>
     </div>
 
+
+        <!-- ================================================================= -->
+        <!-- VISTA 8: CATÁLOGO INTERACTIVO & COTIZADOR PDF (USD + Bs. BCV)     -->
+        <!-- ================================================================= -->
+        <main id="view-catalog" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-store text-sm"></i></div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Catálogo Interactivo &amp; Cotizador PDF</h2>
+                            <p class="text-xs text-slate-400 truncate">Productos, servicios o paquetes turísticos con precios en <strong>USD y Bs. (tasa BCV en vivo)</strong> listos para enviar al chat</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="openBcvModal()" class="px-3 py-2 bg-amber-950/70 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-xs font-bold rounded-xl"><i class="fa-solid fa-coins mr-1"></i>Tasa BCV</button>
+                        <button type="button" onclick="openQuoteModalForActiveChat()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-file-pdf mr-1"></i>Crear Cotización PDF</button>
+                        <button type="button" onclick="pfOpenCatalogItemForm()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Producto</button>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <input id="cat-search" type="text" oninput="renderCatalogView()" placeholder="Buscar producto, SKU, paquete o categoría..." class="flex-1 min-w-[220px] rounded-xl px-3.5 py-2 text-xs border">
+                    <span id="cat-bcv-note" class="text-[11px] font-mono text-amber-300 bg-amber-950/45 border border-amber-500/35 px-3 py-1.5 rounded-xl">Tasa BCV: —</span>
+                </div>
+                <div id="cat-form-card" class="hidden pf-admin-card p-5 space-y-3 text-xs">
+                    <div class="flex items-center justify-between"><h3 class="font-bold text-white text-sm">Guardar Producto / Servicio / Paquete</h3><button type="button" onclick="document.getElementById('cat-form-card').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
+                    <form onsubmit="pfSaveCatalogItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <input type="hidden" id="cat-edit-id">
+                        <div class="sm:col-span-4"><label class="block font-semibold text-slate-300 mb-1">Nombre *</label><input id="cat-name" required type="text" placeholder="Ej. Boleto CCS-PMV Ida y Vuelta" class="w-full rounded-xl px-3 py-2 border"></div>
+                        <div class="sm:col-span-2"><label class="block font-semibold text-slate-300 mb-1">SKU</label><input id="cat-sku" type="text" placeholder="PAQ-01" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Categoría</label><input id="cat-category" type="text" placeholder="Turismo / Software / Soporte" class="w-full rounded-xl px-3 py-2 border"></div>
+                        <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Precio USD *</label><input id="cat-price" required type="number" step="0.01" min="0" placeholder="120.00" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        <div class="sm:col-span-5"><label class="block font-semibold text-slate-300 mb-1">URL Foto (opcional) o subir archivo</label><input id="cat-photo-url" type="text" placeholder="https://... o deja vacío y sube abajo" class="w-full rounded-xl px-3 py-2 border"></div>
+                        <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Subir Foto</label><input id="cat-photo-file" type="file" accept="image/*" onchange="pfHandleCatalogPhotoPicked(event)" class="w-full rounded-xl px-2 py-1.5 border text-[10px]"></div>
+                        <div class="sm:col-span-4"><label class="block font-semibold text-slate-300 mb-1">Disponibilidad / Stock</label><input id="cat-stock" type="text" value="Disponible" class="w-full rounded-xl px-3 py-2 border"></div>
+                        <div class="sm:col-span-12"><label class="block font-semibold text-slate-300 mb-1">Descripción / Qué incluye</label><textarea id="cat-desc" rows="2" placeholder="Incluye equipaje de mano, soporte 24/7, garantía..." class="w-full rounded-xl p-2.5 border"></textarea></div>
+                        <div class="sm:col-span-12 flex justify-end gap-2">
+                            <button type="button" onclick="document.getElementById('cat-form-card').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Cancelar</button>
+                            <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar en Catálogo</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 9: CAMPAÑAS MASIVAS (BROADCASTS) & SEGUIMIENTO 48H          -->
+        <!-- ================================================================= -->
+        <main id="view-campaigns" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/80 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-bullhorn text-sm"></i></div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Campañas Masivas (Broadcasts) &amp; Seguimiento 48 h</h2>
+                            <p class="text-xs text-slate-400 truncate">Envío por lotes con <em>rate-limiting</em>, consentimiento opt-in y plantillas Meta aprobadas para recuperar cotizaciones</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="pfRunFollowUp48hCheck()" class="px-3.5 py-2 bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Detectar cotizaciones &gt;48 h</button>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-5 pf-admin-card p-5 space-y-3.5 text-xs">
+                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-paper-plane text-amber-400"></i>Nueva Campaña por Lotes</h3>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Nombre de la campaña *</label><input id="cmp-name" type="text" placeholder="Ej. Seguimiento Cotizaciones 48h" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div><label class="block font-semibold text-slate-300 mb-1">Canal</label><select id="cmp-channel" onchange="pfUpdateCampaignAudiencePreview()" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="all">Todos</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="gmail">Gmail</option></select></div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">Área</label><select id="cmp-area" onchange="pfUpdateCampaignAudiencePreview()" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="all">Todas</option><option value="Ventas">Ventas</option><option value="Soporte">Soporte</option><option value="Operaciones">Operaciones</option><option value="Facturación">Facturación</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div><label class="block font-semibold text-slate-300 mb-1">Segmento</label><select id="cmp-segment" onchange="pfUpdateCampaignAudiencePreview()" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="all">Todos los chats</option><option value="stale48h">Sin respuesta &gt;48 h</option><option value="unread">Sin leer / Pendientes</option><option value="quoted">Con cotización enviada</option></select></div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">Espera entre envíos (seg)</label><input id="cmp-delay" type="number" min="1" max="15" value="2" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div><label class="block font-semibold text-slate-300 mb-1">Tipo de envío</label><select id="cmp-type" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="text">Mensaje con variables</option><option value="template">Plantilla Meta (WhatsApp)</option></select></div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">Nombre Plantilla Meta</label><input id="cmp-template" type="text" value="hello_world" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                    </div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Mensaje (usa <code>{{cliente}}</code>, <code>{{tasa_bcv}}</code>, <code>{{empresa}}</code>)</label><textarea id="cmp-message" rows="3" placeholder="Hola {{cliente}}! Seguimos a tu orden en {{empresa}}. Hoy nuestra tasa oficial BCV es {{tasa_bcv}} Bs/USD..." class="w-full rounded-xl p-2.5 border"></textarea></div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold"><input id="cmp-optin" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5"><span>Confirmo que el segmento tiene consentimiento (opt-in)</span></label>
+                    <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-center justify-between"><span class="text-slate-400">Audiencia estimada:</span><strong id="cmp-audience-count" class="text-emerald-400 font-mono text-sm">0 contactos</strong></div>
+                    <div class="flex gap-2">
+                        <button type="button" id="cmp-start-btn" onclick="pfStartBroadcastCampaign()" class="flex-1 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl"><i class="fa-solid fa-play mr-1"></i>Iniciar envío por lotes</button>
+                        <button type="button" id="cmp-stop-btn" onclick="pfStopBroadcastCampaign()" class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl"><i class="fa-solid fa-stop mr-1"></i>Detener</button>
+                    </div>
+                    <div id="cmp-progress-wrap" class="hidden space-y-1">
+                        <div class="flex justify-between text-[10.5px] text-slate-300"><span id="cmp-progress-label">Enviando...</span><span id="cmp-progress-pct" class="font-mono">0%</span></div>
+                        <div class="pf-progress-track"><div id="cmp-progress-bar" class="pf-progress-fill bg-amber-500" style="width:0%"></div></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="pf-admin-card p-5 space-y-3 text-xs">
+                        <h3 class="font-bold text-white text-sm">Regla de Seguimiento Automático (48 h)</h3>
+                        <p class="text-slate-400">Detecta automáticamente los chats que recibieron cotización o mensaje de Ventas y llevan más de 48 horas sin respuesta para lanzar un seguimiento en 1 clic.</p>
+                        <div id="cmp-followup-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+                    </div>
+                    <div class="pf-admin-card p-5 space-y-3 text-xs">
+                        <h3 class="font-bold text-white text-sm">Historial de Campañas Enviadas</h3>
+                        <div id="cmp-history-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 10: SAAS · CUOTAS, MARCA BLANCA, ROUTING/SLA & WEBHOOKS     -->
+        <!-- ================================================================= -->
+        <main id="view-saas" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-cubes text-sm"></i></div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">SaaS · Planes, Marca Blanca, SLA &amp; Automatización</h2>
+                            <p class="text-xs text-slate-400 truncate">Control de cuotas por empresa, White-Label, datos bancarios VE, Round-Robin/SLA y webhooks hacia Make / n8n / Zapier</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 overflow-x-auto">
+                        <button type="button" id="saas-tab-btn-plans" onclick="switchSaasTab('plans')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shrink-0">Planes &amp; Cuotas</button>
+                        <button type="button" id="saas-tab-btn-brand" onclick="switchSaasTab('brand')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Marca Blanca &amp; Pagos</button>
+                        <button type="button" id="saas-tab-btn-routing" onclick="switchSaasTab('routing')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Routing, SLA &amp; IA</button>
+                        <button type="button" id="saas-tab-btn-webhooks" onclick="switchSaasTab('webhooks')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Make / n8n / Zapier</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5 text-xs">
+                <!-- TAB 1: PLANES & CUOTAS -->
+                <div id="saas-panel-plans" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="pf-admin-card p-4 space-y-2 border-slate-700">
+                            <div class="flex justify-between"><strong class="text-white text-sm">Plan Básico</strong><span class="font-mono font-bold text-emerald-400">$49/mes</span></div>
+                            <p class="text-slate-400">3 usuarios · 2 canales · 1,000 msgs IA · 500k tokens/mes</p>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Básico')" class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">Asignar a empresa activa</button>
+                        </div>
+                        <div class="pf-admin-card p-4 space-y-2 border-sky-500/40">
+                            <div class="flex justify-between"><strong class="text-sky-300 text-sm">Plan Pro</strong><span class="font-mono font-bold text-sky-300">$99/mes</span></div>
+                            <p class="text-slate-400">10 usuarios · 4 canales · 5,000 msgs IA · 2.5M tokens/mes</p>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Pro')" class="w-full py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold">Asignar a empresa activa</button>
+                        </div>
+                        <div class="pf-admin-card p-4 space-y-2 border-emerald-500/50">
+                            <div class="flex justify-between"><strong class="text-emerald-300 text-sm">Plan Enterprise</strong><span class="font-mono font-bold text-emerald-300">$199/mes</span></div>
+                            <p class="text-slate-400">50 usuarios · 6 canales · 25,000 msgs IA · 15M tokens/mes</p>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Enterprise')" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Asignar a empresa activa</button>
+                        </div>
+                    </div>
+                    <div id="saas-quota-usage-card" class="pf-admin-card p-5 space-y-3"></div>
+                    <div class="pf-admin-card p-5 space-y-3">
+                        <div class="flex justify-between items-center"><h3 class="font-bold text-white text-sm">Resumen Multi-Empresa (MRR Estimado)</h3><strong id="saas-mrr-total" class="text-emerald-400 font-mono text-sm">$0/mes</strong></div>
+                        <div id="saas-tenants-table" class="overflow-x-auto"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MARCA BLANCA & DATOS DE PAGO VE -->
+                <div id="saas-panel-brand" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <form onsubmit="pfSaveBrandingSettings(event)" class="pf-admin-card p-5 space-y-3">
+                        <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-palette text-cyan-400 mr-1.5"></i>Modo Marca Blanca (White-Label)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Nombre comercial visible</label><input id="wl-brand-name" type="text" placeholder="Ej. MargaritaSky CRM" class="w-full rounded-xl px-3 py-2 border"></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Subdominio propio</label><input id="wl-subdomain" type="text" placeholder="crm.margaritasky.com" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Color corporativo principal</label><div class="flex gap-2 items-center"><input id="wl-color" type="color" value="#10b981" class="h-9 w-12 rounded cursor-pointer border-0 bg-transparent"><span id="wl-color-hex" class="font-mono text-slate-300">#10b981</span></div></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">RIF / Tax ID</label><input id="wl-rif" type="text" placeholder="J-50123456-7 / EIN" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        </div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">URL del Logo o subir imagen</label><div class="flex gap-2"><input id="wl-logo-url" type="text" placeholder="https://... o sube archivo" class="flex-1 rounded-xl px-3 py-2 border"><input type="file" accept="image/*" onchange="pfHandleWlLogoUpload(event)" class="w-32 rounded-xl px-2 py-1.5 border text-[10px]"></div></div>
+                        <p class="text-[10.5px] text-slate-400">Al guardar, el logo, nombre y color se aplican al encabezado, menú lateral y a todas las cotizaciones PDF de esta empresa. El endpoint <code>/api/saas-config?action=resolve_host</code> permite mapear el subdominio automáticamente en Vercel.</p>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="pfResetBranding()" class="px-3.5 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Restaurar PulseFlow</button>
+                            <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Aplicar Marca Blanca</button>
+                        </div>
+                    </form>
+
+                    <form onsubmit="pfSavePaymentDetails(event)" class="pf-admin-card p-5 space-y-3">
+                        <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-building-columns text-amber-400 mr-1.5"></i>Datos de Pago (VE / LATAM · para <code>/pagomovil</code> y PDF)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Banco Pago Móvil</label><input id="pay-pm-bank" type="text" placeholder="0102 · Banco de Venezuela" class="w-full rounded-xl px-3 py-2 border"></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Teléfono Pago Móvil</label><input id="pay-pm-phone" type="text" placeholder="0414-5550199" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Cédula / RIF Pago Móvil</label><input id="pay-pm-id" type="text" placeholder="J-50123456-7" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Cuenta Zelle</label><input id="pay-zelle" type="text" placeholder="pagos@empresa.com" class="w-full rounded-xl px-3 py-2 border"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Binance Pay ID / Correo</label><input id="pay-binance" type="text" placeholder="Pay ID: 123456789" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Cuenta Bancaria / Titular</label><input id="pay-transfer" type="text" placeholder="Cuenta Corriente / Titular" class="w-full rounded-xl px-3 py-2 border"></div>
+                        </div>
+                        <div class="flex justify-end"><button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold">Guardar Datos de Pago</button></div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: ROUTING, SLA & IA AUTÓNOMA -->
+                <div id="saas-panel-routing" class="hidden pf-admin-card p-5 space-y-4">
+                    <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-route text-emerald-400 mr-1.5"></i>Reglas de Enrutamiento (Round-Robin), SLA &amp; IA Multimodal</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Estrategia de asignación automática</label><select id="rt-strategy" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="round_robin">Round-Robin (turnos rotativos equitativos)</option><option value="least_busy">Menor carga (agente con menos chats)</option><option value="manual">Manual (sin auto-asignación)</option></select></div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block font-semibold text-slate-300 mb-1">Alerta SLA Advertencia (min)</label><input id="rt-sla-warn" type="number" min="1" max="180" value="5" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                                <div><label class="block font-semibold text-slate-300 mb-1">Alerta SLA Crítico (min)</label><input id="rt-sla-breach" type="number" min="2" max="720" value="15" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                            </div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Palabras clave de escalamiento (sentimiento crítico)</label><input id="rt-keywords" type="text" value="reembolso,estafa,fraude,demanda,devolución,devolucion,denuncia,engaño,engano,molesto,pesimo,pésimo" class="w-full rounded-xl px-3 py-2 border"></div>
+                        </div>
+                        <div class="space-y-2.5 pt-1">
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-transcribe" type="checkbox" checked class="accent-emerald-500 w-4 h-4"><span>Transcribir automáticamente notas de voz con Gemini Audio</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-receipt" type="checkbox" checked class="accent-amber-500 w-4 h-4"><span>Analizar comprobantes de pago con Visión IA y mover a <em>Pago por conciliar</em></span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-sentiment" type="checkbox" checked class="accent-rose-500 w-4 h-4"><span>Detectar frustración/quejas, pausar bot y marcar chat en rojo</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-hitl-tools" type="checkbox" checked class="accent-violet-500 w-4 h-4"><span><strong>Human-in-the-Loop:</strong> pedir confirmación antes de ejecutar Function Calling</span></label>
+                            <button type="button" onclick="pfAutoAssignUnassignedChats()" class="mt-2 px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold"><i class="fa-solid fa-shuffle mr-1"></i>Ejecutar Round-Robin ahora</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-end"><button type="button" onclick="pfSaveRoutingSettings()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar Reglas</button></div>
+                </div>
+
+                <!-- TAB 4: WEBHOOKS SALIENTES (MAKE / N8N / ZAPIER) -->
+                <div id="saas-panel-webhooks" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <form onsubmit="pfSaveOutboundWebhook(event)" class="lg:col-span-5 pf-admin-card p-5 space-y-3">
+                        <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-diagram-project text-violet-400 mr-1.5"></i>Nuevo Webhook Saliente</h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div><label class="block font-semibold text-slate-300 mb-1">Nombre</label><input id="who-name" required type="text" placeholder="Flujo Google Sheets" class="w-full rounded-xl px-3 py-2 border"></div>
+                            <div><label class="block font-semibold text-slate-300 mb-1">Plataforma</label><select id="who-platform" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="n8n">n8n</option><option value="Make">Make.com</option><option value="Zapier">Zapier</option><option value="ERP">ERP / Propio</option></select></div>
+                        </div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">URL HTTPS destino *</label><input id="who-url" required type="url" placeholder="https://hook.us1.make.com/..." class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">Secreto HMAC (opcional · autogenerado si vacío)</label><input id="who-secret" type="password" placeholder="Firma X-PulseFlow-Signature" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                        <div class="space-y-1">
+                            <span class="block font-semibold text-slate-300">Eventos que disparan este Webhook:</span>
+                            <div class="grid grid-cols-2 gap-1 text-[10.5px] text-slate-300" id="who-events-grid">
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="card.won" checked class="accent-emerald-500">card.won</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="card.created" checked class="accent-emerald-500">card.created</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="receipt.pending" checked class="accent-amber-500">receipt.pending</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="receipt.duplicate" class="accent-rose-500">receipt.duplicate</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="chat.escalated" class="accent-rose-500">chat.escalated</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="quote.pdf_created" class="accent-sky-500">quote.pdf_created</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="campaign.sent" class="accent-violet-500">campaign.sent</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="bcv.updated" class="accent-amber-500">bcv.updated</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-violet-600 hover:bg-violet-500 text-white font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Registrar Webhook</button>
+                    </form>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="pf-admin-card p-5 space-y-2.5">
+                            <div class="flex justify-between items-center"><h3 class="font-bold text-white text-sm">Webhooks Configurados</h3><button type="button" onclick="pfLoadOutboundWebhooks(true)" class="text-emerald-400 font-bold text-[11px]"><i class="fa-solid fa-rotate mr-1"></i>Refrescar</button></div>
+                            <div id="who-list" class="space-y-2"></div>
+                        </div>
+                        <div class="pf-admin-card p-5 space-y-2.5">
+                            <h3 class="font-bold text-white text-sm">Registro de Entregas (Últimas)</h3>
+                            <div id="who-logs" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
     <!-- ===================================================================== -->
     <!-- MODALES                                                               -->
     <!-- ===================================================================== -->
@@ -4138,6 +4525,7 @@
             <select id="formStatus" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-white">
               <option value="Pendiente">Pendiente</option>
               <option value="En Proceso">En Proceso</option>
+              <option value="Pago por conciliar">Pago por conciliar</option>
               <option value="Resuelto">Resuelto</option>
             </select>
           </div>
@@ -4314,6 +4702,7 @@
           <select id="threadStatusSelect" class="w-full px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-800 bg-obsidian-900 text-white">
             <option value="Pendiente">Pendiente</option>
             <option value="En Proceso">En Proceso</option>
+            <option value="Pago por conciliar">Pago por conciliar</option>
             <option value="Resuelto">Resuelto</option>
           </select>
         </div>
@@ -5875,6 +6264,118 @@
         </div>
     </div>
 
+
+    <!-- Modal: Tasa Oficial BCV & Conversor USD ↔ Bs. -->
+    <div id="modal-bcv" onclick="if(event.target===this) closeModal('modal-bcv')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-amber-500/40 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5"><i class="fa-solid fa-coins text-amber-400 text-lg"></i><div><h3 class="font-bold text-white text-sm">Tasa Oficial BCV (USD / EUR → Bs.)</h3><p id="pf-bcv-source" class="text-[10.5px] text-slate-400">Sincronización diaria automática</p></div></div>
+                <button type="button" onclick="closeModal('modal-bcv')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0d1110] border border-amber-500/30 flex items-center justify-between gap-3">
+                <div><span class="text-[10.5px] text-slate-400 uppercase font-bold">USD Oficial BCV</span><p id="pf-bcv-modal-rate" class="text-2xl font-extrabold text-amber-300 font-mono">— Bs.</p><p id="pf-bcv-updated" class="text-[10px] text-slate-500 mt-0.5">—</p></div>
+                <button type="button" onclick="pfRefreshBcvRate(true)" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#0a0f0d] border border-slate-800">
+                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Monto USD ($)</label><input id="bcv-calc-usd" type="number" step="0.01" value="100" oninput="pfConvertBcv('usd')" class="w-full rounded-xl px-3 py-2 font-mono border"></div>
+                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Monto Bolívares (Bs.)</label><input id="bcv-calc-bs" type="number" step="0.01" oninput="pfConvertBcv('bs')" class="w-full rounded-xl px-3 py-2 font-mono border"></div>
+            </div>
+            <form onsubmit="pfSaveManualBcv(event)" class="pt-2 border-t border-slate-800 space-y-2">
+                <label class="block font-bold text-slate-300">Ajuste manual de respaldo (solo si bcv.org.ve no responde)</label>
+                <div class="flex gap-2">
+                    <input id="bcv-manual-usd" type="number" step="0.0001" placeholder="Ej. 52.4500" class="flex-1 rounded-xl px-3 py-2 font-mono border">
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Fijar tasa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Generador de Cotizaciones en PDF (Logo + USD/Bs. BCV) -->
+    <div id="modal-quote-pdf" onclick="if(event.target===this) closeModal('modal-quote-pdf')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-amber-500/40 overflow-hidden text-xs">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5"><i class="fa-solid fa-file-pdf text-amber-400 text-lg"></i><div><h3 class="font-bold text-white text-sm">Generador de Cotizaciones PDF (USD + Bs. BCV)</h3><p class="text-[10.5px] text-slate-400">Genera PDF real sin dependencias externas y envíalo al chat, Drive y Gmail</p></div></div>
+                <button type="button" onclick="closeModal('modal-quote-pdf')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-6 space-y-3">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div><label class="block font-semibold text-slate-300 mb-1">Cliente</label><input id="qt-client" type="text" oninput="pfRenderQuotePreview()" class="w-full rounded-xl px-3 py-2 border"></div>
+                        <div><label class="block font-semibold text-slate-300 mb-1">Teléfono / Correo</label><input id="qt-phone" type="text" oninput="pfRenderQuotePreview()" class="w-full rounded-xl px-3 py-2 border"></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-300">Ítems de la cotización</span>
+                        <div class="flex gap-1.5">
+                            <select id="qt-catalog-pick" class="rounded-lg px-2 py-1 text-[10.5px] border max-w-[160px]"></select>
+                            <button type="button" onclick="pfAddCatalogItemToQuote()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Catálogo</button>
+                            <button type="button" onclick="pfAddCustomQuoteRow()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold">+ Manual</button>
+                        </div>
+                    </div>
+                    <div id="qt-items-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer"><input id="qt-iva-toggle" type="checkbox" onchange="pfRenderQuotePreview()" class="accent-emerald-500"><span>Aplicar IVA (16%)</span></label>
+                        <label class="inline-flex items-center gap-1.5 text-amber-300 cursor-pointer"><input id="qt-show-bs" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-amber-500"><span>Mostrar Bs. (BCV)</span></label>
+                    </div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Notas / Validez</label><textarea id="qt-notes" rows="2" oninput="pfRenderQuotePreview()" class="w-full rounded-xl p-2.5 border">Cotización válida por 48 horas. Pagos disponibles vía Pago Móvil (BCV), Zelle y Binance Pay.</textarea></div>
+                </div>
+                <div class="lg:col-span-6">
+                    <div id="pf-quote-preview-paper" class="rounded-xl p-5 shadow-xl border border-slate-300 space-y-3 text-[11px]"></div>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-end gap-2 shrink-0">
+                <button type="button" onclick="closeModal('modal-quote-pdf')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Cerrar</button>
+                <button type="button" onclick="pfDownloadQuotePdf()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold"><i class="fa-solid fa-download mr-1"></i>Descargar PDF</button>
+                <button type="button" onclick="pfSendQuotePdfToChat()" class="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al Chat + Drive/Gmail</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Gestor de Respuestas Rápidas (/slash con variables) -->
+    <div id="modal-quick-replies" onclick="if(event.target===this) closeModal('modal-quick-replies')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-800 overflow-hidden text-xs">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-bolt text-amber-400 mr-1.5"></i>Respuestas Rápidas con Variables (<code>/slash</code>)</h3>
+                <button type="button" onclick="closeModal('modal-quick-replies')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <form onsubmit="pfSaveQuickReply(event)" class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="qr-cmd" required type="text" placeholder="/pagomovil" class="rounded-xl px-3 py-2 font-mono border">
+                        <input id="qr-title" required type="text" placeholder="Datos Pago Móvil" class="sm:col-span-2 rounded-xl px-3 py-2 border">
+                    </div>
+                    <textarea id="qr-body" required rows="2" placeholder="Hola {{cliente}}, paga vía Pago Móvil: {{pago_movil}} · Tasa BCV: {{tasa_bcv}} Bs/USD" class="w-full rounded-xl p-2.5 border"></textarea>
+                    <p class="text-[10px] text-slate-400">Variables: <code>{{cliente}}</code> <code>{{telefono}}</code> <code>{{empresa}}</code> <code>{{tasa_bcv}}</code> <code>{{pago_movil}}</code> <code>{{zelle}}</code> <code>{{binance}}</code> <code>{{transferencia}}</code> <code>{{agente}}</code></p>
+                    <div class="flex justify-end"><button type="submit" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar Atajo</button></div>
+                </form>
+                <div id="qr-list" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Selector rápido de Catálogo dentro del Chat -->
+    <div id="modal-catalog-picker" onclick="if(event.target===this) closeModal('modal-catalog-picker')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-cyan-500/35 overflow-hidden text-xs">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-store text-cyan-400 mr-1.5"></i>Enviar Tarjeta de Catálogo al Chat</h3>
+                <button type="button" onclick="closeModal('modal-catalog-picker')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cat-picker-list" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Modal: IA Autónoma / Function Calling (Human-in-the-Loop) -->
+    <div id="modal-ai-tools" onclick="if(event.target===this) closeModal('modal-ai-tools')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-violet-500/40 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-violet-400 text-base"></i><div><h3 class="font-bold text-white text-sm">Agente IA · Function Calling en Vivo</h3><p class="text-[10.5px] text-slate-400">Herramientas: crear_incidencia, mover_kanban, consultar_catalogo, tasa_bcv, cotizar, escalar</p></div></div>
+                <button type="button" onclick="closeModal('modal-ai-tools')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div><label class="block font-semibold text-slate-300 mb-1">Instrucción para el Agente IA sobre el chat activo:</label><textarea id="ait-prompt" rows="2" placeholder="Ej. Analiza este chat, consulta la tasa BCV y crea la incidencia si falta seguimiento." class="w-full rounded-xl p-2.5 border bg-[#0d1110] border-slate-700"></textarea></div>
+            <button type="button" id="ait-run-btn" onclick="pfRunAgentFunctionCalling()" class="w-full py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ejecutar análisis autónomo</button>
+            <div id="ait-results" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
     <!-- Modal Nueva Empresa -->
     <div id="modal-new-tenant" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
@@ -6427,7 +6928,8 @@
                 'nav-ai-training': 'ai-training',
                 'nav-users': 'users',
                 'nav-audit': 'audit',
-                'nav-reports': 'reports'
+                'nav-reports': 'reports',
+                'nav-saas': 'users'
             };
             Object.entries(map).forEach(([id, view]) => {
                 const el = document.getElementById(id);
@@ -6695,6 +7197,7 @@
             if (typeof pfRefreshDriveStatus === 'function') setTimeout(() => pfRefreshDriveStatus(false), 500);
             if (typeof pfRefreshGmailStatus === 'function') setTimeout(() => pfRefreshGmailStatus(false), 580);
             if (typeof pfRefreshIgStatus === 'function') setTimeout(() => pfRefreshIgStatus(false), 660);
+            if (typeof pfBootV32AfterAuth === 'function') setTimeout(() => pfBootV32AfterAuth(), 720);
             if (typeof restartIgBridgeTimer === 'function') { try { restartIgBridgeTimer(); } catch (_) {} }
             if (typeof pfLoadTrainingFromServer === 'function') {
                 setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 400);
@@ -7017,6 +7520,7 @@
             if (typeof pfSandboxHistory !== 'undefined') pfSandboxHistory = [];
             renderAll();
             if (typeof pfLoadTrainingFromServer === 'function') pfLoadTrainingFromServer(id, false);
+            if (typeof pfApplyTenantBranding === 'function') pfApplyTenantBranding();
             showToast(`Empresa activa: ${getTenant().name}`, 'info');
         }
 
@@ -7055,7 +7559,7 @@
                 return;
             }
             appState.currentView = view;
-            ['inbox', 'pulsedesk', 'json', 'ai-training', 'users', 'audit', 'reports'].forEach(v => {
+            ['inbox', 'pulsedesk', 'json', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
@@ -7070,6 +7574,9 @@
             if (view === 'users') renderUsersPanel();
             if (view === 'audit') renderAuditLog();
             if (view === 'reports') renderReports();
+            if (view === 'catalog' && typeof renderCatalogView === 'function') renderCatalogView();
+            if (view === 'campaigns' && typeof renderCampaignsView === 'function') renderCampaignsView();
+            if (view === 'saas' && typeof renderSaasView === 'function') renderSaasView();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             ['inbox', 'pulsedesk', 'json'].forEach(k => {
                 const mb = document.getElementById(`mbn-${k}`);
@@ -7657,9 +8164,10 @@
                 'PROTOCOLO DE ESCALAMIENTO:',
                 'Si la solicitud del cliente encaja en las Reglas de Escalamiento o no tienes la información confirmada en la Base de Conocimiento, responde amablemente indicando que un agente humano le atenderá e incluye exactamente la etiqueta [ESCALAR_HUMANO] al final de tu respuesta.',
                 '',
+                typeof pfGetGeminiExtraContext === 'function' ? pfGetGeminiExtraContext() : '',
                 'BASE DE CONOCIMIENTO OFICIAL (Prioriza siempre estos datos y nunca inventes precios):',
                 kbText || '(Sin datos adicionales cargados aún)'
-            ].join('\n');
+            ].filter(Boolean).join('\n');
         }
 
         function pfBuildChatContents(chat, maxMsgs = 10) {
@@ -7738,7 +8246,7 @@
                 const res = await fn();
                 return Object.assign({}, res, { ms: Date.now() - t0 });
             };
-            const [authRes, waRes, tgRes, gmRes, drvRes, gmlRes, igRes] = await Promise.all([
+            const [authRes, waRes, tgRes, gmRes, drvRes, gmlRes, igRes, bcvRes, whoRes, saasRes] = await Promise.all([
                 timed(() => pfAuthFetch('GET', null, '?action=status')),
                 timed(async () => {
                     const base = (window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge';
@@ -7754,7 +8262,10 @@
                 timed(() => pfRefreshGeminiStatus(false).then(r => r || { ok: false, status: 0, data: { error: pfGeminiRuntime.lastStatus } })),
                 timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/drive-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
                 timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/gmail-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
-                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} })))
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/ig-bridge', 'GET', null, '?action=status') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/bcv', 'GET', null, '?action=rate') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/webhooks-out', 'GET', null, '?action=list') : Promise.resolve({ ok: false, status: 404, data: {} }))),
+                timed(() => (typeof pfApiJsonFetch === 'function' ? pfApiJsonFetch('/api/saas-config', 'GET', null, '?action=tenant_bundle') : Promise.resolve({ ok: false, status: 404, data: {} })))
             ]);
 
             const card = (title, ok, badge, ms, lines, btnHtml) => `
@@ -7814,7 +8325,19 @@
                     `Almacén: <span class="text-slate-200">${escapeHtml(igRes.data?.persistence || '—')}</span>`,
                     `Webhooks: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.webhookEvents ?? 0))}</span>`,
                     `In/Out: <span class="text-slate-200">${escapeHtml(String(igRes.data?.stats?.totalIn ?? 0))}/${escapeHtml(String(igRes.data?.stats?.totalOut ?? 0))}</span>`
-                ], `<button type="button" onclick="openIgConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-pink-500/35 text-[10px] font-bold text-pink-300">Abrir Instagram</button>`)
+                ], `<button type="button" onclick="openIgConnectModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-pink-500/35 text-[10px] font-bold text-pink-300">Abrir Instagram</button>`),
+                card('api/bcv.js', Boolean(bcvRes.ok && bcvRes.data?.rate?.usd), bcvRes.ok && bcvRes.data?.rate?.usd ? 'OK' : (bcvRes.status === 404 ? 'Falta' : 'Manual'), bcvRes.ms, [
+                    `Tasa USD: <span class="text-amber-300 font-mono">${escapeHtml(bcvRes.data?.rate?.usd ? bcvRes.data.rate.usd + ' Bs.' : '—')}</span>`,
+                    `Fuente: <span class="text-slate-200">${escapeHtml(bcvRes.data?.rate?.source || '—')}</span>`
+                ], `<button type="button" onclick="openBcvModal()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-amber-500/35 text-[10px] font-bold text-amber-300">Abrir BCV</button>`),
+                card('api/webhooks-out.js', Boolean(whoRes.ok), whoRes.ok ? 'OK' : 'Falta', whoRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(whoRes.data?.persistence || '—')}</span>`,
+                    `Hooks: <span class="text-slate-200">${escapeHtml(String((whoRes.data?.hooks || []).length))}</span>`
+                ], `<button type="button" onclick="switchView('saas'); switchSaasTab('webhooks');" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-violet-500/35 text-[10px] font-bold text-violet-300">Webhooks</button>`),
+                card('api/saas-config.js', Boolean(saasRes.ok), saasRes.ok ? 'OK' : 'Falta', saasRes.ms, [
+                    `Almacén: <span class="text-slate-200">${escapeHtml(saasRes.data?.persistence || '—')}</span>`,
+                    `White-Label / Cuotas: <span class="text-emerald-300">Activo</span>`
+                ], `<button type="button" onclick="switchView('saas')" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-slate-800 border border-cyan-500/35 text-[10px] font-bold text-cyan-300">Abrir SaaS</button>`)
             ].join('');
 
             if (showToastFeedback) showToast('Estado de APIs del servidor actualizado.', 'info');
@@ -11941,6 +12464,9 @@
                         c.lastActivityMs = msgObj.timestampMs;
                         c.messages.push(msgObj);
                         renderActiveChat(); renderChatList(); pfSaveAppState();
+                        if (typeof pfGetTenantRouting === 'function' && pfGetTenantRouting().autoTranscribeVoice && typeof pfTranscribeDataUrl === 'function') {
+                            pfTranscribeDataUrl(c, msgObj, dataUrl, finalMime);
+                        }
                         // Opcional: si Google Drive está configurado con auto-subida, respaldar y verificar también la nota de voz
                         if (typeof pfDriveConfig !== 'undefined' && pfDriveConfig.autoUploadFiles && pfDriveState.configured) {
                             pfStoreAndVerifyAttachment(c, msgObj, dataUrl, { sendDrive: true, sendGmail: false });
@@ -12075,8 +12601,10 @@
                 const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
                 const last = c.messages[c.messages.length - 1];
                 const sel = c.id === appState.selectedChatId;
+                const escCls = c.escalatedAlert ? 'pf-chat-escalated' : (sel ? 'bg-emerald-950/45 border-l-[3px] border-emerald-500' : 'hover:bg-[#0d1110] border-l-[3px] border-transparent');
+                const slaChip = typeof pfRenderChatSlaChip === 'function' ? pfRenderChatSlaChip(c) : '';
                 return `
-                <div onclick="selectChat('${c.id}')" class="p-3 cursor-pointer flex gap-3 transition ${sel ? 'bg-emerald-950/45 border-l-[3px] border-emerald-500' : 'hover:bg-[#0d1110] border-l-[3px] border-transparent'}">
+                <div onclick="selectChat('${c.id}')" class="p-3 cursor-pointer flex gap-3 transition ${escCls}">
                     <div class="w-10 h-10 rounded-full bg-[#131a18] border border-slate-700/70 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 relative">
                         ${getInitials(c.name)}
                         <span class="w-4 h-4 rounded-full ${cm.bg} text-white flex items-center justify-center text-[9px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070908]"><i class="${cm.icon}"></i></span>
@@ -12085,7 +12613,7 @@
                         <div class="flex justify-between items-center gap-2"><h4 class="font-bold text-xs text-white truncate">${escapeHtml(c.name)}</h4><span class="text-[10px] text-slate-500 shrink-0">${last?.time || ''}</span></div>
                         <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(last?.text || 'Sin mensajes aún...')}</p>
                         <div class="flex items-center justify-between gap-2 mt-1.5">
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-slate-300 truncate">${escapeHtml(c.area)} • ${escapeHtml(c.assignee)}</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-slate-300 truncate">${c.escalatedAlert ? '🚨 ' : ''}${escapeHtml(c.area)} • ${escapeHtml(c.assignee)}</span>${slaChip}
                             ${c.unread > 0 ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
                         </div>
                     </div>
@@ -12233,11 +12761,15 @@
             cb.innerHTML = `<i class="${cm.icon}"></i><span>${cm.name}</span>`;
             document.getElementById('active-chat-area-badge').textContent = c.area;
             document.getElementById('ai-autopilot-toggle').checked = Boolean(c.aiEnabled);
+            if (typeof pfUpdateChatHeaderBadges === 'function') pfUpdateChatHeaderBadges(c);
 
             if (!c.messages || !c.messages.length) {
                 msgBox.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-slate-500 text-xs gap-2"><i class="fa-regular fa-comment-dots text-2xl text-emerald-500/40"></i><p>No hay mensajes en este chat aún.<br>Escribe abajo para enviar${c.channel === 'whatsapp' ? ' por API de WhatsApp' : (c.channel === 'telegram' ? ' por Telegram Bot API' : '')}.</p></div>`;
             } else {
                 msgBox.innerHTML = c.messages.map(m => {
+                    if (m.sender === 'internal') {
+                        return `<div class="flex justify-center"><div class="max-w-[85%] pf-bubble-internal rounded-xl px-3.5 py-2 shadow-sm text-xs"><div class="flex items-center justify-between gap-2 text-[10px] font-bold mb-0.5"><span><i class="fa-solid fa-lock mr-1"></i>Nota interna · ${escapeHtml(m.senderName || 'Equipo')} (solo visible aquí)</span><span class="opacity-75">${escapeHtml(m.time || '')}</span></div><p class="whitespace-pre-line leading-relaxed">${typeof pfHighlightMentions === 'function' ? pfHighlightMentions(m.text) : escapeHtml(m.text)}</p></div></div>`;
+                    }
                     if (m.sender === 'passenger') {
                         return `<div class="flex justify-start"><div class="max-w-[78%] pf-bubble-in rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}<div class="flex items-center justify-end gap-2 mt-1"><span class="text-[10px] text-slate-400">${m.source ? escapeHtml(m.source) + ' · ' : ''}${escapeHtml(m.time || '')}</span></div></div></div>`;
                     }
@@ -12289,17 +12821,19 @@
             appState.composerMode = mode;
             const agentBtn = document.getElementById('mode-agent-btn');
             const passBtn = document.getElementById('mode-passenger-btn');
+            const intBtn = document.getElementById('mode-internal-btn');
             const sendLbl = document.getElementById('btn-send-label');
             const inp = document.getElementById('message-input');
             const voiceBtn = document.getElementById('btn-voice-record');
             const c = getChat();
             if (agentBtn) agentBtn.className = mode === 'agent' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
             if (passBtn) passBtn.className = mode === 'passenger' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
-            if (sendLbl) sendLbl.textContent = mode === 'agent' ? 'Enviar' : 'Simular';
+            if (intBtn) intBtn.className = mode === 'internal' ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white transition' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition';
+            if (sendLbl) sendLbl.textContent = mode === 'agent' ? 'Enviar' : (mode === 'internal' ? 'Guardar nota' : 'Simular');
             if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || mode !== 'agent');
             if (inp) inp.placeholder = mode === 'agent'
-                ? 'Escribe un mensaje (Enter envía, Shift+Enter nueva línea)...'
-                : 'Simula mensaje entrante del CLIENTE (llamará a Gemini IA)...';
+                ? 'Escribe mensaje, /pagomovil para atajos...'
+                : (mode === 'internal' ? 'Nota privada interna (usa @agente para mencionar; el cliente NO lo verá)...' : 'Simula mensaje entrante del CLIENTE (probará Sentimiento + IA)...');
         }
 
         async function handleSendMessage(e) {
@@ -12310,6 +12844,10 @@
             if (inp) inp.value = '';
             if (pendingAtt && typeof pfSendPendingAttachment === 'function') {
                 await pfSendPendingAttachment(c, txt, pendingAtt);
+                return;
+            }
+            if (appState.composerMode === 'internal') {
+                pfPostInternalNoteToChat(c, txt);
                 return;
             }
             if (appState.composerMode === 'agent') {
@@ -12379,7 +12917,9 @@
             } else {
                 c.lastActivityMs = Date.now();
                 c.lastInboundMs = Date.now();
-                c.messages.push({ sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación' });
+                const simMsg = { sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación' };
+                c.messages.push(simMsg);
+                if (typeof pfRunSentimentGuardOnMessage === 'function') pfRunSentimentGuardOnMessage(c, txt, simMsg);
                 if (typeof pfRecordJsonSyncEvent === 'function') {
                     pfRecordJsonSyncEvent({
                         type: 'incoming_chat',
@@ -15765,6 +16305,8 @@
 
                 const actions = [];
                 if (m.localCacheId) actions.push(`<button type="button" onclick="pfDownloadCachedMedia('${safeId}','${safeFn}')" class="px-2 py-0.5 rounded bg-black/35 hover:bg-black/55 border border-white/15 text-[9.5px] font-semibold"><i class="fa-solid fa-download mr-1"></i>Descargar</button>`);
+                if (m.type === 'audio' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfTranscribeMessageAudio('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-sky-950/75 hover:bg-sky-900 border border-sky-400/40 text-sky-200 text-[9.5px] font-bold"><i class="fa-solid fa-waveform-lines mr-1"></i>Transcribir IA</button>`);
+                if (m.type === 'image' && (m.localCacheId || m.mediaId)) actions.push(`<button type="button" onclick="pfAnalyzeMessageReceipt('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-amber-950/75 hover:bg-amber-900 border border-amber-400/40 text-amber-200 text-[9.5px] font-bold"><i class="fa-solid fa-receipt mr-1"></i>Analizar Comprobante</button>`);
                 if (!(drv && drv.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', true, false)" class="px-2 py-0.5 rounded bg-amber-950/65 hover:bg-amber-900/80 border border-amber-400/35 text-amber-200 text-[9.5px] font-bold"><i class="fa-brands fa-google-drive mr-1"></i>Subir Drive</button>`);
                 if (!(gml && gml.id) && m.localCacheId) actions.push(`<button type="button" onclick="pfManualRouteMsgToDriveGmail('${safeMsgTs}', false, true)" class="px-2 py-0.5 rounded bg-rose-950/65 hover:bg-rose-900/80 border border-rose-400/35 text-rose-200 text-[9.5px] font-bold"><i class="fa-solid fa-envelope mr-1"></i>Enviar Gmail</button>`);
                 if ((drv && drv.id) || (gml && gml.id)) actions.push(`<button type="button" onclick="pfVerifyMessageAttachment('${safeMsgTs}')" class="px-2 py-0.5 rounded bg-emerald-950/75 hover:bg-emerald-900/90 border border-emerald-400/45 text-emerald-200 text-[9.5px] font-bold"><i class="fa-solid fa-shield-check mr-1"></i>Verificar</button>`);
@@ -15782,6 +16324,7 @@
                         ${actions.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${actions.join('')}</div>` : ''}
                     </div>`;
             }
+            if (typeof pfRenderV32MessageExtras === 'function') body += pfRenderV32MessageExtras(m);
             return body;
         }
 
@@ -16595,6 +17138,1294 @@
             }
         }
 
+
+        // =====================================================================
+        // MÓDULO v32: MULTIMODAL IA, BCV, PDF, CATÁLOGO, CAMPAÑAS, /SLASH,
+        // NOTAS @AGENTE, ROUND-ROBIN/SLA, CUOTAS SAAS, WHITE-LABEL & WEBHOOKS
+        // =====================================================================
+        const PF_BCV_KEY = 'pulseflow_bcv_v1';
+        const PF_SAAS_LOCAL_KEY = 'pulseflow_saas_ext_v1';
+        const PF_RECEIPTS_LOCAL_KEY = 'pulseflow_receipts_v1';
+
+        const PF_PLAN_PRESETS = {
+            'Básico': { name: 'Básico', priceUsd: 49, maxUsers: 3, maxChannels: 2, maxAiMessages: 1000, maxTokens: 500000, maxBroadcasts: 500 },
+            'Pro': { name: 'Pro', priceUsd: 99, maxUsers: 10, maxChannels: 4, maxAiMessages: 5000, maxTokens: 2500000, maxBroadcasts: 3000 },
+            'Enterprise': { name: 'Enterprise', priceUsd: 199, maxUsers: 50, maxChannels: 6, maxAiMessages: 25000, maxTokens: 15000000, maxBroadcasts: 20000 }
+        };
+
+        const DEFAULT_QUICK_REPLIES = [
+            { cmd: '/pagomovil', title: 'Datos Pago Móvil (BCV)', body: 'Hola {{cliente}}, para confirmar por Pago Móvil:\n🏦 Banco: {{pm_bank}}\n📱 Teléfono: {{pm_phone}}\n🪪 RIF/CI: {{pm_id}}\n💵 Tasa BCV hoy: {{tasa_bcv}} Bs./USD\nAl transferir envía la captura aquí para verificarla.' },
+            { cmd: '/zelle', title: 'Datos Zelle', body: 'Hola {{cliente}}, puedes realizar tu pago vía Zelle a: {{zelle}} (Titular: {{empresa}}). Envíanos el comprobante y tu nombre completo.' },
+            { cmd: '/binance', title: 'Datos Binance Pay', body: 'Hola {{cliente}}, pago rápido USDT sin comisión vía Binance Pay: {{binance}}. Comparte la captura de confirmación.' },
+            { cmd: '/bcv', title: 'Tasa Oficial BCV', body: 'La tasa oficial del BCV vigente hoy es {{tasa_bcv}} Bs. por USD. ¿Deseas que te preparemos tu cotización en USD y Bolívares?' },
+            { cmd: '/requisitos', title: 'Requisitos Generales', body: 'Hola {{cliente}}, para procesar tu solicitud en {{empresa}} por favor indícanos: nombre completo, documento/RIF, correo y método de pago preferido.' },
+            { cmd: '/horario', title: 'Horario de Atención', body: 'En {{empresa}} te atendemos de lunes a viernes 8:00 AM - 6:00 PM (ET). ¡Escríbenos y {{agente}} te responde!' }
+        ];
+
+        const DEFAULT_CATALOG = [
+            { id: 'cat-1', sku: 'PF-START', name: 'Implementación PulseFlow CRM', category: 'Software', priceUsd: 250, stock: 'Disponible', photoUrl: '', desc: 'Configuración omnicanal (WA, TG, IG, Drive, Gmail) + entrenamiento IA inicial.' },
+            { id: 'cat-2', sku: 'PF-PRO', name: 'Suscripción Mensual Plan Pro', category: 'SaaS', priceUsd: 99, stock: 'Activa', photoUrl: '', desc: 'Hasta 10 agentes, 4 canales, 5,000 mensajes IA y cotizador PDF USD/Bs.' },
+            { id: 'cat-3', sku: 'UM-SUP', name: 'Paquete Soporte Técnico Prioritario', category: 'Soporte', priceUsd: 75, stock: 'Disponible', photoUrl: '', desc: 'Atención SLA < 5 min, monitoreo de webhooks y respaldo Drive/Gmail.' }
+        ];
+
+        const pfBcvState = { usd: 0, eur: 0, source: 'Sin sincronizar', updatedAt: '', isManual: false };
+        let pfCampaignRunning = false;
+        let pfCampaignStopFlag = false;
+        let pfQuoteItems = [];
+        let pfRrIndex = 0;
+
+        function pfEnsureTenantExt(t) {
+            if (!t) return {};
+            if (!t.ext) {
+                try {
+                    const all = JSON.parse(localStorage.getItem(PF_SAAS_LOCAL_KEY) || '{}');
+                    t.ext = all[t.id] || {};
+                } catch (_) { t.ext = {}; }
+            }
+            if (!t.ext.plan) t.ext.plan = Object.assign({}, PF_PLAN_PRESETS['Enterprise']);
+            if (!t.ext.branding) t.ext.branding = { name: '', logoUrl: '', accent: '#10b981', subdomain: '', rif: '' };
+            if (!t.ext.payments) t.ext.payments = { pmBank: '0102 · Banco de Venezuela', pmPhone: '', pmId: '', zelle: '', binance: '', transfer: '' };
+            if (!t.ext.routing) t.ext.routing = { strategy: 'round_robin', slaWarnMin: 5, slaBreachMin: 15, keywords: 'reembolso,estafa,fraude,demanda,devolución,devolucion,denuncia,engaño,engano,molesto,pesimo,pésimo', autoTranscribeVoice: true, autoAnalyzeReceipt: true, autoSentiment: true, hitlTools: true };
+            if (!Array.isArray(t.ext.catalog)) t.ext.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+            if (!Array.isArray(t.ext.quickReplies)) t.ext.quickReplies = JSON.parse(JSON.stringify(DEFAULT_QUICK_REPLIES));
+            if (!Array.isArray(t.ext.campaigns)) t.ext.campaigns = [];
+            return t.ext;
+        }
+
+        function pfSaveTenantExtLocal(t) {
+            if (!t) return;
+            try {
+                const all = JSON.parse(localStorage.getItem(PF_SAAS_LOCAL_KEY) || '{}');
+                all[t.id] = t.ext;
+                localStorage.setItem(PF_SAAS_LOCAL_KEY, JSON.stringify(all));
+            } catch (_) {}
+        }
+
+        async function pfSaveTenantExtSection(section, data) {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            ext[section] = data;
+            pfSaveTenantExtLocal(t);
+            return pfApiJsonFetch('/api/saas-config', 'POST', { action: 'save_tenant_section', tenantId: t.id, section, data });
+        }
+
+        function pfGetTenantRouting() {
+            return pfEnsureTenantExt(getTenant()).routing;
+        }
+
+        function pfFmtBs(usd) {
+            if (!pfBcvState.usd || pfBcvState.usd <= 0) return '— Bs.';
+            const bs = Number(usd || 0) * Number(pfBcvState.usd);
+            return `${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+        }
+
+        function pfGetGeminiExtraContext() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const lines = [];
+            if (pfBcvState.usd > 0) lines.push(`TASA OFICIAL BCV ACTUAL: ${pfBcvState.usd.toFixed(4)} Bs./USD (${pfBcvState.source}). Muestra siempre precios en USD y su equivalente en Bs.`);
+            if (ext.payments.pmPhone || ext.payments.zelle || ext.payments.binance) {
+                lines.push(`MÉTODOS DE PAGO OFICIALES: Pago Móvil (${ext.payments.pmBank} · ${ext.payments.pmPhone} · ${ext.payments.pmId}) | Zelle: ${ext.payments.zelle} | Binance Pay: ${ext.payments.binance}`);
+            }
+            if (ext.catalog.length) {
+                lines.push('CATÁLOGO VIGENTE: ' + ext.catalog.slice(0, 12).map(p => `${p.name} ($${p.priceUsd}${pfBcvState.usd ? ' / ' + pfFmtBs(p.priceUsd) : ''})`).join(' | '));
+            }
+            return lines.join('\n');
+        }
+
+        // -------------------- 1. TASA OFICIAL BCV --------------------
+        function pfUpdateBcvUI() {
+            const lbl = document.getElementById('pf-header-bcv-label');
+            const mr = document.getElementById('pf-bcv-modal-rate');
+            const src = document.getElementById('pf-bcv-source');
+            const upd = document.getElementById('pf-bcv-updated');
+            const catNote = document.getElementById('cat-bcv-note');
+            const txt = pfBcvState.usd > 0 ? `${pfBcvState.usd.toFixed(2)} Bs.` : 'Configurar';
+            if (lbl) lbl.textContent = `BCV: ${txt}`;
+            if (mr) mr.textContent = pfBcvState.usd > 0 ? `${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Sin tasa';
+            if (src) src.textContent = pfBcvState.source || 'Sincronización diaria';
+            if (upd) upd.textContent = pfBcvState.updatedAt ? `Actualizado: ${String(pfBcvState.updatedAt).slice(0, 16).replace('T', ' ')}${pfBcvState.eur ? ` · EUR: ${pfBcvState.eur.toFixed(2)} Bs.` : ''}` : 'Pulsa Actualizar o ingresa una tasa manual.';
+            if (catNote) catNote.textContent = pfBcvState.usd > 0 ? `Tasa BCV: ${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Tasa BCV: pulsa el botón superior';
+            pfConvertBcv('usd');
+        }
+
+        async function pfLoadBcvLocal() {
+            try {
+                const s = JSON.parse(localStorage.getItem(PF_BCV_KEY) || 'null');
+                if (s && Number(s.usd) > 0) Object.assign(pfBcvState, s);
+            } catch (_) {}
+            pfUpdateBcvUI();
+        }
+
+        async function pfRefreshBcvRate(force = false) {
+            const r = force
+                ? await pfApiJsonFetch('/api/bcv', 'POST', { action: 'refresh' })
+                : await pfApiJsonFetch('/api/bcv', 'GET', null, '?action=rate');
+            if (r.ok && r.data && r.data.rate && Number(r.data.rate.usd) > 0) {
+                Object.assign(pfBcvState, r.data.rate);
+                try { localStorage.setItem(PF_BCV_KEY, JSON.stringify(pfBcvState)); } catch (_) {}
+                pfUpdateBcvUI();
+                if (force) {
+                    pfDispatchOutboundWebhook('bcv.updated', pfBcvState);
+                    showToast(`Tasa BCV actualizada: ${pfBcvState.usd.toFixed(4)} Bs./USD`, 'success');
+                }
+            } else if (force) {
+                showToast(r.data?.error || 'No se pudo conectar con /api/bcv. Puedes fijarla manualmente.', 'warning');
+            }
+        }
+
+        function openBcvModal() {
+            openModal('modal-bcv');
+            pfUpdateBcvUI();
+            if (!pfBcvState.usd) pfRefreshBcvRate(false);
+        }
+
+        function pfConvertBcv(dir) {
+            const uEl = document.getElementById('bcv-calc-usd');
+            const bEl = document.getElementById('bcv-calc-bs');
+            if (!uEl || !bEl || !pfBcvState.usd) return;
+            if (dir === 'usd') {
+                const u = Number(uEl.value || 0);
+                bEl.value = (u * pfBcvState.usd).toFixed(2);
+            } else {
+                const b = Number(bEl.value || 0);
+                uEl.value = (b / pfBcvState.usd).toFixed(2);
+            }
+        }
+
+        async function pfSaveManualBcv(e) {
+            e.preventDefault();
+            const val = Number(document.getElementById('bcv-manual-usd')?.value || 0);
+            if (!val || val <= 0) { showToast('Ingresa un valor válido.', 'warning'); return; }
+            const rec = { usd: val, eur: 0, source: 'Override manual (Admin)', isManual: true, updatedAt: new Date().toISOString() };
+            Object.assign(pfBcvState, rec);
+            try { localStorage.setItem(PF_BCV_KEY, JSON.stringify(pfBcvState)); } catch (_) {}
+            pfUpdateBcvUI();
+            const r = await pfApiJsonFetch('/api/bcv', 'POST', { action: 'set_manual', usd: val });
+            pfDispatchOutboundWebhook('bcv.updated', pfBcvState);
+            logAudit('CRM', 'Info', `Tasa BCV fijada manualmente en ${val.toFixed(4)} Bs./USD.`);
+            showToast(r.ok ? `Tasa BCV guardada en servidor: ${val.toFixed(4)} Bs.` : `Tasa guardada localmente: ${val.toFixed(4)} Bs.`, 'success');
+        }
+
+        // -------------------- 2. OUTBOUND WEBHOOKS (MAKE / N8N / ZAPIER) --------------------
+        async function pfDispatchOutboundWebhook(event, data = {}) {
+            try {
+                const t = getTenant();
+                await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'dispatch', tenantId: t.id, event, data });
+            } catch (_) {}
+        }
+
+        async function pfSaveOutboundWebhook(e) {
+            e.preventDefault();
+            const t = getTenant();
+            const events = Array.from(document.querySelectorAll('#who-events-grid input:checked')).map(x => x.value);
+            const r = await pfApiJsonFetch('/api/webhooks-out', 'POST', {
+                action: 'save',
+                tenantId: t.id,
+                name: document.getElementById('who-name').value.trim(),
+                platform: document.getElementById('who-platform').value,
+                url: document.getElementById('who-url').value.trim(),
+                secret: document.getElementById('who-secret').value.trim(),
+                events
+            });
+            if (!r.ok) { showToast(r.data?.error || 'Error guardando webhook', 'error'); return; }
+            document.getElementById('who-name').value = '';
+            document.getElementById('who-url').value = '';
+            document.getElementById('who-secret').value = '';
+            showToast('Webhook saliente registrado con firma HMAC.', 'success');
+            pfLoadOutboundWebhooks(false);
+        }
+
+        async function pfLoadOutboundWebhooks(toast = false) {
+            const t = getTenant();
+            const [rH, rL] = await Promise.all([
+                pfApiJsonFetch('/api/webhooks-out', 'GET', null, `?action=list&tenantId=${encodeURIComponent(t.id)}`),
+                pfApiJsonFetch('/api/webhooks-out', 'GET', null, `?action=logs&tenantId=${encodeURIComponent(t.id)}`)
+            ]);
+            const el = document.getElementById('who-list');
+            const logsEl = document.getElementById('who-logs');
+            const hooks = rH.ok && Array.isArray(rH.data.hooks) ? rH.data.hooks : [];
+            const logs = rL.ok && Array.isArray(rL.data.logs) ? rL.data.logs : [];
+            if (el) {
+                el.innerHTML = hooks.length ? hooks.map(h => `
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1"><strong class="text-white">${escapeHtml(h.name)}</strong> <span class="px-1.5 py-0.5 rounded bg-violet-950 text-violet-300 text-[9.5px] font-bold">${escapeHtml(h.platform)}</span><p class="font-mono text-[10px] text-slate-400 truncate">${escapeHtml(h.url)}</p><p class="text-[9.5px] text-emerald-300/90 mt-0.5">${(h.events || []).map(escapeHtml).join(' · ')}</p></div>
+                        <div class="flex gap-1.5 shrink-0"><button type="button" onclick="pfTestOutboundWebhook('${escapeHtml(h.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-500/35 font-bold">Probar</button><button type="button" onclick="pfDeleteOutboundWebhook('${escapeHtml(h.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-500/35 font-bold"><i class="fa-solid fa-trash"></i></button></div>
+                    </div>`).join('') : `<p class="text-slate-500 text-center py-4">Sin webhooks salientes registrados aún.</p>`;
+            }
+            if (logsEl) {
+                logsEl.innerHTML = logs.length ? logs.map(l => `
+                    <div class="p-2 rounded-lg bg-[#0a0f0d] border border-slate-800 flex justify-between gap-2 text-[10.5px]"><span><strong class="${l.ok ? 'text-emerald-400' : 'text-rose-400'}">${l.ok ? 'OK' : 'FAIL'}</strong> ${escapeHtml(l.event)} → ${escapeHtml(l.hookName || '')} (${l.status || l.error || ''})</span><span class="font-mono text-slate-500">${escapeHtml((l.at || '').slice(11, 19))}</span></div>`).join('') : `<p class="text-slate-500 text-center py-3">Sin entregas registradas.</p>`;
+            }
+            if (toast) showToast('Webhooks actualizados.', 'info');
+        }
+
+        async function pfTestOutboundWebhook(id) {
+            const t = getTenant();
+            const r = await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'test', tenantId: t.id, id });
+            showToast(r.ok ? 'Webhook entregado correctamente (HTTP 2xx) ✓' : `Fallo entrega: ${r.data?.delivery?.error || r.data?.error || 'Error'}`, r.ok ? 'success' : 'warning');
+            pfLoadOutboundWebhooks(false);
+        }
+
+        async function pfDeleteOutboundWebhook(id) {
+            const t = getTenant();
+            await pfApiJsonFetch('/api/webhooks-out', 'POST', { action: 'delete', tenantId: t.id, id });
+            pfLoadOutboundWebhooks(false);
+        }
+
+        // -------------------- 3. NOTAS INTERNAS + @MENCIONES + /SLASH --------------------
+        function pfHighlightMentions(txt) {
+            return escapeHtml(txt || '').replace(/@([A-Za-zÀ-ÿ0-9_.-]+)/g, '<span class="font-extrabold underline decoration-amber-400">@$1</span>');
+        }
+
+        function pfPostInternalNoteToChat(chat, txt) {
+            const u = getCurrentUser();
+            const tsMs = Date.now();
+            chat.messages.push({
+                sender: 'internal',
+                senderName: (u && u.name) || 'Agente',
+                text: txt,
+                time: getTime(),
+                fullTime: getFullDateTime(),
+                timestampMs: tsMs
+            });
+            chat.lastActivityMs = tsMs;
+            const mentions = (txt.match(/@([A-Za-zÀ-ÿ0-9_.-]+)/g) || []);
+            if (mentions.length) {
+                logAudit('CRM', 'Info', `Nota interna con mención ${mentions.join(', ')} en chat de ${chat.name}.`);
+                if (typeof showWaClientNotification === 'function') {
+                    showWaClientNotification({
+                        msgId: `int-${tsMs}`, receivedAtMs: tsMs, chatId: chat.id,
+                        senderName: `Nota interna · ${chat.name}`, phone: mentions.join(' '),
+                        channel: chat.channel, area: chat.area, text: txt, timeLabel: getTime(), forceShow: true
+                    });
+                }
+                showToast(`Nota interna guardada y notificada a ${mentions.join(', ')}`, 'info');
+            } else {
+                showToast('Nota interna guardada (oculta para el cliente).', 'success');
+            }
+            pfHideAutocomplete();
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+        }
+
+        function pfInterpolateVars(tpl, chat = null) {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const c = chat || getChat() || {};
+            const u = getCurrentUser() || {};
+            const pm = ext.payments || {};
+            return String(tpl || '')
+                .replace(/\{\{cliente\}\}/gi, c.name || 'Cliente')
+                .replace(/\{\{telefono\}\}/gi, c.phone || '')
+                .replace(/\{\{empresa\}\}/gi, (ext.branding && ext.branding.name) || t.name || 'Umbrella Technology LLC')
+                .replace(/\{\{tasa_bcv\}\}/gi, pfBcvState.usd > 0 ? pfBcvState.usd.toFixed(4) : 'consultar')
+                .replace(/\{\{pm_bank\}\}/gi, pm.pmBank || 'Configurar en SaaS')
+                .replace(/\{\{pm_phone\}\}/gi, pm.pmPhone || 'Configurar en SaaS')
+                .replace(/\{\{pm_id\}\}/gi, pm.pmId || 'Configurar en SaaS')
+                .replace(/\{\{pago_movil\}\}/gi, `${pm.pmBank || ''} ${pm.pmPhone || ''} ${pm.pmId || ''}`.trim() || 'Configurar en SaaS')
+                .replace(/\{\{zelle\}\}/gi, pm.zelle || 'Configurar en SaaS')
+                .replace(/\{\{binance\}\}/gi, pm.binance || 'Configurar en SaaS')
+                .replace(/\{\{transferencia\}\}/gi, pm.transfer || 'Configurar en SaaS')
+                .replace(/\{\{agente\}\}/gi, u.name || 'nuestro equipo');
+        }
+
+        function pfHideAutocomplete() {
+            document.getElementById('pf-composer-autocomplete')?.classList.add('hidden');
+        }
+
+        function pfHandleComposerInput(ev) {
+            const val = String(ev.target.value || '');
+            const box = document.getElementById('pf-composer-autocomplete');
+            if (!box) return;
+            const ext = pfEnsureTenantExt(getTenant());
+            if (val.startsWith('/')) {
+                const q = val.slice(1).toLowerCase();
+                const items = (ext.quickReplies || []).filter(r => r.cmd.toLowerCase().includes(q) || r.title.toLowerCase().includes(q));
+                if (!items.length) { pfHideAutocomplete(); return; }
+                box.classList.remove('hidden');
+                box.innerHTML = items.slice(0, 8).map(r => `<button type="button" onclick="pfInsertQuickReply('${escapeHtml(r.cmd)}')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-950/70 flex items-center justify-between gap-2"><span class="truncate"><strong class="font-mono text-amber-300">${escapeHtml(r.cmd)}</strong> · <span class="text-white font-semibold">${escapeHtml(r.title)}</span></span><span class="text-[10px] text-slate-400 shrink-0">Enter</span></button>`).join('');
+                return;
+            }
+            const mAt = val.match(/@([A-Za-zÀ-ÿ0-9_.-]*)$/);
+            if (mAt) {
+                const q = mAt[1].toLowerCase();
+                const agents = pfGetAssignableAgents().filter(a => a.toLowerCase().includes(q));
+                if (!agents.length) { pfHideAutocomplete(); return; }
+                box.classList.remove('hidden');
+                box.innerHTML = agents.slice(0, 8).map(a => `<button type="button" onclick="pfInsertMention('${escapeHtml(a.replace(/\s+/g, '_'))}')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-950/60 flex items-center gap-2"><i class="fa-solid fa-at text-amber-400"></i><strong class="text-white">${escapeHtml(a)}</strong></button>`).join('');
+                return;
+            }
+            pfHideAutocomplete();
+        }
+
+        function pfHandleComposerKeydown(event) {
+            if (event.key === 'Escape') { pfHideAutocomplete(); return; }
+            if (event.key === 'Enter' && !event.shiftKey) {
+                const box = document.getElementById('pf-composer-autocomplete');
+                if (box && !box.classList.contains('hidden')) {
+                    const first = box.querySelector('button');
+                    if (first) { event.preventDefault(); first.click(); return; }
+                }
+                event.preventDefault();
+                handleSendMessage(event);
+            }
+        }
+
+        function pfInsertQuickReply(cmd) {
+            const ext = pfEnsureTenantExt(getTenant());
+            const item = (ext.quickReplies || []).find(r => r.cmd === cmd);
+            const inp = document.getElementById('message-input');
+            if (item && inp) { inp.value = pfInterpolateVars(item.body); inp.focus(); }
+            pfHideAutocomplete();
+        }
+
+        function pfInsertMention(handle) {
+            const inp = document.getElementById('message-input');
+            if (!inp) return;
+            inp.value = inp.value.replace(/@[A-Za-zÀ-ÿ0-9_.-]*$/, `@${handle} `);
+            inp.focus();
+            pfHideAutocomplete();
+        }
+
+        function openQuickRepliesModal() {
+            openModal('modal-quick-replies');
+            pfRenderQuickRepliesList();
+        }
+
+        function pfRenderQuickRepliesList() {
+            const list = document.getElementById('qr-list');
+            if (!list) return;
+            const ext = pfEnsureTenantExt(getTenant());
+            list.innerHTML = (ext.quickReplies || []).map((r, idx) => `
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1"><strong class="font-mono text-amber-300">${escapeHtml(r.cmd)}</strong> · <strong class="text-white">${escapeHtml(r.title)}</strong><p class="text-[10.5px] text-slate-400 mt-0.5 whitespace-pre-line">${escapeHtml(r.body)}</p></div>
+                    <div class="flex gap-1 shrink-0"><button type="button" onclick="pfInsertQuickReply('${escapeHtml(r.cmd)}'); closeModal('modal-quick-replies');" class="px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/35 font-bold">Usar</button><button type="button" onclick="pfDeleteQuickReply(${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-500/35"><i class="fa-solid fa-trash"></i></button></div>
+                </div>`).join('');
+        }
+
+        async function pfSaveQuickReply(e) {
+            e.preventDefault();
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            let cmd = document.getElementById('qr-cmd').value.trim().toLowerCase().replace(/\s+/g, '');
+            if (!cmd.startsWith('/')) cmd = '/' + cmd;
+            const rec = { cmd, title: document.getElementById('qr-title').value.trim(), body: document.getElementById('qr-body').value.trim() };
+            const idx = ext.quickReplies.findIndex(x => x.cmd === cmd);
+            if (idx >= 0) ext.quickReplies[idx] = rec; else ext.quickReplies.unshift(rec);
+            await pfSaveTenantExtSection('quickReplies', ext.quickReplies);
+            document.getElementById('qr-cmd').value = '';
+            document.getElementById('qr-title').value = '';
+            document.getElementById('qr-body').value = '';
+            pfRenderQuickRepliesList();
+            showToast(`Atajo ${cmd} guardado.`, 'success');
+        }
+
+        async function pfDeleteQuickReply(idx) {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            ext.quickReplies.splice(idx, 1);
+            await pfSaveTenantExtSection('quickReplies', ext.quickReplies);
+            pfRenderQuickRepliesList();
+        }
+
+        // -------------------- 4. SENTIMIENTO, ESCALAMIENTO & SLA --------------------
+        function pfRunSentimentGuardOnMessage(chat, text, msgObj) {
+            const rt = pfGetTenantRouting();
+            if (!rt.autoSentiment) return;
+            const lower = String(text || '').toLowerCase();
+            const kws = String(rt.keywords || '').split(',').map(k => k.trim().toLowerCase()).filter(Boolean);
+            const hit = kws.filter(k => k && lower.includes(k));
+            if (hit.length > 0) {
+                chat.sentiment = 'critico';
+                chat.escalatedAlert = true;
+                chat.escalatedReason = `Palabras clave críticas: ${hit.join(', ')}`;
+                chat.aiEnabled = false;
+                if (msgObj) msgObj.sentiment = 'critico';
+                if (appState.selectedChatId === chat.id) {
+                    const tg = document.getElementById('ai-autopilot-toggle');
+                    if (tg) tg.checked = false;
+                }
+                logAudit('CRM', 'Crítico', `Sentimiento CRÍTICO en ${chat.name}: bot pausado (${hit.join(', ')}).`);
+                showToast(`🚨 Alerta Supervisor: ${chat.name} marcó tono crítico (${hit[0]}). Bot pausado.`, 'error');
+                pfDispatchOutboundWebhook('chat.escalated', { chatId: chat.id, name: chat.name, keywords: hit, text });
+                pfSaveAppState();
+            } else if (/gracias|excelente|perfecto|buenísimo|genial/i.test(lower)) {
+                chat.sentiment = 'positivo';
+            } else {
+                chat.sentiment = chat.sentiment === 'critico' ? 'critico' : 'neutral';
+            }
+        }
+
+        function pfGetChatWaitMinutes(chat) {
+            if (!chat || !Array.isArray(chat.messages) || !chat.messages.length) return 0;
+            const last = chat.messages[chat.messages.length - 1];
+            if (!last || last.sender !== 'passenger') return 0;
+            const refMs = Number(last.timestampMs || chat.lastInboundMs || Date.now());
+            return Math.max(0, Math.floor((Date.now() - refMs) / 60000));
+        }
+
+        function pfRenderChatSlaChip(chat) {
+            const mins = pfGetChatWaitMinutes(chat);
+            if (!mins) return '';
+            const rt = pfGetTenantRouting();
+            const cls = mins >= Number(rt.slaBreachMin || 15) ? 'pf-sla-breach' : (mins >= Number(rt.slaWarnMin || 5) ? 'pf-sla-warn' : 'pf-sla-ok');
+            return `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold shrink-0 ${cls}" title="Tiempo esperando respuesta">${mins}m</span>`;
+        }
+
+        function pfUpdateChatHeaderBadges(c) {
+            const sEl = document.getElementById('active-chat-sentiment-badge');
+            const slEl = document.getElementById('active-chat-sla-badge');
+            if (sEl) {
+                const sent = c.sentiment || 'neutral';
+                const map = {
+                    positivo: ['bg-emerald-950/75 text-emerald-300 border-emerald-500/40', '😊 Positivo'],
+                    neutral: ['bg-slate-800/80 text-slate-300 border-slate-700', '😐 Neutral'],
+                    frustrado: ['bg-amber-950/75 text-amber-300 border-amber-500/45', '😠 Frustrado'],
+                    critico: ['bg-rose-950/85 text-rose-200 border-rose-500/70', '🚨 Escalar']
+                };
+                const [cls, lbl] = map[sent] || map.neutral;
+                sEl.className = `hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ${cls}`;
+                sEl.textContent = lbl;
+            }
+            if (slEl) {
+                const mins = pfGetChatWaitMinutes(c);
+                const rt = pfGetTenantRouting();
+                if (!mins) { slEl.className = 'hidden'; }
+                else {
+                    const cls = mins >= rt.slaBreachMin ? 'pf-sla-breach' : (mins >= rt.slaWarnMin ? 'pf-sla-warn' : 'pf-sla-ok');
+                    slEl.className = `hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0 ${cls}`;
+                    slEl.textContent = `SLA ${mins}m`;
+                }
+            }
+        }
+
+        function pfAutoAssignUnassignedChats() {
+            const t = getTenant();
+            const rt = pfGetTenantRouting();
+            const pool = pfGetAssignableAgents().filter(a => a && a !== 'Agente IA' && a !== 'Sin asignar');
+            if (!pool.length) { showToast('No hay agentes humanos disponibles para asignar.', 'warning'); return; }
+            let count = 0;
+            (t.chats || []).forEach(c => {
+                if (!c.assignee || c.assignee === 'Agente IA' || c.assignee === 'Sin asignar') {
+                    if (rt.strategy === 'least_busy') {
+                        const loads = pool.map(ag => ({ ag, n: t.chats.filter(x => x.assignee === ag).length }));
+                        loads.sort((a, b) => a.n - b.n);
+                        c.assignee = loads[0].ag;
+                    } else {
+                        c.assignee = pool[pfRrIndex % pool.length];
+                        pfRrIndex += 1;
+                    }
+                    count += 1;
+                }
+            });
+            pfSaveAppState(); renderChatList(); renderActiveChat();
+            showToast(count ? `${count} chat(s) asignado(s) vía ${rt.strategy}.` : 'Todos los chats ya tienen agente asignado.', 'success');
+        }
+
+        // -------------------- 5. TRANSCRIPCIÓN DE AUDIO & VISIÓN COMPROBANTES --------------------
+        function pfRenderV32MessageExtras(m) {
+            let out = '';
+            if (m.transcript) {
+                out += `<div class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-black/30 border border-sky-400/35 text-[10.5px] leading-snug"><strong class="text-sky-300"><i class="fa-solid fa-closed-captioning mr-1"></i>Transcripción IA:</strong> <span class="italic">${escapeHtml(m.transcript)}</span></div>`;
+            }
+            if (m.receipt) {
+                const rc = m.receipt;
+                const isDup = Boolean(rc.duplicate);
+                out += `<div class="pf-receipt-box ${isDup ? 'dup' : ''} space-y-1">
+                    <div class="flex items-center justify-between gap-2"><strong class="${isDup ? 'text-rose-200' : 'text-amber-300'}"><i class="fa-solid fa-receipt mr-1"></i>${isDup ? '🚨 COMPROBANTE DUPLICADO' : 'Comprobante leído (Visión IA)'}</strong><span class="font-mono font-bold text-white">${escapeHtml(String(rc.amount || 0))} ${escapeHtml(rc.currency || '')}</span></div>
+                    <p class="text-[10px] opacity-90">${escapeHtml(rc.paymentMethod || '')} · ${escapeHtml(rc.bank || 'Banco N/D')} · Ref: <code class="font-mono font-bold">${escapeHtml(rc.reference || '—')}</code></p>
+                    <p class="text-[9.5px] opacity-80">Fecha: ${escapeHtml(rc.date || '—')} · Estado Kanban: <strong>${isDup ? 'Alerta duplicado' : 'Pago por conciliar'}</strong></p>
+                </div>`;
+            }
+            if (m.catalogCard) {
+                const p = m.catalogCard;
+                out += `<div class="pf-catalog-chat-card text-[11px]">
+                    ${p.photoUrl ? `<img src="${escapeHtml(p.photoUrl)}" class="w-full h-28 object-cover">` : ''}
+                    <div class="p-2.5 space-y-1">
+                        <strong class="block text-white">${escapeHtml(p.name)}</strong>
+                        <p class="text-[10px] opacity-80">${escapeHtml(p.desc || '')}</p>
+                        <div class="flex items-center justify-between pt-1"><strong class="text-emerald-300 font-mono">$${Number(p.priceUsd || 0).toFixed(2)}</strong><span class="text-[10px] text-amber-300 font-mono">${escapeHtml(pfFmtBs(p.priceUsd))}</span></div>
+                    </div>
+                </div>`;
+            }
+            return out;
+        }
+
+        async function pfResolveMessageBinaryDataUrl(msgObj) {
+            if (msgObj.localCacheId) {
+                const cached = await pfGetCachedMediaBinary(msgObj.localCacheId);
+                if (cached && cached.dataUrl) return { dataUrl: cached.dataUrl, mimeType: cached.mimeType || msgObj.mimeType };
+            }
+            if (msgObj.mediaId) {
+                const isTg = msgObj.mediaProvider === 'telegram';
+                const url = isTg
+                    ? `/api/tg-bridge?action=media&id=${encodeURIComponent(msgObj.mediaId)}`
+                    : `${(window.pfGetWaReceiveUrl && window.pfGetWaReceiveUrl()) || '/api/wa-bridge'}?action=media&id=${encodeURIComponent(msgObj.mediaId)}`;
+                const headers = { 'X-Requested-With': 'PulseFlow' };
+                const tok = pfLoadSessionToken();
+                if (tok) headers['Authorization'] = `Bearer ${tok}`;
+                const r = await fetch(url, { headers, credentials: 'same-origin' });
+                if (r.ok) {
+                    const blob = await r.blob();
+                    const dataUrl = await pfReadFileAsDataUrl(blob);
+                    return { dataUrl, mimeType: blob.type || msgObj.mimeType };
+                }
+            }
+            return null;
+        }
+
+        async function pfTranscribeDataUrl(chat, msgObj, dataUrl, mimeType) {
+            const t = getTenant();
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', {
+                action: 'transcribe_audio',
+                tenantId: t.id,
+                audioDataUrl: dataUrl,
+                mimeType: mimeType || 'audio/ogg'
+            });
+            if (!r.ok || !r.data?.result) {
+                showToast(`Transcripción IA: ${r.data?.error || 'Error Gemini'}`, 'warning');
+                return;
+            }
+            const res = r.data.result;
+            msgObj.transcript = res.transcript || '';
+            if (res.sentiment) pfRunSentimentGuardOnMessage(chat, res.transcript, msgObj);
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+            showToast('Nota de voz transcrita con Gemini Audio ✓', 'ai');
+        }
+
+        async function pfTranscribeMessageAudio(tsStr) {
+            const c = getChat(); if (!c) return;
+            const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
+            if (!msgObj) return;
+            showToast('Transcribiendo nota de voz con Gemini Audio...', 'info');
+            const bin = await pfResolveMessageBinaryDataUrl(msgObj);
+            if (!bin) { showToast('Audio no disponible en caché ni servidor.', 'warning'); return; }
+            await pfTranscribeDataUrl(c, msgObj, bin.dataUrl, bin.mimeType);
+        }
+
+        async function pfAnalyzeMessageReceipt(tsStr) {
+            const c = getChat(); if (!c) return;
+            const msgObj = (c.messages || []).find(m => String(m.timestampMs) === String(tsStr));
+            if (!msgObj) return;
+            showToast('Analizando comprobante con Visión IA (anti-duplicado)...', 'info');
+            const bin = await pfResolveMessageBinaryDataUrl(msgObj);
+            if (!bin) { showToast('Imagen no disponible localmente ni en proxy.', 'warning'); return; }
+            const t = getTenant();
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', {
+                action: 'analyze_receipt',
+                tenantId: t.id,
+                imageDataUrl: bin.dataUrl,
+                mimeType: bin.mimeType || 'image/jpeg',
+                sha256Client: msgObj.sha256 || '',
+                bcvRate: pfBcvState.usd || 0,
+                chatId: c.id,
+                clientName: c.name
+            });
+            if (!r.ok) { showToast(`Visión IA: ${r.data?.error || 'Error'}`, 'warning'); return; }
+            const ex = r.data.extracted || {};
+            if (!ex.isReceipt) { showToast('Gemini no detectó un comprobante bancario válido en esta imagen.', 'info'); return; }
+            msgObj.receipt = Object.assign({}, ex, { duplicate: Boolean(r.data.duplicate) });
+            // Mover o crear tarjeta Kanban en "Pago por conciliar" (NUNCA autoconfirmar)
+            if (window.__pfIncidentsApi) {
+                const moved = window.__pfIncidentsApi.moveCardStatus(c.name, 'Pago por conciliar', `${r.data.duplicate ? '🚨 DUPLICADO' : '🧾 Comprobante'} ${ex.paymentMethod} ${ex.amount} ${ex.currency} Ref:${ex.reference} (${ex.bank})`);
+                if (!moved && typeof window.__pfIncidentsApi.createCardCustom === 'function') {
+                    window.__pfIncidentsApi.createCardCustom({
+                        title: `${r.data.duplicate ? '🚨 REVISAR DUPLICADO · ' : 'Pago '}${ex.paymentMethod} · ${c.name}`,
+                        client: `${c.name} · ${c.phone || ''}`,
+                        waPhone: c.phone || '',
+                        category: 'Facturación',
+                        priority: r.data.duplicate ? 'Crítica' : 'Alta',
+                        status: 'Pago por conciliar',
+                        summary: `${ex.summary || ''} · Monto: ${ex.amount} ${ex.currency} · Ref: ${ex.reference} · Banco: ${ex.bank} · Fecha: ${ex.date}`,
+                        source: 'Visión IA (Comprobante)',
+                        receiptMeta: r.data.record
+                    });
+                }
+            }
+            pfDispatchOutboundWebhook(r.data.duplicate ? 'receipt.duplicate' : 'receipt.pending', { chatId: c.id, client: c.name, extracted: ex, duplicate: r.data.duplicate });
+            renderActiveChat(); pfSaveAppState();
+            showToast(r.data.duplicate ? `🚨 ¡ALERTA! Referencia/hash duplicado (${ex.reference}).` : `Comprobante leído y movido a "Pago por conciliar" ✓`, r.data.duplicate ? 'error' : 'success');
+        }
+
+        // -------------------- 6. FUNCTION CALLING EN VIVO (HUMAN-IN-THE-LOOP) --------------------
+        function openAiToolsRunnerModal() {
+            if (!getChat()) { showToast('Abre un chat primero.', 'info'); return; }
+            openModal('modal-ai-tools');
+            document.getElementById('ait-results').innerHTML = '';
+        }
+
+        async function pfRunAgentFunctionCalling() {
+            const c = getChat(); if (!c) return;
+            const btn = document.getElementById('ait-run-btn');
+            const outEl = document.getElementById('ait-results');
+            const prompt = (document.getElementById('ait-prompt')?.value || '').trim() || 'Analiza esta conversación y ejecuta las acciones necesarias del CRM.';
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Razonando...';
+            const contents = pfBuildChatContents(c, 8);
+            contents.push({ role: 'user', parts: [{ text: prompt }] });
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', {
+                action: 'agent_tools',
+                tenantId: getTenant().id,
+                systemInstruction: buildGeminiSystemInstruction() + '\nUsa las herramientas (Function Calling) cuando corresponda para crear incidencias, mover Kanban, consultar tasa BCV, consultar catálogo, cotizar o escalar.',
+                contents
+            });
+            btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ejecutar análisis autónomo';
+            if (!r.ok) {
+                outEl.innerHTML = `<div class="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200">${escapeHtml(r.data?.error || 'Error Gemini Function Calling')}</div>`;
+                return;
+            }
+            const calls = Array.isArray(r.data.functionCalls) ? r.data.functionCalls : [];
+            const cards = [];
+            if (r.data.text) cards.push(`<div class="p-3 rounded-xl bg-[#0d1110] border border-emerald-500/35 text-slate-100 whitespace-pre-line">${escapeHtml(r.data.text)}</div>`);
+            if (!calls.length && !r.data.text) cards.push(`<div class="p-3 rounded-xl bg-slate-800 text-slate-300">No se requirieron herramientas para esta solicitud.</div>`);
+            const hitl = pfGetTenantRouting().hitlTools;
+            calls.forEach((fc, idx) => {
+                const payloadAttr = escapeHtml(JSON.stringify(fc)).replace(/"/g, '&quot;');
+                cards.push(`<div class="p-3 rounded-xl bg-violet-950/45 border border-violet-500/45 space-y-2">
+                    <div class="flex items-center justify-between"><strong class="font-mono text-violet-200"><i class="fa-solid fa-bolt mr-1"></i>${escapeHtml(fc.name)}()</strong><span class="text-[9.5px] text-amber-300 font-bold">${hitl ? 'Requiere aprobación' : 'Auto-ejecutado'}</span></div>
+                    <pre class="text-[10px] font-mono bg-black/50 p-2 rounded overflow-auto">${escapeHtml(JSON.stringify(fc.args, null, 2))}</pre>
+                    <button type="button" id="ait-exec-${idx}" data-fc="${payloadAttr}" onclick="pfExecuteToolCall(this)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Aprobar y Ejecutar</button>
+                </div>`);
+            });
+            outEl.innerHTML = cards.join('');
+            if (!hitl && calls.length) {
+                calls.forEach((_, idx) => document.getElementById(`ait-exec-${idx}`)?.click());
+            }
+        }
+
+        function pfExecuteToolCall(btn) {
+            const fc = JSON.parse(btn.getAttribute('data-fc') || '{}');
+            const c = getChat();
+            const args = fc.args || {};
+            let msg = '';
+            if (fc.name === 'consultar_tasa_bcv') {
+                msg = pfBcvState.usd > 0 ? `Tasa BCV actual: ${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Sin tasa BCV aún.';
+                openBcvModal();
+            } else if (fc.name === 'consultar_catalogo') {
+                const q = String(args.query || '').toLowerCase();
+                const matches = pfEnsureTenantExt(getTenant()).catalog.filter(p => !q || `${p.name} ${p.desc} ${p.category}`.toLowerCase().includes(q));
+                msg = `${matches.length} producto(s) encontrados en catálogo.`;
+                switchView('catalog');
+            } else if (fc.name === 'crear_incidencia' && window.__pfIncidentsApi?.createCardCustom) {
+                window.__pfIncidentsApi.createCardCustom({ ...args, client: c ? `${c.name} · ${c.phone}` : 'Cliente', waPhone: c ? c.phone : '', source: 'Function Calling IA' });
+                msg = `Tarjeta Kanban creada: "${args.title}"`;
+            } else if (fc.name === 'mover_kanban' && window.__pfIncidentsApi?.moveCardStatus) {
+                window.__pfIncidentsApi.moveCardStatus(args.cardId || (c && c.name), args.newStatus || 'En Proceso', args.note || 'Actualizado por Function Calling IA');
+                msg = `Tarjeta movida a "${args.newStatus}"`;
+            } else if (fc.name === 'generar_cotizacion') {
+                pfQuoteItems = (Array.isArray(args.items) ? args.items : []).map(it => ({ name: it.name || 'Servicio', qty: Number(it.qty || 1), unitPriceUsd: Number(it.unitPriceUsd || 0) }));
+                closeModal('modal-ai-tools');
+                openQuoteModalForActiveChat(true);
+                msg = 'Cotizador PDF abierto con los ítems.';
+            } else if (fc.name === 'escalar_humano' && c) {
+                pfRunSentimentGuardOnMessage(c, args.reason || 'reembolso', null);
+                renderActiveChat(); renderChatList();
+                msg = `Chat escalado y bot pausado: ${args.reason}`;
+            }
+            btn.disabled = true; btn.textContent = 'Ejecutado ✓'; btn.className = 'px-3 py-1 rounded-lg bg-slate-700 text-emerald-300 font-bold';
+            logAudit('IA Tools', 'Info', `Function Calling ejecutado: ${fc.name} -> ${msg}`);
+            showToast(msg || `Herramienta ${fc.name} ejecutada.`, 'success');
+        }
+
+        // -------------------- 7. CATÁLOGO INTERACTIVO --------------------
+        function renderCatalogView() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const q = (document.getElementById('cat-search')?.value || '').toLowerCase();
+            const grid = document.getElementById('catalog-grid');
+            if (!grid) return;
+            pfUpdateBcvUI();
+            const items = ext.catalog.filter(p => !q || `${p.name} ${p.sku} ${p.category} ${p.desc}`.toLowerCase().includes(q));
+            if (!items.length) {
+                grid.innerHTML = `<div class="col-span-full p-10 text-center text-slate-400 border border-dashed border-slate-800 rounded-2xl">No hay productos en el catálogo. Pulsa <strong>Agregar Producto</strong>.</div>`;
+                return;
+            }
+            grid.innerHTML = items.map(p => `
+                <div class="pf-admin-card overflow-hidden flex flex-col">
+                    ${p.photoUrl ? `<img src="${escapeHtml(p.photoUrl)}" class="w-full h-36 object-cover border-b border-slate-800">` : `<div class="w-full h-24 bg-[#0d1110] border-b border-slate-800 flex items-center justify-center text-emerald-500/40"><i class="fa-solid fa-box-open text-3xl"></i></div>`}
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
+                        <div class="space-y-1">
+                            <div class="flex justify-between gap-2"><span class="text-[10px] font-mono text-sky-300">${escapeHtml(p.sku || 'SKU')}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/35">${escapeHtml(p.stock || 'Disponible')}</span></div>
+                            <h4 class="font-bold text-white text-sm">${escapeHtml(p.name)}</h4>
+                            <p class="text-[11px] text-slate-400">${escapeHtml(p.desc || '')}</p>
+                        </div>
+                        <div class="space-y-2.5 pt-2 border-t border-slate-800">
+                            <div class="flex items-baseline justify-between"><strong class="text-lg font-extrabold text-emerald-400 font-mono">$${Number(p.priceUsd || 0).toFixed(2)}</strong><span class="text-[11px] font-mono text-amber-300">${escapeHtml(pfFmtBs(p.priceUsd))}</span></div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
+                                <button type="button" onclick="pfEditCatalogItem('${escapeHtml(p.id)}')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" onclick="pfDeleteCatalogItem('${escapeHtml(p.id)}')" class="w-8 h-8 rounded-lg bg-rose-950 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function pfOpenCatalogItemForm() {
+            document.getElementById('cat-form-card').classList.remove('hidden');
+            ['cat-edit-id', 'cat-name', 'cat-sku', 'cat-category', 'cat-price', 'cat-photo-url', 'cat-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        }
+
+        function pfEditCatalogItem(id) {
+            const p = pfEnsureTenantExt(getTenant()).catalog.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('cat-form-card').classList.remove('hidden');
+            document.getElementById('cat-edit-id').value = p.id;
+            document.getElementById('cat-name').value = p.name;
+            document.getElementById('cat-sku').value = p.sku || '';
+            document.getElementById('cat-category').value = p.category || '';
+            document.getElementById('cat-price').value = p.priceUsd;
+            document.getElementById('cat-photo-url').value = p.photoUrl || '';
+            document.getElementById('cat-stock').value = p.stock || 'Disponible';
+            document.getElementById('cat-desc').value = p.desc || '';
+        }
+
+        async function pfHandleCatalogPhotoPicked(ev) {
+            const f = ev.target && ev.target.files && ev.target.files[0];
+            if (!f) return;
+            if (f.size > 400 * 1024) { showToast('Usa una foto menor a 400 KB o pega URL.', 'warning'); return; }
+            const dataUrl = await pfReadFileAsDataUrl(f);
+            document.getElementById('cat-photo-url').value = dataUrl;
+        }
+
+        async function pfSaveCatalogItem(e) {
+            e.preventDefault();
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const id = document.getElementById('cat-edit-id').value || `cat-${Date.now()}`;
+            const rec = {
+                id,
+                name: document.getElementById('cat-name').value.trim(),
+                sku: document.getElementById('cat-sku').value.trim(),
+                category: document.getElementById('cat-category').value.trim() || 'General',
+                priceUsd: Number(document.getElementById('cat-price').value || 0),
+                photoUrl: document.getElementById('cat-photo-url').value.trim(),
+                stock: document.getElementById('cat-stock').value.trim() || 'Disponible',
+                desc: document.getElementById('cat-desc').value.trim()
+            };
+            const idx = ext.catalog.findIndex(x => x.id === id);
+            if (idx >= 0) ext.catalog[idx] = rec; else ext.catalog.unshift(rec);
+            await pfSaveTenantExtSection('catalog', ext.catalog);
+            document.getElementById('cat-form-card').classList.add('hidden');
+            renderCatalogView();
+            showToast('Producto guardado en el catálogo.', 'success');
+        }
+
+        async function pfDeleteCatalogItem(id) {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            ext.catalog = ext.catalog.filter(x => x.id !== id);
+            await pfSaveTenantExtSection('catalog', ext.catalog);
+            renderCatalogView();
+        }
+
+        function openCatalogPickerModal() {
+            const list = document.getElementById('cat-picker-list');
+            const items = pfEnsureTenantExt(getTenant()).catalog;
+            list.innerHTML = items.map(p => `
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+                    <strong class="text-white block">${escapeHtml(p.name)}</strong>
+                    <p class="text-[10.5px] text-slate-400">${escapeHtml(p.desc || '')}</p>
+                    <div class="flex justify-between items-center"><span class="font-mono font-bold text-emerald-400">$${Number(p.priceUsd || 0).toFixed(2)} (${escapeHtml(pfFmtBs(p.priceUsd))})</span><button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}'); closeModal('modal-catalog-picker');" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">Enviar</button></div>
+                </div>`).join('');
+            openModal('modal-catalog-picker');
+        }
+
+        async function pfSendCatalogCardToChat(prodId) {
+            const c = getChat();
+            if (!c) { showToast('Selecciona primero un chat en Bandeja Omnicanal.', 'warning'); return; }
+            const p = pfEnsureTenantExt(getTenant()).catalog.find(x => x.id === prodId);
+            if (!p) return;
+            const txt = `🛍️ *${p.name}*\n${p.desc ? p.desc + '\n' : ''}💵 Precio: $${Number(p.priceUsd || 0).toFixed(2)} USD${pfBcvState.usd ? `\n🇻🇪 Equivalente BCV: ${pfFmtBs(p.priceUsd)}` : ''}\n📦 Estado: ${p.stock || 'Disponible'}`;
+            const tsMs = Date.now();
+            const msgObj = { sender: 'agent', senderName: (getCurrentUser()?.name) || 'Agente', text: txt, catalogCard: p, time: getTime(), fullTime: getFullDateTime(), timestampMs: tsMs, status: 'local_only' };
+            c.messages.push(msgObj);
+            c.lastActivityMs = tsMs;
+            switchView('inbox');
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+            if (c.channel === 'whatsapp' && window.pfIsWaSendEnabled && window.pfIsWaSendEnabled()) {
+                const r = await pfSendViaWaBridge(c.waPhone || c.phone, txt, { senderRole: 'agent', senderName: msgObj.senderName });
+                msgObj.status = r.ok ? 'sent_api' : 'failed';
+                msgObj.statusDetail = r.ok ? 'Enviado por WA' : r.reason;
+                renderActiveChat(); pfSaveAppState();
+            } else if (c.channel === 'telegram' && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
+                const tgt = pfGetTgChatTarget(c);
+                if (tgt) {
+                    const r = await pfSendViaTgBridge(tgt, txt, { senderRole: 'agent', senderName: msgObj.senderName });
+                    msgObj.status = r.ok ? 'sent_api' : 'failed';
+                    renderActiveChat(); pfSaveAppState();
+                }
+            }
+            showToast(`Tarjeta "${p.name}" enviada al chat.`, 'success');
+        }
+
+        // -------------------- 8. GENERADOR DE COTIZACIONES EN PDF REAL (ZERO-CDN!) --------------------
+        function openQuoteModalForActiveChat(keepItems = false) {
+            const c = getChat();
+            document.getElementById('qt-client').value = c ? c.name : 'Cliente';
+            document.getElementById('qt-phone').value = c ? c.phone : '';
+            const sel = document.getElementById('qt-catalog-pick');
+            if (sel) sel.innerHTML = pfEnsureTenantExt(getTenant()).catalog.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} ($${p.priceUsd})</option>`).join('');
+            if (!keepItems || !pfQuoteItems.length) {
+                const first = pfEnsureTenantExt(getTenant()).catalog[0];
+                pfQuoteItems = first ? [{ name: first.name, qty: 1, unitPriceUsd: Number(first.priceUsd || 0) }] : [{ name: 'Servicio profesional', qty: 1, unitPriceUsd: 100 }];
+            }
+            openModal('modal-quote-pdf');
+            pfRenderQuoteItemsEditor();
+            pfRenderQuotePreview();
+        }
+
+        function pfAddCatalogItemToQuote() {
+            const id = document.getElementById('qt-catalog-pick')?.value;
+            const p = pfEnsureTenantExt(getTenant()).catalog.find(x => x.id === id);
+            if (!p) return;
+            pfQuoteItems.push({ name: p.name, qty: 1, unitPriceUsd: Number(p.priceUsd || 0) });
+            pfRenderQuoteItemsEditor(); pfRenderQuotePreview();
+        }
+
+        function pfAddCustomQuoteRow() {
+            pfQuoteItems.push({ name: 'Ítem personalizado', qty: 1, unitPriceUsd: 50 });
+            pfRenderQuoteItemsEditor(); pfRenderQuotePreview();
+        }
+
+        function pfRenderQuoteItemsEditor() {
+            const box = document.getElementById('qt-items-list');
+            box.innerHTML = pfQuoteItems.map((it, i) => `
+                <div class="grid grid-cols-12 gap-1.5 items-center">
+                    <input value="${escapeHtml(it.name)}" oninput="pfQuoteItems[${i}].name=this.value; pfRenderQuotePreview();" class="col-span-6 rounded-lg px-2 py-1.5 border text-[11px]">
+                    <input type="number" min="1" value="${it.qty}" oninput="pfQuoteItems[${i}].qty=Math.max(1,Number(this.value||1)); pfRenderQuotePreview();" class="col-span-2 rounded-lg px-2 py-1.5 border text-[11px] font-mono">
+                    <input type="number" step="0.01" min="0" value="${it.unitPriceUsd}" oninput="pfQuoteItems[${i}].unitPriceUsd=Math.max(0,Number(this.value||0)); pfRenderQuotePreview();" class="col-span-3 rounded-lg px-2 py-1.5 border text-[11px] font-mono">
+                    <button type="button" onclick="pfQuoteItems.splice(${i},1); pfRenderQuoteItemsEditor(); pfRenderQuotePreview();" class="col-span-1 text-rose-400 hover:text-rose-200"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('');
+        }
+
+        function pfCalcQuoteTotals() {
+            const sub = pfQuoteItems.reduce((a, it) => a + Number(it.qty || 1) * Number(it.unitPriceUsd || 0), 0);
+            const useIva = Boolean(document.getElementById('qt-iva-toggle')?.checked);
+            const iva = useIva ? sub * 0.16 : 0;
+            const totalUsd = sub + iva;
+            const totalBs = pfBcvState.usd > 0 ? totalUsd * pfBcvState.usd : 0;
+            return { sub, iva, useIva, totalUsd, totalBs };
+        }
+
+        function pfRenderQuotePreview() {
+            const p = document.getElementById('pf-quote-preview-paper');
+            if (!p) return;
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const brand = ext.branding.name || t.name;
+            const accent = ext.branding.accent || '#059669';
+            const client = document.getElementById('qt-client')?.value || 'Cliente';
+            const phone = document.getElementById('qt-phone')?.value || '';
+            const notes = document.getElementById('qt-notes')?.value || '';
+            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && pfBcvState.usd > 0;
+            const tot = pfCalcQuoteTotals();
+            p.innerHTML = `
+                <div style="border-top:5px solid ${escapeHtml(accent)}; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <div><strong style="font-size:15px; color:#0f172a;">${escapeHtml(brand)}</strong><div style="font-size:9.5px; color:#64748b;">${escapeHtml(ext.branding.rif || 'Umbrella Technology LLC · Florida, US')}</div></div>
+                    <div style="text-align:right;"><strong style="color:${escapeHtml(accent)}; font-size:12px;">COTIZACIÓN</strong><div style="font-size:9.5px; color:#64748b;">${new Date().toISOString().slice(0, 10)}</div></div>
+                </div>
+                <div style="background:#f8fafc; padding:8px; border-radius:6px; font-size:10.5px;"><strong>Cliente:</strong> ${escapeHtml(client)} ${phone ? `· ${escapeHtml(phone)}` : ''}</div>
+                <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                    <thead><tr style="background:#0f172a; color:#fff;"><th style="padding:5px; text-align:left; color:#fff;">Concepto</th><th style="padding:5px; text-align:right; color:#fff;">Cant</th><th style="padding:5px; text-align:right; color:#fff;">P.U. USD</th><th style="padding:5px; text-align:right; color:#fff;">Subtotal</th></tr></thead>
+                    <tbody>${pfQuoteItems.map(it => `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px;">${escapeHtml(it.name)}</td><td style="padding:5px; text-align:right;">${it.qty}</td><td style="padding:5px; text-align:right;">$${Number(it.unitPriceUsd).toFixed(2)}</td><td style="padding:5px; text-align:right;">$${(it.qty * it.unitPriceUsd).toFixed(2)}</td></tr>`).join('')}</tbody>
+                </table>
+                <div style="text-align:right; font-size:11px; space-y:2px;">
+                    <div>Subtotal: <strong>$${tot.sub.toFixed(2)}</strong></div>
+                    ${tot.useIva ? `<div>IVA (16%): <strong>$${tot.iva.toFixed(2)}</strong></div>` : ''}
+                    <div style="font-size:14px; color:${escapeHtml(accent)}; font-weight:800;">TOTAL: $${tot.totalUsd.toFixed(2)} USD</div>
+                    ${showBs ? `<div style="font-size:11px; color:#b45309; font-weight:700;">Equiv. BCV (${pfBcvState.usd.toFixed(4)}): ${tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.</div>` : ''}
+                </div>
+                <div style="font-size:9px; color:#475569; border-top:1px solid #e2e8f0; padding-top:6px;">${escapeHtml(notes)}</div>`;
+        }
+
+        function pfPdfSafeText(str) {
+            // Reemplazar caracteres fuera de WinAnsi/ASCII para Helvetica estándar
+            return String(str || '')
+                .replace(/[\u2013\u2014]/g, '-')
+                .replace(/[\u2018\u2019]/g, "'")
+                .replace(/[\u201C\u201D]/g, '"')
+                .replace(/[^\x20-\x7E\xA0-\xFF]/g, '')
+                .replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+        }
+
+        function pfBuildRealQuotePdfBytes() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const brand = ext.branding.name || t.name || 'PulseFlow Enterprise';
+            const client = document.getElementById('qt-client')?.value || 'Cliente';
+            const phone = document.getElementById('qt-phone')?.value || '';
+            const notes = document.getElementById('qt-notes')?.value || '';
+            const tot = pfCalcQuoteTotals();
+            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && pfBcvState.usd > 0;
+            const hex = (ext.branding.accent || '#059669').replace('#', '');
+            const r = (parseInt(hex.slice(0, 2), 16) || 5) / 255;
+            const g = (parseInt(hex.slice(2, 4), 16) || 150) / 255;
+            const b = (parseInt(hex.slice(4, 6), 16) || 105) / 255;
+
+            const cmds = [];
+            cmds.push(`${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)} rg 0 760 595 82 re f`);
+            cmds.push(`1 1 1 rg BT /F2 20 Tf 40 798 Td (${pfPdfSafeText(brand)}) Tj ET`);
+            cmds.push(`0.88 1 0.94 rg BT /F1 9.5 Tf 40 780 Td (${pfPdfSafeText(ext.branding.rif || 'Umbrella Technology LLC - Florida, US')}) Tj ET`);
+            cmds.push(`1 1 1 rg BT /F2 13 Tf 440 802 Td (COTIZACION) Tj ET`);
+            cmds.push(`0.9 1 0.95 rg BT /F1 9 Tf 440 784 Td (Fecha: ${new Date().toISOString().slice(0, 10)}) Tj ET`);
+
+            cmds.push(`0.95 0.97 0.96 rg 40 692 515 48 re f`);
+            cmds.push(`0.06 0.09 0.16 rg BT /F2 10 Tf 52 722 Td (CLIENTE: ${pfPdfSafeText(client)}) Tj ET`);
+            cmds.push(`0.35 0.42 0.50 rg BT /F1 9.5 Tf 52 706 Td (Contacto: ${pfPdfSafeText(phone || '—')}) Tj ET`);
+
+            // Cabecera tabla
+            cmds.push(`0.06 0.09 0.16 rg 40 656 515 24 re f`);
+            cmds.push(`1 1 1 rg BT /F2 9.5 Tf 50 664 Td (CONCEPTO) Tj 310 0 Td (CANT) Tj 60 0 Td (P.U. USD) Tj 75 0 Td (SUBTOTAL) Tj ET`);
+
+            let y = 636;
+            pfQuoteItems.slice(0, 16).forEach((it, idx) => {
+                if (idx % 2 === 1) cmds.push(`0.97 0.98 0.98 rg 40 ${y - 6} 515 20 re f`);
+                const nm = String(it.name || '').slice(0, 46);
+                const sub = (Number(it.qty || 1) * Number(it.unitPriceUsd || 0)).toFixed(2);
+                cmds.push(`0.12 0.16 0.23 rg BT /F1 9.5 Tf 50 ${y} Td (${pfPdfSafeText(nm)}) Tj 316 0 Td (${it.qty}) Tj 54 0 Td ($${Number(it.unitPriceUsd).toFixed(2)}) Tj 75 0 Td ($${sub}) Tj ET`);
+                y -= 22;
+            });
+
+            cmds.push(`0.82 0.86 0.89 RG 0.8 w 40 ${y + 8} m 555 ${y + 8} l S`);
+            y -= 14;
+            cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 380 ${y} Td (Subtotal USD: $${tot.sub.toFixed(2)}) Tj ET`);
+            if (tot.useIva) { y -= 16; cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 380 ${y} Td (IVA 16%: $${tot.iva.toFixed(2)}) Tj ET`); }
+            y -= 22;
+            cmds.push(`${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)} rg BT /F2 13 Tf 360 ${y} Td (TOTAL: $${tot.totalUsd.toFixed(2)} USD) Tj ET`);
+            if (showBs) {
+                y -= 18;
+                cmds.push(`0.7 0.32 0.03 rg BT /F2 10 Tf 340 ${y} Td (BCV ${pfBcvState.usd.toFixed(4)}: ${pfPdfSafeText(tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} Bs.) Tj ET`);
+            }
+            const pm = ext.payments || {};
+            y -= 36;
+            cmds.push(`0.06 0.09 0.16 rg BT /F2 9.5 Tf 40 ${y} Td (CONDICIONES Y DATOS DE PAGO) Tj ET`);
+            y -= 14;
+            cmds.push(`0.3 0.35 0.42 rg BT /F1 8.5 Tf 40 ${y} Td (${pfPdfSafeText(notes.slice(0, 105))}) Tj ET`);
+            if (pm.pmPhone || pm.zelle || pm.binance) {
+                y -= 14;
+                cmds.push(`0.3 0.35 0.42 rg BT /F1 8.5 Tf 40 ${y} Td (${pfPdfSafeText(`Pago Movil: ${pm.pmBank || ''} ${pm.pmPhone || ''} ${pm.pmId || ''} | Zelle: ${pm.zelle || ''} | Binance: ${pm.binance || ''}`.slice(0, 110))}) Tj ET`);
+            }
+            cmds.push(`0.55 0.6 0.65 rg BT /F1 7.5 Tf 40 28 Td (Generado por PulseFlow Enterprise - ${pfPdfSafeText(brand)}) Tj ET`);
+
+            const stream = cmds.join('\n');
+            const objs = [
+                '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+                '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+                '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj\n',
+                '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj\n',
+                '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj\n',
+                `6 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`
+            ];
+            let pdf = '%PDF-1.4\n';
+            const offsets = [0];
+            objs.forEach(o => { offsets.push(pdf.length); pdf += o; });
+            const xrefStart = pdf.length;
+            pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+            for (let i = 1; i <= objs.length; i++) pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+            pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+            const bytes = new Uint8Array(pdf.length);
+            for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+            return bytes;
+        }
+
+        function pfDownloadQuotePdf() {
+            const bytes = pfBuildRealQuotePdfBytes();
+            const client = (document.getElementById('qt-client')?.value || 'cliente').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `Cotizacion_${client}_${Date.now()}.pdf`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('Cotización PDF descargada ✓', 'success');
+        }
+
+        async function pfSendQuotePdfToChat() {
+            const c = getChat();
+            if (!c) { pfDownloadQuotePdf(); return; }
+            const bytes = pfBuildRealQuotePdfBytes();
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const dataUrl = await pfReadFileAsDataUrl(blob);
+            const client = (c.name || 'cliente').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const filename = `Cotizacion_${client}_${new Date().toISOString().slice(0, 10)}.pdf`;
+            const tot = pfCalcQuoteTotals();
+            const sha = await pfComputeSha256FromDataUrl(dataUrl);
+            pfPendingAttachment = { kind: 'document', filename, mimeType: 'application/pdf', size: bytes.length, dataUrl, sha256: sha };
+            closeModal('modal-quote-pdf');
+            switchView('inbox');
+            pfRenderPendingAttachmentBar();
+            document.getElementById('message-input').value = `Adjunto tu cotización PDF por $${tot.totalUsd.toFixed(2)} USD${pfBcvState.usd ? ` (${pfFmtBs(tot.totalUsd)} a tasa BCV ${pfBcvState.usd.toFixed(4)})` : ''}.`;
+            pfDispatchOutboundWebhook('quote.pdf_created', { chatId: c.id, client: c.name, totalUsd: tot.totalUsd, bcvRate: pfBcvState.usd, filename });
+            showToast('PDF listo en el compositor: pulsa Enviar para despachar + Drive/Gmail.', 'success');
+        }
+
+        // -------------------- 9. CAMPAÑAS MASIVAS (BROADCASTS) & 48H --------------------
+        function pfGetCampaignAudience() {
+            const t = getTenant();
+            const ch = document.getElementById('cmp-channel')?.value || 'all';
+            const area = document.getElementById('cmp-area')?.value || 'all';
+            const seg = document.getElementById('cmp-segment')?.value || 'all';
+            const now = Date.now();
+            return (t.chats || []).filter(c => {
+                if (ch !== 'all' && c.channel !== ch) return false;
+                if (area !== 'all' && c.area !== area) return false;
+                if (seg === 'stale48h' && (now - Number(c.lastActivityMs || 0)) < 48 * 3600 * 1000) return false;
+                if (seg === 'unread' && !(c.unread > 0)) return false;
+                if (seg === 'quoted' && !(c.messages || []).some(m => /cotizaci|precio|\$/i.test(m.text || ''))) return false;
+                return true;
+            });
+        }
+
+        function pfUpdateCampaignAudiencePreview() {
+            const aud = pfGetCampaignAudience();
+            const el = document.getElementById('cmp-audience-count');
+            if (el) el.textContent = `${aud.length} contacto(s)`;
+        }
+
+        function renderCampaignsView() {
+            pfUpdateCampaignAudiencePreview();
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const hEl = document.getElementById('cmp-history-list');
+            if (hEl) {
+                hEl.innerHTML = ext.campaigns.length ? ext.campaigns.map(c => `
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 flex justify-between gap-2">
+                        <div><strong class="text-white">${escapeHtml(c.name)}</strong><p class="text-[10.5px] text-slate-400">${escapeHtml(c.at)} · ${c.sent}/${c.total} enviados · ${c.failed} errores</p></div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold h-fit">${escapeHtml(c.status)}</span>
+                    </div>`).join('') : `<p class="text-slate-500 text-center py-4">Sin campañas ejecutadas aún.</p>`;
+            }
+            pfRunFollowUp48hCheck(false);
+        }
+
+        function pfRunFollowUp48hCheck(showMsg = true) {
+            const t = getTenant();
+            const box = document.getElementById('cmp-followup-list');
+            if (!box) return;
+            const stale = (t.chats || []).filter(c => {
+                const hrs = (Date.now() - Number(c.lastActivityMs || Date.now())) / 3600000;
+                return hrs >= 48 || (c.messages || []).some(m => /cotizaci/i.test(m.text || ''));
+            });
+            box.innerHTML = stale.length ? stale.slice(0, 12).map(c => `
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><strong class="text-white truncate block">${escapeHtml(c.name)}</strong><span class="text-[10px] text-slate-400">${escapeHtml(c.channel)} · ${escapeHtml(c.area)}</span></div>
+                    <button type="button" onclick="selectChat('${escapeHtml(c.id)}'); switchView('inbox');" class="px-2.5 py-1 rounded-lg bg-sky-950 text-sky-300 border border-sky-500/35 font-bold shrink-0">Abrir</button>
+                </div>`).join('') : `<p class="text-slate-500 text-center py-3">Sin cotizaciones pendientes mayores a 48 h.</p>`;
+            if (showMsg) showToast(`${stale.length} chat(s) detectados para seguimiento.`, 'info');
+        }
+
+        async function pfStartBroadcastCampaign() {
+            if (pfCampaignRunning) return;
+            if (!document.getElementById('cmp-optin')?.checked) { showToast('Confirma el consentimiento (opt-in) antes de enviar.', 'warning'); return; }
+            const aud = pfGetCampaignAudience();
+            if (!aud.length) { showToast('El segmento seleccionado no tiene contactos.', 'warning'); return; }
+            const name = document.getElementById('cmp-name').value.trim() || `Campaña ${new Date().toISOString().slice(0, 10)}`;
+            const delaySec = Math.max(1, Math.min(15, Number(document.getElementById('cmp-delay').value || 2)));
+            const msgTpl = document.getElementById('cmp-message').value.trim();
+            const sendType = document.getElementById('cmp-type').value;
+            const tplName = document.getElementById('cmp-template').value.trim() || 'hello_world';
+            if (sendType === 'text' && !msgTpl) { showToast('Escribe el mensaje de la campaña.', 'warning'); return; }
+
+            pfCampaignRunning = true; pfCampaignStopFlag = false;
+            document.getElementById('cmp-start-btn').classList.add('hidden');
+            document.getElementById('cmp-stop-btn').classList.remove('hidden');
+            document.getElementById('cmp-progress-wrap').classList.remove('hidden');
+
+            let sent = 0, failed = 0;
+            for (let i = 0; i < aud.length; i++) {
+                if (pfCampaignStopFlag) break;
+                const chat = aud[i];
+                const bodyText = pfInterpolateVars(msgTpl, chat);
+                let ok = true;
+                if (chat.channel === 'whatsapp' && window.pfIsWaSendEnabled && window.pfIsWaSendEnabled()) {
+                    const r = sendType === 'template'
+                        ? await pfSendViaWaBridge(chat.waPhone || chat.phone, '', { type: 'template', templateName: tplName, languageCode: 'en_US' })
+                        : await pfSendViaWaBridge(chat.waPhone || chat.phone, bodyText);
+                    ok = r.ok;
+                } else if (chat.channel === 'telegram' && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
+                    const tgt = pfGetTgChatTarget(chat);
+                    if (tgt) { const r = await pfSendViaTgBridge(tgt, bodyText); ok = r.ok; }
+                }
+                chat.messages.push({ sender: 'agent', senderName: 'Campaña Broadcast', text: sendType === 'template' ? `[Plantilla: ${tplName}]` : bodyText, time: getTime(), timestampMs: Date.now(), status: ok ? 'sent_api' : 'failed' });
+                if (ok) sent += 1; else failed += 1;
+                const pct = Math.round(((i + 1) / aud.length) * 100);
+                document.getElementById('cmp-progress-bar').style.width = `${pct}%`;
+                document.getElementById('cmp-progress-pct').textContent = `${pct}%`;
+                document.getElementById('cmp-progress-label').textContent = `Enviando ${i + 1}/${aud.length} (${chat.name})`;
+                if (i < aud.length - 1) await new Promise(r => setTimeout(r, delaySec * 1000));
+            }
+            pfCampaignRunning = false;
+            document.getElementById('cmp-start-btn').classList.remove('hidden');
+            document.getElementById('cmp-stop-btn').classList.add('hidden');
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            ext.campaigns.unshift({ name, at: getFullDateTime(), total: aud.length, sent, failed, status: pfCampaignStopFlag ? 'Pausada' : 'Completada' });
+            await pfSaveTenantExtSection('campaigns', ext.campaigns);
+            pfSaveAppState(); renderCampaignsView();
+            pfDispatchOutboundWebhook('campaign.sent', { name, total: aud.length, sent, failed });
+            showToast(`Campaña finalizada: ${sent} enviados, ${failed} fallidos.`, 'success');
+        }
+        function pfStopBroadcastCampaign() { pfCampaignStopFlag = true; }
+
+        // -------------------- 10. SAAS PLANS, CUOTAS & WHITE-LABEL --------------------
+        function switchSaasTab(tab) {
+            ['plans', 'brand', 'routing', 'webhooks'].forEach(t => {
+                document.getElementById(`saas-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`saas-tab-btn-${t}`);
+                if (btn) btn.className = t === tab
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shrink-0'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0';
+            });
+            if (tab === 'webhooks') pfLoadOutboundWebhooks(false);
+        }
+
+        async function renderSaasView() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            // Populate branding + payments + routing
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setV('wl-brand-name', ext.branding.name); setV('wl-subdomain', ext.branding.subdomain);
+            setV('wl-color', ext.branding.accent || '#10b981');
+            const chx = document.getElementById('wl-color-hex'); if (chx) chx.textContent = ext.branding.accent || '#10b981';
+            setV('wl-rif', ext.branding.rif); setV('wl-logo-url', ext.branding.logoUrl);
+            setV('pay-pm-bank', ext.payments.pmBank); setV('pay-pm-phone', ext.payments.pmPhone); setV('pay-pm-id', ext.payments.pmId);
+            setV('pay-zelle', ext.payments.zelle); setV('pay-binance', ext.payments.binance); setV('pay-transfer', ext.payments.transfer);
+            setV('rt-strategy', ext.routing.strategy); setV('rt-sla-warn', ext.routing.slaWarnMin); setV('rt-sla-breach', ext.routing.slaBreachMin); setV('rt-keywords', ext.routing.keywords);
+            ['rt-auto-transcribe', 'rt-auto-receipt', 'rt-auto-sentiment', 'rt-hitl-tools'].forEach((id, i) => {
+                const keys = ['autoTranscribeVoice', 'autoAnalyzeReceipt', 'autoSentiment', 'hitlTools'];
+                const el = document.getElementById(id); if (el) el.checked = ext.routing[keys[i]] !== false;
+            });
+
+            // Quota usage card
+            const tsRes = await pfApiJsonFetch('/api/gemini', 'GET', null, `?action=tenant_stats&tenantId=${encodeURIComponent(t.id)}`);
+            const ts = (tsRes.ok && tsRes.data?.tenantStats) || { totalCalls: 0, totalTokens: 0, audioTranscriptions: 0, receiptsAnalyzed: 0 };
+            const pl = ext.plan;
+            const pct = (a, b) => b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0;
+            const qc = document.getElementById('saas-quota-usage-card');
+            if (qc) {
+                qc.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-bold text-white text-sm">Uso mensual · ${escapeHtml(t.name)} (${escapeHtml(pl.name)})</h3><span class="font-mono text-emerald-400 font-bold">$${pl.priceUsd}/mes</span></div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                        <div><div class="flex justify-between text-[11px] mb-1"><span>Mensajes IA</span><span class="font-mono">${ts.totalCalls} / ${pl.maxAiMessages}</span></div><div class="pf-progress-track"><div class="pf-progress-fill bg-emerald-500" style="width:${pct(ts.totalCalls, pl.maxAiMessages)}%"></div></div></div>
+                        <div><div class="flex justify-between text-[11px] mb-1"><span>Tokens Gemini</span><span class="font-mono">${ts.totalTokens.toLocaleString()} / ${pl.maxTokens.toLocaleString()}</span></div><div class="pf-progress-track"><div class="pf-progress-fill bg-sky-400" style="width:${pct(ts.totalTokens, pl.maxTokens)}%"></div></div></div>
+                        <div><div class="flex justify-between text-[11px] mb-1"><span>Usuarios RBAC</span><span class="font-mono">${(pfAuthState.serverUsers || []).length} / ${pl.maxUsers}</span></div><div class="pf-progress-track"><div class="pf-progress-fill bg-amber-400" style="width:${pct((pfAuthState.serverUsers || []).length, pl.maxUsers)}%"></div></div></div>
+                    </div>
+                    <p class="text-[10.5px] text-slate-400">Audios transcritos: <strong class="text-white">${ts.audioTranscriptions || 0}</strong> · Comprobantes leídos: <strong class="text-white">${ts.receiptsAnalyzed || 0}</strong></p>`;
+            }
+            // MRR table
+            let mrr = 0;
+            const rows = Object.values(appState.tenants || {}).map(tn => {
+                const p = pfEnsureTenantExt(tn).plan;
+                mrr += Number(p.priceUsd || 0);
+                return `<tr class="border-b border-slate-800/80"><td class="p-2.5 font-bold text-white">${escapeHtml(tn.name)}</td><td class="p-2.5 text-emerald-300">${escapeHtml(p.name)}</td><td class="p-2.5 font-mono">${p.maxUsers} usr · ${p.maxChannels} ch</td><td class="p-2.5 font-mono text-right text-emerald-400">$${p.priceUsd}</td></tr>`;
+            }).join('');
+            const mrrEl = document.getElementById('saas-mrr-total'); if (mrrEl) mrrEl.textContent = `$${mrr}/mes`;
+            const tbl = document.getElementById('saas-tenants-table');
+            if (tbl) tbl.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]"><tr><th class="p-2.5">Empresa</th><th class="p-2.5">Plan</th><th class="p-2.5">Límites</th><th class="p-2.5 text-right">Mensualidad</th></tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        async function pfApplyTenantPlanPreset(planName) {
+            const p = PF_PLAN_PRESETS[planName];
+            if (!p) return;
+            await pfSaveTenantExtSection('plan', Object.assign({}, p));
+            renderSaasView();
+            showToast(`Plan ${planName} ($${p.priceUsd}/mes) asignado a ${getTenant().name}.`, 'success');
+        }
+
+        async function pfHandleWlLogoUpload(ev) {
+            const f = ev.target && ev.target.files && ev.target.files[0];
+            if (!f) return;
+            if (f.size > 300 * 1024) { showToast('Logo muy pesado (máx 300 KB).', 'warning'); return; }
+            const dUrl = await pfReadFileAsDataUrl(f);
+            document.getElementById('wl-logo-url').value = dUrl;
+        }
+
+        function pfApplyTenantBranding() {
+            const t = getTenant();
+            const b = pfEnsureTenantExt(t).branding || {};
+            const accent = b.accent || '#10b981';
+            document.documentElement.style.setProperty('--pf-accent', accent);
+            const h1 = document.querySelector('aside h1');
+            if (h1 && b.name) h1.innerHTML = escapeHtml(b.name);
+            else if (h1) h1.innerHTML = 'PulseFlow <span class="text-emerald-400">Enterprise</span>';
+            const logoImg = document.querySelector('aside .w-9.h-9 img');
+            if (logoImg && b.logoUrl) logoImg.src = b.logoUrl;
+        }
+
+        async function pfSaveBrandingSettings(e) {
+            e.preventDefault();
+            const b = {
+                name: document.getElementById('wl-brand-name').value.trim(),
+                subdomain: document.getElementById('wl-subdomain').value.trim(),
+                accent: document.getElementById('wl-color').value || '#10b981',
+                rif: document.getElementById('wl-rif').value.trim(),
+                logoUrl: document.getElementById('wl-logo-url').value.trim()
+            };
+            await pfSaveTenantExtSection('branding', b);
+            pfApplyTenantBranding();
+            showToast('Marca Blanca aplicada correctamente.', 'success');
+        }
+
+        async function pfResetBranding() {
+            await pfSaveTenantExtSection('branding', { name: '', logoUrl: '', accent: '#10b981', subdomain: '', rif: '' });
+            pfApplyTenantBranding(); renderSaasView();
+            showToast('Identidad PulseFlow restaurada.', 'info');
+        }
+
+        async function pfSavePaymentDetails(e) {
+            e.preventDefault();
+            const data = {
+                pmBank: document.getElementById('pay-pm-bank').value.trim(),
+                pmPhone: document.getElementById('pay-pm-phone').value.trim(),
+                pmId: document.getElementById('pay-pm-id').value.trim(),
+                zelle: document.getElementById('pay-zelle').value.trim(),
+                binance: document.getElementById('pay-binance').value.trim(),
+                transfer: document.getElementById('pay-transfer').value.trim()
+            };
+            await pfSaveTenantExtSection('payments', data);
+            showToast('Datos de pago VE/LATAM guardados para /pagomovil y PDF.', 'success');
+        }
+
+        async function pfSaveRoutingSettings() {
+            const data = {
+                strategy: document.getElementById('rt-strategy').value,
+                slaWarnMin: Math.max(1, Number(document.getElementById('rt-sla-warn').value || 5)),
+                slaBreachMin: Math.max(2, Number(document.getElementById('rt-sla-breach').value || 15)),
+                keywords: document.getElementById('rt-keywords').value.trim(),
+                autoTranscribeVoice: Boolean(document.getElementById('rt-auto-transcribe').checked),
+                autoAnalyzeReceipt: Boolean(document.getElementById('rt-auto-receipt').checked),
+                autoSentiment: Boolean(document.getElementById('rt-auto-sentiment').checked),
+                hitlTools: Boolean(document.getElementById('rt-hitl-tools').checked)
+            };
+            await pfSaveTenantExtSection('routing', data);
+            renderChatList(); renderActiveChat();
+            showToast('Reglas de enrutamiento, SLA e IA guardadas.', 'success');
+        }
+
+        function pfBootV32AfterAuth() {
+            pfLoadBcvLocal();
+            pfRefreshBcvRate(false);
+            pfApplyTenantBranding();
+            // Sincronizar bundle SaaS de la empresa activa desde Redis
+            pfApiJsonFetch('/api/saas-config', 'GET', null, `?action=tenant_bundle&tenantId=${encodeURIComponent(getTenant().id)}`).then(r => {
+                if (r.ok && r.data && r.data.data && Object.keys(r.data.data).length) {
+                    const t = getTenant();
+                    t.ext = Object.assign(pfEnsureTenantExt(t), r.data.data);
+                    pfSaveTenantExtLocal(t);
+                    pfApplyTenantBranding();
+                }
+            });
+            // Actualizador visual del temporizador SLA cada 60s
+            if (!window.__pfSlaTimer) {
+                window.__pfSlaTimer = setInterval(() => {
+                    if (appState.currentView === 'inbox') { renderChatList(); const c = getChat(); if (c) pfUpdateChatHeaderBadges(c); }
+                }, 60000);
+            }
+            const colInp = document.getElementById('wl-color');
+            if (colInp) colInp.addEventListener('input', () => { const h = document.getElementById('wl-color-hex'); if (h) h.textContent = colInp.value; });
+        }
+        window.pfDispatchOutboundWebhook = pfDispatchOutboundWebhook;
+
         function pfBootPulseFlow() {
             if (window.__pfBootDone) return;
             window.__pfBootDone = true;
@@ -16652,7 +18483,7 @@
       'Rui Ferreira (Desarrollo)'
     ];
 
-    const STATUSES = ['Pendiente', 'En Proceso', 'Resuelto'];
+    const STATUSES = ['Pendiente', 'En Proceso', 'Pago por conciliar', 'Resuelto'];
     const CATEGORIES = ['Facturación', 'Soporte Técnico', 'Envío/Entrega', 'Cuenta/Acceso', 'General'];
     const PRIORITIES = ['Crítica', 'Alta', 'Media', 'Baja'];
 
@@ -17750,9 +19581,10 @@
         const meta = {
           'Pendiente': { dot: 'bg-sky-400', border: 'border-sky-500/70', pill: 'bg-sky-950/70 text-sky-300 border border-sky-700/60' },
           'En Proceso': { dot: 'bg-amber-400', border: 'border-amber-500/70', pill: 'bg-amber-950/70 text-amber-300 border border-amber-700/60' },
+          'Pago por conciliar': { dot: 'bg-violet-400', border: 'border-violet-500/70', pill: 'bg-violet-950/70 text-violet-300 border border-violet-700/60' },
           'Resuelto': { dot: 'bg-emerald-400', border: 'border-emerald-500/70', pill: 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60' }
         };
-        dom.boardContainer.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">${
+        dom.boardContainer.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">${
           STATUSES.map(st => {
             const colCards = filtered.filter(c => c.status === st);
             return `
@@ -32178,7 +34010,7 @@
         if (dom.filterCategory) dom.filterCategory.value = 'ALL';
         if (dom.filterPriority) dom.filterPriority.value = 'ALL';
         if (dom.filterAssignee) dom.filterAssignee.value = 'ALL';
-        if (kind === 'Pendiente' || kind === 'En Proceso' || kind === 'Resuelto') {
+        if (kind === 'Pendiente' || kind === 'En Proceso' || kind === 'Pago por conciliar' || kind === 'Resuelto') {
           state.filters.status = kind;
           if (dom.filterStatus) dom.filterStatus.value = kind;
         } else if (kind === 'URGENT') {
@@ -32216,7 +34048,61 @@
       },
       getActiveThreadCardId: () => state.activeThreadCardId || null,
       getUrgentMatches: () => (state.cards || []).filter(c => c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')),
-      openThread: (id) => { if (typeof openThreadModal === 'function') openThreadModal(id); }
+      openThread: (id) => { if (typeof openThreadModal === 'function') openThreadModal(id); },
+      getCards: () => (state.cards || []).slice(),
+      createCardCustom: (spec) => {
+        if (!spec || typeof spec !== 'object') return null;
+        const newId = spec.id || `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        const st = STATUSES.includes(spec.status) ? spec.status : 'Pendiente';
+        const pr = PRIORITIES.includes(spec.priority) ? spec.priority : 'Media';
+        const cat = CATEGORIES.includes(spec.category) ? spec.category : 'General';
+        const nowIso = new Date().toISOString();
+        const card = {
+          id: newId,
+          archivo_json: slugifyFilename(spec.client || 'cliente', newId),
+          title: sanitizePlainText(spec.title || 'Incidencia IA', 160),
+          client: sanitizePlainText(spec.client || 'Cliente', 140),
+          waPhone: sanitizePlainText(spec.waPhone || '', 50),
+          category: cat,
+          priority: pr,
+          status: st,
+          assignee: sanitizePlainText(spec.assignee || state.activeAgent || SUPPORT_AGENTS[0], 120),
+          summary: sanitizePlainText(spec.summary || '', 800),
+          rawMessage: sanitizePlainText(spec.rawMessage || spec.summary || '', 2000),
+          source: sanitizePlainText(spec.source || 'Gemini IA', 80),
+          createdAt: nowIso,
+          receiptMeta: spec.receiptMeta || null,
+          messages: [{ id: `m-${Date.now()}-0`, senderType: spec.noteOnly ? 'internal' : 'client', senderName: sanitizePlainText(spec.client || 'Sistema', 100), text: sanitizePlainText(spec.summary || spec.title || '', 2000), channel: 'PulseFlow', timestamp: nowIso }]
+        };
+        state.cards.unshift(card);
+        saveCardsToStorage();
+        renderAll();
+        if (typeof window.pfDispatchOutboundWebhook === 'function') {
+          window.pfDispatchOutboundWebhook(st === 'Pago por conciliar' ? 'receipt.pending' : 'card.created', { card });
+        }
+        return card;
+      },
+      moveCardStatus: (cardIdOrClient, newStatus, note = '') => {
+        if (!STATUSES.includes(newStatus)) return null;
+        let card = (state.cards || []).find(c => c.id === cardIdOrClient);
+        if (!card && cardIdOrClient) {
+          const needle = String(cardIdOrClient).toLowerCase();
+          card = (state.cards || []).find(c => String(c.client || '').toLowerCase().includes(needle) || String(c.waPhone || '').includes(needle));
+        }
+        if (!card) return null;
+        const old = card.status;
+        card.status = newStatus;
+        if (note) {
+          if (!Array.isArray(card.messages)) card.messages = [];
+          card.messages.push({ id: `m-${Date.now()}`, senderType: 'internal', senderName: 'Agente IA', text: sanitizePlainText(note, 1000), channel: 'IA', timestamp: new Date().toISOString() });
+        }
+        saveCardsToStorage();
+        renderAll();
+        if (typeof window.pfDispatchOutboundWebhook === 'function') {
+          window.pfDispatchOutboundWebhook(newStatus === 'Resuelto' ? 'card.won' : 'card.status_changed', { cardId: card.id, title: card.title, from: old, to: newStatus, note });
+        }
+        return card;
+      }
     };
 
     if (document.readyState === 'loading') {
