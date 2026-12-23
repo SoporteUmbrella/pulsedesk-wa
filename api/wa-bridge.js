@@ -4,6 +4,7 @@
 // Actualizado: envío nativo de imágenes (image), documentos (document/file), audios (audio),
 //              gestor seguro de Token Meta en Redis (sin redeploy) y auto-extensión OAuth (~60 días).
 
+import crypto from "node:crypto";
 import {
   ADMIN_ROLES,
   authenticateRequest,
@@ -1042,6 +1043,16 @@ function maskToken(tok) {
   return `${s.slice(0, 7)}••••${s.slice(-5)}`;
 }
 
+function fingerprintToken(tok) {
+  const s = sanitizeMetaToken(tok || "");
+  if (!s) return "";
+  try {
+    return crypto.createHash("sha256").update(s).digest("hex").slice(0, 16);
+  } catch (_) {
+    return String(s.length) + ":" + s.slice(-6);
+  }
+}
+
 async function readRawTokenConfig() {
   if (hasRedis()) {
     try {
@@ -1093,11 +1104,27 @@ async function loadTokenConfig() {
   const wabaId = savedWabaId || envWabaId;
   const appId = savedAppId || envAppId;
   const appSecret = savedAppSecret || envAppSecret;
+  const tokenSource = savedToken ? "redis" : (envToken ? "env" : "none");
+  const envTokenFp = fingerprintToken(envToken);
+  const envChangedSinceSaved = Boolean(
+    tokenSource === "env" &&
+    envTokenFp &&
+    saved.envTokenFingerprint &&
+    saved.envTokenFingerprint !== envTokenFp
+  );
+  const isShadowingVercelEnv = Boolean(savedToken && envToken);
+  const envOverridesDiffer = Boolean(savedToken && envToken && savedToken !== envToken);
 
   return {
     rawSaved: saved,
     accessToken,
-    tokenSource: savedToken ? "redis" : (envToken ? "env" : "none"),
+    savedToken,
+    envToken,
+    envTokenFp,
+    envChangedSinceSaved,
+    isShadowingVercelEnv,
+    envOverridesDiffer,
+    tokenSource,
     phoneNumberId,
     phoneSource: savedPhoneId ? "redis" : (envPhoneId ? "env" : "none"),
     wabaId,
@@ -1106,16 +1133,16 @@ async function loadTokenConfig() {
     appSecret,
     appSecretSource: savedAppSecret ? "redis" : (envAppSecret ? "env" : "none"),
     autoExchange: saved.autoExchange !== false,
-    tokenType: String(saved.tokenType || "unknown"),
-    isPermanent: saved.isPermanent === true ? true : (saved.isPermanent === false ? false : null),
-    expiresAtMs: Number(saved.expiresAtMs || 0),
-    dataAccessExpiresAtMs: Number(saved.dataAccessExpiresAtMs || 0),
-    scopes: Array.isArray(saved.scopes) ? saved.scopes : [],
+    tokenType: envChangedSinceSaved ? "unknown" : String(saved.tokenType || "unknown"),
+    isPermanent: envChangedSinceSaved ? null : (saved.isPermanent === true ? true : (saved.isPermanent === false ? false : null)),
+    expiresAtMs: envChangedSinceSaved ? 0 : Number(saved.expiresAtMs || 0),
+    dataAccessExpiresAtMs: envChangedSinceSaved ? 0 : Number(saved.dataAccessExpiresAtMs || 0),
+    scopes: envChangedSinceSaved ? [] : (Array.isArray(saved.scopes) ? saved.scopes : []),
     lastRotatedAt: String(saved.lastRotatedAt || ""),
-    lastAutoRenewAttemptAtMs: Number(saved.lastAutoRenewAttemptAtMs || 0),
-    lastCheckAt: String(saved.lastCheckAt || ""),
-    lastError: String(saved.lastError || ""),
-    lastErrorCode: saved.lastErrorCode || null,
+    lastAutoRenewAttemptAtMs: envChangedSinceSaved ? 0 : Number(saved.lastAutoRenewAttemptAtMs || 0),
+    lastCheckAt: envChangedSinceSaved ? "" : String(saved.lastCheckAt || ""),
+    lastError: envChangedSinceSaved ? "" : String(saved.lastError || ""),
+    lastErrorCode: envChangedSinceSaved ? null : (saved.lastErrorCode || null),
     updatedAt: String(saved.updatedAt || ""),
     updatedBy: String(saved.updatedBy || "")
   };
@@ -1134,6 +1161,11 @@ function publicTokenStatus(cfg) {
     tokenPreview: maskToken(cfg.accessToken),
     tokenLength: cfg.accessToken ? cfg.accessToken.length : 0,
     tokenStartsWithEAA: Boolean(cfg.accessToken && cfg.accessToken.startsWith("EAA")),
+    envTokenAvailable: Boolean(cfg.envToken),
+    envTokenPreview: maskToken(cfg.envToken),
+    isShadowingVercelEnv: Boolean(cfg.isShadowingVercelEnv),
+    envOverridesDiffer: Boolean(cfg.envOverridesDiffer),
+    envChangedSinceSaved: Boolean(cfg.envChangedSinceSaved),
     hasPhoneNumberId: Boolean(cfg.phoneNumberId),
     phoneSource: cfg.phoneSource,
     phoneNumberIdSuffix: cfg.phoneNumberId ? cfg.phoneNumberId.slice(-4) : "",
@@ -1269,7 +1301,7 @@ async function maybeAutoRenewActiveToken(cfg, force = false) {
   if (!force && cfg.autoExchange === false) {
     return { attempted: false, skipped: true, reason: "auto_exchange_disabled" };
   }
-  if (!force && cfg.isPermanent === true) {
+  if (!force && (cfg.isPermanent === true || String(cfg.tokenType || "").toUpperCase() === "SYSTEM_USER")) {
     return { attempted: false, skipped: true, reason: "permanent" };
   }
 
@@ -1344,10 +1376,17 @@ async function maybeAutoRenewActiveToken(cfg, force = false) {
     if (!force && insp.expiresAtMs > 0 && (insp.expiresAtMs - now) > 50 * 24 * 3600 * 1000) {
       nextSaved.lastError = "";
       nextSaved.lastErrorCode = null;
+      nextSaved.envTokenFingerprint = cfg.tokenSource === "env" ? cfg.envTokenFp : (cfg.rawSaved.envTokenFingerprint || "");
       await writeRawTokenConfig(nextSaved);
       Object.assign(cfg, { rawSaved: nextSaved, expiresAtMs: insp.expiresAtMs, isPermanent: false, lastCheckAt: nextSaved.lastCheckAt, lastError: "", lastErrorCode: null });
       return { attempted: true, ok: true, skipped: true, reason: "El token ya es de larga duración (>50 días restantes)." };
     }
+  } else if (!force) {
+    // Si debug_token falló (p. ej. App ID/Secret incorrecto o de otra App), no envenenar lastError ni intentar intercambiar a ciegas.
+    nextSaved.envTokenFingerprint = cfg.tokenSource === "env" ? cfg.envTokenFp : (cfg.rawSaved.envTokenFingerprint || "");
+    await writeRawTokenConfig(nextSaved);
+    Object.assign(cfg, { rawSaved: nextSaved, lastCheckAt: nextSaved.lastCheckAt, lastAutoRenewAttemptAtMs: now });
+    return { attempted: true, ok: false, skipped: true, reason: "debug_token_failed" };
   }
 
   const ex = await exchangeMetaLongLivedToken(cfg.accessToken, cfg.appId, cfg.appSecret);
@@ -1401,13 +1440,53 @@ async function recordTokenFailureIf190(cfg, errCode, errMsg) {
   if (Number(errCode) !== 190 || !cfg) return;
   const now = Date.now();
   const prevAt = cfg.lastCheckAt ? Date.parse(cfg.lastCheckAt) : 0;
-  if (prevAt > 0 && now - prevAt < 5 * 60 * 1000 && Number(cfg.lastErrorCode) === 190) return;
+  const curEnvFp = cfg.tokenSource === "env" ? cfg.envTokenFp : (cfg.rawSaved.envTokenFingerprint || "");
+  const sameFp = !curEnvFp || cfg.rawSaved.envTokenFingerprint === curEnvFp;
+  if (sameFp && prevAt > 0 && now - prevAt < 5 * 60 * 1000 && Number(cfg.lastErrorCode) === 190) return;
   const nextSaved = Object.assign({}, cfg.rawSaved, {
+    envTokenFingerprint: curEnvFp,
     lastError: String(errMsg || "Token Meta expirado o inválido (error 190).").slice(0, 300),
     lastErrorCode: 190,
     lastCheckAt: new Date(now).toISOString()
   });
   await writeRawTokenConfig(nextSaved);
+  Object.assign(cfg, {
+    rawSaved: nextSaved,
+    lastError: nextSaved.lastError,
+    lastErrorCode: 190,
+    lastCheckAt: nextSaved.lastCheckAt
+  });
+}
+
+async function clearTokenFailureIfHealthy(cfg) {
+  if (!cfg) return;
+  const curEnvFp = cfg.tokenSource === "env" ? cfg.envTokenFp : (cfg.rawSaved.envTokenFingerprint || "");
+  const needsFpUpdate = Boolean(cfg.tokenSource === "env" && curEnvFp && cfg.rawSaved.envTokenFingerprint !== curEnvFp);
+  const hasStaleErr = Boolean(cfg.lastErrorCode || cfg.lastError || cfg.rawSaved.lastErrorCode || cfg.rawSaved.lastError || cfg.envChangedSinceSaved);
+  if (!hasStaleErr && !needsFpUpdate) return;
+  const nowIso = new Date().toISOString();
+  const nextSaved = Object.assign({}, cfg.rawSaved, {
+    envTokenFingerprint: curEnvFp,
+    lastError: "",
+    lastErrorCode: null,
+    lastCheckAt: nowIso
+  });
+  if (cfg.envChangedSinceSaved) {
+    nextSaved.tokenType = "unknown";
+    nextSaved.isPermanent = null;
+    nextSaved.expiresAtMs = 0;
+    nextSaved.dataAccessExpiresAtMs = 0;
+    nextSaved.scopes = [];
+    nextSaved.lastAutoRenewAttemptAtMs = 0;
+  }
+  await writeRawTokenConfig(nextSaved);
+  Object.assign(cfg, {
+    rawSaved: nextSaved,
+    envChangedSinceSaved: false,
+    lastError: "",
+    lastErrorCode: null,
+    lastCheckAt: nowIso
+  });
 }
 
 async function requireAdminOrBridgeAuth(req, res, isMutation = false) {
@@ -1520,7 +1599,7 @@ async function checkWabaWebhookSubscription(token, wabaId, phoneNumberId) {
   }
 }
 
-async function subscribeAppToWaba(token, wabaId) {
+async function subscribeAppToWaba(token, wabaId, phoneNumberId = "") {
   const cleanWaba = String(wabaId || "").replace(/\D/g, "");
   if (!token) return { ok: false, status: 500, error: "Falta WHATSAPP_ACCESS_TOKEN en Vercel" };
   if (!cleanWaba) return { ok: false, status: 400, error: "Ingresa tu WABA ID (Identificador de la cuenta de mensajes)" };
@@ -1540,7 +1619,7 @@ async function subscribeAppToWaba(token, wabaId) {
     );
     return { ok: false, status: resp.status || 400, code: explained.code, error: explained.message, hint: explained.hint, details: data };
   }
-  const verify = await checkWabaWebhookSubscription(token, cleanWaba, cleanEnv("WHATSAPP_PHONE_NUMBER_ID"));
+  const verify = await checkWabaWebhookSubscription(token, cleanWaba, phoneNumberId || cleanEnv("WHATSAPP_PHONE_NUMBER_ID"));
   return { ok: true, status: 200, data, subscription: verify };
 }
 
@@ -1574,11 +1653,11 @@ function summarizeWebhookLogs(logs, serverPhoneId) {
   };
 }
 
-async function proxyMediaDownload(req, res) {
-  const token = cleanEnv("WHATSAPP_ACCESS_TOKEN");
+async function proxyMediaDownload(req, res, tokenCfg = null) {
+  const token = (tokenCfg && tokenCfg.accessToken) || cleanEnv("WHATSAPP_ACCESS_TOKEN");
   const mediaId = String((req.query && req.query.id) || "").trim();
   if (!token) {
-    return res.status(500).json({ ok: false, error: "Falta WHATSAPP_ACCESS_TOKEN en Vercel" });
+    return res.status(500).json({ ok: false, error: "Falta WHATSAPP_ACCESS_TOKEN (ni en Redis ni en Vercel)" });
   }
   if (!/^[a-zA-Z0-9_-]{5,120}$/.test(mediaId)) {
     return res.status(400).json({ ok: false, error: "mediaId inválido" });
@@ -1589,9 +1668,13 @@ async function proxyMediaDownload(req, res) {
   });
   const metaData = await metaResp.json().catch(() => ({}));
   if (!metaResp.ok || !metaData.url) {
+    const errCode = (metaData.error && metaData.error.code) || (metaResp.status === 401 ? 190 : null);
+    const errMsg = (metaData.error && metaData.error.message) || "No se pudo obtener la URL del archivo en Meta";
+    if (tokenCfg && Number(errCode) === 190) await recordTokenFailureIf190(tokenCfg, 190, errMsg);
     return res.status(metaResp.status || 404).json({
       ok: false,
-      error: (metaData.error && metaData.error.message) || "No se pudo obtener la URL del archivo en Meta"
+      code: errCode,
+      error: errMsg
     });
   }
 
@@ -1601,6 +1684,7 @@ async function proxyMediaDownload(req, res) {
   if (!binResp.ok) {
     return res.status(binResp.status).json({ ok: false, error: "Error descargando archivo desde Meta" });
   }
+  if (tokenCfg) await clearTokenFailureIfHealthy(tokenCfg);
 
   const arrayBuf = await binResp.arrayBuffer();
   const mimeType = metaData.mime_type || binResp.headers.get("content-type") || "application/octet-stream";
@@ -1671,7 +1755,10 @@ export default async function handler(req, res) {
         targetWaba ? checkWabaWebhookSubscription(token, targetWaba, phoneNumberId) : Promise.resolve(null)
       ]);
       result.metaCheck = metaCheck;
-      if (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190) {
+      if (metaCheck && metaCheck.ok) {
+        await clearTokenFailureIfHealthy(tokenCfg);
+        result.tokenMeta = publicTokenStatus(tokenCfg);
+      } else if (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190) {
         await recordTokenFailureIf190(tokenCfg, 190, metaCheck.hint || metaCheck.error);
         result.tokenMeta = publicTokenStatus(await loadTokenConfig());
       }
@@ -1716,7 +1803,9 @@ export default async function handler(req, res) {
       }
       if (tokenCfg.phoneNumberId) {
         metaCheck = await checkMetaCredentials(tokenCfg.accessToken, tokenCfg.phoneNumberId);
-        if (!metaCheck.ok && Number(metaCheck.code) === 190) {
+        if (metaCheck.ok) {
+          await clearTokenFailureIfHealthy(tokenCfg);
+        } else if (Number(metaCheck.code) === 190) {
           await recordTokenFailureIf190(tokenCfg, 190, metaCheck.hint || metaCheck.error);
           tokenCfg.lastErrorCode = 190;
           tokenCfg.lastError = metaCheck.hint || metaCheck.error;
@@ -1734,10 +1823,11 @@ export default async function handler(req, res) {
   const tokenAdminActions = ["save_token", "exchange_token", "clear_saved_token"];
   let earlyPostBody = null;
   let earlyAction = "";
+  let preAdminAuth = null;
   if (req.method === "POST") {
     if (tokenAdminActions.includes(action)) {
-      const preAuth = await requireAdminOrBridgeAuth(req, res, true);
-      if (!preAuth) return;
+      preAdminAuth = await requireAdminOrBridgeAuth(req, res, true);
+      if (!preAdminAuth) return;
       earlyPostBody = await readParsedBody(req);
       earlyAction = action;
     } else {
@@ -1747,24 +1837,30 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST" && tokenAdminActions.includes(earlyAction)) {
-    const adminAuth = await requireAdminOrBridgeAuth(req, res, true);
+    const adminAuth = preAdminAuth || (await requireAdminOrBridgeAuth(req, res, true));
     if (!adminAuth) return;
     const actorLabel = `${adminAuth.user.name} (${adminAuth.user.role})`;
     const nowIso = new Date().toISOString();
 
     if (earlyAction === "clear_saved_token") {
       const clearAll = Boolean(earlyPostBody.clearAll);
-      const nextSaved = clearAll ? {} : Object.assign({}, tokenCfg.rawSaved, {
-        accessToken: "",
-        phoneNumberId: earlyPostBody.clearPhoneId ? "" : (tokenCfg.rawSaved.phoneNumberId || ""),
-        tokenType: "unknown",
-        isPermanent: null,
-        expiresAtMs: 0,
-        lastError: "",
-        lastErrorCode: null,
-        updatedAt: nowIso,
-        updatedBy: actorLabel
-      });
+      const nextSaved = clearAll
+        ? { envTokenFingerprint: tokenCfg.envTokenFp, updatedAt: nowIso, updatedBy: actorLabel }
+        : Object.assign({}, tokenCfg.rawSaved, {
+            accessToken: "",
+            envTokenFingerprint: tokenCfg.envTokenFp,
+            phoneNumberId: earlyPostBody.clearPhoneId ? "" : (tokenCfg.rawSaved.phoneNumberId || ""),
+            tokenType: "unknown",
+            isPermanent: null,
+            expiresAtMs: 0,
+            dataAccessExpiresAtMs: 0,
+            scopes: [],
+            lastAutoRenewAttemptAtMs: 0,
+            lastError: "",
+            lastErrorCode: null,
+            updatedAt: nowIso,
+            updatedBy: actorLabel
+          });
       const persistence = await writeRawTokenConfig(nextSaved);
       const refreshed = await loadTokenConfig();
       return res.status(200).json({
@@ -1847,7 +1943,7 @@ export default async function handler(req, res) {
     }
 
     let candidateToken = rawTok || tokenCfg.accessToken;
-    const candidatePhoneId = rawPhoneId || tokenCfg.phoneNumberId;
+    const candidatePhoneId = earlyPostBody.clearPhoneId ? cleanEnv("WHATSAPP_PHONE_NUMBER_ID").replace(/\D/g, "") : (rawPhoneId || tokenCfg.phoneNumberId);
     const candidateAppId = rawAppId || tokenCfg.appId;
     const candidateAppSecret = earlyPostBody.clearAppSecret ? "" : (rawAppSecret || tokenCfg.appSecret);
 
@@ -1859,11 +1955,13 @@ export default async function handler(req, res) {
     if (validateFirst && candidatePhoneId) {
       metaCheck = await checkMetaCredentials(candidateToken, candidatePhoneId);
       if (!metaCheck.ok) {
+        const pidCtx = ` (Phone Number ID usado: …${candidatePhoneId.slice(-4)} · origen: ${earlyPostBody.clearPhoneId ? "Vercel" : (rawPhoneId ? "formulario" : tokenCfg.phoneSource)})`;
+        const baseErr = metaCheck.hint || metaCheck.error || "Meta rechazó el nuevo token.";
         return res.status(400).json({
           ok: false,
           code: metaCheck.code || null,
-          error: metaCheck.hint || metaCheck.error || "Meta rechazó el nuevo token.",
-          hint: metaCheck.hint || "",
+          error: baseErr + pidCtx,
+          hint: (metaCheck.hint || "") + pidCtx,
           metaCheck,
           preservedPrevious: true
         });
@@ -1886,31 +1984,34 @@ export default async function handler(req, res) {
         expiresAtMs = insp.expiresAtMs;
         dataAccessExpiresAtMs = insp.dataAccessExpiresAtMs;
         scopes = insp.scopes;
-      }
-      if (autoExchange && !isPermanent && (expiresAtMs === 0 || (expiresAtMs - Date.now()) < 50 * 24 * 3600 * 1000)) {
-        const ex = await exchangeMetaLongLivedToken(candidateToken, candidateAppId, candidateAppSecret);
-        if (ex.ok) {
-          const exChk = candidatePhoneId ? await checkMetaCredentials(ex.accessToken, candidatePhoneId) : { ok: true };
-          if (exChk.ok) {
-            candidateToken = ex.accessToken;
-            expiresAtMs = ex.expiresAtMs;
-            isPermanent = ex.isPermanent;
-            tokenType = ex.tokenType || tokenType;
-            if (ex.scopes && ex.scopes.length) scopes = ex.scopes;
-            metaCheck = exChk.id ? exChk : metaCheck;
-            exchanged = true;
+        if (autoExchange && insp.isValid && !insp.isPermanent && insp.tokenType !== "SYSTEM_USER" && (expiresAtMs === 0 || (expiresAtMs - Date.now()) < 50 * 24 * 3600 * 1000)) {
+          const ex = await exchangeMetaLongLivedToken(candidateToken, candidateAppId, candidateAppSecret);
+          if (ex.ok) {
+            const exChk = candidatePhoneId ? await checkMetaCredentials(ex.accessToken, candidatePhoneId) : { ok: true };
+            if (exChk.ok) {
+              candidateToken = ex.accessToken;
+              expiresAtMs = ex.expiresAtMs;
+              isPermanent = ex.isPermanent;
+              tokenType = ex.tokenType || tokenType;
+              if (ex.scopes && ex.scopes.length) scopes = ex.scopes;
+              metaCheck = exChk.id ? exChk : metaCheck;
+              exchanged = true;
+            } else {
+              exchangeWarning = `Se extendió pero falló la validación final: ${exChk.hint || exChk.error}. Se conservó el token original válido.`;
+            }
           } else {
-            exchangeWarning = `Se extendió pero falló la validación final: ${exChk.hint || exChk.error}. Se conservó el token original válido.`;
+            exchangeWarning = ex.hint || ex.error || "Meta no permitió extender este token; se guardó tal cual.";
           }
-        } else {
-          exchangeWarning = ex.hint || ex.error || "Meta no permitió extender este token; se guardó tal cual.";
         }
+      } else if (autoExchange) {
+        exchangeWarning = `Token guardado y válido en WhatsApp, pero debug_token falló (${insp.error || "revisa META_APP_ID / META_APP_SECRET"}). Si ya usas un Token Permanente de Usuario del Sistema, puedes ignorar este aviso.`;
       }
     }
 
     const nextSaved = Object.assign({}, tokenCfg.rawSaved, {
       accessToken: rawTok ? candidateToken : (exchanged ? candidateToken : (tokenCfg.rawSaved.accessToken || "")),
-      phoneNumberId: rawPhoneId ? rawPhoneId : (tokenCfg.rawSaved.phoneNumberId || ""),
+      envTokenFingerprint: tokenCfg.envTokenFp,
+      phoneNumberId: earlyPostBody.clearPhoneId ? "" : (rawPhoneId ? rawPhoneId : (tokenCfg.rawSaved.phoneNumberId || "")),
       wabaId: rawWabaId ? rawWabaId : (tokenCfg.rawSaved.wabaId || ""),
       appId: rawAppId ? rawAppId : (tokenCfg.rawSaved.appId || ""),
       appSecret: earlyPostBody.clearAppSecret ? "" : (rawAppSecret ? rawAppSecret : (tokenCfg.rawSaved.appSecret || "")),
@@ -1949,7 +2050,7 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     if (action === "media") {
       try {
-        return await proxyMediaDownload(req, res);
+        return await proxyMediaDownload(req, res, tokenCfg);
       } catch (err) {
         return res.status(500).json({ ok: false, error: err.message || "Error al descargar media" });
       }
@@ -1978,6 +2079,8 @@ export default async function handler(req, res) {
         checkMetaCredentials(token, phoneNumberId),
         targetWaba ? checkWabaWebhookSubscription(token, targetWaba, phoneNumberId) : Promise.resolve(null)
       ]);
+      if (metaCheck && metaCheck.ok) await clearTokenFailureIfHealthy(tokenCfg);
+      else if (metaCheck && Number(metaCheck.code) === 190) await recordTokenFailureIf190(tokenCfg, 190, metaCheck.hint || metaCheck.error);
       return res.status(200).json({
         ok: true,
         graphVersion: GRAPH_VERSION,
@@ -2017,7 +2120,7 @@ export default async function handler(req, res) {
 
     if (body && body.action === "subscribe_waba") {
       const targetWaba = String(body.wabaId || envWabaId || "").trim();
-      const subRes = await subscribeAppToWaba(token, targetWaba);
+      const subRes = await subscribeAppToWaba(token, targetWaba, phoneNumberId);
       return res.status(subRes.status || (subRes.ok ? 200 : 400)).json(subRes);
     }
 
@@ -2133,6 +2236,7 @@ export default async function handler(req, res) {
             details: audioResult.details
           });
         }
+        await clearTokenFailureIfHealthy(tokenCfg);
         return res.status(200).json({
           ok: true,
           sentType: audioResult.sentType,
@@ -2186,6 +2290,7 @@ export default async function handler(req, res) {
             details: mediaResult.details
           });
         }
+        await clearTokenFailureIfHealthy(tokenCfg);
         return res.status(200).json({
           ok: true,
           sentType: mediaResult.sentType,
@@ -2215,6 +2320,7 @@ export default async function handler(req, res) {
             details: tplResult.details
           });
         }
+        await clearTokenFailureIfHealthy(tokenCfg);
         return res.status(200).json({
           ok: true,
           sentType: tplResult.sentType,
@@ -2267,6 +2373,7 @@ export default async function handler(req, res) {
         });
       }
 
+      await clearTokenFailureIfHealthy(tokenCfg);
       return res.status(200).json({
         ok: true,
         sentType: "text",
