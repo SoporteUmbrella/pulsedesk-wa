@@ -3990,6 +3990,504 @@
                 font-size: 9.5px !important;
             }
         }
+
+        /* =====================================================================
+           v43 · PULIDO MÓVIL: INCIDENCIAS + CENTRO JSON + CATÁLOGO & COTIZADOR
+           Solo <= 1023px / <= 767px / <= 420px · Vista en PC 100% INTACTA
+           ===================================================================== */
+        @media (max-width: 1023px) {
+            #view-catalog,
+            #view-campaigns,
+            #view-saas {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+            }
+            #pf-inc-stats-section canvas {
+                max-width: 100% !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            /* Prevención global de desborde horizontal en grillas móviles */
+            #view-pulsedesk .grid > *,
+            #view-json .grid > *,
+            #view-catalog .grid > * {
+                min-width: 0 !important;
+            }
+
+            /* ---------- 1. CENTRO DE INCIDENCIAS (#view-pulsedesk) ---------- */
+            #pdInternalHeader {
+                padding: 0.6rem 0.7rem !important;
+            }
+            #pdInternalHeader > div {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.55rem !important;
+                overflow: visible !important;
+            }
+            #pdInternalHeader h1 {
+                font-size: 0.98rem !important;
+                line-height: 1.2 !important;
+            }
+            #pdInternalHeader > div > div:last-child {
+                width: 100%;
+                gap: 0.4rem !important;
+                overflow: visible !important;
+            }
+            #pdInternalHeader > div > div:last-child > button,
+            #pdInternalHeader #pf-inc-header-export-json,
+            #pdInternalHeader #pd-notif-btn {
+                min-height: 36px;
+                padding: 0.42rem 0.65rem !important;
+                font-size: 11px !important;
+            }
+            #pdInternalHeader #openManualModalBtn {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            #pf-inc-json-menu {
+                left: 0 !important;
+                right: auto !important;
+                width: min(260px, calc(100vw - 1.5rem)) !important;
+                max-width: calc(100vw - 1.5rem) !important;
+            }
+            #pulsedeskMain {
+                padding: 0.75rem 0.65rem 1.25rem !important;
+                gap: 0.75rem !important;
+            }
+            #pulsedeskMain > * + * {
+                margin-top: 0.75rem !important;
+            }
+            /* KPIs más compactos */
+            #view-pulsedesk section[aria-label="Resumen de incidencias"] {
+                gap: 0.5rem !important;
+            }
+            #view-pulsedesk .pf-inc-kpi-btn {
+                padding: 0.72rem 0.75rem !important;
+                border-radius: 0.9rem !important;
+            }
+            #statTotal,
+            #statPending,
+            #statInProgress,
+            #statResolved,
+            #pf-inc-kpi-urgent {
+                font-size: 1.35rem !important;
+                line-height: 1.15 !important;
+                margin-top: 0.15rem !important;
+            }
+            #view-pulsedesk .pf-inc-kpi-btn > div:last-child {
+                width: 2rem !important;
+                height: 2rem !important;
+            }
+            /* Barra de sub-pestañas: 2 filas ergonómicas */
+            #pf-inc-subtabs {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.45rem !important;
+                padding: 0.45rem !important;
+                border-radius: 0.95rem !important;
+            }
+            #pf-inc-subtabs > div:first-child {
+                width: 100%;
+                scrollbar-width: none;
+                padding-bottom: 1px;
+            }
+            #pf-inc-subtabs > div:first-child::-webkit-scrollbar {
+                display: none;
+            }
+            #pf-inc-subtabs > div:first-child button {
+                min-height: 35px;
+                padding: 0.4rem 0.72rem !important;
+                font-size: 11px !important;
+            }
+            #pf-inc-subtabs > div:last-child {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.4rem !important;
+            }
+            #pf-inc-subtabs > div:last-child button {
+                width: 100%;
+                justify-content: center;
+                min-height: 34px;
+            }
+            /* Analizador IA en móvil */
+            #view-pulsedesk section[aria-label="Simulador y analizador de WhatsApp"] > div:first-child {
+                padding: 0.85rem !important;
+            }
+            #view-pulsedesk section[aria-label="Simulador y analizador de WhatsApp"] > div:last-child {
+                padding: 0.85rem !important;
+                gap: 0.85rem !important;
+            }
+            #previewExtractBtn,
+            #analyzeAndCreateBtn {
+                flex: 1 1 auto;
+                justify-content: center;
+                min-height: 40px;
+                font-size: 12px !important;
+            }
+            /* Filtros y acciones del tablero */
+            #view-pulsedesk section[aria-label="Filtros y controles del tablero"] {
+                padding: 0.75rem !important;
+            }
+            #view-pulsedesk section[aria-label="Filtros y controles del tablero"] .inline-flex.rounded-xl {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+            #viewKanbanBtn,
+            #viewGridBtn,
+            #pf-inc-view-table-btn {
+                justify-content: center;
+                min-height: 35px;
+                padding: 0.4rem 0.35rem !important;
+                font-size: 11px !important;
+            }
+            #view-pulsedesk section[aria-label="Filtros y controles del tablero"] > div:last-child > div:last-child {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #view-pulsedesk section[aria-label="Filtros y controles del tablero"] > div:last-child > div:last-child > button {
+                justify-content: center;
+                min-height: 35px;
+                padding: 0.4rem 0.35rem !important;
+                font-size: 11px !important;
+            }
+            /* Barra masiva (#pdBulkBar) */
+            #pdBulkBar {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.5rem !important;
+                padding: 0.7rem !important;
+            }
+            #pdBulkBar > div {
+                width: 100%;
+                gap: 0.35rem !important;
+            }
+            #pdBulkBar > div > div.inline-flex {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+            #pdBulkAssignSelect {
+                flex: 1 1 auto !important;
+                min-height: 36px;
+            }
+            #pdBulkBar button {
+                min-height: 36px;
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            /* Columnas Kanban y tablas sin huecos enormes */
+            [data-drop-status] {
+                min-height: 120px !important;
+                padding: 0.65rem !important;
+            }
+            .pf-inc-table-wrap {
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            #resolvedTodaySection,
+            #incidentHistorySection,
+            #pf-inc-stats-section > div > div {
+                padding: 0.85rem !important;
+            }
+            #resolvedTodaySection button,
+            #incidentHistorySection button {
+                min-height: 36px;
+            }
+
+            /* ---------- 2. CENTRO JSON (#view-json) ---------- */
+            #view-json > div:first-child {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #view-json > div:first-child > div > div:last-child {
+                width: 100%;
+                gap: 0.35rem !important;
+            }
+            #view-json > div:first-child > div > div:last-child > label,
+            #view-json > div:first-child > div > div:last-child > button {
+                flex: 1 1 auto;
+                justify-content: center;
+                min-height: 36px;
+                padding: 0.42rem 0.55rem !important;
+                font-size: 11px !important;
+            }
+            #view-json > div.max-w-7xl {
+                padding: 0.75rem !important;
+            }
+            #view-json > div.max-w-7xl > * + * {
+                margin-top: 0.75rem !important;
+            }
+            /* Tarjetas de categoría en cuadrícula compacta 2x2 */
+            #json-tabs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.5rem !important;
+            }
+            #json-tabs-grid .pf-json-card-tab {
+                padding: 0.7rem 0.65rem !important;
+                gap: 0.4rem !important;
+                border-radius: 0.9rem !important;
+                align-items: center !important;
+            }
+            #json-tabs-grid .pf-json-card-tab p {
+                display: none !important;
+            }
+            #json-tabs-grid .pf-json-card-tab > div:last-child {
+                width: 1.9rem !important;
+                height: 1.9rem !important;
+                border-radius: 0.6rem !important;
+            }
+            #json-tabs-grid .pf-json-card-tab span.text-lg {
+                font-size: 1.15rem !important;
+            }
+            /* Franja de flujo en vivo */
+            #json-live-feed-strip {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                padding: 0.6rem 0.7rem !important;
+                gap: 0.45rem !important;
+            }
+            #json-last-event-text {
+                white-space: normal !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            #json-live-feed-strip > div:last-child {
+                justify-content: space-between;
+                width: 100%;
+            }
+            /* Explorador, barra de archivo y visor JSON */
+            #view-json aside {
+                max-height: 34vh !important;
+            }
+            #json-files-list {
+                padding: 0.5rem !important;
+                gap: 0.35rem !important;
+            }
+            #json-filename-label {
+                max-width: calc(100vw - 6rem) !important;
+            }
+            #json-context-actions {
+                width: 100%;
+                gap: 0.35rem !important;
+            }
+            #json-context-actions > button {
+                flex: 1 1 0;
+                min-height: 36px;
+                justify-content: center;
+                display: inline-flex;
+                align-items: center;
+            }
+            #json-visual-preview {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #json-visual-preview .truncate {
+                white-space: normal !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            #json-preview-wrapper {
+                font-size: 10.5px !important;
+                max-height: 44vh !important;
+            }
+            #json-line-numbers {
+                min-width: 2.2rem !important;
+                padding-left: 0.4rem !important;
+                padding-right: 0.4rem !important;
+            }
+            #json-preview-code {
+                padding: 0.75rem 0.65rem !important;
+            }
+            #json-recent-events {
+                scrollbar-width: none;
+            }
+            #json-recent-events::-webkit-scrollbar {
+                display: none;
+            }
+
+            /* ---------- 3. CATÁLOGO & COTIZADOR (#view-catalog y modales) ---------- */
+            #view-catalog > div.sticky {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #view-catalog > div.sticky h2 {
+                font-size: 0.96rem !important;
+            }
+            #view-catalog > div.sticky p {
+                font-size: 11px !important;
+            }
+            #view-catalog > div.sticky > div > div:last-child {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #view-catalog > div.sticky > div > div:last-child > button {
+                width: 100%;
+                min-height: 38px;
+                padding: 0.38rem 0.35rem !important;
+                font-size: 10.5px !important;
+                line-height: 1.15;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+            #view-catalog > div.max-w-7xl {
+                padding: 0.75rem !important;
+            }
+            #view-catalog > div.max-w-7xl > div:first-child {
+                gap: 0.5rem !important;
+            }
+            #cat-search {
+                min-width: 100% !important;
+                width: 100% !important;
+            }
+            #cat-bcv-note {
+                width: 100%;
+                text-align: center;
+            }
+            #cat-form-card {
+                padding: 0.85rem !important;
+            }
+            #cat-form-card button[type="submit"],
+            #cat-form-card button[type="button"] {
+                min-height: 40px;
+            }
+            #catalog-grid {
+                gap: 0.75rem !important;
+            }
+            #catalog-grid > div > div > div:last-child > div:last-child button {
+                min-height: 40px !important;
+            }
+            #catalog-grid > div > div > div:last-child > div:last-child button.w-8 {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            /* Modales Cotizador PDF, BCV y Selector Catálogo como hojas inferiores */
+            #modal-quote-pdf:not(.hidden),
+            #modal-bcv:not(.hidden),
+            #modal-catalog-picker:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-quote-pdf > div,
+            #modal-bcv > div,
+            #modal-catalog-picker > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+            #modal-quote-pdf > div > div:nth-child(2) {
+                padding: 0.85rem !important;
+                gap: 0.85rem !important;
+            }
+            /* Cliente y teléfono en 1 columna para no cortar texto en 16px */
+            #modal-quote-pdf .grid.grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            /* Barra "+ Catálogo" / "+ Manual" ordenada */
+            #modal-quote-pdf > div > div:nth-child(2) > div:first-child > div:nth-child(2) {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.4rem !important;
+            }
+            #modal-quote-pdf > div > div:nth-child(2) > div:first-child > div:nth-child(2) > div {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            #qt-catalog-pick {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: 1 1 100%;
+                min-height: 38px;
+            }
+            #modal-quote-pdf > div > div:nth-child(2) > div:first-child > div:nth-child(2) button {
+                flex: 1 1 0;
+                min-height: 38px;
+            }
+            /* Filas de ítems en 2 líneas: nombre completo arriba; cant/precio/borrar abajo */
+            #qt-items-list > div {
+                gap: 0.4rem !important;
+                padding: 0.5rem;
+                border-radius: 0.75rem;
+                border: 1px solid rgba(148, 163, 184, 0.16);
+                background: rgba(13, 17, 16, 0.7);
+            }
+            html[data-theme="light"] #qt-items-list > div {
+                background: #f4f8f6 !important;
+                border-color: #d4e0db !important;
+            }
+            #qt-items-list > div > *:nth-child(1) {
+                grid-column: 1 / -1 !important;
+            }
+            #qt-items-list > div > *:nth-child(2) {
+                grid-column: span 4 / span 4 !important;
+            }
+            #qt-items-list > div > *:nth-child(3) {
+                grid-column: span 6 / span 6 !important;
+            }
+            #qt-items-list > div > *:nth-child(4) {
+                grid-column: span 2 / span 2 !important;
+                min-height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            #pf-quote-preview-paper {
+                padding: 0.75rem !important;
+                overflow-x: auto !important;
+            }
+            #pf-quote-preview-paper table {
+                min-width: 310px;
+            }
+            #modal-quote-pdf > div > div:last-child {
+                padding: 0.75rem 0.85rem calc(0.75rem + env(safe-area-inset-bottom)) !important;
+                gap: 0.4rem !important;
+            }
+            #modal-quote-pdf > div > div:last-child > button {
+                flex: 1 1 auto;
+                min-height: 40px;
+                justify-content: center;
+                text-align: center;
+            }
+            #modal-quote-pdf > div > div:last-child > button:last-child {
+                flex: 1 1 100%;
+                order: -1;
+            }
+            #modal-bcv > div {
+                padding: 1rem !important;
+            }
+            #cat-picker-list {
+                padding: 0.75rem !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            #modal-bcv .grid.grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            #view-pulsedesk section[aria-label="Filtros y controles del tablero"] > div:last-child > div:last-child {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            #view-catalog > div.sticky > div > div:last-child {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            #view-catalog > div.sticky > div > div:last-child > button:last-child {
+                grid-column: 1 / -1;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
