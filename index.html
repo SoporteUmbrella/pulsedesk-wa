@@ -7174,6 +7174,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" id="sandbox-autorepair-btn" onclick="pfAutoRepairGeminiModel(true)" title="Detectar y activar automáticamente el mejor modelo Gemini disponible en tu cuenta" class="text-[10.5px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-bold inline-flex items-center gap-1"><i class="fa-solid fa-wrench"></i><span class="hidden sm:inline">Auto-detectar</span></button>
                                     <button type="button" onclick="pfCopySandboxTranscript()" title="Copiar conversación de prueba" class="text-[11px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-semibold"><i class="fa-regular fa-copy"></i></button>
                                     <button type="button" onclick="clearSandbox()" class="text-[11px] bg-black/25 hover:bg-black/40 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
                                 </div>
@@ -7182,10 +7183,11 @@
                             <!-- Pruebas rápidas -->
                             <div class="px-3 py-2 bg-[#0d1110] border-b border-slate-800 flex flex-wrap items-center gap-1.5 shrink-0">
                                 <span class="text-[9.5px] font-bold uppercase text-slate-500">Probar:</span>
-                                <button type="button" onclick="pfQuickSandboxTest('¿Qué métodos de pago aceptan?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
-                                <button type="button" onclick="pfQuickSandboxTest('Dame precios y disponibilidad actual')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
+                                <button type="button" onclick="pfQuickSandboxTest('¿Cuáles son sus métodos de pago en Venezuela?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
+                                <button type="button" onclick="pfQuickSandboxTest('¿Cuál es la tasa BCV y cuánto son $50 en Bs.?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tasa BCV</button>
+                                <button type="button" onclick="pfQuickSandboxTest('Dame precios y planes disponibles')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Catálogo</button>
                                 <button type="button" onclick="pfQuickSandboxTest('¿Cuál es su horario de atención?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Horario</button>
-                                <button type="button" onclick="pfQuickSandboxTest('Necesito un reembolso urgente de mi compra')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Test escalamiento</button>
+                                <button type="button" onclick="pfQuickSandboxTest('Necesito un reembolso urgente de mi compra')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Escalamiento</button>
                             </div>
 
                             <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
@@ -10080,9 +10082,14 @@
 
             <!-- Pie fijo -->
             <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0d1110] flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <button type="button" id="gm-test-btn" onclick="pfTestGeminiConnection()" class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-bolt"></i><span>Probar conexión</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="gm-test-btn" onclick="pfTestGeminiConnection()" class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-bolt"></i><span>Probar conexión</span>
+                    </button>
+                    <button type="button" id="gm-autorepair-btn" onclick="pfAutoRepairGeminiModel(true)" title="Busca automáticamente qué modelo Gemini funciona con tu API Key y lo guarda" class="px-3 py-2 rounded-xl bg-sky-950/80 hover:bg-sky-900 text-sky-200 border border-sky-500/40 font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-wrench"></i><span>Auto-reparar modelo</span>
+                    </button>
+                </div>
                 <div class="flex items-center gap-2 ml-auto">
                     <button type="button" onclick="closeModal('modal-gemini-connect')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Cerrar</button>
                     <button type="button" id="gm-save-btn" onclick="pfSaveGeminiConfigFromModal()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 transition">
@@ -12502,8 +12509,17 @@
             updatedAt: null,
             updatedBy: '',
             lastStatus: 'Sin verificar',
+            workingModel: '',
+            availableModels: [],
+            modelsDiscoveredAt: 0,
+            failedModels: {},
+            lastFailAt: 0,
             stats: { totalCalls: 0, totalTokens: 0, lastLatencyMs: 0, lastModel: '', lastError: '' }
         };
+        try {
+            const wm = sessionStorage.getItem('pf_gemini_working_model_v1');
+            if (wm) pfGeminiRuntime.workingModel = String(wm).trim();
+        } catch (_) {}
 
         function pfLoadGeminiPrefs() {
             try {
@@ -12601,19 +12617,28 @@
         function pfUpdateGeminiIndicators() {
             const connected = window.pfIsGeminiConnected();
             const paused = !pfGeminiConfig.enabled;
+            const lastErr = String((pfGeminiRuntime.stats && pfGeminiRuntime.stats.lastError) || '').trim();
+            const hasErr = Boolean(connected && !paused && lastErr);
+            const activeModel = pfGeminiRuntime.workingModel || pfGeminiConfig.model || 'gemini-2.5-flash';
             const sideDot = document.getElementById('dot-ch-gemini');
             const trDot = document.getElementById('ai-training-conn-dot');
             const trLbl = document.getElementById('ai-training-conn-label');
             const sbSub = document.getElementById('sandbox-model-subtitle');
 
-            const dotCls = paused ? 'bg-slate-500' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-amber-400');
+            const dotCls = paused ? 'bg-slate-500' : (hasErr ? 'bg-amber-400 pf-pulse-dot' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-amber-400'));
             if (sideDot) {
                 sideDot.className = `hidden xl:inline-block ml-auto w-2 h-2 rounded-full ${dotCls}`;
-                sideDot.title = paused ? 'Gemini IA pausado' : (connected ? `Gemini activo · ${pfGeminiConfig.model}` : 'Sin API Key de Gemini configurada');
+                sideDot.title = paused ? 'Gemini IA pausado' : (hasErr ? `Aviso Gemini: ${lastErr}` : (connected ? `Gemini activo · ${activeModel}` : 'Sin API Key de Gemini configurada'));
             }
             if (trDot) trDot.className = `w-2 h-2 rounded-full shrink-0 ${dotCls}`;
-            if (trLbl) trLbl.textContent = paused ? 'Gemini pausado' : (connected ? `Gemini · ${pfGeminiConfig.model}` : 'Conectar Gemini IA');
-            if (sbSub) sbSub.textContent = connected ? `En vivo · ${pfGeminiConfig.model} (multi-turno)` : 'Sin API Key · Pulsa "Conectar Gemini IA" arriba';
+            if (trLbl) trLbl.textContent = paused ? 'Gemini pausado' : (hasErr ? `Revisar · ${activeModel}` : (connected ? `Gemini · ${activeModel}` : 'Conectar Gemini IA'));
+            if (sbSub) {
+                sbSub.textContent = paused
+                    ? 'Pausado · Usando motor inteligente local'
+                    : (hasErr
+                        ? `Respaldo local activo · ${lastErr.slice(0, 62)}`
+                        : (connected ? `En vivo · ${activeModel} (multi-turno)` : 'Motor local activo · Pulsa "Conectar Gemini IA"'));
+            }
 
             // Actualizar también modal si está abierto
             const mDot = document.getElementById('gm-status-dot');
@@ -12625,7 +12650,9 @@
             if (mTxt) {
                 mTxt.textContent = paused
                     ? 'Google Gemini IA está pausado'
-                    : (connected ? `Conectado · ${pfGeminiConfig.model}` : pfGeminiRuntime.lastStatus || 'Sin API Key configurada');
+                    : (hasErr
+                        ? `Aviso (${activeModel}): ${lastErr.slice(0, 88)}`
+                        : (connected ? `Conectado · ${activeModel}` : pfGeminiRuntime.lastStatus || 'Sin API Key configurada'));
             }
             if (mSrc) {
                 const srcMap = { env: 'Vercel ENV', redis: 'Redis (seguro)', direct: 'Navegador local', none: 'Ninguna' };
@@ -12663,25 +12690,31 @@
             const kCalls = document.getElementById('ai-kpi-calls');
             const kTok = document.getElementById('ai-kpi-tokens');
             if (kStat) {
-                kStat.textContent = paused ? 'Pausado' : (connected ? 'Conectado' : 'Sin API Key');
-                kStat.className = `text-sm font-extrabold mt-1 truncate ${paused ? 'text-slate-400' : (connected ? 'text-emerald-300' : 'text-amber-300')}`;
+                kStat.textContent = paused ? 'Pausado' : (hasErr ? 'Revisar modelo' : (connected ? 'Conectado' : 'Sin API Key'));
+                kStat.className = `text-sm font-extrabold mt-1 truncate ${paused ? 'text-slate-400' : (hasErr ? 'text-amber-300' : (connected ? 'text-emerald-300' : 'text-amber-300'))}`;
             }
-            if (kMod) kMod.textContent = pfGeminiConfig.model || '—';
+            if (kMod) kMod.textContent = hasErr ? `${activeModel} · respaldo local` : (activeModel || '—');
             if (kCalls) kCalls.textContent = String(st.totalCalls || 0);
-            if (kTok) kTok.textContent = `${Number(st.totalTokens || 0).toLocaleString()} tokens acumulados`;
+            if (kTok) kTok.textContent = hasErr ? `Error: ${lastErr.slice(0, 46)}` : `${Number(st.totalTokens || 0).toLocaleString()} tokens acumulados`;
 
             // Actualizar indicadores universales de IA (visibles para todos los usuarios)
+            const hAiPill = document.getElementById('pf-header-ai-pill');
             const hAiDot = document.getElementById('pf-header-ai-dot');
             const hAiLbl = document.getElementById('pf-header-ai-label');
             const dAiLbl = document.getElementById('dash-ai-ready-lbl');
             if (hAiDot) {
-                hAiDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${paused ? 'bg-slate-400' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-teal-300 pf-pulse-dot')}`;
+                hAiDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${paused ? 'bg-slate-400' : (hasErr ? 'bg-amber-400 pf-pulse-dot' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-teal-300 pf-pulse-dot'))}`;
             }
             if (hAiLbl) {
-                hAiLbl.textContent = paused ? 'IA Local' : (connected ? 'IA En Vivo' : 'IA Híbrida');
+                hAiLbl.textContent = paused ? 'IA Local' : (hasErr ? 'IA · Revisar' : (connected ? 'IA En Vivo' : 'IA Híbrida'));
+            }
+            if (hAiPill) {
+                hAiPill.title = hasErr
+                    ? `Copiloto IA (Motor Local activo) — Aviso Gemini: ${lastErr}`
+                    : (connected ? `Copiloto IA En Vivo · ${activeModel} (Alt+I)` : 'Copiloto IA Universal · Motor Local Activo (Alt+I)');
             }
             if (dAiLbl) {
-                dAiLbl.textContent = paused ? 'Asistente Local Activo' : (connected ? 'Gemini IA En Vivo' : 'IA Híbrida Lista');
+                dAiLbl.textContent = paused ? 'Asistente Local Activo' : (hasErr ? 'IA Local Activa' : (connected ? 'Gemini IA En Vivo' : 'IA Híbrida Lista'));
             }
             if (trLbl && !paused && !connected) {
                 trLbl.textContent = 'IA Local lista · Conectar Gemini';
@@ -12754,7 +12787,18 @@
             pfGeminiRuntime.stats = d.stats || pfGeminiRuntime.stats;
             pfGeminiConfig.enabled = d.enabled !== false;
             pfGeminiConfig.fallbackLocal = d.fallbackLocal !== false;
+            const prevModel = pfGeminiConfig.model;
             if (d.model) pfGeminiConfig.model = d.model;
+            if (Array.isArray(d.availableModels) && d.availableModels.length) {
+                pfGeminiRuntime.availableModels = d.availableModels
+                    .map(m => (typeof m === 'string' ? m : (m && m.id) || ''))
+                    .filter(Boolean);
+                pfGeminiRuntime.modelsDiscoveredAt = Date.now();
+            }
+            if (prevModel && d.model && prevModel !== d.model && pfGeminiRuntime.stats) {
+                pfGeminiRuntime.stats.lastError = '';
+                pfGeminiRuntime.failedModels = {};
+            }
             if (Number.isFinite(Number(d.temperature))) pfGeminiConfig.temperature = Number(d.temperature);
             if (Number.isFinite(Number(d.maxOutputTokens))) pfGeminiConfig.maxOutputTokens = Number(d.maxOutputTokens);
             pfGeminiRuntime.lastStatus = d.hasKey ? `Conectado · ${pfGeminiConfig.model}` : 'Sin GEMINI_API_KEY configurada';
@@ -12822,6 +12866,10 @@
                     temperature,
                     maxOutputTokens
                 };
+                pfGeminiRuntime.stats.lastError = '';
+                pfGeminiRuntime.failedModels = {};
+                pfGeminiRuntime.workingModel = '';
+                try { sessionStorage.removeItem('pf_gemini_working_model_v1'); } catch (_) {}
                 pfSaveGeminiPrefsLocal();
                 await pfRefreshGeminiStatus(false);
                 if (logEl) logEl.textContent = `Configuración guardada en modo directo local (modelo: ${pfGeminiConfig.model}).`;
@@ -12857,6 +12905,10 @@
                 temperature,
                 maxOutputTokens
             });
+            pfGeminiRuntime.stats.lastError = '';
+            pfGeminiRuntime.failedModels = {};
+            pfGeminiRuntime.workingModel = pfGeminiConfig.model || '';
+            try { if (pfGeminiRuntime.workingModel) sessionStorage.setItem('pf_gemini_working_model_v1', pfGeminiRuntime.workingModel); } catch (_) {}
             pfSaveGeminiPrefsLocal();
             const keyEl = document.getElementById('gm-api-key');
             if (keyEl) keyEl.value = '';
@@ -12927,11 +12979,16 @@
                 showToast(errMsg, 'error');
                 return;
             }
+            if (models.length) {
+                pfGeminiRuntime.availableModels = models.map(m => String(m.id || '').replace(/^models\//i, '')).filter(Boolean).sort((a, b) => pfScoreGeminiModel(b) - pfScoreGeminiModel(a));
+                pfGeminiRuntime.modelsDiscoveredAt = Date.now();
+            }
             const sel = document.getElementById('gm-model-select');
             if (sel && models.length) {
                 const cur = document.getElementById('gm-model-custom')?.value || pfGeminiConfig.model;
-                sel.innerHTML = models.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.id)}${m.displayName ? ' — ' + escapeHtml(m.displayName.slice(0, 28)) : ''}</option>`).join('') + '<option value="__custom__">Otro modelo (escribir abajo)</option>';
-                const matched = models.some(m => m.id === cur) ? cur : (models.find(m => /2\.5-flash|2\.0-flash/i.test(m.id))?.id || models[0].id);
+                const sortedModels = [...models].sort((a, b) => pfScoreGeminiModel(b.id) - pfScoreGeminiModel(a.id));
+                sel.innerHTML = sortedModels.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.id)}${m.displayName ? ' — ' + escapeHtml(m.displayName.slice(0, 28)) : ''}</option>`).join('') + '<option value="__custom__">Otro modelo (escribir abajo)</option>';
+                const matched = sortedModels.some(m => m.id === cur) ? cur : sortedModels[0].id;
                 sel.value = matched;
                 document.getElementById('gm-model-custom').value = matched;
             }
@@ -12979,29 +13036,248 @@
 
             if (btn) btn.disabled = false;
             if (!res.ok) {
-                if (logEl) logEl.textContent = `FALLO DE CONEXIÓN:\n${(res.data && res.data.error) || 'Error desconocido'}`;
-                showToast(`Prueba fallida: ${(res.data && res.data.error) || 'Error'}`, 'error');
+                const errStr = (res.data && res.data.error) || 'Error desconocido';
+                pfGeminiRuntime.stats.lastError = errStr;
+                pfGeminiRuntime.lastFailAt = Date.now();
+                pfUpdateGeminiIndicators();
+                const isModelErr = pfIsModelUnavailableError(res.status, res.data, errStr);
+                if (logEl) logEl.textContent = `FALLO DE CONEXIÓN:\n${errStr}` + (isModelErr ? '\n\nSugerencia: pulsa "Auto-reparar modelo" abajo para detectar y guardar automáticamente un modelo activo en tu cuenta.' : '');
+                showToast(isModelErr ? 'Modelo no disponible. Pulsa "Auto-reparar modelo".' : `Prueba fallida: ${errStr}`, 'error');
                 return;
             }
             const d = res.data || {};
+            pfGeminiRuntime.workingModel = d.model || model;
+            pfGeminiRuntime.stats.lastError = '';
+            pfGeminiRuntime.failedModels = {};
+            try { sessionStorage.setItem('pf_gemini_working_model_v1', pfGeminiRuntime.workingModel); } catch (_) {}
             if (logEl) {
                 logEl.textContent = `CONEXIÓN OK (${d.model} · ${d.latencyMs || 0} ms · ${d.usage?.totalTokens || d.usage?.totalTokenCount || 0} tokens)\nRespuesta: "${d.text}"`;
             }
             await pfRefreshGeminiStatus(false);
-            showToast(`Gemini IA conectado OK (${d.latencyMs || 0} ms).`, 'success');
+            showToast(`Gemini IA conectado OK (${d.model} · ${d.latencyMs || 0} ms).`, 'success');
         }
+
+        // =====================================================================
+        // v52 · AUTODESCUBRIMIENTO, RANKING Y AUTO-REPARACIÓN DE MODELOS GEMINI
+        // =====================================================================
+        const PF_GEMINI_DEFAULT_MODELS = [
+            'gemini-2.5-flash',
+            'gemini-2.5-flash-lite',
+            'gemini-2.0-flash',
+            'gemini-2.0-flash-lite',
+            'gemini-1.5-flash-latest',
+            'gemini-1.5-flash',
+            'gemini-1.5-pro'
+        ];
+
+        function pfScoreGeminiModel(id) {
+            const m = String(id || '').toLowerCase().replace(/^models\//, '');
+            if (!m || /embedding|imagen|veo|tts|aqa|whisper|learnlm|robotics|computer-use/i.test(m)) return -100;
+            let score = 0;
+            if (/gemini-2\.5-flash$/.test(m)) score += 120;
+            else if (/gemini-2\.5-flash-lite/.test(m)) score += 110;
+            else if (/gemini-2\.5-flash/.test(m)) score += 105;
+            else if (/gemini-3.*flash/.test(m)) score += 102;
+            else if (/gemini-2\.0-flash$/.test(m)) score += 98;
+            else if (/gemini-2\.0-flash-lite/.test(m)) score += 92;
+            else if (/gemini-2\.0-flash/.test(m)) score += 88;
+            else if (/gemini-1\.5-flash/.test(m)) score += 80;
+            else if (/flash/.test(m)) score += 70;
+            else if (/gemini-2\.5-pro/.test(m)) score += 62;
+            else if (/gemini-2\.0-pro/.test(m)) score += 55;
+            else if (/gemini-1\.5-pro/.test(m)) score += 50;
+            else if (/pro/.test(m)) score += 40;
+            if (/preview|exp|experimental/i.test(m)) score -= 18;
+            if (/thinking|image|audio|live/i.test(m)) score -= 25;
+            return score;
+        }
+
+        function pfIsModelUnavailableError(status, data, errTxt) {
+            const msg = String(errTxt || (data && data.error) || '');
+            if (/modelo no disponible|model.*not found|not supported for generate|deprecated|retired|unsupported|invalid model|unknown model|no longer available|does not exist|not found for api version/i.test(msg)) {
+                return true;
+            }
+            if (status === 404 && data && typeof data === 'object' && (data.error || data.code)) {
+                if (/<!doctype|<html|cannot (get|post)|route not found|endpoint not found/i.test(msg)) return false;
+                return true;
+            }
+            return false;
+        }
+
+        function pfIsFatalGeminiError(status, code, data, errTxt) {
+            const combined = `${code || ''} ${errTxt || (data && data.error) || ''}`;
+            if (status === 0 || status === 401 || status === 403) return true;
+            if (/GEMINI_NOT_CONFIGURED|GEMINI_DISABLED|UNAUTHORIZED|CSRF_BLOCKED|api key not valid|invalid api key|api_key_invalid|permission denied/i.test(combined)) return true;
+            if (status === 404 && (!data || (!data.error && !data.code) || /<!doctype|<html|cannot (get|post)/i.test(String((data && data.error) || '')))) return true;
+            return false;
+        }
+
+        function pfBuildGeminiModelChain(preferredModel = '') {
+            const now = Date.now();
+            const failMap = pfGeminiRuntime.failedModels || {};
+            const discovered = Array.isArray(pfGeminiRuntime.availableModels) ? pfGeminiRuntime.availableModels : [];
+            const rawList = [
+                preferredModel,
+                pfGeminiRuntime.workingModel,
+                pfGeminiConfig.model,
+                ...discovered.slice(0, 8),
+                ...PF_GEMINI_DEFAULT_MODELS
+            ]
+                .map(x => String(x || '').replace(/^models\//i, '').trim())
+                .filter(Boolean);
+
+            const unique = Array.from(new Set(rawList));
+            const healthy = [];
+            const recentlyFailed = [];
+            for (const m of unique) {
+                const failedAt = Number(failMap[m] || 0);
+                if (failedAt && (now - failedAt) < 120000) recentlyFailed.push(m);
+                else healthy.push(m);
+            }
+            return healthy.length ? healthy.concat(recentlyFailed.slice(0, 2)) : unique;
+        }
+
+        async function pfDiscoverWorkingModels(force = false, customApiKey = '') {
+            const now = Date.now();
+            if (!force && pfGeminiRuntime.availableModels.length && (now - Number(pfGeminiRuntime.modelsDiscoveredAt || 0)) < 600000) {
+                return pfGeminiRuntime.availableModels;
+            }
+            let list = [];
+            if (pfGeminiConfig.mode === 'direct') {
+                const key = String(customApiKey || pfGeminiConfig.directApiKey || '').trim();
+                if (!key) return [];
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const tid = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+                try {
+                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}&pageSize=100`, ctrl ? { signal: ctrl.signal } : undefined);
+                    const d = await r.json().catch(() => ({}));
+                    if (r.ok && Array.isArray(d.models)) {
+                        list = d.models
+                            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                            .map(m => String(m.name || '').replace(/^models\//i, '').trim())
+                            .filter(id => id && pfScoreGeminiModel(id) > 0);
+                    }
+                } catch (_) {} finally { if (tid) clearTimeout(tid); }
+            } else {
+                const res = await pfGeminiFetch('POST', { action: 'list_models', apiKey: customApiKey || undefined });
+                if (res && res.ok && res.data && Array.isArray(res.data.models)) {
+                    list = res.data.models
+                        .map(m => (typeof m === 'string' ? m : (m && m.id) || ''))
+                        .map(id => String(id).replace(/^models\//i, '').trim())
+                        .filter(id => id && pfScoreGeminiModel(id) > 0);
+                }
+            }
+            if (list.length) {
+                list = Array.from(new Set(list)).sort((a, b) => pfScoreGeminiModel(b) - pfScoreGeminiModel(a));
+                pfGeminiRuntime.availableModels = list;
+                pfGeminiRuntime.modelsDiscoveredAt = now;
+            }
+            return list;
+        }
+        window.pfDiscoverWorkingModels = pfDiscoverWorkingModels;
+
+        window.pfAutoRepairGeminiModel = async function(verbose = true) {
+            const isAdmin = pfIsGeminiAdmin();
+            const sbBtn = document.getElementById('sandbox-autorepair-btn');
+            const gmBtn = document.getElementById('gm-autorepair-btn');
+            const logEl = document.getElementById('gm-test-log');
+            [sbBtn, gmBtn].forEach(b => { if (b) b.disabled = true; });
+            if (verbose) {
+                if (logEl) logEl.textContent = 'Buscando modelos activos en tu cuenta de Google AI Studio...';
+                showToast('Buscando automáticamente el mejor modelo Gemini disponible...', 'info');
+            }
+            try {
+                const rawKey = (document.getElementById('gm-api-key')?.value || '').trim();
+                const discovered = await pfDiscoverWorkingModels(true, rawKey);
+                const candidates = Array.from(new Set([
+                    ...discovered.slice(0, 8),
+                    ...PF_GEMINI_DEFAULT_MODELS
+                ]));
+                pfGeminiRuntime.failedModels = {};
+
+                const testRes = await window.pfCallGeminiRaw({
+                    prompt: 'Responde solo OK.',
+                    systemInstruction: 'Responde únicamente la palabra OK.',
+                    temperature: 0,
+                    maxOutputTokens: 16,
+                    apiKeyOverride: rawKey || '',
+                    candidateOverride: candidates,
+                    skipDiscovery: true
+                });
+
+                if (testRes && testRes.ok) {
+                    const winner = testRes.model;
+                    pfGeminiRuntime.workingModel = winner;
+                    pfGeminiRuntime.stats.lastError = '';
+                    pfGeminiRuntime.failedModels = {};
+                    pfGeminiConfig.model = winner;
+                    try { sessionStorage.setItem('pf_gemini_working_model_v1', winner); } catch (_) {}
+
+                    const modCustom = document.getElementById('gm-model-custom');
+                    const modSel = document.getElementById('gm-model-select');
+                    if (modCustom) modCustom.value = winner;
+                    if (modSel) {
+                        if (!Array.from(modSel.options).some(o => o.value === winner)) {
+                            const opt = document.createElement('option');
+                            opt.value = winner; opt.textContent = `${winner} (Auto-detectado)`;
+                            modSel.insertBefore(opt, modSel.firstChild);
+                        }
+                        modSel.value = winner;
+                    }
+
+                    if (pfGeminiConfig.mode === 'direct') {
+                        if (rawKey) pfGeminiConfig.directApiKey = rawKey;
+                        pfSaveGeminiPrefsLocal();
+                    } else if (isAdmin) {
+                        const saveRes = await pfGeminiFetch('POST', {
+                            action: 'save_config',
+                            enabled: pfGeminiConfig.enabled !== false,
+                            fallbackLocal: pfGeminiConfig.fallbackLocal !== false,
+                            apiKey: rawKey || undefined,
+                            model: winner,
+                            temperature: Number(pfGeminiConfig.temperature ?? 0.4),
+                            maxOutputTokens: Number(pfGeminiConfig.maxOutputTokens || 1024)
+                        });
+                        if (saveRes.ok) {
+                            pfSaveGeminiPrefsLocal();
+                            if (logEl) logEl.textContent = `AUTO-REPARACIÓN EXITOSA:\nModelo activo y guardado: ${winner} (${testRes.latencyMs || 0} ms)\nModelos detectados: ${discovered.length || candidates.length}`;
+                        } else if (logEl) {
+                            logEl.textContent = `Modelo funcional encontrado: ${winner} (${testRes.latencyMs || 0} ms).\nAviso: no se pudo guardar en servidor (${saveRes.data?.error || saveRes.status}). Pulsa Guardar configuración.`;
+                        }
+                    } else if (logEl) {
+                        logEl.textContent = `Modelo funcional en sesión: ${winner} (${testRes.latencyMs || 0} ms).`;
+                    }
+
+                    pfUpdateGeminiIndicators();
+                    if (verbose) showToast(`IA reparada: usando ${winner} (${testRes.latencyMs || 0} ms).`, 'success');
+                    return { ok: true, model: winner, latencyMs: testRes.latencyMs || 0 };
+                }
+
+                const errMsg = (testRes && testRes.error) || 'Ningún modelo respondió';
+                if (logEl) logEl.textContent = `AUTO-REPARACIÓN: no se encontró un modelo activo.\nDetalle: ${errMsg}\n\nVerifica que tu GEMINI_API_KEY sea válida en Google AI Studio y tenga cuota habilitada.`;
+                if (verbose) showToast(`No se pudo activar ningún modelo (${errMsg}).`, 'error');
+                return { ok: false, error: errMsg };
+            } finally {
+                [sbBtn, gmBtn].forEach(b => { if (b) b.disabled = false; });
+            }
+        };
 
         window.pfCallGeminiRaw = async function(opts = {}) {
             if (!pfGeminiConfig.enabled) {
                 return { ok: false, code: 'GEMINI_DISABLED', error: 'Google Gemini IA está pausado.' };
             }
-            const primaryModel = String(opts.model || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
-            const modelChain = Array.from(new Set([primaryModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].filter(Boolean)));
+            const preferredModel = String(opts.model || '').trim();
             const temperature = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number(pfGeminiConfig.temperature ?? 0.4);
             const maxOutputTokens = Number.isFinite(Number(opts.maxOutputTokens)) ? Number(opts.maxOutputTokens) : Number(pfGeminiConfig.maxOutputTokens || 1024);
 
+            const initialChain = Array.isArray(opts.candidateOverride) && opts.candidateOverride.length
+                ? opts.candidateOverride
+                : pfBuildGeminiModelChain(preferredModel);
+
+            const tried = new Set();
+
             if (pfGeminiConfig.mode === 'direct') {
-                const key = String(pfGeminiConfig.directApiKey || '').trim();
+                const key = String(opts.apiKeyOverride || pfGeminiConfig.directApiKey || '').trim();
                 if (!key) return { ok: false, code: 'GEMINI_NOT_CONFIGURED', error: 'Sin API Key local de Gemini (usando motor inteligente local).' };
                 const contents = Array.isArray(opts.contents) && opts.contents.length
                     ? opts.contents
@@ -13009,72 +13285,139 @@
                 const payload = { contents, generationConfig: { temperature, maxOutputTokens } };
                 if (opts.systemInstruction) payload.systemInstruction = { parts: [{ text: String(opts.systemInstruction) }] };
                 if (opts.responseMimeType === 'application/json') payload.generationConfig.responseMimeType = 'application/json';
+
                 let lastErr = 'No se pudo contactar Gemini';
-                for (let mi = 0; mi < modelChain.length; mi++) {
-                    const tryModel = modelChain[mi];
-                    const t0 = Date.now();
-                    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                    const tid = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
-                    try {
-                        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(tryModel)}:generateContent?key=${encodeURIComponent(key)}`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            signal: ctrl ? ctrl.signal : undefined,
-                            body: JSON.stringify(payload)
-                        });
-                        const d = await r.json().catch(() => ({}));
-                        const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
-                        if (r.ok && text) {
-                            const usage = { totalTokens: Number(d?.usageMetadata?.totalTokenCount || 0) };
-                            pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
-                            pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + usage.totalTokens;
-                            pfGeminiRuntime.stats.lastLatencyMs = Date.now() - t0;
-                            pfGeminiRuntime.stats.lastModel = tryModel;
-                            pfUpdateGeminiIndicators();
-                            return { ok: true, text, model: tryModel, latencyMs: Date.now() - t0, usage, source: mi > 0 ? `Gemini IA (${tryModel} respaldo)` : 'Gemini IA (directo)' };
-                        }
-                        lastErr = (d?.error?.message) || `HTTP ${r.status}`;
-                        if (r.status === 401 || r.status === 403 || /api key not valid/i.test(lastErr)) break;
-                    } catch (e) {
-                        lastErr = e?.name === 'AbortError' ? 'Tiempo de espera agotado' : (e?.message || 'Error de red');
-                    } finally { if (tid) clearTimeout(tid); }
+                let sawModelErr = false;
+
+                async function runDirectPass(list) {
+                    for (let mi = 0; mi < list.length; mi++) {
+                        const tryModel = String(list[mi] || '').replace(/^models\//i, '').trim();
+                        if (!tryModel || tried.has(tryModel)) continue;
+                        tried.add(tryModel);
+                        const t0 = Date.now();
+                        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                        const tid = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
+                        try {
+                            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(tryModel)}:generateContent?key=${encodeURIComponent(key)}`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                signal: ctrl ? ctrl.signal : undefined,
+                                body: JSON.stringify(payload)
+                            });
+                            const d = await r.json().catch(() => ({}));
+                            const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
+                            if (r.ok && text) {
+                                const usage = { totalTokens: Number(d?.usageMetadata?.totalTokenCount || 0) };
+                                pfGeminiRuntime.workingModel = tryModel;
+                                pfGeminiRuntime.stats.lastError = '';
+                                delete pfGeminiRuntime.failedModels[tryModel];
+                                pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+                                pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + usage.totalTokens;
+                                pfGeminiRuntime.stats.lastLatencyMs = Date.now() - t0;
+                                pfGeminiRuntime.stats.lastModel = tryModel;
+                                try { sessionStorage.setItem('pf_gemini_working_model_v1', tryModel); } catch (_) {}
+                                pfUpdateGeminiIndicators();
+                                return { ok: true, text, model: tryModel, latencyMs: Date.now() - t0, usage, source: tryModel === pfGeminiConfig.model ? 'Gemini IA (directo)' : `Gemini IA (${tryModel} auto)` };
+                            }
+                            lastErr = (d?.error?.message) || `HTTP ${r.status}`;
+                            if (pfIsFatalGeminiError(r.status, '', d, lastErr)) return { fatal: true };
+                            if (pfIsModelUnavailableError(r.status, d, lastErr)) {
+                                sawModelErr = true;
+                                pfGeminiRuntime.failedModels[tryModel] = Date.now();
+                            }
+                        } catch (e) {
+                            lastErr = e?.name === 'AbortError' ? 'Tiempo de espera agotado' : (e?.message || 'Error de red');
+                        } finally { if (tid) clearTimeout(tid); }
+                    }
+                    return null;
                 }
-                return { ok: false, error: lastErr };
+
+                let out = await runDirectPass(initialChain);
+                if (out && out.ok) return out;
+                if ((!out || !out.fatal) && sawModelErr && !opts.skipDiscovery) {
+                    const discovered = await pfDiscoverWorkingModels(true, key);
+                    const extra = discovered.filter(m => !tried.has(m)).slice(0, 6);
+                    if (extra.length) {
+                        out = await runDirectPass(extra);
+                        if (out && out.ok) return out;
+                    }
+                }
+                pfGeminiRuntime.stats.lastError = lastErr;
+                pfGeminiRuntime.lastFailAt = Date.now();
+                pfUpdateGeminiIndicators();
+                return { ok: false, error: lastErr, isModelError: sawModelErr };
             }
 
             let lastRes = null;
-            for (let mi = 0; mi < modelChain.length; mi++) {
-                const tryModel = modelChain[mi];
-                const res = await pfGeminiFetch('POST', {
-                    action: 'generate',
-                    model: tryModel,
-                    prompt: opts.prompt || '',
-                    contents: opts.contents || undefined,
-                    systemInstruction: opts.systemInstruction || '',
-                    temperature,
-                    maxOutputTokens,
-                    responseMimeType: opts.responseMimeType || ''
-                });
-                if (res.ok && res.data && res.data.text) {
-                    const d = res.data;
-                    pfGeminiRuntime.hasKey = true;
-                    pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
-                    pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + Number((d.usage && d.usage.totalTokens) || 0);
-                    pfGeminiRuntime.stats.lastLatencyMs = Number(d.latencyMs || 0);
-                    pfGeminiRuntime.stats.lastModel = d.model || tryModel;
-                    pfUpdateGeminiIndicators();
-                    return { ok: true, text: d.text || '', model: d.model || tryModel, latencyMs: Number(d.latencyMs || 0), usage: d.usage || {}, source: mi > 0 ? `Gemini IA (${tryModel} respaldo)` : 'Gemini IA' };
+            let lastErrTxt = '';
+            let sawModelErr = false;
+
+            async function runServerPass(list) {
+                for (let mi = 0; mi < list.length; mi++) {
+                    const tryModel = String(list[mi] || '').replace(/^models\//i, '').trim();
+                    if (!tryModel || tried.has(tryModel)) continue;
+                    tried.add(tryModel);
+                    const res = await pfGeminiFetch('POST', {
+                        action: 'generate',
+                        model: tryModel,
+                        prompt: opts.prompt || '',
+                        contents: opts.contents || undefined,
+                        systemInstruction: opts.systemInstruction || '',
+                        temperature,
+                        maxOutputTokens,
+                        responseMimeType: opts.responseMimeType || ''
+                    });
+                    if (res.ok && res.data && res.data.text) {
+                        const d = res.data;
+                        const used = d.model || tryModel;
+                        pfGeminiRuntime.hasKey = true;
+                        pfGeminiRuntime.workingModel = used;
+                        pfGeminiRuntime.stats.lastError = '';
+                        delete pfGeminiRuntime.failedModels[used];
+                        pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+                        pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + Number((d.usage && d.usage.totalTokens) || 0);
+                        pfGeminiRuntime.stats.lastLatencyMs = Number(d.latencyMs || 0);
+                        pfGeminiRuntime.stats.lastModel = used;
+                        try { sessionStorage.setItem('pf_gemini_working_model_v1', used); } catch (_) {}
+                        pfUpdateGeminiIndicators();
+                        return { ok: true, text: d.text || '', model: used, latencyMs: Number(d.latencyMs || 0), usage: d.usage || {}, source: used === pfGeminiConfig.model ? 'Gemini IA' : `Gemini IA (${used} auto)` };
+                    }
+                    lastRes = res;
+                    lastErrTxt = String((res.data && res.data.error) || `HTTP ${(res && res.status) || 0}`);
+                    if (pfIsFatalGeminiError(res.status, res.code, res.data, lastErrTxt)) {
+                        return { fatal: true };
+                    }
+                    const modelMiss = pfIsModelUnavailableError(res.status, res.data, lastErrTxt);
+                    if (modelMiss) {
+                        sawModelErr = true;
+                        pfGeminiRuntime.failedModels[tryModel] = Date.now();
+                        continue;
+                    }
+                    // Ante cuota/saturación/5xx también probamos el siguiente modelo de respaldo
+                    if (res.status === 400 || res.status === 429 || res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504 || /quota|overloaded|rate|resource_exhausted/i.test(lastErrTxt)) {
+                        pfGeminiRuntime.failedModels[tryModel] = Date.now();
+                        continue;
+                    }
+                    return { fatal: true };
                 }
-                lastRes = res;
-                const errTxt = String((res.data && res.data.error) || '');
-                if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 0 || /GEMINI_NOT_CONFIGURED|UNAUTHORIZED|API key/i.test(`${res.code} ${errTxt}`)) {
-                    break;
-                }
-                if (res.status !== 400 && res.status !== 429 && res.status !== 500 && res.status !== 503 && !/model|quota|overloaded|not found|not supported/i.test(errTxt)) {
-                    break;
+                return null;
+            }
+
+            let outSrv = await runServerPass(initialChain);
+            if (outSrv && outSrv.ok) return outSrv;
+            if ((!outSrv || !outSrv.fatal) && sawModelErr && !opts.skipDiscovery) {
+                const discovered = await pfDiscoverWorkingModels(true);
+                const extra = discovered.filter(m => !tried.has(m)).slice(0, 6);
+                if (extra.length) {
+                    outSrv = await runServerPass(extra);
+                    if (outSrv && outSrv.ok) return outSrv;
                 }
             }
-            return { ok: false, code: (lastRes && lastRes.code) || '', error: (lastRes && lastRes.data && lastRes.data.error) || `HTTP ${(lastRes && lastRes.status) || 0}` };
+            const finalErr = lastErrTxt || `HTTP ${(lastRes && lastRes.status) || 0}`;
+            pfGeminiRuntime.stats.lastError = finalErr;
+            pfGeminiRuntime.lastFailAt = Date.now();
+            pfUpdateGeminiIndicators();
+            return { ok: false, code: (lastRes && lastRes.code) || '', error: finalErr, isModelError: sawModelErr };
         };
 
         async function pfLoadTrainingFromServer(tenantId, silent = true) {
@@ -13163,11 +13506,13 @@
             const sys = opts.systemInstruction || buildGeminiSystemInstruction();
             const temp = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number((getTenant().aiConfig && getTenant().aiConfig.temp) || 0.4);
             const res = await window.pfCallGeminiRaw({
+                model: opts.model || '',
                 prompt: promptText,
                 contents: opts.contents,
                 systemInstruction: sys,
                 temperature: temp,
-                maxOutputTokens: opts.maxOutputTokens || pfGeminiConfig.maxOutputTokens || 1024
+                maxOutputTokens: opts.maxOutputTokens || pfGeminiConfig.maxOutputTokens || 1024,
+                responseMimeType: opts.responseMimeType || ''
             });
             if (res.ok && res.text) {
                 return {
@@ -13177,15 +13522,18 @@
                     latencyMs: res.latencyMs,
                     usage: res.usage,
                     source: res.source || 'Gemini IA',
-                    error: ''
+                    error: '',
+                    isModelError: false,
+                    adminHint: ''
                 };
             }
             const lastUserMsg = (Array.isArray(opts.contents) && opts.contents.length)
                 ? ([...opts.contents].reverse().find(it => it && it.role === 'user')?.parts?.[0]?.text || promptText)
                 : promptText;
+            const ctxChat = opts.isSandbox ? null : (opts.chat !== undefined ? opts.chat : (typeof getChat === 'function' ? getChat() : null));
             const smart = typeof window.pfLocalIntelligentReply === 'function'
-                ? window.pfLocalIntelligentReply(lastUserMsg, opts.chat || (typeof getChat === 'function' ? getChat() : null))
-                : { text: `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle mientras verificamos?`, matched: 'Saludo general' };
+                ? window.pfLocalIntelligentReply(lastUserMsg, ctxChat)
+                : { text: `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle?`, matched: 'Saludo general', adminHint: '' };
             return {
                 ok: false,
                 localOk: true,
@@ -13194,7 +13542,9 @@
                 latencyMs: 12,
                 usage: {},
                 source: `Asistente Local (${smart.matched || 'KB + Empresa'})`,
-                error: res.error || 'Gemini no disponible'
+                error: res.error || 'Gemini no disponible',
+                isModelError: Boolean(res.isModelError),
+                adminHint: smart.adminHint || ''
             };
         }
 
@@ -19467,10 +19817,19 @@
             btn.disabled = true; btn.textContent = '...';
             if (typing) typing.classList.remove('hidden');
 
-            pfSandboxHistory.push({ role: 'user', parts: [{ text: txt }] });
-            if (pfSandboxHistory.length > 16) pfSandboxHistory = pfSandboxHistory.slice(-16);
+            // Normalizar historial Sandbox para alternar user/model sin romper Gemini
+            if (pfSandboxHistory.length && pfSandboxHistory[pfSandboxHistory.length - 1].role === 'user') {
+                pfSandboxHistory[pfSandboxHistory.length - 1].parts[0].text += '\n' + txt;
+            } else {
+                pfSandboxHistory.push({ role: 'user', parts: [{ text: txt }] });
+            }
+            if (pfSandboxHistory.length > 16) {
+                pfSandboxHistory = pfSandboxHistory.slice(-16);
+                while (pfSandboxHistory.length && pfSandboxHistory[0].role !== 'user') pfSandboxHistory.shift();
+            }
 
-            const resAi = await callGeminiDetailed('', { contents: pfSandboxHistory });
+            // isSandbox: true garantiza CERO filtración de nombres/áreas del chat activo en Bandeja
+            const resAi = await callGeminiDetailed('', { contents: pfSandboxHistory, isSandbox: true, chat: null });
             if (typing) typing.classList.add('hidden');
             const escalated = /\[ESCALAR_HUMANO\]/i.test(resAi.text || '');
             const cleanText = String(resAi.text || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
@@ -19484,13 +19843,22 @@
             const tokCount = Number((resAi.usage && resAi.usage.totalTokens) || 0);
             const metaLine = resAi.ok
                 ? `${resAi.source} · ${resAi.model} · ${resAi.latencyMs} ms${tokCount ? ` · ${tokCount} tok` : ''}`
-                : `${resAi.source} · ${resAi.error}`;
+                : `${resAi.source}`;
             const escBanner = escalated
                 ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
                 : '';
-            const copyBtn = `<button type="button" onclick="copyText(this.dataset.txt)" data-txt="${escapeHtml(cleanText).replace(/"/g, '&quot;')}" title="Copiar respuesta" class="ml-2 text-white/75 hover:text-white"><i class="fa-regular fa-copy"></i></button>`;
+            const warnFoot = !resAi.ok
+                ? `<div class="mt-2 pt-1.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[10px] text-amber-300">
+                     <span class="truncate"><i class="fa-solid fa-circle-info mr-1"></i>Gemini: ${escapeHtml(resAi.error)}</span>
+                     ${pfIsGeminiAdmin() ? `<button type="button" onclick="pfAutoRepairGeminiModel(true)" class="px-2 py-0.5 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold shrink-0">Auto-reparar</button>` : ''}
+                   </div>`
+                : '';
+            const adminTip = (resAi.adminHint && pfIsGeminiAdmin())
+                ? `<div class="mt-1.5 px-2 py-1 rounded-lg bg-black/35 border border-slate-700 text-[10px] text-slate-300"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i>${escapeHtml(resAi.adminHint)}</div>`
+                : '';
+            const copyBtn = `<button type="button" onclick="copyText(this.dataset.txt)" data-txt="${escapeHtml(cleanText).replace(/"/g, '&quot;')}" title="Copiar respuesta" class="ml-2 opacity-75 hover:opacity-100"><i class="fa-regular fa-copy"></i></button>`;
 
-            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[88%] ${resAi.ok ? 'gemini-gradient text-white' : 'pf-sandbox-warn-bubble bg-amber-950/80 border border-amber-500/45 text-amber-100'} rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold ${resAi.ok ? 'text-emerald-50/90' : 'text-amber-300'} mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}</div></div>`;
+            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[90%] ${resAi.ok ? 'gemini-gradient text-white' : 'bg-[#0f1c19] border border-teal-500/40 text-slate-100'} rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold ${resAi.ok ? 'text-emerald-50/90' : 'text-teal-300'} mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}${adminTip}${warnFoot}</div></div>`;
             box.scrollTop = box.scrollHeight;
             btn.disabled = false; btn.textContent = 'Probar';
         }
@@ -23388,6 +23756,7 @@
             const t = getTenant();
             const r = await pfApiJsonFetch('/api/gemini', 'POST', {
                 action: 'transcribe_audio',
+                model: pfGeminiRuntime.workingModel || pfGeminiConfig.model || 'gemini-2.5-flash',
                 tenantId: t.id,
                 audioDataUrl: dataUrl,
                 mimeType: mimeType || 'audio/ogg'
@@ -23423,6 +23792,7 @@
             const t = getTenant();
             const r = await pfApiJsonFetch('/api/gemini', 'POST', {
                 action: 'analyze_receipt',
+                model: pfGeminiRuntime.workingModel || pfGeminiConfig.model || 'gemini-2.5-flash',
                 tenantId: t.id,
                 imageDataUrl: bin.dataUrl,
                 mimeType: bin.mimeType || 'image/jpeg',
@@ -23472,12 +23842,29 @@
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Razonando...';
             const contents = pfBuildChatContents(c, 8);
             contents.push({ role: 'user', parts: [{ text: prompt }] });
-            const r = await pfApiJsonFetch('/api/gemini', 'POST', {
+            const tryToolCall = async (modelId) => pfApiJsonFetch('/api/gemini', 'POST', {
                 action: 'agent_tools',
+                model: modelId,
                 tenantId: getTenant().id,
                 systemInstruction: buildGeminiSystemInstruction() + '\nUsa las herramientas (Function Calling) cuando corresponda para crear incidencias, mover Kanban, consultar tasa BCV, consultar catálogo, cotizar o escalar.',
                 contents
             });
+            let activeToolModel = pfGeminiRuntime.workingModel || pfGeminiConfig.model || 'gemini-2.5-flash';
+            let r = await tryToolCall(activeToolModel);
+            if (!r.ok && pfIsModelUnavailableError(r.status, r.data, r.data && r.data.error)) {
+                const discovered = await pfDiscoverWorkingModels(true);
+                const alt = discovered.find(m => m !== activeToolModel) || PF_GEMINI_DEFAULT_MODELS.find(m => m !== activeToolModel);
+                if (alt) {
+                    const retryR = await tryToolCall(alt);
+                    if (retryR.ok) {
+                        pfGeminiRuntime.workingModel = alt;
+                        pfGeminiRuntime.stats.lastError = '';
+                        try { sessionStorage.setItem('pf_gemini_working_model_v1', alt); } catch (_) {}
+                        pfUpdateGeminiIndicators();
+                        r = retryR;
+                    }
+                }
+            }
             btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ejecutar análisis autónomo';
             if (!r.ok) {
                 const localFc = typeof window.pfLocalDetectToolCalls === 'function'
@@ -25000,20 +25387,33 @@
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller ? controller.signal : undefined,
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: 'Responde SOLO JSON válido con claves: "title", "client", "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Baja"|"Media"|"Alta"|"Crítica"), "summary".' }] },
-            contents: [{ role: 'user', parts: [{ text: `Remitente: ${sanitizePlainText(senderHint, 120) || 'N/A'}\nMensaje: "${sanitizePlainText(rawText, 3000)}"` }] }],
-            generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
-          })
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const legacyModels = Array.from(new Set([
+          (typeof pfGeminiRuntime !== 'undefined' && pfGeminiRuntime.workingModel) || '',
+          (typeof pfGeminiConfig !== 'undefined' && pfGeminiConfig.model) || '',
+          'gemini-2.5-flash',
+          'gemini-2.5-flash-lite',
+          'gemini-2.0-flash'
+        ].filter(Boolean)));
+        let textOut = '';
+        let usedM = legacyModels[0];
+        for (const lm of legacyModels) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(lm)}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller ? controller.signal : undefined,
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: 'Responde SOLO JSON válido con claves: "title", "client", "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Baja"|"Media"|"Alta"|"Crítica"), "summary".' }] },
+              contents: [{ role: 'user', parts: [{ text: `Remitente: ${sanitizePlainText(senderHint, 120) || 'N/A'}\nMensaje: "${sanitizePlainText(rawText, 3000)}"` }] }],
+              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+            })
+          });
+          if (!response.ok) continue;
+          const data = await response.json().catch(() => ({}));
+          textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (textOut) { usedM = lm; break; }
+        }
+        if (!textOut) throw new Error('No model responded');
         const parsed = safeJsonParse(textOut.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
         return {
           title: sanitizePlainText(parsed.title || localResult.title, 70),
@@ -25021,7 +25421,7 @@
           category: CATEGORIES.includes(parsed.category) ? parsed.category : localResult.category,
           priority: PRIORITIES.includes(parsed.priority) ? parsed.priority : localResult.priority,
           summary: sanitizePlainText(parsed.summary || localResult.summary, 260),
-          source: 'Gemini IA'
+          source: `Gemini IA (${usedM})`
         };
       } catch (err) {
         return { ...localResult, source: 'IA Local (Fallback)' };
@@ -28045,31 +28445,40 @@
           .map((m) => `${m.senderType === 'client' ? clientName : 'Soporte'}: ${m.text}`)
           .join('\n');
 
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller ? controller.signal : undefined,
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{
-                text: 'Eres una persona normal (un cliente o contacto de Umbrella Technology LLC) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.'
-              }]
-            },
-            contents: [{
-              role: 'user',
-              parts: [{
-                text: `Tu nombre es ${clientName}, perteneces a ${agencyName}. Incidencia: "${card.title}".\nHistorial reciente:\n${recentHistory}\nSoporte acaba de responderte: "${sanitizePlainText(agentReplyText, 1000)}"\nEscribe tu respuesta natural como persona:`
-              }]
-            }],
-            generationConfig: { temperature: 0.75, maxOutputTokens: 120 }
-          })
-        });
-
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        const aiText = sanitizePlainText(data?.candidates?.[0]?.content?.parts?.[0]?.text || '', 400).trim();
-        return aiText || fallbackText;
+        const legacyModels = Array.from(new Set([
+          (typeof pfGeminiRuntime !== 'undefined' && pfGeminiRuntime.workingModel) || '',
+          (typeof pfGeminiConfig !== 'undefined' && pfGeminiConfig.model) || '',
+          'gemini-2.5-flash',
+          'gemini-2.5-flash-lite',
+          'gemini-2.0-flash'
+        ].filter(Boolean)));
+        for (const lm of legacyModels) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(lm)}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller ? controller.signal : undefined,
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{
+                  text: 'Eres una persona normal (un cliente o contacto de Umbrella Technology LLC) respondiendo por WhatsApp a soporte. Responde de forma natural, breve (1 a 2 oraciones), coloquial y humana en español, sin sonar como robot ni asistente. No uses markdown.'
+                }]
+              },
+              contents: [{
+                role: 'user',
+                parts: [{
+                  text: `Tu nombre es ${clientName}, perteneces a ${agencyName}. Incidencia: "${card.title}".\nHistorial reciente:\n${recentHistory}\nSoporte acaba de responderte: "${sanitizePlainText(agentReplyText, 1000)}"\nEscribe tu respuesta natural como persona:`
+                }]
+              }],
+              generationConfig: { temperature: 0.75, maxOutputTokens: 120 }
+            })
+          });
+          if (!response.ok) continue;
+          const data = await response.json().catch(() => ({}));
+          const aiText = sanitizePlainText(data?.candidates?.[0]?.content?.parts?.[0]?.text || '', 400).trim();
+          if (aiText) return aiText;
+        }
+        return fallbackText;
       } catch (err) {
         return fallbackText;
       } finally {
@@ -44311,13 +44720,30 @@
         const t = (typeof getTenant === 'function' ? getTenant() : null) || { name: 'la empresa', aiConfig: {} };
         const ai = t.aiConfig || {};
         const ext = (typeof pfEnsureTenantExt === 'function' && t.id) ? pfEnsureTenantExt(t) : { catalog: [], payments: {} };
-        const pay = ext.payments || {};
+        let pay = Object.assign({}, ext.payments || {});
+        if (!pay.pmPhone && !pay.zelle && !pay.binance && !pay.transfer && t.id) {
+          try {
+            const allSaas = JSON.parse(localStorage.getItem('pulseflow_saas_ext_v1') || '{}');
+            if (allSaas && allSaas[t.id] && allSaas[t.id].payments) pay = Object.assign({}, pay, allSaas[t.id].payments);
+          } catch (_) {}
+        }
         const bcvUsd = Number((typeof pfBcvState !== 'undefined' && pfBcvState.usd) || 0);
         const bcvEur = Number((typeof pfBcvState !== 'undefined' && pfBcvState.eur) || 0);
         const q = String(rawQuery || '').trim();
         const nq = norm(q);
         const firstName = (chatCtx && chatCtx.name) ? String(chatCtx.name).split(/\s+/)[0] : '';
         const greetName = firstName ? ` ${firstName}` : '';
+
+        // 0) Prueba rápida / diagnóstico
+        if (/^(prueba|test|probando|ping|hola prueba|prueba ia|funciona)\b/.test(nq) && nq.length <= 24) {
+          const bcvChip = bcvUsd > 0 ? `USD ${bcvUsd.toFixed(2)} Bs.${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(2)} Bs.` : ''}` : 'pendiente por sincronizar';
+          const hasPay = Boolean(pay.pmPhone || pay.zelle || pay.binance || pay.transfer);
+          return {
+            matched: 'Prueba rápida',
+            text: `¡Asistente activo y listo en ${t.name}! Puedo responder al instante sobre:\n• Tasa oficial BCV (${bcvChip})\n• Métodos de pago${hasPay ? ' oficiales configurados' : ' (pendientes de completar)'}\n• Catálogo de productos y precios\n• Horarios, Base de Conocimiento (${Array.isArray(ai.kb) ? ai.kb.length : 0} entradas) y escalamiento a humano.`,
+            adminHint: hasPay ? '' : 'Configura Pago Móvil, Zelle o Binance en SaaS → Marca Blanca & Pagos para que la IA muestre los datos bancarios exactos.'
+          };
+        }
 
         // 1) Escalamiento / reclamos / humano
         if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|no funciona|cancelar cuenta|humano|asesor real)\b/.test(nq)) {
@@ -44351,19 +44777,34 @@
           }
         }
 
-        // 3) Métodos de pago
-        if (/\b(pago movil|pagomovil|zelle|binance|transferencia|como pago|donde pago|datos de pago|cuenta bancaria|banco)\b/.test(nq)) {
+        // 3) Métodos de pago (incluye Venezuela, transferencias, Pago Móvil, Zelle y Binance)
+        if (/\b(pago movil|pagomovil|zelle|binance|transferencia|como pago|donde pago|datos de pago|cuenta bancaria|banco|metodo(?:s)? de pago|forma(?:s)? de pago|medio(?:s)? de pago|aceptan pago|pagar en venezuela|pagar|pagos|cobro|factura(?:cion)?)\b/.test(nq)) {
           const methods = [];
-          if (pay.pmPhone || pay.pmBank) methods.push(`• Pago Móvil: ${pay.pmBank || 'Banco'} · ${pay.pmPhone || ''} · ${pay.pmId || ''}`.trim());
+          if (pay.pmPhone || (pay.pmId && pay.pmBank)) methods.push(`• Pago Móvil: ${pay.pmBank || 'Banco'} · ${pay.pmPhone || ''} · ${pay.pmId || ''}`.trim());
+          if (pay.transfer) methods.push(`• Transferencia bancaria: ${pay.transfer}`);
           if (pay.zelle) methods.push(`• Zelle: ${pay.zelle}`);
           if (pay.binance) methods.push(`• Binance Pay: ${pay.binance}`);
+          const bcvLine = bcvUsd > 0 ? `\nTasa oficial BCV vigente: USD ${bcvUsd.toFixed(4)} Bs./USD${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(4)} Bs./EUR` : ''}.` : '';
           if (methods.length) {
-            const bcvLine = bcvUsd > 0 ? `\nTasa BCV ref.: USD ${bcvUsd.toFixed(4)}${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(4)}` : ''}.` : '';
             return {
               matched: 'Métodos de pago',
-              text: `¡Con gusto${greetName}! Estos son los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${bcvLine}\nAl transferir, envíanos el comprobante por aquí para verificarlo.`
+              text: `¡Con gusto${greetName}! Estos son los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${bcvLine}\nAl realizar tu pago, envíanos el comprobante por aquí para verificarlo.`
             };
           }
+          // Si no hay cuentas cargadas todavía en SaaS/Pagos, verificar si la KB tiene datos reales (no placeholder)
+          const payKb = (Array.isArray(ai.kb) ? ai.kb : []).find(it => /pago|zelle|binance|banco/i.test(String((it && it.topic) || '')));
+          const isPlaceholder = !payKb || /consulta con el equipo de facturaci[oó]n/i.test(String(payKb.content || ''));
+          if (!isPlaceholder) {
+            return {
+              matched: payKb.topic || 'Métodos de pago',
+              text: `¡Con gusto${greetName}! ${String(payKb.content || '').trim()}${bcvLine}\n¿Con qué método prefieres cancelar para confirmar tu pedido?`
+            };
+          }
+          return {
+            matched: 'Métodos de pago',
+            text: `¡Con gusto${greetName}! En ${t.name} procesamos pagos en Bolívares (tasa oficial BCV) y divisas.${bcvLine}\nPara enviarte los datos bancarios vigentes y emitir tu factura, indícanos el monto y si prefieres Pago Móvil, transferencia bancaria, Zelle o Binance Pay.`,
+            adminHint: 'Aún no has cargado tus cuentas en SaaS → Marca Blanca & Pagos (ni editado "Métodos de Pago Corporativos" en la Base de Conocimiento).'
+          };
         }
 
         // 4) Catálogo de productos
@@ -44551,7 +44992,11 @@
         const badge = document.getElementById('cop-engine-badge');
         if (badge) {
           const live = typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected();
-          badge.textContent = live ? `Gemini En Vivo (${pfGeminiConfig.model})` : 'IA Híbrida · Motor Local Activo';
+          const lastErr = String((pfGeminiRuntime.stats && pfGeminiRuntime.stats.lastError) || '').trim();
+          const activeModel = pfGeminiRuntime.workingModel || pfGeminiConfig.model || 'gemini-2.5-flash';
+          if (live && !lastErr) badge.textContent = `Gemini En Vivo (${activeModel})`;
+          else if (live && lastErr) badge.textContent = 'Respaldo Local · Revisar modelo Gemini';
+          else badge.textContent = 'IA Híbrida · Motor Local Activo';
         }
         if (inp && msgEl && msgEl.value.trim()) {
           inp.value = msgEl.value.trim();
