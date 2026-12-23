@@ -5172,16 +5172,6 @@
         <!-- Navegación -->
         <nav class="pf-nav-compact flex-1 p-2.5 space-y-0.5 overflow-y-auto">
             <p class="hidden xl:block px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operación CRM</p>
-            <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-gauge-high w-5 text-center text-sm text-emerald-400"></i>
-                <span class="hidden xl:inline">Mi Panel del Día</span>
-                <span id="sidebar-dash-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-emerald-400" title="Estado de turno"></span>
-            </button>
-            <button onclick="switchView('performance')" id="nav-performance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                <i class="fa-solid fa-chart-line w-5 text-center text-sm text-teal-300"></i>
-                <span class="hidden xl:inline">Rendimiento &amp; Turno</span>
-                <span id="sidebar-perf-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-500" title="Cronómetro de turno"></span>
-            </button>
             <button onclick="switchView('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
                 <i class="fa-solid fa-inbox w-5 text-center text-sm"></i>
                 <span class="hidden xl:inline">Bandeja Omnicanal</span>
@@ -5196,6 +5186,16 @@
                 <i class="fa-solid fa-file-code w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Centro JSON</span>
                 <span id="sidebar-json-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-gauge-high w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Mi Panel del Día</span>
+                <span id="sidebar-dash-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-emerald-400" title="Estado de turno"></span>
+            </button>
+            <button onclick="switchView('performance')" id="nav-performance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-chart-line w-5 text-center text-sm text-teal-300"></i>
+                <span class="hidden xl:inline">Rendimiento &amp; Turno</span>
+                <span id="sidebar-perf-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-500" title="Cronómetro de turno"></span>
             </button>
             <button type="button" id="nav-notif-panel" onclick="toggleNotifCenterPopover(event)" title="Abrir panel de notificaciones desde cualquier módulo (Alt+N)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-300 transition">
                 <i class="fa-solid fa-bell w-5 text-center text-sm text-emerald-400"></i>
@@ -5329,11 +5329,11 @@
                 <div class="min-w-0"><span class="font-bold text-white text-sm block truncate">PulseFlow Enterprise</span><span class="text-[10px] text-emerald-400 font-semibold block truncate">Umbrella Technology LLC</span></div>
                 <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <button onclick="switchView('dashboard'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-gauge-high w-5 text-emerald-400"></i> Mi Panel del Día</button>
-            <button onclick="switchView('performance'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-line w-5 text-teal-300"></i> Rendimiento &amp; Turno</button>
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
+            <button onclick="switchView('dashboard'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-gauge-high w-5 text-emerald-400"></i> Mi Panel del Día</button>
+            <button onclick="switchView('performance'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-line w-5 text-teal-300"></i> Rendimiento &amp; Turno</button>
             <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
             <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Productividad &amp; Clientes</p>
             <button onclick="switchView('contacts'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-address-book w-5 text-center text-cyan-400"></i> Directorio CRM</button>
