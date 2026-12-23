@@ -730,6 +730,13 @@
             color: #ffffff !important;
         }
         html[data-theme="light"] #pf-bcv-modal-rate { color: #047857 !important; }
+        html[data-theme="light"] #pf-bcv-modal-eur-rate { color: #0369a1 !important; }
+        html[data-theme="light"] #pf-bcv-eur-compare {
+            background-color: #f0f9ff !important;
+            border-color: rgba(2, 132, 199, 0.30) !important;
+            color: #0c4a6e !important;
+        }
+        html[data-theme="light"] #pf-bcv-eur-compare strong { color: #0369a1 !important; }
 
 
         /* ===== PANEL DE NOTIFICACIONES GLOBAL (z-[92], ABRIBLE EN TODO MÓDULO) ===== */
@@ -4476,6 +4483,14 @@
             }
         }
 
+        @media (max-width: 520px) {
+            #modal-bcv .grid.grid-cols-2,
+            #modal-bcv #bcv-calc-grid,
+            #modal-bcv #bcv-rates-grid,
+            #dash-calc-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
         @media (max-width: 420px) {
             #modal-bcv .grid.grid-cols-2 {
                 grid-template-columns: 1fr !important;
@@ -5392,9 +5407,10 @@
                     <span id="header-user-name" class="hidden 2xl:inline text-xs font-bold text-white max-w-[140px] truncate">—</span>
                     <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
                 </button>
-                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
+                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD / EUR ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-coins text-amber-400 text-[11px]"></i>
                     <span id="pf-header-bcv-label" class="font-mono whitespace-nowrap">BCV: —</span>
+                    <span id="pf-header-bcv-eur-wrap" class="hidden 2xl:inline text-sky-300 font-mono whitespace-nowrap"></span>
                 </button>
                 <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden 2xl:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
@@ -7554,7 +7570,7 @@
                         <div class="min-w-0">
                             <p class="text-[11px] font-semibold text-violet-400 truncate">Tasa Oficial BCV</p>
                             <p id="dash-kpi-bcv" class="text-lg font-extrabold text-emerald-300 mt-1 font-mono truncate">—</p>
-                            <p class="text-[10px] text-slate-500 truncate">Abrir calculadora →</p>
+                            <p id="dash-kpi-bcv-sub" class="text-[10px] text-sky-300 font-mono truncate">EUR: — · Abrir calc →</p>
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-violet-950/65 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-coins text-sm"></i></div>
                     </button>
@@ -7628,16 +7644,21 @@
                                 <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-calculator text-emerald-400"></i>Conversor Rápido BCV</h3>
                                 <span id="dash-bcv-rate-pill" class="px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-500/35 text-amber-300 text-[10px] font-mono font-bold">—</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div id="dash-calc-grid" class="grid grid-cols-3 gap-2 text-xs">
                                 <div>
-                                    <label for="dash-calc-usd" class="block text-[10.5px] font-semibold text-slate-400 mb-1">USD ($)</label>
-                                    <input id="dash-calc-usd" type="number" step="0.01" value="50" oninput="pfDashCalcBcv('usd')" class="w-full rounded-xl px-3 py-2 border font-mono">
+                                    <label for="dash-calc-usd" class="block text-[10px] font-semibold text-slate-400 mb-1">USD ($)</label>
+                                    <input id="dash-calc-usd" type="number" step="0.01" value="50" oninput="pfDashCalcBcv('usd')" class="w-full rounded-xl px-2.5 py-2 border font-mono text-[11.5px]">
                                 </div>
                                 <div>
-                                    <label for="dash-calc-bs" class="block text-[10.5px] font-semibold text-slate-400 mb-1">Bolívares (Bs.)</label>
-                                    <input id="dash-calc-bs" type="number" step="0.01" oninput="pfDashCalcBcv('bs')" class="w-full rounded-xl px-3 py-2 border font-mono">
+                                    <label for="dash-calc-eur" class="block text-[10px] font-semibold text-sky-300 mb-1">EUR (€)</label>
+                                    <input id="dash-calc-eur" type="number" step="0.01" oninput="pfDashCalcBcv('eur')" class="w-full rounded-xl px-2.5 py-2 border font-mono text-[11.5px]">
+                                </div>
+                                <div>
+                                    <label for="dash-calc-bs" class="block text-[10px] font-semibold text-amber-300 mb-1">Bs. Oficial</label>
+                                    <input id="dash-calc-bs" type="number" step="0.01" oninput="pfDashCalcBcv('bs')" class="w-full rounded-xl px-2.5 py-2 border font-mono text-[11.5px]">
                                 </div>
                             </div>
+                            <p id="dash-calc-eur-note" class="text-[10.5px] font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30 rounded-xl px-2.5 py-1.5 leading-snug">Si cobras a tasa EUR BCV: —</p>
                             <div class="flex gap-2">
                                 <button type="button" onclick="pfDashCopyBcvConversion()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar monto</button>
                                 <button type="button" onclick="pfDashSendBcvToChat()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Usar en chat</button>
@@ -7899,6 +7920,7 @@
                                         <button type="button" onclick="pfInsertTplVar('{{telefono}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{telefono}}</button>
                                         <button type="button" onclick="pfInsertTplVar('{{empresa}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{empresa}}</button>
                                         <button type="button" onclick="pfInsertTplVar('{{tasa_bcv}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{tasa_bcv}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{tasa_bcv_eur}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{tasa_bcv_eur}}</button>
                                         <button type="button" onclick="pfInsertTplVar('{{pago_movil}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{pago_movil}}</button>
                                         <button type="button" onclick="pfInsertTplVar('{{zelle}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{zelle}}</button>
                                         <button type="button" onclick="pfInsertTplVar('{{binance}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{binance}}</button>
@@ -10183,26 +10205,59 @@
     </div>
 
 
-    <!-- Modal: Tasa Oficial BCV & Conversor USD ↔ Bs. -->
+    <!-- Modal: Tasa Oficial BCV & Conversor USD / EUR ↔ Bs. -->
     <div id="modal-bcv" onclick="if(event.target===this) closeModal('modal-bcv')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
-        <div class="bg-[#070908] rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-amber-500/40 space-y-4 text-xs">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-2.5"><i class="fa-solid fa-coins text-amber-400 text-lg"></i><div><h3 class="font-bold text-white text-sm">Tasa Oficial BCV (USD / EUR → Bs.)</h3><p id="pf-bcv-source" class="text-[10.5px] text-slate-400">Sincronización diaria automática</p></div></div>
-                <button type="button" onclick="closeModal('modal-bcv')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <div class="bg-[#070908] rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-amber-500/40 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <i class="fa-solid fa-coins text-amber-400 text-lg shrink-0"></i>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Tasa Oficial BCV (USD &amp; EUR → Bs.)</h3>
+                        <p id="pf-bcv-source" class="text-[10.5px] text-slate-400 truncate">Sincronización diaria automática</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="pfRefreshBcvRate(true)" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px]"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+                    <button type="button" onclick="closeModal('modal-bcv')" class="w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
             </div>
-            <div class="p-4 rounded-xl bg-[#0d1110] border border-amber-500/30 flex items-center justify-between gap-3">
-                <div><span class="text-[10.5px] text-slate-400 uppercase font-bold">USD Oficial BCV</span><p id="pf-bcv-modal-rate" class="text-2xl font-extrabold text-amber-300 font-mono">— Bs.</p><p id="pf-bcv-updated" class="text-[10px] text-slate-500 mt-0.5">—</p></div>
-                <button type="button" onclick="pfRefreshBcvRate(true)" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+
+            <div id="bcv-rates-grid" class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border border-amber-500/35 space-y-0.5">
+                    <span class="text-[10px] text-amber-300 uppercase font-bold inline-flex items-center gap-1"><i class="fa-solid fa-dollar-sign"></i>USD Oficial BCV</span>
+                    <p id="pf-bcv-modal-rate" class="text-xl font-extrabold text-amber-300 font-mono truncate">— Bs.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#0d1110] border border-sky-500/35 space-y-0.5">
+                    <span class="text-[10px] text-sky-300 uppercase font-bold inline-flex items-center gap-1"><i class="fa-solid fa-euro-sign"></i>EUR Oficial BCV</span>
+                    <p id="pf-bcv-modal-eur-rate" class="text-xl font-extrabold text-sky-300 font-mono truncate">— Bs.</p>
+                </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#0a0f0d] border border-slate-800">
-                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Monto USD ($)</label><input id="bcv-calc-usd" type="number" step="0.01" value="100" oninput="pfConvertBcv('usd')" class="w-full rounded-xl px-3 py-2 font-mono border"></div>
-                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Monto Bolívares (Bs.)</label><input id="bcv-calc-bs" type="number" step="0.01" oninput="pfConvertBcv('bs')" class="w-full rounded-xl px-3 py-2 font-mono border"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] -mt-2 px-1">
+                <p id="pf-bcv-updated" class="text-slate-400">—</p>
+                <span id="pf-bcv-parity" class="font-mono text-emerald-300 font-semibold"></span>
             </div>
-            <form onsubmit="pfSaveManualBcv(event)" class="pt-2 border-t border-slate-800 space-y-2">
+
+            <div id="bcv-calc-grid" class="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-[#0a0f0d] border border-slate-800">
+                <div><label for="bcv-calc-usd" class="block text-[10.5px] font-semibold text-amber-300 mb-1">Monto USD ($)</label><input id="bcv-calc-usd" type="number" step="0.01" value="100" oninput="pfConvertBcv('usd')" class="w-full rounded-xl px-2.5 py-2 font-mono border"></div>
+                <div><label for="bcv-calc-eur" class="block text-[10.5px] font-semibold text-sky-300 mb-1">Monto EUR (€)</label><input id="bcv-calc-eur" type="number" step="0.01" oninput="pfConvertBcv('eur')" class="w-full rounded-xl px-2.5 py-2 font-mono border"></div>
+                <div><label for="bcv-calc-bs" class="block text-[10.5px] font-semibold text-emerald-300 mb-1">Bolívares (Bs.)</label><input id="bcv-calc-bs" type="number" step="0.01" oninput="pfConvertBcv('bs')" class="w-full rounded-xl px-2.5 py-2 font-mono border"></div>
+            </div>
+
+            <div id="pf-bcv-eur-compare" class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/35 text-[11px] text-sky-100 space-y-1 leading-snug">
+                <p class="font-bold text-sky-300"><i class="fa-solid fa-scale-balanced mr-1"></i>Comparativa si el cliente desea precio a tasa Euro BCV:</p>
+                <p id="pf-bcv-compare-lines" class="font-mono text-[10.5px]">Ingresa un monto para ver el equivalente exacto en USD, EUR y Bs.</p>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="pfCopyModalBcv()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition"><i class="fa-regular fa-copy mr-1"></i>Copiar USD / EUR / Bs.</button>
+                <button type="button" onclick="pfSendModalBcvToChat()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 font-bold text-[11px] transition"><i class="fa-solid fa-paper-plane mr-1"></i>Insertar en chat</button>
+            </div>
+
+            <form onsubmit="pfSaveManualBcv(event)" class="pt-2.5 border-t border-slate-800 space-y-2">
                 <label class="block font-bold text-slate-300">Ajuste manual de respaldo (solo si bcv.org.ve no responde)</label>
-                <div class="flex gap-2">
-                    <input id="bcv-manual-usd" type="number" step="0.0001" placeholder="Ej. 52.4500" class="flex-1 rounded-xl px-3 py-2 font-mono border">
-                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Fijar tasa</button>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <input id="bcv-manual-usd" type="number" step="0.0001" placeholder="USD/Bs. Ej. 52.4500" class="sm:col-span-4 rounded-xl px-3 py-2 font-mono border">
+                    <input id="bcv-manual-eur" type="number" step="0.0001" placeholder="EUR/Bs. Ej. 56.8200" class="sm:col-span-5 rounded-xl px-3 py-2 font-mono border">
+                    <button type="submit" class="sm:col-span-3 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Fijar tasa</button>
                 </div>
             </form>
         </div>
@@ -10212,7 +10267,7 @@
     <div id="modal-quote-pdf" onclick="if(event.target===this) closeModal('modal-quote-pdf')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
         <div class="bg-[#070908] rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-amber-500/40 overflow-hidden text-xs">
             <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2.5"><i class="fa-solid fa-file-pdf text-amber-400 text-lg"></i><div><h3 class="font-bold text-white text-sm">Generador de Cotizaciones PDF (USD + Bs. BCV)</h3><p class="text-[10.5px] text-slate-400">Genera PDF real sin dependencias externas y envíalo al chat, Drive y Gmail</p></div></div>
+                <div class="flex items-center gap-2.5"><i class="fa-solid fa-file-pdf text-amber-400 text-lg"></i><div><h3 class="font-bold text-white text-sm">Generador de Cotizaciones PDF (USD / EUR + Bs. BCV)</h3><p class="text-[10.5px] text-slate-400">Genera PDF real sin dependencias externas y envíalo al chat, Drive y Gmail</p></div></div>
                 <button type="button" onclick="closeModal('modal-quote-pdf')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -10230,9 +10285,17 @@
                         </div>
                     </div>
                     <div id="qt-items-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
-                        <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer"><input id="qt-iva-toggle" type="checkbox" onchange="pfRenderQuotePreview()" class="accent-emerald-500"><span>Aplicar IVA (16%)</span></label>
-                        <label class="inline-flex items-center gap-1.5 text-amber-300 cursor-pointer"><input id="qt-show-bs" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-amber-500"><span>Mostrar Bs. (BCV)</span></label>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <label class="inline-flex items-center gap-1.5 text-sky-300 font-semibold">
+                            <span>Tasa base:</span>
+                            <select id="qt-rate-mode" onchange="pfRenderQuotePreview()" class="rounded-lg px-2 py-1 text-[10.5px] border font-bold">
+                                <option value="USD">USD ($) · BCV</option>
+                                <option value="EUR">EUR (€) · BCV</option>
+                            </select>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer"><input id="qt-iva-toggle" type="checkbox" onchange="pfRenderQuotePreview()" class="accent-emerald-500"><span>IVA (16%)</span></label>
+                        <label class="inline-flex items-center gap-1.5 text-amber-300 cursor-pointer"><input id="qt-show-bs" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-amber-500"><span>Bs. (BCV)</span></label>
+                        <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer"><input id="qt-show-eur" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-sky-500"><span>Ref. EUR BCV</span></label>
                     </div>
                     <div><label class="block font-semibold text-slate-300 mb-1">Notas / Validez</label><textarea id="qt-notes" rows="2" oninput="pfRenderQuotePreview()" class="w-full rounded-xl p-2.5 border">Cotización válida por 48 horas. Pagos disponibles vía Pago Móvil (BCV), Zelle y Binance Pay.</textarea></div>
                 </div>
@@ -10262,7 +10325,7 @@
                         <input id="qr-title" required type="text" placeholder="Datos Pago Móvil" class="sm:col-span-2 rounded-xl px-3 py-2 border">
                     </div>
                     <textarea id="qr-body" required rows="2" placeholder="Hola {{cliente}}, paga vía Pago Móvil: {{pago_movil}} · Tasa BCV: {{tasa_bcv}} Bs/USD" class="w-full rounded-xl p-2.5 border"></textarea>
-                    <p class="text-[10px] text-slate-400">Variables: <code>{{cliente}}</code> <code>{{telefono}}</code> <code>{{empresa}}</code> <code>{{tasa_bcv}}</code> <code>{{pago_movil}}</code> <code>{{zelle}}</code> <code>{{binance}}</code> <code>{{transferencia}}</code> <code>{{agente}}</code></p>
+                    <p class="text-[10px] text-slate-400">Variables: <code>{{cliente}}</code> <code>{{telefono}}</code> <code>{{empresa}}</code> <code>{{tasa_bcv}}</code> <code>{{tasa_bcv_eur}}</code> <code>{{pago_movil}}</code> <code>{{zelle}}</code> <code>{{binance}}</code> <code>{{transferencia}}</code> <code>{{agente}}</code></p>
                     <div class="flex justify-end"><button type="submit" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar Atajo</button></div>
                 </form>
                 <div id="qr-list" class="space-y-2"></div>
@@ -10442,10 +10505,18 @@
                 <div id="mp-dup-warn" class="hidden p-2.5 rounded-xl bg-rose-950/65 border border-rose-500/50 text-rose-200 text-[11px] font-semibold">
                     <i class="fa-solid fa-triangle-exclamation mr-1"></i><span>¡Atención! Esta referencia ya está registrada en otro cobro. Verifica antes de aprobar.</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div><label class="block font-semibold text-slate-300 mb-1">Monto USD ($) *</label><input id="mp-usd" required type="number" step="0.01" min="0" oninput="pfCalcPayModalCurrency('usd')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="mp-rate-type" class="block font-semibold text-sky-300 mb-1">Tasa aplicada</label>
+                        <select id="mp-rate-type" onchange="pfCalcPayModalCurrency('usd')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                            <option value="USD">USD ($) BCV</option>
+                            <option value="EUR">EUR (€) BCV</option>
+                        </select>
+                    </div>
+                    <div><label id="mp-usd-label" class="block font-semibold text-slate-300 mb-1">Monto USD ($) *</label><input id="mp-usd" required type="number" step="0.01" min="0" oninput="pfCalcPayModalCurrency('usd')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono"></div>
                     <div><label class="block font-semibold text-slate-300 mb-1">Equivalente Bs. (BCV)</label><input id="mp-bs" type="number" step="0.01" min="0" oninput="pfCalcPayModalCurrency('bs')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono"></div>
                 </div>
+                <p id="mp-eur-ref" class="text-[10.5px] font-mono text-sky-300 bg-sky-950/35 border border-sky-500/30 rounded-xl px-3 py-1.5 -mt-1">Referencia a tasa EUR BCV: —</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div><label class="block font-semibold text-slate-300 mb-1">Banco / Origen</label><input id="mp-bank" type="text" placeholder="Ej. Banesco / BoA" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
                     <div><label class="block font-semibold text-slate-300 mb-1">Fecha *</label><input id="mp-date" required type="date" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
@@ -22126,7 +22197,7 @@
             { cmd: '/pagomovil', title: 'Datos Pago Móvil (BCV)', body: 'Hola {{cliente}}, para confirmar por Pago Móvil:\n🏦 Banco: {{pm_bank}}\n📱 Teléfono: {{pm_phone}}\n🪪 RIF/CI: {{pm_id}}\n💵 Tasa BCV hoy: {{tasa_bcv}} Bs./USD\nAl transferir envía la captura aquí para verificarla.' },
             { cmd: '/zelle', title: 'Datos Zelle', body: 'Hola {{cliente}}, puedes realizar tu pago vía Zelle a: {{zelle}} (Titular: {{empresa}}). Envíanos el comprobante y tu nombre completo.' },
             { cmd: '/binance', title: 'Datos Binance Pay', body: 'Hola {{cliente}}, pago rápido USDT sin comisión vía Binance Pay: {{binance}}. Comparte la captura de confirmación.' },
-            { cmd: '/bcv', title: 'Tasa Oficial BCV', body: 'La tasa oficial del BCV vigente hoy es {{tasa_bcv}} Bs. por USD. ¿Deseas que te preparemos tu cotización en USD y Bolívares?' },
+            { cmd: '/bcv', title: 'Tasa Oficial BCV (USD y EUR)', body: 'Tasa oficial BCV vigente hoy:\n💵 USD: {{tasa_bcv}} Bs./USD\n💶 EUR: {{tasa_bcv_eur}} Bs./EUR\n¿Deseas tu cotización calculada a tasa USD o EUR?' },
             { cmd: '/requisitos', title: 'Requisitos Generales', body: 'Hola {{cliente}}, para procesar tu solicitud en {{empresa}} por favor indícanos: nombre completo, documento/RIF, correo y método de pago preferido.' },
             { cmd: '/horario', title: 'Horario de Atención', body: 'En {{empresa}} te atendemos de lunes a viernes 8:00 AM - 6:00 PM (ET). ¡Escríbenos y {{agente}} te responde!' }
         ];
@@ -22188,40 +22259,101 @@
             return `${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
         }
 
+        function pfFmtBsEur(amount) {
+            if (!pfBcvState.eur || pfBcvState.eur <= 0) return '— Bs.';
+            const bs = Number(amount || 0) * Number(pfBcvState.eur);
+            return `${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+        }
+
+        function pfCalcEurCross(usd) {
+            if (!pfBcvState.usd || pfBcvState.usd <= 0 || !pfBcvState.eur || pfBcvState.eur <= 0) return 0;
+            return (Number(usd || 0) * Number(pfBcvState.usd)) / Number(pfBcvState.eur);
+        }
+
         function pfGetGeminiExtraContext() {
             const t = getTenant();
             const ext = pfEnsureTenantExt(t);
             const lines = [];
-            if (pfBcvState.usd > 0) lines.push(`TASA OFICIAL BCV ACTUAL: ${pfBcvState.usd.toFixed(4)} Bs./USD (${pfBcvState.source}). Muestra siempre precios en USD y su equivalente en Bs.`);
+            if (pfBcvState.usd > 0) {
+                const eurPart = pfBcvState.eur > 0 ? ` | EUR: ${pfBcvState.eur.toFixed(4)} Bs./EUR (si el cliente desea calcular a tasa Euro BCV)` : '';
+                lines.push(`TASA OFICIAL BCV ACTUAL: USD ${pfBcvState.usd.toFixed(4)} Bs./USD${eurPart} (${pfBcvState.source}). Muestra precios en USD y su equivalente en Bs.; si el cliente solicita tasa Euro, calcula con Bs./EUR.`);
+            }
             if (ext.payments.pmPhone || ext.payments.zelle || ext.payments.binance) {
                 lines.push(`MÉTODOS DE PAGO OFICIALES: Pago Móvil (${ext.payments.pmBank} · ${ext.payments.pmPhone} · ${ext.payments.pmId}) | Zelle: ${ext.payments.zelle} | Binance Pay: ${ext.payments.binance}`);
             }
             if (ext.catalog.length) {
-                lines.push('CATÁLOGO VIGENTE: ' + ext.catalog.slice(0, 12).map(p => `${p.name} ($${p.priceUsd}${pfBcvState.usd ? ' / ' + pfFmtBs(p.priceUsd) : ''})`).join(' | '));
+                lines.push('CATÁLOGO VIGENTE: ' + ext.catalog.slice(0, 12).map(p => `${p.name} ($${p.priceUsd}${pfBcvState.usd ? ' / ' + pfFmtBs(p.priceUsd) : ''}${pfBcvState.eur > 0 ? ' · €' + p.priceUsd + '=' + pfFmtBsEur(p.priceUsd) : ''})`).join(' | '));
             }
             return lines.join('\n');
         }
 
-        // -------------------- 1. TASA OFICIAL BCV --------------------
+        // -------------------- 1. TASA OFICIAL BCV (USD & EUR) --------------------
         function pfUpdateBcvUI() {
+            const pill = document.getElementById('pf-header-bcv-pill');
             const lbl = document.getElementById('pf-header-bcv-label');
+            const eurWrap = document.getElementById('pf-header-bcv-eur-wrap');
             const mr = document.getElementById('pf-bcv-modal-rate');
+            const er = document.getElementById('pf-bcv-modal-eur-rate');
+            const par = document.getElementById('pf-bcv-parity');
             const src = document.getElementById('pf-bcv-source');
             const upd = document.getElementById('pf-bcv-updated');
             const catNote = document.getElementById('cat-bcv-note');
-            const txt = pfBcvState.usd > 0 ? `${pfBcvState.usd.toFixed(2)} Bs.` : 'Configurar';
+            const dashKpi = document.getElementById('dash-kpi-bcv');
+            const dashSub = document.getElementById('dash-kpi-bcv-sub');
+            const dashPill = document.getElementById('dash-bcv-rate-pill');
+            const payPill = document.getElementById('pay-bcv-pill-lbl');
+
+            const hasUsd = Number(pfBcvState.usd) > 0;
+            const hasEur = Number(pfBcvState.eur) > 0;
+            const txt = hasUsd ? `${Number(pfBcvState.usd).toFixed(2)} Bs.` : 'Configurar';
+            const eurShort = hasEur ? `${Number(pfBcvState.eur).toFixed(2)} Bs.` : '—';
+
             if (lbl) lbl.textContent = `BCV: ${txt}`;
-            if (mr) mr.textContent = pfBcvState.usd > 0 ? `${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Sin tasa';
+            if (eurWrap) {
+                eurWrap.textContent = hasEur ? `· € ${Number(pfBcvState.eur).toFixed(2)}` : '';
+            }
+            if (pill) {
+                pill.title = hasUsd
+                    ? `Tasa Oficial BCV — USD: ${Number(pfBcvState.usd).toFixed(4)} Bs./USD${hasEur ? ` · EUR: ${Number(pfBcvState.eur).toFixed(4)} Bs./EUR` : ''} — pulsa para convertir`
+                    : 'Tasa Oficial BCV (USD / EUR ↔ Bs.) — pulsa para convertir o actualizar';
+            }
+            if (mr) mr.textContent = hasUsd ? `${Number(pfBcvState.usd).toFixed(4)} Bs./USD` : 'Sin tasa';
+            if (er) er.textContent = hasEur ? `${Number(pfBcvState.eur).toFixed(4)} Bs./EUR` : 'Sin tasa';
+            if (par) par.textContent = (hasUsd && hasEur) ? `1 EUR = ${(pfBcvState.eur / pfBcvState.usd).toFixed(4)} USD` : '';
             if (src) src.textContent = pfBcvState.source || 'Sincronización diaria';
-            if (upd) upd.textContent = pfBcvState.updatedAt ? `Actualizado: ${String(pfBcvState.updatedAt).slice(0, 16).replace('T', ' ')}${pfBcvState.eur ? ` · EUR: ${pfBcvState.eur.toFixed(2)} Bs.` : ''}` : 'Pulsa Actualizar o ingresa una tasa manual.';
-            if (catNote) catNote.textContent = pfBcvState.usd > 0 ? `Tasa BCV: ${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Tasa BCV: pulsa el botón superior';
+            if (upd) {
+                upd.textContent = pfBcvState.updatedAt
+                    ? `Actualizado: ${String(pfBcvState.updatedAt).slice(0, 16).replace('T', ' ')}`
+                    : 'Pulsa Actualizar o ingresa las tasas manuales.';
+            }
+            if (catNote) {
+                catNote.textContent = hasUsd
+                    ? `BCV USD: ${Number(pfBcvState.usd).toFixed(4)} Bs.${hasEur ? ` · EUR: ${Number(pfBcvState.eur).toFixed(4)} Bs.` : ''}`
+                    : 'Tasa BCV: pulsa el botón superior';
+            }
+            if (dashKpi) dashKpi.textContent = hasUsd ? `${Number(pfBcvState.usd).toFixed(2)} Bs.` : 'Consultar';
+            if (dashSub) dashSub.textContent = hasEur ? `EUR: ${eurShort} · Abrir calc →` : 'Abrir calculadora →';
+            if (dashPill) dashPill.textContent = hasUsd ? `USD ${Number(pfBcvState.usd).toFixed(2)}${hasEur ? ` · EUR ${Number(pfBcvState.eur).toFixed(2)}` : ''}` : 'BCV: —';
+            if (payPill) payPill.textContent = hasUsd ? `USD ${Number(pfBcvState.usd).toFixed(2)}${hasEur ? ` · EUR ${Number(pfBcvState.eur).toFixed(2)}` : ''}` : 'BCV: —';
+
+            const manUsd = document.getElementById('bcv-manual-usd');
+            const manEur = document.getElementById('bcv-manual-eur');
+            if (manUsd && hasUsd && !manUsd.value) manUsd.placeholder = `USD/Bs. Actual: ${Number(pfBcvState.usd).toFixed(4)}`;
+            if (manEur && hasEur && !manEur.value) manEur.placeholder = `EUR/Bs. Actual: ${Number(pfBcvState.eur).toFixed(4)}`;
+
             pfConvertBcv('usd');
+            if (typeof pfDashCalcBcv === 'function') pfDashCalcBcv('usd');
+            if (typeof pfUpdateSaleCalc === 'function') pfUpdateSaleCalc();
+            if (typeof pfRenderQuotePreview === 'function') {
+                const qm = document.getElementById('modal-quote-pdf');
+                if (qm && !qm.classList.contains('hidden')) pfRenderQuotePreview();
+            }
         }
 
         async function pfLoadBcvLocal() {
             try {
                 const s = JSON.parse(localStorage.getItem(PF_BCV_KEY) || 'null');
-                if (s && Number(s.usd) > 0) Object.assign(pfBcvState, s);
+                if (s && (Number(s.usd) > 0 || Number(s.eur) > 0)) Object.assign(pfBcvState, s);
             } catch (_) {}
             pfUpdateBcvUI();
         }
@@ -22236,44 +22368,114 @@
                 pfUpdateBcvUI();
                 if (force) {
                     pfDispatchOutboundWebhook('bcv.updated', pfBcvState);
-                    showToast(`Tasa BCV actualizada: ${pfBcvState.usd.toFixed(4)} Bs./USD`, 'success');
+                    const eurMsg = pfBcvState.eur > 0 ? ` · EUR: ${Number(pfBcvState.eur).toFixed(4)} Bs.` : '';
+                    showToast(`Tasa BCV actualizada — USD: ${Number(pfBcvState.usd).toFixed(4)} Bs.${eurMsg}`, 'success');
                 }
             } else if (force) {
-                showToast(r.data?.error || 'No se pudo conectar con /api/gemini?service=bcv. Puedes fijarla manualmente.', 'warning');
+                showToast(r.data?.error || 'No se pudo conectar con /api/gemini?service=bcv. Puedes fijar USD y EUR manualmente.', 'warning');
             }
         }
 
         function openBcvModal() {
             openModal('modal-bcv');
             pfUpdateBcvUI();
-            if (!pfBcvState.usd) pfRefreshBcvRate(false);
+            if (!pfBcvState.usd || !pfBcvState.eur) pfRefreshBcvRate(false);
         }
 
         function pfConvertBcv(dir) {
             const uEl = document.getElementById('bcv-calc-usd');
+            const eEl = document.getElementById('bcv-calc-eur');
             const bEl = document.getElementById('bcv-calc-bs');
-            if (!uEl || !bEl || !pfBcvState.usd) return;
+            const cmp = document.getElementById('pf-bcv-compare-lines');
+            if (!uEl || !bEl) return;
+            const usdR = Number(pfBcvState.usd || 0);
+            const eurR = Number(pfBcvState.eur || 0);
+            if (!usdR && !eurR) {
+                if (cmp) cmp.textContent = 'Pulsa Actualizar o ingresa las tasas USD y EUR BCV para calcular.';
+                return;
+            }
+            let bs = 0;
             if (dir === 'usd') {
                 const u = Number(uEl.value || 0);
-                bEl.value = (u * pfBcvState.usd).toFixed(2);
+                bs = usdR > 0 ? u * usdR : 0;
+                if (usdR > 0) bEl.value = bs.toFixed(2);
+                if (eEl) eEl.value = (eurR > 0 && bs > 0) ? (bs / eurR).toFixed(2) : '';
+            } else if (dir === 'eur') {
+                const eu = Number((eEl && eEl.value) || 0);
+                bs = eurR > 0 ? eu * eurR : 0;
+                if (eurR > 0) bEl.value = bs.toFixed(2);
+                if (usdR > 0 && bs > 0) uEl.value = (bs / usdR).toFixed(2);
             } else {
-                const b = Number(bEl.value || 0);
-                uEl.value = (b / pfBcvState.usd).toFixed(2);
+                bs = Number(bEl.value || 0);
+                if (usdR > 0) uEl.value = (bs / usdR).toFixed(2);
+                if (eEl) eEl.value = eurR > 0 ? (bs / eurR).toFixed(2) : '';
             }
+            if (cmp) {
+                const uAmt = Number(uEl.value || 0);
+                const eAmt = Number((eEl && eEl.value) || 0);
+                const bsAmt = Number(bEl.value || 0);
+                const fmtNum = (n) => Number(n || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                if (usdR > 0 && eurR > 0) {
+                    const sameAsEurBs = uAmt * eurR;
+                    const diffBs = sameAsEurBs - (uAmt * usdR);
+                    const diffPct = usdR > 0 ? ((eurR - usdR) / usdR) * 100 : 0;
+                    cmp.innerHTML =
+                        `<div>• <strong>Equivalencia exacta:</strong> $${uAmt.toFixed(2)} USD = <strong>€${eAmt.toFixed(2)} EUR</strong> = <strong>${fmtNum(bsAmt)} Bs.</strong></div>` +
+                        `<div>• <strong>Precio fijado a tasa EUR (${eurR.toFixed(4)}):</strong> €${uAmt.toFixed(2)} = <strong>${fmtNum(sameAsEurBs)} Bs.</strong> <span class="opacity-80">(${diffBs >= 0 ? '+' : ''}${fmtNum(diffBs)} Bs. / ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}% vs USD)</span></div>`;
+                } else if (usdR > 0) {
+                    cmp.innerHTML = `<div>• $${uAmt.toFixed(2)} USD = <strong>${fmtNum(bsAmt)} Bs.</strong> (Fija o actualiza la tasa EUR para comparar).</div>`;
+                } else {
+                    cmp.innerHTML = `<div>• €${eAmt.toFixed(2)} EUR = <strong>${fmtNum(bsAmt)} Bs.</strong> (Fija o actualiza la tasa USD para comparar).</div>`;
+                }
+            }
+        }
+
+        function pfBuildModalBcvText() {
+            const u = Number(document.getElementById('bcv-calc-usd')?.value || 0);
+            const eu = Number(document.getElementById('bcv-calc-eur')?.value || 0);
+            const bs = Number(document.getElementById('bcv-calc-bs')?.value || 0);
+            const usdR = Number(pfBcvState.usd || 0);
+            const eurR = Number(pfBcvState.eur || 0);
+            const fmtNum = (n) => Number(n || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (!usdR && !eurR) return `Monto: $${u.toFixed(2)} (tasas BCV por confirmar).`;
+            const lines = [`Conversión Oficial BCV:`];
+            if (usdR > 0) lines.push(`💵 Tasa USD (${usdR.toFixed(4)} Bs.): $${u.toFixed(2)} USD = ${fmtNum(u * usdR)} Bs.`);
+            if (eurR > 0) {
+                lines.push(`💶 Tasa EUR (${eurR.toFixed(4)} Bs.): €${u.toFixed(2)} EUR = ${fmtNum(u * eurR)} Bs.`);
+                if (usdR > 0) lines.push(`🔄 Equivalencia exacta en EUR: €${eu.toFixed(2)} EUR (${fmtNum(bs)} Bs.)`);
+            }
+            return lines.join('\n');
+        }
+
+        function pfCopyModalBcv() {
+            copyText(pfBuildModalBcvText());
+        }
+
+        function pfSendModalBcvToChat() {
+            const txt = pfBuildModalBcvText();
+            closeModal('modal-bcv');
+            switchView('inbox');
+            const inp = document.getElementById('message-input');
+            if (inp) { inp.value = txt; inp.focus(); showToast('Conversión USD/EUR BCV insertada en el chat.', 'success'); }
+            else copyText(txt);
         }
 
         async function pfSaveManualBcv(e) {
             e.preventDefault();
-            const val = Number(document.getElementById('bcv-manual-usd')?.value || 0);
-            if (!val || val <= 0) { showToast('Ingresa un valor válido.', 'warning'); return; }
-            const rec = { usd: val, eur: 0, source: 'Override manual (Admin)', isManual: true, updatedAt: new Date().toISOString() };
+            const usdRaw = Number(document.getElementById('bcv-manual-usd')?.value || 0);
+            const eurRaw = Number(document.getElementById('bcv-manual-eur')?.value || 0);
+            const val = usdRaw > 0 ? usdRaw : Number(pfBcvState.usd || 0);
+            const eurVal = eurRaw > 0 ? eurRaw : Number(pfBcvState.eur || 0);
+            if (!val || val <= 0) { showToast('Ingresa una tasa USD/Bs. válida mayor a 0.', 'warning'); return; }
+            const rec = { usd: val, eur: eurVal > 0 ? eurVal : 0, source: 'Override manual (Admin)', isManual: true, updatedAt: new Date().toISOString() };
             Object.assign(pfBcvState, rec);
             try { localStorage.setItem(PF_BCV_KEY, JSON.stringify(pfBcvState)); } catch (_) {}
             pfUpdateBcvUI();
-            const r = await pfApiJsonFetch('/api/gemini', 'POST', { service: 'bcv', action: 'set_manual', usd: val });
+            const r = await pfApiJsonFetch('/api/gemini', 'POST', { service: 'bcv', action: 'set_manual', usd: val, eur: eurVal > 0 ? eurVal : 0 });
             pfDispatchOutboundWebhook('bcv.updated', pfBcvState);
-            logAudit('CRM', 'Info', `Tasa BCV fijada manualmente en ${val.toFixed(4)} Bs./USD.`);
-            showToast(r.ok ? `Tasa BCV guardada en servidor: ${val.toFixed(4)} Bs.` : `Tasa guardada localmente: ${val.toFixed(4)} Bs.`, 'success');
+            const eurLog = eurVal > 0 ? ` · EUR: ${eurVal.toFixed(4)} Bs./EUR` : '';
+            logAudit('CRM', 'Info', `Tasa BCV fijada manualmente — USD: ${val.toFixed(4)} Bs./USD${eurLog}.`);
+            showToast(r.ok ? `Tasas BCV guardadas — USD: ${val.toFixed(4)}${eurVal > 0 ? ` · EUR: ${eurVal.toFixed(4)}` : ''} Bs.` : `Tasas guardadas localmente — USD: ${val.toFixed(4)}${eurVal > 0 ? ` · EUR: ${eurVal.toFixed(4)}` : ''} Bs.`, 'success');
         }
 
         // -------------------- 2. OUTBOUND WEBHOOKS (MAKE / N8N / ZAPIER) --------------------
@@ -22392,6 +22594,7 @@
                 .replace(/\{\{cliente\}\}/gi, c.name || 'Cliente')
                 .replace(/\{\{telefono\}\}/gi, c.phone || '')
                 .replace(/\{\{empresa\}\}/gi, (ext.branding && ext.branding.name) || t.name || 'Umbrella Technology LLC')
+                .replace(/\{\{tasa_bcv_eur\}\}/gi, pfBcvState.eur > 0 ? pfBcvState.eur.toFixed(4) : 'consultar')
                 .replace(/\{\{tasa_bcv\}\}/gi, pfBcvState.usd > 0 ? pfBcvState.usd.toFixed(4) : 'consultar')
                 .replace(/\{\{pm_bank\}\}/gi, pm.pmBank || 'Configurar en SaaS')
                 .replace(/\{\{pm_phone\}\}/gi, pm.pmPhone || 'Configurar en SaaS')
@@ -22619,6 +22822,7 @@
                         <strong class="block text-white">${escapeHtml(p.name)}</strong>
                         <p class="text-[10px] opacity-80">${escapeHtml(p.desc || '')}</p>
                         <div class="flex items-center justify-between pt-1"><strong class="text-emerald-300 font-mono">$${Number(p.priceUsd || 0).toFixed(2)}</strong><span class="text-[10px] text-amber-300 font-mono">${escapeHtml(pfFmtBs(p.priceUsd))}</span></div>
+                        ${pfBcvState.eur > 0 ? `<div class="flex items-center justify-between text-[9.5px] font-mono text-sky-300"><span>A tasa EUR BCV (€${Number(p.priceUsd || 0).toFixed(2)}):</span><span>${escapeHtml(pfFmtBsEur(p.priceUsd))}</span></div>` : ''}
                     </div>
                 </div>`;
             }
@@ -22772,7 +22976,7 @@
             const args = fc.args || {};
             let msg = '';
             if (fc.name === 'consultar_tasa_bcv') {
-                msg = pfBcvState.usd > 0 ? `Tasa BCV actual: ${pfBcvState.usd.toFixed(4)} Bs./USD` : 'Sin tasa BCV aún.';
+                msg = pfBcvState.usd > 0 ? `Tasa BCV actual — USD: ${pfBcvState.usd.toFixed(4)} Bs./USD${pfBcvState.eur > 0 ? ` · EUR: ${pfBcvState.eur.toFixed(4)} Bs./EUR` : ''}` : 'Sin tasa BCV aún.';
                 openBcvModal();
             } else if (fc.name === 'consultar_catalogo') {
                 const q = String(args.query || '').toLowerCase();
@@ -22824,6 +23028,7 @@
                         </div>
                         <div class="space-y-2.5 pt-2 border-t border-slate-800">
                             <div class="flex items-baseline justify-between"><strong class="text-lg font-extrabold text-emerald-400 font-mono">$${Number(p.priceUsd || 0).toFixed(2)}</strong><span class="text-[11px] font-mono text-amber-300">${escapeHtml(pfFmtBs(p.priceUsd))}</span></div>
+                            ${pfBcvState.eur > 0 ? `<div class="flex items-center justify-between text-[10.5px] font-mono text-sky-300"><span>Tasa EUR BCV (€${Number(p.priceUsd || 0).toFixed(2)}):</span><span>${escapeHtml(pfFmtBsEur(p.priceUsd))}</span></div>` : ''}
                             <div class="flex gap-1.5">
                                 <button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
                                 <button type="button" onclick="pfEditCatalogItem('${escapeHtml(p.id)}')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
@@ -22899,7 +23104,7 @@
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
                     <strong class="text-white block">${escapeHtml(p.name)}</strong>
                     <p class="text-[10.5px] text-slate-400">${escapeHtml(p.desc || '')}</p>
-                    <div class="flex justify-between items-center"><span class="font-mono font-bold text-emerald-400">$${Number(p.priceUsd || 0).toFixed(2)} (${escapeHtml(pfFmtBs(p.priceUsd))})</span><button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}'); closeModal('modal-catalog-picker');" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">Enviar</button></div>
+                    <div class="flex justify-between items-center gap-2"><div class="min-w-0 font-mono"><span class="font-bold text-emerald-400 block">$${Number(p.priceUsd || 0).toFixed(2)} (${escapeHtml(pfFmtBs(p.priceUsd))})</span>${pfBcvState.eur > 0 ? `<span class="text-[10px] text-sky-300 block">Tasa EUR (€${Number(p.priceUsd || 0).toFixed(2)}): ${escapeHtml(pfFmtBsEur(p.priceUsd))}</span>` : ''}</div><button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}'); closeModal('modal-catalog-picker');" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shrink-0">Enviar</button></div>
                 </div>`).join('');
             openModal('modal-catalog-picker');
         }
@@ -22909,7 +23114,7 @@
             if (!c) { showToast('Selecciona primero un chat en Bandeja Omnicanal.', 'warning'); return; }
             const p = pfEnsureTenantExt(getTenant()).catalog.find(x => x.id === prodId);
             if (!p) return;
-            const txt = `🛍️ *${p.name}*\n${p.desc ? p.desc + '\n' : ''}💵 Precio: $${Number(p.priceUsd || 0).toFixed(2)} USD${pfBcvState.usd ? `\n🇻🇪 Equivalente BCV: ${pfFmtBs(p.priceUsd)}` : ''}\n📦 Estado: ${p.stock || 'Disponible'}`;
+            const txt = `🛍️ *${p.name}*\n${p.desc ? p.desc + '\n' : ''}💵 Precio: $${Number(p.priceUsd || 0).toFixed(2)} USD${pfBcvState.usd > 0 ? `\n🇻🇪 Tasa USD BCV: ${pfFmtBs(p.priceUsd)}` : ''}${pfBcvState.eur > 0 ? `\n💶 Tasa EUR BCV (€${Number(p.priceUsd || 0).toFixed(2)}): ${pfFmtBsEur(p.priceUsd)}` : ''}\n📦 Estado: ${p.stock || 'Disponible'}`;
             const tsMs = Date.now();
             const msgObj = { sender: 'agent', senderName: (getCurrentUser()?.name) || 'Agente', text: txt, catalogCard: p, time: getTime(), fullTime: getFullDateTime(), timestampMs: tsMs, status: 'local_only' };
             c.messages.push(msgObj);
@@ -22994,8 +23199,15 @@
             const useIva = Boolean(document.getElementById('qt-iva-toggle')?.checked);
             const iva = useIva ? sub * 0.16 : 0;
             const totalUsd = sub + iva;
-            const totalBs = pfBcvState.usd > 0 ? totalUsd * pfBcvState.usd : 0;
-            return { sub, iva, useIva, totalUsd, totalBs };
+            const rateMode = document.getElementById('qt-rate-mode')?.value === 'EUR' ? 'EUR' : 'USD';
+            const usdRate = Number(pfBcvState.usd || 0);
+            const eurRate = Number(pfBcvState.eur || 0);
+            const activeRate = rateMode === 'EUR' ? (eurRate || usdRate) : usdRate;
+            const totalBs = activeRate > 0 ? totalUsd * activeRate : 0;
+            const totalBsUsd = usdRate > 0 ? totalUsd * usdRate : 0;
+            const totalBsEur = eurRate > 0 ? totalUsd * eurRate : 0;
+            const eurEquivCross = (usdRate > 0 && eurRate > 0) ? (totalUsd * usdRate) / eurRate : 0;
+            return { sub, iva, useIva, totalUsd, totalBs, totalBsUsd, totalBsEur, eurEquivCross, rateMode, activeRate, usdRate, eurRate };
         }
 
         function pfRenderQuotePreview() {
@@ -23008,23 +23220,30 @@
             const client = document.getElementById('qt-client')?.value || 'Cliente';
             const phone = document.getElementById('qt-phone')?.value || '';
             const notes = document.getElementById('qt-notes')?.value || '';
-            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && pfBcvState.usd > 0;
             const tot = pfCalcQuoteTotals();
+            const isEurMode = tot.rateMode === 'EUR';
+            const sym = isEurMode ? '€' : '$';
+            const curCode = isEurMode ? 'EUR' : 'USD';
+            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && tot.activeRate > 0;
+            const showEurRef = Boolean(document.getElementById('qt-show-eur')?.checked) && tot.eurRate > 0;
+            const fmtBsVal = (v) => v.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             p.innerHTML = `
                 <div style="border-top:5px solid ${escapeHtml(accent)}; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
                     <div><strong style="font-size:15px; color:#0f172a;">${escapeHtml(brand)}</strong><div style="font-size:9.5px; color:#64748b;">${escapeHtml(ext.branding.rif || 'Umbrella Technology LLC · Florida, US')}</div></div>
-                    <div style="text-align:right;"><strong style="color:${escapeHtml(accent)}; font-size:12px;">COTIZACIÓN</strong><div style="font-size:9.5px; color:#64748b;">${new Date().toISOString().slice(0, 10)}</div></div>
+                    <div style="text-align:right;"><strong style="color:${escapeHtml(accent)}; font-size:12px;">COTIZACIÓN (${curCode})</strong><div style="font-size:9.5px; color:#64748b;">${new Date().toISOString().slice(0, 10)}</div></div>
                 </div>
                 <div style="background:#f8fafc; padding:8px; border-radius:6px; font-size:10.5px;"><strong>Cliente:</strong> ${escapeHtml(client)} ${phone ? `· ${escapeHtml(phone)}` : ''}</div>
                 <table style="width:100%; border-collapse:collapse; font-size:10px;">
-                    <thead><tr style="background:#0f172a; color:#fff;"><th style="padding:5px; text-align:left; color:#fff;">Concepto</th><th style="padding:5px; text-align:right; color:#fff;">Cant</th><th style="padding:5px; text-align:right; color:#fff;">P.U. USD</th><th style="padding:5px; text-align:right; color:#fff;">Subtotal</th></tr></thead>
-                    <tbody>${pfQuoteItems.map(it => `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px;">${escapeHtml(it.name)}</td><td style="padding:5px; text-align:right;">${it.qty}</td><td style="padding:5px; text-align:right;">$${Number(it.unitPriceUsd).toFixed(2)}</td><td style="padding:5px; text-align:right;">$${(it.qty * it.unitPriceUsd).toFixed(2)}</td></tr>`).join('')}</tbody>
+                    <thead><tr style="background:#0f172a; color:#fff;"><th style="padding:5px; text-align:left; color:#fff;">Concepto</th><th style="padding:5px; text-align:right; color:#fff;">Cant</th><th style="padding:5px; text-align:right; color:#fff;">P.U. ${curCode}</th><th style="padding:5px; text-align:right; color:#fff;">Subtotal</th></tr></thead>
+                    <tbody>${pfQuoteItems.map(it => `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px;">${escapeHtml(it.name)}</td><td style="padding:5px; text-align:right;">${it.qty}</td><td style="padding:5px; text-align:right;">${sym}${Number(it.unitPriceUsd).toFixed(2)}</td><td style="padding:5px; text-align:right;">${sym}${(it.qty * it.unitPriceUsd).toFixed(2)}</td></tr>`).join('')}</tbody>
                 </table>
-                <div style="text-align:right; font-size:11px; space-y:2px;">
-                    <div>Subtotal: <strong>$${tot.sub.toFixed(2)}</strong></div>
-                    ${tot.useIva ? `<div>IVA (16%): <strong>$${tot.iva.toFixed(2)}</strong></div>` : ''}
-                    <div style="font-size:14px; color:${escapeHtml(accent)}; font-weight:800;">TOTAL: $${tot.totalUsd.toFixed(2)} USD</div>
-                    ${showBs ? `<div style="font-size:11px; color:#b45309; font-weight:700;">Equiv. BCV (${pfBcvState.usd.toFixed(4)}): ${tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.</div>` : ''}
+                <div style="text-align:right; font-size:11px; line-height:1.45;">
+                    <div>Subtotal: <strong>${sym}${tot.sub.toFixed(2)}</strong></div>
+                    ${tot.useIva ? `<div>IVA (16%): <strong>${sym}${tot.iva.toFixed(2)}</strong></div>` : ''}
+                    <div style="font-size:14px; color:${escapeHtml(accent)}; font-weight:800;">TOTAL: ${sym}${tot.totalUsd.toFixed(2)} ${curCode}</div>
+                    ${showBs ? `<div style="font-size:11px; color:#b45309; font-weight:700;">Equiv. BCV ${curCode} (${tot.activeRate.toFixed(4)}): ${fmtBsVal(tot.totalBs)} Bs.</div>` : ''}
+                    ${(!isEurMode && showEurRef) ? `<div style="font-size:10px; color:#0369a1; font-weight:600;">A tasa EUR BCV (${tot.eurRate.toFixed(4)}): €${tot.totalUsd.toFixed(2)} = ${fmtBsVal(tot.totalBsEur)} Bs.${tot.eurEquivCross > 0 ? ` · Equiv. USD: €${tot.eurEquivCross.toFixed(2)}` : ''}</div>` : ''}
+                    ${(isEurMode && tot.usdRate > 0) ? `<div style="font-size:10px; color:#64748b;">Ref. a tasa USD BCV (${tot.usdRate.toFixed(4)}): ${fmtBsVal(tot.totalBsUsd)} Bs.</div>` : ''}
                 </div>
                 <div style="font-size:9px; color:#475569; border-top:1px solid #e2e8f0; padding-top:6px;">${escapeHtml(notes)}</div>`;
         }
@@ -23047,7 +23266,11 @@
             const phone = document.getElementById('qt-phone')?.value || '';
             const notes = document.getElementById('qt-notes')?.value || '';
             const tot = pfCalcQuoteTotals();
-            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && pfBcvState.usd > 0;
+            const isEurMode = tot.rateMode === 'EUR';
+            const pdfSym = isEurMode ? 'EUR ' : '$';
+            const curCode = isEurMode ? 'EUR' : 'USD';
+            const showBs = Boolean(document.getElementById('qt-show-bs')?.checked) && tot.activeRate > 0;
+            const showEurRef = Boolean(document.getElementById('qt-show-eur')?.checked) && tot.eurRate > 0;
             const hex = (ext.branding.accent || '#059669').replace('#', '');
             const r = (parseInt(hex.slice(0, 2), 16) || 5) / 255;
             const g = (parseInt(hex.slice(2, 4), 16) || 150) / 255;
@@ -23066,26 +23289,30 @@
 
             // Cabecera tabla
             cmds.push(`0.06 0.09 0.16 rg 40 656 515 24 re f`);
-            cmds.push(`1 1 1 rg BT /F2 9.5 Tf 50 664 Td (CONCEPTO) Tj 310 0 Td (CANT) Tj 60 0 Td (P.U. USD) Tj 75 0 Td (SUBTOTAL) Tj ET`);
+            cmds.push(`1 1 1 rg BT /F2 9.5 Tf 50 664 Td (CONCEPTO) Tj 310 0 Td (CANT) Tj 55 0 Td (P.U. ${curCode}) Tj 80 0 Td (SUBTOTAL) Tj ET`);
 
             let y = 636;
             pfQuoteItems.slice(0, 16).forEach((it, idx) => {
                 if (idx % 2 === 1) cmds.push(`0.97 0.98 0.98 rg 40 ${y - 6} 515 20 re f`);
                 const nm = String(it.name || '').slice(0, 46);
                 const sub = (Number(it.qty || 1) * Number(it.unitPriceUsd || 0)).toFixed(2);
-                cmds.push(`0.12 0.16 0.23 rg BT /F1 9.5 Tf 50 ${y} Td (${pfPdfSafeText(nm)}) Tj 316 0 Td (${it.qty}) Tj 54 0 Td ($${Number(it.unitPriceUsd).toFixed(2)}) Tj 75 0 Td ($${sub}) Tj ET`);
+                cmds.push(`0.12 0.16 0.23 rg BT /F1 9.5 Tf 50 ${y} Td (${pfPdfSafeText(nm)}) Tj 316 0 Td (${it.qty}) Tj 49 0 Td (${pdfSym}${Number(it.unitPriceUsd).toFixed(2)}) Tj 80 0 Td (${pdfSym}${sub}) Tj ET`);
                 y -= 22;
             });
 
             cmds.push(`0.82 0.86 0.89 RG 0.8 w 40 ${y + 8} m 555 ${y + 8} l S`);
             y -= 14;
-            cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 380 ${y} Td (Subtotal USD: $${tot.sub.toFixed(2)}) Tj ET`);
-            if (tot.useIva) { y -= 16; cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 380 ${y} Td (IVA 16%: $${tot.iva.toFixed(2)}) Tj ET`); }
+            cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 370 ${y} Td (Subtotal ${curCode}: ${pdfSym}${tot.sub.toFixed(2)}) Tj ET`);
+            if (tot.useIva) { y -= 16; cmds.push(`0.2 0.25 0.33 rg BT /F1 10 Tf 370 ${y} Td (IVA 16%: ${pdfSym}${tot.iva.toFixed(2)}) Tj ET`); }
             y -= 22;
-            cmds.push(`${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)} rg BT /F2 13 Tf 360 ${y} Td (TOTAL: $${tot.totalUsd.toFixed(2)} USD) Tj ET`);
+            cmds.push(`${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)} rg BT /F2 13 Tf 340 ${y} Td (TOTAL: ${pdfSym}${tot.totalUsd.toFixed(2)}${isEurMode ? '' : ' USD'}) Tj ET`);
             if (showBs) {
                 y -= 18;
-                cmds.push(`0.7 0.32 0.03 rg BT /F2 10 Tf 340 ${y} Td (BCV ${pfBcvState.usd.toFixed(4)}: ${pfPdfSafeText(tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} Bs.) Tj ET`);
+                cmds.push(`0.7 0.32 0.03 rg BT /F2 10 Tf 320 ${y} Td (BCV ${curCode} ${tot.activeRate.toFixed(4)}: ${pfPdfSafeText(tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} Bs.) Tj ET`);
+            }
+            if (!isEurMode && showEurRef) {
+                y -= 15;
+                cmds.push(`0.01 0.41 0.63 rg BT /F1 9 Tf 255 ${y} Td (Tasa EUR BCV ${tot.eurRate.toFixed(4)}: EUR ${tot.totalUsd.toFixed(2)} = ${pfPdfSafeText(tot.totalBsEur.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} Bs.) Tj ET`);
             }
             const pm = ext.payments || {};
             y -= 36;
@@ -23146,8 +23373,10 @@
             closeModal('modal-quote-pdf');
             switchView('inbox');
             pfRenderPendingAttachmentBar();
-            document.getElementById('message-input').value = `Adjunto tu cotización PDF por $${tot.totalUsd.toFixed(2)} USD${pfBcvState.usd ? ` (${pfFmtBs(tot.totalUsd)} a tasa BCV ${pfBcvState.usd.toFixed(4)})` : ''}.`;
-            pfDispatchOutboundWebhook('quote.pdf_created', { chatId: c.id, client: c.name, totalUsd: tot.totalUsd, bcvRate: pfBcvState.usd, filename });
+            const eurTail = (tot.rateMode === 'USD' && tot.eurRate > 0) ? ` · A tasa EUR BCV (${tot.eurRate.toFixed(4)}): €${tot.totalUsd.toFixed(2)} = ${pfFmtBsEur(tot.totalUsd)}` : '';
+            const curLabel = tot.rateMode === 'EUR' ? `€${tot.totalUsd.toFixed(2)} EUR` : `$${tot.totalUsd.toFixed(2)} USD`;
+            document.getElementById('message-input').value = `Adjunto tu cotización PDF por ${curLabel}${tot.activeRate > 0 ? ` (${tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs. a tasa BCV ${tot.rateMode} ${tot.activeRate.toFixed(4)})` : ''}${eurTail}.`;
+            pfDispatchOutboundWebhook('quote.pdf_created', { chatId: c.id, client: c.name, totalUsd: tot.totalUsd, rateMode: tot.rateMode, bcvRate: tot.activeRate, bcvEurRate: tot.eurRate, filename });
             showToast('PDF listo en el compositor: pulsa Enviar para despachar + Drive/Gmail.', 'success');
         }
 
@@ -41066,28 +41295,55 @@
 
       window.pfDashCalcBcv = function (dir) {
         const usdEl = document.getElementById('dash-calc-usd');
+        const eurEl = document.getElementById('dash-calc-eur');
         const bsEl = document.getElementById('dash-calc-bs');
+        const noteEl = document.getElementById('dash-calc-eur-note');
         if (!usdEl || !bsEl) return;
-        const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
-        if (!rate) {
-          if (dir === 'usd') bsEl.value = '';
+        const usdR = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        const eurR = (typeof pfBcvState !== 'undefined' && pfBcvState.eur > 0) ? Number(pfBcvState.eur) : 0;
+        if (!usdR && !eurR) {
+          if (dir === 'usd') { bsEl.value = ''; if (eurEl) eurEl.value = ''; }
+          if (noteEl) noteEl.textContent = 'Configura las tasas BCV USD/EUR para calcular.';
           return;
         }
+        let bs = 0;
         if (dir === 'usd') {
           const u = Number(usdEl.value || 0);
-          bsEl.value = u ? (u * rate).toFixed(2) : '';
+          bs = usdR > 0 ? u * usdR : 0;
+          bsEl.value = (usdR > 0 && u) ? bs.toFixed(2) : '';
+          if (eurEl) eurEl.value = (eurR > 0 && bs > 0) ? (bs / eurR).toFixed(2) : '';
+        } else if (dir === 'eur') {
+          const eu = Number((eurEl && eurEl.value) || 0);
+          bs = eurR > 0 ? eu * eurR : 0;
+          bsEl.value = (eurR > 0 && eu) ? bs.toFixed(2) : '';
+          if (usdR > 0) usdEl.value = bs > 0 ? (bs / usdR).toFixed(2) : '';
         } else {
-          const b = Number(bsEl.value || 0);
-          usdEl.value = b ? (b / rate).toFixed(2) : '';
+          bs = Number(bsEl.value || 0);
+          if (usdR > 0) usdEl.value = bs ? (bs / usdR).toFixed(2) : '';
+          if (eurEl) eurEl.value = (eurR > 0 && bs) ? (bs / eurR).toFixed(2) : '';
+        }
+        if (noteEl) {
+          const u = Number(usdEl.value || 0);
+          if (eurR > 0) {
+            const eurPriceBs = u * eurR;
+            noteEl.textContent = `A tasa EUR BCV (${eurR.toFixed(4)}): €${u.toFixed(2)} = ${eurPriceBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+          } else {
+            noteEl.textContent = 'Tasa EUR BCV pendiente — pulsa BCV arriba para sincronizar.';
+          }
         }
       };
 
       function buildDashBcvText() {
         const usd = Number(document.getElementById('dash-calc-usd')?.value || 0);
-        const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
-        if (!rate) return `Monto: $${usd.toFixed(2)} USD (tasa BCV por confirmar).`;
-        const bs = usd * rate;
-        return `Total: $${usd.toFixed(2)} USD · ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs. (Tasa oficial BCV: ${rate.toFixed(4)} Bs/USD).`;
+        const eu = Number(document.getElementById('dash-calc-eur')?.value || 0);
+        const usdR = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        const eurR = (typeof pfBcvState !== 'undefined' && pfBcvState.eur > 0) ? Number(pfBcvState.eur) : 0;
+        if (!usdR && !eurR) return `Monto: $${usd.toFixed(2)} USD (tasa BCV por confirmar).`;
+        const fmtN = (v) => v.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const parts = [];
+        if (usdR > 0) parts.push(`$${usd.toFixed(2)} USD = ${fmtN(usd * usdR)} Bs. (BCV USD ${usdR.toFixed(4)})`);
+        if (eurR > 0) parts.push(`A tasa EUR BCV (${eurR.toFixed(4)}): €${usd.toFixed(2)} = ${fmtN(usd * eurR)} Bs.${usdR > 0 ? ` · Equiv. USD en EUR: €${eu.toFixed(2)}` : ''}`);
+        return `Total: ${parts.join(' | ')}.`;
       }
       window.pfDashCopyBcvConversion = function () { copyText(buildDashBcvText()); };
       window.pfDashSendBcvToChat = function () {
@@ -41161,9 +41417,12 @@
         setTxt('dash-kpi-urgent', urgentCards.length);
         setTxt('dash-kpi-tasks', pendingTasks.length);
         setTxt('dash-kpi-tasks-sub', `${dueTodayTasks.length} para hoy`);
-        const rateTxt = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? `${pfBcvState.usd.toFixed(2)} Bs.` : 'Consultar';
+        const usdR = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        const eurR = (typeof pfBcvState !== 'undefined' && pfBcvState.eur > 0) ? Number(pfBcvState.eur) : 0;
+        const rateTxt = usdR > 0 ? `${usdR.toFixed(2)} Bs.` : 'Consultar';
         setTxt('dash-kpi-bcv', rateTxt);
-        setTxt('dash-bcv-rate-pill', `BCV: ${rateTxt}`);
+        setTxt('dash-kpi-bcv-sub', eurR > 0 ? `EUR: ${eurR.toFixed(2)} Bs. · Abrir calc →` : 'Abrir calculadora →');
+        setTxt('dash-bcv-rate-pill', usdR > 0 ? `USD ${usdR.toFixed(2)}${eurR > 0 ? ` · EUR ${eurR.toFixed(2)}` : ''}` : 'BCV: —');
         setTxt('dash-goal-text', `${progressDone} / ${goal} (${pct}%)`);
         const gBar = document.getElementById('dash-goal-bar');
         if (gBar) gBar.style.width = `${pct}%`;
@@ -41860,29 +42119,34 @@
         const iva = hasIva ? sub * 0.16 : 0;
         const total = sub + iva;
         const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
-        return { base, discPct, disc, sub, hasIva, iva, total, rate, bs: total * rate };
+        const eurRate = (typeof pfBcvState !== 'undefined' && pfBcvState.eur > 0) ? Number(pfBcvState.eur) : 0;
+        return { base, discPct, disc, sub, hasIva, iva, total, rate, eurRate, bs: total * rate, bsEur: total * eurRate };
       }
 
       window.pfUpdateSaleCalc = function () {
         const box = document.getElementById('tpl-calc-result');
         if (!box) return;
         const r = getSaleCalcObj();
+        const fmtN = (v) => v.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         box.innerHTML = `
           <div class="flex justify-between text-slate-400"><span>Base:</span><span>$${r.base.toFixed(2)}</span></div>
           ${r.discPct > 0 ? `<div class="flex justify-between text-amber-300"><span>Descuento (${r.discPct}%):</span><span>-$${r.disc.toFixed(2)}</span></div>` : ''}
           ${r.hasIva ? `<div class="flex justify-between text-sky-300"><span>IVA (16%):</span><span>+$${r.iva.toFixed(2)}</span></div>` : ''}
           <div class="flex justify-between text-emerald-400 font-extrabold text-sm pt-1 border-t border-slate-800"><span>Total USD:</span><span>$${r.total.toFixed(2)}</span></div>
-          <div class="flex justify-between text-amber-300 font-bold"><span>Total Bs. BCV:</span><span>${r.rate > 0 ? r.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : '— Bs.'}</span></div>`;
+          <div class="flex justify-between text-amber-300 font-bold"><span>Bs. (tasa USD BCV):</span><span>${r.rate > 0 ? fmtN(r.bs) + ' Bs.' : '— Bs.'}</span></div>
+          ${r.eurRate > 0 ? `<div class="flex justify-between text-sky-300 font-bold"><span>Bs. (tasa EUR €${r.total.toFixed(2)}):</span><span>${fmtN(r.bsEur)} Bs.</span></div>` : ''}`;
       };
 
       function buildSaleCalcMessage() {
         const r = getSaleCalcObj();
+        const fmtN = (v) => v.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const lines = [`Resumen de monto:`];
         lines.push(`• Subtotal: $${r.base.toFixed(2)} USD`);
         if (r.discPct > 0) lines.push(`• Descuento (${r.discPct}%): -$${r.disc.toFixed(2)} USD`);
         if (r.hasIva) lines.push(`• IVA (16%): +$${r.iva.toFixed(2)} USD`);
         lines.push(`• Total USD: $${r.total.toFixed(2)}`);
-        if (r.rate > 0) lines.push(`• Total Bs. (BCV ${r.rate.toFixed(4)}): ${r.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`);
+        if (r.rate > 0) lines.push(`• Total Bs. (BCV USD ${r.rate.toFixed(4)}): ${fmtN(r.bs)} Bs.`);
+        if (r.eurRate > 0) lines.push(`• A tasa EUR BCV (${r.eurRate.toFixed(4)}): €${r.total.toFixed(2)} = ${fmtN(r.bsEur)} Bs.`);
         return lines.join('\n');
       }
       window.pfCopySaleCalc = function () { copyText(buildSaleCalcMessage()); };
@@ -42053,11 +42317,17 @@
 
       const normRef = (r) => String(r || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
       const getBcvRate = () => (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+      const getBcvEurRate = () => (typeof pfBcvState !== 'undefined' && pfBcvState.eur > 0) ? Number(pfBcvState.eur) : 0;
       const fmtUsd = (n) => `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       const fmtBs = (usd) => {
         const r = getBcvRate();
         if (!r) return '— Bs.';
         return `${(Number(usd || 0) * r).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+      };
+      const fmtBsEur = (amt) => {
+        const r = getBcvEurRate();
+        if (!r) return '— Bs.';
+        return `${(Number(amt || 0) * r).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
       };
 
       const safeCsvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
@@ -42183,7 +42453,10 @@
       window.pfUpdateDealBsPreview = function () {
         const v = Number(document.getElementById('md-value')?.value || 0);
         const el = document.getElementById('md-bs-preview');
-        if (el) el.textContent = `≈ ${fmtBs(v)}`;
+        if (el) {
+          const er = getBcvEurRate();
+          el.textContent = `≈ ${fmtBs(v)}${er > 0 ? ` · Tasa EUR: ${fmtBsEur(v)}` : ''}`;
+        }
       };
 
       window.pfSaveDealModal = function (e) {
@@ -42470,6 +42743,8 @@
         document.getElementById('mp-client').value = ex ? ex.clientName : (dealObj ? dealObj.clientName : (chat ? chat.name : ''));
         document.getElementById('mp-method').value = ex ? ex.method : 'Pago Móvil';
         document.getElementById('mp-ref').value = ex ? ex.reference : '';
+        const rtEl = document.getElementById('mp-rate-type');
+        if (rtEl) rtEl.value = (ex && ex.rateCurrency === 'EUR') ? 'EUR' : 'USD';
         document.getElementById('mp-usd').value = ex ? ex.amountUsd : (dealObj ? Number(dealObj.valueUsd || 0).toFixed(2) : '');
         document.getElementById('mp-bs').value = ex ? (ex.amountBs || '') : '';
         document.getElementById('mp-bank').value = ex ? (ex.bank || '') : '';
@@ -42477,6 +42752,7 @@
         document.getElementById('mp-status').value = ex ? ex.status : 'Por verificar';
         document.getElementById('mp-note').value = ex ? (ex.note || '') : (dealObj ? dealObj.title : '');
         if (!ex && document.getElementById('mp-usd').value) pfCalcPayModalCurrency('usd');
+        else pfCalcPayModalCurrency('ref_only');
         pfCheckDupPaymentRef();
         openModal('modal-payment');
         setTimeout(() => document.getElementById('mp-ref')?.focus(), 60);
@@ -42489,16 +42765,35 @@
       };
 
       window.pfCalcPayModalCurrency = function (dir) {
-        const r = getBcvRate();
+        const rt = document.getElementById('mp-rate-type')?.value === 'EUR' ? 'EUR' : 'USD';
+        const lbl = document.getElementById('mp-usd-label');
+        if (lbl) lbl.textContent = rt === 'EUR' ? 'Monto EUR (€) *' : 'Monto USD ($) *';
+        const usdR = getBcvRate();
+        const eurR = getBcvEurRate();
+        const r = rt === 'EUR' ? (eurR || usdR) : usdR;
         const uEl = document.getElementById('mp-usd');
         const bEl = document.getElementById('mp-bs');
-        if (!r || !uEl || !bEl) return;
-        if (dir === 'usd') {
+        const refEl = document.getElementById('mp-eur-ref');
+        if (!uEl || !bEl) return;
+        if (r > 0 && dir === 'usd') {
           const u = Number(uEl.value || 0);
           bEl.value = u ? (u * r).toFixed(2) : '';
-        } else {
+        } else if (r > 0 && dir === 'bs') {
           const b = Number(bEl.value || 0);
           uEl.value = b ? (b / r).toFixed(2) : '';
+        }
+        if (refEl) {
+          const amt = Number(uEl.value || 0);
+          if (eurR > 0 && usdR > 0) {
+            const crossEur = (amt * usdR) / eurR;
+            refEl.textContent = rt === 'EUR'
+              ? `Tasa EUR BCV (${eurR.toFixed(4)}): €${amt.toFixed(2)} = ${fmtBsEur(amt)} · Ref. en USD BCV: ${fmtBs(amt)}`
+              : `A tasa EUR BCV (${eurR.toFixed(4)}): €${amt.toFixed(2)} = ${fmtBsEur(amt)} · Equiv. de $${amt.toFixed(2)} USD: €${crossEur.toFixed(2)}`;
+          } else if (eurR > 0) {
+            refEl.textContent = `Tasa EUR BCV (${eurR.toFixed(4)}): €${amt.toFixed(2)} = ${fmtBsEur(amt)}`;
+          } else {
+            refEl.textContent = 'Referencia EUR BCV: sincroniza la tasa desde el botón BCV superior.';
+          }
         }
       };
 
@@ -42518,7 +42813,10 @@
         const list = getList(PF_PAYMENTS_KEY);
         const u = getCurrentUser() || {};
         const amountUsd = Math.max(0, Number(document.getElementById('mp-usd').value || 0));
-        const r = getBcvRate();
+        const rateCurrency = document.getElementById('mp-rate-type')?.value === 'EUR' ? 'EUR' : 'USD';
+        const usdR = getBcvRate();
+        const eurR = getBcvEurRate();
+        const r = rateCurrency === 'EUR' ? (eurR || usdR) : usdR;
         const rawBs = Number(document.getElementById('mp-bs').value || 0);
         const rec = {
           id: id || ('pay-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
@@ -42530,8 +42828,10 @@
           reference: document.getElementById('mp-ref').value.trim(),
           bank: document.getElementById('mp-bank').value.trim(),
           amountUsd,
+          rateCurrency,
           amountBs: rawBs > 0 ? rawBs : (r > 0 ? Number((amountUsd * r).toFixed(2)) : 0),
           bcvRate: r > 0 ? r : 0,
+          bcvEurRate: eurR > 0 ? eurR : 0,
           date: document.getElementById('mp-date').value || todayIso(),
           status: document.getElementById('mp-status').value,
           note: document.getElementById('mp-note').value.trim(),
@@ -42608,8 +42908,9 @@
               <div><span class="pf-rcp-muted" style="display:block; font-size:9.5px;">Banco / Origen</span><strong>${escapeHtml(p.bank || '—')}</strong></div>
             </div>
             <div class="pf-rcp-box" style="border-radius:8px; padding:10px; text-align:right;">
-              <div style="font-size:18px; font-weight:800; color:#047857; font-family:monospace;">${fmtUsd(p.amountUsd)}</div>
-              <div class="pf-rcp-muted" style="font-size:11px; font-family:monospace;">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : fmtBs(p.amountUsd)}${p.bcvRate > 0 ? ` (Tasa ${Number(p.bcvRate).toFixed(4)})` : ''}</div>
+              <div style="font-size:18px; font-weight:800; color:#047857; font-family:monospace;">${p.rateCurrency === 'EUR' ? `€${Number(p.amountUsd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EUR` : fmtUsd(p.amountUsd)}</div>
+              <div class="pf-rcp-muted" style="font-size:11px; font-family:monospace;">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : (p.rateCurrency === 'EUR' ? fmtBsEur(p.amountUsd) : fmtBs(p.amountUsd))}${p.bcvRate > 0 ? ` (Tasa ${p.rateCurrency === 'EUR' ? 'EUR' : 'USD'} ${Number(p.bcvRate).toFixed(4)})` : ''}</div>
+              ${(p.rateCurrency !== 'EUR' && (p.bcvEurRate > 0 || getBcvEurRate() > 0)) ? `<div style="font-size:10px; color:#0369a1; font-family:monospace;">Ref. tasa EUR BCV (${Number(p.bcvEurRate || getBcvEurRate()).toFixed(4)}): €${Number(p.amountUsd || 0).toFixed(2)} = ${(Number(p.amountUsd || 0) * Number(p.bcvEurRate || getBcvEurRate())).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.</div>` : ''}
             </div>
             ${p.note ? `<div style="font-size:10.5px;"><span class="pf-rcp-muted">Concepto:</span> ${escapeHtml(p.note)}</div>` : ''}
             <div class="pf-rcp-muted" style="font-size:9.5px; text-align:center; padding-top:6px; border-top:1px dashed #cbd5e1;">Registrado por ${escapeHtml(p.recordedBy || 'Agente')} · PulseFlow Enterprise</div>`;
@@ -42621,7 +42922,10 @@
         const p = getList(PF_PAYMENTS_KEY).find(x => x.id === currentReceiptId);
         if (!p) return;
         const brand = (pfEnsureTenantExt(getTenant()).branding?.name) || getTenant().name;
-        const txt = `✅ *Recibo ${p.receiptNo || ''} — ${brand}*\nCliente: ${p.clientName}\nMétodo: ${p.method}${p.bank ? ` (${p.bank})` : ''}\nReferencia: ${p.reference}\nMonto: ${fmtUsd(p.amountUsd)}${p.amountBs > 0 ? ` · ${Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : ''}\nFecha: ${p.date}\nEstado: *${p.status}*${p.note ? `\nConcepto: ${p.note}` : ''}`;
+        const amtTxt = p.rateCurrency === 'EUR' ? `€${Number(p.amountUsd || 0).toFixed(2)} EUR` : `${fmtUsd(p.amountUsd)} USD`;
+        const eurRcp = Number(p.bcvEurRate || getBcvEurRate() || 0);
+        const eurExtra = (p.rateCurrency !== 'EUR' && eurRcp > 0) ? `\nRef. tasa EUR BCV (${eurRcp.toFixed(4)}): €${Number(p.amountUsd || 0).toFixed(2)} = ${(Number(p.amountUsd || 0) * eurRcp).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : '';
+        const txt = `✅ *Recibo ${p.receiptNo || ''} — ${brand}*\nCliente: ${p.clientName}\nMétodo: ${p.method}${p.bank ? ` (${p.bank})` : ''}\nReferencia: ${p.reference}\nMonto: ${amtTxt}${p.amountBs > 0 ? ` · ${Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : ''}${eurExtra}\nFecha: ${p.date}\nEstado: *${p.status}*${p.note ? `\nConcepto: ${p.note}` : ''}`;
         copyText(txt);
       };
 
@@ -42641,8 +42945,8 @@
         const dups = getDupRefSet(list);
         downloadCsvUtf8(
           `cobros_${tenantId()}_${todayIso()}.csv`,
-          ['Recibo', 'Fecha', 'Cliente', 'Método', 'Referencia', 'Duplicada', 'Banco', 'Monto USD', 'Monto Bs', 'Tasa BCV', 'Estado', 'Concepto', 'Registrado Por'],
-          list.map(p => [p.receiptNo, p.date, p.clientName, p.method, p.reference, dups.has(normRef(p.reference)) ? 'SÍ' : 'No', p.bank, Number(p.amountUsd || 0).toFixed(2), Number(p.amountBs || 0).toFixed(2), p.bcvRate || '', p.status, p.note, p.recordedBy])
+          ['Recibo', 'Fecha', 'Cliente', 'Método', 'Referencia', 'Duplicada', 'Banco', 'Moneda Tasa', 'Monto Base', 'Monto Bs', 'Tasa Aplicada', 'Tasa EUR BCV', 'Estado', 'Concepto', 'Registrado Por'],
+          list.map(p => [p.receiptNo, p.date, p.clientName, p.method, p.reference, dups.has(normRef(p.reference)) ? 'SÍ' : 'No', p.bank, p.rateCurrency || 'USD', Number(p.amountUsd || 0).toFixed(2), Number(p.amountBs || 0).toFixed(2), p.bcvRate || '', p.bcvEurRate || '', p.status, p.note, p.recordedBy])
         );
         showToast(`Cobros exportados (${list.length}).`, 'success');
       };
@@ -42654,8 +42958,9 @@
 
       window.renderPaymentsView = function () {
         const r = getBcvRate();
+        const er = getBcvEurRate();
         const bLbl = document.getElementById('pay-bcv-pill-lbl');
-        if (bLbl) bLbl.textContent = r > 0 ? `BCV: ${r.toFixed(2)}` : 'BCV: —';
+        if (bLbl) bLbl.textContent = r > 0 ? `USD ${r.toFixed(2)}${er > 0 ? ` · EUR ${er.toFixed(2)}` : ''}` : 'BCV: —';
 
         const all = getList(PF_PAYMENTS_KEY);
         const dups = getDupRefSet(all);
@@ -42723,7 +43028,7 @@
                         <td class="p-3 font-mono whitespace-nowrap"><strong class="text-white block">${escapeHtml(p.receiptNo || '')}</strong><span class="text-[10px] text-slate-400">${escapeHtml(p.date)}</span></td>
                         <td class="p-3"><strong class="text-white block">${escapeHtml(p.clientName)}</strong>${p.note ? `<span class="text-[10px] text-slate-400 block truncate max-w-[180px]">${escapeHtml(p.note)}</span>` : ''}</td>
                         <td class="p-3"><span class="text-slate-200 font-semibold block">${escapeHtml(p.method)}${p.bank ? ` · ${escapeHtml(p.bank)}` : ''}</span><span class="font-mono text-[10.5px] ${isDup ? 'text-rose-300 font-bold' : 'text-sky-300'}">${escapeHtml(p.reference)}${isDup ? ' ⚠ DUPLICADA' : ''}</span></td>
-                        <td class="p-3 font-mono whitespace-nowrap"><strong class="text-emerald-400 block">${fmtUsd(p.amountUsd)}</strong><span class="text-[10px] text-amber-300">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : fmtBs(p.amountUsd)}</span></td>
+                        <td class="p-3 font-mono whitespace-nowrap"><strong class="${p.rateCurrency === 'EUR' ? 'text-sky-300' : 'text-emerald-400'} block">${p.rateCurrency === 'EUR' ? `€${Number(p.amountUsd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EUR` : fmtUsd(p.amountUsd)}</strong><span class="text-[10px] text-amber-300">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : (p.rateCurrency === 'EUR' ? fmtBsEur(p.amountUsd) : fmtBs(p.amountUsd))}</span></td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold whitespace-nowrap ${sCls}">${escapeHtml(p.status)}</span></td>
                         <td class="p-3 text-right whitespace-nowrap space-x-1">
                           ${p.status !== 'Verificado' ? `<button type="button" onclick="pfSetPaymentStatus('${escapeHtml(p.id)}', 'Verificado')" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold" title="Verificar pago"><i class="fa-solid fa-check"></i></button>` : ''}
