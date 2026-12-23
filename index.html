@@ -2475,37 +2475,40 @@
 
 
         /* =====================================================================
-           v38 · LOGIN OBSIDIAN/ALABASTER SILK WAVES + TEMA NEGRO POR DEFECTO
-           (Canvas 2D armónico + Auroras + Vidrio esmerilado ejecutivo)
+           v50 · LOGIN LIQUID AURORA & SILK FLOW (ULTRA FLUIDO + ALTO IMPACTO)
+           (Canvas 2D aditivo + 4 Auroras orbitales + Haz volumétrico + Halo)
            ===================================================================== */
 
         html[data-theme="dark"] {
-            --pf-auth-base-1: #020504;
-            --pf-auth-base-2: #04110d;
-            --pf-auth-base-3: #020706;
-            --pf-auth-grid-dot: rgba(52, 211, 153, 0.16);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.28);
-            --pf-auth-aurora-b: rgba(13, 148, 136, 0.24);
-            --pf-auth-aurora-c: rgba(5, 150, 105, 0.16);
-            --pf-auth-vignette: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(2, 6, 5, 0.14) 0%, rgba(1, 3, 2, 0.56) 100%);
+            --pf-auth-base-1: #010403;
+            --pf-auth-base-2: #031510;
+            --pf-auth-base-3: #020a0d;
+            --pf-auth-grid-dot: rgba(52, 211, 153, 0.20);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.46);
+            --pf-auth-aurora-b: rgba(6, 182, 212, 0.34);
+            --pf-auth-aurora-c: rgba(52, 211, 153, 0.28);
+            --pf-auth-aurora-d: rgba(13, 148, 136, 0.36);
+            --pf-auth-vignette: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(1, 6, 5, 0.04) 0%, rgba(1, 3, 2, 0.56) 100%);
         }
         html[data-theme="light"] {
-            --pf-auth-base-1: #f8fbfa;
-            --pf-auth-base-2: #e7f2ed;
-            --pf-auth-base-3: #f2f7f5;
-            --pf-auth-grid-dot: rgba(5, 150, 105, 0.18);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.22);
-            --pf-auth-aurora-b: rgba(14, 165, 233, 0.13);
-            --pf-auth-aurora-c: rgba(20, 184, 166, 0.18);
-            --pf-auth-vignette: radial-gradient(ellipse 72% 66% at 50% 50%, rgba(255, 255, 255, 0.34) 0%, rgba(214, 232, 224, 0.32) 100%);
+            --pf-auth-base-1: #f4fbf8;
+            --pf-auth-base-2: #dff3ec;
+            --pf-auth-base-3: #e9f6f8;
+            --pf-auth-grid-dot: rgba(5, 150, 105, 0.20);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.34);
+            --pf-auth-aurora-b: rgba(14, 165, 233, 0.26);
+            --pf-auth-aurora-c: rgba(45, 212, 191, 0.28);
+            --pf-auth-aurora-d: rgba(5, 150, 105, 0.22);
+            --pf-auth-vignette: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255, 255, 255, 0.20) 0%, rgba(203, 231, 222, 0.38) 100%);
         }
 
         /* --- Lienzo de inicio de sesión --- */
         #auth-overlay {
             background:
-                radial-gradient(ellipse 80% 58% at 14% 90%, var(--pf-auth-aurora-a), transparent 62%),
-                radial-gradient(ellipse 74% 56% at 86% 12%, var(--pf-auth-aurora-b), transparent 58%),
-                linear-gradient(155deg, var(--pf-auth-base-1) 0%, var(--pf-auth-base-2) 50%, var(--pf-auth-base-3) 100%) !important;
+                radial-gradient(ellipse 85% 62% at 12% 88%, var(--pf-auth-aurora-a), transparent 60%),
+                radial-gradient(ellipse 80% 60% at 88% 12%, var(--pf-auth-aurora-b), transparent 58%),
+                radial-gradient(ellipse 65% 55% at 50% 50%, var(--pf-auth-aurora-d), transparent 66%),
+                linear-gradient(145deg, var(--pf-auth-base-1) 0%, var(--pf-auth-base-2) 50%, var(--pf-auth-base-3) 100%) !important;
             isolation: isolate;
         }
         .pf-auth-wave-bg {
@@ -2526,44 +2529,118 @@
         }
         .pf-auth-grid {
             position: absolute;
-            inset: 0;
-            background-image: radial-gradient(var(--pf-auth-grid-dot) 1px, transparent 1px);
+            inset: -4%;
+            background-image: radial-gradient(var(--pf-auth-grid-dot) 1.05px, transparent 1.05px);
             background-size: 28px 28px;
-            -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 50%, #000 28%, transparent 100%);
-            mask-image: radial-gradient(ellipse 82% 74% at 50% 50%, #000 28%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 32%, transparent 100%);
+            mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 32%, transparent 100%);
             opacity: 0.72;
+            will-change: transform, opacity;
+            animation: pfAuthGridFloat 16s ease-in-out infinite alternate;
+        }
+        @keyframes pfAuthGridFloat {
+            0%   { transform: translate3d(-10px, -6px, 0) scale(1); opacity: 0.52; }
+            100% { transform: translate3d(10px, 8px, 0) scale(1.03); opacity: 0.85; }
         }
         .pf-auth-aurora {
             position: absolute;
             border-radius: 9999px;
-            filter: blur(88px);
+            filter: blur(78px);
             will-change: transform, opacity;
+            mix-blend-mode: screen;
+        }
+        html[data-theme="light"] .pf-auth-aurora {
+            mix-blend-mode: normal;
+            filter: blur(84px);
         }
         .pf-auth-aurora-a {
-            width: min(58vw, 720px);
-            height: min(58vw, 720px);
-            bottom: -24%;
-            left: -14%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, transparent 68%);
-            animation: pfAuroraDriftA 20s ease-in-out infinite alternate;
+            width: min(64vw, 820px);
+            height: min(64vw, 820px);
+            bottom: -28%;
+            left: -16%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, rgba(16, 185, 129, 0.12) 45%, transparent 70%);
+            animation: pfAuroraOrbitA 13s ease-in-out infinite;
         }
         .pf-auth-aurora-b {
-            width: min(54vw, 660px);
-            height: min(54vw, 660px);
-            top: -22%;
-            right: -12%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, transparent 68%);
-            animation: pfAuroraDriftB 24s ease-in-out infinite alternate;
+            width: min(60vw, 760px);
+            height: min(60vw, 760px);
+            top: -26%;
+            right: -14%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, rgba(20, 184, 166, 0.12) 48%, transparent 72%);
+            animation: pfAuroraOrbitB 15s ease-in-out infinite;
         }
         .pf-auth-aurora-c {
-            width: min(42vw, 520px);
-            height: min(42vw, 520px);
-            top: 28%;
+            width: min(48vw, 600px);
+            height: min(48vw, 600px);
+            top: 22%;
             left: 50%;
-            transform: translateX(-50%);
-            background: radial-gradient(circle, var(--pf-auth-aurora-c) 0%, transparent 72%);
-            opacity: 0.7;
-            animation: pfAuroraPulse 14s ease-in-out infinite alternate;
+            background: radial-gradient(circle, var(--pf-auth-aurora-c) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 74%);
+            opacity: 0.72;
+            animation: pfAuroraOrbitC 11s ease-in-out infinite;
+        }
+        .pf-auth-aurora-d {
+            width: min(52vw, 640px);
+            height: min(52vw, 640px);
+            top: -12%;
+            left: -10%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-d) 0%, transparent 72%);
+            opacity: 0.65;
+            animation: pfAuroraOrbitD 17s ease-in-out infinite;
+        }
+        /* Haz de luz volumétrico diagonal suave */
+        .pf-auth-beam {
+            position: absolute;
+            top: -35%;
+            left: -25%;
+            width: 150%;
+            height: 170%;
+            background: linear-gradient(
+                115deg,
+                transparent 36%,
+                rgba(52, 211, 153, 0.07) 46%,
+                rgba(45, 212, 191, 0.13) 50%,
+                rgba(16, 185, 129, 0.06) 54%,
+                transparent 64%
+            );
+            filter: blur(28px);
+            will-change: transform, opacity;
+            animation: pfAuthBeamSweep 12s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        html[data-theme="light"] .pf-auth-beam {
+            background: linear-gradient(
+                115deg,
+                transparent 36%,
+                rgba(16, 185, 129, 0.09) 46%,
+                rgba(14, 165, 233, 0.11) 50%,
+                rgba(20, 184, 166, 0.07) 54%,
+                transparent 64%
+            );
+        }
+        /* Halo rotativo respiratorio detrás de la tarjeta de login */
+        .pf-auth-card-halo {
+            position: absolute;
+            inset: -24px -26px 26px -26px;
+            border-radius: 2.5rem;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(36px);
+            opacity: 0.58;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                rgba(16, 185, 129, 0.52),
+                rgba(6, 182, 212, 0.36),
+                rgba(5, 150, 105, 0.18),
+                rgba(110, 231, 183, 0.44),
+                rgba(13, 148, 136, 0.32),
+                rgba(16, 185, 129, 0.52)
+            );
+            animation: pfAuthHaloSpin 14s linear infinite, pfAuthHaloPulse 6s ease-in-out infinite alternate;
+            will-change: transform, opacity;
+        }
+        html[data-theme="light"] .pf-auth-card-halo {
+            opacity: 0.38;
+            filter: blur(40px);
         }
         .pf-auth-vignette {
             position: absolute;
@@ -2571,20 +2648,46 @@
             background: var(--pf-auth-vignette);
             pointer-events: none;
         }
-        @keyframes pfAuroraDriftA {
-            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-            100% { transform: translate3d(52px, -34px, 0) scale(1.12); opacity: 1; }
-        }
-        @keyframes pfAuroraDriftB {
+        @keyframes pfAuroraOrbitA {
             0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
-            100% { transform: translate3d(-44px, 38px, 0) scale(1.1); opacity: 1; }
+            33%  { transform: translate3d(13vw, -10vh, 0) scale(1.16); opacity: 1; }
+            66%  { transform: translate3d(6vw, -22vh, 0) scale(0.95); opacity: 0.85; }
+            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
         }
-        @keyframes pfAuroraPulse {
-            0%   { transform: translateX(-50%) scale(0.94); opacity: 0.5; }
-            100% { transform: translateX(-50%) scale(1.08); opacity: 0.85; }
+        @keyframes pfAuroraOrbitB {
+            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
+            35%  { transform: translate3d(-14vw, 14vh, 0) scale(1.18); opacity: 0.96; }
+            70%  { transform: translate3d(-5vw, 24vh, 0) scale(0.94); opacity: 0.78; }
+            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
+        }
+        @keyframes pfAuroraOrbitC {
+            0%   { transform: translate3d(-50%, 0, 0) scale(0.92); opacity: 0.45; }
+            50%  { transform: translate3d(-38%, -8vh, 0) scale(1.22); opacity: 0.92; }
+            100% { transform: translate3d(-50%, 0, 0) scale(0.92); opacity: 0.45; }
+        }
+        @keyframes pfAuroraOrbitD {
+            0%   { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.48; }
+            50%  { transform: translate3d(26vw, 22vh, 0) scale(1.24); opacity: 0.88; }
+            100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.48; }
+        }
+        @keyframes pfAuthBeamSweep {
+            0%   { transform: translate3d(-16%, -4%, 0) rotate(-3deg); opacity: 0.55; }
+            100% { transform: translate3d(16%, 4%, 0) rotate(3deg); opacity: 1; }
+        }
+        @keyframes pfAuthHaloSpin {
+            0%   { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        @keyframes pfAuthHaloPulse {
+            0%   { opacity: 0.42; }
+            100% { opacity: 0.72; }
+        }
+        @keyframes pfAuthLogoGlow {
+            0%, 100% { box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.58), 0 0 0 4px rgba(16, 185, 129, 0.14); }
+            50%      { box-shadow: 0 10px 32px -4px rgba(45, 212, 191, 0.82), 0 0 0 7px rgba(52, 211, 153, 0.10); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .pf-auth-aurora { animation: none !important; }
+            .pf-auth-aurora, .pf-auth-grid, .pf-auth-beam, .pf-auth-card-halo, .pf-auth-logo-mark { animation: none !important; }
         }
 
         /* --- Tarjeta de Login Glassmorphism Ejecutiva --- */
@@ -2614,24 +2717,28 @@
             #auth-overlay .pf-auth-card::before { animation: none !important; }
         }
         html[data-theme="dark"] #auth-overlay .pf-auth-card {
-            background: linear-gradient(165deg, rgba(10, 18, 15, 0.84) 0%, rgba(5, 10, 8, 0.88) 100%) !important;
-            border: 1px solid rgba(52, 211, 153, 0.24) !important;
+            background: linear-gradient(160deg, rgba(8, 17, 14, 0.72) 0%, rgba(4, 9, 8, 0.78) 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.30) !important;
+            backdrop-filter: blur(22px) saturate(175%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
             box-shadow:
-                0 34px 80px -20px rgba(0, 0, 0, 0.92),
-                0 0 60px -24px rgba(16, 185, 129, 0.28),
-                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-                0 1px 0 rgba(167, 243, 208, 0.16) inset !important;
+                0 34px 86px -20px rgba(0, 0, 0, 0.88),
+                0 0 70px -22px rgba(16, 185, 129, 0.38),
+                0 0 0 1px rgba(110, 231, 183, 0.08) inset,
+                0 1px 0 rgba(167, 243, 208, 0.24) inset !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card {
-            background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 251, 249, 0.86) 100%) !important;
-            border: 1px solid rgba(5, 150, 105, 0.22) !important;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(242, 250, 247, 0.76) 100%) !important;
+            border: 1px solid rgba(5, 150, 105, 0.28) !important;
+            backdrop-filter: blur(22px) saturate(165%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
             box-shadow:
-                0 30px 72px -24px rgba(15, 23, 42, 0.24),
-                0 12px 32px -18px rgba(5, 150, 105, 0.22),
-                0 0 0 1px rgba(255, 255, 255, 0.9) inset !important;
+                0 30px 72px -24px rgba(15, 23, 42, 0.22),
+                0 14px 36px -16px rgba(5, 150, 105, 0.26),
+                0 0 0 1px rgba(255, 255, 255, 0.92) inset !important;
         }
         html[data-theme="dark"] .pf-auth-logo-mark {
-            box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.65), 0 0 0 4px rgba(16, 185, 129, 0.12);
+            animation: pfAuthLogoGlow 4.2s ease-in-out infinite;
         }
         html[data-theme="light"] .pf-auth-logo-mark {
             box-shadow: 0 8px 22px -8px rgba(5, 150, 105, 0.45), 0 0 0 4px rgba(16, 185, 129, 0.14);
@@ -5049,16 +5156,19 @@
     <!-- PANTALLA DE ACCESO EMPRESARIAL (LISTA BLANCA + SCRYPT /api/auth)      -->
     <!-- ===================================================================== -->
     <div id="auth-overlay" class="fixed inset-0 z-[90] flex flex-col items-center justify-center p-4 overflow-y-auto">
-        <!-- Fondo premium interactivo: olas de seda armónicas + pulsos luminosos + auroras -->
+        <!-- Fondo premium interactivo v50: aurora líquida + seda 3D + pulsos + constelación + ondas al clic -->
         <div class="pf-auth-wave-bg" aria-hidden="true">
             <div class="pf-auth-aurora pf-auth-aurora-a"></div>
             <div class="pf-auth-aurora pf-auth-aurora-b"></div>
             <div class="pf-auth-aurora pf-auth-aurora-c"></div>
+            <div class="pf-auth-aurora pf-auth-aurora-d"></div>
+            <div class="pf-auth-beam"></div>
             <div class="pf-auth-grid"></div>
             <canvas id="pf-auth-wave-canvas"></canvas>
             <div class="pf-auth-vignette"></div>
         </div>
         <div class="pf-auth-stage my-auto w-full max-w-md relative z-10 flex flex-col items-center gap-3.5">
+        <div class="pf-auth-card-halo" aria-hidden="true"></div>
         <div class="pf-auth-card bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden">
             <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-auth" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 text-[11px] font-bold">
                 <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
@@ -39887,36 +39997,62 @@
       let dpr = 1;
       let rafId = null;
       let lastTs = 0;
-      let time = 0;
+      let time = 2.6;
       let running = false;
 
-      // Interpolación suave entre Oscuro (0) y Claro (1)
+      // Interpolación fluida entre tema Oscuro (0) y Claro (1)
       let targetMix = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
       let themeMix = targetMix;
 
-      // Parallax sutil del cursor
+      // Parallax del puntero + órbita cinematográfica automática cuando no se mueve el mouse
       let ptrTargetX = 0;
       let ptrTargetY = 0;
       let ptrX = 0;
       let ptrY = 0;
+      let ptrActiveAt = 0;
+      let spotX = 0.5;
+      let spotY = 0.5;
+      let spotAlpha = 0;
 
-      // Micro-partículas flotantes deterministas / elegantes
-      const PARTICLE_COUNT = 34;
-      const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => {
-        const s = Math.sin(idx * 12.9898 + 4.1414) * 43758.5453;
-        const r1 = s - Math.floor(s);
-        const s2 = Math.sin(idx * 78.233 + 1.234) * 43758.5453;
-        const r2 = s2 - Math.floor(s2);
-        const s3 = Math.sin(idx * 39.425 + 9.87) * 43758.5453;
-        const r3 = s3 - Math.floor(s3);
+      // Ondas expansivas al hacer clic/tocar el fondo
+      const ripples = [];
+
+      // Generador determinista reproducible
+      function hash(n) {
+        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      // Orbes bokeh luminosos de profundidad (fondo/medio)
+      const bokehOrbs = Array.from({ length: 9 }, (_, i) => ({
+        bx: 0.08 + hash(i + 1.1) * 0.84,
+        by: 0.10 + hash(i + 5.7) * 0.80,
+        rFrac: 0.08 + hash(i + 9.3) * 0.12,
+        ampX: 0.04 + hash(i + 13.4) * 0.06,
+        ampY: 0.03 + hash(i + 17.8) * 0.055,
+        spdX: 0.18 + hash(i + 21.2) * 0.24,
+        spdY: 0.14 + hash(i + 25.9) * 0.22,
+        ph: hash(i + 30.5) * Math.PI * 2,
+        hue: i % 3
+      }));
+
+      // Red de constelación / nodos omnicanal con movimiento orbital fluido
+      const NODE_COUNT = window.innerWidth < 768 ? 34 : 52;
+      const nodes = Array.from({ length: NODE_COUNT }, (_, idx) => {
+        const r1 = hash(idx * 1.37 + 2.1);
+        const r2 = hash(idx * 2.91 + 7.4);
+        const r3 = hash(idx * 4.13 + 11.8);
+        const depth = 0.45 + r3 * 0.9; // parallax plane
         return {
           u: r1,
-          v: 0.14 + r2 * 0.78,
-          size: 0.85 + r3 * 1.65,
-          speed: 0.008 + r2 * 0.014,
+          v: 0.08 + r2 * 0.84,
+          vx: (0.014 + r2 * 0.022) * depth * (idx % 2 === 0 ? 1 : 0.72),
+          ampY: (12 + r3 * 26) * depth,
+          freqY: 0.45 + r1 * 0.65,
           phase: r1 * Math.PI * 2,
-          driftY: 6 + r3 * 14,
-          huePick: idx % 3
+          size: (1.0 + r3 * 2.0) * (depth > 1.0 ? 1.15 : 0.85),
+          depth,
+          huePick: idx % 4
         };
       });
 
@@ -39926,11 +40062,12 @@
         const g = Math.round(lerp(cDark[1], cLight[1], m));
         const b = Math.round(lerp(cDark[2], cLight[2], m));
         const a = alphaOverride !== undefined ? alphaOverride : lerp(cDark[3], cLight[3], m);
-        return `rgba(${r},${g},${b},${a.toFixed(3)})`;
+        return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
       }
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+        dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.max(1, Math.round(width * dpr));
@@ -39941,100 +40078,91 @@
         if (!running) drawFrame(time);
       }
 
-      // Evalúa una onda suave tipo cinta de seda que cruza todo el viewport
+      // Evalúa una onda líquida multi-armónica suave a lo ancho del viewport
       function evalRibbonY(u, cfg, t, px, py) {
         const slope = (cfg.yEnd - cfg.yStart) * u;
         const w1 = Math.sin(u * cfg.freq1 + t * cfg.spd1 + cfg.ph1) * cfg.amp1;
         const w2 = Math.sin(u * cfg.freq2 - t * cfg.spd2 + cfg.ph2) * cfg.amp2;
         const w3 = Math.cos(u * cfg.freq3 + t * cfg.spd3 + cfg.ph3) * cfg.amp3;
         const arch = Math.sin(u * Math.PI) * cfg.arch;
-        const ptrPull = py * cfg.pWeight * Math.sin((u - px * 0.15) * Math.PI);
-        return (cfg.yStart + slope + arch) * height + w1 + w2 + w3 + ptrPull;
+        const breathe = Math.sin(t * 0.48 + cfg.ph1) * (cfg.amp1 * 0.16);
+        const ptrPull = py * cfg.pWeight * Math.sin((u - px * 0.18) * Math.PI);
+        return (cfg.yStart + slope + arch) * height + w1 + w2 + w3 + breathe + ptrPull;
       }
 
-      function drawFilledRibbon(cfg, t, darkStops, lightStops, m, steps) {
+      // Cortina de aurora líquida con relleno vertical degradado suave
+      function drawAuroraCurtain(cfg, t, darkStops, lightStops, m, steps, fromTop) {
         ctx.beginPath();
-        ctx.moveTo(0, height + 2);
+        ctx.moveTo(0, fromTop ? -4 : height + 4);
         for (let i = 0; i <= steps; i++) {
           const u = i / steps;
-          const x = u * width;
-          const y = evalRibbonY(u, cfg, t, ptrX, ptrY);
-          ctx.lineTo(x, y);
+          ctx.lineTo(u * width, evalRibbonY(u, cfg, t, ptrX, ptrY));
         }
-        ctx.lineTo(width, height + 2);
+        ctx.lineTo(width, fromTop ? -4 : height + 4);
         ctx.closePath();
 
-        const grad = ctx.createLinearGradient(0, height * 0.45, width, height);
+        const grad = ctx.createLinearGradient(
+          0,
+          fromTop ? 0 : height * 0.30,
+          width,
+          fromTop ? height * 0.50 : height
+        );
         grad.addColorStop(0.0, rgba(darkStops[0], lightStops[0], m));
-        grad.addColorStop(0.5, rgba(darkStops[1], lightStops[1], m));
+        grad.addColorStop(0.45, rgba(darkStops[1], lightStops[1], m));
         grad.addColorStop(1.0, rgba(darkStops[2], lightStops[2], m));
         ctx.fillStyle = grad;
         ctx.fill();
       }
 
-      function drawTopFilledWave(cfg, t, darkStops, lightStops, m, steps) {
-        ctx.beginPath();
-        ctx.moveTo(0, -2);
-        for (let i = 0; i <= steps; i++) {
-          const u = i / steps;
-          const x = u * width;
-          const y = evalRibbonY(u, cfg, t, ptrX, ptrY);
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(width, -2);
-        ctx.closePath();
-
-        const grad = ctx.createLinearGradient(0, 0, width, height * 0.35);
-        grad.addColorStop(0.0, rgba(darkStops[0], lightStops[0], m));
-        grad.addColorStop(0.5, rgba(darkStops[1], lightStops[1], m));
-        grad.addColorStop(1.0, rgba(darkStops[2], lightStops[2], m));
-        ctx.fillStyle = grad;
-        ctx.fill();
-      }
-
-      // Dibuja un paquete de fibras sedosas que se retuercen suavemente en 3D
+      // Paquete de fibras de seda 3D con torsión líquida y brillo viajero por hebra
       function drawSilkMesh(count, baseCfg, spreadFactor, twistSpeed, strokeDark, strokeLight, m, steps, lineWidthBase) {
         for (let s = 0; s < count; s++) {
           const frac = count > 1 ? s / (count - 1) : 0.5;
-          const centered = frac - 0.5; // -0.5 .. +0.5
-          const env = 1 - Math.abs(centered) * 1.45; // más brillante en el centro de la cinta
-          const alphaScale = Math.max(0.24, env);
+          const centered = frac - 0.5;
+          const env = 1 - Math.abs(centered) * 1.38;
+          const shimmer = 0.72 + 0.28 * Math.sin(time * 1.85 - s * 0.55 + baseCfg.twistPhase);
+          const alphaScale = Math.max(0.20, env) * shimmer;
+
           ctx.beginPath();
           for (let i = 0; i <= steps; i++) {
             const u = i / steps;
             const x = u * width;
-            // Efecto de torsión orgánica (la cinta se abre y se cierra elegantemente)
-            const twist = Math.sin(u * Math.PI * 1.65 - time * twistSpeed + baseCfg.twistPhase) * spreadFactor * height;
-            const braid = Math.cos(u * Math.PI * 2.2 + time * (twistSpeed * 0.72) + baseCfg.twistPhase * 1.3) * (spreadFactor * 0.34) * height;
-            const offset = centered * (twist + braid + height * baseCfg.baseSpread);
+            const twist = Math.sin(u * Math.PI * 1.85 - time * twistSpeed + baseCfg.twistPhase) * spreadFactor * height;
+            const braid = Math.cos(u * Math.PI * 2.5 + time * (twistSpeed * 0.84) + baseCfg.twistPhase * 1.4) * (spreadFactor * 0.42) * height;
+            const ripple = Math.sin(u * 9.0 + time * 1.1 + s * 0.25) * 2.6;
+            const offset = centered * (twist + braid + height * baseCfg.baseSpread) + ripple;
             const y = evalRibbonY(u, baseCfg, time, ptrX, ptrY) + offset;
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
+
           const grad = ctx.createLinearGradient(0, 0, width, 0);
-          grad.addColorStop(0.0, rgba(strokeDark[0], strokeLight[0], m, lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale * 0.35));
-          grad.addColorStop(0.22, rgba(strokeDark[0], strokeLight[0], m, lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale));
-          grad.addColorStop(0.55, rgba(strokeDark[1], strokeLight[1], m, lerp(strokeDark[1][3], strokeLight[1][3], m) * alphaScale));
-          grad.addColorStop(0.84, rgba(strokeDark[2], strokeLight[2], m, lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale));
-          grad.addColorStop(1.0, rgba(strokeDark[2], strokeLight[2], m, lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale * 0.35));
+          const a0 = lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale;
+          const a1 = lerp(strokeDark[1][3], strokeLight[1][3], m) * alphaScale;
+          const a2 = lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale;
+          grad.addColorStop(0.0, rgba(strokeDark[0], strokeLight[0], m, a0 * 0.28));
+          grad.addColorStop(0.24, rgba(strokeDark[0], strokeLight[0], m, a0));
+          grad.addColorStop(0.54, rgba(strokeDark[1], strokeLight[1], m, a1));
+          grad.addColorStop(0.80, rgba(strokeDark[2], strokeLight[2], m, a2));
+          grad.addColorStop(1.0, rgba(strokeDark[2], strokeLight[2], m, a2 * 0.28));
 
           ctx.strokeStyle = grad;
-          ctx.lineWidth = lineWidthBase + (1 - Math.abs(centered)) * 0.55;
+          ctx.lineWidth = lineWidthBase + (1 - Math.abs(centered)) * 0.85;
           ctx.stroke();
         }
       }
 
-      // Dibuja un pulso luminoso (identidad PulseFlow) viajando sobre una curva
+      // Pulso energético PulseFlow con estela luminosa y doble halo
       function drawTravelingPulse(cfg, offsetCentered, spreadFactor, twistSpeed, speed, phaseOffset, tailLen, coreDark, coreLight, m) {
-        const progress = ((time * speed + phaseOffset) % 1.28) - 0.14;
-        const steps = 42;
+        const progress = ((time * speed + phaseOffset) % 1.36) - 0.18;
+        const steps = 46;
         const uStart = Math.max(0, progress - tailLen);
         const uEnd = Math.min(1, progress);
-        if (uEnd <= uStart + 0.005) return;
+        if (uEnd <= uStart + 0.008) return;
 
         const pointAt = (u) => {
-          const twist = Math.sin(u * Math.PI * 1.65 - time * twistSpeed + cfg.twistPhase) * spreadFactor * height;
-          const braid = Math.cos(u * Math.PI * 2.2 + time * (twistSpeed * 0.72) + cfg.twistPhase * 1.3) * (spreadFactor * 0.34) * height;
+          const twist = Math.sin(u * Math.PI * 1.85 - time * twistSpeed + cfg.twistPhase) * spreadFactor * height;
+          const braid = Math.cos(u * Math.PI * 2.5 + time * (twistSpeed * 0.84) + cfg.twistPhase * 1.4) * (spreadFactor * 0.42) * height;
           const offset = offsetCentered * (twist + braid + height * cfg.baseSpread);
           return { x: u * width, y: evalRibbonY(u, cfg, time, ptrX, ptrY) + offset };
         };
@@ -40051,56 +40179,187 @@
 
         const grad = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
         grad.addColorStop(0.0, rgba(coreDark, coreLight, m, 0));
-        grad.addColorStop(0.65, rgba(coreDark, coreLight, m, lerp(0.55, 0.42, m)));
-        grad.addColorStop(1.0, rgba(coreDark, coreLight, m, lerp(0.95, 0.85, m)));
-        ctx.strokeStyle = grad;
-        ctx.lineCap = 'round';
-        ctx.lineWidth = lerp(2.6, 2.2, m);
-        ctx.stroke();
+        grad.addColorStop(0.55, rgba(coreDark, coreLight, m, lerp(0.50, 0.36, m)));
+        grad.addColorStop(1.0, rgba([209, 250, 229, 1], coreLight, m, lerp(1.0, 0.88, m)));
 
-        // Cabeza luminosa del pulso
-        const head = pointAt(uEnd);
-        const haloR = lerp(18, 15, m);
-        const halo = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, haloR);
-        halo.addColorStop(0.0, rgba([167, 243, 208, 0.95], [5, 150, 105, 0.72], m));
-        halo.addColorStop(0.35, rgba(coreDark, coreLight, m, lerp(0.45, 0.28, m)));
+        ctx.save();
+        ctx.lineCap = 'round';
+        // Estela exterior difusa
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = lerp(6.0, 4.2, m);
+        ctx.globalAlpha = lerp(0.32, 0.20, m);
+        ctx.stroke();
+        // Núcleo nítido
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = lerp(2.6, 2.0, m);
+        ctx.stroke();
+        ctx.restore();
+
+        const haloR = lerp(26, 18, m);
+        const halo = ctx.createRadialGradient(p1.x, p1.y, 0, p1.x, p1.y, haloR);
+        halo.addColorStop(0.0, rgba([236, 253, 245, 0.98], [5, 150, 105, 0.80], m));
+        halo.addColorStop(0.28, rgba(coreDark, coreLight, m, lerp(0.60, 0.35, m)));
         halo.addColorStop(1.0, rgba(coreDark, coreLight, m, 0));
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(head.x, head.y, haloR, 0, Math.PI * 2);
+        ctx.arc(p1.x, p1.y, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = rgba([236, 253, 245, 0.98], [4, 120, 87, 0.92], m);
+        ctx.fillStyle = rgba([255, 255, 255, 0.98], [4, 120, 87, 0.95], m);
         ctx.beginPath();
-        ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
+        ctx.arc(p1.x, p1.y, 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      function drawParticles(t, m) {
-        const palDark = [
+      // Orbes bokeh flotantes suaves (profundidad atmosférica líquida)
+      function drawBokehOrbs(t, m) {
+        const palD = [
+          [16, 185, 129],
+          [6, 182, 212],
+          [52, 211, 153]
+        ];
+        const palL = [
+          [16, 185, 129],
+          [14, 165, 233],
+          [20, 184, 166]
+        ];
+        const minSide = Math.min(width, height);
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const o = bokehOrbs[i];
+          const x = (o.bx + Math.sin(t * o.spdX + o.ph) * o.ampX) * width + ptrX * (18 + i * 2);
+          const y = (o.by + Math.cos(t * o.spdY + o.ph * 1.2) * o.ampY) * height + ptrY * (14 + i * 1.8);
+          const pulse = 0.88 + 0.16 * Math.sin(t * 0.7 + o.ph);
+          const r = o.rFrac * minSide * pulse;
+          const cd = palD[o.hue];
+          const cl = palL[o.hue];
+          const a = lerp(0.14, 0.12, m);
+
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0.0, rgba([cd[0], cd[1], cd[2], a], [cl[0], cl[1], cl[2], a], m));
+          g.addColorStop(0.55, rgba([cd[0], cd[1], cd[2], a * 0.42], [cl[0], cl[1], cl[2], a * 0.35], m));
+          g.addColorStop(1.0, rgba([cd[0], cd[1], cd[2], 0], [cl[0], cl[1], cl[2], 0], m));
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Red omnicanal fluida: nodos brillantes + filamentos entre nodos cercanos
+      function drawConstellation(t, m) {
+        const palD = [
           [52, 211, 153],
           [45, 212, 191],
-          [167, 243, 208]
+          [167, 243, 208],
+          [56, 189, 248]
         ];
-        const palLight = [
+        const palL = [
           [5, 150, 105],
           [13, 148, 136],
-          [4, 120, 87]
+          [4, 120, 87],
+          [2, 132, 199]
         ];
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const u = (p.u + t * p.speed) % 1;
-          const x = u * width + ptrX * 8;
-          const y = p.v * height + Math.sin(t * 0.7 + p.phase) * p.driftY + ptrY * 6;
-          const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.4 + p.phase * 2));
-          const colD = palDark[p.huePick];
-          const colL = palLight[p.huePick];
-          const a = tw * lerp(0.46, 0.30, m);
+        const linkDist = width < 640 ? 96 : 138;
+        const linkDistSq = linkDist * linkDist;
+        const pts = new Array(nodes.length);
 
-          ctx.fillStyle = rgba([colD[0], colD[1], colD[2], a], [colL[0], colL[1], colL[2], a], m);
+        for (let i = 0; i < nodes.length; i++) {
+          const nd = nodes[i];
+          const u = (nd.u + t * nd.vx) % 1;
+          const x = u * width + ptrX * (16 * nd.depth);
+          const y = nd.v * height + Math.sin(t * nd.freqY + nd.phase) * nd.ampY + ptrY * (12 * nd.depth);
+          pts[i] = { x, y, nd };
+        }
+
+        // Líneas sutiles entre nodos cercanos
+        ctx.lineWidth = lerp(0.85, 0.75, m);
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < linkDistSq) {
+              const fade = (1 - Math.sqrt(d2) / linkDist);
+              const la = fade * fade * lerp(0.32, 0.20, m);
+              ctx.strokeStyle = rgba([52, 211, 153, la], [5, 150, 105, la], m);
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Nodos con micro-resplandor
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * 2.1 + p.nd.phase * 2));
+          const cd = palD[p.nd.huePick];
+          const cl = palL[p.nd.huePick];
+          const a = tw * lerp(0.85, 0.50, m);
+
+          const hr = p.nd.size * 4.2;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, hr);
+          g.addColorStop(0.0, rgba([cd[0], cd[1], cd[2], a * 0.55], [cl[0], cl[1], cl[2], a * 0.30], m));
+          g.addColorStop(1.0, rgba([cd[0], cd[1], cd[2], 0], [cl[0], cl[1], cl[2], 0], m));
+          ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, hr, 0, Math.PI * 2);
           ctx.fill();
+
+          ctx.fillStyle = rgba([236, 253, 245, a], [cl[0], cl[1], cl[2], a], m);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.nd.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Spotlight interactivo que sigue el puntero
+      function drawPointerSpotlight(m) {
+        if (spotAlpha <= 0.01) return;
+        const sx = spotX * width;
+        const sy = spotY * height;
+        const r = Math.min(width, height) * 0.34;
+        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+        const baseA = spotAlpha * lerp(0.18, 0.12, m);
+        g.addColorStop(0.0, rgba([52, 211, 153, baseA], [16, 185, 129, baseA], m));
+        g.addColorStop(0.45, rgba([6, 182, 212, baseA * 0.45], [14, 165, 233, baseA * 0.35], m));
+        g.addColorStop(1.0, rgba([16, 185, 129, 0], [16, 185, 129, 0], m));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ondas expansivas al hacer clic o tocar el fondo
+      function drawRipples(t, m) {
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          const age = t - rp.bornAt;
+          if (age >= rp.life) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          const k = age / rp.life;
+          const ease = 1 - Math.pow(1 - k, 3);
+          const rad = rp.maxR * ease;
+          const alpha = (1 - k) * (1 - k) * lerp(0.65, 0.45, m);
+
+          ctx.strokeStyle = rgba([110, 231, 183, alpha], [5, 150, 105, alpha], m);
+          ctx.lineWidth = Math.max(0.8, 2.8 * (1 - k));
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (rad > 16) {
+            ctx.strokeStyle = rgba([45, 212, 191, alpha * 0.55], [13, 148, 136, alpha * 0.42], m);
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rad * 0.68, 0, Math.PI * 2);
+            ctx.stroke();
+          }
         }
       }
 
@@ -40108,120 +40367,122 @@
         if (!width || !height) return;
         ctx.clearRect(0, 0, width, height);
         const m = themeMix;
-        const steps = width < 640 ? 52 : 84;
-        const ampScale = Math.min(1.15, Math.max(0.65, height / 820));
+        const steps = width < 640 ? 52 : 92;
+        const ampScale = Math.min(1.22, Math.max(0.68, height / 780));
 
-        // 1. Olas superiores sutiles (enmarcan la parte alta del acceso)
+        // 1. Cortinas volumétricas líquidas (fondo base suave)
         const topBackCfg = {
-          yStart: 0.16, yEnd: 0.08, arch: 0.04,
-          freq1: 4.2, spd1: 0.24, ph1: 0.5, amp1: 26 * ampScale,
-          freq2: 7.4, spd2: 0.16, ph2: 1.8, amp2: 11 * ampScale,
-          freq3: 2.3, spd3: 0.12, ph3: 0.2, amp3: 8 * ampScale,
-          pWeight: 10
-        };
-        drawTopFilledWave(
-          topBackCfg, t,
-          [[6, 78, 59, 0.34], [15, 118, 110, 0.22], [4, 120, 87, 0.18]],
-          [[167, 243, 208, 0.50], [153, 246, 228, 0.34], [209, 250, 229, 0.42]],
-          m, steps
-        );
-
-        // 2. Fibra sedosa superior diagonal (equilibra arriba y abajo con aire corporativo)
-        const upperMeshCfg = {
-          yStart: 0.22, yEnd: 0.14, arch: -0.08,
-          freq1: 3.8, spd1: 0.28, ph1: 1.1, amp1: 22 * ampScale,
-          freq2: 6.8, spd2: 0.19, ph2: 2.7, amp2: 9 * ampScale,
-          freq3: 2.1, spd3: 0.14, ph3: 0.6, amp3: 6 * ampScale,
-          pWeight: 14, baseSpread: 0.055, twistPhase: 0.7
-        };
-        drawSilkMesh(
-          9, upperMeshCfg, 0.095, 0.32,
-          [[16, 185, 129, 0.30], [45, 212, 191, 0.26], [52, 211, 153, 0.24]],
-          [[5, 150, 105, 0.24], [13, 148, 136, 0.22], [16, 185, 129, 0.20]],
-          m, steps, 0.85
-        );
-
-        // 3. Cintas rellenas inferiores cruzadas en profundidad (diagonal ascendente + contracorriente)
-        const botBackCfg = {
-          yStart: 0.74, yEnd: 0.55, arch: -0.04,
-          freq1: 4.5, spd1: 0.25, ph1: 0.2, amp1: 34 * ampScale,
-          freq2: 8.2, spd2: 0.17, ph2: 2.1, amp2: 14 * ampScale,
-          freq3: 2.6, spd3: 0.11, ph3: 1.0, amp3: 10 * ampScale,
+          yStart: 0.19, yEnd: 0.08, arch: 0.055,
+          freq1: 4.3, spd1: 0.46, ph1: 0.5, amp1: 36 * ampScale,
+          freq2: 7.4, spd2: 0.30, ph2: 1.8, amp2: 16 * ampScale,
+          freq3: 2.3, spd3: 0.22, ph3: 0.2, amp3: 11 * ampScale,
           pWeight: 16
         };
-        drawFilledRibbon(
+        drawAuroraCurtain(
+          topBackCfg, t,
+          [[6, 95, 70, 0.38], [13, 148, 136, 0.28], [6, 78, 59, 0.20]],
+          [[167, 243, 208, 0.44], [153, 246, 228, 0.32], [209, 250, 229, 0.38]],
+          m, steps, true
+        );
+
+        const botBackCfg = {
+          yStart: 0.72, yEnd: 0.48, arch: -0.05,
+          freq1: 4.4, spd1: 0.44, ph1: 0.2, amp1: 46 * ampScale,
+          freq2: 8.1, spd2: 0.31, ph2: 2.1, amp2: 19 * ampScale,
+          freq3: 2.5, spd3: 0.20, ph3: 1.0, amp3: 12 * ampScale,
+          pWeight: 26
+        };
+        drawAuroraCurtain(
           botBackCfg, t,
-          [[6, 78, 59, 0.38], [15, 118, 110, 0.32], [4, 120, 87, 0.26]],
-          [[209, 250, 229, 0.62], [153, 246, 228, 0.44], [167, 243, 208, 0.52]],
-          m, steps
+          [[5, 150, 105, 0.40], [13, 148, 136, 0.32], [6, 182, 212, 0.22]],
+          [[167, 243, 208, 0.52], [125, 211, 252, 0.34], [153, 246, 228, 0.44]],
+          m, steps, false
         );
 
         const botMidCfg = {
-          yStart: 0.66, yEnd: 0.78, arch: 0.03,
-          freq1: 3.9, spd1: 0.31, ph1: 2.3, amp1: 28 * ampScale,
-          freq2: 7.5, spd2: 0.22, ph2: 0.6, amp2: 13 * ampScale,
-          freq3: 2.9, spd3: 0.13, ph3: 1.7, amp3: 8 * ampScale,
-          pWeight: 22
+          yStart: 0.62, yEnd: 0.79, arch: 0.04,
+          freq1: 3.8, spd1: 0.54, ph1: 2.3, amp1: 38 * ampScale,
+          freq2: 7.2, spd2: 0.38, ph2: 0.6, amp2: 17 * ampScale,
+          freq3: 2.8, spd3: 0.24, ph3: 1.7, amp3: 10 * ampScale,
+          pWeight: 32
         };
-        drawFilledRibbon(
+        drawAuroraCurtain(
           botMidCfg, t,
-          [[4, 120, 87, 0.34], [13, 148, 136, 0.28], [6, 78, 59, 0.42]],
-          [[110, 231, 183, 0.34], [94, 234, 212, 0.28], [52, 211, 153, 0.32]],
-          m, steps
+          [[4, 120, 87, 0.36], [6, 182, 212, 0.22], [6, 78, 59, 0.42]],
+          [[110, 231, 183, 0.36], [94, 234, 212, 0.28], [52, 211, 153, 0.28]],
+          m, steps, false
         );
 
-        // 4. Cinta protagonista de 18 fibras armónicas entrelazadas (efecto seda 3D)
-        const heroMeshCfg = {
-          yStart: 0.76, yEnd: 0.56, arch: -0.055,
-          freq1: 4.1, spd1: 0.30, ph1: 0.85, amp1: 32 * ampScale,
-          freq2: 7.6, spd2: 0.20, ph2: 2.4, amp2: 12 * ampScale,
-          freq3: 2.4, spd3: 0.15, ph3: 0.3, amp3: 9 * ampScale,
-          pWeight: 26, baseSpread: 0.085, twistPhase: 1.9
+        // Activar mezcla aditiva luminosa en modo oscuro para brillo líquido real
+        const useAdditive = m < 0.55;
+        if (useAdditive) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+        }
+
+        // 2. Orbes bokeh suaves de profundidad
+        drawBokehOrbs(t, m);
+
+        // 3. Spotlight interactivo suave
+        drawPointerSpotlight(m);
+
+        // 4. Paquetes de seda 3D entrelazados (shimmer + torsión líquida)
+        const upperMeshCfg = {
+          yStart: 0.24, yEnd: 0.13, arch: -0.09,
+          freq1: 3.9, spd1: 0.50, ph1: 1.1, amp1: 30 * ampScale,
+          freq2: 6.7, spd2: 0.35, ph2: 2.7, amp2: 14 * ampScale,
+          freq3: 2.1, spd3: 0.25, ph3: 0.6, amp3: 8 * ampScale,
+          pWeight: 22, baseSpread: 0.068, twistPhase: 0.7
         };
         drawSilkMesh(
-          18, heroMeshCfg, 0.16, 0.36,
-          [[16, 185, 129, 0.52], [45, 212, 191, 0.46], [110, 231, 183, 0.48]],
-          [[4, 120, 87, 0.36], [13, 148, 136, 0.34], [5, 150, 105, 0.38]],
+          11, upperMeshCfg, 0.11, 0.58,
+          [[16, 185, 129, 0.32], [45, 212, 191, 0.30], [56, 189, 248, 0.24]],
+          [[5, 150, 105, 0.24], [13, 148, 136, 0.22], [14, 165, 233, 0.18]],
+          m, steps, 0.90
+        );
+
+        const heroMeshCfg = {
+          yStart: 0.74, yEnd: 0.49, arch: -0.065,
+          freq1: 4.1, spd1: 0.56, ph1: 0.85, amp1: 44 * ampScale,
+          freq2: 7.4, spd2: 0.36, ph2: 2.4, amp2: 18 * ampScale,
+          freq3: 2.4, spd3: 0.26, ph3: 0.3, amp3: 12 * ampScale,
+          pWeight: 38, baseSpread: 0.105, twistPhase: 1.9
+        };
+        drawSilkMesh(
+          22, heroMeshCfg, 0.18, 0.64,
+          [[16, 185, 129, 0.38], [45, 212, 191, 0.36], [110, 231, 183, 0.34]],
+          [[4, 120, 87, 0.32], [13, 148, 136, 0.30], [5, 150, 105, 0.32]],
           m, steps, 0.95
         );
 
-        // 5. Contra-cinta fina inferior para mayor riqueza visual
         const lowMeshCfg = {
-          yStart: 0.84, yEnd: 0.78, arch: -0.03,
-          freq1: 4.6, spd1: 0.34, ph1: 3.1, amp1: 22 * ampScale,
-          freq2: 8.8, spd2: 0.23, ph2: 1.2, amp2: 9 * ampScale,
-          freq3: 2.2, spd3: 0.14, ph3: 2.1, amp3: 6 * ampScale,
-          pWeight: 18, baseSpread: 0.048, twistPhase: 3.2
+          yStart: 0.84, yEnd: 0.74, arch: -0.04,
+          freq1: 4.6, spd1: 0.62, ph1: 3.1, amp1: 28 * ampScale,
+          freq2: 8.6, spd2: 0.41, ph2: 1.2, amp2: 13 * ampScale,
+          freq3: 2.2, spd3: 0.24, ph3: 2.1, amp3: 8 * ampScale,
+          pWeight: 24, baseSpread: 0.056, twistPhase: 3.2
         };
         drawSilkMesh(
-          8, lowMeshCfg, 0.075, 0.42,
-          [[52, 211, 153, 0.38], [20, 184, 166, 0.32], [5, 150, 105, 0.34]],
-          [[6, 95, 70, 0.26], [15, 118, 110, 0.24], [5, 150, 105, 0.26]],
-          m, steps, 0.85
+          10, lowMeshCfg, 0.095, 0.72,
+          [[52, 211, 153, 0.32], [6, 182, 212, 0.26], [16, 185, 129, 0.28]],
+          [[6, 95, 70, 0.22], [15, 118, 110, 0.22], [5, 150, 105, 0.24]],
+          m, steps, 0.88
         );
 
-        // 6. Ancla frontal sutil en la base inferior
-        const botFrontCfg = {
-          yStart: 0.90, yEnd: 0.84, arch: 0.02,
-          freq1: 3.4, spd1: 0.21, ph1: 4.2, amp1: 18 * ampScale,
-          freq2: 6.9, spd2: 0.15, ph2: 0.9, amp2: 7 * ampScale,
-          freq3: 2.0, spd3: 0.09, ph3: 1.5, amp3: 5 * ampScale,
-          pWeight: 8
-        };
-        drawFilledRibbon(
-          botFrontCfg, t,
-          [[2, 44, 34, 0.62], [3, 28, 22, 0.72], [2, 16, 13, 0.82]],
-          [[5, 150, 105, 0.16], [13, 148, 136, 0.20], [4, 120, 87, 0.22]],
-          m, steps
-        );
+        // 5. Pulsos energéticos PulseFlow cruzando las cintas en cascada
+        drawTravelingPulse(heroMeshCfg,  0.00, 0.18, 0.64, 0.22, 0.04, 0.24, [110, 231, 183, 1], [5, 150, 105, 1], m);
+        drawTravelingPulse(heroMeshCfg, -0.32, 0.18, 0.64, 0.16, 0.56, 0.19, [45, 212, 191, 1],  [13, 148, 136, 1], m);
+        drawTravelingPulse(heroMeshCfg,  0.30, 0.18, 0.64, 0.18, 0.84, 0.16, [56, 189, 248, 1],  [2, 132, 199, 1], m);
+        drawTravelingPulse(upperMeshCfg, 0.08, 0.11, 0.58, 0.14, 0.32, 0.20, [52, 211, 153, 1],  [4, 120, 87, 1], m);
+        drawTravelingPulse(lowMeshCfg,  -0.06, 0.095,0.72, 0.19, 0.70, 0.18, [167, 243, 208, 1], [5, 150, 105, 1], m);
 
-        // 7. Pulsos luminosos viajando a lo largo de la cinta protagonista (firma PulseFlow)
-        drawTravelingPulse(heroMeshCfg, 0.0,   0.16, 0.36, 0.13, 0.08, 0.20, [110, 231, 183, 1], [5, 150, 105, 1], m);
-        drawTravelingPulse(heroMeshCfg, -0.26, 0.16, 0.36, 0.095, 0.64, 0.17, [45, 212, 191, 1], [13, 148, 136, 1], m);
-        drawTravelingPulse(upperMeshCfg, 0.05, 0.095, 0.32, 0.08, 0.35, 0.16, [52, 211, 153, 1], [4, 120, 87, 1], m);
+        // 6. Red de constelación interactiva + ondas al clic
+        drawConstellation(t, m);
+        drawRipples(t, m);
 
-        // 8. Micro-partículas flotantes sutiles
-        drawParticles(t, m);
+        if (useAdditive) {
+          ctx.restore();
+        }
       }
 
       function tick(ts) {
@@ -40229,10 +40490,21 @@
         const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
         lastTs = ts;
         time += dt;
-        // Transición suave de color al alternar tema manual + parallax suave
+
+        // Si el mouse no se mueve hace >2.2s (o en móvil), deriva suave Lissajous para mantener movimiento vivo
+        const now = performance.now ? performance.now() : Date.now();
+        if (now - ptrActiveAt > 2200) {
+          ptrTargetX = Math.sin(time * 0.42) * 0.52;
+          ptrTargetY = Math.cos(time * 0.31) * 0.44;
+          spotAlpha += (0 - spotAlpha) * Math.min(1, dt * 1.4);
+        } else {
+          spotAlpha += (1 - spotAlpha) * Math.min(1, dt * 5.0);
+        }
+
         themeMix += (targetMix - themeMix) * Math.min(1, dt * 7.5);
-        ptrX += (ptrTargetX - ptrX) * Math.min(1, dt * 4.0);
-        ptrY += (ptrTargetY - ptrY) * Math.min(1, dt * 4.0);
+        ptrX += (ptrTargetX - ptrX) * Math.min(1, dt * 4.2);
+        ptrY += (ptrTargetY - ptrY) * Math.min(1, dt * 4.2);
+
         drawFrame(time);
         rafId = window.requestAnimationFrame(tick);
       }
@@ -40274,11 +40546,27 @@
         if (!running || !width || !height) return;
         ptrTargetX = (ev.clientX / width - 0.5) * 2;
         ptrTargetY = (ev.clientY / height - 0.5) * 2;
+        spotX = ev.clientX / width;
+        spotY = ev.clientY / height;
+        ptrActiveAt = performance.now ? performance.now() : Date.now();
       }, { passive: true });
       window.addEventListener('pointerleave', () => {
-        ptrTargetX = 0;
-        ptrTargetY = 0;
+        ptrActiveAt = 0;
       }, { passive: true });
+
+      // Efecto de pulso expansivo al hacer clic o tocar el fondo del login
+      overlay.addEventListener('pointerdown', (ev) => {
+        if (!running || !ev.target || ev.target.closest('.pf-auth-card, .pf-auth-trust-foot, button, input, a')) return;
+        ripples.push({
+          x: ev.clientX,
+          y: ev.clientY,
+          bornAt: time,
+          life: 1.55,
+          maxR: Math.min(width, height) * 0.36
+        });
+        if (ripples.length > 6) ripples.shift();
+      }, { passive: true });
+
       document.addEventListener('visibilitychange', syncLoop);
 
       if (typeof MutationObserver === 'function') {
@@ -40287,8 +40575,7 @@
       }
 
       resize();
-      drawFrame(1.4); // Primer fotograma inmediatamente armonioso
-      time = 1.4;
+      drawFrame(time);
       syncLoop();
     })();
     </script>
