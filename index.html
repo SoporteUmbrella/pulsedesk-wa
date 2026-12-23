@@ -4973,7 +4973,7 @@
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
 
     <!-- Contenedor de Notificaciones Toast (Sistema) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+    <div id="toast-container" class="fixed bottom-20 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
     <!-- Backdrop y Panel Global de Notificaciones (nivel raíz z-[92], accesible desde TODOS los módulos y modales) -->
     <div id="pf-notif-backdrop" class="hidden" onclick="closeNotifCenterPopover()"></div>
@@ -9077,6 +9077,12 @@
                             </div>
                         </div>
                         <p id="wb-tok-st-meta-line" class="text-[10.5px] text-slate-400">Pulsa <strong>Verificar en Meta</strong> para inspeccionar tipo, permisos y fecha de vencimiento.</p>
+                        <div id="wb-tok-st-shadow-warn" class="hidden p-2.5 rounded-lg bg-amber-950/50 border border-amber-500/45 text-amber-100 text-[10.5px] leading-snug flex flex-wrap items-center justify-between gap-2">
+                            <span id="wb-tok-st-shadow-text" class="min-w-0 flex-1"></span>
+                            <button type="button" onclick="pfClearSavedWaToken(true)" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px] shrink-0 transition">
+                                <i class="fa-solid fa-bolt mr-1"></i>Usar token de Vercel
+                            </button>
+                        </div>
                         <div id="wb-tok-st-err" class="hidden p-2.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-200 text-[10.5px] leading-snug"></div>
                     </div>
 
@@ -9118,7 +9124,11 @@
                             </label>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer text-sky-300 font-semibold">
                                 <input id="wb-tok-auto-exchange" type="checkbox" checked class="accent-sky-500 w-3.5 h-3.5">
-                                <span>Extender automáticamente tokens cortos a ~60 días (si hay App ID/Secret)</span>
+                                <span>Extender automáticamente tokens cortos a ~60 días (ignorado en tokens permanentes)</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-amber-300 font-semibold">
+                                <input id="wb-tok-clear-phone-id" type="checkbox" class="accent-amber-500 w-3.5 h-3.5">
+                                <span>Limpiar override de Phone Number ID (usar solo el de Vercel)</span>
                             </label>
                         </div>
 
@@ -9133,7 +9143,7 @@
                     </form>
 
                     <!-- Guía rápida Token Permanente (Usuario del Sistema) -->
-                    <details class="rounded-xl bg-[#070908] border border-slate-800 overflow-hidden">
+                    <details open class="rounded-xl bg-[#070908] border border-emerald-500/35 overflow-hidden">
                         <summary class="px-3.5 py-2.5 cursor-pointer text-[11px] font-bold text-emerald-300 hover:text-white select-none flex items-center justify-between">
                             <span><i class="fa-solid fa-infinity mr-1.5"></i>Cómo generar un Token Permanente en Meta (no expira nunca)</span>
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-500"></i>
@@ -9157,7 +9167,7 @@
                 </button>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="closeWaBridgeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
-                    <button type="button" onclick="saveWaBridgeSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
+                    <button type="button" id="wb-footer-save-btn" onclick="saveWaBridgeSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
                         <i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar
                     </button>
                 </div>
@@ -15893,6 +15903,12 @@
                         : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0 transition';
                 }
             });
+            const footerSaveBtn = document.getElementById('wb-footer-save-btn');
+            if (footerSaveBtn) {
+                footerSaveBtn.innerHTML = tab === 'token'
+                    ? '<i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Validar Token'
+                    : '<i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar';
+            }
             if (tab === 'log') {
                 fetchWebhookLogPanel(false);
                 pfStartWbLogTimer();
@@ -16148,10 +16164,14 @@
                 }
             }
             if (alertBox && alertTxt) {
-                if (isBad) {
+                if (isBad && ts && ts.isShadowingVercelEnv && ts.envOverridesDiffer) {
+                    alertBox.classList.remove('hidden');
+                    alertBox.className = 'p-3 rounded-xl bg-rose-950/55 border border-rose-500/50 text-[11px] text-rose-100 flex flex-wrap items-center justify-between gap-2';
+                    alertTxt.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i><strong>Token en Redis bloqueando a Vercel:</strong> se está usando el token viejo de Redis (<code>${escapeHtml(ts.tokenPreview || '')}</code>) y NO tu variable de Vercel (<code>${escapeHtml(ts.envTokenPreview || '')}</code>). Abre <em>Token Meta</em> y pulsa <strong>Usar token de Vercel</strong>.`;
+                } else if (isBad) {
                     alertBox.classList.remove('hidden');
                     alertBox.className = 'p-3 rounded-xl bg-rose-950/50 border border-rose-500/45 text-[11px] text-rose-100 flex flex-wrap items-center justify-between gap-2';
-                    alertTxt.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i><strong>Token Meta vencido o rechazado (error 190).</strong> Pega un token nuevo o usa un Token Permanente de Usuario del Sistema.';
+                    alertTxt.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i><strong>Token Meta vencido o rechazado (error 190).</strong> Pega un Token Permanente de Usuario del Sistema o pulsa <em>Volver a variable Vercel</em> en Token Meta.';
                 } else if (ts && ts.expiringSoon) {
                     alertBox.classList.remove('hidden');
                     alertBox.className = 'p-3 rounded-xl bg-amber-950/45 border border-amber-500/45 text-[11px] text-amber-100 flex flex-wrap items-center justify-between gap-2';
@@ -16172,6 +16192,8 @@
             const app = document.getElementById('wb-tok-st-app');
             const metaLine = document.getElementById('wb-tok-st-meta-line');
             const errBox = document.getElementById('wb-tok-st-err');
+            const shadowBox = document.getElementById('wb-tok-st-shadow-warn');
+            const shadowTxt = document.getElementById('wb-tok-st-shadow-text');
             const autoChk = document.getElementById('wb-tok-auto-exchange');
 
             const isBad = Boolean(ts.isExpired || (metaCheck && !metaCheck.ok && Number(metaCheck.code) === 190));
@@ -16205,6 +16227,14 @@
                 if (ts.lastRotatedAt) bits.push(`Rotado: ${ts.lastRotatedAt.slice(0, 16).replace('T', ' ')} UTC`);
                 if (ts.scopes && ts.scopes.length) bits.push(`Permisos: ${ts.scopes.slice(0, 3).join(', ')}`);
                 metaLine.textContent = bits.length ? bits.join(' · ') : 'Pulsa "Verificar en Meta" para inspeccionar tipo, permisos y vencimiento.';
+            }
+            if (shadowBox && shadowTxt) {
+                if (ts.isShadowingVercelEnv && ts.envOverridesDiffer) {
+                    shadowBox.classList.remove('hidden');
+                    shadowTxt.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1.5"></i><strong>¡Atención! Hay un token en Redis (${escapeHtml(ts.tokenPreview || 'guardado')}) reemplazando tu variable de Vercel (${escapeHtml(ts.envTokenPreview || 'env')}).</strong> Por eso cambiar Vercel no surte efecto hasta que borres el override.`;
+                } else {
+                    shadowBox.classList.add('hidden');
+                }
             }
             if (errBox) {
                 const errText = (metaCheck && !metaCheck.ok ? (metaCheck.hint || metaCheck.error) : '') || ts.lastError || '';
@@ -16266,8 +16296,11 @@
             const appSecret = (document.getElementById('wb-tok-app-secret')?.value || '').trim();
             const validateFirst = Boolean(document.getElementById('wb-tok-validate-first')?.checked);
             const autoExchange = Boolean(document.getElementById('wb-tok-auto-exchange')?.checked);
+            const clearPhoneId = Boolean(document.getElementById('wb-tok-clear-phone-id')?.checked);
 
             if (btn) btn.disabled = true;
+            const footerBtn = document.getElementById('wb-footer-save-btn');
+            if (footerBtn && waBridgeRuntime.activeTab === 'token') footerBtn.disabled = true;
             pfSetWbLog('Validando y guardando Token Meta en Redis...');
             try {
                 const res = await pfWaAdminFetch('POST', {
@@ -16277,7 +16310,8 @@
                     appId,
                     appSecret,
                     validateFirst,
-                    autoExchange
+                    autoExchange,
+                    clearPhoneId
                 }, 'action=save_token');
                 pfSetWbLog({ action: 'SAVE_TOKEN', httpStatus: res.status, response: res.data });
                 if (!res.ok) {
@@ -16285,10 +16319,14 @@
                     const errBox = document.getElementById('wb-tok-st-err');
                     if (errBox) { errBox.classList.remove('hidden'); errBox.textContent = msg; }
                     showToast(msg, 'error');
-                    return;
+                    return false;
                 }
                 if (accessToken) document.getElementById('wb-tok-new').value = '';
                 if (appSecret) document.getElementById('wb-tok-app-secret').value = '';
+                if (clearPhoneId) {
+                    const clrEl = document.getElementById('wb-tok-clear-phone-id');
+                    if (clrEl) clrEl.checked = false;
+                }
                 pfPreviewPastedWaToken('');
                 pfRenderWaTokenStatusCard(res.data.tokenStatus, res.data.metaCheck || null);
                 showToast(res.data.message || 'Token Meta guardado y validado.', 'success');
@@ -16296,9 +16334,11 @@
                     showToast(res.data.exchangeWarning, 'warning');
                 }
                 logAudit('Seguridad/Auth', 'Info', 'Token Meta WhatsApp actualizado en Redis (sin redeploy).');
-                testWaBridgeHealth();
+                await testWaBridgeHealth();
+                return true;
             } finally {
                 if (btn) btn.disabled = false;
+                if (footerBtn) footerBtn.disabled = false;
             }
         }
 
@@ -16318,16 +16358,18 @@
             testWaBridgeHealth();
         }
 
-        async function pfClearSavedWaToken() {
-            if (!confirm('¿Borrar el token guardado en Redis para volver a usar WHATSAPP_ACCESS_TOKEN de Vercel?')) return;
-            const res = await pfWaAdminFetch('POST', { action: 'clear_saved_token', clearPhoneId: false }, 'action=clear_saved_token');
+        async function pfClearSavedWaToken(skipConfirm = false) {
+            const clearPhone = Boolean(document.getElementById('wb-tok-clear-phone-id')?.checked);
+            if (!skipConfirm && !confirm('¿Borrar el token guardado en Redis para usar la variable WHATSAPP_ACCESS_TOKEN de Vercel?')) return;
+            const res = await pfWaAdminFetch('POST', { action: 'clear_saved_token', clearPhoneId: clearPhone }, 'action=clear_saved_token');
             pfSetWbLog({ action: 'CLEAR_SAVED_TOKEN', response: res.data });
             if (!res.ok) {
                 showToast(res.data?.error || 'No se pudo limpiar el override en Redis', 'error');
                 return;
             }
             pfRenderWaTokenStatusCard(res.data.tokenStatus, null);
-            showToast(res.data.message || 'Override eliminado; usando variable de Vercel.', 'info');
+            showToast(res.data.message || 'Override eliminado; verificando token de Vercel en Meta...', 'info');
+            await pfLoadWaTokenStatus(true, true);
             testWaBridgeHealth();
         }
 
@@ -16575,8 +16617,18 @@
             if (runHealthCheck) setTimeout(() => testWaBridgeHealth(), 150);
         }
 
-        function saveWaBridgeSettings() {
+        async function saveWaBridgeSettings() {
             if (!pfRequireAdmin('guardar WhatsApp API')) return;
+            const pendingTok = (document.getElementById('wb-tok-new')?.value || '').trim();
+            const pendingClearPhone = Boolean(document.getElementById('wb-tok-clear-phone-id')?.checked);
+            const pendingAppId = (document.getElementById('wb-tok-app-id')?.value || '').trim();
+            const pendingAppSecret = (document.getElementById('wb-tok-app-secret')?.value || '').trim();
+            const onTokenTab = waBridgeRuntime.activeTab === 'token';
+            if (pendingTok || (onTokenTab && (pendingClearPhone || pendingAppId || pendingAppSecret))) {
+                const tokOk = await pfSaveWaMetaToken(null);
+                if (!tokOk) return;
+                if (onTokenTab) return;
+            }
             const sendUrlEnabled = Boolean(document.getElementById('wb-send-enabled')?.checked);
             const receiveUrlEnabled = Boolean(document.getElementById('wb-receive-enabled')?.checked);
             const webhookUrlEnabled = Boolean(document.getElementById('wb-webhook-enabled')?.checked);
