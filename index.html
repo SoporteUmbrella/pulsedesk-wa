@@ -4488,6 +4488,203 @@
                 grid-column: 1 / -1;
             }
         }
+
+        /* =====================================================================
+           v44 · MÓDULOS OPERATIVOS & PRODUCTIVIDAD PARA NO-SUPERADMIN
+           (Mi Panel, Directorio CRM, Agenda & Tareas, Guiones & Plantillas)
+           ===================================================================== */
+        html[data-theme="dark"] #view-dashboard,
+        html[data-theme="dark"] #view-contacts,
+        html[data-theme="dark"] #view-tasks,
+        html[data-theme="dark"] #view-templates {
+            background-color: var(--pf-dark-canvas) !important;
+        }
+        html[data-theme="light"] #view-dashboard,
+        html[data-theme="light"] #view-contacts,
+        html[data-theme="light"] #view-tasks,
+        html[data-theme="light"] #view-templates {
+            background-color: var(--pf-bg-canvas) !important;
+        }
+
+        /* Tarjetas de acceso rápido y estado de turno */
+        .pf-v44-shortcut {
+            background: linear-gradient(150deg, #0c1411 0%, #070b09 100%);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 0.95rem;
+            transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .pf-v44-shortcut:hover {
+            transform: translateY(-2px);
+            border-color: rgba(16, 185, 129, 0.52);
+            box-shadow: 0 10px 24px -14px rgba(16, 185, 129, 0.42);
+        }
+        html[data-theme="light"] .pf-v44-shortcut {
+            background: linear-gradient(155deg, #ffffff 0%, #f5faf7 100%) !important;
+            border-color: #d2dfd9 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -10px rgba(15, 23, 42, 0.08);
+        }
+        html[data-theme="light"] .pf-v44-shortcut:hover {
+            border-color: #059669 !important;
+            box-shadow: 0 10px 22px -12px rgba(5, 150, 105, 0.25) !important;
+        }
+
+        .pf-v44-tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.14rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .pf-v44-status-dot {
+            position: absolute;
+            right: -1px;
+            bottom: -1px;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            border: 2px solid #070908;
+            background-color: #10b981;
+        }
+        html[data-theme="light"] .pf-v44-status-dot {
+            border-color: #ffffff;
+        }
+        .pf-v44-task-done {
+            opacity: 0.62;
+        }
+        .pf-v44-task-done .pf-v44-task-title {
+            text-decoration: line-through;
+        }
+        .pf-v44-pill-active {
+            background-color: #059669 !important;
+            border-color: #10b981 !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-v44-pill-active {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        .pf-v44-shift-btn {
+            transition: all 0.15s ease;
+        }
+        #view-dashboard input:focus,
+        #view-dashboard select:focus,
+        #view-dashboard textarea:focus,
+        #view-contacts input:focus,
+        #view-contacts select:focus,
+        #view-contacts textarea:focus,
+        #view-tasks input:focus,
+        #view-tasks select:focus,
+        #view-tasks textarea:focus,
+        #view-templates input:focus,
+        #view-templates select:focus,
+        #view-templates textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+        }
+
+        /* Light-theme safety for inline colored badges inside v44 cards */
+        html[data-theme="light"] #view-contacts .bg-indigo-950\/65,
+        html[data-theme="light"] #view-tasks .bg-indigo-950\/65,
+        html[data-theme="light"] #view-templates .bg-indigo-950\/65 {
+            background-color: #eef2ff !important;
+        }
+        html[data-theme="light"] #view-dashboard .bg-slate-800\/75,
+        html[data-theme="light"] #view-tasks .bg-slate-800\/75,
+        html[data-theme="light"] #view-contacts .bg-slate-800\/75 {
+            background-color: #ebf2ef !important;
+            color: #334155 !important;
+        }
+
+        @media (max-width: 1023px) {
+            #view-dashboard,
+            #view-contacts,
+            #view-tasks,
+            #view-templates {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+            }
+        }
+        @media (max-width: 767px) {
+            #view-dashboard .grid > *,
+            #view-contacts .grid > *,
+            #view-tasks .grid > *,
+            #view-templates .grid > * {
+                min-width: 0 !important;
+            }
+            #view-dashboard > div.sticky,
+            #view-contacts > div.sticky,
+            #view-tasks > div.sticky,
+            #view-templates > div.sticky {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #view-dashboard > div.sticky h2,
+            #view-contacts > div.sticky h2,
+            #view-tasks > div.sticky h2,
+            #view-templates > div.sticky h2 {
+                font-size: 0.96rem !important;
+            }
+            #view-dashboard > div.max-w-7xl,
+            #view-contacts > div.max-w-7xl,
+            #view-tasks > div.max-w-7xl,
+            #view-templates > div.max-w-7xl {
+                padding: 0.75rem !important;
+            }
+            #dash-quick-actions {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #dash-quick-actions > button {
+                justify-content: center;
+                min-height: 36px;
+                font-size: 11px !important;
+            }
+            #dash-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.5rem !important;
+            }
+            #dash-kpi-grid .pf-admin-kpi {
+                padding: 0.72rem 0.75rem !important;
+            }
+            #dash-shortcuts-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.45rem !important;
+            }
+            #contacts-filter-bar {
+                padding: 0.7rem !important;
+            }
+            #tasks-form-card,
+            #tpl-form-card {
+                padding: 0.85rem !important;
+            }
+            #view-contacts .pf-v44-card-btns button,
+            #view-tasks .pf-v44-card-btns button,
+            #view-templates .pf-v44-card-btns button {
+                min-height: 38px;
+            }
+            #modal-crm-contact:not(.hidden),
+            #modal-task-quick:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-crm-contact > div,
+            #modal-task-quick > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -4748,6 +4945,11 @@
         <!-- Navegación -->
         <nav class="pf-nav-compact flex-1 p-2.5 space-y-0.5 overflow-y-auto">
             <p class="hidden xl:block px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operación CRM</p>
+            <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-gauge-high w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Mi Panel del Día</span>
+                <span id="sidebar-dash-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-emerald-400" title="Estado de turno"></span>
+            </button>
             <button onclick="switchView('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
                 <i class="fa-solid fa-inbox w-5 text-center text-sm"></i>
                 <span class="hidden xl:inline">Bandeja Omnicanal</span>
@@ -4767,6 +4969,23 @@
                 <i class="fa-solid fa-bell w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Notificaciones</span>
                 <span id="sidebar-notif-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+            </button>
+
+            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Productividad &amp; Clientes</p>
+            <button onclick="switchView('contacts')" id="nav-contacts" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-address-book w-5 text-center text-sm text-cyan-400"></i>
+                <span class="hidden xl:inline">Directorio CRM</span>
+                <span id="sidebar-contacts-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-cyan-500/35 text-cyan-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('tasks')" id="nav-tasks" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-list-check w-5 text-center text-sm text-amber-400"></i>
+                <span class="hidden xl:inline">Agenda &amp; Tareas</span>
+                <span id="sidebar-tasks-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-amber-500/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('templates')" id="nav-templates" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-bolt w-5 text-center text-sm text-violet-400"></i>
+                <span class="hidden xl:inline">Guiones &amp; Plantillas</span>
+                <span id="sidebar-templates-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-violet-500/35 text-violet-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
 
             <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
@@ -4820,7 +5039,7 @@
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
-            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; SaaS</p>
+            <p id="sidebar-commercial-heading" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
             <button onclick="switchView('catalog')" id="nav-catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-store w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Catálogo &amp; Cotizador</span>
@@ -4838,7 +5057,7 @@
         <!-- Usuario Activo en Sidebar -->
         <div class="p-3 border-t border-slate-800">
             <div class="bg-slate-800/80 rounded-xl p-2.5 flex items-center gap-2.5">
-                <div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0">--</div>
+                <div class="relative shrink-0"><div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center">--</div><span id="sidebar-shift-dot" class="pf-v44-status-dot" title="Disponible"></span></div>
                 <div class="hidden xl:block min-w-0 flex-1">
                     <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Sin sesión</p>
                     <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">No autenticado</p>
@@ -4863,10 +5082,15 @@
                 <div class="min-w-0"><span class="font-bold text-white text-sm block truncate">PulseFlow Enterprise</span><span class="text-[10px] text-emerald-400 font-semibold block truncate">Umbrella Technology LLC</span></div>
                 <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
+            <button onclick="switchView('dashboard'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-gauge-high w-5 text-emerald-400"></i> Mi Panel del Día</button>
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
             <button type="button" id="mobile-notif-btn" onclick="toggleMobileNav(); toggleNotifCenterPopover(event);" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-bell w-5 text-emerald-400"></i> <span>Notificaciones</span> <span id="mobile-notif-badge" class="hidden ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span></button>
+            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Productividad &amp; Clientes</p>
+            <button onclick="switchView('contacts'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-address-book w-5 text-center text-cyan-400"></i> Directorio CRM</button>
+            <button onclick="switchView('tasks'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-list-check w-5 text-center text-amber-400"></i> Agenda &amp; Tareas</button>
+            <button onclick="switchView('templates'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bolt w-5 text-center text-violet-400"></i> Guiones &amp; Plantillas</button>
             <p id="mobile-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
             <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
             <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
@@ -4879,7 +5103,7 @@
             <button onclick="switchView('users'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
-            <p class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; SaaS</p>
+            <p id="mobile-commercial-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
             <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
             <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
@@ -5273,6 +5497,14 @@
                 <div>
                     <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Notas Internas</label>
                     <textarea id="detail-notes" onchange="saveContactNotes(this.value)" rows="5" placeholder="Escribe notas internas del cliente..." class="w-full text-xs bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl p-2.5 text-slate-200 placeholder-slate-500 focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="pfOpenQuickTaskModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-calendar-plus"></i><span>Agendar</span>
+                    </button>
+                    <button type="button" onclick="pfOpenContactModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-cyan-950/60 hover:bg-cyan-900/75 text-cyan-300 border border-cyan-500/40 transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-tags"></i><span>Etiquetas</span>
+                    </button>
                 </div>
                 <button type="button" onclick="openActiveChatInJsonCenter()" id="detail-json-card" class="w-full p-2.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/55 border border-slate-800 hover:border-emerald-500/45 text-left transition space-y-1">
                     <div class="flex items-center justify-between gap-2">
@@ -6969,6 +7201,484 @@
                         <div class="pf-admin-card p-5 space-y-2.5">
                             <h3 class="font-bold text-white text-sm">Registro de Entregas (Últimas)</h3>
                             <div id="who-logs" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- ================================================================= -->
+        <!-- VISTA 11: MI PANEL DEL DÍA (CENTRO OPERATIVO PARA TODO ROL)       -->
+        <!-- ================================================================= -->
+        <main id="view-dashboard" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-gauge-high text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 id="dash-greeting-title" class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Mi Panel del Día</h2>
+                                <span id="dash-role-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/35">—</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate"><span id="dash-clock-label">—</span> · Empresa: <strong id="dash-tenant-name" class="text-emerald-400">—</strong></p>
+                        </div>
+                    </div>
+                    <div id="dash-quick-actions" class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openNewChatModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plus"></i><span>Nuevo Chat</span></button>
+                        <button type="button" onclick="pfOpenQuickTaskModalForChat(null)" class="px-3 py-2 bg-[#0d1110] hover:bg-amber-950/60 text-amber-300 border border-amber-500/35 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-calendar-plus"></i><span>Nueva Tarea</span></button>
+                        <button type="button" onclick="switchView('pulsedesk')" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-ticket"></i><span>Incidencias</span></button>
+                        <button type="button" onclick="openQuoteModalForActiveChat()" class="px-3 py-2 bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-pdf"></i><span>Cotizar PDF</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Estado de Turno + Meta Diaria -->
+                <div class="pf-admin-card p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Mi estado de turno:</span>
+                        <div class="inline-flex bg-[#0d1110] border border-slate-800 rounded-xl p-1 gap-1" id="dash-shift-group">
+                            <button type="button" data-shift="disponible" onclick="pfSetShiftStatus('disponible')" class="pf-v44-shift-btn px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Disponible</button>
+                            <button type="button" data-shift="ocupado" onclick="pfSetShiftStatus('ocupado')" class="pf-v44-shift-btn px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Ocupado</button>
+                            <button type="button" data-shift="pausa" onclick="pfSetShiftStatus('pausa')" class="pf-v44-shift-btn px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>En pausa</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs flex-wrap">
+                        <span class="text-slate-400">Progreso diario (<strong id="dash-goal-text" class="text-white font-mono">0 / 15</strong>):</span>
+                        <div class="w-32 pf-progress-track"><div id="dash-goal-bar" class="pf-progress-fill bg-emerald-500" style="width: 0%;"></div></div>
+                        <button type="button" onclick="pfPromptDailyGoal()" class="px-2 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300 transition" title="Ajustar mi meta diaria"><i class="fa-solid fa-sliders"></i></button>
+                    </div>
+                </div>
+
+                <!-- 6 Casillas KPI Clicables (100% Datos Operativos Reales) -->
+                <div id="dash-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                    <button type="button" onclick="switchView('inbox')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-emerald-400 truncate">Chats Sin Leer</p>
+                            <p id="dash-kpi-unread" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p class="text-[10px] text-slate-500 truncate">Ir a Bandeja →</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope-open-text text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfDashGoMyAreaInbox()" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-sky-400 truncate">Chats Activos</p>
+                            <p id="dash-kpi-chats" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p id="dash-kpi-area-sub" class="text-[10px] text-slate-500 truncate">Todas las áreas</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-comments text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="switchView('pulsedesk')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-cyan-400 truncate">Tickets Abiertos</p>
+                            <p id="dash-kpi-tickets" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p class="text-[10px] text-slate-500 truncate">Pendientes + proceso</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-cyan-950/75 border border-cyan-500/35 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="switchView('pulsedesk')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-rose-400 truncate">Urgentes / SLA</p>
+                            <p id="dash-kpi-urgent" class="text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p>
+                            <p class="text-[10px] text-slate-500 truncate">Atención prioritaria</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="switchView('tasks')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-amber-400 truncate">Tareas Pendientes</p>
+                            <p id="dash-kpi-tasks" class="text-2xl font-extrabold text-amber-300 mt-0.5 font-mono">0</p>
+                            <p id="dash-kpi-tasks-sub" class="text-[10px] text-slate-500 truncate">0 para hoy</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-list-check text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="openBcvModal()" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-violet-400 truncate">Tasa Oficial BCV</p>
+                            <p id="dash-kpi-bcv" class="text-lg font-extrabold text-emerald-300 mt-1 font-mono truncate">—</p>
+                            <p class="text-[10px] text-slate-500 truncate">Abrir calculadora →</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/65 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-coins text-sm"></i></div>
+                    </button>
+                </div>
+
+                <!-- Accesos Directos a Todos los Módulos Operativos -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-0.5"><i class="fa-solid fa-grip text-emerald-400 mr-1.5"></i>Acceso Rápido a Módulos</h3>
+                    <div id="dash-shortcuts-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                        <button type="button" onclick="switchView('inbox')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-emerald-950/75 border border-emerald-500/35 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-inbox text-xs"></i></span><span class="text-xs font-bold text-white truncate">Bandeja</span><span class="text-[10px] text-slate-500 truncate">Chats en vivo</span></button>
+                        <button type="button" onclick="switchView('pulsedesk')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-sky-950/75 border border-sky-500/35 text-sky-300 flex items-center justify-center"><i class="fa-solid fa-ticket text-xs"></i></span><span class="text-xs font-bold text-white truncate">Incidencias</span><span class="text-[10px] text-slate-500 truncate">Kanban y tickets</span></button>
+                        <button type="button" onclick="switchView('contacts')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-cyan-950/75 border border-cyan-500/35 text-cyan-300 flex items-center justify-center"><i class="fa-solid fa-address-book text-xs"></i></span><span class="text-xs font-bold text-white truncate">Directorio</span><span class="text-[10px] text-slate-500 truncate">Clientes y VIP</span></button>
+                        <button type="button" onclick="switchView('tasks')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-amber-950/75 border border-amber-500/35 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-list-check text-xs"></i></span><span class="text-xs font-bold text-white truncate">Tareas</span><span class="text-[10px] text-slate-500 truncate">Seguimientos</span></button>
+                        <button type="button" onclick="switchView('templates')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-violet-950/75 border border-violet-500/35 text-violet-300 flex items-center justify-center"><i class="fa-solid fa-bolt text-xs"></i></span><span class="text-xs font-bold text-white truncate">Plantillas</span><span class="text-[10px] text-slate-500 truncate">Atajos /slash</span></button>
+                        <button type="button" onclick="switchView('catalog')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-teal-950/70 border border-teal-800/60 text-teal-300 flex items-center justify-center"><i class="fa-solid fa-store text-xs"></i></span><span class="text-xs font-bold text-white truncate">Catálogo</span><span class="text-[10px] text-slate-500 truncate">Precios y PDF</span></button>
+                        <button type="button" onclick="switchView('campaigns')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-bullhorn text-xs"></i></span><span class="text-xs font-bold text-white truncate">Campañas</span><span class="text-[10px] text-slate-500 truncate">Broadcasts</span></button>
+                        <button type="button" onclick="switchView('json')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/40 text-blue-300 flex items-center justify-center"><i class="fa-solid fa-file-code text-xs"></i></span><span class="text-xs font-bold text-white truncate">Centro JSON</span><span class="text-[10px] text-slate-500 truncate">Chats y tickets</span></button>
+                    </div>
+                </div>
+
+                <!-- Grid Principal de Casillas Operativas (2 columnas en escritorio) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Cola prioritaria + Tickets -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Casilla: Cola Prioritaria de Conversaciones -->
+                        <div class="pf-admin-card p-5 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-fire text-amber-400"></i>Cola Prioritaria de Atención</h3>
+                                    <p class="text-[11px] text-slate-400">Chats sin leer, frustrados o recientes ordenados por urgencia.</p>
+                                </div>
+                                <button type="button" onclick="switchView('inbox')" class="px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-emerald-300 transition shrink-0">Ver todos</button>
+                            </div>
+                            <div id="dash-priority-chats" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Casilla: Tickets Abiertos & Seguimiento -->
+                        <div class="pf-admin-card p-5 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-ticket text-sky-400"></i>Tickets Activos por Atender</h3>
+                                    <p class="text-[11px] text-slate-400">Incidencias críticas, altas o pendientes del tablero.</p>
+                                </div>
+                                <button type="button" onclick="switchView('pulsedesk')" class="px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-sky-300 transition shrink-0">Ir al tablero</button>
+                            </div>
+                            <div id="dash-open-tickets" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Casilla: Agenda del Día -->
+                        <div class="pf-admin-card p-5 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-calendar-day text-amber-400"></i>Próximas Tareas &amp; Seguimientos</h3>
+                                    <p class="text-[11px] text-slate-400">Recordatorios personales de llamadas, cobros y seguimiento.</p>
+                                </div>
+                                <button type="button" onclick="pfOpenQuickTaskModalForChat(null)" class="px-2.5 py-1.5 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold transition shrink-0">+ Agregar</button>
+                            </div>
+                            <div id="dash-upcoming-tasks" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Calculadora BCV + Pagos + Atajos + Resumen Operativo + Notas -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Casilla: Conversor Rápido BCV & Datos de Pago -->
+                        <div class="pf-admin-card p-5 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-calculator text-emerald-400"></i>Conversor Rápido BCV</h3>
+                                <span id="dash-bcv-rate-pill" class="px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-500/35 text-amber-300 text-[10px] font-mono font-bold">—</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div>
+                                    <label for="dash-calc-usd" class="block text-[10.5px] font-semibold text-slate-400 mb-1">USD ($)</label>
+                                    <input id="dash-calc-usd" type="number" step="0.01" value="50" oninput="pfDashCalcBcv('usd')" class="w-full rounded-xl px-3 py-2 border font-mono">
+                                </div>
+                                <div>
+                                    <label for="dash-calc-bs" class="block text-[10.5px] font-semibold text-slate-400 mb-1">Bolívares (Bs.)</label>
+                                    <input id="dash-calc-bs" type="number" step="0.01" oninput="pfDashCalcBcv('bs')" class="w-full rounded-xl px-3 py-2 border font-mono">
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="pfDashCopyBcvConversion()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar monto</button>
+                                <button type="button" onclick="pfDashSendBcvToChat()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Usar en chat</button>
+                            </div>
+                            <div id="dash-payment-chips" class="pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Casilla: Atajos Rápidos /slash -->
+                        <div class="pf-admin-card p-5 space-y-3">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-bolt text-violet-400"></i>Respuestas Rápidas (1 clic)</h3>
+                                <button type="button" onclick="switchView('templates')" class="text-[11px] font-bold text-violet-300 hover:underline">Gestionar →</button>
+                            </div>
+                            <div id="dash-quick-replies-box" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Casilla: Resumen de Carga Operativa -->
+                        <div class="pf-admin-card p-5 space-y-3">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2 pb-2 border-b border-slate-800/80"><i class="fa-solid fa-chart-simple text-cyan-400"></i>Distribución Operativa en Vivo</h3>
+                            <div id="dash-channel-bars" class="space-y-2.5 text-xs"></div>
+                        </div>
+
+                        <!-- Casilla: Bloc de Notas Personal del Turno -->
+                        <div class="pf-admin-card p-5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-note-sticky text-amber-400"></i>Notas Rápidas del Turno</h3>
+                                <span id="dash-notes-saved" class="text-[10px] text-emerald-400 font-semibold">Auto-guardado</span>
+                            </div>
+                            <textarea id="dash-scratchpad" rows="4" oninput="pfSaveDashScratchpad(this.value)" placeholder="Anota teléfonos por llamar, números de referencia, pendientes rápidos..." class="w-full rounded-xl p-3 border text-xs leading-relaxed"></textarea>
+                            <div class="flex justify-end gap-2">
+                                <button type="button" onclick="const v=document.getElementById('dash-scratchpad').value; if(v) copyText(v);" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+                                <button type="button" onclick="pfClearDashScratchpad()" class="px-2.5 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-950/70 border border-rose-500/30 text-[11px] font-bold text-rose-300 transition">Limpiar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 12: DIRECTORIO CRM (CLIENTES, ETIQUETAS VIP & SEGUIMIENTO)  -->
+        <!-- ================================================================= -->
+        <main id="view-contacts" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-cyan-950/75 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-address-book text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Directorio CRM &amp; Clientes</h2>
+                            <p class="text-xs text-slate-400 truncate">Organiza contactos por etiquetas VIP, canal, área y notas con acceso directo al chat en <strong id="contacts-tenant-name" class="text-emerald-400">—</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfExportContactsCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-csv text-emerald-400"></i><span>CSV</span></button>
+                        <button type="button" onclick="openNewChatModal()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-user-plus"></i><span>Nuevo Contacto</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetContactQuickFilter('all')" id="crm-kpi-btn-all" class="pf-admin-kpi pf-admin-kpi-active p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-slate-400">Total Clientes</p><p id="crm-kpi-total" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-cyan-950/75 border border-cyan-500/35 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-users text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetContactQuickFilter('vip')" id="crm-kpi-btn-vip" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-amber-400">VIP / Destacados</p><p id="crm-kpi-vip" class="text-2xl font-extrabold text-amber-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-star text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetContactQuickFilter('unread')" id="crm-kpi-btn-unread" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-emerald-400">Con Mensajes Pend.</p><p id="crm-kpi-unread" class="text-2xl font-extrabold text-emerald-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/65 border border-emerald-500/35 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-bell text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetContactQuickFilter('followup')" id="crm-kpi-btn-followup" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-rose-400">Seguimiento / Pago</p><p id="crm-kpi-followup" class="text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock-rotate-left text-sm"></i></div>
+                    </button>
+                </div>
+
+                <!-- Filtros inteligentes + Cambio Tarjetas/Tabla -->
+                <div id="contacts-filter-bar" class="pf-admin-card p-3.5 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+                        <div class="relative lg:col-span-4">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input id="crm-search" type="text" oninput="renderContactsView()" placeholder="Buscar nombre, teléfono, ciudad, etiqueta o nota..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs">
+                        </div>
+                        <select id="crm-channel-filter" onchange="renderContactsView()" class="lg:col-span-2 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="all">Canal: Todos</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="messenger">Messenger</option>
+                            <option value="gmail">Gmail</option>
+                        </select>
+                        <select id="crm-area-filter" onchange="renderContactsView()" class="lg:col-span-2 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="all">Área: Todas</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Facturación">Facturación</option>
+                        </select>
+                        <select id="crm-tag-filter" onchange="renderContactsView()" class="lg:col-span-2 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="all">Etiqueta: Todas</option>
+                            <option value="VIP">⭐ VIP</option>
+                            <option value="Prospecto">🎯 Prospecto</option>
+                            <option value="Recurrente">♻️ Recurrente</option>
+                            <option value="Pago Pendiente">💳 Pago Pendiente</option>
+                            <option value="Corporativo">🏢 Corporativo</option>
+                            <option value="Nuevo">✨ Nuevo</option>
+                        </select>
+                        <div class="lg:col-span-2 flex items-center justify-end gap-1 bg-[#0d1110] border border-slate-800 rounded-xl p-1">
+                            <button type="button" id="crm-view-grid-btn" onclick="pfSetContactsViewMode('grid')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"><i class="fa-solid fa-grip mr-1"></i>Cards</button>
+                            <button type="button" id="crm-view-table-btn" onclick="pfSetContactsViewMode('table')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition"><i class="fa-solid fa-table-list mr-1"></i>Tabla</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenedor de contactos (Tarjetas o Tabla) -->
+                <div id="contacts-container"></div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 13: AGENDA & TAREAS DE SEGUIMIENTO                          -->
+        <!-- ================================================================= -->
+        <main id="view-tasks" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/75 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-list-check text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Agenda, Tareas &amp; Seguimientos</h2>
+                            <p class="text-xs text-slate-400 truncate">Programa llamadas, cobros y check-ins vinculados a tus clientes reales en <strong id="tasks-tenant-name" class="text-emerald-400">—</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfExportTasksCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-csv text-emerald-400"></i><span>CSV</span></button>
+                        <button type="button" onclick="pfToggleTaskFormCard()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plus"></i><span>Nueva Tarea</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetTaskFilter('pending')" id="tsk-kpi-btn-pending" class="pf-admin-kpi pf-admin-kpi-active p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-sky-400">Pendientes</p><p id="tsk-kpi-pending" class="text-2xl font-extrabold text-white mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-clock text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetTaskFilter('today')" id="tsk-kpi-btn-today" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-amber-400">Para Hoy</p><p id="tsk-kpi-today" class="text-2xl font-extrabold text-amber-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-day text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetTaskFilter('overdue')" id="tsk-kpi-btn-overdue" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-rose-400">Vencidas</p><p id="tsk-kpi-overdue" class="text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetTaskFilter('done')" id="tsk-kpi-btn-done" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div><p class="text-[11px] font-semibold text-emerald-400">Completadas</p><p id="tsk-kpi-done" class="text-2xl font-extrabold text-emerald-300 mt-0.5 font-mono">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/65 border border-emerald-500/35 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-circle-check text-sm"></i></div>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Form + Lista de Tareas -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div id="tasks-form-card" class="pf-admin-card p-5 space-y-3 text-xs">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-calendar-plus text-emerald-400"></i><span id="tsk-form-title">Programar Nueva Tarea / Seguimiento</span></h3>
+                                <button type="button" onclick="pfResetTaskForm()" class="text-slate-400 hover:text-white text-[11px] font-semibold">Limpiar</button>
+                            </div>
+                            <form onsubmit="pfSaveTaskForm(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                <input type="hidden" id="tsk-edit-id">
+                                <div class="sm:col-span-7"><label class="block font-semibold text-slate-300 mb-1">Tarea *</label><input id="tsk-title" required type="text" placeholder="Ej. Confirmar pago móvil y enviar recibo PDF" class="w-full rounded-xl px-3 py-2 border"></div>
+                                <div class="sm:col-span-5"><label class="block font-semibold text-slate-300 mb-1">Cliente vinculado</label><select id="tsk-chat-id" class="w-full rounded-xl px-3 py-2 border font-semibold"></select></div>
+                                <div class="sm:col-span-4"><label class="block font-semibold text-slate-300 mb-1">Fecha límite *</label><input id="tsk-due-date" required type="date" class="w-full rounded-xl px-3 py-2 border"></div>
+                                <div class="sm:col-span-2"><label class="block font-semibold text-slate-300 mb-1">Hora</label><input id="tsk-due-time" type="time" value="14:00" class="w-full rounded-xl px-2.5 py-2 border"></div>
+                                <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Prioridad</label><select id="tsk-priority" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Baja">Baja</option></select></div>
+                                <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Tipo</label><select id="tsk-type" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="WhatsApp">WhatsApp</option><option value="Llamada">Llamada</option><option value="Cobro">Cobro</option><option value="Cotización">Cotización</option><option value="Soporte">Soporte</option><option value="Seguimiento">Seguimiento</option></select></div>
+                                <div class="sm:col-span-9"><input id="tsk-note" type="text" placeholder="Nota o contexto rápido (opcional)..." class="w-full rounded-xl px-3 py-2 border"></div>
+                                <div class="sm:col-span-3"><button type="submit" id="tsk-submit-btn" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition">Guardar tarea</button></div>
+                            </form>
+                        </div>
+
+                        <!-- Filtros -->
+                        <div class="pf-admin-card p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex flex-wrap gap-1.5" id="tsk-filter-pills">
+                                <button type="button" data-tfilter="all" onclick="pfSetTaskFilter('all')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Todas</button>
+                                <button type="button" data-tfilter="pending" onclick="pfSetTaskFilter('pending')" class="pf-v44-pill-active px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 transition">Pendientes</button>
+                                <button type="button" data-tfilter="today" onclick="pfSetTaskFilter('today')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Hoy</button>
+                                <button type="button" data-tfilter="overdue" onclick="pfSetTaskFilter('overdue')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Vencidas</button>
+                                <button type="button" data-tfilter="done" onclick="pfSetTaskFilter('done')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Hechas</button>
+                            </div>
+                            <input id="tsk-search" type="text" oninput="renderTasksView()" placeholder="Buscar tarea o cliente..." class="flex-1 min-w-[160px] rounded-lg px-3 py-1.5 border bg-[#0d1110]">
+                        </div>
+
+                        <div id="tasks-list-container" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Columna Derecha: Sugeridos desde chats/tickets activos -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="pf-admin-card p-5 space-y-3">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2 pb-2 border-b border-slate-800/80"><i class="fa-solid fa-lightbulb text-amber-400"></i>Sugeridos para Agendar</h3>
+                            <p class="text-[11px] text-slate-400">Chats con mensajes sin leer, pagos pendientes o alerta de escalamiento.</p>
+                            <div id="tasks-suggestions-list" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 14: GUIONES, PLANTILLAS /SLASH & CALCULADORA COMERCIAL      -->
+        <!-- ================================================================= -->
+        <main id="view-templates" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/75 border border-violet-500/40 text-violet-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Guiones, Atajos <code>/slash</code> &amp; Pagos</h2>
+                            <p class="text-xs text-slate-400 truncate">Biblioteca completa sincronizada con el compositor de Bandeja Omnicanal · Vista previa real con variables</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openBcvModal()" class="px-3 py-2 bg-amber-950/65 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-xs font-bold rounded-xl"><i class="fa-solid fa-coins mr-1"></i>Tasa BCV</button>
+                        <button type="button" onclick="document.getElementById('tpl-cmd')?.focus()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Nuevo Guión</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Editor + Tarjetas de Plantillas -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div id="tpl-form-card" class="pf-admin-card p-5 space-y-3 text-xs">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-wand-sparkles text-violet-400"></i>Crear o Editar Atajo <code>/slash</code></h3>
+                                <button type="button" onclick="pfResetTplForm()" class="text-[11px] text-slate-400 hover:text-white font-semibold">Limpiar</button>
+                            </div>
+                            <form onsubmit="pfSaveTemplateViewForm(event)" class="space-y-2.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                    <div class="sm:col-span-4"><label class="block font-semibold text-slate-300 mb-1">Comando *</label><input id="tpl-cmd" required type="text" placeholder="/bienvenida" oninput="pfUpdateTplLivePreview()" class="w-full rounded-xl px-3 py-2 font-mono border"></div>
+                                    <div class="sm:col-span-8"><label class="block font-semibold text-slate-300 mb-1">Título *</label><input id="tpl-title" required type="text" placeholder="Saludo de bienvenida ventas" class="w-full rounded-xl px-3 py-2 border"></div>
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-300 mb-1">Mensaje de la plantilla *</label>
+                                    <textarea id="tpl-body" required rows="3" oninput="pfUpdateTplLivePreview()" placeholder="Hola {{cliente}}, te atiende {{agente}} de {{empresa}}..." class="w-full rounded-xl p-3 border"></textarea>
+                                    <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                        <span class="text-[10px] text-slate-500 font-semibold mr-0.5 self-center">Insertar variable:</span>
+                                        <button type="button" onclick="pfInsertTplVar('{{cliente}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{cliente}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{telefono}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{telefono}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{empresa}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{empresa}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{tasa_bcv}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{tasa_bcv}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{pago_movil}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{pago_movil}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{zelle}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{zelle}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{binance}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{binance}}</button>
+                                        <button type="button" onclick="pfInsertTplVar('{{agente}}')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] font-mono">{{agente}}</button>
+                                    </div>
+                                </div>
+                                <div id="tpl-live-preview-box" class="hidden p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-[11px] text-emerald-100 whitespace-pre-line"></div>
+                                <div class="flex justify-end"><button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition"><i class="fa-solid fa-floppy-disk mr-1"></i>Guardar Plantilla</button></div>
+                            </form>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="relative flex-1 min-w-[200px]">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                                <input id="tpl-search" type="text" oninput="renderTemplatesView()" placeholder="Buscar atajo, palabra clave o contenido..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs">
+                            </div>
+                            <span id="tpl-count-pill" class="px-3 py-2 rounded-xl bg-[#0d1110] border border-slate-800 text-[11px] font-mono text-violet-300 font-bold">0 atajos</span>
+                        </div>
+
+                        <div id="tpl-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- Columna Derecha: Datos de Pago (solo lectura) + Calculadora Comercial Descuento/IVA -->
+                    <div class="lg:col-span-4 space-y-5">
+                        <div class="pf-admin-card p-5 space-y-3 text-xs">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2 pb-2 border-b border-slate-800/80"><i class="fa-solid fa-building-columns text-emerald-400"></i>Datos de Pago (1 clic)</h3>
+                            <div id="tpl-payments-box" class="space-y-2"></div>
+                        </div>
+
+                        <div class="pf-admin-card p-5 space-y-3 text-xs">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2 pb-2 border-b border-slate-800/80"><i class="fa-solid fa-calculator text-amber-400"></i>Calculadora Rápida de Venta</h3>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Precio base USD</label><input id="tpl-calc-base" type="number" step="0.01" min="0" value="100" oninput="pfUpdateSaleCalc()" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                                <div><label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Descuento (%)</label><input id="tpl-calc-disc" type="number" step="1" min="0" max="90" value="0" oninput="pfUpdateSaleCalc()" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer"><input id="tpl-calc-iva" type="checkbox" onchange="pfUpdateSaleCalc()" class="accent-emerald-500 w-3.5 h-3.5"><span>Incluir IVA (+16%)</span></label>
+                            <div id="tpl-calc-result" class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-1 font-mono text-[11.5px]"></div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="pfCopySaleCalc()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar desglose</button>
+                                <button type="button" onclick="pfSendSaleCalcToChat()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -8970,6 +9680,87 @@
         </div>
     </div>
 
+
+    <!-- Modal v44: Editar Etiquetas, Estado VIP y Notas de Contacto CRM -->
+    <div id="modal-crm-contact" onclick="if(event.target===this) closeModal('modal-crm-contact')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-5 shadow-2xl border border-cyan-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-cyan-950/75 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-tags text-xs"></i></span>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-white text-sm truncate">Ficha &amp; Etiquetas CRM</h3>
+                        <p id="mcrm-sub" class="text-[10.5px] text-slate-400 truncate">—</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-crm-contact')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSaveContactMetaModal(event)" class="space-y-3">
+                <input type="hidden" id="mcrm-chat-id">
+                <label class="flex items-center justify-between p-3 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer">
+                    <span class="font-bold text-amber-300 inline-flex items-center gap-2"><i class="fa-solid fa-star"></i>Marcar como Cliente VIP / Destacado</span>
+                    <input type="checkbox" id="mcrm-vip" class="accent-amber-500 w-4 h-4">
+                </label>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1.5">Etiquetas rápidas</label>
+                    <div id="mcrm-tags-grid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Área</label>
+                        <select id="mcrm-area" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                            <option value="Ventas">Ventas</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Facturación">Facturación</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Ciudad / País</label>
+                        <input id="mcrm-city" type="text" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Notas CRM del cliente</label>
+                    <textarea id="mcrm-notes" rows="3" placeholder="Preferencias, horarios, historial comercial..." class="w-full rounded-xl p-2.5 border bg-[#0d1110]"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-crm-contact')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Guardar Ficha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal v44: Agendar Tarea Rápida desde cualquier vista -->
+    <div id="modal-task-quick" onclick="if(event.target===this) closeModal('modal-task-quick')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-5 shadow-2xl border border-amber-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-amber-950/75 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-plus text-xs"></i></span>
+                    <div><h3 class="font-bold text-white text-sm">Agendar Seguimiento</h3><p class="text-[10.5px] text-slate-400">Aparece en Mi Panel y en Agenda &amp; Tareas</p></div>
+                </div>
+                <button type="button" onclick="closeModal('modal-task-quick')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSaveQuickTaskModal(event)" class="space-y-3">
+                <div><label class="block font-semibold text-slate-300 mb-1">¿Qué necesitas hacer? *</label><input id="mtq-title" required type="text" placeholder="Ej. Llamar para cerrar cotización" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                <div><label class="block font-semibold text-slate-300 mb-1">Cliente</label><select id="mtq-chat-id" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"></select></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Fecha *</label><input id="mtq-date" required type="date" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Hora</label><input id="mtq-time" type="time" value="15:00" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Prioridad</label><select id="mtq-priority" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Baja">Baja</option></select></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Tipo</label><select id="mtq-type" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"><option value="WhatsApp">WhatsApp</option><option value="Llamada">Llamada</option><option value="Cobro">Cobro</option><option value="Cotización">Cotización</option><option value="Soporte">Soporte</option><option value="Seguimiento">Seguimiento</option></select></div>
+                </div>
+                <div><label class="block font-semibold text-slate-300 mb-1">Nota breve</label><input id="mtq-note" type="text" placeholder="Opcional..." class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-task-quick')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold">Agendar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal: Selector rápido de Catálogo dentro del Chat -->
     <div id="modal-catalog-picker" onclick="if(event.target===this) closeModal('modal-catalog-picker')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
         <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-cyan-500/35 overflow-hidden text-xs">
@@ -9654,9 +10445,15 @@
 
         const PF_ADMIN_ROLES = ['SuperAdmin', 'Admin Empresa'];
         const PF_RBAC_MATRIX = {
+            dashboard:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             inbox:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             pulsedesk:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             json:          ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            contacts:      ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            tasks:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            templates:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            catalog:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            campaigns:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             reports:       ['SuperAdmin', 'Admin Empresa'],
             audit:         ['SuperAdmin', 'Admin Empresa'],
             'ai-training': ['SuperAdmin', 'Admin Empresa'],
@@ -9743,6 +10540,13 @@
             const hasAnyAdminPanelItem = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
             pfSetRbacElVisible(document.getElementById('sidebar-admin-heading'), hasAnyAdminPanelItem);
             pfSetRbacElVisible(document.getElementById('mobile-admin-heading'), hasAnyAdminPanelItem);
+
+            // Etiqueta limpia del bloque Comercial: oculta "SaaS" cuando el rol no ve el módulo SaaS
+            const commTxt = pfCanAccessView('saas') ? 'Comercial & SaaS' : 'Comercial & Ventas';
+            const dComm = document.getElementById('sidebar-commercial-heading');
+            const mComm = document.getElementById('mobile-commercial-heading');
+            if (dComm) dComm.textContent = commTxt;
+            if (mComm) mComm.textContent = commTxt;
 
             // Controles de configuración técnica en Centro de Incidencias
             ['openWaConnectBtn', 'openSettingsBtn', 'quickOpenConnectBtn'].forEach(id => {
@@ -10414,7 +11218,7 @@
                 return;
             }
             appState.currentView = view;
-            ['inbox', 'pulsedesk', 'json', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
+            ['dashboard', 'inbox', 'pulsedesk', 'json', 'contacts', 'tasks', 'templates', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
@@ -10436,6 +11240,10 @@
             if (view === 'catalog' && typeof renderCatalogView === 'function') renderCatalogView();
             if (view === 'campaigns' && typeof renderCampaignsView === 'function') renderCampaignsView();
             if (view === 'saas' && typeof renderSaasView === 'function') renderSaasView();
+            if (view === 'dashboard' && typeof renderDashboardView === 'function') renderDashboardView();
+            if (view === 'contacts' && typeof renderContactsView === 'function') renderContactsView();
+            if (view === 'tasks' && typeof renderTasksView === 'function') renderTasksView();
+            if (view === 'templates' && typeof renderTemplatesView === 'function') renderTemplatesView();
             if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             ['inbox', 'pulsedesk', 'json'].forEach(k => {
@@ -17909,6 +18717,11 @@
             if (appState.currentView === 'users') renderUsersPanel();
             if (appState.currentView === 'audit') renderAuditLog();
             if (appState.currentView === 'reports') renderReports();
+            if (typeof pfUpdateOpsSidebarBadges === 'function') pfUpdateOpsSidebarBadges();
+            if (appState.currentView === 'dashboard' && typeof renderDashboardView === 'function') renderDashboardView();
+            if (appState.currentView === 'contacts' && typeof renderContactsView === 'function') renderContactsView();
+            if (appState.currentView === 'tasks' && typeof renderTasksView === 'function') renderTasksView();
+            if (appState.currentView === 'templates' && typeof renderTemplatesView === 'function') renderTemplatesView();
         }
 
         
@@ -39297,6 +40110,1090 @@
         if (form) form.addEventListener('submit', () => setTimeout(syncH, 10));
         window.addEventListener('resize', syncH);
       }
+    })();
+    </script>
+
+    <script>
+    // =========================================================================
+    // v44 · MÓDULOS OPERATIVOS PARA TODOS LOS ROLES (NO-SUPERADMIN FIRST)
+    // Mi Panel · Directorio CRM · Agenda & Tareas · Guiones & Plantillas
+    // =========================================================================
+    (function () {
+      const PF_TASKS_KEY = 'pulseflow_tasks_v1';
+      const PF_SHIFT_KEY = 'pulseflow_shift_prefs_v1';
+      const PF_CRM_TAGS = [
+        { name: 'VIP',            icon: 'fa-star',            cls: 'bg-amber-950/70 text-amber-300 border-amber-500/45' },
+        { name: 'Prospecto',      icon: 'fa-bullseye',        cls: 'bg-sky-950/70 text-sky-300 border-sky-500/40' },
+        { name: 'Recurrente',     icon: 'fa-repeat',          cls: 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40' },
+        { name: 'Pago Pendiente', icon: 'fa-credit-card',     cls: 'bg-rose-950/70 text-rose-300 border-rose-500/45' },
+        { name: 'Corporativo',    icon: 'fa-building',        cls: 'bg-violet-950/70 text-violet-300 border-violet-500/40' },
+        { name: 'Nuevo',          icon: 'fa-wand-magic-sparkles',        cls: 'bg-cyan-950/75 text-cyan-300 border-cyan-500/40' }
+      ];
+
+      let crmQuickFilter = 'all';
+      let crmViewMode = 'grid';
+      let taskFilter = 'pending';
+      let modalSelectedTags = new Set();
+
+      const todayIso = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const safeCsvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+
+      const downloadCsvUtf8 = (filename, headers, rows) => {
+        const csv = '\uFEFF' + [headers.map(safeCsvCell).join(','), ...rows.map(r => r.map(safeCsvCell).join(','))].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      // --- Almacén local de preferencias de turno ---
+      function loadShiftPrefs() {
+        try { return JSON.parse(localStorage.getItem(PF_SHIFT_KEY) || '{}') || {}; } catch (_) { return {}; }
+      }
+      function saveShiftPrefs(obj) {
+        try { localStorage.setItem(PF_SHIFT_KEY, JSON.stringify(obj || {})); } catch (_) {}
+      }
+      function getUserPrefKey() {
+        const u = getCurrentUser() || {};
+        return (u.email || u.id || 'default').toLowerCase();
+      }
+      function getUserPrefs() {
+        const all = loadShiftPrefs();
+        return all[getUserPrefKey()] || { status: 'disponible', dailyGoal: 15, scratchpad: '' };
+      }
+      function updateUserPrefs(patch) {
+        const all = loadShiftPrefs();
+        const k = getUserPrefKey();
+        all[k] = Object.assign({ status: 'disponible', dailyGoal: 15, scratchpad: '' }, all[k] || {}, patch);
+        saveShiftPrefs(all);
+        return all[k];
+      }
+
+      // --- Almacén local de tareas por empresa ---
+      function loadAllTasks() {
+        try { return JSON.parse(localStorage.getItem(PF_TASKS_KEY) || '{}') || {}; } catch (_) { return {}; }
+      }
+      function getTenantTasks(tid) {
+        const id = tid || (getTenant() && getTenant().id) || 'default';
+        const all = loadAllTasks();
+        if (!Array.isArray(all[id])) return [];
+        return all[id];
+      }
+      function saveTenantTasks(list, tid) {
+        const id = tid || (getTenant() && getTenant().id) || 'default';
+        const all = loadAllTasks();
+        all[id] = Array.isArray(list) ? list : [];
+        try { localStorage.setItem(PF_TASKS_KEY, JSON.stringify(all)); } catch (_) {}
+      }
+
+      function populateChatSelect(selId, selectedChatId = '') {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const t = getTenant();
+        const chats = (t && Array.isArray(t.chats)) ? t.chats : [];
+        sel.innerHTML = `<option value="">— Sin cliente vinculado —</option>` + chats.map(c =>
+          `<option value="${escapeHtml(c.id)}" ${c.id === selectedChatId ? 'selected' : ''}>${escapeHtml(c.name || 'Contacto')} (${escapeHtml(c.phone || c.channel || '')})</option>`
+        ).join('');
+      }
+
+      function getTagMeta(name) {
+        return PF_CRM_TAGS.find(x => x.name === name) || { name, icon: 'fa-tag', cls: 'bg-slate-800/75 text-slate-300 border-slate-700' };
+      }
+
+      function getShiftColorInfo(status) {
+        if (status === 'ocupado') return { dot: '#f59e0b', label: 'Ocupado' };
+        if (status === 'pausa') return { dot: '#94a3b8', label: 'En pausa' };
+        return { dot: '#10b981', label: 'Disponible' };
+      }
+
+      // --- Actualizar contadores laterales & punto de turno ---
+      window.pfUpdateOpsSidebarBadges = function () {
+        const t = getTenant();
+        const chats = (t && Array.isArray(t.chats)) ? t.chats : [];
+        const tasks = getTenantTasks();
+        const pendingTasks = tasks.filter(x => !x.done).length;
+        const ext = t ? pfEnsureTenantExt(t) : { quickReplies: [] };
+        const tplCount = Array.isArray(ext.quickReplies) ? ext.quickReplies.length : 0;
+
+        const cBadge = document.getElementById('sidebar-contacts-badge');
+        if (cBadge) {
+          cBadge.textContent = String(chats.length);
+          cBadge.classList.toggle('hidden', chats.length === 0);
+        }
+        const tBadge = document.getElementById('sidebar-tasks-badge');
+        if (tBadge) {
+          tBadge.textContent = String(pendingTasks);
+          tBadge.classList.toggle('hidden', pendingTasks === 0);
+        }
+        const tplBadge = document.getElementById('sidebar-templates-badge');
+        if (tplBadge) {
+          tplBadge.textContent = String(tplCount);
+          tplBadge.classList.toggle('hidden', tplCount === 0);
+        }
+
+        const prefs = getUserPrefs();
+        const sInfo = getShiftColorInfo(prefs.status);
+        const sDot = document.getElementById('sidebar-shift-dot');
+        const dDot = document.getElementById('sidebar-dash-dot');
+        if (sDot) { sDot.style.backgroundColor = sInfo.dot; sDot.title = sInfo.label; }
+        if (dDot) { dDot.style.backgroundColor = sInfo.dot; dDot.title = sInfo.label; }
+      };
+
+      // =======================================================================
+      // MÓDULO 1: MI PANEL DEL DÍA (#view-dashboard)
+      // =======================================================================
+      window.pfSetShiftStatus = function (status) {
+        updateUserPrefs({ status });
+        pfUpdateOpsSidebarBadges();
+        pfSyncShiftButtons();
+        const info = getShiftColorInfo(status);
+        showToast(`Estado de turno actualizado: ${info.label}`, 'info');
+      };
+
+      function pfSyncShiftButtons() {
+        const prefs = getUserPrefs();
+        document.querySelectorAll('#dash-shift-group [data-shift]').forEach(btn => {
+          const active = btn.getAttribute('data-shift') === prefs.status;
+          btn.className = active
+            ? 'pf-v44-shift-btn px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm'
+            : 'pf-v44-shift-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1.5 text-slate-400 hover:text-white';
+        });
+      }
+
+      window.pfPromptDailyGoal = function () {
+        const prefs = getUserPrefs();
+        const raw = prompt('Define tu meta diaria (tareas completadas + tickets resueltos hoy):', String(prefs.dailyGoal || 15));
+        if (raw === null) return;
+        const num = Math.max(1, Math.min(200, Math.round(Number(raw) || 15)));
+        updateUserPrefs({ dailyGoal: num });
+        renderDashboardView();
+        showToast(`Meta diaria fijada en ${num}.`, 'success');
+      };
+
+      window.pfSaveDashScratchpad = function (val) {
+        updateUserPrefs({ scratchpad: String(val || '') });
+        const el = document.getElementById('dash-notes-saved');
+        if (el) el.textContent = `Guardado ${new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })}`;
+      };
+
+      window.pfClearDashScratchpad = function () {
+        const el = document.getElementById('dash-scratchpad');
+        if (el) el.value = '';
+        updateUserPrefs({ scratchpad: '' });
+        showToast('Notas rápidas limpiadas.', 'info');
+      };
+
+      window.pfDashGoMyAreaInbox = function () {
+        const u = getCurrentUser() || {};
+        const af = document.getElementById('area-filter');
+        if (af && u.area && ['Ventas', 'Soporte', 'Operaciones', 'Facturación'].includes(u.area)) {
+          af.value = u.area;
+          renderChatList();
+        }
+        switchView('inbox');
+      };
+
+      window.pfDashCalcBcv = function (dir) {
+        const usdEl = document.getElementById('dash-calc-usd');
+        const bsEl = document.getElementById('dash-calc-bs');
+        if (!usdEl || !bsEl) return;
+        const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        if (!rate) {
+          if (dir === 'usd') bsEl.value = '';
+          return;
+        }
+        if (dir === 'usd') {
+          const u = Number(usdEl.value || 0);
+          bsEl.value = u ? (u * rate).toFixed(2) : '';
+        } else {
+          const b = Number(bsEl.value || 0);
+          usdEl.value = b ? (b / rate).toFixed(2) : '';
+        }
+      };
+
+      function buildDashBcvText() {
+        const usd = Number(document.getElementById('dash-calc-usd')?.value || 0);
+        const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        if (!rate) return `Monto: $${usd.toFixed(2)} USD (tasa BCV por confirmar).`;
+        const bs = usd * rate;
+        return `Total: $${usd.toFixed(2)} USD · ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs. (Tasa oficial BCV: ${rate.toFixed(4)} Bs/USD).`;
+      }
+      window.pfDashCopyBcvConversion = function () { copyText(buildDashBcvText()); };
+      window.pfDashSendBcvToChat = function () {
+        const txt = buildDashBcvText();
+        switchView('inbox');
+        const inp = document.getElementById('message-input');
+        if (inp) { inp.value = txt; inp.focus(); showToast('Conversión BCV insertada en el chat.', 'success'); }
+        else copyText(txt);
+      };
+
+      window.pfUseTemplateInChat = function (idx) {
+        const ext = pfEnsureTenantExt(getTenant());
+        const r = (ext.quickReplies || [])[idx];
+        if (!r) return;
+        const text = typeof pfInterpolateVars === 'function' ? pfInterpolateVars(r.body) : r.body;
+        switchView('inbox');
+        const inp = document.getElementById('message-input');
+        if (inp) {
+          inp.value = text;
+          inp.focus();
+          showToast(`Plantilla ${r.cmd} lista para enviar.`, 'success');
+        } else {
+          copyText(text);
+        }
+      };
+
+      window.renderDashboardView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const ext = pfEnsureTenantExt(t);
+        const u = getCurrentUser() || {};
+        const chats = Array.isArray(t.chats) ? t.chats : [];
+        const cards = (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.getCards === 'function') ? window.__pfIncidentsApi.getCards() : [];
+        const tasks = getTenantTasks();
+        const today = todayIso();
+
+        const hr = new Date().getHours();
+        const greet = hr < 12 ? 'Buenos días' : (hr < 19 ? 'Buenas tardes' : 'Buenas noches');
+        const firstName = String(u.name || 'Equipo').split(' ')[0];
+        const gEl = document.getElementById('dash-greeting-title');
+        if (gEl) gEl.textContent = `${greet}, ${firstName}`;
+        const rEl = document.getElementById('dash-role-pill');
+        if (rEl) rEl.textContent = u.role || 'Usuario';
+        const tnEl = document.getElementById('dash-tenant-name');
+        if (tnEl) tnEl.textContent = t.name || 'PulseFlow';
+        const clkEl = document.getElementById('dash-clock-label');
+        if (clkEl) clkEl.textContent = new Date().toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long' });
+
+        pfSyncShiftButtons();
+        const prefs = getUserPrefs();
+        const sp = document.getElementById('dash-scratchpad');
+        if (sp && document.activeElement !== sp) sp.value = prefs.scratchpad || '';
+
+        // KPIs reales
+        const unreadTotal = chats.reduce((s, c) => s + Number(c.unread || 0), 0);
+        const openCards = cards.filter(c => c.status !== 'Resuelto');
+        const urgentCards = openCards.filter(c => c.priority === 'Crítica' || c.priority === 'Alta');
+        const resolvedToday = cards.filter(c => c.status === 'Resuelto' && c.resolvedToday).length;
+        const pendingTasks = tasks.filter(x => !x.done);
+        const dueTodayTasks = pendingTasks.filter(x => x.dueDate === today);
+        const doneTasksToday = tasks.filter(x => x.done && x.doneDate === today).length;
+        const progressDone = doneTasksToday + resolvedToday;
+        const goal = Number(prefs.dailyGoal || 15);
+        const pct = Math.min(100, Math.round((progressDone / Math.max(1, goal)) * 100));
+
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('dash-kpi-unread', unreadTotal);
+        setTxt('dash-kpi-chats', chats.length);
+        setTxt('dash-kpi-area-sub', u.area ? `Mi área: ${u.area}` : 'Todas las áreas');
+        setTxt('dash-kpi-tickets', openCards.length);
+        setTxt('dash-kpi-urgent', urgentCards.length);
+        setTxt('dash-kpi-tasks', pendingTasks.length);
+        setTxt('dash-kpi-tasks-sub', `${dueTodayTasks.length} para hoy`);
+        const rateTxt = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? `${pfBcvState.usd.toFixed(2)} Bs.` : 'Consultar';
+        setTxt('dash-kpi-bcv', rateTxt);
+        setTxt('dash-bcv-rate-pill', `BCV: ${rateTxt}`);
+        setTxt('dash-goal-text', `${progressDone} / ${goal} (${pct}%)`);
+        const gBar = document.getElementById('dash-goal-bar');
+        if (gBar) gBar.style.width = `${pct}%`;
+
+        pfDashCalcBcv('usd');
+
+        // Cola prioritaria de chats
+        const pBox = document.getElementById('dash-priority-chats');
+        if (pBox) {
+          const prio = chats.slice().sort((a, b) => {
+            const score = (x) => (Number(x.unread || 0) > 0 ? 100 : 0) + (x.sentiment === 'critico' ? 80 : (x.sentiment === 'frustrado' ? 40 : 0)) + (x.vip ? 20 : 0) + (Number(x.unread || 0));
+            return score(b) - score(a);
+          }).slice(0, 5);
+          if (!prio.length) {
+            pBox.innerHTML = `<div class="p-4 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-center text-xs text-slate-400">No hay conversaciones registradas todavía.</div>`;
+          } else {
+            pBox.innerHTML = prio.map(c => {
+              const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+              const lastM = (c.messages || [])[(c.messages || []).length - 1];
+              const prevTxt = lastM ? (lastM.text || (lastM.filename ? '📎 ' + lastM.filename : 'Adjunto')) : 'Sin mensajes';
+              const badge = Number(c.unread || 0) > 0
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">${c.unread}</span>`
+                : (c.sentiment === 'critico' ? `<span class="px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-500/40 text-[10px] font-bold shrink-0">Escalar</span>` : '');
+              return `
+                <button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(c.id)}');" class="w-full p-2.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/45 border border-slate-800 hover:border-emerald-500/40 flex items-center gap-3 text-left transition">
+                  <div class="w-9 h-9 rounded-full bg-emerald-950/90 border border-emerald-500/35 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(getInitials(c.name || 'C'))}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="font-bold text-white text-xs truncate">${escapeHtml(c.name || 'Contacto')}</span>
+                      ${c.vip ? '<i class="fa-solid fa-star text-amber-400 text-[9.5px] shrink-0"></i>' : ''}
+                      <span class="text-[10px] text-slate-500 shrink-0"><i class="${cm.icon}"></i></span>
+                      <span class="text-[9.5px] text-emerald-400/90 font-semibold truncate">${escapeHtml(c.area || '')}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(prevTxt)}</p>
+                  </div>
+                  ${badge}
+                </button>`;
+            }).join('');
+          }
+        }
+
+        // Tickets abiertos
+        const tBox = document.getElementById('dash-open-tickets');
+        if (tBox) {
+          const pRank = { 'Crítica': 4, 'Alta': 3, 'Media': 2, 'Baja': 1 };
+          const topT = openCards.slice().sort((a, b) => (pRank[b.priority] || 0) - (pRank[a.priority] || 0)).slice(0, 4);
+          if (!topT.length) {
+            tBox.innerHTML = `<div class="p-4 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-center text-xs text-slate-400">¡Todo al día! No hay tickets abiertos pendientes.</div>`;
+          } else {
+            tBox.innerHTML = topT.map(tk => {
+              const pCls = tk.priority === 'Crítica' ? 'bg-rose-950/75 text-rose-300 border-rose-500/45' : (tk.priority === 'Alta' ? 'bg-amber-950/75 text-amber-300 border-amber-500/45' : 'bg-sky-950/65 text-sky-300 border-sky-500/35');
+              return `
+                <button type="button" onclick="switchView('pulsedesk'); if(window.__pfIncidentsApi) window.__pfIncidentsApi.openThread('${escapeHtml(tk.id)}');" class="w-full p-2.5 rounded-xl bg-[#0d1110] hover:bg-sky-950/35 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-2 text-left transition">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-white text-xs truncate">${escapeHtml(tk.title || 'Incidencia')}</p>
+                    <p class="text-[10.5px] text-slate-400 truncate mt-0.5">${escapeHtml(tk.client || '')} · ${escapeHtml(tk.status || '')}</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${pCls}">${escapeHtml(tk.priority || 'Media')}</span>
+                </button>`;
+            }).join('');
+          }
+        }
+
+        // Próximas tareas
+        const tkBox = document.getElementById('dash-upcoming-tasks');
+        if (tkBox) {
+          const topTasks = pendingTasks.slice().sort((a, b) => `${a.dueDate} ${a.dueTime}`.localeCompare(`${b.dueDate} ${b.dueTime}`)).slice(0, 4);
+          if (!topTasks.length) {
+            tkBox.innerHTML = `<div class="p-4 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-center text-xs text-slate-400">Sin seguimientos pendientes. Pulsa <strong>+ Agregar</strong> para programar uno.</div>`;
+          } else {
+            tkBox.innerHTML = topTasks.map(tk => {
+              const isOver = tk.dueDate < today;
+              const isToday = tk.dueDate === today;
+              const dBadge = isOver ? 'bg-rose-950/75 text-rose-300 border-rose-500/40' : (isToday ? 'bg-amber-950/70 text-amber-300 border-amber-500/40' : 'bg-[#070908] text-slate-400 border-slate-700');
+              return `
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-center gap-2.5 text-xs">
+                  <button type="button" onclick="pfToggleTaskDone('${escapeHtml(tk.id)}')" class="w-5 h-5 rounded-full border border-slate-600 hover:border-emerald-400 text-transparent hover:text-emerald-400 flex items-center justify-center shrink-0 transition" title="Marcar completada"><i class="fa-solid fa-check text-[9px]"></i></button>
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-white truncate">${escapeHtml(tk.title)}</p>
+                    <p class="text-[10.5px] text-slate-400 truncate">${escapeHtml(tk.type || 'Seguimiento')}${tk.clientName ? ' · ' + escapeHtml(tk.clientName) : ''}</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold shrink-0 ${dBadge}">${isOver ? 'Vencida' : (isToday ? 'Hoy ' + escapeHtml(tk.dueTime || '') : escapeHtml(tk.dueDate.slice(5)))}</span>
+                </div>`;
+            }).join('');
+          }
+        }
+
+        // Datos de pago rápidos
+        const payBox = document.getElementById('dash-payment-chips');
+        if (payBox) {
+          const pm = ext.payments || {};
+          const items = [
+            { label: 'Pago Móvil', val: [pm.pmBank, pm.pmPhone, pm.pmId].filter(Boolean).join(' · '), icon: 'fa-mobile-screen-button', cls: 'text-emerald-300 border-emerald-500/35 bg-emerald-950/50' },
+            { label: 'Zelle', val: pm.zelle, icon: 'fa-bolt', cls: 'text-violet-300 border-violet-500/35 bg-violet-950/50' },
+            { label: 'Binance', val: pm.binance, icon: 'fa-coins', cls: 'text-amber-300 border-amber-500/35 bg-amber-950/50' }
+          ].filter(x => x.val);
+          if (!items.length) {
+            payBox.innerHTML = `<span class="text-[10.5px] text-slate-500">Agrega datos de pago en plantillas <code>/pagomovil</code> o pide al admin configurarlos.</span>`;
+          } else {
+            payBox.innerHTML = items.map(it => `<button type="button" data-copy="${escapeHtml(it.val)}" onclick="copyText(this.dataset.copy)" class="px-2.5 py-1 rounded-lg border text-[10.5px] font-bold inline-flex items-center gap-1.5 hover:brightness-110 transition ${it.cls}" title="Copiar ${escapeHtml(it.label)}"><i class="fa-solid ${it.icon}"></i><span>Copiar ${escapeHtml(it.label)}</span></button>`).join('');
+          }
+        }
+
+        // Atajos rápidos 1 clic
+        const qrBox = document.getElementById('dash-quick-replies-box');
+        if (qrBox) {
+          const qrs = (ext.quickReplies || []).slice(0, 6);
+          qrBox.innerHTML = qrs.map((r, i) => `
+            <button type="button" onclick="pfUseTemplateInChat(${i})" class="pf-chip-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1.5">
+              <span class="font-mono text-amber-400">${escapeHtml(r.cmd)}</span>
+              <span class="text-slate-300 truncate max-w-[110px]">${escapeHtml(r.title)}</span>
+            </button>`).join('') || `<span class="text-xs text-slate-500">No hay plantillas todavía.</span>`;
+        }
+
+        // Barras por canal (carga real de chats)
+        const chBox = document.getElementById('dash-channel-bars');
+        if (chBox) {
+          const counts = {};
+          chats.forEach(c => { counts[c.channel || 'whatsapp'] = (counts[c.channel || 'whatsapp'] || 0) + 1; });
+          const tot = Math.max(1, chats.length);
+          const defs = [
+            ['whatsapp', 'WhatsApp', 'bg-emerald-500'],
+            ['telegram', 'Telegram', 'bg-sky-500'],
+            ['instagram', 'Instagram', 'bg-pink-500'],
+            ['messenger', 'Messenger', 'bg-blue-500'],
+            ['gmail', 'Gmail', 'bg-rose-500']
+          ];
+          chBox.innerHTML = defs.map(([k, lbl, barCls]) => {
+            const cnt = counts[k] || 0;
+            const w = Math.round((cnt / tot) * 100);
+            return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300 font-semibold">${lbl}</span><span class="font-mono text-slate-400">${cnt} (${w}%)</span></div><div class="pf-progress-track"><div class="pf-progress-fill ${barCls}" style="width:${w}%"></div></div></div>`;
+          }).join('');
+        }
+
+        pfUpdateOpsSidebarBadges();
+      };
+
+      // =======================================================================
+      // MÓDULO 2: DIRECTORIO CRM (#view-contacts)
+      // =======================================================================
+      window.pfSetContactQuickFilter = function (f) {
+        crmQuickFilter = f;
+        ['all', 'vip', 'unread', 'followup'].forEach(k => {
+          document.getElementById(`crm-kpi-btn-${k}`)?.classList.toggle('pf-admin-kpi-active', k === f);
+        });
+        renderContactsView();
+      };
+
+      window.pfSetContactsViewMode = function (mode) {
+        crmViewMode = mode === 'table' ? 'table' : 'grid';
+        const g = document.getElementById('crm-view-grid-btn');
+        const tb = document.getElementById('crm-view-table-btn');
+        const act = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition';
+        const idle = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+        if (g) g.className = crmViewMode === 'grid' ? act : idle;
+        if (tb) tb.className = crmViewMode === 'table' ? act : idle;
+        renderContactsView();
+      };
+
+      window.pfToggleContactVip = function (chatId) {
+        const c = (getTenant().chats || []).find(x => x.id === chatId);
+        if (!c) return;
+        c.vip = !c.vip;
+        pfSaveAppState();
+        renderContactsView();
+        if (appState.currentView === 'dashboard') renderDashboardView();
+        showToast(c.vip ? `${c.name} marcado como VIP ⭐` : `Etiqueta VIP quitada de ${c.name}`, 'info');
+      };
+
+      window.pfOpenContactModalForChat = function (chatId) {
+        const c = (getTenant().chats || []).find(x => x.id === chatId);
+        if (!c) { showToast('Selecciona primero un contacto.', 'warning'); return; }
+        document.getElementById('mcrm-chat-id').value = c.id;
+        document.getElementById('mcrm-sub').textContent = `${c.name || 'Cliente'} · ${c.phone || ''}`;
+        document.getElementById('mcrm-vip').checked = Boolean(c.vip);
+        document.getElementById('mcrm-area').value = c.area || 'Soporte';
+        document.getElementById('mcrm-city').value = c.city || '';
+        document.getElementById('mcrm-notes').value = c.notes || '';
+        modalSelectedTags = new Set(Array.isArray(c.tags) ? c.tags : []);
+        renderModalTagButtons();
+        openModal('modal-crm-contact');
+      };
+
+      function renderModalTagButtons() {
+        const box = document.getElementById('mcrm-tags-grid');
+        if (!box) return;
+        box.innerHTML = PF_CRM_TAGS.map(tg => {
+          const on = modalSelectedTags.has(tg.name);
+          return `<button type="button" onclick="pfToggleModalTag('${tg.name}')" class="pf-v44-tag-chip cursor-pointer transition ${on ? tg.cls + ' ring-1 ring-emerald-400/60' : 'bg-[#0d1110] text-slate-400 border-slate-700 hover:text-white'}"><i class="fa-solid ${tg.icon}"></i><span>${tg.name}</span></button>`;
+        }).join('');
+      }
+      window.pfToggleModalTag = function (name) {
+        if (modalSelectedTags.has(name)) modalSelectedTags.delete(name);
+        else modalSelectedTags.add(name);
+        renderModalTagButtons();
+      };
+
+      window.pfSaveContactMetaModal = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('mcrm-chat-id').value;
+        const c = (getTenant().chats || []).find(x => x.id === id);
+        if (!c) return;
+        c.vip = Boolean(document.getElementById('mcrm-vip').checked);
+        c.tags = Array.from(modalSelectedTags);
+        c.area = document.getElementById('mcrm-area').value;
+        c.city = document.getElementById('mcrm-city').value.trim() || c.city || '';
+        c.notes = document.getElementById('mcrm-notes').value.trim();
+        pfSaveAppState();
+        closeModal('modal-crm-contact');
+        renderChatList();
+        renderActiveChat();
+        if (appState.currentView === 'contacts') renderContactsView();
+        if (appState.currentView === 'dashboard') renderDashboardView();
+        showToast(`Ficha de ${c.name} actualizada.`, 'success');
+      };
+
+      window.pfEscalateContactById = function (chatId) {
+        const c = (getTenant().chats || []).find(x => x.id === chatId);
+        if (!c || !window.__pfIncidentsApi || typeof window.__pfIncidentsApi.createFromChat !== 'function') return;
+        const created = window.__pfIncidentsApi.createFromChat(c, (CHANNEL_META[c.channel] && CHANNEL_META[c.channel].name) || c.channel);
+        if (created) {
+          showToast(`Incidencia creada para ${c.name}.`, 'success', () => {
+            switchView('pulsedesk');
+            window.__pfIncidentsApi.openThread(created.id);
+          });
+        }
+      };
+
+      window.pfQuoteContactById = function (chatId) {
+        selectChat(chatId);
+        openQuoteModalForActiveChat();
+      };
+
+      window.pfExportContactsCSV = function () {
+        const chats = (getTenant().chats || []);
+        if (!chats.length) { showToast('No hay contactos para exportar.', 'warning'); return; }
+        downloadCsvUtf8(
+          `directorio_crm_${getTenant().id}_${todayIso()}.csv`,
+          ['Nombre', 'Teléfono', 'Canal', 'Área', 'Ciudad', 'VIP', 'Etiquetas', 'Sin Leer', 'Notas'],
+          chats.map(c => [c.name, c.phone, c.channel, c.area, c.city, c.vip ? 'Sí' : 'No', (c.tags || []).join(' | '), c.unread || 0, c.notes || ''])
+        );
+        showToast(`Directorio exportado (${chats.length} contactos).`, 'success');
+      };
+
+      window.renderContactsView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const tn = document.getElementById('contacts-tenant-name');
+        if (tn) tn.textContent = t.name || 'PulseFlow';
+        const allChats = Array.isArray(t.chats) ? t.chats : [];
+        const followCount = allChats.filter(c => (c.tags || []).includes('Pago Pendiente') || c.sentiment === 'frustrado' || c.sentiment === 'critico').length;
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('crm-kpi-total', allChats.length);
+        setTxt('crm-kpi-vip', allChats.filter(c => c.vip || (c.tags || []).includes('VIP')).length);
+        setTxt('crm-kpi-unread', allChats.filter(c => Number(c.unread || 0) > 0).length);
+        setTxt('crm-kpi-followup', followCount);
+
+        const q = (document.getElementById('crm-search')?.value || '').toLowerCase();
+        const ch = document.getElementById('crm-channel-filter')?.value || 'all';
+        const ar = document.getElementById('crm-area-filter')?.value || 'all';
+        const tg = document.getElementById('crm-tag-filter')?.value || 'all';
+
+        const list = allChats.filter(c => {
+          if (crmQuickFilter === 'vip' && !(c.vip || (c.tags || []).includes('VIP'))) return false;
+          if (crmQuickFilter === 'unread' && Number(c.unread || 0) <= 0) return false;
+          if (crmQuickFilter === 'followup' && !((c.tags || []).includes('Pago Pendiente') || c.sentiment === 'frustrado' || c.sentiment === 'critico')) return false;
+          if (ch !== 'all' && c.channel !== ch) return false;
+          if (ar !== 'all' && c.area !== ar) return false;
+          if (tg !== 'all' && !(c.tags || []).includes(tg) && !(tg === 'VIP' && c.vip)) return false;
+          if (q && !`${c.name} ${c.phone} ${c.city} ${c.area} ${c.notes} ${(c.tags || []).join(' ')}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const box = document.getElementById('contacts-container');
+        if (!box) return;
+        if (!list.length) {
+          box.innerHTML = `<div class="pf-admin-card p-10 text-center text-slate-400 text-xs space-y-2"><i class="fa-solid fa-address-book text-3xl text-cyan-500/40"></i><p>No hay contactos que coincidan con los filtros actuales.</p></div>`;
+          return;
+        }
+
+        if (crmViewMode === 'table') {
+          box.innerHTML = `
+            <div class="pf-admin-card overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                    <tr>
+                      <th class="p-3">Cliente</th>
+                      <th class="p-3">Canal</th>
+                      <th class="p-3">Área</th>
+                      <th class="p-3">Etiquetas</th>
+                      <th class="p-3">Msgs</th>
+                      <th class="p-3 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/80">
+                    ${list.map(c => {
+                      const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+                      const tagsHtml = (c.tags || []).map(tn => { const m = getTagMeta(tn); return `<span class="pf-v44-tag-chip border ${m.cls}">${escapeHtml(tn)}</span>`; }).join(' ');
+                      return `
+                        <tr class="hover:bg-[#0d1110] transition">
+                          <td class="p-3"><div class="flex items-center gap-2"><button type="button" onclick="pfToggleContactVip('${escapeHtml(c.id)}')" class="${c.vip ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}" title="VIP"><i class="fa-solid fa-star"></i></button><div><strong class="text-white block">${escapeHtml(c.name)}</strong><span class="text-[10.5px] font-mono text-slate-400">${escapeHtml(c.phone || '')}</span></div></div></td>
+                          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cm.pill}"><i class="${cm.icon} mr-1"></i>${cm.name}</span></td>
+                          <td class="p-3 text-emerald-300 font-semibold">${escapeHtml(c.area || '—')}</td>
+                          <td class="p-3"><div class="flex flex-wrap gap-1">${tagsHtml || '<span class="text-slate-500 text-[10px]">—</span>'}</div></td>
+                          <td class="p-3 font-mono text-slate-300">${(c.messages || []).length}${Number(c.unread || 0) > 0 ? ` <span class="text-emerald-400 font-bold">(${c.unread}!)</span>` : ''}</td>
+                          <td class="p-3 text-right whitespace-nowrap space-x-1">
+                            <button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(c.id)}');" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10.5px]">Chat</button>
+                            <button type="button" onclick="pfOpenContactModalForChat('${escapeHtml(c.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-cyan-300 text-[10.5px]" title="Etiquetas"><i class="fa-solid fa-tags"></i></button>
+                            <button type="button" onclick="pfOpenQuickTaskModalForChat('${escapeHtml(c.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-amber-300 text-[10.5px]" title="Agendar"><i class="fa-solid fa-calendar-plus"></i></button>
+                          </td>
+                        </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        } else {
+          box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${list.map(c => {
+            const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+            const tagsHtml = (c.tags || []).map(tn => { const m = getTagMeta(tn); return `<span class="pf-v44-tag-chip border ${m.cls}"><i class="fa-solid ${m.icon} text-[9px]"></i>${escapeHtml(tn)}</span>`; }).join('');
+            return `
+              <div class="pf-admin-card p-4 flex flex-col justify-between gap-3 text-xs">
+                <div class="space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(getInitials(c.name || 'C'))}</div>
+                      <div class="min-w-0">
+                        <h4 class="font-bold text-white text-sm truncate">${escapeHtml(c.name || 'Contacto')}</h4>
+                        <p class="text-[11px] font-mono text-slate-400 truncate">${escapeHtml(c.phone || '—')}</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="pfToggleContactVip('${escapeHtml(c.id)}')" class="w-8 h-8 rounded-lg bg-[#0d1110] border border-slate-800 flex items-center justify-center shrink-0 transition ${c.vip ? 'text-amber-400 border-amber-500/40' : 'text-slate-500 hover:text-amber-300'}" title="Destacar VIP"><i class="fa-solid fa-star text-xs"></i></button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cm.pill}"><i class="${cm.icon} mr-1"></i>${cm.name}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#0d1110] border border-slate-700 text-emerald-300 text-[10px] font-semibold">${escapeHtml(c.area || 'Soporte')}</span>
+                    ${Number(c.unread || 0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">${c.unread} sin leer</span>` : ''}
+                    ${tagsHtml}
+                  </div>
+                  ${c.notes ? `<p class="text-[11px] text-slate-400 bg-[#0d1110] border border-slate-800/80 rounded-xl p-2 line-clamp-2">${escapeHtml(c.notes)}</p>` : ''}
+                </div>
+                <div class="pf-v44-card-btns pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                  <button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(c.id)}');" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center justify-center gap-1 transition"><i class="fa-brands fa-whatsapp"></i><span>Chat</span></button>
+                  <button type="button" onclick="pfOpenContactModalForChat('${escapeHtml(c.id)}')" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-cyan-950/60 border border-slate-700 text-cyan-300 flex items-center justify-center transition" title="Etiquetas y ficha"><i class="fa-solid fa-tags"></i></button>
+                  <button type="button" onclick="pfOpenQuickTaskModalForChat('${escapeHtml(c.id)}')" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-amber-300 flex items-center justify-center transition" title="Agendar seguimiento"><i class="fa-solid fa-calendar-plus"></i></button>
+                  <button type="button" onclick="pfQuoteContactById('${escapeHtml(c.id)}')" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-amber-400 flex items-center justify-center transition" title="Cotizar PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                  <button type="button" onclick="pfEscalateContactById('${escapeHtml(c.id)}')" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-700 text-emerald-300 flex items-center justify-center transition" title="Crear incidencia"><i class="fa-solid fa-ticket"></i></button>
+                  <button type="button" data-copy="${escapeHtml(c.phone || '')}" onclick="copyText(this.dataset.copy)" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center transition" title="Copiar teléfono"><i class="fa-regular fa-copy"></i></button>
+                </div>
+              </div>`;
+          }).join('')}</div>`;
+        }
+        pfUpdateOpsSidebarBadges();
+      };
+
+      // =======================================================================
+      // MÓDULO 3: AGENDA & TAREAS (#view-tasks)
+      // =======================================================================
+      window.pfToggleTaskFormCard = function () {
+        const card = document.getElementById('tasks-form-card');
+        if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('tsk-title')?.focus(); }
+      };
+
+      window.pfResetTaskForm = function () {
+        document.getElementById('tsk-edit-id').value = '';
+        document.getElementById('tsk-title').value = '';
+        document.getElementById('tsk-note').value = '';
+        document.getElementById('tsk-due-date').value = todayIso();
+        document.getElementById('tsk-due-time').value = '14:00';
+        document.getElementById('tsk-priority').value = 'Media';
+        document.getElementById('tsk-type').value = 'WhatsApp';
+        document.getElementById('tsk-form-title').textContent = 'Programar Nueva Tarea / Seguimiento';
+        document.getElementById('tsk-submit-btn').textContent = 'Guardar tarea';
+        populateChatSelect('tsk-chat-id', '');
+      };
+
+      window.pfSetTaskFilter = function (f) {
+        taskFilter = f;
+        document.querySelectorAll('#tsk-filter-pills [data-tfilter]').forEach(b => {
+          const on = b.getAttribute('data-tfilter') === f;
+          b.className = on
+            ? 'pf-v44-pill-active px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 transition'
+            : 'px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition';
+        });
+        ['pending', 'today', 'overdue', 'done'].forEach(k => {
+          document.getElementById(`tsk-kpi-btn-${k}`)?.classList.toggle('pf-admin-kpi-active', k === f);
+        });
+        renderTasksView();
+      };
+
+      function createTaskObj(payload) {
+        const chat = (getTenant().chats || []).find(c => c.id === payload.chatId);
+        const u = getCurrentUser() || {};
+        return {
+          id: 'tsk-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+          title: String(payload.title || '').trim(),
+          chatId: payload.chatId || '',
+          clientName: chat ? (chat.name || '') : (payload.clientName || ''),
+          dueDate: payload.dueDate || todayIso(),
+          dueTime: payload.dueTime || '14:00',
+          priority: payload.priority || 'Media',
+          type: payload.type || 'Seguimiento',
+          note: String(payload.note || '').trim(),
+          done: false,
+          doneDate: '',
+          createdBy: u.name || 'Agente',
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      window.pfSaveTaskForm = function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('tsk-edit-id').value;
+        const list = getTenantTasks();
+        const payload = {
+          title: document.getElementById('tsk-title').value,
+          chatId: document.getElementById('tsk-chat-id').value,
+          dueDate: document.getElementById('tsk-due-date').value,
+          dueTime: document.getElementById('tsk-due-time').value,
+          priority: document.getElementById('tsk-priority').value,
+          type: document.getElementById('tsk-type').value,
+          note: document.getElementById('tsk-note').value
+        };
+        if (editId) {
+          const idx = list.findIndex(x => x.id === editId);
+          if (idx >= 0) {
+            const chat = (getTenant().chats || []).find(c => c.id === payload.chatId);
+            list[idx] = Object.assign({}, list[idx], payload, { clientName: chat ? chat.name : '' });
+          }
+          showToast('Tarea actualizada.', 'success');
+        } else {
+          list.unshift(createTaskObj(payload));
+          showToast('Tarea programada.', 'success');
+        }
+        saveTenantTasks(list);
+        pfResetTaskForm();
+        renderTasksView();
+        pfUpdateOpsSidebarBadges();
+      };
+
+      window.pfOpenQuickTaskModalForChat = function (chatId, prefillTitle = '') {
+        populateChatSelect('mtq-chat-id', chatId || '');
+        document.getElementById('mtq-title').value = prefillTitle || '';
+        document.getElementById('mtq-date').value = todayIso();
+        document.getElementById('mtq-time').value = '15:00';
+        document.getElementById('mtq-note').value = '';
+        openModal('modal-task-quick');
+        setTimeout(() => document.getElementById('mtq-title')?.focus(), 60);
+      };
+
+      window.pfSaveQuickTaskModal = function (e) {
+        e.preventDefault();
+        const list = getTenantTasks();
+        list.unshift(createTaskObj({
+          title: document.getElementById('mtq-title').value,
+          chatId: document.getElementById('mtq-chat-id').value,
+          dueDate: document.getElementById('mtq-date').value,
+          dueTime: document.getElementById('mtq-time').value,
+          priority: document.getElementById('mtq-priority').value,
+          type: document.getElementById('mtq-type').value,
+          note: document.getElementById('mtq-note').value
+        }));
+        saveTenantTasks(list);
+        closeModal('modal-task-quick');
+        pfUpdateOpsSidebarBadges();
+        if (appState.currentView === 'tasks') renderTasksView();
+        if (appState.currentView === 'dashboard') renderDashboardView();
+        showToast('Seguimiento agendado.', 'success');
+      };
+
+      window.pfToggleTaskDone = function (taskId) {
+        const list = getTenantTasks();
+        const tk = list.find(x => x.id === taskId);
+        if (!tk) return;
+        tk.done = !tk.done;
+        tk.doneDate = tk.done ? todayIso() : '';
+        saveTenantTasks(list);
+        pfUpdateOpsSidebarBadges();
+        if (appState.currentView === 'tasks') renderTasksView();
+        if (appState.currentView === 'dashboard') renderDashboardView();
+        showToast(tk.done ? `Completada: ${tk.title}` : `Reabierta: ${tk.title}`, tk.done ? 'success' : 'info');
+      };
+
+      window.pfEditTask = function (taskId) {
+        const tk = getTenantTasks().find(x => x.id === taskId);
+        if (!tk) return;
+        document.getElementById('tsk-edit-id').value = tk.id;
+        document.getElementById('tsk-title').value = tk.title;
+        populateChatSelect('tsk-chat-id', tk.chatId || '');
+        document.getElementById('tsk-due-date').value = tk.dueDate || todayIso();
+        document.getElementById('tsk-due-time').value = tk.dueTime || '14:00';
+        document.getElementById('tsk-priority').value = tk.priority || 'Media';
+        document.getElementById('tsk-type').value = tk.type || 'Seguimiento';
+        document.getElementById('tsk-note').value = tk.note || '';
+        document.getElementById('tsk-form-title').textContent = 'Editar Tarea';
+        document.getElementById('tsk-submit-btn').textContent = 'Actualizar';
+        document.getElementById('tasks-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      window.pfDeleteTask = function (taskId) {
+        const list = getTenantTasks().filter(x => x.id !== taskId);
+        saveTenantTasks(list);
+        pfUpdateOpsSidebarBadges();
+        renderTasksView();
+        if (appState.currentView === 'dashboard') renderDashboardView();
+        showToast('Tarea eliminada.', 'info');
+      };
+
+      window.pfExportTasksCSV = function () {
+        const list = getTenantTasks();
+        if (!list.length) { showToast('No hay tareas para exportar.', 'warning'); return; }
+        downloadCsvUtf8(
+          `agenda_tareas_${getTenant().id}_${todayIso()}.csv`,
+          ['Tarea', 'Cliente', 'Tipo', 'Prioridad', 'Fecha', 'Hora', 'Estado', 'Nota'],
+          list.map(t => [t.title, t.clientName, t.type, t.priority, t.dueDate, t.dueTime, t.done ? 'Completada' : 'Pendiente', t.note])
+        );
+        showToast(`Tareas exportadas (${list.length}).`, 'success');
+      };
+
+      window.renderTasksView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const tn = document.getElementById('tasks-tenant-name');
+        if (tn) tn.textContent = t.name || 'PulseFlow';
+        const dInp = document.getElementById('tsk-due-date');
+        if (dInp && !dInp.value) dInp.value = todayIso();
+        const editId = document.getElementById('tsk-edit-id')?.value;
+        if (!editId) populateChatSelect('tsk-chat-id', document.getElementById('tsk-chat-id')?.value || '');
+
+        const today = todayIso();
+        const all = getTenantTasks();
+        const pending = all.filter(x => !x.done);
+        const dueToday = pending.filter(x => x.dueDate === today);
+        const overdue = pending.filter(x => x.dueDate < today);
+        const done = all.filter(x => x.done);
+
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('tsk-kpi-pending', pending.length);
+        setTxt('tsk-kpi-today', dueToday.length);
+        setTxt('tsk-kpi-overdue', overdue.length);
+        setTxt('tsk-kpi-done', done.length);
+
+        const q = (document.getElementById('tsk-search')?.value || '').toLowerCase();
+        const list = all.filter(x => {
+          if (taskFilter === 'pending' && x.done) return false;
+          if (taskFilter === 'today' && (x.done || x.dueDate !== today)) return false;
+          if (taskFilter === 'overdue' && (x.done || x.dueDate >= today)) return false;
+          if (taskFilter === 'done' && !x.done) return false;
+          if (q && !`${x.title} ${x.clientName} ${x.type} ${x.note}`.toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => Number(a.done) - Number(b.done) || `${a.dueDate} ${a.dueTime}`.localeCompare(`${b.dueDate} ${b.dueTime}`));
+
+        const box = document.getElementById('tasks-list-container');
+        if (box) {
+          if (!list.length) {
+            box.innerHTML = `<div class="pf-admin-card p-8 text-center text-xs text-slate-400 space-y-2"><i class="fa-solid fa-list-check text-3xl text-amber-500/40"></i><p>No hay tareas en esta vista. Programa una arriba o agenda un sugerido a la derecha.</p></div>`;
+          } else {
+            box.innerHTML = list.map(tk => {
+              const isOver = !tk.done && tk.dueDate < today;
+              const isToday = !tk.done && tk.dueDate === today;
+              const pCls = tk.priority === 'Alta' ? 'bg-rose-950/70 text-rose-300 border-rose-500/40' : (tk.priority === 'Media' ? 'bg-amber-950/65 text-amber-300 border-amber-500/40' : 'bg-sky-950/65 text-sky-300 border-sky-500/35');
+              const dCls = isOver ? 'bg-rose-950/75 text-rose-300 border-rose-500/45' : (isToday ? 'bg-amber-950/70 text-amber-300 border-amber-500/45' : 'bg-[#0d1110] text-slate-400 border-slate-700');
+              return `
+                <div class="pf-admin-card p-3.5 flex items-start gap-3 text-xs ${tk.done ? 'pf-v44-task-done' : ''}">
+                  <button type="button" onclick="pfToggleTaskDone('${escapeHtml(tk.id)}')" class="mt-0.5 w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition ${tk.done ? 'bg-emerald-600 border-emerald-500 text-white' : 'border-slate-600 text-transparent hover:border-emerald-400 hover:text-emerald-400'}" title="${tk.done ? 'Reabrir' : 'Completar'}"><i class="fa-solid fa-check text-[10px]"></i></button>
+                  <div class="min-w-0 flex-1 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="pf-v44-task-title font-bold text-white text-sm">${escapeHtml(tk.title)}</span>
+                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${pCls}">${escapeHtml(tk.priority)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-[#0d1110] border border-slate-700 text-slate-300 text-[10px] font-semibold">${escapeHtml(tk.type)}</span>
+                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold ${dCls}">${isOver ? 'Vencida · ' : (isToday ? 'Hoy · ' : '')}${escapeHtml(tk.dueDate)} ${escapeHtml(tk.dueTime || '')}</span>
+                    </div>
+                    ${tk.note ? `<p class="text-[11px] text-slate-400">${escapeHtml(tk.note)}</p>` : ''}
+                    <div class="pf-v44-card-btns flex flex-wrap items-center gap-1.5 pt-0.5">
+                      ${tk.chatId ? `<button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(tk.chatId)}');" class="px-2.5 py-1 rounded-lg bg-emerald-950/65 hover:bg-emerald-900 border border-emerald-500/35 text-emerald-300 font-bold text-[10.5px] inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>${escapeHtml(tk.clientName || 'Abrir chat')}</button>` : ''}
+                      <button type="button" onclick="pfEditTask('${escapeHtml(tk.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 text-[10.5px]"><i class="fa-solid fa-pen"></i></button>
+                      <button type="button" onclick="pfDeleteTask('${escapeHtml(tk.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/45 hover:bg-rose-900/75 border border-rose-500/30 text-rose-300 text-[10.5px]"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('');
+          }
+        }
+
+        // Sugerencias automáticas
+        const sugBox = document.getElementById('tasks-suggestions-list');
+        if (sugBox) {
+          const existingChatIds = new Set(pending.map(x => x.chatId).filter(Boolean));
+          const sugs = (t.chats || []).filter(c => !existingChatIds.has(c.id) && (Number(c.unread || 0) > 0 || (c.tags || []).includes('Pago Pendiente') || c.sentiment === 'frustrado' || c.sentiment === 'critico')).slice(0, 6);
+          if (!sugs.length) {
+            sugBox.innerHTML = `<div class="p-3 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-[11px] text-slate-400 text-center">Sin nuevos sugeridos por ahora.</div>`;
+          } else {
+            sugBox.innerHTML = sugs.map(c => {
+              const reason = (c.tags || []).includes('Pago Pendiente') ? 'Pago pendiente' : (c.sentiment === 'critico' || c.sentiment === 'frustrado' ? 'Atención urgente' : `${c.unread} msg sin leer`);
+              const sugTitle = `Seguimiento a ${c.name} (${reason})`;
+              return `
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2 text-xs">
+                  <div class="flex items-center justify-between gap-2"><strong class="text-white truncate">${escapeHtml(c.name)}</strong><span class="px-1.5 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-500/35 text-[9.5px] font-bold shrink-0">${escapeHtml(reason)}</span></div>
+                  <button type="button" data-cid="${escapeHtml(c.id)}" data-stitle="${escapeHtml(sugTitle)}" onclick="pfOpenQuickTaskModalForChat(this.dataset.cid, this.dataset.stitle)" class="w-full py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-[11px] transition"><i class="fa-solid fa-calendar-plus mr-1"></i>Agendar seguimiento</button>
+                </div>`;
+            }).join('');
+          }
+        }
+        pfUpdateOpsSidebarBadges();
+      };
+
+      // =======================================================================
+      // MÓDULO 4: GUIONES, PLANTILLAS /SLASH & CALCULADORA (#view-templates)
+      // =======================================================================
+      window.pfInsertTplVar = function (token) {
+        const ta = document.getElementById('tpl-body');
+        if (!ta) return;
+        const start = ta.selectionStart || ta.value.length;
+        const end = ta.selectionEnd || ta.value.length;
+        ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+        ta.focus();
+        ta.setSelectionRange(start + token.length, start + token.length);
+        pfUpdateTplLivePreview();
+      };
+
+      window.pfUpdateTplLivePreview = function () {
+        const box = document.getElementById('tpl-live-preview-box');
+        const body = document.getElementById('tpl-body')?.value || '';
+        if (!box) return;
+        if (!body.trim()) { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        const preview = typeof pfInterpolateVars === 'function' ? pfInterpolateVars(body) : body;
+        box.textContent = `Vista previa: ${preview}`;
+      };
+
+      window.pfResetTplForm = function () {
+        document.getElementById('tpl-cmd').value = '';
+        document.getElementById('tpl-title').value = '';
+        document.getElementById('tpl-body').value = '';
+        pfUpdateTplLivePreview();
+      };
+
+      window.pfSaveTemplateViewForm = async function (e) {
+        e.preventDefault();
+        const t = getTenant();
+        const ext = pfEnsureTenantExt(t);
+        let cmd = document.getElementById('tpl-cmd').value.trim().toLowerCase().replace(/\s+/g, '');
+        if (!cmd.startsWith('/')) cmd = '/' + cmd;
+        const rec = { cmd, title: document.getElementById('tpl-title').value.trim(), body: document.getElementById('tpl-body').value.trim() };
+        const idx = (ext.quickReplies || []).findIndex(x => x.cmd === cmd);
+        if (idx >= 0) ext.quickReplies[idx] = rec; else ext.quickReplies.unshift(rec);
+        pfSaveTenantExtLocal(t);
+        if (typeof pfIsAdminRole === 'function' && pfIsAdminRole() && typeof pfSaveTenantExtSection === 'function') {
+          try { await pfSaveTenantExtSection('quickReplies', ext.quickReplies); } catch (_) {}
+        }
+        pfResetTplForm();
+        renderTemplatesView();
+        if (typeof pfRenderQuickRepliesList === 'function') pfRenderQuickRepliesList();
+        showToast(`Plantilla ${cmd} guardada y lista para usar.`, 'success');
+      };
+
+      window.pfEditTplIntoForm = function (idx) {
+        const r = (pfEnsureTenantExt(getTenant()).quickReplies || [])[idx];
+        if (!r) return;
+        document.getElementById('tpl-cmd').value = r.cmd;
+        document.getElementById('tpl-title').value = r.title;
+        document.getElementById('tpl-body').value = r.body;
+        pfUpdateTplLivePreview();
+        document.getElementById('tpl-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      window.pfDeleteTplFromView = async function (idx) {
+        const t = getTenant();
+        const ext = pfEnsureTenantExt(t);
+        const removed = ext.quickReplies.splice(idx, 1)[0];
+        pfSaveTenantExtLocal(t);
+        if (typeof pfIsAdminRole === 'function' && pfIsAdminRole() && typeof pfSaveTenantExtSection === 'function') {
+          try { await pfSaveTenantExtSection('quickReplies', ext.quickReplies); } catch (_) {}
+        }
+        renderTemplatesView();
+        if (typeof pfRenderQuickRepliesList === 'function') pfRenderQuickRepliesList();
+        if (removed) showToast(`Plantilla ${removed.cmd} eliminada.`, 'info');
+      };
+
+      window.pfCopyTplInterpolated = function (idx) {
+        const r = (pfEnsureTenantExt(getTenant()).quickReplies || [])[idx];
+        if (!r) return;
+        const txt = typeof pfInterpolateVars === 'function' ? pfInterpolateVars(r.body) : r.body;
+        copyText(txt);
+      };
+
+      function getSaleCalcObj() {
+        const base = Math.max(0, Number(document.getElementById('tpl-calc-base')?.value || 0));
+        const discPct = Math.max(0, Math.min(90, Number(document.getElementById('tpl-calc-disc')?.value || 0)));
+        const hasIva = Boolean(document.getElementById('tpl-calc-iva')?.checked);
+        const disc = base * (discPct / 100);
+        const sub = base - disc;
+        const iva = hasIva ? sub * 0.16 : 0;
+        const total = sub + iva;
+        const rate = (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+        return { base, discPct, disc, sub, hasIva, iva, total, rate, bs: total * rate };
+      }
+
+      window.pfUpdateSaleCalc = function () {
+        const box = document.getElementById('tpl-calc-result');
+        if (!box) return;
+        const r = getSaleCalcObj();
+        box.innerHTML = `
+          <div class="flex justify-between text-slate-400"><span>Base:</span><span>$${r.base.toFixed(2)}</span></div>
+          ${r.discPct > 0 ? `<div class="flex justify-between text-amber-300"><span>Descuento (${r.discPct}%):</span><span>-$${r.disc.toFixed(2)}</span></div>` : ''}
+          ${r.hasIva ? `<div class="flex justify-between text-sky-300"><span>IVA (16%):</span><span>+$${r.iva.toFixed(2)}</span></div>` : ''}
+          <div class="flex justify-between text-emerald-400 font-extrabold text-sm pt-1 border-t border-slate-800"><span>Total USD:</span><span>$${r.total.toFixed(2)}</span></div>
+          <div class="flex justify-between text-amber-300 font-bold"><span>Total Bs. BCV:</span><span>${r.rate > 0 ? r.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : '— Bs.'}</span></div>`;
+      };
+
+      function buildSaleCalcMessage() {
+        const r = getSaleCalcObj();
+        const lines = [`Resumen de monto:`];
+        lines.push(`• Subtotal: $${r.base.toFixed(2)} USD`);
+        if (r.discPct > 0) lines.push(`• Descuento (${r.discPct}%): -$${r.disc.toFixed(2)} USD`);
+        if (r.hasIva) lines.push(`• IVA (16%): +$${r.iva.toFixed(2)} USD`);
+        lines.push(`• Total USD: $${r.total.toFixed(2)}`);
+        if (r.rate > 0) lines.push(`• Total Bs. (BCV ${r.rate.toFixed(4)}): ${r.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`);
+        return lines.join('\n');
+      }
+      window.pfCopySaleCalc = function () { copyText(buildSaleCalcMessage()); };
+      window.pfSendSaleCalcToChat = function () {
+        const txt = buildSaleCalcMessage();
+        switchView('inbox');
+        const inp = document.getElementById('message-input');
+        if (inp) { inp.value = txt; inp.focus(); showToast('Desglose insertado en el chat.', 'success'); }
+        else copyText(txt);
+      };
+
+      window.renderTemplatesView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const ext = pfEnsureTenantExt(t);
+        const list = ext.quickReplies || [];
+        const q = (document.getElementById('tpl-search')?.value || '').toLowerCase();
+        const cntEl = document.getElementById('tpl-count-pill');
+        if (cntEl) cntEl.textContent = `${list.length} atajos`;
+
+        const filtered = list.map((r, idx) => ({ r, idx })).filter(({ r }) => !q || `${r.cmd} ${r.title} ${r.body}`.toLowerCase().includes(q));
+        const grid = document.getElementById('tpl-cards-grid');
+        if (grid) {
+          if (!filtered.length) {
+            grid.innerHTML = `<div class="col-span-full pf-admin-card p-8 text-center text-xs text-slate-400">No se encontraron plantillas.</div>`;
+          } else {
+            grid.innerHTML = filtered.map(({ r, idx }) => `
+              <div class="pf-admin-card p-4 flex flex-col justify-between gap-3 text-xs">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-lg bg-amber-950/65 border border-amber-500/35 text-amber-300 font-mono font-bold text-[11px]">${escapeHtml(r.cmd)}</span>
+                    <div class="flex gap-1 shrink-0">
+                      <button type="button" onclick="pfEditTplIntoForm(${idx})" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center" title="Editar"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                      <button type="button" onclick="pfDeleteTplFromView(${idx})" class="w-7 h-7 rounded-lg bg-rose-950/45 hover:bg-rose-900/75 border border-rose-500/30 text-rose-300 flex items-center justify-center" title="Eliminar"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                    </div>
+                  </div>
+                  <h4 class="font-bold text-white text-sm">${escapeHtml(r.title)}</h4>
+                  <p class="text-[11px] text-slate-400 whitespace-pre-line bg-[#0d1110] border border-slate-800/80 rounded-xl p-2.5 max-h-28 overflow-y-auto">${escapeHtml(r.body)}</p>
+                </div>
+                <div class="pf-v44-card-btns flex gap-1.5">
+                  <button type="button" onclick="pfUseTemplateInChat(${idx})" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Usar en chat</button>
+                  <button type="button" onclick="pfCopyTplInterpolated(${idx})" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold transition" title="Copiar con variables aplicadas"><i class="fa-regular fa-copy"></i></button>
+                </div>
+              </div>`).join('');
+          }
+        }
+
+        // Datos de pago
+        const pm = ext.payments || {};
+        const pBox = document.getElementById('tpl-payments-box');
+        if (pBox) {
+          const rows = [
+            ['Pago Móvil', [pm.pmBank, pm.pmPhone, pm.pmId].filter(Boolean).join('\n'), 'fa-mobile-screen-button text-emerald-400'],
+            ['Zelle', pm.zelle, 'fa-bolt text-violet-400'],
+            ['Binance Pay', pm.binance, 'fa-coins text-amber-400'],
+            ['Transferencia', pm.transfer, 'fa-building-columns text-sky-400']
+          ];
+          pBox.innerHTML = rows.map(([lbl, val, ic]) => `
+            <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <strong class="text-white block text-[11px]"><i class="fa-solid ${ic} mr-1.5"></i>${lbl}</strong>
+                <span class="text-[10.5px] text-slate-400 whitespace-pre-line break-words">${val ? escapeHtml(val) : 'Sin configurar aún'}</span>
+              </div>
+              ${val ? `<button type="button" data-copy="${escapeHtml(String(val).replace(/\n/g, ' · '))}" onclick="copyText(this.dataset.copy)" class="px-2 py-1 rounded-lg bg-emerald-950/65 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold shrink-0">Copiar</button>` : ''}
+            </div>`).join('');
+        }
+
+        pfUpdateSaleCalc();
+        pfUpdateOpsSidebarBadges();
+      };
+
+      // Init badges on load
+      setTimeout(() => { try { pfUpdateOpsSidebarBadges(); } catch (_) {} }, 800);
     })();
     </script>
 </body>
