@@ -4687,6 +4687,231 @@
                 padding-bottom: env(safe-area-inset-bottom) !important;
             }
         }
+
+        /* =====================================================================
+           v45 · SUITE COMPLETA PARA NO-SUPERADMIN
+           (Pipeline Comercial · Cobros & Conciliación · Base de Ayuda & FAQ ·
+            Mi Rendimiento & Cierre de Turno)
+           ===================================================================== */
+        html[data-theme="dark"] #view-pipeline,
+        html[data-theme="dark"] #view-payments,
+        html[data-theme="dark"] #view-kb,
+        html[data-theme="dark"] #view-performance {
+            background-color: var(--pf-dark-canvas) !important;
+        }
+        html[data-theme="light"] #view-pipeline,
+        html[data-theme="light"] #view-payments,
+        html[data-theme="light"] #view-kb,
+        html[data-theme="light"] #view-performance {
+            background-color: var(--pf-bg-canvas) !important;
+        }
+
+        /* Pipeline Kanban Columns */
+        .pf-v45-pipe-board {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(235px, 1fr));
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            align-items: start;
+        }
+        .pf-v45-pipe-col {
+            background-color: rgba(13, 17, 16, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 1rem;
+            padding: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-height: 290px;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .pf-v45-pipe-col.drag-over-col {
+            border-color: #10b981 !important;
+            background-color: rgba(6, 78, 59, 0.24) !important;
+            box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
+        }
+        html[data-theme="light"] .pf-v45-pipe-col {
+            background-color: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+        }
+        html[data-theme="light"] .pf-v45-pipe-col.drag-over-col {
+            background-color: rgba(16, 185, 129, 0.10) !important;
+            border-color: #059669 !important;
+        }
+        .pf-v45-deal-card {
+            background-color: #070908;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 0.85rem;
+            padding: 0.7rem;
+            cursor: grab;
+            transition: border-color 0.15s ease, transform 0.13s ease, box-shadow 0.15s ease;
+        }
+        .pf-v45-deal-card:hover {
+            border-color: rgba(16, 185, 129, 0.48);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -12px rgba(16, 185, 129, 0.35);
+        }
+        .pf-v45-deal-card:active { cursor: grabbing; }
+        html[data-theme="light"] .pf-v45-deal-card {
+            background-color: #ffffff !important;
+            border-color: #d2dfd9 !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        html[data-theme="light"] .pf-v45-deal-card:hover {
+            border-color: #059669 !important;
+        }
+
+        /* Printable white payment receipt inside modal */
+        #pf-pay-receipt-paper {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        #pf-pay-receipt-paper * {
+            color: inherit;
+        }
+        #pf-pay-receipt-paper .pf-rcp-muted {
+            color: #64748b !important;
+        }
+        #pf-pay-receipt-paper .pf-rcp-box {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        /* Clamping helper with standard + webkit property */
+        .pf-v45-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pf-v45-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Checklist items */
+        .pf-v45-chk-done {
+            opacity: 0.65;
+        }
+        .pf-v45-chk-done .pf-v45-chk-lbl {
+            text-decoration: line-through;
+        }
+
+        /* Shift timer active pulse */
+        @keyframes pfPerfDotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .pf-perf-running-dot {
+            background-color: #10b981 !important;
+            animation: pfPerfDotPulse 1.3s ease-in-out infinite;
+        }
+
+        /* Focus rings across v45 views */
+        #view-pipeline input:focus,
+        #view-pipeline select:focus,
+        #view-pipeline textarea:focus,
+        #view-payments input:focus,
+        #view-payments select:focus,
+        #view-payments textarea:focus,
+        #view-kb input:focus,
+        #view-kb select:focus,
+        #view-kb textarea:focus,
+        #view-performance input:focus,
+        #view-performance select:focus,
+        #view-performance textarea:focus {
+            border-color: #10b981 !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+        }
+
+        /* Mobile / tablet safe-area & polish */
+        @media (max-width: 1023px) {
+            #view-pipeline,
+            #view-payments,
+            #view-kb,
+            #view-performance {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+            }
+        }
+        @media (max-width: 767px) {
+            #view-pipeline .grid > *,
+            #view-payments .grid > *,
+            #view-kb .grid > *,
+            #view-performance .grid > * {
+                min-width: 0 !important;
+            }
+            #view-pipeline > div.sticky,
+            #view-payments > div.sticky,
+            #view-kb > div.sticky,
+            #view-performance > div.sticky {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #view-pipeline > div.sticky h2,
+            #view-payments > div.sticky h2,
+            #view-kb > div.sticky h2,
+            #view-performance > div.sticky h2 {
+                font-size: 0.96rem !important;
+            }
+            #view-pipeline > div.max-w-7xl,
+            #view-payments > div.max-w-7xl,
+            #view-kb > div.max-w-7xl,
+            #view-performance > div.max-w-7xl {
+                padding: 0.75rem !important;
+            }
+            .pf-v45-pipe-board {
+                grid-template-columns: 1fr !important;
+                overflow-x: visible !important;
+            }
+            .pf-v45-pipe-col {
+                min-height: 110px !important;
+            }
+            #view-pipeline .pf-v45-act-row button,
+            #view-payments .pf-v45-act-row button,
+            #view-kb .pf-v45-act-row button,
+            #view-performance .pf-v45-act-row button {
+                min-height: 38px;
+            }
+            #modal-deal:not(.hidden),
+            #modal-payment:not(.hidden),
+            #modal-payment-receipt:not(.hidden),
+            #modal-kb-local:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-deal > div,
+            #modal-payment > div,
+            #modal-payment-receipt > div,
+            #modal-kb-local > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+            #perf-timer-display {
+                font-size: 2rem !important;
+            }
+            #perf-header-actions {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #perf-header-actions button {
+                justify-content: center;
+                min-height: 38px;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -4952,6 +5177,11 @@
                 <span class="hidden xl:inline">Mi Panel del Día</span>
                 <span id="sidebar-dash-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-emerald-400" title="Estado de turno"></span>
             </button>
+            <button onclick="switchView('performance')" id="nav-performance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-chart-line w-5 text-center text-sm text-teal-300"></i>
+                <span class="hidden xl:inline">Rendimiento &amp; Turno</span>
+                <span id="sidebar-perf-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-500" title="Cronómetro de turno"></span>
+            </button>
             <button onclick="switchView('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
                 <i class="fa-solid fa-inbox w-5 text-center text-sm"></i>
                 <span class="hidden xl:inline">Bandeja Omnicanal</span>
@@ -4988,6 +5218,11 @@
                 <i class="fa-solid fa-bolt w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Guiones &amp; Plantillas</span>
                 <span id="sidebar-templates-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-violet-500/35 text-violet-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('kb')" id="nav-kb" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-book-open w-5 text-center text-sm text-sky-400"></i>
+                <span class="hidden xl:inline">Base de Ayuda &amp; FAQ</span>
+                <span id="sidebar-kb-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-sky-500/35 text-sky-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
 
             <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
@@ -5042,6 +5277,16 @@
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
             <p id="sidebar-commercial-heading" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
+            <button onclick="switchView('pipeline')" id="nav-pipeline" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-handshake w-5 text-center text-sm text-emerald-400"></i>
+                <span class="hidden xl:inline">Pipeline Comercial</span>
+                <span id="sidebar-pipeline-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchView('payments')" id="nav-payments" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <i class="fa-solid fa-money-bill-transfer w-5 text-center text-sm text-amber-400"></i>
+                <span class="hidden xl:inline">Cobros &amp; Pagos</span>
+                <span id="sidebar-payments-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-amber-500/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
             <button onclick="switchView('catalog')" id="nav-catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-store w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Catálogo &amp; Cotizador</span>
@@ -5085,6 +5330,7 @@
                 <button onclick="toggleMobileNav()" class="p-1.5 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <button onclick="switchView('dashboard'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-gauge-high w-5 text-emerald-400"></i> Mi Panel del Día</button>
+            <button onclick="switchView('performance'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-chart-line w-5 text-teal-300"></i> Rendimiento &amp; Turno</button>
             <button onclick="switchView('inbox'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-inbox w-5"></i> Bandeja Omnicanal</button>
             <button onclick="switchView('pulsedesk'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-ticket w-5 text-emerald-400"></i> Centro de Incidencias</button>
             <button onclick="switchView('json'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-file-code w-5"></i> Centro JSON</button>
@@ -5093,6 +5339,7 @@
             <button onclick="switchView('contacts'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-address-book w-5 text-center text-cyan-400"></i> Directorio CRM</button>
             <button onclick="switchView('tasks'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-list-check w-5 text-center text-amber-400"></i> Agenda &amp; Tareas</button>
             <button onclick="switchView('templates'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bolt w-5 text-center text-violet-400"></i> Guiones &amp; Plantillas</button>
+            <button onclick="switchView('kb'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-book-open w-5 text-center text-sky-400"></i> Base de Ayuda &amp; FAQ</button>
             <p id="mobile-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
             <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('gemini');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i> Conectar Gemini IA</button>
             <button type="button" data-pf-admin-only="channels" onclick="toggleMobileNav(); openChannelConnector('whatsapp');" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-brands fa-whatsapp w-5 text-center text-whatsapp"></i> Conectar WhatsApp</button>
@@ -5106,6 +5353,8 @@
             <button onclick="switchView('audit'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
             <p id="mobile-commercial-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
+            <button onclick="switchView('pipeline'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-handshake w-5 text-emerald-400"></i> Pipeline Comercial</button>
+            <button onclick="switchView('payments'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-money-bill-transfer w-5 text-amber-400"></i> Cobros &amp; Pagos</button>
             <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
             <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
@@ -5506,6 +5755,12 @@
                     </button>
                     <button type="button" onclick="pfOpenContactModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-cyan-950/60 hover:bg-cyan-900/75 text-cyan-300 border border-cyan-500/40 transition inline-flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-tags"></i><span>Etiquetas</span>
+                    </button>
+                    <button type="button" onclick="pfOpenDealModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-emerald-950/65 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-handshake"></i><span>Negocio</span>
+                    </button>
+                    <button type="button" onclick="pfOpenPaymentModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-violet-950/65 hover:bg-violet-900/80 text-violet-300 border border-violet-500/40 transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-money-bill-transfer"></i><span>Cobro</span>
                     </button>
                 </div>
                 <button type="button" onclick="openActiveChatInJsonCenter()" id="detail-json-card" class="w-full p-2.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/55 border border-slate-800 hover:border-emerald-500/45 text-left transition space-y-1">
@@ -7308,14 +7563,18 @@
                 <!-- Accesos Directos a Todos los Módulos Operativos -->
                 <div class="space-y-2">
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-0.5"><i class="fa-solid fa-grip text-emerald-400 mr-1.5"></i>Acceso Rápido a Módulos</h3>
-                    <div id="dash-shortcuts-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                    <div id="dash-shortcuts-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
                         <button type="button" onclick="switchView('inbox')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-emerald-950/75 border border-emerald-500/35 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-inbox text-xs"></i></span><span class="text-xs font-bold text-white truncate">Bandeja</span><span class="text-[10px] text-slate-500 truncate">Chats en vivo</span></button>
                         <button type="button" onclick="switchView('pulsedesk')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-sky-950/75 border border-sky-500/35 text-sky-300 flex items-center justify-center"><i class="fa-solid fa-ticket text-xs"></i></span><span class="text-xs font-bold text-white truncate">Incidencias</span><span class="text-[10px] text-slate-500 truncate">Kanban y tickets</span></button>
+                        <button type="button" onclick="switchView('pipeline')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-emerald-950/75 border border-emerald-500/40 text-emerald-300 flex items-center justify-center"><i class="fa-solid fa-handshake text-xs"></i></span><span class="text-xs font-bold text-white truncate">Pipeline</span><span class="text-[10px] text-slate-500 truncate">Embudo ventas</span></button>
+                        <button type="button" onclick="switchView('payments')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-amber-950/75 border border-amber-500/40 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-money-bill-transfer text-xs"></i></span><span class="text-xs font-bold text-white truncate">Cobros</span><span class="text-[10px] text-slate-500 truncate">Conciliación</span></button>
                         <button type="button" onclick="switchView('contacts')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-cyan-950/75 border border-cyan-500/35 text-cyan-300 flex items-center justify-center"><i class="fa-solid fa-address-book text-xs"></i></span><span class="text-xs font-bold text-white truncate">Directorio</span><span class="text-[10px] text-slate-500 truncate">Clientes y VIP</span></button>
                         <button type="button" onclick="switchView('tasks')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-amber-950/75 border border-amber-500/35 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-list-check text-xs"></i></span><span class="text-xs font-bold text-white truncate">Tareas</span><span class="text-[10px] text-slate-500 truncate">Seguimientos</span></button>
                         <button type="button" onclick="switchView('templates')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-violet-950/75 border border-violet-500/35 text-violet-300 flex items-center justify-center"><i class="fa-solid fa-bolt text-xs"></i></span><span class="text-xs font-bold text-white truncate">Plantillas</span><span class="text-[10px] text-slate-500 truncate">Atajos /slash</span></button>
+                        <button type="button" onclick="switchView('kb')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-sky-950/75 border border-sky-500/40 text-sky-300 flex items-center justify-center"><i class="fa-solid fa-book-open text-xs"></i></span><span class="text-xs font-bold text-white truncate">Ayuda &amp; FAQ</span><span class="text-[10px] text-slate-500 truncate">Guías y SOPs</span></button>
                         <button type="button" onclick="switchView('catalog')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-teal-950/70 border border-teal-800/60 text-teal-300 flex items-center justify-center"><i class="fa-solid fa-store text-xs"></i></span><span class="text-xs font-bold text-white truncate">Catálogo</span><span class="text-[10px] text-slate-500 truncate">Precios y PDF</span></button>
                         <button type="button" onclick="switchView('campaigns')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-bullhorn text-xs"></i></span><span class="text-xs font-bold text-white truncate">Campañas</span><span class="text-[10px] text-slate-500 truncate">Broadcasts</span></button>
+                        <button type="button" onclick="switchView('performance')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-teal-950/70 border border-teal-800/60 text-teal-300 flex items-center justify-center"><i class="fa-solid fa-chart-line text-xs"></i></span><span class="text-xs font-bold text-white truncate">Mi Turno</span><span class="text-[10px] text-slate-500 truncate">Cierre y metas</span></button>
                         <button type="button" onclick="switchView('json')" class="pf-v44-shortcut p-3 text-left flex flex-col gap-1.5"><span class="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/40 text-blue-300 flex items-center justify-center"><i class="fa-solid fa-file-code text-xs"></i></span><span class="text-xs font-bold text-white truncate">Centro JSON</span><span class="text-[10px] text-slate-500 truncate">Chats y tickets</span></button>
                     </div>
                 </div>
@@ -7680,6 +7939,335 @@
                             <div class="flex gap-2">
                                 <button type="button" onclick="pfCopySaleCalc()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar desglose</button>
                                 <button type="button" onclick="pfSendSaleCalcToChat()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- ================================================================= -->
+        <!-- VISTA 15: PIPELINE COMERCIAL / EMBUDO DE VENTAS                   -->
+        <!-- ================================================================= -->
+        <main id="view-pipeline" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-handshake text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Pipeline Comercial &amp; Embudo de Ventas</h2>
+                            <p class="text-xs text-slate-400 truncate">Arrastra oportunidades entre etapas, calcula pronóstico USD / Bs. BCV y cierra ventas en <strong id="pipe-tenant-name" class="text-emerald-400">—</strong></p>
+                        </div>
+                    </div>
+                    <div class="pf-v45-act-row flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfExportPipelineCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-csv text-emerald-400"></i><span>CSV</span></button>
+                        <button type="button" onclick="pfOpenDealModalForChat(null)" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 shadow-sm transition"><i class="fa-solid fa-plus"></i><span>Nueva Oportunidad</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetPipeQuickFilter('active')" id="pipe-kpi-btn-active" class="pf-admin-kpi pf-admin-kpi-active p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-emerald-400 truncate">Valor en Embudo</p>
+                            <p id="pipe-kpi-active-usd" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pipe-kpi-active-sub" class="text-[10px] text-slate-500 truncate">0 oportunidades activas</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-sack-dollar text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPipeQuickFilter('all')" id="pipe-kpi-btn-all" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-sky-400 truncate">Pronóstico Ponderado</p>
+                            <p id="pipe-kpi-weighted-usd" class="text-xl sm:text-2xl font-extrabold text-sky-300 mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pipe-kpi-weighted-bs" class="text-[10px] text-slate-500 font-mono truncate">— Bs. BCV</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-line text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPipeQuickFilter('won')" id="pipe-kpi-btn-won" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-amber-400 truncate">Cerradas Ganadas</p>
+                            <p id="pipe-kpi-won-usd" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pipe-kpi-winrate" class="text-[10px] text-slate-500 truncate">Tasa cierre: 0%</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPipeQuickFilter('closing')" id="pipe-kpi-btn-closing" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-violet-400 truncate">Por Cerrar (7 días)</p>
+                            <p id="pipe-kpi-closing-cnt" class="text-xl sm:text-2xl font-extrabold text-violet-300 mt-0.5 font-mono">0</p>
+                            <p class="text-[10px] text-slate-500 truncate">Seguimiento urgente</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-violet-950/65 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-clock text-sm"></i></div>
+                    </button>
+                </div>
+
+                <!-- Filtros + Selector Kanban / Tabla -->
+                <div class="pf-admin-card p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center text-xs">
+                    <div class="relative lg:col-span-5">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input id="pipe-search" type="text" oninput="renderPipelineView()" placeholder="Buscar negocio, cliente, canal o nota..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl">
+                    </div>
+                    <select id="pipe-stage-filter" onchange="renderPipelineView()" class="lg:col-span-3 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold">
+                        <option value="ALL">Etapa: Todas</option>
+                        <option value="Nuevo Lead">Nuevo Lead</option>
+                        <option value="Calificado">Calificado</option>
+                        <option value="Cotizado">Cotizado</option>
+                        <option value="Negociación">Negociación</option>
+                        <option value="Cerrado Ganado">Cerrado Ganado</option>
+                        <option value="Cerrado Perdido">Cerrado Perdido</option>
+                    </select>
+                    <select id="pipe-owner-filter" onchange="renderPipelineView()" class="lg:col-span-2 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold">
+                        <option value="ALL">Responsable: Todos</option>
+                    </select>
+                    <div class="lg:col-span-2 flex items-center gap-1 bg-[#0d1110] border border-slate-800 rounded-xl p-1">
+                        <button type="button" id="pipe-view-kanban-btn" onclick="pfSetPipeViewMode('kanban')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"><i class="fa-solid fa-table-columns mr-1"></i>Embudo</button>
+                        <button type="button" id="pipe-view-table-btn" onclick="pfSetPipeViewMode('table')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition"><i class="fa-solid fa-table-list mr-1"></i>Tabla</button>
+                    </div>
+                </div>
+
+                <div id="pipeline-container"></div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 16: COBROS, CONCILIACIÓN & RECIBOS (DETECTOR DUPLICADOS)    -->
+        <!-- ================================================================= -->
+        <main id="view-payments" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/80 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-money-bill-transfer text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Cobros, Conciliación &amp; Recibos</h2>
+                            <p class="text-xs text-slate-400 truncate">Registra pagos (Pago Móvil, Zelle, Binance, Transferencia) con <strong>alerta de referencias duplicadas</strong> y recibo imprimible</p>
+                        </div>
+                    </div>
+                    <div class="pf-v45-act-row flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openBcvModal()" class="px-3 py-2 bg-amber-950/65 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-coins"></i><span id="pay-bcv-pill-lbl" class="font-mono">BCV</span></button>
+                        <button type="button" onclick="pfExportPaymentsCSV()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-csv text-emerald-400"></i><span>CSV</span></button>
+                        <button type="button" onclick="pfExportPaymentsJSON()" class="px-3 py-2 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-file-code"></i><span>JSON</span></button>
+                        <button type="button" onclick="pfOpenPaymentModalForChat(null)" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 shadow-sm transition"><i class="fa-solid fa-plus"></i><span>Registrar Cobro</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- 4 KPIs clicables -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="pfSetPayQuickFilter('Verificado')" id="pay-kpi-btn-Verificado" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-emerald-400 truncate">Total Verificado</p>
+                            <p id="pay-kpi-ver-usd" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pay-kpi-ver-bs" class="text-[10px] text-slate-500 font-mono truncate">— Bs.</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-950/70 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-circle-check text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPayQuickFilter('Por verificar')" id="pay-kpi-btn-Porverificar" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-amber-400 truncate">Por Verificar</p>
+                            <p id="pay-kpi-pend-usd" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pay-kpi-pend-cnt" class="text-[10px] text-slate-500 truncate">0 comprobantes</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-clock text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPayQuickFilter('today')" id="pay-kpi-btn-today" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-sky-400 truncate">Cobrado Hoy</p>
+                            <p id="pay-kpi-today-usd" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5 font-mono truncate">$0.00</p>
+                            <p id="pay-kpi-today-cnt" class="text-[10px] text-slate-500 truncate">0 pagos hoy</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-wallet text-sm"></i></div>
+                    </button>
+                    <button type="button" onclick="pfSetPayQuickFilter('alert')" id="pay-kpi-btn-alert" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-rose-400 truncate">Duplicados / Rechaz.</p>
+                            <p id="pay-kpi-alert-cnt" class="text-xl sm:text-2xl font-extrabold text-rose-300 mt-0.5 font-mono">0</p>
+                            <p class="text-[10px] text-slate-500 truncate">Revisar referencia</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-rose-950/65 border border-rose-500/35 text-rose-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation text-sm"></i></div>
+                    </button>
+                </div>
+
+                <!-- Filtros -->
+                <div class="pf-admin-card p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center text-xs">
+                    <div class="relative lg:col-span-5">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input id="pay-search" type="text" oninput="renderPaymentsView()" placeholder="Buscar cliente, referencia, banco o concepto..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl">
+                    </div>
+                    <select id="pay-method-filter" onchange="renderPaymentsView()" class="lg:col-span-3 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold">
+                        <option value="ALL">Método: Todos</option>
+                        <option value="Pago Móvil">Pago Móvil</option>
+                        <option value="Zelle">Zelle</option>
+                        <option value="Binance Pay">Binance Pay</option>
+                        <option value="Transferencia">Transferencia</option>
+                        <option value="Efectivo USD">Efectivo USD</option>
+                        <option value="Tarjeta / POS">Tarjeta / POS</option>
+                    </select>
+                    <select id="pay-status-filter" onchange="pfSetPayQuickFilter(this.value === 'ALL' ? 'all' : this.value)" class="lg:col-span-2 w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold">
+                        <option value="ALL">Estado: Todos</option>
+                        <option value="Por verificar">Por verificar</option>
+                        <option value="Verificado">Verificado</option>
+                        <option value="Rechazado">Rechazado</option>
+                    </select>
+                    <button type="button" onclick="pfSetPayQuickFilter('all'); document.getElementById('pay-search').value=''; document.getElementById('pay-method-filter').value='ALL'; document.getElementById('pay-status-filter').value='ALL'; renderPaymentsView();" class="lg:col-span-2 py-2 px-3 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold transition"><i class="fa-solid fa-rotate-left mr-1"></i>Ver todos</button>
+                </div>
+
+                <!-- Lista / Tabla de Pagos -->
+                <div id="payments-container"></div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 17: BASE DE AYUDA, FAQ & CHECKLISTS (SOLO LECTURA KB + SOP) -->
+        <!-- ================================================================= -->
+        <main id="view-kb" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-sky-950/80 border border-sky-500/40 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-book-open text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Base de Ayuda, FAQ &amp; Checklists Operativos</h2>
+                            <p class="text-xs text-slate-400 truncate">Consulta en vivo las políticas oficiales de <strong id="kb-view-tenant-name" class="text-emerald-400">—</strong>, crea guías del equipo y sigue checklists diarios</p>
+                        </div>
+                    </div>
+                    <div class="pf-v45-act-row flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfOpenLocalKbModal(null)" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plus"></i><span>Nueva Guía / FAQ</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Buscador + Artículos oficiales KB + Guías locales -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="pf-admin-card p-3.5 space-y-3 text-xs">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="relative flex-1 min-w-[200px]">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                                    <input id="kbv-search" type="text" oninput="renderKbHelpView()" placeholder="Buscar tarifas, horarios, políticas, pasos técnicos..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl">
+                                </div>
+                                <span id="kbv-count-pill" class="px-3 py-2 rounded-xl bg-[#0d1110] border border-slate-800 text-[11px] font-mono text-sky-300 font-bold">0 artículos</span>
+                            </div>
+                            <div id="kbv-cat-pills" class="flex flex-wrap gap-1.5">
+                                <button type="button" data-kbcat="ALL" onclick="pfSetKbCatFilter('ALL')" class="pf-v44-pill-active px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 transition">Todas</button>
+                                <button type="button" data-kbcat="Oficial Empresa" onclick="pfSetKbCatFilter('Oficial Empresa')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition"><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>Oficial Empresa</button>
+                                <button type="button" data-kbcat="Mis Guías" onclick="pfSetKbCatFilter('Mis Guías')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition"><i class="fa-solid fa-bookmark text-violet-400 mr-1"></i>Mis Guías / SOP</button>
+                                <button type="button" data-kbcat="Pagos & Facturación" onclick="pfSetKbCatFilter('Pagos & Facturación')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Pagos</button>
+                                <button type="button" data-kbcat="Soporte Técnico" onclick="pfSetKbCatFilter('Soporte Técnico')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Soporte</button>
+                                <button type="button" data-kbcat="Ventas & Políticas" onclick="pfSetKbCatFilter('Ventas & Políticas')" class="px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition">Ventas</button>
+                            </div>
+                        </div>
+
+                        <div id="kbv-articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- Columna Derecha: Checklists Operativos Diarios -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="pf-admin-card p-5 space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-emerald-400"></i>Checklists del Turno</h3>
+                                <button type="button" onclick="pfResetDailyChecklists()" class="text-[10.5px] font-bold text-slate-400 hover:text-amber-300 transition" title="Reiniciar marcas de hoy"><i class="fa-solid fa-rotate-left mr-1"></i>Reiniciar</button>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Procedimientos paso a paso. El avance se guarda automáticamente para hoy.</p>
+                            <div id="kbv-checklists-box" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 18: MI RENDIMIENTO, COTIZACIONES & CIERRE DE TURNO          -->
+        <!-- ================================================================= -->
+        <main id="view-performance" class="hidden flex-1 overflow-y-auto bg-black">
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-teal-950/75 border border-teal-800/60 text-teal-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-chart-line text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Mi Rendimiento &amp; Cierre de Turno</h2>
+                            <p class="text-xs text-slate-400 truncate">Controla tu jornada, historial de cotizaciones PDF y genera tu entrega de turno en 1 clic (<strong id="perf-user-label" class="text-emerald-400">—</strong>)</p>
+                        </div>
+                    </div>
+                    <div id="perf-header-actions" class="pf-v45-act-row flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfCopyShiftHandover()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar Cierre</span></button>
+                        <button type="button" onclick="pfDownloadShiftHandoverTxt()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-download text-sky-400"></i><span>Descargar .txt</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+                <!-- Cronómetro de Turno + Metas -->
+                <div class="pf-admin-card p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-950/75 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-stopwatch text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Jornada Activa</span>
+                                <span id="perf-timer-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0d1110] border border-slate-700 text-slate-400">En pausa</span>
+                            </div>
+                            <p id="perf-timer-display" class="text-3xl font-extrabold text-white font-mono tracking-tight leading-none mt-1">00:00:00</p>
+                        </div>
+                    </div>
+                    <div class="pf-v45-act-row flex flex-wrap gap-2">
+                        <button type="button" id="perf-timer-toggle-btn" onclick="pfToggleShiftTimer()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-2 transition"><i class="fa-solid fa-play"></i><span>Iniciar Turno</span></button>
+                        <button type="button" onclick="pfResetShiftTimer()" class="px-3.5 py-2.5 bg-[#0d1110] hover:bg-rose-950/50 text-rose-300 border border-rose-500/35 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-rotate-left"></i><span>Reiniciar</span></button>
+                    </div>
+                </div>
+
+                <!-- 6 KPIs reales -->
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-emerald-400">Chats Asign. / Área</p><p id="perf-kpi-chats" class="text-2xl font-extrabold text-white font-mono mt-1">0</p><p id="perf-kpi-chats-sub" class="text-[10px] text-slate-500 truncate">0 sin leer</p></div>
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-sky-400">Tickets Resueltos</p><p id="perf-kpi-tickets" class="text-2xl font-extrabold text-sky-300 font-mono mt-1">0</p><p id="perf-kpi-tickets-sub" class="text-[10px] text-slate-500 truncate">hoy</p></div>
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-amber-400">Tareas Hechas</p><p id="perf-kpi-tasks" class="text-2xl font-extrabold text-amber-300 font-mono mt-1">0</p><p id="perf-kpi-tasks-sub" class="text-[10px] text-slate-500 truncate">0 pendientes</p></div>
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-teal-300">Ventas Ganadas</p><p id="perf-kpi-deals" class="text-xl font-extrabold text-emerald-300 font-mono mt-1.5 truncate">$0.00</p><p id="perf-kpi-deals-sub" class="text-[10px] text-slate-500 truncate">0 cerradas</p></div>
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-violet-400">Cobros Verif. Hoy</p><p id="perf-kpi-payments" class="text-xl font-extrabold text-violet-300 font-mono mt-1.5 truncate">$0.00</p><p id="perf-kpi-payments-sub" class="text-[10px] text-slate-500 truncate">0 por verificar</p></div>
+                    <div class="pf-admin-kpi p-4"><p class="text-[11px] font-semibold text-rose-400">Cotizaciones PDF</p><p id="perf-kpi-quotes" class="text-2xl font-extrabold text-white font-mono mt-1">0</p><p id="perf-kpi-quotes-sub" class="text-[10px] text-slate-500 truncate">registradas</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Columna Izquierda: Barras de progreso + Historial de Cotizaciones -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="pf-admin-card p-5 space-y-3.5 text-xs">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2 pb-2 border-b border-slate-800/80"><i class="fa-solid fa-bullseye text-emerald-400"></i>Avance Operativo &amp; Salud del Embudo</h3>
+                            <div id="perf-bars-container" class="space-y-3"></div>
+                        </div>
+
+                        <div class="pf-admin-card p-5 space-y-3.5 text-xs">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-file-pdf text-amber-400"></i>Historial de Cotizaciones Emitidas</h3>
+                                    <p class="text-[11px] text-slate-400">Se guarda automáticamente al descargar o enviar un PDF desde el Cotizador.</p>
+                                </div>
+                                <button type="button" onclick="openQuoteModalForActiveChat()" class="px-2.5 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold shrink-0">+ Cotizar</button>
+                            </div>
+                            <div id="perf-quotes-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Reporte de Cierre de Turno listo para copiar -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="pf-admin-card p-5 space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-file-lines text-sky-400"></i>Reporte de Cierre de Turno</h3>
+                                <button type="button" onclick="renderPerformanceView()" class="text-[10.5px] font-bold text-emerald-400 hover:underline"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button>
+                            </div>
+                            <textarea id="perf-handover-notes" rows="2" oninput="pfRefreshHandoverPreview()" placeholder="Agrega novedades o pendientes para el siguiente turno..." class="w-full rounded-xl p-2.5 border bg-[#0d1110]"></textarea>
+                            <pre id="perf-handover-preview" class="p-3 rounded-xl bg-[#050807] border border-slate-800 font-mono text-[10.5px] text-slate-200 whitespace-pre-wrap break-words max-h-80 overflow-y-auto leading-relaxed"></pre>
+                            <div class="pf-v45-act-row flex gap-2">
+                                <button type="button" onclick="pfCopyShiftHandover()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar reporte</button>
+                                <button type="button" onclick="pfDownloadShiftHandoverTxt()" class="flex-1 py-2 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold transition"><i class="fa-solid fa-download mr-1"></i>Descargar .txt</button>
                             </div>
                         </div>
                     </div>
@@ -9763,6 +10351,165 @@
         </div>
     </div>
 
+
+    <!-- Modal v45: Crear / Editar Oportunidad (Pipeline Comercial) -->
+    <div id="modal-deal" onclick="if(event.target===this) closeModal('modal-deal')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-emerald-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-950/75 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-handshake text-xs"></i></span>
+                    <div><h3 id="mdl-deal-heading" class="font-bold text-white text-sm">Nueva Oportunidad</h3><p class="text-[10.5px] text-slate-400">Sincronizada con Cobros, Cotizador PDF y Rendimiento</p></div>
+                </div>
+                <button type="button" onclick="closeModal('modal-deal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSaveDealModal(event)" class="space-y-3">
+                <input type="hidden" id="md-id">
+                <div><label class="block font-semibold text-slate-300 mb-1">Título de la oportunidad *</label><input id="md-title" required type="text" placeholder="Ej. Plan Empresarial Anual / Paquete 4 personas" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Cliente vinculado</label><select id="md-chat-id" onchange="pfSyncDealClientName()" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"></select></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Nombre cliente *</label><input id="md-client" required type="text" placeholder="Nombre o empresa" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Valor USD *</label>
+                        <input id="md-value" required type="number" step="0.01" min="0" oninput="pfUpdateDealBsPreview()" placeholder="250.00" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono">
+                        <p id="md-bs-preview" class="text-[10px] font-mono text-amber-300 mt-1">≈ — Bs.</p>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Etapa</label>
+                        <select id="md-stage" onchange="pfSuggestDealProb(this.value)" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                            <option value="Nuevo Lead">Nuevo Lead</option>
+                            <option value="Calificado">Calificado</option>
+                            <option value="Cotizado">Cotizado</option>
+                            <option value="Negociación">Negociación</option>
+                            <option value="Cerrado Ganado">Cerrado Ganado</option>
+                            <option value="Cerrado Perdido">Cerrado Perdido</option>
+                        </select>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block font-semibold text-slate-300 mb-1">Probabilidad %</label>
+                        <input id="md-prob" type="number" min="0" max="100" value="25" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Cierre estimado</label><input id="md-close-date" type="date" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Canal origen</label><select id="md-channel" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="telegram">Telegram</option><option value="messenger">Messenger</option><option value="gmail">Gmail</option><option value="referido">Referido</option></select></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Responsable</label><select id="md-owner" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"></select></div>
+                </div>
+                <div><label class="block font-semibold text-slate-300 mb-1">Notas comerciales</label><textarea id="md-notes" rows="2" placeholder="Objeciones, entregables, condiciones acordadas..." class="w-full rounded-xl p-2.5 border bg-[#0d1110]"></textarea></div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-deal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Guardar Oportunidad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal v45: Registrar / Editar Cobro (con alerta de referencia duplicada) -->
+    <div id="modal-payment" onclick="if(event.target===this) closeModal('modal-payment')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-amber-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-amber-950/75 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-money-bill-transfer text-xs"></i></span>
+                    <div><h3 id="mdl-pay-heading" class="font-bold text-white text-sm">Registrar Cobro / Pago</h3><p class="text-[10.5px] text-slate-400">Verificación anti-duplicados + conversión USD ↔ Bs. BCV</p></div>
+                </div>
+                <button type="button" onclick="closeModal('modal-payment')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSavePaymentModal(event)" class="space-y-3">
+                <input type="hidden" id="mp-id">
+                <input type="hidden" id="mp-deal-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Cliente vinculado</label><select id="mp-chat-id" onchange="pfSyncPayClientName()" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold"></select></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Pagador / Cliente *</label><input id="mp-client" required type="text" placeholder="Nombre del cliente" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Método de pago *</label>
+                        <select id="mp-method" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                            <option value="Pago Móvil">Pago Móvil</option>
+                            <option value="Zelle">Zelle</option>
+                            <option value="Binance Pay">Binance Pay</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Efectivo USD">Efectivo USD</option>
+                            <option value="Tarjeta / POS">Tarjeta / POS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Nro. Referencia *</label>
+                        <input id="mp-ref" required type="text" oninput="pfCheckDupPaymentRef()" placeholder="Ej. 004839201" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono">
+                    </div>
+                </div>
+                <div id="mp-dup-warn" class="hidden p-2.5 rounded-xl bg-rose-950/65 border border-rose-500/50 text-rose-200 text-[11px] font-semibold">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i><span>¡Atención! Esta referencia ya está registrada en otro cobro. Verifica antes de aprobar.</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Monto USD ($) *</label><input id="mp-usd" required type="number" step="0.01" min="0" oninput="pfCalcPayModalCurrency('usd')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono"></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Equivalente Bs. (BCV)</label><input id="mp-bs" type="number" step="0.01" min="0" oninput="pfCalcPayModalCurrency('bs')" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-mono"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div><label class="block font-semibold text-slate-300 mb-1">Banco / Origen</label><input id="mp-bank" type="text" placeholder="Ej. Banesco / BoA" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                    <div><label class="block font-semibold text-slate-300 mb-1">Fecha *</label><input id="mp-date" required type="date" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                    <div>
+                        <label class="block font-semibold text-slate-300 mb-1">Estado</label>
+                        <select id="mp-status" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                            <option value="Por verificar">Por verificar</option>
+                            <option value="Verificado">Verificado</option>
+                            <option value="Rechazado">Rechazado</option>
+                        </select>
+                    </div>
+                </div>
+                <div><label class="block font-semibold text-slate-300 mb-1">Concepto / Notas</label><input id="mp-note" type="text" placeholder="Ej. Abono 50% paquete o factura #1024" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-payment')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Guardar Cobro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal v45: Recibo de Pago Imprimible / Copiable -->
+    <div id="modal-payment-receipt" onclick="if(event.target===this) closeModal('modal-payment-receipt')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[80] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-5 shadow-2xl border border-emerald-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-receipt text-emerald-400"></i>Comprobante / Recibo de Pago</h3>
+                <button type="button" onclick="closeModal('modal-payment-receipt')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="pf-pay-receipt-paper" class="rounded-xl p-4 border shadow-lg space-y-3 text-xs"></div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="pfCopyReceiptWhatsapp()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center justify-center gap-1.5 transition"><i class="fa-brands fa-whatsapp"></i><span>Copiar texto</span></button>
+                <button type="button" onclick="pfPrintReceiptWindow()" class="flex-1 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold inline-flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-print"></i><span>Imprimir / PDF</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal v45: Crear / Editar Guía Local del Equipo (sin tocar AI System Prompt) -->
+    <div id="modal-kb-local" onclick="if(event.target===this) closeModal('modal-kb-local')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[78] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-md w-full p-5 shadow-2xl border border-sky-500/40 space-y-4 text-xs" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 id="mdl-kbl-heading" class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-book-open text-sky-400"></i>Nueva Guía / FAQ del Equipo</h3>
+                <button type="button" onclick="closeModal('modal-kb-local')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSaveLocalKbModal(event)" class="space-y-3">
+                <input type="hidden" id="mkb-id">
+                <div><label class="block font-semibold text-slate-300 mb-1">Título / Pregunta frecuente *</label><input id="mkb-topic" required type="text" placeholder="Ej. Pasos si no llega el código de verificación" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110]"></div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Categoría</label>
+                    <select id="mkb-cat" class="w-full rounded-xl px-3 py-2 border bg-[#0d1110] font-semibold">
+                        <option value="Mis Guías">Mis Guías</option>
+                        <option value="Pagos & Facturación">Pagos &amp; Facturación</option>
+                        <option value="Soporte Técnico">Soporte Técnico</option>
+                        <option value="Ventas & Políticas">Ventas &amp; Políticas</option>
+                    </select>
+                </div>
+                <div><label class="block font-semibold text-slate-300 mb-1">Respuesta / Procedimiento *</label><textarea id="mkb-content" required rows="5" placeholder="Escribe pasos claros, enlaces o texto listo para compartir al cliente..." class="w-full rounded-xl p-3 border bg-[#0d1110] leading-relaxed"></textarea></div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('modal-kb-local')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Guardar Guía</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal: Selector rápido de Catálogo dentro del Chat -->
     <div id="modal-catalog-picker" onclick="if(event.target===this) closeModal('modal-catalog-picker')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[75] flex items-center justify-center p-4">
         <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-cyan-500/35 overflow-hidden text-xs">
@@ -10454,6 +11201,10 @@
             contacts:      ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             tasks:         ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             templates:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            kb:            ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            pipeline:      ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            payments:      ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
+            performance:   ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             catalog:       ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             campaigns:     ['SuperAdmin', 'Admin Empresa', 'Supervisor', 'Agente Ventas', 'Agente Soporte', 'Analista'],
             reports:       ['SuperAdmin', 'Admin Empresa'],
@@ -11220,7 +11971,7 @@
                 return;
             }
             appState.currentView = view;
-            ['dashboard', 'inbox', 'pulsedesk', 'json', 'contacts', 'tasks', 'templates', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
+            ['dashboard', 'performance', 'inbox', 'pulsedesk', 'json', 'contacts', 'tasks', 'templates', 'kb', 'pipeline', 'payments', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
@@ -11246,6 +11997,10 @@
             if (view === 'contacts' && typeof renderContactsView === 'function') renderContactsView();
             if (view === 'tasks' && typeof renderTasksView === 'function') renderTasksView();
             if (view === 'templates' && typeof renderTemplatesView === 'function') renderTemplatesView();
+            if (view === 'pipeline' && typeof renderPipelineView === 'function') renderPipelineView();
+            if (view === 'payments' && typeof renderPaymentsView === 'function') renderPaymentsView();
+            if (view === 'kb' && typeof renderKbHelpView === 'function') renderKbHelpView();
+            if (view === 'performance' && typeof renderPerformanceView === 'function') renderPerformanceView();
             if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             ['inbox', 'pulsedesk', 'json'].forEach(k => {
@@ -18724,6 +19479,11 @@
             if (appState.currentView === 'contacts' && typeof renderContactsView === 'function') renderContactsView();
             if (appState.currentView === 'tasks' && typeof renderTasksView === 'function') renderTasksView();
             if (appState.currentView === 'templates' && typeof renderTemplatesView === 'function') renderTemplatesView();
+            if (appState.currentView === 'pipeline' && typeof renderPipelineView === 'function') renderPipelineView();
+            if (appState.currentView === 'payments' && typeof renderPaymentsView === 'function') renderPaymentsView();
+            if (appState.currentView === 'kb' && typeof renderKbHelpView === 'function') renderKbHelpView();
+            if (appState.currentView === 'performance' && typeof renderPerformanceView === 'function') renderPerformanceView();
+            if (typeof pfUpdateV45Badges === 'function') pfUpdateV45Badges();
         }
 
         
@@ -41196,6 +41956,1225 @@
 
       // Init badges on load
       setTimeout(() => { try { pfUpdateOpsSidebarBadges(); } catch (_) {} }, 800);
+    })();
+    </script>
+
+    <script>
+    // =========================================================================
+    // v45 · SUITE COMPLETA PARA USUARIOS SIN SUPERADMIN
+    // Pipeline Comercial · Cobros & Conciliación · Base de Ayuda & FAQ ·
+    // Mi Rendimiento, Historial de Cotizaciones & Cierre de Turno
+    // =========================================================================
+    (function () {
+      const PF_DEALS_KEY      = 'pulseflow_deals_v1';
+      const PF_PAYMENTS_KEY   = 'pulseflow_payments_v1';
+      const PF_LOCAL_KB_KEY   = 'pulseflow_local_kb_v1';
+      const PF_CHECKLISTS_KEY = 'pulseflow_daily_checklists_v1';
+      const PF_QUOTES_LOG_KEY = 'pulseflow_quotes_log_v1';
+      const PF_SHIFT_TMR_KEY  = 'pulseflow_shift_timer_v1';
+
+      const PIPE_STAGES = [
+        { name: 'Nuevo Lead',      dot: 'bg-sky-400',     border: 'border-sky-500/70',     pill: 'bg-sky-950/70 text-sky-300 border-sky-500/40',       prob: 15 },
+        { name: 'Calificado',      dot: 'bg-cyan-400',    border: 'border-cyan-500/70',    pill: 'bg-cyan-950/75 text-cyan-300 border-cyan-500/40',    prob: 35 },
+        { name: 'Cotizado',        dot: 'bg-violet-400',  border: 'border-violet-500/70',  pill: 'bg-violet-950/70 text-violet-300 border-violet-500/40', prob: 55 },
+        { name: 'Negociación',     dot: 'bg-amber-400',   border: 'border-amber-500/70',   pill: 'bg-amber-950/70 text-amber-300 border-amber-500/40', prob: 80 },
+        { name: 'Cerrado Ganado',  dot: 'bg-emerald-400', border: 'border-emerald-500/70', pill: 'bg-emerald-950/75 text-emerald-300 border-emerald-500/45', prob: 100 },
+        { name: 'Cerrado Perdido', dot: 'bg-rose-400',    border: 'border-rose-500/70',    pill: 'bg-rose-950/70 text-rose-300 border-rose-500/40',    prob: 0 }
+      ];
+
+      const DEFAULT_CHECKLISTS = [
+        {
+          id: 'chk-open',
+          title: 'Apertura de Turno',
+          icon: 'fa-sun text-amber-400',
+          items: [
+            'Activar estado Disponible en Mi Panel',
+            'Verificar tasa oficial BCV del día',
+            'Revisar chats sin leer y alertas críticas',
+            'Confirmar tickets pendientes o vencidos'
+          ]
+        },
+        {
+          id: 'chk-pay',
+          title: 'Validación de Pago Móvil / Zelle',
+          icon: 'fa-money-bill-transfer text-emerald-400',
+          items: [
+            'Comprobar que la referencia NO esté duplicada',
+            'Confirmar monto exacto en USD o Bs. BCV',
+            'Verificar titular, banco y fecha del comprobante',
+            'Cambiar a Verificado y enviar recibo al cliente'
+          ]
+        },
+        {
+          id: 'chk-esc',
+          title: 'Escalamiento Crítico / Soporte',
+          icon: 'fa-triangle-exclamation text-rose-400',
+          items: [
+            'Reunir captura, correo/teléfono y descripción',
+            'Crear ticket en Incidencias con prioridad Alta/Crítica',
+            'Dejar nota interna con contexto para el especialista',
+            'Confirmar al cliente tiempo estimado de respuesta'
+          ]
+        },
+        {
+          id: 'chk-close',
+          title: 'Cierre de Venta & Cotización',
+          icon: 'fa-file-pdf text-sky-400',
+          items: [
+            'Enviar cotización PDF con desglose USD / Bs. BCV',
+            'Actualizar etapa en Pipeline Comercial',
+            'Agendar seguimiento en Agenda & Tareas',
+            'Registrar cobro al recibir comprobante'
+          ]
+        }
+      ];
+
+      let pipeQuickFilter = 'active';
+      let pipeViewMode = 'kanban';
+      let payQuickFilter = 'all';
+      let kbCatFilter = 'ALL';
+      let currentReceiptId = '';
+      let draggedDealId = '';
+      let timerIntervalId = null;
+
+      const todayIso = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+      const tenantId = () => (getTenant() && getTenant().id) || 'default';
+      const userKey = () => {
+        const u = getCurrentUser() || {};
+        return (u.email || u.id || 'default').toLowerCase();
+      };
+      const loadMap = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (_) { return {}; } };
+      const saveMap = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v || {})); } catch (_) {} };
+      const getList = (k) => { const m = loadMap(k); return Array.isArray(m[tenantId()]) ? m[tenantId()] : []; };
+      const saveList = (k, arr) => { const m = loadMap(k); m[tenantId()] = Array.isArray(arr) ? arr : []; saveMap(k, m); };
+
+      const normRef = (r) => String(r || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      const getBcvRate = () => (typeof pfBcvState !== 'undefined' && pfBcvState.usd > 0) ? Number(pfBcvState.usd) : 0;
+      const fmtUsd = (n) => `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const fmtBs = (usd) => {
+        const r = getBcvRate();
+        if (!r) return '— Bs.';
+        return `${(Number(usd || 0) * r).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+      };
+
+      const safeCsvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const downloadCsvUtf8 = (filename, headers, rows) => {
+        const csv = '\uFEFF' + [headers.map(safeCsvCell).join(','), ...rows.map(r => r.map(safeCsvCell).join(','))].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      const fillChatSelect = (selId, selected = '') => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const chats = (getTenant() && Array.isArray(getTenant().chats)) ? getTenant().chats : [];
+        sel.innerHTML = `<option value="">— Sin chat vinculado —</option>` + chats.map(c =>
+          `<option value="${escapeHtml(c.id)}" ${c.id === selected ? 'selected' : ''}>${escapeHtml(c.name || 'Cliente')} (${escapeHtml(c.phone || c.channel || '')})</option>`
+        ).join('');
+      };
+
+      const fillAgentSelect = (selId, selected = '', includeAll = false) => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const agents = (typeof pfGetAssignableAgents === 'function') ? pfGetAssignableAgents().filter(a => a !== 'Agente IA') : [];
+        const curName = (getCurrentUser() && getCurrentUser().name) || '';
+        if (curName && !agents.includes(curName) && curName !== 'No autenticado') agents.unshift(curName);
+        if (!agents.length) agents.push('Equipo');
+        sel.innerHTML = (includeAll ? `<option value="ALL">Responsable: Todos</option>` : '') +
+          agents.map(a => `<option value="${escapeHtml(a)}" ${a === selected ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
+      };
+
+      const getStageMeta = (name) => PIPE_STAGES.find(s => s.name === name) || PIPE_STAGES[0];
+
+      // --- Sidebar Badges Updater ---
+      window.pfUpdateV45Badges = function () {
+        const deals = getList(PF_DEALS_KEY);
+        const activeDeals = deals.filter(d => !d.stage.startsWith('Cerrado')).length;
+        const pb = document.getElementById('sidebar-pipeline-badge');
+        if (pb) { pb.textContent = String(activeDeals); pb.classList.toggle('hidden', activeDeals === 0); }
+
+        const pays = getList(PF_PAYMENTS_KEY);
+        const pendPays = pays.filter(p => p.status === 'Por verificar').length;
+        const pyb = document.getElementById('sidebar-payments-badge');
+        if (pyb) { pyb.textContent = String(pendPays); pyb.classList.toggle('hidden', pendPays === 0); }
+
+        const t = getTenant();
+        const officialKb = (t && t.aiConfig && Array.isArray(t.aiConfig.kb)) ? t.aiConfig.kb.length : 0;
+        const localKb = getList(PF_LOCAL_KB_KEY).length;
+        const kbTotal = officialKb + localKb;
+        const kbb = document.getElementById('sidebar-kb-badge');
+        if (kbb) { kbb.textContent = String(kbTotal); kbb.classList.toggle('hidden', kbTotal === 0); }
+
+        const tState = getTimerState();
+        const pd = document.getElementById('sidebar-perf-dot');
+        if (pd) {
+          pd.classList.toggle('pf-perf-running-dot', Boolean(tState.running));
+          pd.classList.toggle('bg-slate-500', !tState.running);
+          pd.title = tState.running ? 'Cronómetro de turno activo' : 'Cronómetro en pausa';
+        }
+      };
+
+      // =======================================================================
+      // MÓDULO 1: PIPELINE COMERCIAL (#view-pipeline)
+      // =======================================================================
+      window.pfSetPipeQuickFilter = function (f) {
+        pipeQuickFilter = f;
+        ['active', 'all', 'won', 'closing'].forEach(k => {
+          document.getElementById(`pipe-kpi-btn-${k}`)?.classList.toggle('pf-admin-kpi-active', k === f);
+        });
+        renderPipelineView();
+      };
+
+      window.pfSetPipeViewMode = function (mode) {
+        pipeViewMode = mode === 'table' ? 'table' : 'kanban';
+        const kb = document.getElementById('pipe-view-kanban-btn');
+        const tb = document.getElementById('pipe-view-table-btn');
+        const act = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition';
+        const idle = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+        if (kb) kb.className = pipeViewMode === 'kanban' ? act : idle;
+        if (tb) tb.className = pipeViewMode === 'table' ? act : idle;
+        renderPipelineView();
+      };
+
+      window.pfOpenDealModalForChat = function (chatId, dealId = '') {
+        const deals = getList(PF_DEALS_KEY);
+        const existing = dealId ? deals.find(d => d.id === dealId) : null;
+        const chat = chatId ? (getTenant().chats || []).find(c => c.id === chatId) : null;
+        fillChatSelect('md-chat-id', existing ? existing.chatId : (chat ? chat.id : ''));
+        fillAgentSelect('md-owner', existing ? existing.owner : ((getCurrentUser() && getCurrentUser().name) || ''));
+        document.getElementById('mdl-deal-heading').textContent = existing ? 'Editar Oportunidad' : 'Nueva Oportunidad';
+        document.getElementById('md-id').value = existing ? existing.id : '';
+        document.getElementById('md-title').value = existing ? existing.title : (chat ? `Oportunidad · ${chat.name}` : '');
+        document.getElementById('md-client').value = existing ? existing.clientName : (chat ? chat.name : '');
+        document.getElementById('md-value').value = existing ? existing.valueUsd : '';
+        document.getElementById('md-stage').value = existing ? existing.stage : 'Nuevo Lead';
+        document.getElementById('md-prob').value = existing ? existing.probability : 15;
+        const plus7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+        document.getElementById('md-close-date').value = existing ? (existing.expectedClose || '') : plus7;
+        document.getElementById('md-channel').value = existing ? (existing.channel || 'whatsapp') : (chat ? (chat.channel || 'whatsapp') : 'whatsapp');
+        document.getElementById('md-notes').value = existing ? (existing.notes || '') : '';
+        pfUpdateDealBsPreview();
+        openModal('modal-deal');
+        setTimeout(() => document.getElementById('md-title')?.focus(), 60);
+      };
+
+      window.pfSyncDealClientName = function () {
+        const cid = document.getElementById('md-chat-id')?.value;
+        const c = cid ? (getTenant().chats || []).find(x => x.id === cid) : null;
+        if (c && !document.getElementById('md-client').value.trim()) {
+          document.getElementById('md-client').value = c.name || '';
+          if (c.channel) document.getElementById('md-channel').value = c.channel;
+        }
+      };
+
+      window.pfSuggestDealProb = function (stage) {
+        const m = getStageMeta(stage);
+        const inp = document.getElementById('md-prob');
+        if (inp) inp.value = String(m.prob);
+      };
+
+      window.pfUpdateDealBsPreview = function () {
+        const v = Number(document.getElementById('md-value')?.value || 0);
+        const el = document.getElementById('md-bs-preview');
+        if (el) el.textContent = `≈ ${fmtBs(v)}`;
+      };
+
+      window.pfSaveDealModal = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('md-id').value;
+        const list = getList(PF_DEALS_KEY);
+        const obj = {
+          id: id || ('deal-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+          title: document.getElementById('md-title').value.trim(),
+          chatId: document.getElementById('md-chat-id').value,
+          clientName: document.getElementById('md-client').value.trim(),
+          valueUsd: Math.max(0, Number(document.getElementById('md-value').value || 0)),
+          stage: document.getElementById('md-stage').value,
+          probability: Math.max(0, Math.min(100, Number(document.getElementById('md-prob').value || 0))),
+          expectedClose: document.getElementById('md-close-date').value,
+          channel: document.getElementById('md-channel').value,
+          owner: document.getElementById('md-owner').value,
+          notes: document.getElementById('md-notes').value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        if (id) {
+          const idx = list.findIndex(x => x.id === id);
+          if (idx >= 0) {
+            obj.createdAt = list[idx].createdAt || obj.updatedAt;
+            obj.closedDate = obj.stage === 'Cerrado Ganado' ? (list[idx].closedDate || todayIso()) : '';
+            list[idx] = obj;
+          }
+          showToast(`Oportunidad actualizada (${obj.stage}).`, 'success');
+        } else {
+          obj.createdAt = obj.updatedAt;
+          obj.closedDate = obj.stage === 'Cerrado Ganado' ? todayIso() : '';
+          list.unshift(obj);
+          showToast('Oportunidad creada en el embudo.', 'success');
+        }
+        saveList(PF_DEALS_KEY, list);
+        closeModal('modal-deal');
+        renderPipelineView();
+        if (appState.currentView === 'performance') renderPerformanceView();
+        pfUpdateV45Badges();
+      };
+
+      window.pfMoveDealStage = function (dealId, newStage) {
+        const list = getList(PF_DEALS_KEY);
+        const d = list.find(x => x.id === dealId);
+        if (!d || d.stage === newStage) return;
+        d.stage = newStage;
+        d.probability = getStageMeta(newStage).prob;
+        d.updatedAt = new Date().toISOString();
+        d.closedDate = newStage === 'Cerrado Ganado' ? todayIso() : (newStage === 'Cerrado Perdido' ? '' : '');
+        saveList(PF_DEALS_KEY, list);
+        renderPipelineView();
+        if (appState.currentView === 'performance') renderPerformanceView();
+        pfUpdateV45Badges();
+        showToast(`${d.title} → ${newStage}`, newStage === 'Cerrado Ganado' ? 'success' : 'info');
+      };
+
+      window.pfDeleteDeal = function (dealId) {
+        if (!confirm('¿Eliminar esta oportunidad del pipeline?')) return;
+        saveList(PF_DEALS_KEY, getList(PF_DEALS_KEY).filter(x => x.id !== dealId));
+        renderPipelineView();
+        pfUpdateV45Badges();
+        showToast('Oportunidad eliminada.', 'info');
+      };
+
+      window.pfQuoteFromDeal = function (dealId) {
+        const d = getList(PF_DEALS_KEY).find(x => x.id === dealId);
+        if (!d) return;
+        if (d.chatId) selectChat(d.chatId);
+        openQuoteModalForActiveChat(true);
+        document.getElementById('qt-client').value = d.clientName || 'Cliente';
+        if (typeof pfQuoteItems !== 'undefined') {
+          pfQuoteItems = [{ name: d.title || 'Propuesta comercial', qty: 1, unitPriceUsd: Number(d.valueUsd || 0) }];
+          if (typeof pfRenderQuoteItemsEditor === 'function') pfRenderQuoteItemsEditor();
+          if (typeof pfRenderQuotePreview === 'function') pfRenderQuotePreview();
+        }
+      };
+
+      window.pfPayFromDeal = function (dealId) {
+        const d = getList(PF_DEALS_KEY).find(x => x.id === dealId);
+        if (!d) return;
+        pfOpenPaymentModalForChat(d.chatId || null, '', d);
+      };
+
+      window.pfExportPipelineCSV = function () {
+        const list = getList(PF_DEALS_KEY);
+        if (!list.length) { showToast('No hay oportunidades para exportar.', 'warning'); return; }
+        downloadCsvUtf8(
+          `pipeline_${tenantId()}_${todayIso()}.csv`,
+          ['Título', 'Cliente', 'Etapa', 'Valor USD', 'Valor Bs BCV', 'Probabilidad %', 'Cierre Estimado', 'Canal', 'Responsable', 'Notas'],
+          list.map(d => [d.title, d.clientName, d.stage, Number(d.valueUsd || 0).toFixed(2), fmtBs(d.valueUsd), d.probability, d.expectedClose || '', d.channel || '', d.owner || '', d.notes || ''])
+        );
+        showToast(`Pipeline exportado (${list.length} registros).`, 'success');
+      };
+
+      window.renderPipelineView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const tn = document.getElementById('pipe-tenant-name');
+        if (tn) tn.textContent = t.name || 'PulseFlow';
+        const curOwner = document.getElementById('pipe-owner-filter')?.value || 'ALL';
+        fillAgentSelect('pipe-owner-filter', curOwner, true);
+
+        const all = getList(PF_DEALS_KEY);
+        const active = all.filter(d => !d.stage.startsWith('Cerrado'));
+        const won = all.filter(d => d.stage === 'Cerrado Ganado');
+        const lost = all.filter(d => d.stage === 'Cerrado Perdido');
+        const activeSum = active.reduce((s, d) => s + Number(d.valueUsd || 0), 0);
+        const weightedSum = active.reduce((s, d) => s + Number(d.valueUsd || 0) * (Number(d.probability || 0) / 100), 0);
+        const wonSum = won.reduce((s, d) => s + Number(d.valueUsd || 0), 0);
+        const closedTotal = won.length + lost.length;
+        const winRate = closedTotal > 0 ? Math.round((won.length / closedTotal) * 100) : 0;
+        const today = todayIso();
+        const plus7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+        const closingSoon = active.filter(d => d.expectedClose && d.expectedClose >= today && d.expectedClose <= plus7).length;
+
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('pipe-kpi-active-usd', fmtUsd(activeSum));
+        setTxt('pipe-kpi-active-sub', `${active.length} activas · ${fmtBs(activeSum)}`);
+        setTxt('pipe-kpi-weighted-usd', fmtUsd(weightedSum));
+        setTxt('pipe-kpi-weighted-bs', fmtBs(weightedSum));
+        setTxt('pipe-kpi-won-usd', fmtUsd(wonSum));
+        setTxt('pipe-kpi-winrate', `Tasa cierre: ${winRate}% (${won.length} ganadas)`);
+        setTxt('pipe-kpi-closing-cnt', closingSoon);
+
+        const q = (document.getElementById('pipe-search')?.value || '').toLowerCase();
+        const stF = document.getElementById('pipe-stage-filter')?.value || 'ALL';
+        const owF = document.getElementById('pipe-owner-filter')?.value || 'ALL';
+
+        const filtered = all.filter(d => {
+          if (pipeQuickFilter === 'active' && stF === 'ALL' && d.stage.startsWith('Cerrado')) return false;
+          if (pipeQuickFilter === 'won' && stF === 'ALL' && d.stage !== 'Cerrado Ganado') return false;
+          if (pipeQuickFilter === 'closing' && stF === 'ALL' && (d.stage.startsWith('Cerrado') || !d.expectedClose || d.expectedClose > plus7)) return false;
+          if (stF !== 'ALL' && d.stage !== stF) return false;
+          if (owF !== 'ALL' && d.owner !== owF) return false;
+          if (q && !`${d.title} ${d.clientName} ${d.channel} ${d.owner} ${d.notes}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const box = document.getElementById('pipeline-container');
+        if (!box) return;
+
+        if (!all.length) {
+          box.innerHTML = `<div class="pf-admin-card p-10 text-center space-y-3 text-xs"><i class="fa-solid fa-handshake text-3xl text-emerald-500/45"></i><p class="text-slate-300 font-semibold">Tu embudo comercial está listo para registrar oportunidades reales.</p><p class="text-slate-500">Crea tu primera oportunidad o pulsa <strong>Negocio</strong> dentro de cualquier chat en Bandeja Omnicanal.</p><button type="button" onclick="pfOpenDealModalForChat(null)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-plus mr-1"></i>Crear primera oportunidad</button></div>`;
+          pfUpdateV45Badges();
+          return;
+        }
+
+        if (pipeViewMode === 'table') {
+          box.innerHTML = `
+            <div class="pf-admin-card overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                    <tr>
+                      <th class="p-3">Oportunidad</th>
+                      <th class="p-3">Etapa</th>
+                      <th class="p-3">Valor</th>
+                      <th class="p-3">Prob.</th>
+                      <th class="p-3">Cierre</th>
+                      <th class="p-3">Responsable</th>
+                      <th class="p-3 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/80">
+                    ${filtered.map(d => {
+                      const sm = getStageMeta(d.stage);
+                      return `
+                        <tr class="hover:bg-[#0d1110] transition">
+                          <td class="p-3"><strong class="text-white block">${escapeHtml(d.title)}</strong><span class="text-[10.5px] text-slate-400">${escapeHtml(d.clientName)}</span></td>
+                          <td class="p-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${sm.pill}">${escapeHtml(d.stage)}</span></td>
+                          <td class="p-3 font-mono"><strong class="text-emerald-400 block">${fmtUsd(d.valueUsd)}</strong><span class="text-[10px] text-amber-300">${escapeHtml(fmtBs(d.valueUsd))}</span></td>
+                          <td class="p-3 font-mono text-slate-300">${d.probability}%</td>
+                          <td class="p-3 font-mono text-slate-400">${escapeHtml(d.expectedClose || '—')}</td>
+                          <td class="p-3 text-slate-300">${escapeHtml(d.owner || '—')}</td>
+                          <td class="p-3 text-right whitespace-nowrap space-x-1">
+                            ${d.chatId ? `<button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(d.chatId)}');" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold" title="Abrir chat"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
+                            <button type="button" onclick="pfQuoteFromDeal('${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-amber-600/90 text-white text-[10px]" title="Cotizar PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                            <button type="button" onclick="pfPayFromDeal('${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-violet-950/75 border border-violet-500/40 text-violet-300 text-[10px]" title="Registrar cobro"><i class="fa-solid fa-money-bill-transfer"></i></button>
+                            <button type="button" onclick="pfOpenDealModalForChat(null, '${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 text-[10px]" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="pfDeleteDeal('${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/50 border border-rose-500/35 text-rose-300 text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                          </td>
+                        </tr>`;
+                    }).join('') || `<tr><td colspan="7" class="p-8 text-center text-slate-500">Sin oportunidades para estos filtros.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        } else {
+          const stagesToShow = stF === 'ALL' ? PIPE_STAGES : PIPE_STAGES.filter(s => s.name === stF);
+          box.innerHTML = `<div class="pf-v45-pipe-board">${stagesToShow.map(st => {
+            const colDeals = filtered.filter(d => d.stage === st.name);
+            const colSum = colDeals.reduce((a, d) => a + Number(d.valueUsd || 0), 0);
+            return `
+              <div class="pf-v45-pipe-col" data-pipe-drop="${escapeHtml(st.name)}">
+                <div class="pb-2 border-b-2 ${st.border} space-y-0.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="flex items-center gap-1.5 min-w-0"><span class="w-2 h-2 rounded-full ${st.dot} shrink-0"></span><strong class="text-[11px] uppercase tracking-wide text-slate-200 truncate">${escapeHtml(st.name)}</strong></span>
+                    <span class="px-1.5 py-0.5 rounded-full border text-[10px] font-bold font-mono ${st.pill}">${colDeals.length}</span>
+                  </div>
+                  <p class="text-[10px] font-mono text-emerald-400 font-bold">${fmtUsd(colSum)}</p>
+                </div>
+                <div class="space-y-2 flex-1">
+                  ${colDeals.map(d => `
+                    <div class="pf-v45-deal-card space-y-2 text-xs" draggable="true" data-deal-drag="${escapeHtml(d.id)}">
+                      <div class="flex items-start justify-between gap-1.5">
+                        <strong class="text-white text-[12px] leading-snug pf-v45-clamp-2">${escapeHtml(d.title)}</strong>
+                        <span class="text-[9.5px] font-mono text-slate-400 shrink-0">${d.probability}%</span>
+                      </div>
+                      <p class="text-[10.5px] text-slate-400 truncate"><i class="fa-regular fa-user mr-1"></i>${escapeHtml(d.clientName)}</p>
+                      <div class="flex items-baseline justify-between gap-1">
+                        <strong class="text-sm font-extrabold text-emerald-400 font-mono">${fmtUsd(d.valueUsd)}</strong>
+                        <span class="text-[9.5px] font-mono text-amber-300 truncate">${escapeHtml(fmtBs(d.valueUsd))}</span>
+                      </div>
+                      ${d.expectedClose ? `<p class="text-[9.5px] font-mono ${!d.stage.startsWith('Cerrado') && d.expectedClose < today ? 'text-rose-300 font-bold' : 'text-slate-500'}"><i class="fa-regular fa-calendar mr-1"></i>Cierre: ${escapeHtml(d.expectedClose)}</p>` : ''}
+                      <select data-deal-id="${escapeHtml(d.id)}" onchange="pfMoveDealStage(this.dataset.dealId, this.value)" class="w-full rounded-lg px-2 py-1 text-[10px] font-semibold bg-[#0d1110] border border-slate-700">
+                        ${PIPE_STAGES.map(opt => `<option value="${escapeHtml(opt.name)}" ${opt.name === d.stage ? 'selected' : ''}>${escapeHtml(opt.name)}</option>`).join('')}
+                      </select>
+                      <div class="pf-v45-act-row flex gap-1 pt-1 border-t border-slate-800/80">
+                        ${d.chatId ? `<button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(d.chatId)}');" class="flex-1 py-1 rounded-lg bg-emerald-950/75 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold" title="Abrir chat"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
+                        <button type="button" onclick="pfQuoteFromDeal('${escapeHtml(d.id)}')" class="flex-1 py-1 rounded-lg bg-amber-950/70 border border-amber-500/35 text-amber-300 text-[10px] font-bold" title="Cotizar PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                        <button type="button" onclick="pfPayFromDeal('${escapeHtml(d.id)}')" class="flex-1 py-1 rounded-lg bg-violet-950/70 border border-violet-500/35 text-violet-300 text-[10px] font-bold" title="Registrar cobro"><i class="fa-solid fa-money-bill-transfer"></i></button>
+                        <button type="button" onclick="pfOpenDealModalForChat(null, '${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 text-[10px]" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="pfDeleteDeal('${escapeHtml(d.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/45 border border-rose-500/30 text-rose-300 text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </div>`).join('') || `<div class="rounded-xl border border-dashed border-slate-800 p-4 text-center text-[10.5px] text-slate-500">Arrastra aquí</div>`}
+                </div>
+              </div>`;
+          }).join('')}</div>`;
+
+          // Bind Drag & Drop
+          box.querySelectorAll('[data-deal-drag]').forEach(card => {
+            card.addEventListener('dragstart', (ev) => {
+              draggedDealId = card.dataset.dealDrag;
+              try { ev.dataTransfer.setData('text/plain', draggedDealId); } catch (_) {}
+            });
+          });
+          box.querySelectorAll('[data-pipe-drop]').forEach(col => {
+            col.addEventListener('dragover', (ev) => { ev.preventDefault(); col.classList.add('drag-over-col'); });
+            col.addEventListener('dragleave', () => col.classList.remove('drag-over-col'));
+            col.addEventListener('drop', (ev) => {
+              ev.preventDefault();
+              col.classList.remove('drag-over-col');
+              const did = draggedDealId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+              if (did) pfMoveDealStage(did, col.dataset.pipeDrop);
+              draggedDealId = '';
+            });
+          });
+        }
+        pfUpdateV45Badges();
+      };
+
+      // =======================================================================
+      // MÓDULO 2: COBROS & CONCILIACIÓN (#view-payments)
+      // =======================================================================
+      function getDupRefSet(list) {
+        const counts = {};
+        list.forEach(p => {
+          const r = normRef(p.reference);
+          if (r && r.length >= 3) counts[r] = (counts[r] || 0) + 1;
+        });
+        return new Set(Object.keys(counts).filter(k => counts[k] > 1));
+      }
+
+      window.pfSetPayQuickFilter = function (f) {
+        payQuickFilter = f;
+        ['Verificado', 'Porverificar', 'today', 'alert'].forEach(k => {
+          document.getElementById(`pay-kpi-btn-${k}`)?.classList.remove('pf-admin-kpi-active');
+        });
+        const mapId = f === 'Por verificar' ? 'Porverificar' : f;
+        document.getElementById(`pay-kpi-btn-${mapId}`)?.classList.add('pf-admin-kpi-active');
+        const sel = document.getElementById('pay-status-filter');
+        if (sel && ['all', 'Verificado', 'Por verificar', 'Rechazado'].includes(f)) sel.value = f === 'all' ? 'ALL' : f;
+        renderPaymentsView();
+      };
+
+      window.pfOpenPaymentModalForChat = function (chatId, payId = '', dealObj = null) {
+        const list = getList(PF_PAYMENTS_KEY);
+        const ex = payId ? list.find(x => x.id === payId) : null;
+        const chat = chatId ? (getTenant().chats || []).find(c => c.id === chatId) : null;
+        fillChatSelect('mp-chat-id', ex ? ex.chatId : (chat ? chat.id : ''));
+        document.getElementById('mdl-pay-heading').textContent = ex ? 'Editar Cobro / Pago' : 'Registrar Cobro / Pago';
+        document.getElementById('mp-id').value = ex ? ex.id : '';
+        document.getElementById('mp-deal-id').value = ex ? (ex.dealId || '') : (dealObj ? dealObj.id : '');
+        document.getElementById('mp-client').value = ex ? ex.clientName : (dealObj ? dealObj.clientName : (chat ? chat.name : ''));
+        document.getElementById('mp-method').value = ex ? ex.method : 'Pago Móvil';
+        document.getElementById('mp-ref').value = ex ? ex.reference : '';
+        document.getElementById('mp-usd').value = ex ? ex.amountUsd : (dealObj ? Number(dealObj.valueUsd || 0).toFixed(2) : '');
+        document.getElementById('mp-bs').value = ex ? (ex.amountBs || '') : '';
+        document.getElementById('mp-bank').value = ex ? (ex.bank || '') : '';
+        document.getElementById('mp-date').value = ex ? (ex.date || todayIso()) : todayIso();
+        document.getElementById('mp-status').value = ex ? ex.status : 'Por verificar';
+        document.getElementById('mp-note').value = ex ? (ex.note || '') : (dealObj ? dealObj.title : '');
+        if (!ex && document.getElementById('mp-usd').value) pfCalcPayModalCurrency('usd');
+        pfCheckDupPaymentRef();
+        openModal('modal-payment');
+        setTimeout(() => document.getElementById('mp-ref')?.focus(), 60);
+      };
+
+      window.pfSyncPayClientName = function () {
+        const cid = document.getElementById('mp-chat-id')?.value;
+        const c = cid ? (getTenant().chats || []).find(x => x.id === cid) : null;
+        if (c && !document.getElementById('mp-client').value.trim()) document.getElementById('mp-client').value = c.name || '';
+      };
+
+      window.pfCalcPayModalCurrency = function (dir) {
+        const r = getBcvRate();
+        const uEl = document.getElementById('mp-usd');
+        const bEl = document.getElementById('mp-bs');
+        if (!r || !uEl || !bEl) return;
+        if (dir === 'usd') {
+          const u = Number(uEl.value || 0);
+          bEl.value = u ? (u * r).toFixed(2) : '';
+        } else {
+          const b = Number(bEl.value || 0);
+          uEl.value = b ? (b / r).toFixed(2) : '';
+        }
+      };
+
+      window.pfCheckDupPaymentRef = function () {
+        const curId = document.getElementById('mp-id')?.value;
+        const rNorm = normRef(document.getElementById('mp-ref')?.value);
+        const warn = document.getElementById('mp-dup-warn');
+        if (!warn) return;
+        if (!rNorm || rNorm.length < 3) { warn.classList.add('hidden'); return; }
+        const clash = getList(PF_PAYMENTS_KEY).some(p => p.id !== curId && normRef(p.reference) === rNorm);
+        warn.classList.toggle('hidden', !clash);
+      };
+
+      window.pfSavePaymentModal = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('mp-id').value;
+        const list = getList(PF_PAYMENTS_KEY);
+        const u = getCurrentUser() || {};
+        const amountUsd = Math.max(0, Number(document.getElementById('mp-usd').value || 0));
+        const r = getBcvRate();
+        const rawBs = Number(document.getElementById('mp-bs').value || 0);
+        const rec = {
+          id: id || ('pay-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+          receiptNo: id ? (list.find(x => x.id === id)?.receiptNo || '') : `REC-${String(Date.now()).slice(-6)}`,
+          dealId: document.getElementById('mp-deal-id').value,
+          chatId: document.getElementById('mp-chat-id').value,
+          clientName: document.getElementById('mp-client').value.trim(),
+          method: document.getElementById('mp-method').value,
+          reference: document.getElementById('mp-ref').value.trim(),
+          bank: document.getElementById('mp-bank').value.trim(),
+          amountUsd,
+          amountBs: rawBs > 0 ? rawBs : (r > 0 ? Number((amountUsd * r).toFixed(2)) : 0),
+          bcvRate: r > 0 ? r : 0,
+          date: document.getElementById('mp-date').value || todayIso(),
+          status: document.getElementById('mp-status').value,
+          note: document.getElementById('mp-note').value.trim(),
+          recordedBy: u.name || 'Agente',
+          updatedAt: new Date().toISOString()
+        };
+        if (id) {
+          const idx = list.findIndex(x => x.id === id);
+          if (idx >= 0) {
+            rec.verifiedDate = rec.status === 'Verificado' ? (list[idx].verifiedDate || todayIso()) : '';
+            list[idx] = rec;
+          }
+          showToast('Cobro actualizado.', 'success');
+        } else {
+          rec.verifiedDate = rec.status === 'Verificado' ? todayIso() : '';
+          list.unshift(rec);
+          const dupCount = list.filter(x => normRef(x.reference) && normRef(x.reference) === normRef(rec.reference)).length;
+          showToast(dupCount > 1 ? '⚠ Cobro guardado con REFERENCIA DUPLICADA.' : 'Cobro registrado correctamente.', dupCount > 1 ? 'warning' : 'success');
+        }
+        saveList(PF_PAYMENTS_KEY, list);
+        closeModal('modal-payment');
+        renderPaymentsView();
+        if (appState.currentView === 'performance') renderPerformanceView();
+        pfUpdateV45Badges();
+      };
+
+      window.pfSetPaymentStatus = function (payId, status) {
+        const list = getList(PF_PAYMENTS_KEY);
+        const p = list.find(x => x.id === payId);
+        if (!p) return;
+        p.status = status;
+        p.verifiedDate = status === 'Verificado' ? todayIso() : '';
+        p.updatedAt = new Date().toISOString();
+        saveList(PF_PAYMENTS_KEY, list);
+        renderPaymentsView();
+        if (appState.currentView === 'performance') renderPerformanceView();
+        pfUpdateV45Badges();
+        showToast(`Cobro ${p.receiptNo || ''} → ${status}`, status === 'Verificado' ? 'success' : (status === 'Rechazado' ? 'warning' : 'info'));
+      };
+
+      window.pfDeletePayment = function (payId) {
+        if (!confirm('¿Eliminar este registro de cobro?')) return;
+        saveList(PF_PAYMENTS_KEY, getList(PF_PAYMENTS_KEY).filter(x => x.id !== payId));
+        renderPaymentsView();
+        pfUpdateV45Badges();
+        showToast('Cobro eliminado.', 'info');
+      };
+
+      window.pfOpenPaymentReceipt = function (payId) {
+        const p = getList(PF_PAYMENTS_KEY).find(x => x.id === payId);
+        if (!p) return;
+        currentReceiptId = payId;
+        const t = getTenant();
+        const ext = pfEnsureTenantExt(t);
+        const brand = (ext.branding && ext.branding.name) || t.name || 'Umbrella Technology LLC';
+        const rif = (ext.branding && ext.branding.rif) || 'Umbrella Technology LLC · Florida, US';
+        const statusColor = p.status === 'Verificado' ? '#047857' : (p.status === 'Rechazado' ? '#be123c' : '#b45309');
+        const statusBg = p.status === 'Verificado' ? '#d1fae5' : (p.status === 'Rechazado' ? '#ffe4e6' : '#fef3c7');
+        const box = document.getElementById('pf-pay-receipt-paper');
+        if (box) {
+          box.innerHTML = `
+            <div style="border-top:4px solid #059669; padding-top:10px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div><strong style="font-size:15px; color:#0f172a; display:block;">${escapeHtml(brand)}</strong><span class="pf-rcp-muted" style="font-size:10px;">${escapeHtml(rif)}</span></div>
+              <div style="text-align:right;"><strong style="font-family:monospace; color:#059669; font-size:12px;">${escapeHtml(p.receiptNo || p.id)}</strong><div class="pf-rcp-muted" style="font-size:10px;">${escapeHtml(p.date)}</div></div>
+            </div>
+            <div class="pf-rcp-box" style="border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center;">
+              <span class="pf-rcp-muted" style="font-weight:700; font-size:10px; text-transform:uppercase;">Estado</span>
+              <span style="background:${statusBg}; color:${statusColor}; font-weight:800; font-size:10.5px; padding:3px 10px; border-radius:999px;">${escapeHtml(p.status)}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px;">
+              <div><span class="pf-rcp-muted" style="display:block; font-size:9.5px;">Pagador / Cliente</span><strong>${escapeHtml(p.clientName)}</strong></div>
+              <div><span class="pf-rcp-muted" style="display:block; font-size:9.5px;">Método</span><strong>${escapeHtml(p.method)}</strong></div>
+              <div><span class="pf-rcp-muted" style="display:block; font-size:9.5px;">Referencia</span><strong style="font-family:monospace;">${escapeHtml(p.reference)}</strong></div>
+              <div><span class="pf-rcp-muted" style="display:block; font-size:9.5px;">Banco / Origen</span><strong>${escapeHtml(p.bank || '—')}</strong></div>
+            </div>
+            <div class="pf-rcp-box" style="border-radius:8px; padding:10px; text-align:right;">
+              <div style="font-size:18px; font-weight:800; color:#047857; font-family:monospace;">${fmtUsd(p.amountUsd)}</div>
+              <div class="pf-rcp-muted" style="font-size:11px; font-family:monospace;">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : fmtBs(p.amountUsd)}${p.bcvRate > 0 ? ` (Tasa ${Number(p.bcvRate).toFixed(4)})` : ''}</div>
+            </div>
+            ${p.note ? `<div style="font-size:10.5px;"><span class="pf-rcp-muted">Concepto:</span> ${escapeHtml(p.note)}</div>` : ''}
+            <div class="pf-rcp-muted" style="font-size:9.5px; text-align:center; padding-top:6px; border-top:1px dashed #cbd5e1;">Registrado por ${escapeHtml(p.recordedBy || 'Agente')} · PulseFlow Enterprise</div>`;
+        }
+        openModal('modal-payment-receipt');
+      };
+
+      window.pfCopyReceiptWhatsapp = function () {
+        const p = getList(PF_PAYMENTS_KEY).find(x => x.id === currentReceiptId);
+        if (!p) return;
+        const brand = (pfEnsureTenantExt(getTenant()).branding?.name) || getTenant().name;
+        const txt = `✅ *Recibo ${p.receiptNo || ''} — ${brand}*\nCliente: ${p.clientName}\nMétodo: ${p.method}${p.bank ? ` (${p.bank})` : ''}\nReferencia: ${p.reference}\nMonto: ${fmtUsd(p.amountUsd)}${p.amountBs > 0 ? ` · ${Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : ''}\nFecha: ${p.date}\nEstado: *${p.status}*${p.note ? `\nConcepto: ${p.note}` : ''}`;
+        copyText(txt);
+      };
+
+      window.pfPrintReceiptWindow = function () {
+        const content = document.getElementById('pf-pay-receipt-paper')?.innerHTML || '';
+        const win = window.open('', '_blank', 'width=440,height=640');
+        if (!win) { showToast('Permite ventanas emergentes para imprimir el recibo.', 'warning'); return; }
+        win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Recibo de Pago</title><style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a;} .pf-rcp-muted{color:#64748b;} .pf-rcp-box{background:#f8fafc;border:1px solid #e2e8f0;}</style></head><body>${content}</body></html>`);
+        win.document.close();
+        win.focus();
+        setTimeout(() => { win.print(); }, 250);
+      };
+
+      window.pfExportPaymentsCSV = function () {
+        const list = getList(PF_PAYMENTS_KEY);
+        if (!list.length) { showToast('No hay cobros para exportar.', 'warning'); return; }
+        const dups = getDupRefSet(list);
+        downloadCsvUtf8(
+          `cobros_${tenantId()}_${todayIso()}.csv`,
+          ['Recibo', 'Fecha', 'Cliente', 'Método', 'Referencia', 'Duplicada', 'Banco', 'Monto USD', 'Monto Bs', 'Tasa BCV', 'Estado', 'Concepto', 'Registrado Por'],
+          list.map(p => [p.receiptNo, p.date, p.clientName, p.method, p.reference, dups.has(normRef(p.reference)) ? 'SÍ' : 'No', p.bank, Number(p.amountUsd || 0).toFixed(2), Number(p.amountBs || 0).toFixed(2), p.bcvRate || '', p.status, p.note, p.recordedBy])
+        );
+        showToast(`Cobros exportados (${list.length}).`, 'success');
+      };
+
+      window.pfExportPaymentsJSON = function () {
+        const list = getList(PF_PAYMENTS_KEY);
+        downloadJSONFile({ exportedAt: new Date().toISOString(), tenant: getTenant().name, count: list.length, payments: list }, `cobros_${tenantId()}_${todayIso()}.json`);
+      };
+
+      window.renderPaymentsView = function () {
+        const r = getBcvRate();
+        const bLbl = document.getElementById('pay-bcv-pill-lbl');
+        if (bLbl) bLbl.textContent = r > 0 ? `BCV: ${r.toFixed(2)}` : 'BCV: —';
+
+        const all = getList(PF_PAYMENTS_KEY);
+        const dups = getDupRefSet(all);
+        const today = todayIso();
+
+        const verList = all.filter(p => p.status === 'Verificado');
+        const pendList = all.filter(p => p.status === 'Por verificar');
+        const todayList = all.filter(p => p.date === today && p.status !== 'Rechazado');
+        const alertList = all.filter(p => p.status === 'Rechazado' || dups.has(normRef(p.reference)));
+        const verUsd = verList.reduce((s, p) => s + Number(p.amountUsd || 0), 0);
+        const pendUsd = pendList.reduce((s, p) => s + Number(p.amountUsd || 0), 0);
+        const todayUsd = todayList.reduce((s, p) => s + Number(p.amountUsd || 0), 0);
+
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('pay-kpi-ver-usd', fmtUsd(verUsd));
+        setTxt('pay-kpi-ver-bs', fmtBs(verUsd));
+        setTxt('pay-kpi-pend-usd', fmtUsd(pendUsd));
+        setTxt('pay-kpi-pend-cnt', `${pendList.length} comprobantes`);
+        setTxt('pay-kpi-today-usd', fmtUsd(todayUsd));
+        setTxt('pay-kpi-today-cnt', `${todayList.length} pagos hoy`);
+        setTxt('pay-kpi-alert-cnt', alertList.length);
+
+        const q = (document.getElementById('pay-search')?.value || '').toLowerCase();
+        const mF = document.getElementById('pay-method-filter')?.value || 'ALL';
+
+        const filtered = all.filter(p => {
+          if (payQuickFilter === 'Verificado' && p.status !== 'Verificado') return false;
+          if (payQuickFilter === 'Por verificar' && p.status !== 'Por verificar') return false;
+          if (payQuickFilter === 'Rechazado' && p.status !== 'Rechazado') return false;
+          if (payQuickFilter === 'today' && p.date !== today) return false;
+          if (payQuickFilter === 'alert' && !(p.status === 'Rechazado' || dups.has(normRef(p.reference)))) return false;
+          if (mF !== 'ALL' && p.method !== mF) return false;
+          if (q && !`${p.receiptNo} ${p.clientName} ${p.reference} ${p.bank} ${p.method} ${p.note}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const box = document.getElementById('payments-container');
+        if (!box) return;
+        if (!filtered.length) {
+          box.innerHTML = `<div class="pf-admin-card p-10 text-center text-xs text-slate-400 space-y-3"><i class="fa-solid fa-money-bill-transfer text-3xl text-amber-500/40"></i><p>${all.length ? 'No hay cobros que coincidan con el filtro actual.' : 'Aún no hay pagos registrados. Pulsa <strong>Registrar Cobro</strong> para conciliar Pago Móvil, Zelle o Binance.'}</p></div>`;
+          pfUpdateV45Badges();
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="pf-admin-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                  <tr>
+                    <th class="p-3">Recibo / Fecha</th>
+                    <th class="p-3">Cliente</th>
+                    <th class="p-3">Método / Referencia</th>
+                    <th class="p-3">Monto</th>
+                    <th class="p-3">Estado</th>
+                    <th class="p-3 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80">
+                  ${filtered.map(p => {
+                    const isDup = dups.has(normRef(p.reference));
+                    const sCls = p.status === 'Verificado' ? 'bg-emerald-950/75 text-emerald-300 border-emerald-500/40' : (p.status === 'Rechazado' ? 'bg-rose-950/75 text-rose-300 border-rose-500/45' : 'bg-amber-950/70 text-amber-300 border-amber-500/40');
+                    return `
+                      <tr class="${isDup ? 'bg-rose-950/25' : ''} hover:bg-[#0d1110] transition">
+                        <td class="p-3 font-mono whitespace-nowrap"><strong class="text-white block">${escapeHtml(p.receiptNo || '')}</strong><span class="text-[10px] text-slate-400">${escapeHtml(p.date)}</span></td>
+                        <td class="p-3"><strong class="text-white block">${escapeHtml(p.clientName)}</strong>${p.note ? `<span class="text-[10px] text-slate-400 block truncate max-w-[180px]">${escapeHtml(p.note)}</span>` : ''}</td>
+                        <td class="p-3"><span class="text-slate-200 font-semibold block">${escapeHtml(p.method)}${p.bank ? ` · ${escapeHtml(p.bank)}` : ''}</span><span class="font-mono text-[10.5px] ${isDup ? 'text-rose-300 font-bold' : 'text-sky-300'}">${escapeHtml(p.reference)}${isDup ? ' ⚠ DUPLICADA' : ''}</span></td>
+                        <td class="p-3 font-mono whitespace-nowrap"><strong class="text-emerald-400 block">${fmtUsd(p.amountUsd)}</strong><span class="text-[10px] text-amber-300">${p.amountBs > 0 ? Number(p.amountBs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs.' : fmtBs(p.amountUsd)}</span></td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold whitespace-nowrap ${sCls}">${escapeHtml(p.status)}</span></td>
+                        <td class="p-3 text-right whitespace-nowrap space-x-1">
+                          ${p.status !== 'Verificado' ? `<button type="button" onclick="pfSetPaymentStatus('${escapeHtml(p.id)}', 'Verificado')" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold" title="Verificar pago"><i class="fa-solid fa-check"></i></button>` : ''}
+                          ${p.status === 'Por verificar' ? `<button type="button" onclick="pfSetPaymentStatus('${escapeHtml(p.id)}', 'Rechazado')" class="px-2 py-1 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-300 text-[10px] font-bold" title="Rechazar"><i class="fa-solid fa-ban"></i></button>` : ''}
+                          <button type="button" onclick="pfOpenPaymentReceipt('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px]" title="Ver / Imprimir Recibo"><i class="fa-solid fa-receipt"></i></button>
+                          <button type="button" onclick="pfOpenPaymentModalForChat(null, '${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 text-[10px]" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                          <button type="button" onclick="pfDeletePayment('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/45 border border-rose-500/30 text-rose-300 text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        pfUpdateV45Badges();
+      };
+
+      // =======================================================================
+      // MÓDULO 3: BASE DE AYUDA, FAQ & CHECKLISTS (#view-kb)
+      // =======================================================================
+      window.pfSetKbCatFilter = function (cat) {
+        kbCatFilter = cat;
+        document.querySelectorAll('#kbv-cat-pills [data-kbcat]').forEach(b => {
+          const on = b.getAttribute('data-kbcat') === cat;
+          b.className = on
+            ? 'pf-v44-pill-active px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 transition'
+            : 'px-2.5 py-1.5 rounded-lg font-bold border border-slate-700 bg-[#0d1110] text-slate-300 transition';
+        });
+        renderKbHelpView();
+      };
+
+      window.pfOpenLocalKbModal = function (id) {
+        const ex = id ? getList(PF_LOCAL_KB_KEY).find(x => x.id === id) : null;
+        document.getElementById('mdl-kbl-heading').innerHTML = `<i class="fa-solid fa-book-open text-sky-400 mr-1"></i>${ex ? 'Editar Guía / FAQ' : 'Nueva Guía / FAQ del Equipo'}`;
+        document.getElementById('mkb-id').value = ex ? ex.id : '';
+        document.getElementById('mkb-topic').value = ex ? ex.topic : '';
+        document.getElementById('mkb-cat').value = ex ? ex.category : 'Mis Guías';
+        document.getElementById('mkb-content').value = ex ? ex.content : '';
+        openModal('modal-kb-local');
+      };
+
+      window.pfSaveLocalKbModal = function (e) {
+        e.preventDefault();
+        const id = document.getElementById('mkb-id').value;
+        const list = getList(PF_LOCAL_KB_KEY);
+        const rec = {
+          id: id || ('kb-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+          topic: document.getElementById('mkb-topic').value.trim(),
+          category: document.getElementById('mkb-cat').value,
+          content: document.getElementById('mkb-content').value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        if (id) {
+          const i = list.findIndex(x => x.id === id);
+          if (i >= 0) list[i] = rec;
+        } else {
+          list.unshift(rec);
+        }
+        saveList(PF_LOCAL_KB_KEY, list);
+        closeModal('modal-kb-local');
+        renderKbHelpView();
+        showToast('Guía guardada en Base de Ayuda.', 'success');
+      };
+
+      window.pfDeleteLocalKb = function (id) {
+        saveList(PF_LOCAL_KB_KEY, getList(PF_LOCAL_KB_KEY).filter(x => x.id !== id));
+        renderKbHelpView();
+        showToast('Guía eliminada.', 'info');
+      };
+
+      window.pfSendKbTextToChat = function (txt) {
+        switchView('inbox');
+        const inp = document.getElementById('message-input');
+        if (inp) { inp.value = txt; inp.focus(); showToast('Respuesta lista en el chat.', 'success'); }
+        else copyText(txt);
+      };
+
+      function getChecklistState() {
+        const all = loadMap(PF_CHECKLISTS_KEY);
+        const k = `${tenantId()}_${todayIso()}`;
+        return all[k] && typeof all[k] === 'object' ? all[k] : {};
+      }
+      function setChecklistItem(itemKey, checked) {
+        const all = loadMap(PF_CHECKLISTS_KEY);
+        const k = `${tenantId()}_${todayIso()}`;
+        if (!all[k]) all[k] = {};
+        all[k][itemKey] = Boolean(checked);
+        saveMap(PF_CHECKLISTS_KEY, all);
+      }
+      window.pfToggleChecklistItem = function (itemKey, checked) {
+        setChecklistItem(itemKey, checked);
+        renderKbChecklists();
+      };
+      window.pfResetDailyChecklists = function () {
+        const all = loadMap(PF_CHECKLISTS_KEY);
+        delete all[`${tenantId()}_${todayIso()}`];
+        saveMap(PF_CHECKLISTS_KEY, all);
+        renderKbChecklists();
+        showToast('Checklists de hoy reiniciados.', 'info');
+      };
+
+      function renderKbChecklists() {
+        const box = document.getElementById('kbv-checklists-box');
+        if (!box) return;
+        const st = getChecklistState();
+        box.innerHTML = DEFAULT_CHECKLISTS.map(cl => {
+          const done = cl.items.filter((_, idx) => st[`${cl.id}_${idx}`]).length;
+          const pct = Math.round((done / cl.items.length) * 100);
+          return `
+            <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-white text-xs"><i class="fa-solid ${cl.icon} mr-1.5"></i>${escapeHtml(cl.title)}</strong>
+                <span class="text-[10px] font-mono font-bold text-emerald-400">${done}/${cl.items.length}</span>
+              </div>
+              <div class="pf-progress-track"><div class="pf-progress-fill bg-emerald-500" style="width:${pct}%"></div></div>
+              <div class="space-y-1.5 pt-0.5">
+                ${cl.items.map((txt, idx) => {
+                  const key = `${cl.id}_${idx}`;
+                  const on = Boolean(st[key]);
+                  return `<label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-300 ${on ? 'pf-v45-chk-done' : ''}">
+                    <input type="checkbox" ${on ? 'checked' : ''} onchange="pfToggleChecklistItem('${key}', this.checked)" class="accent-emerald-500 mt-0.5 w-3.5 h-3.5 rounded shrink-0">
+                    <span class="pf-v45-chk-lbl leading-snug">${escapeHtml(txt)}</span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      window.renderKbHelpView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const tn = document.getElementById('kb-view-tenant-name');
+        if (tn) tn.textContent = t.name || 'PulseFlow';
+
+        const official = (t.aiConfig && Array.isArray(t.aiConfig.kb) ? t.aiConfig.kb : []).map(it => ({
+          id: '', topic: it.topic || 'Tema', content: it.content || '', category: 'Oficial Empresa', isLocal: false
+        }));
+        // Also safely read hours from aiConfig without exposing System Prompt or API keys
+        if (t.aiConfig && t.aiConfig.hours) {
+          official.unshift({ id: '', topic: 'Horario Oficial de Atención', content: t.aiConfig.hours, category: 'Oficial Empresa', isLocal: false });
+        }
+        const local = getList(PF_LOCAL_KB_KEY).map(it => Object.assign({}, it, { isLocal: true }));
+        const combined = [...local, ...official];
+
+        const q = (document.getElementById('kbv-search')?.value || '').toLowerCase();
+        const filtered = combined.filter(it => {
+          if (kbCatFilter === 'Oficial Empresa' && it.isLocal) return false;
+          if (kbCatFilter === 'Mis Guías' && !it.isLocal) return false;
+          if (!['ALL', 'Oficial Empresa', 'Mis Guías'].includes(kbCatFilter) && it.category !== kbCatFilter) return false;
+          if (q && !`${it.topic} ${it.content} ${it.category}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const cPill = document.getElementById('kbv-count-pill');
+        if (cPill) cPill.textContent = `${filtered.length} artículos`;
+
+        const grid = document.getElementById('kbv-articles-grid');
+        if (grid) {
+          if (!filtered.length) {
+            grid.innerHTML = `<div class="col-span-full pf-admin-card p-8 text-center text-xs text-slate-400">No hay artículos que coincidan con tu búsqueda.</div>`;
+          } else {
+            grid.innerHTML = filtered.map(it => `
+              <div class="pf-admin-card p-4 flex flex-col justify-between gap-3 text-xs">
+                <div class="space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${it.isLocal ? 'bg-violet-950/65 text-violet-300 border-violet-500/40' : 'bg-emerald-950/65 text-emerald-300 border-emerald-500/35'}">
+                      <i class="fa-solid ${it.isLocal ? 'fa-bookmark' : 'fa-shield-halved'} mr-1"></i>${escapeHtml(it.isLocal ? it.category : 'Oficial (Solo lectura)')}
+                    </span>
+                    ${it.isLocal ? `<div class="flex gap-1 shrink-0"><button type="button" onclick="pfOpenLocalKbModal('${escapeHtml(it.id)}')" class="w-6 h-6 rounded-lg bg-[#0d1110] border border-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-pen text-[9px]"></i></button><button type="button" onclick="pfDeleteLocalKb('${escapeHtml(it.id)}')" class="w-6 h-6 rounded-lg bg-rose-950/45 border border-rose-500/30 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash text-[9px]"></i></button></div>` : ''}
+                  </div>
+                  <h4 class="font-bold text-white text-sm">${escapeHtml(it.topic)}</h4>
+                  <p class="text-[11px] text-slate-400 whitespace-pre-line leading-relaxed bg-[#0d1110] border border-slate-800/80 rounded-xl p-2.5 max-h-36 overflow-y-auto">${escapeHtml(it.content)}</p>
+                </div>
+                <div class="pf-v45-act-row flex gap-1.5">
+                  <button type="button" data-copy="${escapeHtml(it.content)}" onclick="pfSendKbTextToChat(this.dataset.copy)" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
+                  <button type="button" data-copy="${escapeHtml(it.content)}" onclick="copyText(this.dataset.copy)" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold transition" title="Copiar respuesta"><i class="fa-regular fa-copy"></i></button>
+                </div>
+              </div>`).join('');
+          }
+        }
+
+        renderKbChecklists();
+        pfUpdateV45Badges();
+      };
+
+      // =======================================================================
+      // MÓDULO 4: MI RENDIMIENTO, COTIZACIONES & CIERRE DE TURNO (#view-performance)
+      // =======================================================================
+      function getTimerState() {
+        const all = loadMap(PF_SHIFT_TMR_KEY);
+        return all[userKey()] || { running: false, startedAt: 0, elapsedSec: 0, date: todayIso() };
+      }
+      function saveTimerState(st) {
+        const all = loadMap(PF_SHIFT_TMR_KEY);
+        all[userKey()] = st;
+        saveMap(PF_SHIFT_TMR_KEY, all);
+      }
+      function getElapsedSecNow(st) {
+        if (!st) return 0;
+        let total = Number(st.elapsedSec || 0);
+        if (st.running && st.startedAt > 0) total += Math.max(0, Math.floor((Date.now() - st.startedAt) / 1000));
+        return total;
+      }
+      function fmtDuration(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      }
+      function refreshTimerDisplay() {
+        const st = getTimerState();
+        const disp = document.getElementById('perf-timer-display');
+        if (disp) disp.textContent = fmtDuration(getElapsedSecNow(st));
+        const badge = document.getElementById('perf-timer-badge');
+        if (badge) {
+          badge.textContent = st.running ? 'En curso' : 'En pausa';
+          badge.className = st.running
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 border border-emerald-500/45 text-emerald-300'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0d1110] border border-slate-700 text-slate-400';
+        }
+        const btn = document.getElementById('perf-timer-toggle-btn');
+        if (btn) {
+          btn.innerHTML = st.running ? '<i class="fa-solid fa-pause"></i><span>Pausar Turno</span>' : '<i class="fa-solid fa-play"></i><span>Iniciar Turno</span>';
+          btn.className = st.running
+            ? 'px-4 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-2 transition'
+            : 'px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-2 transition';
+        }
+        pfUpdateV45Badges();
+      }
+      window.pfToggleShiftTimer = function () {
+        const st = getTimerState();
+        if (st.running) {
+          st.elapsedSec = getElapsedSecNow(st);
+          st.running = false;
+          st.startedAt = 0;
+          showToast('Cronómetro de turno en pausa.', 'info');
+        } else {
+          st.running = true;
+          st.startedAt = Date.now();
+          st.date = todayIso();
+          showToast('Turno iniciado. ¡Buena jornada!', 'success');
+        }
+        saveTimerState(st);
+        refreshTimerDisplay();
+        pfRefreshHandoverPreview();
+      };
+      window.pfResetShiftTimer = function () {
+        if (!confirm('¿Reiniciar el cronómetro de turno a 00:00:00?')) return;
+        saveTimerState({ running: false, startedAt: 0, elapsedSec: 0, date: todayIso() });
+        refreshTimerDisplay();
+        pfRefreshHandoverPreview();
+        showToast('Cronómetro reiniciado.', 'info');
+      };
+
+      // --- Log automatico de cotizaciones PDF sin alterar la lógica original ---
+      function logQuoteEntry(actionLabel) {
+        try {
+          const client = document.getElementById('qt-client')?.value || 'Cliente';
+          const phone = document.getElementById('qt-phone')?.value || '';
+          const tot = typeof pfCalcQuoteTotals === 'function' ? pfCalcQuoteTotals() : { total: 0 };
+          const c = typeof getChat === 'function' ? getChat() : null;
+          const u = getCurrentUser() || {};
+          const list = getList(PF_QUOTES_LOG_KEY);
+          list.unshift({
+            id: 'qt-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            date: todayIso(),
+            time: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }),
+            client,
+            phone,
+            chatId: c ? c.id : '',
+            totalUsd: Number(tot.total || 0),
+            itemsCount: (typeof pfQuoteItems !== 'undefined' && Array.isArray(pfQuoteItems)) ? pfQuoteItems.length : 0,
+            action: actionLabel,
+            by: u.name || 'Agente'
+          });
+          if (list.length > 80) list.length = 80;
+          saveList(PF_QUOTES_LOG_KEY, list);
+          if (appState.currentView === 'performance') renderPerformanceView();
+        } catch (_) {}
+      }
+
+      if (typeof window.pfDownloadQuotePdf === 'function' && !window.pfDownloadQuotePdf._v45Wrapped) {
+        const origDl = window.pfDownloadQuotePdf;
+        const wrappedDl = function () {
+          logQuoteEntry('Descargada PDF');
+          return origDl.apply(this, arguments);
+        };
+        wrappedDl._v45Wrapped = true;
+        window.pfDownloadQuotePdf = wrappedDl;
+      }
+      if (typeof window.pfSendQuotePdfToChat === 'function' && !window.pfSendQuotePdfToChat._v45Wrapped) {
+        const origSd = window.pfSendQuotePdfToChat;
+        const wrappedSd = function () {
+          logQuoteEntry('Enviada al chat');
+          return origSd.apply(this, arguments);
+        };
+        wrappedSd._v45Wrapped = true;
+        window.pfSendQuotePdfToChat = wrappedSd;
+      }
+
+      window.pfDeleteQuoteLog = function (id) {
+        saveList(PF_QUOTES_LOG_KEY, getList(PF_QUOTES_LOG_KEY).filter(x => x.id !== id));
+        renderPerformanceView();
+      };
+
+      function buildHandoverText() {
+        const t = getTenant();
+        const u = getCurrentUser() || {};
+        const today = todayIso();
+        const chats = (t && Array.isArray(t.chats)) ? t.chats : [];
+        const cards = (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.getCards === 'function') ? window.__pfIncidentsApi.getCards() : [];
+        const tasks = (loadMap('pulseflow_tasks_v1')[tenantId()] || []);
+        const deals = getList(PF_DEALS_KEY);
+        const pays = getList(PF_PAYMENTS_KEY);
+        const quotes = getList(PF_QUOTES_LOG_KEY);
+        const timerStr = fmtDuration(getElapsedSecNow(getTimerState()));
+
+        const unread = chats.reduce((s, c) => s + Number(c.unread || 0), 0);
+        const resToday = cards.filter(c => c.status === 'Resuelto' && c.resolvedToday).length;
+        const openCards = cards.filter(c => c.status !== 'Resuelto').length;
+        const tDoneToday = tasks.filter(x => x.done && x.doneDate === today).length;
+        const tOver = tasks.filter(x => !x.done && x.dueDate < today).length;
+        const tPend = tasks.filter(x => !x.done).length;
+        const wonUsd = deals.filter(d => d.stage === 'Cerrado Ganado').reduce((s, d) => s + Number(d.valueUsd || 0), 0);
+        const activePipeUsd = deals.filter(d => !d.stage.startsWith('Cerrado')).reduce((s, d) => s + Number(d.valueUsd || 0), 0);
+        const payVerToday = pays.filter(p => p.status === 'Verificado' && (p.verifiedDate === today || p.date === today)).reduce((s, p) => s + Number(p.amountUsd || 0), 0);
+        const payPendCnt = pays.filter(p => p.status === 'Por verificar').length;
+        const qtToday = quotes.filter(q => q.date === today).length;
+        const extra = (document.getElementById('perf-handover-notes')?.value || '').trim();
+        const scratch = ((loadMap('pulseflow_shift_prefs_v1')[userKey()] || {}).scratchpad || '').trim();
+
+        const lines = [
+          `📋 CIERRE DE TURNO — ${t.name || 'PulseFlow Enterprise'}`,
+          `👤 Agente: ${u.name || 'Equipo'} (${u.role || 'Usuario'})`,
+          `📅 Fecha: ${today} · ⏱️ Jornada: ${timerStr}`,
+          ``,
+          `• Bandeja: ${chats.length} chats (${unread} sin leer)`,
+          `• Incidencias: ${resToday} resueltas hoy · ${openCards} abiertas`,
+          `• Agenda: ${tDoneToday} tareas completadas hoy · ${tPend} pendientes (${tOver} vencidas)`,
+          `• Pipeline: ${fmtUsd(activePipeUsd)} activos · ${fmtUsd(wonUsd)} ganados`,
+          `• Cobros: ${fmtUsd(payVerToday)} verificados hoy · ${payPendCnt} por verificar`,
+          `• Cotizaciones PDF hoy: ${qtToday}`
+        ];
+        if (extra) lines.push('', `📝 Novedades de entrega:\n${extra}`);
+        else if (scratch) lines.push('', `📝 Notas del turno:\n${scratch.slice(0, 300)}`);
+        return lines.join('\n');
+      }
+
+      window.pfRefreshHandoverPreview = function () {
+        const pre = document.getElementById('perf-handover-preview');
+        if (pre) pre.textContent = buildHandoverText();
+      };
+      window.pfCopyShiftHandover = function () { copyText(buildHandoverText()); };
+      window.pfDownloadShiftHandoverTxt = function () {
+        const blob = new Blob([buildHandoverText()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `cierre_turno_${todayIso()}.txt`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Reporte de cierre descargado (.txt).', 'success');
+      };
+
+      window.renderPerformanceView = function () {
+        const t = getTenant();
+        if (!t) return;
+        const u = getCurrentUser() || {};
+        const lbl = document.getElementById('perf-user-label');
+        if (lbl) lbl.textContent = `${u.name || 'Equipo'} · ${u.role || 'Usuario'}`;
+
+        refreshTimerDisplay();
+        if (!timerIntervalId) {
+          timerIntervalId = setInterval(() => {
+            if (appState.currentView === 'performance' || getTimerState().running) refreshTimerDisplay();
+          }, 1000);
+        }
+
+        const today = todayIso();
+        const chats = Array.isArray(t.chats) ? t.chats : [];
+        const myChats = chats.filter(c => (u.name && c.assignee === u.name) || (u.area && c.area === u.area));
+        const myUnread = (myChats.length ? myChats : chats).reduce((s, c) => s + Number(c.unread || 0), 0);
+        const cards = (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.getCards === 'function') ? window.__pfIncidentsApi.getCards() : [];
+        const resToday = cards.filter(c => c.status === 'Resuelto' && c.resolvedToday).length;
+        const tasks = (loadMap('pulseflow_tasks_v1')[tenantId()] || []);
+        const tDoneToday = tasks.filter(x => x.done && x.doneDate === today).length;
+        const tPend = tasks.filter(x => !x.done).length;
+        const deals = getList(PF_DEALS_KEY);
+        const wonDeals = deals.filter(d => d.stage === 'Cerrado Ganado');
+        const wonUsd = wonDeals.reduce((s, d) => s + Number(d.valueUsd || 0), 0);
+        const pays = getList(PF_PAYMENTS_KEY);
+        const payVerTodayUsd = pays.filter(p => p.status === 'Verificado' && (p.verifiedDate === today || p.date === today)).reduce((s, p) => s + Number(p.amountUsd || 0), 0);
+        const payPend = pays.filter(p => p.status === 'Por verificar').length;
+        const quotes = getList(PF_QUOTES_LOG_KEY);
+
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        setTxt('perf-kpi-chats', myChats.length || chats.length);
+        setTxt('perf-kpi-chats-sub', `${myUnread} sin leer`);
+        setTxt('perf-kpi-tickets', resToday);
+        setTxt('perf-kpi-tickets-sub', `${cards.filter(c => c.status !== 'Resuelto').length} abiertas`);
+        setTxt('perf-kpi-tasks', tDoneToday);
+        setTxt('perf-kpi-tasks-sub', `${tPend} pendientes`);
+        setTxt('perf-kpi-deals', fmtUsd(wonUsd));
+        setTxt('perf-kpi-deals-sub', `${wonDeals.length} ganadas`);
+        setTxt('perf-kpi-payments', fmtUsd(payVerTodayUsd));
+        setTxt('perf-kpi-payments-sub', `${payPend} por verificar`);
+        setTxt('perf-kpi-quotes', quotes.length);
+        setTxt('perf-kpi-quotes-sub', `${quotes.filter(q => q.date === today).length} hoy`);
+
+        const prefs = (loadMap('pulseflow_shift_prefs_v1')[userKey()] || { dailyGoal: 15 });
+        const goal = Math.max(1, Number(prefs.dailyGoal || 15));
+        const bars = document.getElementById('perf-bars-container');
+        if (bars) {
+          const rows = [
+            ['Meta Diaria (Tareas + Tickets)', resToday + tDoneToday, goal, 'bg-emerald-500'],
+            ['Cobros Verificados vs Total', pays.filter(p => p.status === 'Verificado').length, Math.max(1, pays.length), 'bg-violet-500'],
+            ['Pipeline Ganadas vs Cerradas', wonDeals.length, Math.max(1, deals.filter(d => d.stage.startsWith('Cerrado')).length), 'bg-amber-500'],
+            ['Incidencias Resueltas vs Tablero', cards.filter(c => c.status === 'Resuelto').length, Math.max(1, cards.length), 'bg-sky-500']
+          ];
+          bars.innerHTML = rows.map(([lbl2, cur, max, cls]) => {
+            const pct = Math.min(100, Math.round((cur / Math.max(1, max)) * 100));
+            return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300 font-semibold">${lbl2}</span><span class="font-mono text-slate-400">${cur} / ${max} (${pct}%)</span></div><div class="pf-progress-track"><div class="pf-progress-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+          }).join('');
+        }
+
+        const qBox = document.getElementById('perf-quotes-list');
+        if (qBox) {
+          if (!quotes.length) {
+            qBox.innerHTML = `<div class="p-4 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-center text-slate-400">Aún no se registran cotizaciones PDF. Pulsa <strong>+ Cotizar</strong> para generar la primera.</div>`;
+          } else {
+            qBox.innerHTML = quotes.slice(0, 15).map(q => `
+              <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <strong class="text-white block truncate">${escapeHtml(q.client)} · <span class="text-emerald-400 font-mono">${fmtUsd(q.totalUsd)}</span></strong>
+                  <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(q.date)} ${escapeHtml(q.time || '')} · ${escapeHtml(q.action)} · ${q.itemsCount} ítems</span>
+                </div>
+                <div class="flex gap-1 shrink-0">
+                  ${q.chatId ? `<button type="button" onclick="switchView('inbox'); selectChat('${escapeHtml(q.chatId)}');" class="px-2 py-1 rounded-lg bg-emerald-950/65 border border-emerald-500/35 text-emerald-300 text-[10px]" title="Abrir chat"><i class="fa-brands fa-whatsapp"></i></button>` : ''}
+                  <button type="button" data-copy="Cotización a ${escapeHtml(q.client)} por ${fmtUsd(q.totalUsd)} (${escapeHtml(q.date)})" onclick="copyText(this.dataset.copy)" class="px-2 py-1 rounded-lg bg-[#070908] border border-slate-700 text-slate-300 text-[10px]" title="Copiar resumen"><i class="fa-regular fa-copy"></i></button>
+                  <button type="button" onclick="pfDeleteQuoteLog('${escapeHtml(q.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/45 border border-rose-500/30 text-rose-300 text-[10px]" title="Borrar"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>`).join('');
+          }
+        }
+
+        pfRefreshHandoverPreview();
+        pfUpdateV45Badges();
+      };
+
+      setTimeout(() => { try { pfUpdateV45Badges(); } catch (_) {} }, 900);
     })();
     </script>
 </body>
