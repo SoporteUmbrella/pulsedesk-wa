@@ -3630,6 +3630,366 @@
             visibility: hidden !important;
             pointer-events: none !important;
         }
+
+        /* =====================================================================
+           v42 · PULIDO MÓVIL PRO (SOLO < 768px · PC >= 768px 100% INTACTO)
+           ===================================================================== */
+        @media (max-width: 767px) {
+            /* 1. Cabecera global superior sin desborde en pantallas 360–430px */
+            header.bg-white {
+                padding: calc(0.35rem + env(safe-area-inset-top)) 0.5rem 0.35rem !important;
+                gap: 0.35rem !important;
+            }
+            #pf-header-bcv-pill {
+                padding: 0.35rem 0.5rem !important;
+                font-size: 10.5px !important;
+            }
+            #pf-header-bcv-label {
+                max-width: 92px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #tenant-selector {
+                max-width: 112px !important;
+            }
+            header button[onclick="pfLogout()"] {
+                padding: 0.42rem 0.55rem !important;
+            }
+
+            /* 2. Lista de chats más compacta y táctil */
+            #inbox-list-panel > div:first-child {
+                padding: 0.65rem 0.7rem !important;
+                gap: 0.5rem !important;
+            }
+            .pf-ch-pill {
+                min-height: 35px !important;
+                font-size: 11px !important;
+            }
+            #chat-list-container > div {
+                padding-top: 0.7rem !important;
+                padding-bottom: 0.7rem !important;
+            }
+
+            /* 3. Cabecera del chat activo estilo WhatsApp: amplia y sin botones apretados */
+            #inbox-chat-panel > div:first-child {
+                min-height: calc(3.6rem + env(safe-area-inset-top)) !important;
+                padding: calc(0.4rem + env(safe-area-inset-top)) 0.5rem 0.4rem !important;
+                gap: 0.3rem !important;
+            }
+            #active-chat-profile-btn {
+                padding: 0.25rem 0.35rem !important;
+                margin-left: 0 !important;
+                gap: 0.5rem !important;
+            }
+            #active-chat-avatar {
+                width: 2.2rem !important;
+                height: 2.2rem !important;
+                font-size: 11px !important;
+            }
+            #active-chat-name {
+                font-size: 0.875rem !important;
+            }
+            #active-chat-channel-badge {
+                font-size: 9px !important;
+                padding: 0.1rem 0.42rem !important;
+            }
+            #pf-chat-mobile-more-menu {
+                top: calc(3.75rem + env(safe-area-inset-top));
+                max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+                overflow-y: auto;
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.85);
+            }
+            html[data-theme="light"] #pf-chat-mobile-more-menu {
+                background-color: rgba(255, 255, 255, 0.98) !important;
+                border-color: #cbd8d2 !important;
+                box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.25) !important;
+            }
+
+            /* 4. Barra de búsqueda y destacados dentro del chat: 2 filas limpias */
+            #pf-chat-msg-toolbar {
+                padding: 0.45rem 0.55rem !important;
+                gap: 0.35rem !important;
+            }
+            #pf-chat-msg-toolbar > div:first-child {
+                flex: 1 1 100% !important;
+                min-width: 100% !important;
+            }
+            #pf-inchat-search-input {
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+                font-size: 15px !important;
+            }
+            #pf-chat-msg-toolbar > button {
+                flex: 1 1 auto;
+                justify-content: center;
+                min-height: 34px;
+            }
+            #pf-chat-msg-toolbar > button:last-child {
+                flex: 0 0 34px !important;
+                height: 34px !important;
+            }
+
+            /* 5. Área de mensajes y burbujas amplias (sin doble encogimiento 90%×88%) */
+            #inbox-chat-panel #chat-messages-container {
+                padding: 0.65rem 0.5rem 0.75rem !important;
+                gap: 0.35rem !important;
+            }
+            .pf-msg-row {
+                padding: 0.1rem 0.15rem !important;
+                gap: 0.35rem !important;
+            }
+            #inbox-chat-panel .pf-msg-bubble-wrap {
+                max-width: 92% !important;
+                gap: 0.25rem !important;
+            }
+            .pf-msg-row.pf-msg-selectable .pf-msg-bubble-wrap {
+                max-width: calc(100% - 34px) !important;
+            }
+            #inbox-chat-panel .pf-msg-bubble-wrap > .pf-bubble-in,
+            #inbox-chat-panel .pf-msg-bubble-wrap > .pf-bubble-agent,
+            #inbox-chat-panel .pf-msg-bubble-wrap > .pf-bubble-ai,
+            #inbox-chat-panel .pf-msg-bubble-wrap > .pf-bubble-internal {
+                max-width: 100% !important;
+                padding: 0.55rem 0.72rem !important;
+            }
+            .pf-msg-check {
+                width: 24px !important;
+                height: 24px !important;
+                font-size: 11px !important;
+                margin-right: 0.05rem !important;
+            }
+            .pf-msg-touch-btn {
+                width: 26px !important;
+                height: 26px !important;
+                font-size: 11px !important;
+            }
+            .pf-file-card,
+            .pf-catalog-chat-card,
+            .pf-receipt-box {
+                max-width: 100% !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .pf-file-card .flex,
+            .pf-file-card .inline-flex {
+                flex-wrap: wrap !important;
+            }
+            .pf-bubble-in audio,
+            .pf-bubble-agent audio,
+            .pf-bubble-ai audio {
+                max-width: 100% !important;
+                width: 100% !important;
+                min-width: 185px;
+            }
+
+            /* 6. Menú de acciones de mensaje como hoja inferior (cero recorte!) */
+            #pf-msg-ctx-menu.pf-ctx-sheet {
+                left: 0.65rem !important;
+                right: 0.65rem !important;
+                top: auto !important;
+                bottom: calc(0.65rem + env(safe-area-inset-bottom)) !important;
+                width: auto !important;
+                min-width: 0 !important;
+                max-height: 75dvh;
+                overflow-y: auto;
+                border-radius: 1.15rem !important;
+                padding: 0.5rem !important;
+                animation: pfSheetUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            #pf-msg-ctx-menu.pf-ctx-sheet button {
+                min-height: 44px !important;
+                font-size: 13.5px !important;
+                padding: 0.6rem 0.85rem !important;
+                border-radius: 0.75rem !important;
+            }
+            #pf-msg-ctx-menu.pf-ctx-sheet .pf-ctx-preview {
+                font-size: 11.5px;
+                padding: 0.45rem 0.75rem;
+                margin-bottom: 0.35rem;
+                border-radius: 0.65rem;
+                background: rgba(16, 185, 129, 0.09);
+                border-left: 3px solid #10b981;
+                color: #cbd5e1;
+            }
+            html[data-theme="light"] #pf-msg-ctx-menu.pf-ctx-sheet .pf-ctx-preview {
+                background: #eef6f2;
+                color: #334155;
+            }
+            @keyframes pfSheetUp {
+                0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
+            }
+
+            /* 7. Barra de Selección Múltiple: 2 filas ergonómicas (cuadrícula 6 botones iguales) */
+            #pf-msg-multiselect-bar {
+                padding: 0.5rem 0.55rem calc(0.55rem + env(safe-area-inset-bottom)) !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.45rem !important;
+            }
+            #pf-msg-multiselect-bar .pf-ms-head {
+                width: 100%;
+                justify-content: space-between;
+            }
+            #pf-msg-multiselect-bar .pf-ms-head > div {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+            }
+            #pf-msg-multiselect-bar .pf-ms-actions {
+                display: grid !important;
+                grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+                gap: 0.3rem !important;
+                width: 100%;
+            }
+            #pf-msg-multiselect-bar .pf-ms-actions button {
+                flex-direction: column !important;
+                gap: 0.18rem !important;
+                padding: 0.42rem 0.15rem !important;
+                min-height: 46px !important;
+                border-radius: 0.7rem !important;
+            }
+            #pf-msg-multiselect-bar .pf-ms-actions button i {
+                font-size: 13px !important;
+            }
+            #pf-msg-multiselect-bar .pf-ms-lbl {
+                display: block !important;
+                font-size: 9px !important;
+                font-weight: 700 !important;
+                line-height: 1.05 !important;
+                letter-spacing: -0.01em;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            /* 8. Composer compacto estilo WhatsApp: 1 sola fila deslizable + botones alineados 44px */
+            #inbox-composer-wrap {
+                padding: 0.4rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom)) !important;
+                gap: 0 !important;
+            }
+            #inbox-composer-wrap > * + * {
+                margin-top: 0.4rem !important;
+            }
+            #pf-composer-top-row {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 0.35rem !important;
+                padding-bottom: 1px;
+                justify-content: flex-start !important;
+            }
+            #pf-composer-top-row::-webkit-scrollbar { display: none; }
+            #pf-composer-tools-group {
+                flex-wrap: nowrap !important;
+                gap: 0.3rem !important;
+            }
+            #pf-composer-tools-group button {
+                min-height: 30px !important;
+                padding: 0.28rem 0.55rem !important;
+                white-space: nowrap !important;
+                font-size: 10.5px !important;
+            }
+            #pf-composer-tools-group button span.hidden.sm\:inline {
+                display: inline !important;
+            }
+            #pf-composer-mode-group button {
+                min-height: 28px !important;
+                padding: 0.25rem 0.6rem !important;
+                font-size: 10.5px !important;
+            }
+            #pf-reply-preview-bar,
+            #pf-edit-mode-bar {
+                padding: 0.38rem 0.55rem !important;
+                border-radius: 0.7rem !important;
+            }
+            #pf-attachment-preview-bar {
+                max-height: 30dvh;
+                overflow-y: auto;
+                padding: 0.5rem !important;
+            }
+            #pf-att-gmail-to {
+                width: 100% !important;
+            }
+            #btn-attach-menu {
+                height: 44px !important;
+                width: 42px !important;
+                border-radius: 0.85rem !important;
+            }
+            #pf-attach-menu {
+                bottom: 52px !important;
+                width: min(268px, calc(100vw - 1rem)) !important;
+            }
+            #message-input {
+                height: 44px;
+                min-height: 44px !important;
+                max-height: 112px !important;
+                padding: 0.62rem 0.75rem !important;
+                line-height: 1.32 !important;
+                border-radius: 0.85rem !important;
+            }
+            #btn-voice-record {
+                height: 44px !important;
+                width: 42px !important;
+                border-radius: 0.85rem !important;
+            }
+            #btn-send-message {
+                height: 44px !important;
+                min-width: 44px !important;
+                padding: 0 0.85rem !important;
+                border-radius: 0.85rem !important;
+                justify-content: center;
+            }
+            #inbox-composer-wrap form {
+                gap: 0.35rem !important;
+            }
+
+            /* 9. Modales de Reenviar / Eliminar como hojas inferiores cómodas */
+            #modal-msg-forward:not(.hidden),
+            #modal-msg-delete:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-msg-forward > div,
+            #modal-msg-delete > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 90dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+            #inbox-detail-panel.pf-detail-drawer-open {
+                width: min(100vw, 340px) !important;
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+            }
+        }
+        @media (max-width: 420px) {
+            #tenant-selector {
+                max-width: 88px !important;
+            }
+            #pf-header-bcv-label {
+                max-width: 78px;
+                font-size: 10px !important;
+            }
+            #btn-send-message {
+                padding: 0 0.72rem !important;
+            }
+            #inbox-wa-live-bar,
+            #inbox-tg-live-bar {
+                padding-left: 0.45rem !important;
+                padding-right: 0.45rem !important;
+                font-size: 9.5px !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -4181,7 +4541,7 @@
                         </button>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <label title="Activar respuesta automática con IA" class="inline-flex items-center gap-1 cursor-pointer bg-emerald-950/50 border border-emerald-500/35 px-2 py-1.5 rounded-xl hover:bg-emerald-950/80 transition shrink-0">
+                        <label title="Activar respuesta automática con IA" class="hidden md:inline-flex items-center gap-1 cursor-pointer bg-emerald-950/50 border border-emerald-500/35 px-2 py-1.5 rounded-xl hover:bg-emerald-950/80 transition shrink-0">
                             <i class="fa-solid fa-wand-magic-sparkles text-emerald-400 text-[11px]"></i>
                             <span class="hidden 2xl:inline text-[11px] font-bold text-emerald-300 whitespace-nowrap">Piloto IA</span>
                             <input type="checkbox" id="ai-autopilot-toggle" onchange="toggleChatAI(this.checked)" class="sr-only peer">
@@ -4189,15 +4549,16 @@
                         </label>
                         <span id="active-chat-sentiment-badge" class="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0"></span>
                         <span id="active-chat-sla-badge" class="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-bold shrink-0"></span>
-                        <button type="button" onclick="openQuoteModalForActiveChat()" title="Generar Cotización en PDF (USD + Bs. BCV)" class="h-8 px-2 bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-file-pdf"></i><span class="hidden 2xl:inline">PDF</span></button>
-                        <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="h-8 px-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition inline-flex items-center gap-1 whitespace-nowrap shadow-sm shrink-0">
+                        <button type="button" onclick="openQuoteModalForActiveChat()" title="Generar Cotización en PDF (USD + Bs. BCV)" class="hidden md:inline-flex h-8 px-2 bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold rounded-xl transition items-center gap-1 shrink-0"><i class="fa-solid fa-file-pdf"></i><span class="hidden 2xl:inline">PDF</span></button>
+                        <button onclick="createCardFromActiveChat()" title="Escalar chat a Centro de Incidencias" class="hidden md:inline-flex h-8 px-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl transition items-center gap-1 whitespace-nowrap shadow-sm shrink-0">
                             <i class="fa-solid fa-ticket"></i><span class="hidden 2xl:inline">Incidencia</span>
                         </button>
-                        <button onclick="openActiveChatInJsonCenter()" class="w-8 h-8 2xl:w-auto 2xl:px-2.5 inline-flex items-center justify-center gap-1 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden 2xl:inline">JSON</span></button>
-                        <button type="button" id="btn-chat-select-mode" onclick="pfToggleMsgSelectMode()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Seleccionar mensajes (copiar, editar, reenviar, eliminar)"><i class="fa-solid fa-list-check"></i></button>
-                        <button type="button" id="btn-chat-search-toggle" onclick="pfToggleInChatSearchBar()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Buscar o filtrar destacados en este chat"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        <button onclick="downloadActiveChatJSON()" class="hidden sm:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
-                        <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="w-8 h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Ver información y notas del contacto" aria-label="Información del contacto"><i class="fa-solid fa-circle-info"></i></button>
+                        <button onclick="openActiveChatInJsonCenter()" class="hidden md:inline-flex w-8 h-8 2xl:w-auto 2xl:px-2.5 items-center justify-center gap-1 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 hover:text-white border border-emerald-500/35 rounded-xl text-[11px] font-bold transition shrink-0" title="Ver este chat en vivo dentro de Centro JSON"><i class="fa-solid fa-file-code"></i><span class="hidden 2xl:inline">JSON</span></button>
+                        <button type="button" id="btn-chat-select-mode" onclick="pfToggleMsgSelectMode()" class="w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Seleccionar mensajes (copiar, editar, reenviar, eliminar)"><i class="fa-solid fa-list-check"></i></button>
+                        <button type="button" id="btn-chat-search-toggle" onclick="pfToggleInChatSearchBar()" class="hidden md:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Buscar o filtrar destacados en este chat"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <button onclick="downloadActiveChatJSON()" class="hidden md:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-slate-800 text-slate-300 hover:text-emerald-300 border border-slate-800 rounded-xl text-xs transition shrink-0" title="Descargar JSON del chat"><i class="fa-solid fa-download"></i></button>
+                        <button type="button" id="btn-toggle-detail-drawer" onclick="pfToggleContactDetailDrawer()" class="hidden md:inline-flex w-8 h-8 items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-300 hover:text-emerald-300 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-xs transition shrink-0" title="Ver información y notas del contacto" aria-label="Información del contacto"><i class="fa-solid fa-circle-info"></i></button>
+                        <button type="button" id="btn-chat-mobile-more" onclick="pfToggleChatMobileMoreMenu(event)" class="md:hidden w-9 h-9 inline-flex items-center justify-center bg-[#0d1110] hover:bg-emerald-950/70 text-slate-200 border border-slate-800 rounded-xl text-sm transition shrink-0" title="Más opciones del chat" aria-label="Más opciones del chat" aria-expanded="false" aria-controls="pf-chat-mobile-more-menu"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                     </div>
                 </div>
 
@@ -4226,33 +4587,33 @@
 
                 <!-- Barra de acciones en modo Selección Múltiple (estilo WhatsApp PRO) -->
                 <div id="pf-msg-multiselect-bar" class="hidden px-3.5 py-2.5 shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs z-10">
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="pfExitMsgSelectMode()" title="Cancelar selección (Esc)" class="pf-ms-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                    <div class="pf-ms-head flex items-center gap-2">
+                        <button type="button" onclick="pfExitMsgSelectMode()" title="Cancelar selección (Esc)" class="pf-ms-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition shrink-0">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                        <div class="leading-tight">
-                            <strong id="pf-ms-count" class="text-emerald-300 text-xs block">0 seleccionados</strong>
-                            <button type="button" onclick="pfToggleSelectAllMsgs()" id="pf-ms-toggle-all" class="text-[10.5px] text-slate-400 hover:text-emerald-300 font-semibold underline">Seleccionar todos</button>
+                        <div class="leading-tight min-w-0 flex-1">
+                            <strong id="pf-ms-count" class="text-emerald-300 text-xs block truncate">0 seleccionados</strong>
+                            <button type="button" onclick="pfToggleSelectAllMsgs()" id="pf-ms-toggle-all" class="text-[10.5px] text-slate-400 hover:text-emerald-300 font-semibold underline whitespace-nowrap">Seleccionar todos</button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="pfBulkCopySelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Copiar seleccionados">
-                            <i class="fa-regular fa-copy text-emerald-400"></i><span class="hidden sm:inline">Copiar</span>
+                    <div class="pf-ms-actions flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="pfBulkCopySelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition" title="Copiar seleccionados">
+                            <i class="fa-regular fa-copy text-emerald-400"></i><span class="pf-ms-lbl">Copiar</span>
                         </button>
-                        <button type="button" onclick="pfBulkEditSelectedMsg()" id="pf-ms-edit-btn" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Editar mensaje (disponible con 1 seleccionado)">
-                            <i class="fa-solid fa-pen text-amber-400"></i><span class="hidden sm:inline">Editar</span>
+                        <button type="button" onclick="pfBulkEditSelectedMsg()" id="pf-ms-edit-btn" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Editar mensaje (disponible con 1 seleccionado)">
+                            <i class="fa-solid fa-pen text-amber-400"></i><span class="pf-ms-lbl">Editar</span>
                         </button>
-                        <button type="button" onclick="pfOpenForwardModalForSelected()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-sky-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Reenviar seleccionados a otros chats">
-                            <i class="fa-solid fa-share text-sky-400"></i><span class="hidden sm:inline">Reenviar</span>
+                        <button type="button" onclick="pfOpenForwardModalForSelected()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-sky-950/70 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition" title="Reenviar seleccionados a otros chats">
+                            <i class="fa-solid fa-share text-sky-400"></i><span class="pf-ms-lbl">Reenviar</span>
                         </button>
-                        <button type="button" onclick="pfBulkStarSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Destacar / quitar estrella">
-                            <i class="fa-solid fa-star text-amber-400"></i><span class="hidden sm:inline">Destacar</span>
+                        <button type="button" onclick="pfBulkStarSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-amber-950/60 border border-slate-700 text-slate-100 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition" title="Destacar / quitar estrella">
+                            <i class="fa-solid fa-star text-amber-400"></i><span class="pf-ms-lbl">Destacar</span>
                         </button>
-                        <button type="button" onclick="pfCreateIncidentFromSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Crear incidencia con los mensajes elegidos">
-                            <i class="fa-solid fa-ticket"></i><span class="hidden md:inline">Incidencia</span>
+                        <button type="button" onclick="pfCreateIncidentFromSelectedMsgs()" class="pf-ms-btn px-2.5 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition" title="Crear incidencia con los mensajes elegidos">
+                            <i class="fa-solid fa-ticket"></i><span class="pf-ms-lbl hidden md:inline">Incidencia</span>
                         </button>
-                        <button type="button" onclick="pfOpenDeleteModalForSelected()" class="pf-ms-btn-del px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-500/45 text-rose-200 text-[11px] font-bold inline-flex items-center gap-1.5 transition" title="Eliminar mensajes seleccionados">
-                            <i class="fa-solid fa-trash-can"></i><span class="hidden sm:inline">Eliminar</span>
+                        <button type="button" onclick="pfOpenDeleteModalForSelected()" class="pf-ms-btn-del px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-500/45 text-rose-200 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition" title="Eliminar mensajes seleccionados">
+                            <i class="fa-solid fa-trash-can"></i><span class="pf-ms-lbl">Eliminar</span>
                         </button>
                     </div>
                 </div>
@@ -4270,13 +4631,12 @@
 
                 <!-- Composer limpio (envía por WhatsApp API / WA-Bridge en segundo plano si el chat es WA) -->
                 <div id="inbox-composer-wrap" class="bg-[#070908] border-t border-slate-800 p-3 shrink-0 space-y-2">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <div class="inline-flex bg-[#0d1110] p-0.5 rounded-xl border border-slate-800">
-                            <button type="button" id="mode-agent-btn" onclick="setComposerMode('agent')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"><i class="fa-solid fa-headset mr-1"></i>Agente</button>
-                            <button type="button" id="mode-internal-btn" onclick="setComposerMode('internal')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition"><i class="fa-solid fa-lock mr-1"></i>Nota interna</button>
-                            <button type="button" id="mode-passenger-btn" onclick="setComposerMode('passenger')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition"><i class="fa-solid fa-user mr-1"></i>Simular cliente</button>
+                    <div id="pf-composer-top-row" class="flex items-center justify-between gap-2 flex-wrap">
+                        <div id="pf-composer-mode-group" class="inline-flex bg-[#0d1110] p-0.5 rounded-xl border border-slate-800 shrink-0">
+                            <button type="button" id="mode-agent-btn" onclick="setComposerMode('agent')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition whitespace-nowrap"><i class="fa-solid fa-headset mr-1"></i>Agente</button>
+                            <button type="button" id="mode-internal-btn" onclick="setComposerMode('internal')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition whitespace-nowrap"><i class="fa-solid fa-lock mr-1"></i>Nota interna</button>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                        <div id="pf-composer-tools-group" class="flex items-center gap-1.5 shrink-0 flex-wrap">
                             <button type="button" id="composer-wa-window-pill" onclick="handleWaWindowPillClick()" class="hidden px-2.5 py-1 rounded-lg text-[10px] font-bold border transition items-center gap-1 shrink-0"></button>
                             <button type="button" onclick="openQuickRepliesModal()" title="Atajos /slash con variables" class="text-[10.5px] font-bold text-slate-200 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-bolt text-amber-400"></i><span class="hidden sm:inline">/Atajos</span></button>
                             <button type="button" id="composer-catalog-btn" onclick="openCatalogPickerModal()" title="Enviar producto o paquete del catálogo" class="text-[10.5px] font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-store"></i><span class="hidden sm:inline">Catálogo</span></button>
@@ -8308,6 +8668,37 @@
 
 
 
+    <!-- Backdrop menú contextual móvil -->
+    <div id="pf-msg-ctx-backdrop" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[1px] z-[94]" onclick="pfCloseMsgContextMenu()"></div>
+
+    <!-- Menú desplegable de acciones de chat solo para móvil (< 768px) -->
+    <div id="pf-chat-mobile-more-menu" class="hidden md:hidden fixed right-2.5 z-[82] w-64 rounded-2xl bg-[#070908] border border-emerald-500/35 shadow-2xl p-1.5 space-y-0.5 text-xs" role="menu" aria-label="Opciones del chat">
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); pfToggleContactDetailDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-address-card text-emerald-400 w-4 text-center"></i><span>Info del contacto y notas</span>
+        </button>
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); pfToggleInChatSearchBar();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-950/70 text-slate-100 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-magnifying-glass text-sky-400 w-4 text-center"></i><span>Buscar y destacados</span>
+        </button>
+        <label class="w-full px-3 py-2.5 rounded-xl hover:bg-emerald-950/60 text-slate-100 flex items-center justify-between gap-2 cursor-pointer font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles text-emerald-400 w-4 text-center"></i><span>Piloto IA automático</span></span>
+            <input type="checkbox" id="pf-mm-ai-toggle" onchange="toggleChatAI(this.checked)" class="sr-only peer">
+            <span class="w-9 h-5 bg-slate-700 rounded-full relative transition shrink-0 peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-4"></span>
+        </label>
+        <div class="border-t border-slate-800/80 my-1"></div>
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); openQuoteModalForActiveChat();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-950/50 text-amber-200 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-file-pdf text-amber-400 w-4 text-center"></i><span>Cotización PDF (USD / BCV)</span>
+        </button>
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); createCardFromActiveChat();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-950/70 text-emerald-300 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-ticket text-emerald-400 w-4 text-center"></i><span>Escalar a Incidencia</span>
+        </button>
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); openActiveChatInJsonCenter();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-file-code text-sky-400 w-4 text-center"></i><span>Ver en Centro JSON</span>
+        </button>
+        <button type="button" onclick="pfCloseChatMobileMoreMenu(); downloadActiveChatJSON();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center gap-2.5 font-semibold transition">
+            <i class="fa-solid fa-download text-slate-300 w-4 text-center"></i><span>Descargar JSON</span>
+        </button>
+    </div>
+
     <!-- Menú contextual (clic derecho sobre burbuja) -->
     <div id="pf-msg-ctx-menu" class="hidden" role="menu" aria-label="Acciones del mensaje"></div>
 
@@ -9105,6 +9496,7 @@
             pfStopAuthTimers();
             backToLogin();
             pfClearLoginInputs(true);
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             try { pfApplyRbacMenuVisibility(); } catch (_) {}
@@ -9476,6 +9868,7 @@
         }
 
         function switchTenant(id) {
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             appState.currentTenantId = id;
@@ -9545,6 +9938,7 @@
             if (view === 'catalog' && typeof renderCatalogView === 'function') renderCatalogView();
             if (view === 'campaigns' && typeof renderCampaignsView === 'function') renderCampaignsView();
             if (view === 'saas' && typeof renderSaasView === 'function') renderSaasView();
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             ['inbox', 'pulsedesk', 'json'].forEach(k => {
                 const mb = document.getElementById(`mbn-${k}`);
@@ -12220,6 +12614,7 @@
                     return;
                 }
                 const saved = JSON.parse(raw);
+                appState.composerMode = 'agent';
                 if (saved && saved.tenants && typeof saved.tenants === 'object' && Object.keys(saved.tenants).length > 0) {
                     appState.tenants = saved.tenants;
                     if (saved.currentTenantId && appState.tenants[saved.currentTenantId]) {
@@ -14834,6 +15229,7 @@
             const t = getTenant();
             t.chats = t.chats.filter(x => x.id !== c.id);
             appState.selectedChatId = t.chats[0]?.id || null;
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfCloseContactDetailDrawer === 'function') pfCloseContactDetailDrawer();
             if (typeof pfResetMsgUIState === 'function') pfResetMsgUIState();
             pfSaveAppState();
@@ -14912,6 +15308,7 @@
         }
 
         function selectChat(id) {
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             if (typeof pfResetMsgUIState === 'function' && appState.selectedChatId !== id) pfResetMsgUIState();
             appState.selectedChatId = id;
             const c = getChat();
@@ -14946,6 +15343,7 @@
         }
 
         function closeMobileChat() {
+            if (typeof pfCloseChatMobileMoreMenu === 'function') pfCloseChatMobileMoreMenu();
             pfCloseContactDetailDrawer();
             document.getElementById('inbox-list-panel').classList.remove('hidden');
             document.getElementById('inbox-chat-panel').classList.add('hidden');
@@ -15038,7 +15436,7 @@
             const c = getChat();
             const msgBox = document.getElementById('chat-messages-container');
             const voiceBtn = document.getElementById('btn-voice-record');
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || appState.composerMode !== 'agent');
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || appState.composerMode === 'internal');
 
             const winPill = document.getElementById('composer-wa-window-pill');
             if (winPill) {
@@ -15071,6 +15469,7 @@
             cb.innerHTML = `<i class="${cm.icon}"></i><span>${cm.name}</span>`;
             document.getElementById('active-chat-area-badge').textContent = c.area;
             document.getElementById('ai-autopilot-toggle').checked = Boolean(c.aiEnabled);
+            const mmAiT = document.getElementById('pf-mm-ai-toggle'); if (mmAiT) mmAiT.checked = Boolean(c.aiEnabled);
             if (typeof pfUpdateChatHeaderBadges === 'function') pfUpdateChatHeaderBadges(c);
 
             if (typeof pfEnsureMessageIds === 'function') pfEnsureMessageIds(c);
@@ -15200,28 +15599,38 @@
             updateWaBridgeIndicators();
         }
 
-        function toggleChatAI(v) { const c = getChat(); if (c) { c.aiEnabled = v; pfSaveAppState(); showToast(v ? 'Piloto IA activado' : 'Piloto IA pausado', v ? 'ai' : 'info'); } }
+        function toggleChatAI(v) {
+            const c = getChat();
+            if (c) {
+                c.aiEnabled = Boolean(v);
+                const t1 = document.getElementById('ai-autopilot-toggle');
+                const t2 = document.getElementById('pf-mm-ai-toggle');
+                if (t1) t1.checked = c.aiEnabled;
+                if (t2) t2.checked = c.aiEnabled;
+                pfSaveAppState();
+                showToast(c.aiEnabled ? 'Piloto IA activado' : 'Piloto IA pausado', c.aiEnabled ? 'ai' : 'info');
+            }
+        }
         function updateChatArea(v) { const c = getChat(); if (c) { c.area = v; pfSaveAppState(); renderChatList(); renderActiveChat(); logAudit('CRM', 'Info', `Chat de ${c.name} reasignado al área ${v}.`); } }
         function updateChatAssignee(v) { const c = getChat(); if (c) { c.assignee = v; pfSaveAppState(); renderChatList(); logAudit('CRM', 'Info', `Chat de ${c.name} asignado a ${v}.`); } }
         function saveContactNotes(v) { const c = getChat(); if (c) { c.notes = v; pfSaveAppState(); showToast('Notas guardadas', 'success'); } }
 
         function setComposerMode(mode) {
-            appState.composerMode = mode;
+            const safeMode = mode === 'internal' ? 'internal' : 'agent';
+            appState.composerMode = safeMode;
             const agentBtn = document.getElementById('mode-agent-btn');
-            const passBtn = document.getElementById('mode-passenger-btn');
             const intBtn = document.getElementById('mode-internal-btn');
             const sendLbl = document.getElementById('btn-send-label');
             const inp = document.getElementById('message-input');
             const voiceBtn = document.getElementById('btn-voice-record');
             const c = getChat();
-            if (agentBtn) agentBtn.className = mode === 'agent' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
-            if (passBtn) passBtn.className = mode === 'passenger' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
-            if (intBtn) intBtn.className = mode === 'internal' ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white transition' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition';
-            if (sendLbl) sendLbl.textContent = mode === 'agent' ? 'Enviar' : (mode === 'internal' ? 'Guardar nota' : 'Simular');
-            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || mode !== 'agent');
-            if (inp) inp.placeholder = mode === 'agent'
-                ? 'Escribe mensaje, /pagomovil para atajos...'
-                : (mode === 'internal' ? 'Nota privada interna (usa @agente para mencionar; el cliente NO lo verá)...' : 'Simula mensaje entrante del CLIENTE (probará Sentimiento + IA)...');
+            if (agentBtn) agentBtn.className = safeMode === 'agent' ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition whitespace-nowrap' : 'px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition whitespace-nowrap';
+            if (intBtn) intBtn.className = safeMode === 'internal' ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white transition whitespace-nowrap' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition whitespace-nowrap';
+            if (sendLbl) sendLbl.textContent = safeMode === 'internal' ? 'Guardar nota' : 'Enviar';
+            if (voiceBtn) voiceBtn.classList.toggle('hidden', !c || safeMode !== 'agent');
+            if (inp) inp.placeholder = safeMode === 'internal'
+                ? 'Nota privada interna (usa @agente para mencionar; el cliente NO lo verá)...'
+                : 'Escribe mensaje o /pagomovil para atajos...';
         }
 
         async function handleSendMessage(e) {
@@ -15243,7 +15652,7 @@
                 pfPostInternalNoteToChat(c, txt);
                 return;
             }
-            if (appState.composerMode === 'agent') {
+            { // Modo Agente (envío real por WhatsApp / Telegram / Omnicanal)
                 const isWa = c.channel === 'whatsapp' && pfOnlyDigits(c.waPhone || c.phone).length >= 7 && window.pfIsWaSendEnabled();
                 const tgTarget = (c.channel === 'telegram' && typeof pfGetTgChatTarget === 'function') ? pfGetTgChatTarget(c) : '';
                 const isTg = Boolean(tgTarget) && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled();
@@ -15310,71 +15719,6 @@
                         showToast(`Telegram: ${msgObj.statusDetail}`, 'error');
                     }
                     renderActiveChat(); renderChatList(); pfSaveAppState();
-                }
-            } else {
-                c.lastActivityMs = Date.now();
-                c.lastInboundMs = Date.now();
-                const simReplySnap = (typeof pfMsgUI !== 'undefined' && pfMsgUI.replyToMsg) ? { ...pfMsgUI.replyToMsg } : null;
-                if (typeof pfClearReplyTo === 'function') pfClearReplyTo();
-                const simMsg = { id: (typeof pfGenerateMsgId === 'function') ? pfGenerateMsgId() : ('msg-' + Date.now() + '-' + Math.floor(Math.random() * 10000)), sender: 'passenger', text: txt, time: getTime(), timestampMs: Date.now(), source: 'Simulación', ...(simReplySnap ? { replyTo: simReplySnap } : {}) };
-                c.messages.push(simMsg);
-                if (typeof pfRunSentimentGuardOnMessage === 'function') pfRunSentimentGuardOnMessage(c, txt, simMsg);
-                if (typeof pfRecordJsonSyncEvent === 'function') {
-                    pfRecordJsonSyncEvent({
-                        type: 'incoming_chat',
-                        targetTab: 'chats',
-                        targetId: c.id,
-                        label: `Mensaje simulado de ${c.name}: "${txt.slice(0, 38)}"`
-                    });
-                }
-                renderActiveChat(); renderChatList(); pfSaveAppState();
-                pfPlayIncomingChime();
-                pfShowIncomingNotificationCard({
-                    chatId: c.id,
-                    senderName: c.name,
-                    phone: c.waPhone || c.phone || '',
-                    channel: c.channel || 'whatsapp',
-                    area: c.area || 'Soporte',
-                    text: txt,
-                    type: 'text',
-                    timeLabel: getTime(),
-                    forceShow: true
-                });
-                if (c.aiEnabled) {
-                    document.getElementById('ai-typing-indicator').classList.remove('hidden');
-                    const resAi = await callGeminiDetailed(`Canal: ${c.channel} | Área: ${c.area}. Responde al último mensaje del cliente.`, {
-                        contents: pfBuildChatContents(c, 10)
-                    });
-                    document.getElementById('ai-typing-indicator').classList.add('hidden');
-                    const { cleanText } = pfHandleEscalationIfNeeded(c, resAi.text, 'Piloto IA');
-                    const aiMsg = { sender: 'ai', senderName: 'Agente IA', text: cleanText, time: getTime(), fullTime: getFullDateTime(), timestampMs: Date.now(), aiModel: resAi.model, statusDetail: resAi.ok ? `${resAi.source} · ${resAi.latencyMs} ms` : resAi.error };
-                    c.messages.push(aiMsg);
-                    renderActiveChat(); renderChatList(); pfSaveAppState();
-                    if (!resAi.ok && resAi.error) {
-                        showToast(`IA en fallback: ${resAi.error}`, 'warning', () => openGeminiConnectModal());
-                    }
-                    if (resAi.ok && c.channel === 'whatsapp' && waBridgeConfig.autoReplyAi && window.pfIsWaSendEnabled()) {
-                        const res = await pfSendViaWaBridge(c.waPhone || c.phone, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
-                        aiMsg.status = res.ok ? (res.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
-                        aiMsg.statusDetail = res.ok ? (res.wamid ? `Meta ID: ${res.wamid}` : 'OK') : res.reason;
-                        aiMsg.wamid = res.wamid || '';
-                        if (res.wamid) aiMsg.externalId = res.wamid;
-                        renderActiveChat(); pfSaveAppState();
-                    } else if (resAi.ok && c.channel === 'telegram' && typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.autoReplyAi && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
-                        const tgTgt = pfGetTgChatTarget(c);
-                        if (tgTgt) {
-                            const res = await pfSendViaTgBridge(tgTgt, cleanText, { senderRole: 'ai', senderName: 'Agente IA' });
-                            aiMsg.status = res.ok ? 'sent_api' : 'failed';
-                            aiMsg.statusDetail = res.ok ? (res.messageId ? `Telegram msg #${res.messageId}` : 'OK') : res.reason;
-                            if (res.ok && res.messageId) {
-                                const cidCanon = res.chatId || tgTgt;
-                                aiMsg.tgMessageId = String(res.messageId);
-                                aiMsg.externalId = `tg-out-${cidCanon}-${res.messageId}`;
-                                if (res.savedMessage && res.savedMessage.receivedAtMs) aiMsg.timestampMs = res.savedMessage.receivedAtMs;
-                            }
-                            renderActiveChat(); pfSaveAppState();
-                        }
-                    }
                 }
             }
         }
@@ -37671,7 +38015,29 @@
 
     window.pfCloseMsgContextMenu = function() {
       const menu = document.getElementById('pf-msg-ctx-menu');
+      const bd = document.getElementById('pf-msg-ctx-backdrop');
+      if (menu) {
+        menu.classList.add('hidden');
+        menu.classList.remove('pf-ctx-sheet');
+      }
+      if (bd) bd.classList.add('hidden');
+    };
+
+    window.pfToggleChatMobileMoreMenu = function(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('pf-chat-mobile-more-menu');
+      const btn = document.getElementById('btn-chat-mobile-more');
+      if (!menu) return;
+      const open = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !open);
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    window.pfCloseChatMobileMoreMenu = function() {
+      const menu = document.getElementById('pf-chat-mobile-more-menu');
+      const btn = document.getElementById('btn-chat-mobile-more');
       if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     };
 
     window.pfOpenMsgContextMenu = function(msgId, ev) {
@@ -37680,8 +38046,10 @@
       const m = pfFindMsgById(c, msgId);
       const menu = document.getElementById('pf-msg-ctx-menu');
       if (!m || !menu) return;
-      ev.preventDefault();
-      ev.stopPropagation();
+      if (ev) {
+        if (typeof ev.preventDefault === 'function') ev.preventDefault();
+        if (typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      }
 
       const items = [];
       if (!m.deleted) {
@@ -37695,15 +38063,30 @@
       items.push(`<div class="my-1 border-t border-slate-800/80"></div>`);
       items.push(`<button type="button" class="pf-ctx-del text-rose-300" onclick="pfCloseMsgContextMenu(); pfOpenDeleteSingleMsg(this.closest('#pf-msg-ctx-menu').dataset.msgId)"><i class="fa-regular fa-trash-can text-rose-400 w-4 text-center"></i><span>Eliminar</span></button>`);
       menu.dataset.msgId = m.id;
-      menu.innerHTML = items.join('');
-      menu.classList.remove('hidden');
-
-      const mw = menu.offsetWidth || 200;
-      const mh = menu.offsetHeight || 240;
-      const left = Math.min(ev.clientX, window.innerWidth - mw - 10);
-      const top = Math.min(ev.clientY, window.innerHeight - mh - 10);
-      menu.style.left = `${Math.max(8, left)}px`;
-      menu.style.top = `${Math.max(8, top)}px`;
+      const isMobileSheet = window.innerWidth < 768 || !ev;
+      const bd = document.getElementById('pf-msg-ctx-backdrop');
+      if (isMobileSheet) {
+        const rawPreview = m.deleted ? 'Mensaje eliminado' : (m.text || (m.filename ? '📎 ' + m.filename : 'Adjunto'));
+        const prevHtml = `<div class="pf-ctx-preview truncate"><strong class="text-emerald-300 mr-1">${escapeHtml(pfGetMsgSenderLabel(c, m))}:</strong>${escapeHtml(rawPreview.slice(0, 80))}</div>`;
+        items.push(`<button type="button" class="justify-center text-slate-400 border-t border-slate-800/80 mt-1" onclick="pfCloseMsgContextMenu()"><span>Cancelar</span></button>`);
+        menu.innerHTML = prevHtml + items.join('');
+        menu.style.left = '';
+        menu.style.top = '';
+        menu.classList.add('pf-ctx-sheet');
+        menu.classList.remove('hidden');
+        if (bd) bd.classList.remove('hidden');
+      } else {
+        menu.innerHTML = items.join('');
+        menu.classList.remove('pf-ctx-sheet');
+        menu.classList.remove('hidden');
+        if (bd) bd.classList.add('hidden');
+        const mw = menu.offsetWidth || 200;
+        const mh = menu.offsetHeight || 240;
+        const left = Math.min(ev.clientX, window.innerWidth - mw - 10);
+        const top = Math.min(ev.clientY, window.innerHeight - mh - 10);
+        menu.style.left = `${Math.max(8, left)}px`;
+        menu.style.top = `${Math.max(8, top)}px`;
+      }
     };
 
     window.pfQuickDblClickMsg = function(msgId, ev) {
@@ -37734,7 +38117,7 @@
       document.getElementById('pf-inchat-search-clear')?.classList.add('hidden');
       const sendLbl = document.getElementById('btn-send-label');
       if (sendLbl && typeof appState !== 'undefined') {
-        sendLbl.textContent = appState.composerMode === 'agent' ? 'Enviar' : (appState.composerMode === 'internal' ? 'Guardar nota' : 'Simular');
+        sendLbl.textContent = appState.composerMode === 'internal' ? 'Guardar nota' : 'Enviar';
       }
       pfSyncSelectModeBtn(false);
       pfShowComposerForm(true);
@@ -37743,6 +38126,10 @@
     window.pfToggleRowActionsMenu = function(btn) {
       const row = btn && btn.closest('.pf-msg-row');
       if (!row) return;
+      if (window.innerWidth < 768) {
+        pfOpenMsgContextMenu(row.dataset.msgId, null);
+        return;
+      }
       const already = row.classList.contains('pf-actions-open');
       document.querySelectorAll('.pf-msg-row.pf-actions-open').forEach(r => r.classList.remove('pf-actions-open'));
       if (!already) row.classList.add('pf-actions-open');
@@ -37752,8 +38139,11 @@
       if (!ev.target || !ev.target.closest || !ev.target.closest('.pf-msg-actions, .pf-msg-touch-btn')) {
         document.querySelectorAll('.pf-msg-row.pf-actions-open').forEach(r => r.classList.remove('pf-actions-open'));
       }
-      if (!ev.target || !ev.target.closest || !ev.target.closest('#pf-msg-ctx-menu')) {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('#pf-msg-ctx-menu, .pf-msg-touch-btn')) {
         pfCloseMsgContextMenu();
+      }
+      if (!ev.target || !ev.target.closest || !ev.target.closest('#pf-chat-mobile-more-menu, #btn-chat-mobile-more')) {
+        pfCloseChatMobileMoreMenu();
       }
     });
 
@@ -38003,7 +38393,7 @@
       document.getElementById('pf-edit-mode-bar')?.classList.add('hidden');
       const sendLbl = document.getElementById('btn-send-label');
       if (sendLbl && typeof appState !== 'undefined') {
-        sendLbl.textContent = appState.composerMode === 'agent' ? 'Enviar' : (appState.composerMode === 'internal' ? 'Guardar nota' : 'Simular');
+        sendLbl.textContent = appState.composerMode === 'internal' ? 'Guardar nota' : 'Enviar';
       }
       const inp = document.getElementById('message-input');
       if (inp) inp.value = '';
@@ -38342,6 +38732,8 @@
     // Atajo global Esc para salir del modo selección / cerrar modales / menú contextual
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const mm = document.getElementById('pf-chat-mobile-more-menu');
+        if (mm && !mm.classList.contains('hidden')) { pfCloseChatMobileMoreMenu(); return; }
         const ctx = document.getElementById('pf-msg-ctx-menu');
         if (ctx && !ctx.classList.contains('hidden')) { pfCloseMsgContextMenu(); return; }
         const fwd = document.getElementById('modal-msg-forward');
@@ -38353,6 +38745,61 @@
         if (window.pfMsgUI && window.pfMsgUI.selectMode) { pfExitMsgSelectMode(); }
       }
     });
+
+    // --- v42: Pulsación larga táctil (WhatsApp) para entrar en Selección Múltiple en móvil ---
+    (function pfInitMobileTouchUX() {
+      let lpTimer = null;
+      let startX = 0;
+      let startY = 0;
+      const clearLp = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+
+      document.addEventListener('touchstart', (ev) => {
+        if (window.innerWidth >= 768) return;
+        if (!window.pfMsgUI || window.pfMsgUI.selectMode) return;
+        const row = ev.target && ev.target.closest ? ev.target.closest('#chat-messages-container .pf-msg-row') : null;
+        if (!row || !row.dataset.msgId) return;
+        if (ev.target.closest('button, a, input, textarea, audio, video, .pf-msg-touch-btn')) return;
+        const touch = ev.touches && ev.touches[0];
+        if (!touch) return;
+        startX = touch.clientX;
+        startY = touch.clientY;
+        const msgId = row.dataset.msgId;
+        clearLp();
+        lpTimer = setTimeout(() => {
+          lpTimer = null;
+          try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
+          pfEnterSelectWithMsg(msgId);
+        }, 460);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (ev) => {
+        if (!lpTimer) return;
+        const touch = ev.touches && ev.touches[0];
+        if (!touch || Math.abs(touch.clientX - startX) > 10 || Math.abs(touch.clientY - startY) > 10) {
+          clearLp();
+        }
+      }, { passive: true });
+      document.addEventListener('touchend', clearLp, { passive: true });
+      document.addEventListener('touchcancel', clearLp, { passive: true });
+
+      // Auto-ajuste suave de altura del campo de texto solo en móvil (< 768px)
+      const inp = document.getElementById('message-input');
+      if (inp) {
+        const syncH = () => {
+          if (window.innerWidth >= 768) {
+            if (inp.style.height) inp.style.height = '';
+            return;
+          }
+          inp.style.height = '44px';
+          const sh = Math.min(112, Math.max(44, inp.scrollHeight));
+          inp.style.height = `${sh}px`;
+        };
+        inp.addEventListener('input', syncH);
+        const form = inp.closest('form');
+        if (form) form.addEventListener('submit', () => setTimeout(syncH, 10));
+        window.addEventListener('resize', syncH);
+      }
+    })();
     </script>
 </body>
 </html>
