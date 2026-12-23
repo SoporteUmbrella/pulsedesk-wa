@@ -5075,6 +5075,207 @@
             outline: 2px solid #10b981;
             outline-offset: -2px;
         }
+    
+        /* =====================================================================
+           v51 · ORGANIZACIÓN EJECUTIVA, PALETA Ctrl+K & COPILOTO IA UNIVERSAL
+           ===================================================================== */
+        .pf-nav-group-hdr {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            padding: 0.65rem 0.7rem 0.25rem !important;
+            margin-top: 0.35rem;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .pf-nav-group-hdr:hover { color: #34d399; }
+        html[data-theme="light"] .pf-nav-group-hdr:hover { color: #047857; }
+        .pf-nav-group-hdr .pf-grp-chev {
+            font-size: 9px;
+            transition: transform 0.2s ease;
+            opacity: 0.72;
+        }
+        .pf-nav-group-hdr[aria-expanded="false"] .pf-grp-chev {
+            transform: rotate(-90deg);
+        }
+        .pf-nav-collapsed { display: none !important; }
+        @media (max-width: 1279px) {
+            .pf-nav-group-hdr, #pf-sidebar-search-wrap { display: none !important; }
+            .pf-nav-collapsed { display: flex !important; }
+        }
+        #pf-sidebar-search-wrap input {
+            background: rgba(13, 17, 16, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            color: #e2e8f0;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        #pf-sidebar-search-wrap input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+        }
+        html[data-theme="light"] #pf-sidebar-search-wrap input {
+            background: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+            color: #0f172a !important;
+        }
+        aside .nav-btn {
+            position: relative;
+            transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+        }
+        aside .nav-btn.bg-brand-600::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            border-radius: 9999px;
+            background: #6ee7b7;
+        }
+        /* Header pills v51 */
+        #pf-header-cmd-btn {
+            background: rgba(13, 17, 16, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.20);
+            color: #cbd5e1;
+            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+        }
+        #pf-header-cmd-btn:hover {
+            border-color: rgba(16, 185, 129, 0.55);
+            color: #ecfdf5;
+            background: rgba(6, 78, 59, 0.35);
+        }
+        html[data-theme="light"] #pf-header-cmd-btn {
+            background: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] #pf-header-cmd-btn:hover {
+            background: #e6f5ee !important;
+            border-color: #059669 !important;
+            color: #047857 !important;
+        }
+        #pf-header-ai-pill {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.58) 0%, rgba(15, 118, 110, 0.48) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            color: #d1fae5;
+            transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        #pf-header-ai-pill:hover {
+            border-color: rgba(110, 231, 183, 0.78);
+            box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.55);
+            transform: translateY(-1px);
+        }
+        html[data-theme="light"] #pf-header-ai-pill {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%) !important;
+            border-color: rgba(5, 150, 105, 0.42) !important;
+            color: #047857 !important;
+        }
+        /* Paleta de comandos Ctrl+K */
+        #modal-command-palette > div {
+            background: rgba(8, 14, 12, 0.96) !important;
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid rgba(52, 211, 153, 0.30) !important;
+            box-shadow: 0 32px 84px -18px rgba(0, 0, 0, 0.92), 0 0 42px -20px rgba(16, 185, 129, 0.35) !important;
+        }
+        html[data-theme="light"] #modal-command-palette > div {
+            background: rgba(255, 255, 255, 0.97) !important;
+            border-color: rgba(5, 150, 105, 0.30) !important;
+            box-shadow: 0 28px 72px -18px rgba(15, 23, 42, 0.28) !important;
+        }
+        .pf-cmd-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: 0.8rem;
+            text-align: left;
+            color: #e2e8f0;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .pf-cmd-item:hover,
+        .pf-cmd-item.is-active {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(52, 211, 153, 0.38);
+            color: #ffffff;
+        }
+        html[data-theme="light"] .pf-cmd-item { color: #1e293b; }
+        html[data-theme="light"] .pf-cmd-item:hover,
+        html[data-theme="light"] .pf-cmd-item.is-active {
+            background: #e6f5ee !important;
+            border-color: rgba(5, 150, 105, 0.42) !important;
+            color: #064e3b !important;
+        }
+        /* Copiloto IA Universal */
+        .pf-cop-chip {
+            padding: 0.4rem 0.7rem;
+            border-radius: 0.75rem;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(13, 20, 18, 0.95);
+            border: 1px solid rgba(52, 211, 153, 0.26);
+            color: #d1fae5;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+        }
+        .pf-cop-chip:hover {
+            background: rgba(6, 78, 59, 0.65);
+            border-color: rgba(110, 231, 183, 0.6);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        html[data-theme="light"] .pf-cop-chip {
+            background: #f4faf7 !important;
+            border-color: #a7f3d0 !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] .pf-cop-chip:hover {
+            background: #d1fae5 !important;
+            border-color: #059669 !important;
+        }
+        /* Tarjeta de preparación operativa en Dashboard */
+        #dash-readiness-strip {
+            background: linear-gradient(125deg, rgba(6, 78, 59, 0.26) 0%, rgba(7, 9, 8, 0.96) 55%, rgba(12, 74, 110, 0.22) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.26);
+        }
+        html[data-theme="light"] #dash-readiness-strip {
+            background: linear-gradient(125deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%) !important;
+            border-color: #a7f3d0 !important;
+        }
+        @media (max-width: 767px) {
+            #modal-ai-copilot:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-ai-copilot > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+            }
+        }
+
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -5336,132 +5537,138 @@
         </div>
 
         <!-- Navegación -->
-        <nav class="pf-nav-compact flex-1 p-2.5 space-y-0.5 overflow-y-auto">
-            <p class="hidden xl:block px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operación CRM</p>
-            <button onclick="switchView('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
+        <nav id="pf-sidebar-nav" class="pf-nav-compact flex-1 p-2.5 space-y-0.5 overflow-y-auto">
+            <div id="pf-sidebar-search-wrap" class="hidden xl:block px-1 pb-2">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass text-[10px] text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="pf-sidebar-search" type="search" oninput="pfFilterSidebarNav(this.value)" placeholder="Filtrar módulo..." aria-label="Filtrar módulos del menú" class="w-full pl-7 pr-2 py-1.5 rounded-lg text-[11px] placeholder-slate-500">
+                </div>
+            </div>
+            <button type="button" id="sidebar-ops-heading" class="pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('ops')"><span>Operación CRM</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
+            <button onclick="switchView('inbox')" id="nav-inbox" data-pf-nav-group="ops" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition bg-brand-600 text-white shadow-sm">
                 <i class="fa-solid fa-inbox w-5 text-center text-sm"></i>
                 <span class="hidden xl:inline">Bandeja Omnicanal</span>
                 <span id="sidebar-unread-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('pulsedesk')" id="nav-pulsedesk" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('pulsedesk')" id="nav-pulsedesk" data-pf-nav-group="ops" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-ticket w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Centro de Incidencias</span>
                 <span id="sidebar-pd-badge" class="hidden xl:inline-flex ml-auto bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('json')" id="nav-json" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('json')" id="nav-json" data-pf-nav-group="ops" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-file-code w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Centro JSON</span>
                 <span id="sidebar-json-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('dashboard')" id="nav-dashboard" data-pf-nav-group="ops" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-gauge-high w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Mi Panel del Día</span>
                 <span id="sidebar-dash-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-emerald-400" title="Estado de turno"></span>
             </button>
-            <button onclick="switchView('performance')" id="nav-performance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('performance')" id="nav-performance" data-pf-nav-group="ops" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-chart-line w-5 text-center text-sm text-teal-300"></i>
                 <span class="hidden xl:inline">Rendimiento &amp; Turno</span>
                 <span id="sidebar-perf-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-500" title="Cronómetro de turno"></span>
             </button>
-            <button type="button" id="nav-notif-panel" onclick="toggleNotifCenterPopover(event)" title="Abrir panel de notificaciones desde cualquier módulo (Alt+N)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-300 transition">
+            <button type="button" id="nav-notif-panel" data-pf-nav-group="ops" onclick="toggleNotifCenterPopover(event)" title="Abrir panel de notificaciones desde cualquier módulo (Alt+N)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-300 transition">
                 <i class="fa-solid fa-bell w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Notificaciones</span>
                 <span id="sidebar-notif-badge" class="hidden xl:inline-flex ml-auto bg-emerald-500 text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
             </button>
 
-            <p class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Productividad &amp; Clientes</p>
-            <button onclick="switchView('contacts')" id="nav-contacts" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button type="button" id="sidebar-prod-heading" class="pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('prod')"><span>Productividad &amp; Clientes</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
+            <button onclick="switchView('contacts')" id="nav-contacts" data-pf-nav-group="prod" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-address-book w-5 text-center text-sm text-cyan-400"></i>
                 <span class="hidden xl:inline">Directorio CRM</span>
                 <span id="sidebar-contacts-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-cyan-500/35 text-cyan-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('tasks')" id="nav-tasks" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('tasks')" id="nav-tasks" data-pf-nav-group="prod" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-list-check w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Agenda &amp; Tareas</span>
                 <span id="sidebar-tasks-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-amber-500/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('templates')" id="nav-templates" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('templates')" id="nav-templates" data-pf-nav-group="prod" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-bolt w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Guiones &amp; Plantillas</span>
                 <span id="sidebar-templates-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-violet-500/35 text-violet-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('kb')" id="nav-kb" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('kb')" id="nav-kb" data-pf-nav-group="prod" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-book-open w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Base de Ayuda &amp; FAQ</span>
                 <span id="sidebar-kb-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-sky-500/35 text-sky-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
 
-            <p id="sidebar-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Canales &amp; Conexiones</p>
-            <button type="button" id="sidebar-ch-gemini" data-pf-admin-only="channels" onclick="openChannelConnector('gemini')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button type="button" id="sidebar-channels-heading" data-pf-admin-only="channels" class="pf-rbac-hidden pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('channels')" data-pf-rbac-denied="1" aria-hidden="true"><span>Canales &amp; Conexiones</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
+            <button type="button" id="sidebar-ch-gemini" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('gemini')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Conectar Gemini IA</span>
                 <span id="dot-ch-gemini" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura Google Gemini IA para producción"></span>
             </button>
-            <button id="sidebar-ch-whatsapp" data-pf-admin-only="channels" onclick="openChannelConnector('whatsapp')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button id="sidebar-ch-whatsapp" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('whatsapp')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-emerald-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-whatsapp w-5 text-center text-sm text-whatsapp"></i>
                 <span class="hidden xl:inline">Conectar WhatsApp</span>
                 <span id="dot-ch-whatsapp" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Configura o verifica tu API de WhatsApp"></span>
             </button>
-            <button id="sidebar-ch-telegram" data-pf-admin-only="channels" onclick="openChannelConnector('telegram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button id="sidebar-ch-telegram" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('telegram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-telegram w-5 text-center text-sm text-telegram"></i>
                 <span class="hidden xl:inline">Conectar Telegram</span>
                 <span id="dot-ch-telegram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-sky-500"></span>
             </button>
-            <button id="sidebar-ch-gmail" data-pf-admin-only="channels" onclick="openChannelConnector('gmail')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button id="sidebar-ch-gmail" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('gmail')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-rose-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-envelope w-5 text-center text-sm text-rose-400"></i>
                 <span class="hidden xl:inline">Conectar Gmail</span>
                 <span id="dot-ch-gmail" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <button type="button" id="sidebar-ch-drive" data-pf-admin-only="channels" onclick="openChannelConnector('drive')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button type="button" id="sidebar-ch-drive" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('drive')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-google-drive w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Conectar Google Drive</span>
                 <span id="dot-ch-drive" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600" title="Almacenamiento y verificación de archivos"></span>
             </button>
-            <button id="sidebar-ch-instagram" data-pf-admin-only="channels" onclick="openChannelConnector('instagram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button id="sidebar-ch-instagram" data-pf-nav-group="channels" data-pf-admin-only="channels" onclick="openChannelConnector('instagram')" class="pf-rbac-hidden w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-pink-400 transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-brands fa-instagram w-5 text-center text-sm text-pink-500"></i>
                 <span class="hidden xl:inline">Conectar Instagram</span>
                 <span id="dot-ch-instagram" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-slate-600"></span>
             </button>
-            <p id="sidebar-admin-heading" class="pf-rbac-hidden hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500" data-pf-rbac-denied="1" aria-hidden="true">Panel Admin &amp; IA</p>
-            <button onclick="switchView('ai-training')" id="nav-ai-training" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button type="button" id="sidebar-admin-heading" class="pf-rbac-hidden pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('admin')" data-pf-rbac-denied="1" aria-hidden="true"><span>Panel Admin &amp; IA</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
+            <button onclick="switchView('ai-training')" id="nav-ai-training" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-brain w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Entrenamiento IA</span>
                 <span id="sidebar-ai-dot" class="hidden xl:inline-block ml-auto w-2 h-2 rounded-full bg-amber-400" title="Estado de conexión Gemini IA"></span>
             </button>
-            <button onclick="switchView('users')" id="nav-users" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button onclick="switchView('users')" id="nav-users" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-users-gear w-5 text-center text-sm text-sky-400"></i>
                 <span class="hidden xl:inline">Usuarios &amp; Revocación</span>
                 <span id="sidebar-users-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('audit')" id="nav-audit" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button onclick="switchView('audit')" id="nav-audit" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-shield-halved w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Historial Auditoría</span>
                 <span id="sidebar-audit-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('reports')" id="nav-reports" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button onclick="switchView('reports')" id="nav-reports" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
-            <p id="sidebar-commercial-heading" class="hidden xl:block px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
-            <button onclick="switchView('pipeline')" id="nav-pipeline" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button type="button" id="sidebar-commercial-heading" class="pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('commercial')"><span id="sidebar-commercial-heading-label">Comercial &amp; Ventas</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
+            <button onclick="switchView('pipeline')" id="nav-pipeline" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-handshake w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Pipeline Comercial</span>
                 <span id="sidebar-pipeline-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-emerald-500/35 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('payments')" id="nav-payments" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('payments')" id="nav-payments" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-money-bill-transfer w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Cobros &amp; Pagos</span>
                 <span id="sidebar-payments-badge" class="hidden xl:inline-flex ml-auto bg-[#0d1110] border border-amber-500/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="switchView('catalog')" id="nav-catalog" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('catalog')" id="nav-catalog" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-store w-5 text-center text-sm text-emerald-400"></i>
                 <span class="hidden xl:inline">Catálogo &amp; Cotizador</span>
             </button>
-            <button onclick="switchView('campaigns')" id="nav-campaigns" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <button onclick="switchView('campaigns')" id="nav-campaigns" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-bullhorn w-5 text-center text-sm text-amber-400"></i>
                 <span class="hidden xl:inline">Campañas &amp; Broadcasts</span>
             </button>
-            <button onclick="switchView('saas')" id="nav-saas" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
+            <button onclick="switchView('saas')" id="nav-saas" data-pf-nav-group="commercial" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-cubes w-5 text-center text-sm text-cyan-400"></i>
                 <span class="hidden xl:inline">SaaS · Marca &amp; Webhooks</span>
             </button>
@@ -5557,6 +5764,16 @@
                     <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
                     <span id="header-user-name" class="hidden 2xl:inline text-xs font-bold text-white max-w-[140px] truncate">—</span>
                     <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
+                </button>
+                <button type="button" id="pf-header-cmd-btn" onclick="pfOpenCommandPalette()" title="Buscar módulo, chat, catálogo o acción (Ctrl+K)" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 whitespace-nowrap">
+                    <i class="fa-solid fa-magnifying-glass text-[10.5px] opacity-80"></i>
+                    <span class="hidden 2xl:inline">Ir a...</span>
+                    <kbd class="hidden xl:inline px-1.5 py-0.5 rounded bg-black/40 border border-slate-700 text-[9.5px] font-mono text-slate-400">Ctrl K</kbd>
+                </button>
+                <button type="button" id="pf-header-ai-pill" onclick="pfOpenAiCopilot('improve')" title="Abrir Copiloto IA Universal (Alt+I) — disponible para todos los usuarios" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 whitespace-nowrap">
+                    <span id="pf-header-ai-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 pf-pulse-dot shrink-0"></span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-[10.5px]"></i>
+                    <span id="pf-header-ai-label" class="hidden md:inline whitespace-nowrap">IA Lista</span>
                 </button>
                 <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD / EUR ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-coins text-amber-400 text-[11px]"></i>
@@ -5781,7 +5998,10 @@
                             <button type="button" onclick="openQuickRepliesModal()" title="Atajos /slash con variables" class="text-[10.5px] font-bold text-slate-200 bg-[#0d1110] hover:bg-slate-800 border border-slate-700 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-bolt text-amber-400"></i><span class="hidden sm:inline">/Atajos</span></button>
                             <button type="button" id="composer-catalog-btn" onclick="openCatalogPickerModal()" title="Enviar producto o paquete del catálogo" class="text-[10.5px] font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-store"></i><span class="hidden sm:inline">Catálogo</span></button>
                             <button type="button" onclick="openAiToolsRunnerModal()" title="Ejecutar Agente IA con Function Calling" class="text-[10.5px] font-bold text-violet-300 bg-violet-950/60 hover:bg-violet-900/70 border border-violet-500/35 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-screwdriver-wrench"></i><span class="hidden sm:inline">IA Tools</span></button>
-                            <button type="button" onclick="suggestAIReply()" id="btn-suggest-ai" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="pfOpenAiCopilot('improve')" id="btn-ai-copilot" title="Copiloto IA Universal: mejorar, corregir, acortar, traducir o resumir (Alt+I)" class="text-[10.5px] font-bold text-teal-200 bg-teal-950/65 hover:bg-teal-900/80 border border-teal-500/40 px-2 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0">
+                                <i class="fa-solid fa-robot text-[10px]"></i><span class="hidden sm:inline">Asistente IA</span>
+                            </button>
+                            <button type="button" onclick="suggestAIReply()" id="btn-suggest-ai" title="Generar respuesta sugerida para este chat (funciona con Gemini y motor inteligente local)" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1 shrink-0">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir IA
                             </button>
                         </div>
@@ -7676,6 +7896,20 @@
                 </div>
 
                 <!-- 6 Casillas KPI Clicables (100% Datos Operativos Reales) -->
+                <div id="dash-readiness-strip" class="rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center text-sm shrink-0 shadow-sm"><i class="fa-solid fa-rocket"></i></span>
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-white text-xs sm:text-sm truncate">Centro Operativo Inteligente · Listo para todos los equipos</p>
+                            <p class="text-[11px] text-slate-400 truncate">Búsqueda global <kbd class="px-1 py-0.5 rounded bg-black/40 border border-slate-700 text-[9.5px] font-mono">Ctrl+K</kbd> · Copiloto IA <kbd class="px-1 py-0.5 rounded bg-black/40 border border-slate-700 text-[9.5px] font-mono">Alt+I</kbd> · Operación omnicanal continua</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="pfOpenAiCopilot('ask')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i><span id="dash-ai-ready-lbl">IA Activa</span></button>
+                        <button type="button" onclick="openBcvModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/65 hover:bg-amber-900/80 border border-amber-500/40 text-amber-200 text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-coins"></i><span id="dash-bcv-ready-lbl">BCV USD/EUR</span></button>
+                        <button type="button" onclick="pfOpenCommandPalette()" class="px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-magnifying-glass"></i><span>Acciones rápidas</span></button>
+                    </div>
+                </div>
                 <div id="dash-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
                     <button type="button" onclick="switchView('inbox')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
                         <div class="min-w-0">
@@ -11528,9 +11762,11 @@
 
             // Etiqueta limpia del bloque Comercial: oculta "SaaS" cuando el rol no ve el módulo SaaS
             const commTxt = pfCanAccessView('saas') ? 'Comercial & SaaS' : 'Comercial & Ventas';
+            const dCommLbl = document.getElementById('sidebar-commercial-heading-label');
             const dComm = document.getElementById('sidebar-commercial-heading');
             const mComm = document.getElementById('mobile-commercial-heading');
-            if (dComm) dComm.textContent = commTxt;
+            if (dCommLbl) dCommLbl.textContent = commTxt;
+            else if (dComm) dComm.textContent = commTxt;
             if (mComm) mComm.textContent = commTxt;
 
             // Controles de configuración técnica en Centro de Incidencias
@@ -12317,15 +12553,33 @@
                 headers['Content-Type'] = 'application/json';
                 opts.body = JSON.stringify(payload);
             }
-            try {
-                const resp = await fetch(`/api/gemini${query}`, opts);
-                const raw = await resp.text();
-                let data = {};
-                try { data = JSON.parse(raw); } catch (_) { data = { error: raw.slice(0, 220) }; }
-                return { ok: resp.ok && data.ok !== false, status: resp.status, code: data.code || '', data };
-            } catch (err) {
-                return { ok: false, status: 0, code: 'NETWORK_ERROR', data: { error: (err && err.message) ? err.message : 'Error de red contactando /api/gemini' } };
+            const maxAttempts = (method === 'GET' || (payload && (payload.action === 'generate' || payload.action === 'agent_tools'))) ? 2 : 1;
+            let lastErr = null;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const tmr = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
+                try {
+                    const reqOpts = ctrl ? Object.assign({}, opts, { signal: ctrl.signal }) : opts;
+                    const resp = await fetch(`/api/gemini${query}`, reqOpts);
+                    const raw = await resp.text();
+                    let data = {};
+                    try { data = JSON.parse(raw); } catch (_) { data = { error: raw.slice(0, 220) }; }
+                    if (tmr) clearTimeout(tmr);
+                    const out = { ok: resp.ok && data.ok !== false, status: resp.status, code: data.code || '', data };
+                    if (out.ok || attempt >= maxAttempts || (resp.status !== 429 && resp.status !== 502 && resp.status !== 503 && resp.status !== 504)) {
+                        return out;
+                    }
+                    await new Promise(r => setTimeout(r, 650 * attempt));
+                } catch (err) {
+                    if (tmr) clearTimeout(tmr);
+                    lastErr = err;
+                    if (attempt < maxAttempts) {
+                        await new Promise(r => setTimeout(r, 600 * attempt));
+                        continue;
+                    }
+                }
             }
+            return { ok: false, status: 0, code: 'NETWORK_ERROR', data: { error: (lastErr && lastErr.name === 'AbortError') ? 'Tiempo de espera agotado contactando /api/gemini' : ((lastErr && lastErr.message) ? lastErr.message : 'Error de red contactando /api/gemini') } };
         }
 
         window.pfIsGeminiConnected = function() {
@@ -12415,6 +12669,26 @@
             if (kMod) kMod.textContent = pfGeminiConfig.model || '—';
             if (kCalls) kCalls.textContent = String(st.totalCalls || 0);
             if (kTok) kTok.textContent = `${Number(st.totalTokens || 0).toLocaleString()} tokens acumulados`;
+
+            // Actualizar indicadores universales de IA (visibles para todos los usuarios)
+            const hAiDot = document.getElementById('pf-header-ai-dot');
+            const hAiLbl = document.getElementById('pf-header-ai-label');
+            const dAiLbl = document.getElementById('dash-ai-ready-lbl');
+            if (hAiDot) {
+                hAiDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${paused ? 'bg-slate-400' : (connected ? 'bg-emerald-400 pf-pulse-dot' : 'bg-teal-300 pf-pulse-dot')}`;
+            }
+            if (hAiLbl) {
+                hAiLbl.textContent = paused ? 'IA Local' : (connected ? 'IA En Vivo' : 'IA Híbrida');
+            }
+            if (dAiLbl) {
+                dAiLbl.textContent = paused ? 'Asistente Local Activo' : (connected ? 'Gemini IA En Vivo' : 'IA Híbrida Lista');
+            }
+            if (trLbl && !paused && !connected) {
+                trLbl.textContent = 'IA Local lista · Conectar Gemini';
+            }
+            if (sbSub && !paused && !connected) {
+                sbSub.textContent = 'Respaldo Inteligente Local activo · Conecta Gemini para respuestas avanzadas';
+            }
 
             // Avisar a PulseDesk para actualizar su badge si existe hook
             if (typeof window.__pdRefreshAiBadge === 'function') {
@@ -12721,70 +12995,86 @@
             if (!pfGeminiConfig.enabled) {
                 return { ok: false, code: 'GEMINI_DISABLED', error: 'Google Gemini IA está pausado.' };
             }
-            const model = String(opts.model || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
+            const primaryModel = String(opts.model || pfGeminiConfig.model || 'gemini-2.5-flash').trim();
+            const modelChain = Array.from(new Set([primaryModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].filter(Boolean)));
             const temperature = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number(pfGeminiConfig.temperature ?? 0.4);
             const maxOutputTokens = Number.isFinite(Number(opts.maxOutputTokens)) ? Number(opts.maxOutputTokens) : Number(pfGeminiConfig.maxOutputTokens || 1024);
 
             if (pfGeminiConfig.mode === 'direct') {
                 const key = String(pfGeminiConfig.directApiKey || '').trim();
-                if (!key) return { ok: false, code: 'GEMINI_NOT_CONFIGURED', error: 'Falta API Key local de Gemini.' };
+                if (!key) return { ok: false, code: 'GEMINI_NOT_CONFIGURED', error: 'Sin API Key local de Gemini (usando motor inteligente local).' };
                 const contents = Array.isArray(opts.contents) && opts.contents.length
                     ? opts.contents
                     : [{ role: 'user', parts: [{ text: String(opts.prompt || '') }] }];
-                const payload = {
-                    contents,
-                    generationConfig: { temperature, maxOutputTokens }
-                };
+                const payload = { contents, generationConfig: { temperature, maxOutputTokens } };
                 if (opts.systemInstruction) payload.systemInstruction = { parts: [{ text: String(opts.systemInstruction) }] };
                 if (opts.responseMimeType === 'application/json') payload.generationConfig.responseMimeType = 'application/json';
-                const t0 = Date.now();
-                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const tid = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
-                try {
-                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        signal: ctrl ? ctrl.signal : undefined,
-                        body: JSON.stringify(payload)
-                    });
-                    const d = await r.json().catch(() => ({}));
-                    const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
-                    if (!r.ok || !text) {
-                        return { ok: false, error: (d?.error?.message) || `HTTP ${r.status}`, latencyMs: Date.now() - t0 };
-                    }
-                    const usage = { totalTokens: Number(d?.usageMetadata?.totalTokenCount || 0) };
-                    pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
-                    pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + usage.totalTokens;
-                    pfGeminiRuntime.stats.lastLatencyMs = Date.now() - t0;
-                    pfGeminiRuntime.stats.lastModel = model;
-                    pfUpdateGeminiIndicators();
-                    return { ok: true, text, model, latencyMs: Date.now() - t0, usage, source: 'Gemini IA (directo)' };
-                } catch (e) {
-                    return { ok: false, error: e?.message || 'Error de red', latencyMs: Date.now() - t0 };
-                } finally { if (tid) clearTimeout(tid); }
+                let lastErr = 'No se pudo contactar Gemini';
+                for (let mi = 0; mi < modelChain.length; mi++) {
+                    const tryModel = modelChain[mi];
+                    const t0 = Date.now();
+                    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const tid = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
+                    try {
+                        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(tryModel)}:generateContent?key=${encodeURIComponent(key)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            signal: ctrl ? ctrl.signal : undefined,
+                            body: JSON.stringify(payload)
+                        });
+                        const d = await r.json().catch(() => ({}));
+                        const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
+                        if (r.ok && text) {
+                            const usage = { totalTokens: Number(d?.usageMetadata?.totalTokenCount || 0) };
+                            pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+                            pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + usage.totalTokens;
+                            pfGeminiRuntime.stats.lastLatencyMs = Date.now() - t0;
+                            pfGeminiRuntime.stats.lastModel = tryModel;
+                            pfUpdateGeminiIndicators();
+                            return { ok: true, text, model: tryModel, latencyMs: Date.now() - t0, usage, source: mi > 0 ? `Gemini IA (${tryModel} respaldo)` : 'Gemini IA (directo)' };
+                        }
+                        lastErr = (d?.error?.message) || `HTTP ${r.status}`;
+                        if (r.status === 401 || r.status === 403 || /api key not valid/i.test(lastErr)) break;
+                    } catch (e) {
+                        lastErr = e?.name === 'AbortError' ? 'Tiempo de espera agotado' : (e?.message || 'Error de red');
+                    } finally { if (tid) clearTimeout(tid); }
+                }
+                return { ok: false, error: lastErr };
             }
 
-            const res = await pfGeminiFetch('POST', {
-                action: 'generate',
-                model,
-                prompt: opts.prompt || '',
-                contents: opts.contents || undefined,
-                systemInstruction: opts.systemInstruction || '',
-                temperature,
-                maxOutputTokens,
-                responseMimeType: opts.responseMimeType || ''
-            });
-            if (!res.ok) {
-                return { ok: false, code: res.code || '', error: (res.data && res.data.error) || `HTTP ${res.status}` };
+            let lastRes = null;
+            for (let mi = 0; mi < modelChain.length; mi++) {
+                const tryModel = modelChain[mi];
+                const res = await pfGeminiFetch('POST', {
+                    action: 'generate',
+                    model: tryModel,
+                    prompt: opts.prompt || '',
+                    contents: opts.contents || undefined,
+                    systemInstruction: opts.systemInstruction || '',
+                    temperature,
+                    maxOutputTokens,
+                    responseMimeType: opts.responseMimeType || ''
+                });
+                if (res.ok && res.data && res.data.text) {
+                    const d = res.data;
+                    pfGeminiRuntime.hasKey = true;
+                    pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
+                    pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + Number((d.usage && d.usage.totalTokens) || 0);
+                    pfGeminiRuntime.stats.lastLatencyMs = Number(d.latencyMs || 0);
+                    pfGeminiRuntime.stats.lastModel = d.model || tryModel;
+                    pfUpdateGeminiIndicators();
+                    return { ok: true, text: d.text || '', model: d.model || tryModel, latencyMs: Number(d.latencyMs || 0), usage: d.usage || {}, source: mi > 0 ? `Gemini IA (${tryModel} respaldo)` : 'Gemini IA' };
+                }
+                lastRes = res;
+                const errTxt = String((res.data && res.data.error) || '');
+                if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 0 || /GEMINI_NOT_CONFIGURED|UNAUTHORIZED|API key/i.test(`${res.code} ${errTxt}`)) {
+                    break;
+                }
+                if (res.status !== 400 && res.status !== 429 && res.status !== 500 && res.status !== 503 && !/model|quota|overloaded|not found|not supported/i.test(errTxt)) {
+                    break;
+                }
             }
-            const d = res.data || {};
-            pfGeminiRuntime.hasKey = true;
-            pfGeminiRuntime.stats.totalCalls = Number(pfGeminiRuntime.stats.totalCalls || 0) + 1;
-            pfGeminiRuntime.stats.totalTokens = Number(pfGeminiRuntime.stats.totalTokens || 0) + Number((d.usage && d.usage.totalTokens) || 0);
-            pfGeminiRuntime.stats.lastLatencyMs = Number(d.latencyMs || 0);
-            pfGeminiRuntime.stats.lastModel = d.model || model;
-            pfUpdateGeminiIndicators();
-            return { ok: true, text: d.text || '', model: d.model || model, latencyMs: Number(d.latencyMs || 0), usage: d.usage || {}, source: 'Gemini IA' };
+            return { ok: false, code: (lastRes && lastRes.code) || '', error: (lastRes && lastRes.data && lastRes.data.error) || `HTTP ${(lastRes && lastRes.status) || 0}` };
         };
 
         async function pfLoadTrainingFromServer(tenantId, silent = true) {
@@ -12832,15 +13122,24 @@
             ].filter(Boolean).join('\n');
         }
 
-        function pfBuildChatContents(chat, maxMsgs = 10) {
+        function pfBuildChatContents(chat, maxMsgs = 12) {
             if (!chat || !Array.isArray(chat.messages)) return [];
-            const slice = chat.messages.slice(-maxMsgs);
-            return slice
-                .filter(m => m && String(m.text || '').trim())
-                .map(m => ({
-                    role: m.sender === 'passenger' ? 'user' : 'model',
-                    parts: [{ text: String(m.text).trim().slice(0, 2000) }]
-                }));
+            // Excluir notas internas privadas y mensajes eliminados para evitar fugas hacia el cliente
+            const clean = chat.messages
+                .filter(m => m && !m.internal && !m.isInternal && !m.deleted && String(m.text || '').trim())
+                .slice(-maxMsgs);
+            const merged = [];
+            for (const m of clean) {
+                const role = m.sender === 'passenger' ? 'user' : 'model';
+                const txt = String(m.text).trim().slice(0, 1800);
+                if (!merged.length && role === 'model') continue; // Gemini exige empezar con turno 'user'
+                if (merged.length && merged[merged.length - 1].role === role) {
+                    merged[merged.length - 1].parts[0].text += '\n' + txt;
+                } else {
+                    merged.push({ role, parts: [{ text: txt }] });
+                }
+            }
+            return merged;
         }
 
         function pfHandleEscalationIfNeeded(chat, rawText, contextLabel = 'chat') {
@@ -12881,14 +13180,20 @@
                     error: ''
                 };
             }
-            const fallback = `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle mientras verificamos?`;
+            const lastUserMsg = (Array.isArray(opts.contents) && opts.contents.length)
+                ? ([...opts.contents].reverse().find(it => it && it.role === 'user')?.parts?.[0]?.text || promptText)
+                : promptText;
+            const smart = typeof window.pfLocalIntelligentReply === 'function'
+                ? window.pfLocalIntelligentReply(lastUserMsg, opts.chat || (typeof getChat === 'function' ? getChat() : null))
+                : { text: `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle mientras verificamos?`, matched: 'Saludo general' };
             return {
                 ok: false,
-                text: fallback,
-                model: pfGeminiConfig.model,
-                latencyMs: 0,
+                localOk: true,
+                text: smart.text,
+                model: 'Motor Inteligente Local',
+                latencyMs: 12,
                 usage: {},
-                source: 'Fallback Local',
+                source: `Asistente Local (${smart.matched || 'KB + Empresa'})`,
                 error: res.error || 'Gemini no disponible'
             };
         }
@@ -14064,6 +14369,14 @@
             const nsModal = document.getElementById('modal-notif-settings');
             if (nsModal && !nsModal.classList.contains('hidden')) {
                 closeModal('modal-notif-settings');
+            }
+            const cmdMod = document.getElementById('modal-command-palette');
+            if (cmdMod && !cmdMod.classList.contains('hidden')) {
+                closeModal('modal-command-palette');
+            }
+            const copMod = document.getElementById('modal-ai-copilot');
+            if (copMod && !copMod.classList.contains('hidden')) {
+                closeModal('modal-ai-copilot');
             }
             const gmModal = document.getElementById('modal-gemini-connect');
             if (gmModal && !gmModal.classList.contains('hidden')) {
@@ -15504,7 +15817,7 @@
             }
 
             // Auto-respuesta IA si es mensaje del cliente y Piloto IA + autoReplyAi están activos
-            if (!isOutbound && chat.aiEnabled && waBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
+            if (!isOutbound && chat.aiEnabled && waBridgeConfig.autoReplyAi && pfGeminiConfig.enabled && (window.pfIsGeminiConnected() || pfGeminiConfig.fallbackLocal)) {
                 setTimeout(async () => {
                     const resAi = await callGeminiDetailed(`Canal: WhatsApp | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
                         contents: pfBuildChatContents(chat, 10)
@@ -18069,14 +18382,24 @@
                 contents.push({ role: 'user', parts: [{ text: `Sugiere un saludo o seguimiento breve para ${c.name} en el área de ${c.area}.` }] });
             }
             const resAi = await callGeminiDetailed('', {
+                chat: c,
                 contents,
                 systemInstruction: buildGeminiSystemInstruction() + '\n\nTAREA: Escribe SOLO la respuesta sugerida lista para que el agente la envíe al cliente por WhatsApp (corta, natural y profesional).'
             });
             const { cleanText, escalated } = pfHandleEscalationIfNeeded(c, resAi.text, 'Sugerir IA');
             setComposerMode('agent');
-            document.getElementById('message-input').value = cleanText;
+            const inp = document.getElementById('message-input');
+            if (inp) {
+                inp.value = cleanText;
+                inp.focus();
+                if (typeof inp.dispatchEvent === 'function') inp.dispatchEvent(new Event('input'));
+            }
             if (!resAi.ok) {
-                showToast(`Gemini no respondió (${resAi.error}). Pulsa aquí para conectarlo.`, 'warning', () => openGeminiConnectModal());
+                if (typeof pfIsAdminRole === 'function' && pfIsAdminRole()) {
+                    showToast(`Borrador creado con ${resAi.source}. Pulsa para revisar conexión Gemini.`, 'ai', () => openGeminiConnectModal());
+                } else {
+                    showToast(`Borrador inteligente listo (${resAi.source}).`, 'ai');
+                }
             } else if (!escalated) {
                 showToast(`Sugerencia lista (${resAi.model} · ${resAi.latencyMs} ms)`, 'ai');
             }
@@ -20239,7 +20562,7 @@
             }
 
             // Auto-respuesta IA en Telegram solo para mensajes entrantes
-            if (!isOutbound && chat.aiEnabled && tgBridgeConfig.autoReplyAi && window.pfIsGeminiConnected()) {
+            if (!isOutbound && chat.aiEnabled && tgBridgeConfig.autoReplyAi && pfGeminiConfig.enabled && (window.pfIsGeminiConnected() || pfGeminiConfig.fallbackLocal)) {
                 setTimeout(async () => {
                     try {
                         const resAi = await callGeminiDetailed(`Canal: Telegram | Área: ${chat.area}. Responde brevemente al último mensaje del cliente.`, {
@@ -22504,6 +22827,12 @@
             const dashKpi = document.getElementById('dash-kpi-bcv');
             const dashSub = document.getElementById('dash-kpi-bcv-sub');
             const dashPill = document.getElementById('dash-bcv-rate-pill');
+            const dashReadyBcv = document.getElementById('dash-bcv-ready-lbl');
+            if (dashReadyBcv) {
+                dashReadyBcv.textContent = Number(pfBcvState.usd) > 0
+                    ? `BCV: ${Number(pfBcvState.usd).toFixed(2)}${Number(pfBcvState.eur) > 0 ? ` · €${Number(pfBcvState.eur).toFixed(2)}` : ''}`
+                    : 'BCV USD/EUR';
+            }
             const payPill = document.getElementById('pay-bcv-pill-lbl');
 
             const hasUsd = Number(pfBcvState.usd) > 0;
@@ -23151,7 +23480,22 @@
             });
             btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Ejecutar análisis autónomo';
             if (!r.ok) {
-                outEl.innerHTML = `<div class="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200">${escapeHtml(r.data?.error || 'Error Gemini Function Calling')}</div>`;
+                const localFc = typeof window.pfLocalDetectToolCalls === 'function'
+                    ? window.pfLocalDetectToolCalls(c, prompt)
+                    : { text: 'Análisis local completado.', functionCalls: [] };
+                const callsL = localFc.functionCalls || [];
+                const cardsL = [`<div class="p-2.5 rounded-xl bg-emerald-950/55 border border-emerald-500/35 text-emerald-100 text-[11px]"><i class="fa-solid fa-bolt mr-1.5 text-emerald-400"></i><strong>Modo Inteligente Local activo</strong> — Gemini no estaba disponible, pero se analizaron las herramientas recomendadas para este chat:</div>`];
+                if (localFc.text) cardsL.push(`<div class="p-3 rounded-xl bg-[#0d1110] border border-slate-700 text-slate-100 whitespace-pre-line">${escapeHtml(localFc.text)}</div>`);
+                callsL.forEach((fc, idx) => {
+                    const payloadAttr = escapeHtml(JSON.stringify(fc)).replace(/"/g, '&quot;');
+                    cardsL.push(`<div class="p-3 rounded-xl bg-violet-950/45 border border-violet-500/45 space-y-2">
+                        <div class="flex items-center justify-between"><strong class="font-mono text-violet-200"><i class="fa-solid fa-bolt mr-1"></i>${escapeHtml(fc.name)}()</strong><span class="text-[9.5px] text-amber-300 font-bold">Aprobación manual</span></div>
+                        <pre class="text-[10px] font-mono bg-black/50 p-2 rounded overflow-auto">${escapeHtml(JSON.stringify(fc.args, null, 2))}</pre>
+                        <button type="button" id="ait-exec-local-${idx}" data-fc="${payloadAttr}" onclick="pfExecuteToolCall(this)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Aprobar y Ejecutar</button>
+                    </div>`);
+                });
+                if (!callsL.length) cardsL.push(`<div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 text-slate-300">No se detectaron acciones automáticas pendientes. Puedes pedir "cotizar", "revisar BCV", "ver catálogo" o "crear incidencia".</div>`);
+                outEl.innerHTML = cardsL.join('');
                 return;
             }
             const calls = Array.isArray(r.data.functionCalls) ? r.data.functionCalls : [];
@@ -43862,5 +44206,677 @@
       setTimeout(() => { try { pfUpdateV45Badges(); } catch (_) {} }, 900);
     })();
     </script>
+
+    <!-- ===================================================================== -->
+    <!-- v51 · PALETA DE COMANDOS GLOBAL (Ctrl+K / Cmd+K)                      -->
+    <!-- ===================================================================== -->
+    <div id="modal-command-palette" onclick="if(event.target===this) pfCloseCommandPalette()" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[96] flex items-start justify-center pt-[10vh] p-4" role="dialog" aria-modal="true" aria-label="Paleta de comandos y búsqueda rápida">
+        <div class="rounded-2xl max-w-xl w-full overflow-hidden text-xs">
+            <div class="px-4 py-3 border-b border-slate-800/80 flex items-center gap-2.5">
+                <i class="fa-solid fa-magnifying-glass text-emerald-400 text-sm shrink-0"></i>
+                <input id="pf-cmd-input" type="text" autocomplete="off" spellcheck="false" oninput="pfRenderCommandPalette(this.value)" onkeydown="pfHandleCmdKeydown(event)" placeholder="Busca un módulo, chat, producto, atajo o acción..." class="flex-1 bg-transparent border-0 text-sm focus:outline-none placeholder-slate-500">
+                <button type="button" onclick="pfCloseCommandPalette()" class="px-2 py-0.5 rounded-md bg-black/40 border border-slate-700 text-[10px] font-mono text-slate-400 hover:text-white shrink-0">ESC</button>
+            </div>
+            <div id="pf-cmd-results" class="max-h-[58vh] overflow-y-auto p-2 space-y-1"></div>
+            <div class="px-4 py-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+                <div class="flex items-center gap-3">
+                    <span><kbd class="px-1 py-0.5 rounded bg-black/40 border border-slate-700 font-mono">↑↓</kbd> navegar</span>
+                    <span><kbd class="px-1 py-0.5 rounded bg-black/40 border border-slate-700 font-mono">Enter</kbd> abrir</span>
+                    <span><kbd class="px-1 py-0.5 rounded bg-black/40 border border-slate-700 font-mono">Alt+I</kbd> Copiloto IA</span>
+                </div>
+                <span class="text-emerald-400 font-semibold">PulseFlow Enterprise</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- v51 · COPILOTO IA UNIVERSAL (DISPONIBLE PARA TODOS LOS USUARIOS)      -->
+    <!-- ===================================================================== -->
+    <div id="modal-ai-copilot" onclick="if(event.target===this) closeModal('modal-ai-copilot')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[95] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Copiloto IA Universal">
+        <div class="bg-[#070908] rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-emerald-500/40 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl gemini-gradient text-white flex items-center justify-center text-sm shrink-0 shadow-sm"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-extrabold text-white text-sm truncate">Copiloto IA Universal</h3>
+                            <span id="cop-engine-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40">IA Híbrida · Todos los usuarios</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 truncate">Sin configuración técnica · Usa Gemini cuando está activo o el motor inteligente local de tu empresa</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-ai-copilot')" class="w-8 h-8 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('improve')"><i class="fa-solid fa-briefcase text-emerald-400"></i>Profesional</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('friendly')"><i class="fa-solid fa-face-smile text-amber-400"></i>Amigable / Ventas</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('shorter')"><i class="fa-solid fa-compress text-sky-400"></i>Más corto</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('spelling')"><i class="fa-solid fa-spell-check text-teal-400"></i>Corregir</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('translate_en')"><i class="fa-solid fa-language text-violet-400"></i>→ Inglés</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('translate_es')"><i class="fa-solid fa-language text-cyan-400"></i>→ Español</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('summarize')"><i class="fa-solid fa-list-ul text-rose-400"></i>Resumir chat</button>
+                <button type="button" class="pf-cop-chip" onclick="pfRunCopilotAction('reply')"><i class="fa-solid fa-reply text-emerald-300"></i>Sugerir respuesta</button>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="cop-input" class="font-bold text-slate-300">Texto o instrucción para la IA:</label>
+                    <button type="button" onclick="pfPullComposerIntoCopilot()" class="text-[10.5px] text-emerald-400 hover:underline font-semibold">Traer borrador del chat</button>
+                </div>
+                <textarea id="cop-input" rows="3" placeholder="Pega un borrador para mejorarlo o pregunta algo: ej. 'Redacta un cobro amable de $60 en Bs. a tasa EUR BCV' o '¿Cómo respondemos sobre Pago Móvil?'" class="w-full rounded-xl p-3 bg-[#0d1110] border border-slate-700 text-xs text-slate-100 focus:outline-none"></textarea>
+                <button type="button" id="cop-run-btn" onclick="pfRunCopilotAction('ask')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition inline-flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i><span>Procesar con Asistente IA</span>
+                </button>
+            </div>
+
+            <div id="cop-result-wrap" class="hidden space-y-2 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-emerald-300"><i class="fa-solid fa-check-double mr-1"></i>Resultado listo</span>
+                    <span id="cop-result-meta" class="text-[10px] font-mono text-slate-400">—</span>
+                </div>
+                <textarea id="cop-output" rows="4" class="w-full rounded-xl p-3 bg-[#050807] border border-emerald-500/35 text-xs text-slate-100 focus:outline-none leading-relaxed"></textarea>
+                <div class="flex flex-wrap items-center gap-1.5 justify-end">
+                    <button type="button" onclick="pfCopilotCopyOutput()" class="px-3 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+                    <button type="button" onclick="pfCopilotSaveInternalNote()" class="px-3 py-1.5 rounded-lg bg-amber-950/65 hover:bg-amber-900/80 border border-amber-500/40 text-amber-200 font-bold"><i class="fa-solid fa-lock mr-1"></i>Nota interna</button>
+                    <button type="button" onclick="pfCopilotInsertIntoChat()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Insertar en chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // v51 · MOTOR INTELIGENTE LOCAL + COPILOTO UNIVERSAL + PALETA Ctrl+K + SIDEBAR
+    // =========================================================================
+    (function initPulseFlowV51() {
+      const NAV_GROUPS_KEY = 'pulseflow_nav_groups_v1';
+      let copilotBusy = false;
+      const copilotCache = new Map();
+      let cmdItems = [];
+      let cmdIndex = 0;
+
+      function norm(s) {
+        return String(s || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s$€.,_-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      // -------------------- 1. MOTOR INTELIGENTE LOCAL REAL --------------------
+      window.pfLocalIntelligentReply = function(rawQuery, chatCtx) {
+        const t = (typeof getTenant === 'function' ? getTenant() : null) || { name: 'la empresa', aiConfig: {} };
+        const ai = t.aiConfig || {};
+        const ext = (typeof pfEnsureTenantExt === 'function' && t.id) ? pfEnsureTenantExt(t) : { catalog: [], payments: {} };
+        const pay = ext.payments || {};
+        const bcvUsd = Number((typeof pfBcvState !== 'undefined' && pfBcvState.usd) || 0);
+        const bcvEur = Number((typeof pfBcvState !== 'undefined' && pfBcvState.eur) || 0);
+        const q = String(rawQuery || '').trim();
+        const nq = norm(q);
+        const firstName = (chatCtx && chatCtx.name) ? String(chatCtx.name).split(/\s+/)[0] : '';
+        const greetName = firstName ? ` ${firstName}` : '';
+
+        // 1) Escalamiento / reclamos / humano
+        if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|no funciona|cancelar cuenta|humano|asesor real)\b/.test(nq)) {
+          return {
+            matched: 'Escalamiento prioritario',
+            text: `Lamento el inconveniente${greetName}. Ya prioricé tu solicitud para que un especialista de ${t.name} te atienda directamente y te dé una solución lo antes posible. ¿Me confirmas tu correo o número de referencia para agilizarlo? [ESCALAR_HUMANO]`
+          };
+        }
+
+        // 2) Tasa BCV USD / EUR + cálculo automático de montos
+        if (/\b(bcv|tasa|dolar|usd|euro|eur|bolivar|bolivares|bs|cambio|cotiz)\b/.test(nq)) {
+          const amtMatch = q.replace(/,/g, '.').match(/(?:[$€]|\busd\b|\beur\b)?\s*(\d+(?:\.\d{1,2})?)/i);
+          const amt = amtMatch ? Number(amtMatch[1]) : 0;
+          const wantsEur = /\b(euro|eur|€)\b/.test(nq);
+          if (bcvUsd > 0 || bcvEur > 0) {
+            const parts = [];
+            if (bcvUsd > 0) parts.push(`USD: ${bcvUsd.toFixed(4)} Bs./USD`);
+            if (bcvEur > 0) parts.push(`EUR: ${bcvEur.toFixed(4)} Bs./EUR`);
+            let calc = '';
+            if (amt > 0) {
+              if (wantsEur && bcvEur > 0) {
+                calc = ` Para €${amt.toFixed(2)} a tasa Euro BCV el total es ${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+              } else if (bcvUsd > 0) {
+                calc = ` Para $${amt.toFixed(2)} a tasa USD BCV son ${(amt * bcvUsd).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` + (bcvEur > 0 ? ` (Ref. a tasa EUR BCV por €${amt.toFixed(2)}: ${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.)` : '');
+              }
+            }
+            return {
+              matched: 'Tasa BCV USD/EUR',
+              text: `¡Hola${greetName}! La tasa oficial BCV vigente es ${parts.join(' · ')}.${calc} ¿Deseas que te enviemos los datos de pago o una cotización formal?`
+            };
+          }
+        }
+
+        // 3) Métodos de pago
+        if (/\b(pago movil|pagomovil|zelle|binance|transferencia|como pago|donde pago|datos de pago|cuenta bancaria|banco)\b/.test(nq)) {
+          const methods = [];
+          if (pay.pmPhone || pay.pmBank) methods.push(`• Pago Móvil: ${pay.pmBank || 'Banco'} · ${pay.pmPhone || ''} · ${pay.pmId || ''}`.trim());
+          if (pay.zelle) methods.push(`• Zelle: ${pay.zelle}`);
+          if (pay.binance) methods.push(`• Binance Pay: ${pay.binance}`);
+          if (methods.length) {
+            const bcvLine = bcvUsd > 0 ? `\nTasa BCV ref.: USD ${bcvUsd.toFixed(4)}${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(4)}` : ''}.` : '';
+            return {
+              matched: 'Métodos de pago',
+              text: `¡Con gusto${greetName}! Estos son los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${bcvLine}\nAl transferir, envíanos el comprobante por aquí para verificarlo.`
+            };
+          }
+        }
+
+        // 4) Catálogo de productos
+        const catalog = Array.isArray(ext.catalog) ? ext.catalog : [];
+        if (catalog.length && /\b(precio|costo|cuanto cuesta|plan|paquete|catalogo|servicio|producto|valor|tarifa)\b/.test(nq)) {
+          const stop = new Set(['el','la','los','las','de','del','en','para','por','con','que','cual','precio','costo','cuanto','cuesta','plan','paquete','catalogo','un','una','mi','tu','me']);
+          const qTokens = nq.split(' ').filter(w => w.length >= 3 && !stop.has(w));
+          let best = catalog.slice(0, 3);
+          if (qTokens.length) {
+            const scored = catalog.map(p => {
+              const hay = norm(`${p.name} ${p.desc || ''} ${p.category || ''}`);
+              const score = qTokens.reduce((s, tok) => s + (hay.includes(tok) ? 1 : 0), 0);
+              return { p, score };
+            }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+            if (scored.length) best = scored.slice(0, 3).map(x => x.p);
+          }
+          const lines = best.map(p => {
+            const priceUsd = Number(p.priceUsd || 0);
+            const bsTxt = bcvUsd > 0 ? ` / ${(priceUsd * bcvUsd).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : '';
+            return `• ${p.name}: $${priceUsd.toFixed(2)}${bsTxt}`;
+          });
+          return {
+            matched: 'Catálogo oficial',
+            text: `¡Claro${greetName}! Aquí tienes las opciones vigentes de ${t.name}:\n${lines.join('\n')}\n¿Te preparo una cotización en PDF con alguno de estos servicios?`
+          };
+        }
+
+        // 5) Base de Conocimiento oficial + FAQ local (soporta topic/content y title/body)
+        const kbList = Array.isArray(ai.kb) ? ai.kb.slice() : [];
+        try {
+          const localKb = JSON.parse(localStorage.getItem('pulseflow_local_kb_v1') || '[]');
+          if (Array.isArray(localKb)) {
+            localKb.forEach(item => {
+              const tp = item && (item.topic || item.title);
+              const ct = item && (item.content || item.body);
+              if (tp && ct) kbList.push({ topic: String(tp), content: String(ct) });
+            });
+          }
+        } catch (_) {}
+        if (kbList.length && nq.length >= 3) {
+          const stop = new Set(['hola','buenos','dias','tardes','noches','como','esta','puedo','quiero','tengo','una','uno','unos','unas','para','con','por','que','cual','donde','cuando','favor','gracias','desde','sobre','este','esta','esto']);
+          const tokens = nq.split(' ').filter(w => w.length >= 3 && !stop.has(w));
+          if (tokens.length) {
+            let bestItem = null, bestScore = 0;
+            for (const item of kbList) {
+              const hay = norm(`${item.topic || ''} ${item.content || ''}`);
+              const score = tokens.reduce((acc, tk) => acc + (hay.includes(tk) ? (norm(item.topic || '').includes(tk) ? 2 : 1) : 0), 0);
+              if (score > bestScore) { bestScore = score; bestItem = item; }
+            }
+            if (bestItem && bestScore >= 2) {
+              return {
+                matched: bestItem.topic || 'Base de conocimiento',
+                text: `¡Hola${greetName}! Respecto a ${bestItem.topic}: ${String(bestItem.content || '').trim()}\n¿Te gustaría confirmar algún otro detalle?`
+              };
+            }
+          }
+        }
+
+        // 6) Horarios / ubicación
+        if (/\b(horario|hora|abiertos|atienden|abren|cierran|sabado|domingo)\b/.test(nq) && ai.hours) {
+          return {
+            matched: 'Horario de atención',
+            text: `¡Hola${greetName}! Nuestro horario de atención en ${t.name} es: ${ai.hours}. ¿En qué te podemos ayudar hoy?`
+          };
+        }
+
+        // 7) Saludo / agradecimiento
+        if (/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|saludos|hey)\b/.test(nq)) {
+          return {
+            matched: 'Saludo contextual',
+            text: `¡Hola${greetName}! Bienvenido a ${t.name}. Con gusto te asisto con cotizaciones, tasa BCV, pagos o soporte técnico. ¿Qué necesitas hoy?`
+          };
+        }
+        if (/\b(gracias|excelente|perfecto|listo|genial|muy bien)\b/.test(nq)) {
+          return {
+            matched: 'Cierre cordial',
+            text: `¡A ti${greetName}! En ${t.name} estamos siempre a la orden. Si necesitas algo más, escríbenos por aquí cuando quieras.`
+          };
+        }
+
+        // 8) Respuesta profesional guiada
+        const areaTxt = chatCtx && chatCtx.area ? ` en el área de ${chatCtx.area}` : '';
+        return {
+          matched: 'Asistente general',
+          text: `¡Hola${greetName}! Recibimos tu mensaje${areaTxt} en ${t.name}. Ya estamos revisando los detalles para darte una respuesta precisa. ¿Podrías confirmarnos si se trata de una cotización, verificación de pago o soporte técnico?`
+        };
+      };
+
+      // Detección local de Function Calling para IA Tools (funciona sin API Key)
+      window.pfLocalDetectToolCalls = function(chat, promptText) {
+        const recent = (chat && Array.isArray(chat.messages))
+          ? chat.messages.filter(m => m && !m.internal && !m.deleted).slice(-8).map(m => m.text || '').join(' ')
+          : '';
+        const blob = norm(`${promptText || ''} ${recent}`);
+        const calls = [];
+        if (/\b(bcv|tasa|dolar|euro|bolivar|bs|cambio)\b/.test(blob)) {
+          calls.push({ name: 'consultar_tasa_bcv', args: { reason: 'Consulta de tasa oficial BCV USD/EUR detectada.' } });
+        }
+        if (/\b(precio|plan|paquete|catalogo|servicio|producto|costo)\b/.test(blob)) {
+          const kw = blob.match(/\b(crm|soporte|capacitacion|plan|paquete|boleto|hotel|tour)\b/);
+          calls.push({ name: 'consultar_catalogo', args: { query: kw ? kw[1] : '' } });
+        }
+        if (/\b(cotiz|presupuesto|pdf|proforma)\b/.test(blob)) {
+          const t = getTenant();
+          const cat = (typeof pfEnsureTenantExt === 'function' ? pfEnsureTenantExt(t).catalog : []) || [];
+          calls.push({
+            name: 'generar_cotizacion',
+            args: { items: cat.length ? [{ name: cat[0].name, qty: 1, unitPriceUsd: Number(cat[0].priceUsd || 0) }] : [{ name: 'Servicio principal', qty: 1, unitPriceUsd: 0 }] }
+          });
+        }
+        if (/\b(error|falla|caido|no funciona|no llega|bloqueado|problema|reclamo|ticket|incidencia|soporte)\b/.test(blob)) {
+          calls.push({
+            name: 'crear_incidencia',
+            args: { title: `Seguimiento: ${(chat && chat.name) || 'Cliente'}`, category: /\b(pago|cobro|factura)\b/.test(blob) ? 'Facturación' : 'Soporte Técnico', priority: /\b(urgente|caido|bloqueado|reclamo)\b/.test(blob) ? 'Alta' : 'Media', summary: recent.slice(0, 180) || String(promptText || '').slice(0, 180) }
+          });
+        }
+        if (/\b(reembolso|devolucion|gerente|estafa|denuncia|cancelar|molesto)\b/.test(blob)) {
+          calls.push({ name: 'escalar_humano', args: { reason: 'Atención prioritaria detectada localmente' } });
+        }
+        return {
+          text: calls.length
+            ? `Se detectaron ${calls.length} acción(es) recomendada(s) para la conversación con ${(chat && chat.name) || 'el cliente'}. Aprueba solo las que desees ejecutar.`
+            : 'No se detectaron acciones automáticas pendientes en este chat.',
+          functionCalls: calls
+        };
+      };
+
+      // -------------------- 2. COPILOTO IA UNIVERSAL (TODOS LOS ROLES) --------------------
+      function localRewriteText(action, text, chat) {
+        const clean = String(text || '').trim();
+        const t = (typeof getTenant === 'function' ? getTenant() : { name: 'la empresa' });
+        if (action === 'summarize') {
+          if (!chat || !Array.isArray(chat.messages)) return 'Abre un chat para resumir la conversación.';
+          const msgs = chat.messages.filter(m => m && !m.internal && !m.deleted);
+          const clientMsgs = msgs.filter(m => m.sender === 'passenger');
+          const lastClient = clientMsgs[clientMsgs.length - 1]?.text || 'Sin mensajes recientes del cliente';
+          const lastAgent = msgs.filter(m => m.sender !== 'passenger').slice(-1)[0]?.text || 'Sin respuesta aún';
+          return [
+            `Resumen del chat — ${chat.name} (${chat.area || 'General'})`,
+            `• Mensajes públicos: ${msgs.length} (${clientMsgs.length} del cliente)`,
+            `• Última consulta del cliente: "${String(lastClient).slice(0, 160)}"`,
+            `• Última respuesta del equipo: "${String(lastAgent).slice(0, 140)}"`,
+            `• Próximo paso sugerido: Confirmar estado y ofrecer seguimiento.`
+          ].join('\n');
+        }
+        if (action === 'reply' || (action === 'ask' && !clean)) {
+          const last = chat && Array.isArray(chat.messages) ? [...chat.messages].reverse().find(m => m && m.sender === 'passenger' && !m.deleted) : null;
+          return window.pfLocalIntelligentReply(last ? last.text : clean, chat).text;
+        }
+        if (action === 'spelling') {
+          return clean
+            .replace(/\s+/g, ' ')
+            .replace(/\b(hola)\b/gi, 'Hola')
+            .replace(/\b(gracias)\b/gi, 'gracias')
+            .replace(/\b(porfa|pf)\b/gi, 'por favor')
+            .replace(/\b(xq|pq|xk)\b/gi, 'porque')
+            .replace(/\b(tb|tmb)\b/gi, 'también')
+            .replace(/\b(q)\b/gi, 'que')
+            .replace(/^\w/, c => c.toUpperCase())
+            .replace(/([^.!?])$/, '$1.');
+        }
+        if (action === 'shorter') {
+          const sents = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+          const core = sents.slice(0, 2).join(' ');
+          return (core.length > 180 ? core.slice(0, 177).trim() + '...' : core) || clean;
+        }
+        if (action === 'friendly') {
+          const base = clean.replace(/^[¡!\s]+/, '').replace(/([^.!?])$/, '$1.');
+          return `¡Hola! Con mucho gusto te ayudamos en ${t.name}. ${base} Quedamos atentos a cualquier duda.`;
+        }
+        if (action === 'improve') {
+          const base = clean.replace(/\s+/g, ' ').replace(/^\w/, c => c.toUpperCase()).replace(/([^.!?])$/, '$1.');
+          return `Estimado cliente, gracias por comunicarse con ${t.name}. ${base} Estamos a su disposición para asistirle.`;
+        }
+        if (action === 'translate_en' || action === 'translate_es') {
+          return `[Traducción completa disponible con Gemini IA activo]\nOriginal: ${clean}`;
+        }
+        return window.pfLocalIntelligentReply(clean, chat).text;
+      }
+
+      window.pfOpenAiCopilot = function(defaultAction) {
+        const chat = typeof getChat === 'function' ? getChat() : null;
+        const inp = document.getElementById('cop-input');
+        const msgEl = document.getElementById('message-input');
+        const badge = document.getElementById('cop-engine-badge');
+        if (badge) {
+          const live = typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected();
+          badge.textContent = live ? `Gemini En Vivo (${pfGeminiConfig.model})` : 'IA Híbrida · Motor Local Activo';
+        }
+        if (inp && msgEl && msgEl.value.trim()) {
+          inp.value = msgEl.value.trim();
+        } else if (inp && defaultAction === 'summarize' && chat) {
+          inp.value = `Resume el chat de ${chat.name} y sugiere el próximo paso.`;
+        }
+        openModal('modal-ai-copilot');
+        setTimeout(() => { if (inp) inp.focus(); }, 60);
+      };
+
+      window.pfPullComposerIntoCopilot = function() {
+        const msgEl = document.getElementById('message-input');
+        const inp = document.getElementById('cop-input');
+        if (msgEl && inp) {
+          inp.value = msgEl.value.trim();
+          showToast(inp.value ? 'Borrador traído del chat.' : 'El chat no tiene borrador escrito aún.', 'info');
+        }
+      };
+
+      window.pfRunCopilotAction = async function(action) {
+        if (copilotBusy) return;
+        const inp = document.getElementById('cop-input');
+        const outEl = document.getElementById('cop-output');
+        const wrap = document.getElementById('cop-result-wrap');
+        const meta = document.getElementById('cop-result-meta');
+        const btn = document.getElementById('cop-run-btn');
+        const chat = typeof getChat === 'function' ? getChat() : null;
+        const rawInput = (inp && inp.value.trim()) || (document.getElementById('message-input')?.value || '').trim();
+
+        const taskMap = {
+          improve: 'Reescribe este mensaje en español de forma clara, profesional y orientada a resolver rápido. Devuelve SOLO el mensaje final.',
+          friendly: 'Reescribe este mensaje en español con tono cercano, cálido y persuasivo para ventas/atención por WhatsApp. Devuelve SOLO el mensaje final.',
+          shorter: 'Acorta este mensaje a 1-2 frases directas conservando datos clave, montos y enlaces. Devuelve SOLO el mensaje final.',
+          spelling: 'Corrige ortografía, tildes y puntuación sin cambiar el sentido ni montos/números. Devuelve SOLO el texto corregido.',
+          translate_en: 'Traduce fielmente al inglés natural para atención al cliente por WhatsApp. Devuelve SOLO la traducción.',
+          translate_es: 'Traduce fielmente al español natural y cordial para atención al cliente. Devuelve SOLO la traducción.',
+          summarize: 'Resume brevemente esta conversación (motivo del cliente, datos importantes, estado y próximo paso recomendado en viñetas).',
+          reply: 'Redacta SOLO la mejor respuesta sugerida lista para enviar al cliente según la conversación y los datos oficiales de la empresa.',
+          ask: 'Responde o redacta exactamente lo que pide el usuario usando los datos reales de la empresa (BCV, catálogo, pagos, KB).'
+        };
+
+        if (['improve', 'friendly', 'shorter', 'spelling', 'translate_en', 'translate_es'].includes(action) && !rawInput) {
+          showToast('Escribe o pega primero un borrador en la caja de texto.', 'info');
+          if (inp) inp.focus();
+          return;
+        }
+        if (action === 'summarize' && !chat) {
+          showToast('Abre una conversación en Bandeja para resumirla.', 'info');
+          return;
+        }
+
+        const cacheKey = `${action}|${chat ? chat.id : 'none'}|${chat && chat.messages ? chat.messages.length : 0}|${rawInput.slice(0, 200)}`;
+        if (copilotCache.has(cacheKey)) {
+          const cached = copilotCache.get(cacheKey);
+          if (wrap) wrap.classList.remove('hidden');
+          if (outEl) outEl.value = cached.text;
+          if (meta) meta.textContent = `${cached.meta} (caché)`;
+          return;
+        }
+
+        copilotBusy = true;
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Procesando...</span>'; }
+        try {
+          const sys = (typeof buildGeminiSystemInstruction === 'function' ? buildGeminiSystemInstruction() : '') + `\n\nMODO COPILOTO PARA AGENTE: ${taskMap[action] || taskMap.ask}`;
+          const contents = (action === 'summarize' || action === 'reply') && chat && typeof pfBuildChatContents === 'function'
+            ? pfBuildChatContents(chat, 12)
+            : [];
+          if (!contents.length || action !== 'summarize') {
+            contents.push({ role: 'user', parts: [{ text: rawInput || `Sugiere una respuesta breve para ${chat ? chat.name : 'el cliente'}.` }] });
+          }
+
+          let text = '';
+          let metaTxt = '';
+          if (typeof window.pfCallGeminiRaw === 'function') {
+            const r = await window.pfCallGeminiRaw({ systemInstruction: sys, contents, temperature: action === 'spelling' || action === 'translate_en' || action === 'translate_es' ? 0.2 : 0.45, maxOutputTokens: 600 });
+            if (r && r.ok && r.text) {
+              text = r.text.replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, '').trim();
+              metaTxt = `${r.source || 'Gemini IA'} · ${r.model} · ${r.latencyMs} ms`;
+            }
+          }
+          if (!text) {
+            text = localRewriteText(action, rawInput, chat).replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, '').trim();
+            metaTxt = 'Motor Inteligente Local';
+          }
+          if (wrap) wrap.classList.remove('hidden');
+          if (outEl) outEl.value = text;
+          if (meta) meta.textContent = metaTxt;
+          copilotCache.set(cacheKey, { text, meta: metaTxt });
+          if (copilotCache.size > 24) copilotCache.delete(copilotCache.keys().next().value);
+        } finally {
+          copilotBusy = false;
+          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Procesar con Asistente IA</span>'; }
+        }
+      };
+
+      window.pfCopilotCopyOutput = function() {
+        const val = document.getElementById('cop-output')?.value || '';
+        if (!val) return;
+        if (typeof copyText === 'function') copyText(val);
+        else if (navigator.clipboard) navigator.clipboard.writeText(val);
+        showToast('Copiado al portapapeles.', 'success');
+      };
+
+      window.pfCopilotInsertIntoChat = function() {
+        const val = (document.getElementById('cop-output')?.value || '').trim();
+        if (!val) return;
+        const msgEl = document.getElementById('message-input');
+        if (typeof switchView === 'function') switchView('inbox');
+        if (typeof setComposerMode === 'function') setComposerMode('agent');
+        if (msgEl) {
+          msgEl.value = val;
+          msgEl.focus();
+          msgEl.dispatchEvent(new Event('input'));
+        }
+        closeModal('modal-ai-copilot');
+        showToast('Texto insertado en el chat.', 'success');
+      };
+
+      window.pfCopilotSaveInternalNote = function() {
+        const val = (document.getElementById('cop-output')?.value || '').trim();
+        const chat = typeof getChat === 'function' ? getChat() : null;
+        if (!val || !chat) { showToast('Abre un chat primero para guardar una nota interna.', 'info'); return; }
+        chat.messages.push({
+          id: (typeof pfGenerateMsgId === 'function' ? pfGenerateMsgId() : `note-${Date.now()}`),
+          sender: 'agent',
+          senderName: 'Nota Interna IA',
+          internal: true,
+          text: val,
+          time: typeof getTime === 'function' ? getTime() : '',
+          fullTime: typeof getFullDateTime === 'function' ? getFullDateTime() : '',
+          timestampMs: Date.now()
+        });
+        if (typeof pfSaveAppState === 'function') pfSaveAppState();
+        if (typeof renderActiveChat === 'function') renderActiveChat();
+        closeModal('modal-ai-copilot');
+        showToast('Guardado como nota interna del chat.', 'success');
+      };
+
+      // -------------------- 3. SIDEBAR COLAPSABLE & BUSCADOR --------------------
+      function loadNavGroups() {
+        try { return JSON.parse(localStorage.getItem(NAV_GROUPS_KEY) || '{}') || {}; } catch (_) { return {}; }
+      }
+      function applyNavGroups() {
+        const state = loadNavGroups();
+        ['ops', 'prod', 'channels', 'admin', 'commercial'].forEach(grp => {
+          const collapsed = Boolean(state[grp]);
+          const hdr = document.getElementById({
+            ops: 'sidebar-ops-heading',
+            prod: 'sidebar-prod-heading',
+            channels: 'sidebar-channels-heading',
+            admin: 'sidebar-admin-heading',
+            commercial: 'sidebar-commercial-heading'
+          }[grp]);
+          if (hdr) hdr.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          document.querySelectorAll(`[data-pf-nav-group="${grp}"]`).forEach(btn => {
+            btn.classList.toggle('pf-nav-collapsed', collapsed);
+          });
+        });
+      }
+      window.pfToggleNavGroup = function(grp) {
+        const state = loadNavGroups();
+        state[grp] = !state[grp];
+        try { localStorage.setItem(NAV_GROUPS_KEY, JSON.stringify(state)); } catch (_) {}
+        applyNavGroups();
+      };
+      window.pfFilterSidebarNav = function(rawQ) {
+        const q = norm(rawQ);
+        document.querySelectorAll('#pf-sidebar-nav [data-pf-nav-group]').forEach(btn => {
+          if (btn.getAttribute('data-pf-rbac-denied') === '1') return;
+          if (!q) {
+            btn.style.display = '';
+            return;
+          }
+          const txt = norm(btn.textContent || '');
+          btn.style.display = txt.includes(q) ? '' : 'none';
+          btn.classList.remove('pf-nav-collapsed');
+        });
+        if (!q) applyNavGroups();
+      };
+
+      // -------------------- 4. PALETA DE COMANDOS GLOBAL (Ctrl+K) --------------------
+      function buildCommandItems() {
+        const can = (v) => (typeof pfCanAccessView === 'function' ? pfCanAccessView(v) : true);
+        const list = [
+          { group: 'IA & Acciones', label: 'Copiloto IA Universal (mejorar, resumir, traducir)', sub: 'Alt+I · Todos los roles', icon: 'fa-wand-magic-sparkles text-emerald-400', run: () => window.pfOpenAiCopilot('improve') },
+          { group: 'IA & Acciones', label: 'Conversor / Tasa Oficial BCV (USD & EUR)', sub: 'Actualizar o calcular Bs.', icon: 'fa-coins text-amber-400', run: () => openBcvModal() },
+          { group: 'IA & Acciones', label: 'Nueva Cotización PDF', sub: 'USD + Bs. BCV', icon: 'fa-file-pdf text-rose-400', run: () => openQuoteModalForActiveChat() },
+          { group: 'IA & Acciones', label: 'Nueva Incidencia / Ticket', sub: 'Abrir en Centro de Incidencias', icon: 'fa-ticket text-emerald-400', run: () => { switchView('pulsedesk'); setTimeout(() => document.getElementById('openManualModalBtn')?.click(), 60); } },
+          { group: 'IA & Acciones', label: 'Cambiar Tema Oscuro / Claro', sub: 'Alternar apariencia', icon: 'fa-circle-half-stroke text-sky-400', run: () => pfToggleTheme() },
+          { group: 'IA & Acciones', label: 'Abrir Centro de Notificaciones', sub: 'Alt+N', icon: 'fa-bell text-emerald-400', run: () => toggleNotifCenterPopover() }
+        ];
+        const views = [
+          ['inbox', 'Bandeja Omnicanal', 'Alt+1 · Chats WhatsApp, IG, TG, Gmail', 'fa-inbox text-emerald-400'],
+          ['pulsedesk', 'Centro de Incidencias', 'Alt+2 · Kanban, filtros y SLA', 'fa-ticket text-emerald-400'],
+          ['json', 'Centro JSON', 'Visor en vivo y respaldos', 'fa-file-code text-sky-400'],
+          ['dashboard', 'Mi Panel del Día', 'Alt+3 · KPIs, metas y turno', 'fa-gauge-high text-emerald-400'],
+          ['performance', 'Rendimiento & Turno', 'Cronómetro, checklist y cierre', 'fa-chart-line text-teal-300'],
+          ['contacts', 'Directorio CRM', 'Contactos y etiquetas', 'fa-address-book text-cyan-400'],
+          ['tasks', 'Agenda & Tareas', 'Recordatorios y seguimiento', 'fa-list-check text-amber-400'],
+          ['templates', 'Guiones & Plantillas', 'Respuestas listas', 'fa-bolt text-violet-400'],
+          ['kb', 'Base de Ayuda & FAQ', 'Artículos para equipo e IA', 'fa-book-open text-sky-400'],
+          ['pipeline', 'Pipeline Comercial', 'Oportunidades y embudo', 'fa-handshake text-emerald-400'],
+          ['payments', 'Cobros & Pagos', 'Conciliación y recibos', 'fa-money-bill-transfer text-amber-400'],
+          ['catalog', 'Catálogo & Cotizador', 'Productos USD / Bs.', 'fa-store text-emerald-400'],
+          ['campaigns', 'Campañas & Broadcasts', 'Envíos segmentados', 'fa-bullhorn text-amber-400'],
+          ['ai-training', 'Entrenamiento IA (Admin)', 'Prompt maestro, KB y Sandbox', 'fa-brain text-emerald-400'],
+          ['users', 'Usuarios & Revocación (Admin)', 'Roles y acceso', 'fa-users-gear text-sky-400'],
+          ['audit', 'Historial Auditoría (Admin)', 'Registro de seguridad', 'fa-shield-halved text-amber-400'],
+          ['reports', 'Reportes por Área (Admin)', 'Métricas ejecutivas', 'fa-chart-column text-violet-400'],
+          ['saas', 'SaaS · Marca & Webhooks (Admin)', 'White-label y automatización', 'fa-cubes text-cyan-400']
+        ];
+        views.forEach(([vid, title, sub, icon]) => {
+          if (can(vid)) list.push({ group: 'Módulos', label: title, sub, icon, run: () => switchView(vid) });
+        });
+        try {
+          const t = typeof getTenant === 'function' ? getTenant() : null;
+          if (t && Array.isArray(t.chats)) {
+            t.chats.slice(0, 20).forEach(ch => {
+              list.push({ group: 'Chats recientes', label: ch.name || ch.phone || 'Chat', sub: `${ch.channel || ''} · ${ch.area || ''} · ${ch.phone || ''}`.trim(), icon: 'fa-comment-dots text-emerald-300', run: () => { switchView('inbox'); if (typeof selectChat === 'function') selectChat(ch.id); } });
+            });
+          }
+          const ext = t && typeof pfEnsureTenantExt === 'function' ? pfEnsureTenantExt(t) : null;
+          if (ext && Array.isArray(ext.catalog)) {
+            ext.catalog.slice(0, 12).forEach(p => {
+              list.push({ group: 'Catálogo', label: p.name, sub: `$${Number(p.priceUsd || 0).toFixed(2)} · ${p.category || 'Producto'}`, icon: 'fa-tag text-cyan-300', run: () => switchView('catalog') });
+            });
+          }
+        } catch (_) {}
+        return list;
+      }
+
+      window.pfOpenCommandPalette = function() {
+        if (document.body.classList.contains('pf-locked')) return;
+        const inp = document.getElementById('pf-cmd-input');
+        openModal('modal-command-palette');
+        if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 40); }
+        cmdIndex = 0;
+        window.pfRenderCommandPalette('');
+      };
+      window.pfCloseCommandPalette = function() {
+        closeModal('modal-command-palette');
+      };
+      window.pfRenderCommandPalette = function(rawQ) {
+        const box = document.getElementById('pf-cmd-results');
+        if (!box) return;
+        const q = norm(rawQ);
+        const all = buildCommandItems();
+        cmdItems = q ? all.filter(it => norm(`${it.group} ${it.label} ${it.sub}`).includes(q)) : all.slice(0, 18);
+        cmdIndex = 0;
+        if (!cmdItems.length) {
+          box.innerHTML = `<div class="p-6 text-center text-slate-400">No se encontraron resultados para "<strong>${escapeHtml(rawQ)}</strong>".</div>`;
+          return;
+        }
+        let lastGrp = '';
+        box.innerHTML = cmdItems.map((it, idx) => {
+          const grpHdr = it.group !== lastGrp ? `<div class="px-2.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(it.group)}</div>` : '';
+          lastGrp = it.group;
+          return `${grpHdr}<button type="button" data-cmd-idx="${idx}" onclick="pfExecCommandItem(${idx})" class="pf-cmd-item ${idx === 0 ? 'is-active' : ''}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i class="fa-solid ${it.icon} w-4 text-center shrink-0"></i>
+              <div class="min-w-0">
+                <strong class="block text-xs truncate">${escapeHtml(it.label)}</strong>
+                <span class="block text-[10px] opacity-70 truncate">${escapeHtml(it.sub)}</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-turn-down fa-rotate-90 text-[10px] opacity-40 shrink-0"></i>
+          </button>`;
+        }).join('');
+      };
+      window.pfExecCommandItem = function(idx) {
+        const it = cmdItems[idx];
+        if (!it) return;
+        pfCloseCommandPalette();
+        try { it.run(); } catch (_) {}
+      };
+      window.pfHandleCmdKeydown = function(ev) {
+        if (!cmdItems.length) return;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          cmdIndex = (cmdIndex + (ev.key === 'ArrowDown' ? 1 : -1) + cmdItems.length) % cmdItems.length;
+          document.querySelectorAll('#pf-cmd-results .pf-cmd-item').forEach((el, i) => {
+            el.classList.toggle('is-active', i === cmdIndex);
+            if (i === cmdIndex) el.scrollIntoView({ block: 'nearest' });
+          });
+        } else if (ev.key === 'Enter') {
+          ev.preventDefault();
+          window.pfExecCommandItem(cmdIndex);
+        }
+      };
+
+      // Atajos globales productivos (Ctrl+K, Alt+I, Alt+1/2/3)
+      document.addEventListener('keydown', (ev) => {
+        if (document.body.classList.contains('pf-locked')) return;
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+          ev.preventDefault();
+          const mod = document.getElementById('modal-command-palette');
+          if (mod && !mod.classList.contains('hidden')) pfCloseCommandPalette();
+          else pfOpenCommandPalette();
+          return;
+        }
+        const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+          const k = ev.key.toLowerCase();
+          if (k === 'i') { ev.preventDefault(); window.pfOpenAiCopilot('improve'); }
+          else if (!typing && k === '1') { ev.preventDefault(); switchView('inbox'); }
+          else if (!typing && k === '2') { ev.preventDefault(); switchView('pulsedesk'); }
+          else if (!typing && k === '3') { ev.preventDefault(); switchView('dashboard'); }
+        }
+      });
+
+      function bootV51() {
+        applyNavGroups();
+        if (typeof pfUpdateGeminiIndicators === 'function') {
+          try { pfUpdateGeminiIndicators(); } catch (_) {}
+        }
+        const bcvLbl = document.getElementById('dash-bcv-ready-lbl');
+        if (bcvLbl && typeof pfBcvState !== 'undefined' && Number(pfBcvState.usd) > 0) {
+          bcvLbl.textContent = `BCV: ${Number(pfBcvState.usd).toFixed(2)}${Number(pfBcvState.eur) > 0 ? ` · €${Number(pfBcvState.eur).toFixed(2)}` : ''}`;
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootV51, 200));
+      else setTimeout(bootV51, 200);
+    })();
+    </script>
+
 </body>
 </html>
