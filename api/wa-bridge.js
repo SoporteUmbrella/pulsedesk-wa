@@ -60,25 +60,68 @@ if (!Array.isArray(memStore.incoming)) memStore.incoming = [];
 if (!Array.isArray(memStore.statuses)) memStore.statuses = [];
 if (!Array.isArray(memStore.webhookLogs)) memStore.webhookLogs = [];
 
+const WB_TOKEN_CACHE_TTL_MS = 60 * 1000;
+const WB_READ_CACHE_TTL_MS = 10 * 1000;
+const WB_LOG_CACHE_TTL_MS = 30 * 1000;
+const WB_LEGACY_SKIP_TTL_MS = 15 * 60 * 1000;
+const WB_QUOTA_BACKOFF_MS = 5 * 60 * 1000;
+const WB_TRANSIENT_BACKOFF_MS = 30 * 1000;
+
+if (!memStore.wbCache) {
+  memStore.wbCache = { records: {}, legacyEmpty: {}, tokenCfgAt: 0 };
+}
+
+function wbIsQuotaMsg(msg, httpStatus = 0) {
+  return httpStatus === 429 || /max requests limit exceeded|limit exceeded|quota|daily request limit/i.test(String(msg || ""));
+}
+
 function hasRedis() {
   return Boolean(REDIS_URL && REDIS_TOKEN && /^https?:\/\//i.test(REDIS_URL));
 }
 
 async function redisCommand(commandArgs) {
-  const resp = await fetch(REDIS_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${REDIS_TOKEN}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(commandArgs)
-  });
+  const now = Date.now();
+  if (memStore.redisBlockedUntil && now < memStore.redisBlockedUntil) {
+    throw new Error(memStore.lastRedisError || "Upstash Redis en pausa temporal por límite o error.");
+  }
+  let resp;
+  try {
+    resp = await fetch(REDIS_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${REDIS_TOKEN}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(commandArgs)
+    });
+  } catch (netErr) {
+    const msg = (netErr && netErr.message) ? netErr.message : "Error de red con Upstash Redis";
+    memStore.lastRedisError = msg;
+    memStore.redisQuotaExceeded = false;
+    memStore.redisBlockedUntil = now + WB_TRANSIENT_BACKOFF_MS;
+    throw new Error(msg);
+  }
   if (!resp.ok) {
     const errTxt = await resp.text().catch(() => "");
-    throw new Error(`Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 120)}` : ""}`);
+    const msg = `Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 180)}` : ""}`;
+    const quota = wbIsQuotaMsg(msg, resp.status);
+    memStore.lastRedisError = msg;
+    memStore.redisQuotaExceeded = quota;
+    memStore.redisBlockedUntil = now + (quota ? WB_QUOTA_BACKOFF_MS : WB_TRANSIENT_BACKOFF_MS);
+    throw new Error(msg);
   }
   const data = await resp.json().catch(() => ({}));
-  if (data && data.error) throw new Error(String(data.error));
+  if (data && data.error) {
+    const msg = String(data.error).slice(0, 180);
+    const quota = wbIsQuotaMsg(msg, 0);
+    memStore.lastRedisError = msg;
+    memStore.redisQuotaExceeded = quota;
+    memStore.redisBlockedUntil = now + (quota ? WB_QUOTA_BACKOFF_MS : WB_TRANSIENT_BACKOFF_MS);
+    throw new Error(msg);
+  }
+  memStore.lastRedisError = "";
+  memStore.redisQuotaExceeded = false;
+  memStore.redisBlockedUntil = 0;
   return data ? data.result : null;
 }
 
@@ -108,27 +151,38 @@ async function pushRecordAtomic(listKey, record, maxLen, memProp) {
   if (memStore[memProp].length > maxLen) {
     memStore[memProp] = memStore[memProp].slice(-maxLen);
   }
+  delete memStore.wbCache.records[listKey];
   if (!hasRedis()) return "memory";
   try {
     await redisCommand(["RPUSH", listKey, JSON.stringify(record)]);
     await redisCommand(["LTRIM", listKey, String(-maxLen), "-1"]);
     return "redis";
   } catch (err) {
-    console.warn(`[wa-bridge] Fallback RPUSH a memoria (${listKey}):`, err.message);
+    if (!memStore.redisQuotaExceeded) console.warn(`[wa-bridge] Fallback RPUSH a memoria (${listKey}):`, err.message);
     return "memory";
   }
 }
 
 async function readRecords(listKey, legacyKey, memFallback, maxLen) {
+  const now = Date.now();
+  const ttl = listKey === REDIS_KEYS.WEBHOOK_LOG_LIST ? WB_LOG_CACHE_TTL_MS : WB_READ_CACHE_TTL_MS;
+  const cached = memStore.wbCache.records[listKey];
+  if (cached && now < cached.exp) {
+    return { arr: cached.arr, persistence: cached.persistence };
+  }
   if (!hasRedis()) {
     return { arr: memFallback.slice(-maxLen), persistence: "memory" };
   }
   try {
+    const checkLegacy = Boolean(legacyKey && (!memStore.wbCache.legacyEmpty[legacyKey] || now >= memStore.wbCache.legacyEmpty[legacyKey]));
     const tasks = [redisCommand(["LRANGE", listKey, String(-maxLen), "-1"])];
-    if (legacyKey) {
+    if (checkLegacy) {
       tasks.push(redisCommand(["GET", legacyKey]).catch(() => null));
     }
     const [rawList, rawLegacy] = await Promise.all(tasks);
+    if (checkLegacy && !rawLegacy) {
+      memStore.wbCache.legacyEmpty[legacyKey] = now + WB_LEGACY_SKIP_TTL_MS;
+    }
 
     const merged = [];
     const seen = new Set();
@@ -157,9 +211,11 @@ async function readRecords(listKey, legacyKey, memFallback, maxLen) {
     }
 
     merged.sort((a, b) => Number(a.receivedAt || a.at || 0) - Number(b.receivedAt || b.at || 0));
-    return { arr: merged.slice(-maxLen), persistence: "redis" };
+    const outArr = merged.slice(-maxLen);
+    memStore.wbCache.records[listKey] = { arr: outArr, persistence: "redis", exp: Date.now() + ttl };
+    return { arr: outArr, persistence: "redis" };
   } catch (err) {
-    console.warn(`[wa-bridge] Fallback LRANGE a memoria (${listKey}):`, err.message);
+    if (!memStore.redisQuotaExceeded) console.warn(`[wa-bridge] Fallback LRANGE a memoria (${listKey}):`, err.message);
     return { arr: memFallback.slice(-maxLen), persistence: "memory" };
   }
 }
@@ -177,6 +233,7 @@ export async function recordWebhookLogEvent(entry) {
 
 async function clearWebhookLogs() {
   memStore.webhookLogs = [];
+  delete memStore.wbCache.records[REDIS_KEYS.WEBHOOK_LOG_LIST];
   if (!hasRedis()) return "memory";
   try {
     await redisCommand(["DEL", REDIS_KEYS.WEBHOOK_LOG_LIST]);
@@ -1054,9 +1111,14 @@ function fingerprintToken(tok) {
 }
 
 async function readRawTokenConfig() {
+  const now = Date.now();
+  if (memStore.wbCache.tokenCfgAt && (now - memStore.wbCache.tokenCfgAt) < WB_TOKEN_CACHE_TTL_MS && memStore.tokenConfig && typeof memStore.tokenConfig === "object") {
+    return memStore.tokenConfig;
+  }
   if (hasRedis()) {
     try {
       const raw = await redisCommand(["GET", REDIS_KEYS.TOKEN_CONFIG]);
+      memStore.wbCache.tokenCfgAt = now;
       if (raw) {
         const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
         if (parsed && typeof parsed === "object") {
@@ -1065,7 +1127,8 @@ async function readRawTokenConfig() {
         }
       }
     } catch (err) {
-      console.warn("[wa-bridge] Fallback lectura token_config a memoria:", err.message);
+      memStore.wbCache.tokenCfgAt = now;
+      if (!memStore.redisQuotaExceeded) console.warn("[wa-bridge] Fallback lectura token_config a memoria:", err.message);
     }
   }
   return memStore.tokenConfig && typeof memStore.tokenConfig === "object"
@@ -1075,6 +1138,7 @@ async function readRawTokenConfig() {
 
 async function writeRawTokenConfig(record) {
   memStore.tokenConfig = record;
+  memStore.wbCache.tokenCfgAt = Date.now();
   if (!hasRedis()) return "memory";
   try {
     await redisCommand(["SET", REDIS_KEYS.TOKEN_CONFIG, JSON.stringify(record)]);
@@ -2105,6 +2169,8 @@ export default async function handler(req, res) {
       messages,
       statuses: filteredStatuses,
       persistence,
+      redisQuotaExceeded: Boolean(hasRedis() && persistence === "memory" && memStore.redisQuotaExceeded),
+      redisError: hasRedis() && persistence === "memory" ? String(memStore.lastRedisError || "") : "",
       webhookStats: summarizeWebhookLogs(webhookLogs, phoneNumberId),
       serverTime: Date.now()
     });
