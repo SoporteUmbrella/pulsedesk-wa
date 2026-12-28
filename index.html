@@ -24410,7 +24410,16 @@
                 msg = `${matches.length} producto(s) encontrados en catálogo.`;
                 switchView('catalog');
             } else if (fc.name === 'crear_incidencia' && window.__pfIncidentsApi?.createCardCustom) {
-                window.__pfIncidentsApi.createCardCustom({ ...args, client: c ? `${c.name} · ${c.phone}` : 'Cliente', waPhone: c ? c.phone : '', source: 'Function Calling IA' });
+                window.__pfIncidentsApi.createCardCustom({
+                    ...args,
+                    client: c ? `${c.name} · ${c.phone}` : 'Cliente',
+                    waPhone: c ? (c.waPhone || c.phone || '') : '',
+                    sourceChatId: c ? c.id : '',
+                    tgChatId: (c && c.tgChatId) ? String(c.tgChatId) : '',
+                    triggeredByRealMsg: true,
+                    explicitUserTrigger: true,
+                    source: 'Function Calling IA'
+                });
                 msg = `Tarjeta Kanban creada: "${args.title}"`;
             } else if (fc.name === 'mover_kanban' && window.__pfIncidentsApi?.moveCardStatus) {
                 window.__pfIncidentsApi.moveCardStatus(args.cardId || (c && c.name), args.newStatus || 'En Proceso', args.note || 'Actualizado por Function Calling IA');
@@ -24422,7 +24431,22 @@
                 msg = 'Cotizador PDF abierto con los ítems.';
             } else if (fc.name === 'escalar_humano' && c) {
                 if (window.__pfIncidentsApi?.createCardCustom) {
-                    window.__pfIncidentsApi.createCardCustom({ title: `Prioridad: ${c.name}`, category: 'General', priority: 'Alta', summary: args.reason || 'Atención prioritaria detectada por IA', client: `${c.name} · ${c.phone}`, waPhone: c.phone, sourceChatId: c.id, source: 'IA Tools' });
+                    const escTxt = String(args.reason || 'Atención prioritaria detectada por IA');
+                    const detPrio = (typeof analyzeMessageLocally === 'function') ? analyzeMessageLocally(escTxt, c.name).priority : 'Alta';
+                    window.__pfIncidentsApi.createCardCustom({
+                        title: `Prioridad: ${c.name}`,
+                        category: 'General',
+                        priority: (detPrio === 'Crítica' ? 'Crítica' : 'Alta'),
+                        summary: escTxt,
+                        rawMessage: escTxt,
+                        client: `${c.name} · ${c.phone}`,
+                        waPhone: c.waPhone || c.phone || '',
+                        sourceChatId: c.id,
+                        tgChatId: c.tgChatId ? String(c.tgChatId) : '',
+                        triggeredByRealMsg: true,
+                        explicitUserTrigger: true,
+                        source: 'IA Tools'
+                    });
                 }
                 msg = `Incidencia prioritaria creada (IA continúa respondiendo): ${args.reason || ''}`;
             }
@@ -25832,7 +25856,7 @@
 
       const categoryRules = [
         { category: 'Facturación', keywords: ['factura', 'cobro', 'cobrar', 'pago', 'pagar', 'tarjeta', 'reembolso', 'devolución', 'devuelvan', 'duplicado', 'cargo'] },
-        { category: 'Soporte Técnico', keywords: ['error', '502', '500', '404', 'caído', 'caida', 'caída', 'bug', 'falla', 'fallo', 'no funciona', 'sistema', 'app', 'plataforma'] },
+        { category: 'Soporte Técnico', keywords: ['error', '502', '500', '503', '504', '404', 'timeout', 'caído', 'caido', 'caida', 'caída', 'cayó', 'cayo', 'bug', 'falla', 'fallo', 'no funciona', 'no responde', 'sin servicio', 'sistema', 'app', 'plataforma', 'hackeado', 'hackeo', 'perdida de datos', 'pérdida de datos'] },
         { category: 'Envío/Entrega', keywords: ['envío', 'envio', 'entrega', 'pedido', 'paquete', 'retraso', 'retrasado', 'tránsito', 'transito', 'seguimiento', 'llegar'] },
         { category: 'Cuenta/Acceso', keywords: ['contraseña', 'clave', 'login', 'sesion', 'sesión', 'cuenta', 'bloqueada', 'bloqueado', 'acceso', 'recuperar'] }
       ];
@@ -25851,9 +25875,18 @@
       }
 
       let priority = 'Media';
-      if (['caído', 'caida', 'caída', '502', '500', 'todo el equipo', 'detenido', 'crítico', 'critico'].some(s => lower.includes(s))) {
+      if ([
+        'caído', 'caido', 'caida', 'caída', 'cayó', 'cayo', '502', '500', '503', '504', 'timeout',
+        'todo el equipo', 'detenido', 'detenida', 'paralizado', 'paralizada',
+        'crítico', 'critico', 'crítica', 'critica', 'incidencia crítica', 'incidencia critica',
+        'sin sistema', 'sin servicio', 'no responde', 'no deja facturar', 'no deja cobrar',
+        'no podemos trabajar', 'producción detenida', 'produccion detenida', 'sistema abajo',
+        'todo caído', 'todo caido', 'emergencia', 'urgencia máxima', 'urgencia maxima',
+        'grave', 'severo', 'severa', 'pérdida de datos', 'perdida de datos',
+        'hackeado', 'hackeo', 'fraude', 'estafa', '131005', 'redis', '500000'
+      ].some(s => lower.includes(s))) {
         priority = 'Crítica';
-      } else if (['urgente', 'doble', 'duplicado', 'bloqueada', 'bloqueado', 'no deja', 'reembolso', 'retrasado'].some(s => lower.includes(s))) {
+      } else if (['urgente', 'doble', 'duplicado', 'bloqueada', 'bloqueado', 'no deja', 'reembolso', 'retrasado', 'error', 'reclamo'].some(s => lower.includes(s))) {
         priority = 'Alta';
       } else if (['consulta', 'duda', 'gracias'].some(s => lower.includes(s)) && bestCategory === 'General') {
         priority = 'Baja';
@@ -25982,7 +26015,7 @@
       dom.extractionSourceTag.textContent = extracted.source || 'IA Local';
     }
 
-    function createIncidentFromIncomingWhatsApp(rawText, senderHint = '', explicitPhone = '', extractedOverride = null) {
+    function createIncidentFromIncomingWhatsApp(rawText, senderHint = '', explicitPhone = '', extractedOverride = null, extraMeta = null) {
       const text = sanitizePlainText(rawText, 5000).trim();
       if (!text) return null;
       const extracted = extractedOverride || analyzeMessageLocally(text, senderHint);
@@ -25991,6 +26024,7 @@
       const id = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
       const clientName = extracted.client.split('·')[0].trim() || 'Cliente';
       const agencyData = resolveAgencyForCard({ client: extracted.client, summary: extracted.summary, rawMessage: text });
+      const meta = (extraMeta && typeof extraMeta === 'object') ? extraMeta : {};
 
       const newCard = {
         id,
@@ -26006,6 +26040,10 @@
         summary: extracted.summary,
         rawMessage: text,
         source: extracted.source,
+        sourceChatId: meta.sourceChatId || '',
+        tgChatId: meta.tgChatId ? String(meta.tgChatId) : '',
+        triggeredByRealMsg: Boolean(meta.triggeredByRealMsg),
+        explicitUserTrigger: Boolean(meta.explicitUserTrigger),
         createdAt: new Date().toISOString(),
         messages: [
           {
@@ -27314,7 +27352,7 @@
       setAnalyzingState(true);
       const extracted = await analyzeMessageWithFallback(text, sender);
       renderExtractionPreview(extracted);
-      const created = createIncidentFromIncomingWhatsApp(text, sender, '', extracted);
+      const created = createIncidentFromIncomingWhatsApp(text, sender, '', extracted, { triggeredByRealMsg: true, explicitUserTrigger: true });
       setAnalyzingState(false);
       if (created) {
         showToast(`Tarjeta creada (${extracted.source}): "${created.title}"`);
@@ -27975,8 +28013,8 @@
     };
 
     const _origCreateIncidentFromIncomingWhatsApp = createIncidentFromIncomingWhatsApp;
-    createIncidentFromIncomingWhatsApp = function(rawText, senderHint = '', explicitPhone = '', extractedOverride = null) {
-      const created = _origCreateIncidentFromIncomingWhatsApp(rawText, senderHint, explicitPhone, extractedOverride);
+    createIncidentFromIncomingWhatsApp = function(rawText, senderHint = '', explicitPhone = '', extractedOverride = null, extraMeta = null) {
+      const created = _origCreateIncidentFromIncomingWhatsApp(rawText, senderHint, explicitPhone, extractedOverride, extraMeta);
       if (created) {
         const agencyData = resolveAgencyForCard({
           client: senderHint,
@@ -40750,7 +40788,7 @@
           client: clientLabel,
           waPhone: phoneStr,
           category,
-          priority: 'Media',
+          priority: (typeof analyzeMessageLocally === 'function' ? analyzeMessageLocally(rawText, clientName).priority : 'Media'),
           status: 'Pendiente',
           assignee: sanitizePlainText(chat.assignee && chat.assignee !== 'Agente IA' ? chat.assignee : (state.activeAgent || SUPPORT_AGENTS[0]), 120),
           summary: sanitizePlainText(rawText.slice(0, 320), 600),
@@ -40759,6 +40797,7 @@
           sourceChatId: chat.id || '',
           tgChatId: chat.tgChatId ? String(chat.tgChatId) : '',
           triggeredByRealMsg: typeof window.pfChatHasRealMessages === 'function' ? window.pfChatHasRealMessages(chat) : false,
+          explicitUserTrigger: typeof window.pfChatHasRealMessages === 'function' ? window.pfChatHasRealMessages(chat) : false,
           createdAt: nowIso,
           messages: msgs.length ? msgs : [{ id: `m-${Date.now()}-0`, senderType: 'client', senderName: clientName, text: rawText, channel: channelLabel || 'Bandeja Omnicanal', timestamp: nowIso }]
         };
@@ -40884,6 +40923,7 @@
           tgChatId: spec.tgChatId ? String(spec.tgChatId) : '',
           sourceMsgKey: spec.sourceMsgKey || '',
           triggeredByRealMsg: Boolean(spec.triggeredByRealMsg),
+          explicitUserTrigger: Boolean(spec.explicitUserTrigger),
           aiKbSaved: Boolean(spec.aiKbSaved),
           aiKbTopic: sanitizePlainText(spec.aiKbTopic || '', 160),
           aiDiagnosis: spec.aiDiagnosis ? sanitizePlainText(spec.aiDiagnosis, 500) : '',
@@ -46040,7 +46080,7 @@
               <i class="fa-solid fa-check mr-1"></i>Entendido · Notificado a Admin
             </button>
           </div>
-          <p class="text-[10px] text-slate-500 text-center">Solo se muestran incidencias urgentes detectadas en chats reales con mensajes enviados o recibidos. No se cierra con Esc ni clic afuera hasta gestionar o posponer.</p>
+          <p class="text-[10px] text-slate-500 text-center">Solo se muestran incidencias urgentes de chats reales o enviadas desde el Analizador IA. Toda incidencia Crítica se muestra de inmediato y no se cierra con Esc ni clic afuera hasta gestionar o posponer.</p>
         </div>
       </div>
     </div>
@@ -46652,6 +46692,7 @@
         if (!card || card.status === 'Resuelto') return false;
         if (card.priority !== 'Crítica' && card.priority !== 'Alta') return false;
         if (window.pfIsSeedDemoIncidentCard(card)) return false;
+        if (card.explicitUserTrigger === true && card.triggeredByRealMsg === true) return true;
         const matchedChat = window.pfFindRealChatForCard(card);
         if (!matchedChat) return false;
         return Boolean(card.triggeredByRealMsg || window.pfChatHasRealMessages(matchedChat));
@@ -46681,7 +46722,8 @@
         const api = window.__pfIncidentsApi;
         const urgent = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
           .filter(c => window.pfIsCardEligibleForUrgentAlert(c))
-          .filter(c => !assignedOnly || window.pfIsCurrentUserAssignedToCard(c));
+          // v57: Toda incidencia CRÍTICA real se muestra SIEMPRE; las de prioridad Alta respetan filtro solo-encargado
+          .filter(c => !assignedOnly || c.priority === 'Crítica' || window.pfIsCurrentUserAssignedToCard(c));
         const now = Date.now();
         const list = includeSnoozed
           ? urgent
@@ -46732,12 +46774,16 @@
         const adminActs = document.getElementById('pf-crit-alert-actions');
         const nonAdminActs = document.getElementById('pf-crit-nonadmin-actions');
 
-        if (badge) badge.textContent = isCrit ? 'SE DEBE SOLUCIONAR EL INCIDENTE · CRÍTICA' : 'SE DEBE SOLUCIONAR EL INCIDENTE · ALTA';
+        if (badge) badge.textContent = isCrit ? 'INCIDENCIA CRÍTICA · RESOLVER URGENTE' : 'SE DEBE SOLUCIONAR EL INCIDENTE · ALTA';
         if (cnt) cnt.textContent = `${posIndex + 1} de ${Math.max(1, totalCount)}`;
         const isMe = window.pfIsCurrentUserAssignedToCard(card);
         const origChat = typeof window.pfFindRealChatForCard === 'function' ? window.pfFindRealChatForCard(card) : null;
-        const origTag = origChat ? ` · Chat verificado: ${origChat.name || origChat.channel}` : '';
-        if (sub) sub.textContent = isMe ? `Asignado exclusivamente a ti (${card.assignee || 'Encargado'})${origTag}` : `Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})${origTag}`;
+        const origTag = origChat ? ` · Chat verificado: ${origChat.name || origChat.channel}` : (card.explicitUserTrigger ? ' · Analizador IA' : '');
+        if (sub) sub.textContent = isMe
+          ? `Asignado a ti (${card.assignee || 'Encargado'})${origTag}`
+          : (isCrit
+            ? `¡ATENCIÓN URGENTE! Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})${origTag}`
+            : `Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})${origTag}`);
         if (nextBtn) nextBtn.classList.toggle('hidden', totalCount <= 1);
         if (cat) cat.textContent = card.category || 'General';
         if (admPill) {
@@ -46754,7 +46800,9 @@
 
         if (nonAdminNote) {
           nonAdminNote.classList.toggle('hidden', isAdmin);
-          nonAdminNote.textContent = `Aviso: esta tarjeta ${card.priority} fue asignada obligatoriamente a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'}) con diagnóstico y plan de resolución.`;
+          nonAdminNote.textContent = isCrit
+            ? `⚠ Incidencia Crítica urgente detectada: fue asignada a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'}). Coordina o notifica su atención inmediata.`
+            : `Aviso: esta tarjeta ${card.priority} fue asignada obligatoriamente a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'}) con diagnóstico y plan de resolución.`;
         }
         if (adminActs) adminActs.classList.toggle('hidden', !isAdmin);
         if (nonAdminActs) nonAdminActs.classList.toggle('hidden', isAdmin);
@@ -46789,20 +46837,28 @@
           }
           if (!card.aiDiagnosis) window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: true });
           this.syncAlertsPill();
-          // v55/v56 REGLA ESTRICTA: La ventana SOLO se lanza al usuario encargado de resolver el incidente
-          if (!window.pfIsCurrentUserAssignedToCard(card)) {
+          // v57: Toda incidencia CRÍTICA real SIEMPRE muestra la ventana urgente.
+          // Las incidencias de prioridad Alta siguen notificándose solo al usuario encargado.
+          const isCritCard = card.priority === 'Crítica';
+          if (!isCritCard && !window.pfIsCurrentUserAssignedToCard(card)) {
             if (typeof showToast === 'function') {
               showToast(`Incidencia ${card.priority} asignada a ${card.assignee || 'Encargado'} (${card.aiAssignedRole || 'Admin'}). Solo se notifica al responsable.`, 'info');
             }
             return;
           }
+          // Ocultar mini-popup si la ventana urgente/crítica va a tomar el frente
+          document.getElementById('pf-assignee-mini-popup')?.classList.add('hidden');
           delete snoozeMap[cardId];
           workingSet.delete(cardId);
           persistAlertMaps();
-          const all = getUrgentQueue(true, true);
+          const all = getUrgentQueue(true, !isCritCard);
           const idx = Math.max(0, all.findIndex(c => c.id === cardId));
+          const modalEl = document.getElementById('modal-critical-incident-alert');
+          const alreadyShowingSame = Boolean(modalEl && !modalEl.classList.contains('hidden') && currentAlertCardId === cardId);
           renderAlertModalForCard(card, all.length, idx);
-          playUrgentTone(card.priority === 'Crítica');
+          if (!alreadyShowingSame) {
+            playUrgentTone(isCritCard);
+          }
           // Si está en otra pestaña, intentar notificación del sistema
           try {
             if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
@@ -46829,9 +46885,8 @@
           }
         },
         next: function() {
-          const all = getUrgentQueue(true, true);
-          const fallbackAll = all.length ? all : getUrgentQueue(true, false);
-          const list = fallbackAll;
+          const all = getUrgentQueue(true, false);
+          const list = all.length ? all : getUrgentQueue(true, true);
           if (list.length <= 1) return;
           const curIdx = list.findIndex(c => c.id === currentAlertCardId);
           const nxt = list[(curIdx + 1) % list.length];
@@ -46989,7 +47044,7 @@
 
     <script>
     // =========================================================================
-    // v55 · MOTOR AUTO-IA BANDEJA OMNICANAL:
+    // v55/v56/v57 · MOTOR AUTO-IA BANDEJA OMNICANAL:
     //   1) Analiza automáticamente cada chat (llegada WA/TG/IG, abrir, boot)
     //   2) Si detecta incidencia o asesoría del sistema -> registra en KB IA
     //   3) Crea la tarjeta de incidencia automáticamente asignada al encargado
@@ -47052,7 +47107,7 @@
         const clean = String(text || '').trim();
         const low = norm(clean);
 
-        const isIncident = /\b(error|falla|fallo|bug|caido|caida|no funciona|no abre|no carga|no llega|no envia|no puedo entrar|bloqueado|bloqueada|sin acceso|502|500|503|404|131005|190|redis|500000|cuota|cobro duplicado|doble cobro|reembolso|devolucion|cargo no reconocido|retraso|retrasado|extraviado|pantalla blanca|desconectado|vencido|urgente|problema|reclamo|estafa|denuncia)\b/.test(low);
+        const isIncident = /\b(error|falla|fallo|bug|caido|caida|cayo|no funciona|no responde|no abre|no carga|no llega|no envia|no deja facturar|no deja cobrar|no podemos trabajar|no puedo entrar|bloqueado|bloqueada|sin acceso|sin sistema|sin servicio|sistema abajo|todo caido|produccion detenida|detenido|detenida|paralizado|paralizada|emergencia|grave|severo|severa|critico|critica|incidencia critica|urgencia maxima|perdida de datos|hackeado|hackeo|fraude|502|500|503|504|404|timeout|131005|190|redis|500000|cuota|cobro duplicado|doble cobro|reembolso|devolucion|cargo no reconocido|retraso|retrasado|extraviado|pantalla blanca|desconectado|vencido|urgente|problema|reclamo|estafa|denuncia)\b/.test(low);
 
         const isAdvice = !isIncident && /\b(asesoria|ayuda|como hago|como se|como puedo|como configurar|configurar|conectar|integrar|instalar|tutorial|guia|pasos|explicar|explicame|no entiendo|donde esta|donde veo|usar el sistema|sistema|plataforma|pulseflow|api|webhook|vercel|gemini|whatsapp|telegram|instagram|bcv|cotizacion|pipeline|factura|modulo|capacitacion|soporte|funciona|activar)\b/.test(low);
 
@@ -47060,12 +47115,12 @@
 
         let category = 'General';
         if (/\b(factura|cobro|pago|tarjeta|reembolso|devolucion|comprobante|zelle|binance|pago movil|transferencia|bcv)\b/.test(low)) category = 'Facturación';
-        else if (/\b(error|502|500|503|404|131005|190|bug|falla|sistema|api|webhook|redis|vercel|gemini|whatsapp|telegram|plataforma|caido)\b/.test(low)) category = 'Soporte Técnico';
+        else if (/\b(error|502|500|503|504|404|timeout|131005|190|bug|falla|fallo|sistema|api|webhook|redis|vercel|gemini|whatsapp|telegram|plataforma|caido|caida|cayo|no responde|sin servicio|hackeado|hackeo|perdida de datos)\b/.test(low)) category = 'Soporte Técnico';
         else if (/\b(envio|entrega|pedido|paquete|retraso|tracking|guia|despacho)\b/.test(low)) category = 'Envío/Entrega';
         else if (/\b(contrasena|clave|login|sesion|cuenta|bloqueada|bloqueado|acceso|usuario|permiso)\b/.test(low)) category = 'Cuenta/Acceso';
 
         let priority = 'Media';
-        if (/\b(caido|caida|502|500|503|detenido|todo el equipo|critico|critica|sin sistema|131005|redis|500000)\b/.test(low)) priority = 'Crítica';
+        if (/\b(caido|caida|cayo|502|500|503|504|timeout|detenido|detenida|paralizado|paralizada|todo el equipo|critico|critica|incidencia critica|sin sistema|sin servicio|no responde|no deja facturar|no deja cobrar|no podemos trabajar|produccion detenida|sistema abajo|todo caido|emergencia|urgencia maxima|grave|severo|severa|perdida de datos|hackeado|hackeo|fraude|estafa|131005|redis|500000)\b/.test(low)) priority = 'Crítica';
         else if (/\b(urgente|doble cobro|cobro duplicado|reembolso|bloqueada|bloqueado|no puedo entrar|retrasado|error|190|reclamo)\b/.test(low)) priority = 'Alta';
         else if (isAdvice) priority = 'Media';
         else priority = 'Baja';
@@ -47195,7 +47250,21 @@
 
         const existing = findExistingOpenCardForChat(chat, msgKey, analysis);
         if (existing) {
+          const prioRank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+          let escalated = false;
           api.mutateCard(existing.id, (c) => {
+            if ((prioRank[analysis.priority] || 1) > (prioRank[c.priority] || 1)) {
+              c.priority = analysis.priority;
+              c.rawMessage = String(lastMsg.text || '');
+              c.summary = String(lastMsg.text || '').slice(0, 320);
+              c.aiDiagnosis = analysis.diagnosis;
+              c.aiResolutionSteps = analysis.steps;
+              c.aiSuggestedReply = analysis.suggestedReply;
+              escalated = true;
+            }
+            c.triggeredByRealMsg = true;
+            if (!c.sourceChatId) c.sourceChatId = chat.id;
+            if (!c.tgChatId && chat.tgChatId) c.tgChatId = String(chat.tgChatId);
             if (!c.aiDiagnosis) c.aiDiagnosis = analysis.diagnosis;
             if (!Array.isArray(c.aiResolutionSteps) || !c.aiResolutionSteps.length) c.aiResolutionSteps = analysis.steps;
             if (!c.aiKbSaved && kbTopic) { c.aiKbSaved = true; c.aiKbTopic = kbTopic; }
@@ -47203,7 +47272,21 @@
               window.pfApplyIncidentAISync(c, { forceAssign: true, forceDiag: false });
             }
           });
-          return { card: api.getCardById(existing.id), created: false };
+          const refreshed = api.getCardById(existing.id);
+          if (escalated && refreshed) {
+            chat.messages.push({
+              id: `sys-ai-esc-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+              sender: 'agent',
+              internal: true,
+              senderName: 'Sistema Auto-IA',
+              text: `⚠ IA elevó la incidencia existente "${refreshed.title}" a prioridad ${refreshed.priority} · Encargado: ${refreshed.assignee} (${refreshed.aiAssignedRole || 'Admin'}).`,
+              time: typeof getTime === 'function' ? getTime() : '',
+              fullTime: typeof getFullDateTime === 'function' ? getFullDateTime() : '',
+              timestampMs: Date.now()
+            });
+            if (typeof pfSaveAppState === 'function') pfSaveAppState();
+          }
+          return { card: refreshed, created: false, escalated };
         }
 
         const kindTag = analysis.kind === 'asesoria' ? 'Asesoría IA' : 'Incidencia IA';
@@ -47377,24 +47460,64 @@
             enriched.kbContent = `Diagnóstico: ${enriched.diagnosis}\nCómo resolverlo: ${enriched.steps.map((s, i) => `${i + 1}. ${s}`).join(' ')}\nRespuesta: ${enriched.suggestedReply}`;
           }
           const t = getTenant();
+          let resolvedCardId = cardId || (chat.aiAnalysis && chat.aiAnalysis.incidentCardId) || '';
+          let gemCardObj = (resolvedCardId && window.__pfIncidentsApi && window.__pfIncidentsApi.getCardById) ? window.__pfIncidentsApi.getCardById(resolvedCardId) : null;
+          if (gemCardObj && gemCardObj.status === 'Resuelto') { resolvedCardId = ''; gemCardObj = null; }
+          let upgradedToUrgent = false;
+          let kbResGem = { saved: Boolean(chat.aiAnalysis && chat.aiAnalysis.kbSaved), topic: (chat.aiAnalysis && chat.aiAnalysis.kbTopic) || '' };
+
           if (enriched.isIncident || enriched.isAdvice) {
-            upsertAutoKBEntry(t, enriched, chat, msgKey);
+            kbResGem = upsertAutoKBEntry(t, enriched, chat, msgKey);
+            if (!resolvedCardId) {
+              const createdByGem = createOrLinkIncidentCard(chat, lastMsg, enriched, msgKey, kbResGem.topic || enriched.kbTopic, chat.channel);
+              if (createdByGem && createdByGem.card) {
+                resolvedCardId = createdByGem.card.id;
+                gemCardObj = createdByGem.card;
+                createdKeys[msgKey] = resolvedCardId;
+                saveCreatedKeys();
+                if (enriched.priority === 'Crítica' || enriched.priority === 'Alta') upgradedToUrgent = true;
+              }
+            }
           }
-          chat.aiAnalysis = Object.assign({}, chat.aiAnalysis, enriched, { analyzedMsgKey: msgKey, analyzedAt: new Date().toISOString() });
-          if (cardId && window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
-            window.__pfIncidentsApi.mutateCard(cardId, (c) => {
+          if (resolvedCardId && window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
+            const rank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+            window.__pfIncidentsApi.mutateCard(resolvedCardId, (c) => {
+              const prevR = rank[c.priority] || 1;
+              const nextR = rank[enriched.priority] || 1;
+              if (nextR > prevR) {
+                c.priority = enriched.priority;
+                if (enriched.priority === 'Crítica' || enriched.priority === 'Alta') upgradedToUrgent = true;
+              }
+              c.triggeredByRealMsg = true;
+              if (!c.sourceChatId) c.sourceChatId = chat.id;
+              if (!c.tgChatId && chat.tgChatId) c.tgChatId = String(chat.tgChatId);
               if (enriched.diagnosis) c.aiDiagnosis = enriched.diagnosis;
               if (enriched.steps.length) c.aiResolutionSteps = enriched.steps;
               if (enriched.suggestedReply) c.aiSuggestedReply = enriched.suggestedReply;
-              if (enriched.kbTopic) c.aiKbTopic = enriched.kbTopic;
+              if (enriched.kbTopic) { c.aiKbTopic = enriched.kbTopic; c.aiKbSaved = true; }
               c.aiSource = enriched.source;
-              const rank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
-              if ((rank[enriched.priority] || 1) > (rank[c.priority] || 1)) c.priority = enriched.priority;
             });
+            gemCardObj = window.__pfIncidentsApi.getCardById(resolvedCardId);
           }
+          chat.aiAnalysis = Object.assign({}, chat.aiAnalysis, enriched, {
+            kbSaved: Boolean(kbResGem.saved || (chat.aiAnalysis && chat.aiAnalysis.kbSaved)),
+            kbTopic: kbResGem.topic || enriched.kbTopic || (chat.aiAnalysis && chat.aiAnalysis.kbTopic) || '',
+            incidentCardId: resolvedCardId || '',
+            assigneeName: (gemCardObj && gemCardObj.assignee) || (chat.aiAnalysis && chat.aiAnalysis.assigneeName) || '',
+            assigneeRole: (gemCardObj && gemCardObj.aiAssignedRole) || (chat.aiAnalysis && chat.aiAnalysis.assigneeRole) || '',
+            assigneeEmail: (gemCardObj && gemCardObj.aiAssignedEmail) || (chat.aiAnalysis && chat.aiAnalysis.assigneeEmail) || '',
+            analyzedMsgKey: msgKey,
+            analyzedAt: new Date().toISOString()
+          });
           if (typeof pfSaveAppState === 'function') pfSaveAppState();
           if (typeof renderChatList === 'function') renderChatList();
           if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
+
+          // v57: Si Gemini creó o elevó una incidencia a Crítica/Alta, mostrar ventana urgente de inmediato
+          if (window.pfCriticalAlert && resolvedCardId && (upgradedToUrgent || (gemCardObj && gemCardObj.priority === 'Crítica'))) {
+            window.pfCriticalAlert.syncAlertsPill();
+            window.pfCriticalAlert.triggerImmediate(resolvedCardId);
+          }
         } catch (_) {}
       }
 
@@ -47455,15 +47578,23 @@
           const t = getTenant();
           const localRes = classifyLocally(chat, lastMsg.text);
           let kbRes = { saved: false, topic: '' };
-          let cardRes = { card: null, created: false };
+          let cardRes = { card: null, created: false, escalated: false };
 
           if (localRes.isIncident || localRes.isAdvice) {
             kbRes = upsertAutoKBEntry(t, localRes, chat, msgKey);
-            if (opts.allowCreateCard !== false && !createdKeys[msgKey]) {
-              cardRes = createOrLinkIncidentCard(chat, lastMsg, localRes, msgKey, kbRes.topic, opts.channelLabel || chat.channel);
-              if (cardRes && cardRes.card) {
-                createdKeys[msgKey] = cardRes.card.id;
-                saveCreatedKeys();
+            if (opts.allowCreateCard !== false) {
+              const cachedId = createdKeys[msgKey];
+              const apiRef = window.__pfIncidentsApi;
+              const cachedCard = (cachedId && apiRef && apiRef.getCardById) ? apiRef.getCardById(cachedId) : null;
+              const hasLiveOpenCard = Boolean(cachedCard && cachedCard.status !== 'Resuelto');
+              if (!hasLiveOpenCard || opts.force) {
+                cardRes = createOrLinkIncidentCard(chat, lastMsg, localRes, msgKey, kbRes.topic, opts.channelLabel || chat.channel) || cardRes;
+                if (cardRes && cardRes.card) {
+                  createdKeys[msgKey] = cardRes.card.id;
+                  saveCreatedKeys();
+                }
+              } else {
+                cardRes = { card: cachedCard, created: false, escalated: false };
               }
             }
           }
@@ -47485,14 +47616,16 @@
             assigneeEmail: (cardRes.card && cardRes.card.aiAssignedEmail) || '',
             analyzedMsgKey: msgKey,
             analyzedAt: new Date().toISOString(),
-            source: localRes.source
+            source: localRes.source,
+            _lastCardCreated: Boolean(cardRes && cardRes.created),
+            _lastCardEscalated: Boolean(cardRes && cardRes.escalated)
           };
 
           if (typeof pfSaveAppState === 'function') pfSaveAppState();
           if (typeof renderChatList === 'function') renderChatList();
           if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
 
-          if (cardRes.card && cardRes.created && opts.allowPopup !== false) {
+          if (cardRes.card && (cardRes.created || cardRes.escalated) && opts.allowPopup !== false) {
             showAssigneeNotificationForCard(cardRes.card, true);
           } else if (cardRes.card && opts.allowPopup === 'even_existing') {
             showAssigneeNotificationForCard(cardRes.card, true);
@@ -47530,6 +47663,7 @@
 
         let scanned = 0, incCount = 0, kbCount = 0;
         let preferredUrgentId = null;
+        let firstNewCriticalId = null;
 
         t.chats.forEach(c => {
           if (!c || !window.pfChatHasRealMessages(c)) return;
@@ -47551,28 +47685,36 @@
             if (isSame && res.incidentCardId && (res.priority === 'Crítica' || res.priority === 'Alta')) {
               preferredUrgentId = res.incidentCardId;
             }
+            if (!firstNewCriticalId && res.incidentCardId && res.priority === 'Crítica' && (res._lastCardCreated || res._lastCardEscalated)) {
+              firstNewCriticalId = res.incidentCardId;
+            }
           }
         });
 
         if (typeof renderChatList === 'function') renderChatList();
 
-        // Buscar incidencias urgentes (Crítica/Alta) SOLO de chats reales existentes
+        // v57: Buscar incidencias urgentes (Crítica/Alta) SOLO de chats reales existentes.
+        // Si hay una CRÍTICA nueva/escalada o disparada por mensaje crítico, abrir inmediatamente la ventana urgente.
         if (window.pfCriticalAlert) {
           window.pfCriticalAlert.syncAlertsPill();
           const api = window.__pfIncidentsApi;
           const realUrgents = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
             .filter(card => window.pfIsCardEligibleForUrgentAlert(card));
 
-          if (preferredUrgentId) {
-            const targetCard = api.getCardById(preferredUrgentId);
+          const chosenId = preferredUrgentId || firstNewCriticalId;
+          if (chosenId) {
+            const targetCard = api.getCardById(chosenId);
             if (targetCard && window.pfIsCardEligibleForUrgentAlert(targetCard)) {
-              window.pfCriticalAlert.triggerImmediate(preferredUrgentId);
+              window.pfCriticalAlert.triggerImmediate(chosenId);
             }
           } else if (realUrgents.length > 0 && isTriggerCritical) {
-            const mineFirst = realUrgents.find(card => window.pfIsCurrentUserAssignedToCard(card));
-            if (mineFirst) window.pfCriticalAlert.triggerImmediate(mineFirst.id);
+            const critFirst = realUrgents.find(card => card.priority === 'Crítica')
+              || realUrgents.find(card => window.pfIsCurrentUserAssignedToCard(card))
+              || realUrgents[0];
+            if (critFirst) window.pfCriticalAlert.triggerImmediate(critFirst.id);
           } else if (realUrgents.length > 0) {
-            window.pfCriticalAlert.checkAndShow(null, 'message_cross_scan');
+            const critCard = realUrgents.find(card => card.priority === 'Crítica');
+            window.pfCriticalAlert.checkAndShow(critCard ? critCard.id : null, 'message_cross_scan');
           }
         }
 
