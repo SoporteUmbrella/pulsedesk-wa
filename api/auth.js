@@ -59,6 +59,12 @@ const KEYS = {
   AUDIT_LIST: "pulsedesk:auth:audit:v1"
 };
 
+const REDIS_AUTH_CACHE_TTL_MS = 30 * 1000;
+const REDIS_PING_CACHE_TTL_MS = 60 * 1000;
+const REDIS_BOOTSTRAP_TTL_MS = 10 * 60 * 1000;
+const REDIS_QUOTA_BACKOFF_MS = 5 * 60 * 1000;
+const REDIS_TRANSIENT_BACKOFF_MS = 30 * 1000;
+
 const mem =
   globalThis.__pfAuthMemStore ||
   (globalThis.__pfAuthMemStore = {
@@ -66,34 +72,83 @@ const mem =
     sessions: {},
     fails: {},
     audit: [],
-    lastRedisError: ""
+    lastRedisError: "",
+    redisQuotaExceeded: false,
+    redisBlockedUntil: 0,
+    bootstrappedAt: 0,
+    cache: {
+      usersByEmail: {},
+      sessionsById: {},
+      allUsers: null,
+      statusPing: null
+    }
   });
+if (!mem.cache) {
+  mem.cache = { usersByEmail: {}, sessionsById: {}, allUsers: null, statusPing: null };
+}
+
+function isQuotaErrorMsg(msg, httpStatus = 0) {
+  return httpStatus === 429 || /max requests limit exceeded|limit exceeded|quota|daily request limit/i.test(String(msg || ""));
+}
+
+export function isRedisQuotaExceeded() {
+  return Boolean(mem.redisQuotaExceeded && Date.now() < Number(mem.redisBlockedUntil || 0));
+}
+
+export function getLastRedisError() {
+  return String(mem.lastRedisError || "");
+}
 
 export function hasRedis() {
   return Boolean(REDIS_URL && REDIS_TOKEN && /^https?:\/\//i.test(REDIS_URL));
 }
 
 export async function redisCmd(args) {
-  const resp = await fetch(REDIS_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${REDIS_TOKEN}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(args)
-  });
+  const now = Date.now();
+  if (mem.redisBlockedUntil && now < mem.redisBlockedUntil) {
+    throw new Error(mem.lastRedisError || "Upstash Redis en pausa temporal por límite o error.");
+  }
+  let resp;
+  try {
+    resp = await fetch(REDIS_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${REDIS_TOKEN}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(args)
+    });
+  } catch (netErr) {
+    const msg = (netErr && netErr.message) ? netErr.message : "Error de red con Upstash Redis";
+    mem.lastRedisError = msg;
+    mem.redisQuotaExceeded = false;
+    mem.redisBlockedUntil = now + REDIS_TRANSIENT_BACKOFF_MS;
+    mem.cache.statusPing = { ok: false, exp: now + REDIS_TRANSIENT_BACKOFF_MS };
+    throw new Error(msg);
+  }
   if (!resp.ok) {
     const errTxt = await resp.text().catch(() => "");
-    const msg = `Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 120)}` : ""}`;
+    const msg = `Redis HTTP ${resp.status}${errTxt ? `: ${errTxt.slice(0, 180)}` : ""}`;
+    const quota = isQuotaErrorMsg(msg, resp.status);
     mem.lastRedisError = msg;
+    mem.redisQuotaExceeded = quota;
+    mem.redisBlockedUntil = now + (quota ? REDIS_QUOTA_BACKOFF_MS : REDIS_TRANSIENT_BACKOFF_MS);
+    mem.cache.statusPing = { ok: false, exp: mem.redisBlockedUntil };
     throw new Error(msg);
   }
   const data = await resp.json().catch(() => ({}));
   if (data && data.error) {
-    mem.lastRedisError = String(data.error).slice(0, 160);
-    throw new Error(mem.lastRedisError);
+    const msg = String(data.error).slice(0, 180);
+    const quota = isQuotaErrorMsg(msg, 0);
+    mem.lastRedisError = msg;
+    mem.redisQuotaExceeded = quota;
+    mem.redisBlockedUntil = now + (quota ? REDIS_QUOTA_BACKOFF_MS : REDIS_TRANSIENT_BACKOFF_MS);
+    mem.cache.statusPing = { ok: false, exp: mem.redisBlockedUntil };
+    throw new Error(msg);
   }
   mem.lastRedisError = "";
+  mem.redisQuotaExceeded = false;
+  mem.redisBlockedUntil = 0;
   return data ? data.result : null;
 }
 
@@ -410,20 +465,27 @@ function safeParseObj(raw) {
   try { return JSON.parse(String(raw)); } catch (_) { return null; }
 }
 
-async function getUserByEmail(email) {
+async function getUserByEmail(email, opts = {}) {
   const key = normalizeEmail(email);
   if (!key) return null;
+  const now = Date.now();
+  if (!opts.skipCache) {
+    const cached = mem.cache.usersByEmail[key];
+    if (cached && now < cached.exp) return cached.val;
+  }
   if (hasRedis()) {
     try {
       const raw = await redisCmd(["HGET", KEYS.USERS_HASH, key]);
       const parsed = safeParseObj(raw);
       if (parsed) {
         mem.users[key] = parsed;
+        mem.cache.usersByEmail[key] = { val: parsed, exp: now + REDIS_AUTH_CACHE_TTL_MS };
         return parsed;
       }
+      mem.cache.usersByEmail[key] = { val: null, exp: now + REDIS_AUTH_CACHE_TTL_MS };
       return null;
     } catch (err) {
-      console.warn("[api/auth] Redis HGET fallback:", err.message);
+      if (!isRedisQuotaExceeded()) console.warn("[api/auth] Redis HGET fallback:", err.message);
     }
   }
   return mem.users[key] || null;
@@ -433,12 +495,14 @@ async function saveUser(userObj) {
   const key = normalizeEmail(userObj.email);
   const record = Object.assign({}, userObj, { email: key });
   mem.users[key] = record;
+  mem.cache.usersByEmail[key] = { val: record, exp: Date.now() + REDIS_AUTH_CACHE_TTL_MS };
+  mem.cache.allUsers = null;
   if (hasRedis()) {
     try {
       await redisCmd(["HSET", KEYS.USERS_HASH, key, JSON.stringify(record)]);
       return "redis";
     } catch (err) {
-      console.warn("[api/auth] Redis HSET error:", err.message);
+      if (!isRedisQuotaExceeded()) console.warn("[api/auth] Redis HSET error:", err.message);
       return "memory";
     }
   }
@@ -448,12 +512,18 @@ async function saveUser(userObj) {
 async function deleteUserByEmail(email) {
   const key = normalizeEmail(email);
   delete mem.users[key];
+  delete mem.cache.usersByEmail[key];
+  mem.cache.allUsers = null;
   if (hasRedis()) {
     try { await redisCmd(["HDEL", KEYS.USERS_HASH, key]); } catch (_) {}
   }
 }
 
-async function listAllUsers() {
+async function listAllUsers(opts = {}) {
+  const now = Date.now();
+  if (!opts.skipCache && mem.cache.allUsers && now < mem.cache.allUsers.exp) {
+    return mem.cache.allUsers.val;
+  }
   if (hasRedis()) {
     try {
       const res = await redisCmd(["HGETALL", KEYS.USERS_HASH]);
@@ -469,22 +539,33 @@ async function listAllUsers() {
           if (obj && obj.email) list.push(obj);
         });
       }
-      return list.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+      const sorted = list.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+      sorted.forEach((u) => {
+        const k = normalizeEmail(u.email);
+        if (k) {
+          mem.users[k] = u;
+          mem.cache.usersByEmail[k] = { val: u, exp: now + REDIS_AUTH_CACHE_TTL_MS };
+        }
+      });
+      mem.cache.allUsers = { val: sorted, exp: now + REDIS_AUTH_CACHE_TTL_MS };
+      return sorted;
     } catch (err) {
-      console.warn("[api/auth] Redis HGETALL fallback:", err.message);
+      if (!isRedisQuotaExceeded()) console.warn("[api/auth] Redis HGETALL fallback:", err.message);
     }
   }
   return Object.values(mem.users);
 }
 
 async function saveSession(sid, data) {
-  mem.sessions[sid] = Object.assign({}, data, { expMs: Date.now() + SESSION_TTL_SEC * 1000 });
+  const rec = Object.assign({}, data, { expMs: Date.now() + SESSION_TTL_SEC * 1000 });
+  mem.sessions[sid] = rec;
+  mem.cache.sessionsById[sid] = { val: rec, exp: Date.now() + REDIS_AUTH_CACHE_TTL_MS };
   if (hasRedis()) {
     try {
       await redisCmd(["SET", `${KEYS.SESS_PREFIX}${sid}`, JSON.stringify(data), "EX", String(SESSION_TTL_SEC)]);
       return "redis";
     } catch (err) {
-      console.warn("[api/auth] Redis SET session error:", err.message);
+      if (!isRedisQuotaExceeded()) console.warn("[api/auth] Redis SET session error:", err.message);
     }
   }
   return "memory";
@@ -492,17 +573,29 @@ async function saveSession(sid, data) {
 
 async function getSession(sid) {
   if (!sid) return null;
+  const now = Date.now();
+  const cached = mem.cache.sessionsById[sid];
+  if (cached && now < cached.exp) {
+    if (!cached.val) return null;
+    if (!cached.val.expMs || Number(cached.val.expMs) > now) return cached.val;
+  }
   if (hasRedis()) {
     try {
       const raw = await redisCmd(["GET", `${KEYS.SESS_PREFIX}${sid}`]);
       const parsed = safeParseObj(raw);
-      if (parsed) return parsed;
-      // Solo devolver null si Redis respondió sin error (evita perder sesiones válidas durante error momentáneo)
-      if (!mem.lastRedisError) return null;
+      if (parsed) {
+        mem.sessions[sid] = Object.assign({}, parsed, { expMs: now + SESSION_TTL_SEC * 1000 });
+        mem.cache.sessionsById[sid] = { val: mem.sessions[sid], exp: now + REDIS_AUTH_CACHE_TTL_MS };
+        return parsed;
+      }
+      if (!mem.lastRedisError) {
+        mem.cache.sessionsById[sid] = { val: null, exp: now + 10000 };
+        return null;
+      }
     } catch (_) {}
   }
   const s = mem.sessions[sid];
-  if (!s || Number(s.expMs || 0) <= Date.now()) {
+  if (!s || Number(s.expMs || 0) <= now) {
     delete mem.sessions[sid];
     return null;
   }
@@ -512,6 +605,7 @@ async function getSession(sid) {
 async function deleteSession(sid) {
   if (!sid) return;
   delete mem.sessions[sid];
+  delete mem.cache.sessionsById[sid];
   if (hasRedis()) {
     try { await redisCmd(["DEL", `${KEYS.SESS_PREFIX}${sid}`]); } catch (_) {}
   }
@@ -632,11 +726,18 @@ function getBootstrapAdminDiagnostics() {
   return { configured: true, issue: "" };
 }
 
-async function ensureBootstrapUsers() {
+async function ensureBootstrapUsers(force = false) {
+  const now = Date.now();
   const adminEmail = normalizeEmail(cleanEnv("AUTH_ADMIN_EMAIL", ""));
   const adminPass = cleanEnv("AUTH_ADMIN_PASSWORD", "");
   const adminName = cleanEnv("AUTH_ADMIN_NAME", "Administrador Principal");
   const forceResetAdmin = cleanEnv("AUTH_RESET_ADMIN_ON_BOOT", "") === "1";
+
+  // Evitar consultar HGET en cada request si ya se inicializó en esta instancia
+  if (!force && mem.bootstrappedAt && (now - mem.bootstrappedAt) < REDIS_BOOTSTRAP_TTL_MS && (!adminEmail || mem.users[adminEmail])) {
+    return;
+  }
+  mem.bootstrappedAt = now;
 
   if (adminEmail && isValidEmail(adminEmail) && adminPass && adminPass.length >= 8) {
     const existing = await getUserByEmail(adminEmail);
@@ -774,12 +875,19 @@ export default async function handler(req, res) {
     if (action === "status") {
       let userCount = 0;
       let redisPingOk = false;
+      const now = Date.now();
       if (hasRedis()) {
-        try {
-          const pong = await redisCmd(["PING"]);
-          redisPingOk = pong === "PONG" || Boolean(pong);
-        } catch (_) {
-          redisPingOk = false;
+        if (mem.cache.statusPing && now < mem.cache.statusPing.exp) {
+          redisPingOk = Boolean(mem.cache.statusPing.ok);
+        } else {
+          try {
+            const pong = await redisCmd(["PING"]);
+            redisPingOk = pong === "PONG" || Boolean(pong);
+            mem.cache.statusPing = { ok: redisPingOk, exp: now + REDIS_PING_CACHE_TTL_MS };
+          } catch (_) {
+            redisPingOk = false;
+            mem.cache.statusPing = { ok: false, exp: now + (mem.redisQuotaExceeded ? REDIS_QUOTA_BACKOFF_MS : REDIS_TRANSIENT_BACKOFF_MS) };
+          }
         }
       }
       if (cfg.ok) {
@@ -790,14 +898,20 @@ export default async function handler(req, res) {
       }
       const bootDiag = getBootstrapAdminDiagnostics();
       const effectivePersistence = hasRedis() && redisPingOk ? "redis" : "memory";
+      const quotaExceeded = Boolean(hasRedis() && !redisPingOk && mem.redisQuotaExceeded);
+      const retryAfterSec = (hasRedis() && !redisPingOk && mem.redisBlockedUntil > now)
+        ? Math.ceil((mem.redisBlockedUntil - now) / 1000)
+        : 0;
       return res.status(cfg.ok ? 200 : 503).json({
         ok: cfg.ok,
-        authVersion: "v3",
+        authVersion: "v4",
         configured: cfg.ok,
         missing: cfg.missing,
         persistence: effectivePersistence,
         redisConfigured: hasRedis(),
         redisOk: redisPingOk,
+        redisQuotaExceeded: quotaExceeded,
+        redisRetryAfterSec: retryAfterSec,
         redisError: hasRedis() && !redisPingOk ? (mem.lastRedisError || "No se pudo conectar con Upstash Redis.") : "",
         bootstrapAdminConfigured: bootDiag.configured,
         bootstrapAdminIssue: bootDiag.issue,
@@ -847,8 +961,8 @@ export default async function handler(req, res) {
 
     if (action === "audit_log") {
       if (!auth) return res.status(401).json({ ok: false, error: "No autenticado." });
-      if (!ADMIN_ROLES.has(auth.user.role) && auth.user.role !== "Supervisor") {
-        return res.status(403).json({ ok: false, error: "Permisos insuficientes para ver auditoría." });
+      if (!ADMIN_ROLES.has(auth.user.role)) {
+        return res.status(403).json({ ok: false, error: "Permisos insuficientes para ver auditoría (requiere SuperAdmin o Admin Empresa)." });
       }
       const logs = await readAuditLogs();
       return res.status(200).json({ ok: true, logs });
@@ -1057,7 +1171,7 @@ export default async function handler(req, res) {
       const pwErr = validateStrongPassword(tempPassword);
       if (pwErr) return res.status(400).json({ ok: false, error: `Contraseña temporal inválida: ${pwErr}` });
 
-      if (await getUserByEmail(email)) {
+      if (await getUserByEmail(email, { skipCache: true })) {
         return res.status(409).json({ ok: false, error: "Ya existe un usuario registrado con ese correo." });
       }
 
