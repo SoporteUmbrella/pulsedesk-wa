@@ -6134,7 +6134,7 @@
                             <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
                             </button>
-                            <button type="button" id="inbox-ai-scan-btn" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.scanAllChats(true)" title="Analizar todos los chats con IA (detectar incidencias/asesorías, guardar en KB y crear tarjetas)" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-violet-950/75 text-emerald-300 border border-slate-800 hover:border-violet-500/40 flex items-center justify-center text-[11px] transition">
+                            <button type="button" id="inbox-ai-scan-btn" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.scanAllChats(true)" title="Analizar todos los chats reales con IA (detecta incidencias urgentes, guarda en KB y crea tarjetas)" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-violet-950/75 text-emerald-300 border border-slate-800 hover:border-violet-500/40 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-ai-scan-icon" class="fa-solid fa-brain"></i>
                             </button>
                             <button type="button" id="inbox-sync-btn" onclick="pfSyncAllChannelsNow(true)" title="Sincronizar mensajes entrantes de WhatsApp y Telegram ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
@@ -12479,11 +12479,13 @@
                     if (window.pfIncidentAI && typeof window.pfIncidentAI.autoMigrateExistingCards === 'function') {
                         window.pfIncidentAI.autoMigrateExistingCards();
                     }
-                    if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.scanAllChats === 'function') {
-                        window.pfInboxAutoAI.scanAllChats(false);
+                    // v56: NO lanzar ventanas de urgencia ni escanear chats demo automáticamente al iniciar sesión.
+                    // Solo limpiar análisis fantasma de chats demo sin mensajes reales y actualizar la pastilla silenciosamente.
+                    if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.cleanupPhantomState === 'function') {
+                        window.pfInboxAutoAI.cleanupPhantomState();
                     }
-                    if (window.pfCriticalAlert && typeof window.pfCriticalAlert.checkAndShow === 'function') {
-                        window.pfCriticalAlert.checkAndShow(null, 'login_boot');
+                    if (window.pfCriticalAlert && typeof window.pfCriticalAlert.syncAlertsPill === 'function') {
+                        window.pfCriticalAlert.syncAlertsPill();
                     }
                 } catch (_) {}
             }, 1350);
@@ -19138,6 +19140,12 @@
                 }
                 renderActiveChat(); renderChatList(); pfSaveAppState();
 
+                // v56: Al enviar un mensaje real desde la Bandeja, la IA analiza este mensaje y todos los chats reales
+                if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onUserSentMessage === 'function') {
+                    const chLbl = (CHANNEL_META[c.channel] && CHANNEL_META[c.channel].name) || c.channel || 'Omnicanal';
+                    setTimeout(() => window.pfInboxAutoAI.onUserSentMessage(c, msgObj, chLbl), 180);
+                }
+
                 if (isWa) {
                     if (typeof pfMarkChatLastInboundReadOnMeta === 'function') pfMarkChatLastInboundReadOnMeta(c);
                     const res = await pfSendViaWaBridge(c.waPhone || c.phone, txt, { senderRole: 'agent', senderName: msgObj.senderName });
@@ -22858,6 +22866,10 @@
             chat.lastActivityMs = tsMs;
             chat.messages.push(msgObj);
             renderActiveChat(); renderChatList(); pfSaveAppState();
+            if (captionTxt && window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onUserSentMessage === 'function') {
+                const chLblAtt = (CHANNEL_META[chat.channel] && CHANNEL_META[chat.channel].name) || chat.channel || 'Omnicanal';
+                setTimeout(() => window.pfInboxAutoAI.onUserSentMessage(chat, msgObj, chLblAtt), 220);
+            }
 
             // 1. Almacenar & verificar en Drive + Gmail si se solicitó
             let driveInfo = null;
@@ -40744,6 +40756,9 @@
           summary: sanitizePlainText(rawText.slice(0, 320), 600),
           rawMessage: rawText,
           source: `Bandeja (${channelLabel || chat.channel || 'Omnicanal'})`,
+          sourceChatId: chat.id || '',
+          tgChatId: chat.tgChatId ? String(chat.tgChatId) : '',
+          triggeredByRealMsg: typeof window.pfChatHasRealMessages === 'function' ? window.pfChatHasRealMessages(chat) : false,
           createdAt: nowIso,
           messages: msgs.length ? msgs : [{ id: `m-${Date.now()}-0`, senderType: 'client', senderName: clientName, text: rawText, channel: channelLabel || 'Bandeja Omnicanal', timestamp: nowIso }]
         };
@@ -40866,7 +40881,9 @@
           createdAt: nowIso,
           receiptMeta: spec.receiptMeta || null,
           sourceChatId: spec.sourceChatId || '',
+          tgChatId: spec.tgChatId ? String(spec.tgChatId) : '',
           sourceMsgKey: spec.sourceMsgKey || '',
+          triggeredByRealMsg: Boolean(spec.triggeredByRealMsg),
           aiKbSaved: Boolean(spec.aiKbSaved),
           aiKbTopic: sanitizePlainText(spec.aiKbTopic || '', 160),
           aiDiagnosis: spec.aiDiagnosis ? sanitizePlainText(spec.aiDiagnosis, 500) : '',
@@ -46023,7 +46040,7 @@
               <i class="fa-solid fa-check mr-1"></i>Entendido · Notificado a Admin
             </button>
           </div>
-          <p class="text-[10px] text-slate-500 text-center">Aviso obligatorio de SLA: esta alerta no se cierra con Esc ni clic afuera hasta gestionar o posponer la incidencia.</p>
+          <p class="text-[10px] text-slate-500 text-center">Solo se muestran incidencias urgentes detectadas en chats reales con mensajes enviados o recibidos. No se cierra con Esc ni clic afuera hasta gestionar o posponer.</p>
         </div>
       </div>
     </div>
@@ -46514,7 +46531,11 @@
             logAudit('CRM', (card.priority === 'Crítica' || card.priority === 'Alta') ? 'Advertencia' : 'Info', `IA auto-asignó "${card.title}" a ${card.assignee} (${card.aiAssignedRole || 'Admin'}) [${card.priority}].`);
           }
           if (fireAlert && (card.priority === 'Crítica' || card.priority === 'Alta') && card.status !== 'Resuelto') {
-            window.pfCriticalAlert.triggerImmediate(card.id);
+            if (typeof window.pfIsCardEligibleForUrgentAlert === 'function' && !window.pfIsCardEligibleForUrgentAlert(card)) {
+              // No abrir ventana de urgencia si la tarjeta no pertenece a un chat real con mensaje enviado/recibido
+            } else {
+              window.pfCriticalAlert.triggerImmediate(card.id);
+            }
           }
           // Enriquecimiento asíncrono con Gemini si está conectado
           setTimeout(() => { enrichCardWithGemini(card.id, false); }, 180);
@@ -46547,9 +46568,12 @@
           const api = window.__pfIncidentsApi;
           if (!api || !api.getCards) return;
           const firstRun = !localStorage.getItem(MIGRATED_KEY);
-          const cards = api.getCards().filter(c => c && c.status !== 'Resuelto');
+          // v56: SOLO migrar tarjetas vinculadas a chats reales existentes (ignorar ejemplos demo inc-101..104)
+          const cards = api.getCards().filter(c => c && c.status !== 'Resuelto' && (typeof window.pfIsSeedDemoIncidentCard !== 'function' || !window.pfIsSeedDemoIncidentCard(c)));
           let changed = 0;
           cards.forEach(c => {
+            const hasRealChat = typeof window.pfFindRealChatForCard === 'function' && Boolean(window.pfFindRealChatForCard(c));
+            if (!hasRealChat) return;
             const needDiag = !c.aiDiagnosis || !Array.isArray(c.aiResolutionSteps) || !c.aiResolutionSteps.length;
             const needAdmin = firstRun && (!c.aiAssignedRole || !window.pfIsNameAdminResolver(c.assignee));
             if (needDiag || needAdmin) {
@@ -46565,7 +46589,82 @@
         }
       };
 
-      // -------------------- 6. ALERTA OBLIGATORIA EN PANTALLA --------------------
+      // -------------------- 6. FILTROS ESTRICTOS DE CHAT REAL (v56) + ALERTA --------------------
+      const PF_SEED_DEMO_INC_IDS = new Set(['inc-101', 'inc-102', 'inc-103', 'inc-104', 'inc-201', 'inc-202', 'inc-203', 'inc-204']);
+
+      window.pfIsSeedDemoIncidentCard = function(card) {
+        if (!card) return false;
+        if (card.triggeredByRealMsg === true) return false;
+        const id = String(card.id || '');
+        const arch = String(card.archivo_json || '');
+        if (PF_SEED_DEMO_INC_IDS.has(id)) return true;
+        for (const sid of PF_SEED_DEMO_INC_IDS) {
+          if (arch.includes(`_${sid}.json`)) return true;
+        }
+        return false;
+      };
+
+      window.pfIsRealChatMessage = function(m) {
+        if (!m || m.internal || m.isInternal || m.deleted) return false;
+        if (!String(m.text || '').trim()) return false;
+        return Boolean(m.externalId || m.wamid || m.tgMessageId || Number(m.timestampMs || 0) > 0);
+      };
+
+      window.pfChatHasRealMessages = function(chat) {
+        return Boolean(chat && Array.isArray(chat.messages) && chat.messages.some(window.pfIsRealChatMessage));
+      };
+
+      window.pfFindRealChatForCard = function(card) {
+        if (!card || typeof appState === 'undefined' || !appState.tenants) return null;
+        const srcId = String(card.sourceChatId || '').trim();
+        const cardDigits = String(card.waPhone || '').replace(/\D+/g, '');
+        const cardTg = String(card.tgChatId || '').trim();
+        const orderedIds = [];
+        if (appState.currentTenantId && appState.tenants[appState.currentTenantId]) orderedIds.push(appState.currentTenantId);
+        Object.keys(appState.tenants).forEach(k => { if (!orderedIds.includes(k)) orderedIds.push(k); });
+
+        for (const tid of orderedIds) {
+          const chats = (appState.tenants[tid] && Array.isArray(appState.tenants[tid].chats)) ? appState.tenants[tid].chats : [];
+          if (srcId) {
+            const byId = chats.find(ch => ch && String(ch.id || '') === srcId);
+            if (byId) return byId;
+          }
+          if (cardTg) {
+            const byTg = chats.find(ch => ch && String(ch.tgChatId || '') === cardTg);
+            if (byTg) return byTg;
+          }
+          if (cardDigits.length >= 7) {
+            const tail = cardDigits.slice(-8);
+            const byPhone = chats.find(ch => {
+              if (!ch) return false;
+              const d1 = String(ch.waPhone || '').replace(/\D+/g, '');
+              const d2 = String(ch.phone || '').replace(/\D+/g, '');
+              return (d1.length >= 7 && (d1 === cardDigits || d1.endsWith(tail))) ||
+                     (d2.length >= 7 && (d2 === cardDigits || d2.endsWith(tail)));
+            });
+            if (byPhone) return byPhone;
+          }
+        }
+        return null;
+      };
+
+      window.pfIsCardEligibleForUrgentAlert = function(card) {
+        if (!card || card.status === 'Resuelto') return false;
+        if (card.priority !== 'Crítica' && card.priority !== 'Alta') return false;
+        if (window.pfIsSeedDemoIncidentCard(card)) return false;
+        const matchedChat = window.pfFindRealChatForCard(card);
+        if (!matchedChat) return false;
+        return Boolean(card.triggeredByRealMsg || window.pfChatHasRealMessages(matchedChat));
+      };
+
+      window.pfIsCardEligibleForMiniPopup = function(card) {
+        if (!card || card.status === 'Resuelto') return false;
+        if (window.pfIsSeedDemoIncidentCard(card)) return false;
+        const matchedChat = window.pfFindRealChatForCard(card);
+        if (!matchedChat) return false;
+        return Boolean(card.triggeredByRealMsg || window.pfChatHasRealMessages(matchedChat));
+      };
+
       window.pfIsCurrentUserAssignedToCard = function(card) {
         if (!card || typeof pfAuthState === 'undefined' || !pfAuthState.user) return false;
         const u = pfAuthState.user;
@@ -46581,7 +46680,7 @@
       function getUrgentQueue(includeSnoozed = false, assignedOnly = false) {
         const api = window.__pfIncidentsApi;
         const urgent = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
-          .filter(c => c && c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta'))
+          .filter(c => window.pfIsCardEligibleForUrgentAlert(c))
           .filter(c => !assignedOnly || window.pfIsCurrentUserAssignedToCard(c));
         const now = Date.now();
         const list = includeSnoozed
@@ -46636,7 +46735,9 @@
         if (badge) badge.textContent = isCrit ? 'SE DEBE SOLUCIONAR EL INCIDENTE · CRÍTICA' : 'SE DEBE SOLUCIONAR EL INCIDENTE · ALTA';
         if (cnt) cnt.textContent = `${posIndex + 1} de ${Math.max(1, totalCount)}`;
         const isMe = window.pfIsCurrentUserAssignedToCard(card);
-        if (sub) sub.textContent = isMe ? `Asignado exclusivamente a ti (${card.assignee || 'Encargado'}) · Gestiona o pospone para continuar` : `Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})`;
+        const origChat = typeof window.pfFindRealChatForCard === 'function' ? window.pfFindRealChatForCard(card) : null;
+        const origTag = origChat ? ` · Chat verificado: ${origChat.name || origChat.channel}` : '';
+        if (sub) sub.textContent = isMe ? `Asignado exclusivamente a ti (${card.assignee || 'Encargado'})${origTag}` : `Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})${origTag}`;
         if (nextBtn) nextBtn.classList.toggle('hidden', totalCount <= 1);
         if (cat) cat.textContent = card.category || 'General';
         if (admPill) {
@@ -46671,8 +46772,8 @@
           lbl.textContent = `${allUrg.length} Urgente${allUrg.length === 1 ? '' : 's'}`;
         },
         openUrgentCenter: function() {
-          const all = getUrgentQueue(true);
-          if (!all.length) { showToast('No hay incidencias Críticas ni Altas pendientes.', 'success'); return; }
+          const all = getUrgentQueue(true, false);
+          if (!all.length) { showToast('No hay incidencias urgentes provenientes de chats reales.', 'success'); return; }
           workingSet.delete(all[0].id);
           delete snoozeMap[all[0].id];
           persistAlertMaps();
@@ -46682,10 +46783,13 @@
           if (document.body.classList.contains('pf-locked')) return;
           const api = window.__pfIncidentsApi;
           const card = api && api.getCardById ? api.getCardById(cardId) : null;
-          if (!card || card.status === 'Resuelto' || (card.priority !== 'Crítica' && card.priority !== 'Alta')) return;
+          if (!card || !window.pfIsCardEligibleForUrgentAlert(card)) {
+            this.syncAlertsPill();
+            return;
+          }
           if (!card.aiDiagnosis) window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: true });
           this.syncAlertsPill();
-          // v55 REGLA ESTRICTA: La ventana SOLO se lanza al usuario encargado de resolver el incidente
+          // v55/v56 REGLA ESTRICTA: La ventana SOLO se lanza al usuario encargado de resolver el incidente
           if (!window.pfIsCurrentUserAssignedToCard(card)) {
             if (typeof showToast === 'function') {
               showToast(`Incidencia ${card.priority} asignada a ${card.assignee || 'Encargado'} (${card.aiAssignedRole || 'Admin'}). Solo se notifica al responsable.`, 'info');
@@ -46725,11 +46829,13 @@
           }
         },
         next: function() {
-          const all = getUrgentQueue(true);
-          if (all.length <= 1) return;
-          const curIdx = all.findIndex(c => c.id === currentAlertCardId);
-          const nxt = all[(curIdx + 1) % all.length];
-          renderAlertModalForCard(nxt, all.length, (curIdx + 1) % all.length);
+          const all = getUrgentQueue(true, true);
+          const fallbackAll = all.length ? all : getUrgentQueue(true, false);
+          const list = fallbackAll;
+          if (list.length <= 1) return;
+          const curIdx = list.findIndex(c => c.id === currentAlertCardId);
+          const nxt = list[(curIdx + 1) % list.length];
+          renderAlertModalForCard(nxt, list.length, (curIdx + 1) % list.length);
         },
         advanceOrClose: function() {
           const modal = document.getElementById('modal-critical-incident-alert');
@@ -46925,7 +47031,13 @@
 
       function getLastInboundMessage(chat) {
         if (!chat || !Array.isArray(chat.messages)) return null;
-        return chat.messages.slice().reverse().find(m => m && m.sender === 'passenger' && !m.internal && !m.deleted && String(m.text || '').trim());
+        // v56: SOLO considerar mensajes reales (con externalId, wamid, tgMessageId o timestampMs > 0), ignorando demos estáticos
+        return chat.messages.slice().reverse().find(m => m && m.sender === 'passenger' && (typeof window.pfIsRealChatMessage !== 'function' || window.pfIsRealChatMessage(m)));
+      }
+
+      function getLastRealAnyMessage(chat) {
+        if (!chat || !Array.isArray(chat.messages)) return null;
+        return chat.messages.slice().reverse().find(m => typeof window.pfIsRealChatMessage === 'function' ? window.pfIsRealChatMessage(m) : (m && !m.internal && !m.deleted && String(m.text || '').trim()));
       }
 
       function buildMsgKey(chat, msg) {
@@ -47107,7 +47219,9 @@
           rawMessage: String(lastMsg.text || ''),
           source: `Auto-IA (${channelLabel || chat.channel || 'Bandeja'})`,
           sourceChatId: chat.id,
+          tgChatId: chat.tgChatId ? String(chat.tgChatId) : '',
           sourceMsgKey: msgKey,
+          triggeredByRealMsg: true,
           aiKbSaved: Boolean(kbTopic),
           aiKbTopic: kbTopic || '',
           aiDiagnosis: analysis.diagnosis,
@@ -47141,6 +47255,7 @@
         const now = Date.now();
         return api.getCards()
           .filter(c => c && c.status !== 'Resuelto' && window.pfIsCurrentUserAssignedToCard(c))
+          .filter(c => typeof window.pfIsCardEligibleForMiniPopup !== 'function' || window.pfIsCardEligibleForMiniPopup(c))
           .filter(c => includeSnoozed || !miniSnooze[c.id] || now >= Number(miniSnooze[c.id]))
           .sort((a, b) => {
             const rank = { 'Crítica': 4, 'Alta': 3, 'Media': 2, 'Baja': 1 };
@@ -47202,6 +47317,7 @@
 
       function showAssigneeNotificationForCard(card, forcePopup = true) {
         if (!card || card.status === 'Resuelto' || document.body.classList.contains('pf-locked')) return;
+        if (typeof window.pfIsCardEligibleForMiniPopup === 'function' && !window.pfIsCardEligibleForMiniPopup(card)) return;
         const isMine = typeof window.pfIsCurrentUserAssignedToCard === 'function' && window.pfIsCurrentUserAssignedToCard(card);
         if (!isMine) {
           if (forcePopup && typeof showToast === 'function') {
@@ -47321,6 +47437,10 @@
         if (!chat || !Array.isArray(chat.messages)) return null;
         const lastMsg = opts.msg || getLastInboundMessage(chat);
         if (!lastMsg || !String(lastMsg.text || '').trim()) return null;
+        // v56: Rechazar análisis automático de mensajes demo sin timestampMs/externalId salvo clic manual forzado
+        if (!opts.force && typeof window.pfIsRealChatMessage === 'function' && !window.pfIsRealChatMessage(lastMsg)) {
+          return null;
+        }
 
         const msgKey = buildMsgKey(chat, lastMsg);
         const alreadyDone = chat.aiAnalysis && chat.aiAnalysis.analyzedMsgKey === msgKey && !opts.force;
@@ -47378,7 +47498,7 @@
             showAssigneeNotificationForCard(cardRes.card, true);
           }
 
-          if (opts.source === 'incoming' || opts.force) {
+          if (opts.source === 'incoming' || opts.source === 'outbound' || opts.force) {
             setTimeout(() => { enrichInboxAnalysisWithGemini(chat, lastMsg, msgKey, cardRes.card && cardRes.card.id); }, 250);
           }
           return chat.aiAnalysis;
@@ -47387,19 +47507,132 @@
         }
       }
 
+      function cleanupPhantomState() {
+        try {
+          const t = typeof getTenant === 'function' ? getTenant() : null;
+          if (t && Array.isArray(t.chats)) {
+            let dirty = false;
+            t.chats.forEach(c => {
+              if (!c) return;
+              if (c.aiAnalysis && !window.pfChatHasRealMessages(c)) {
+                delete c.aiAnalysis;
+                dirty = true;
+              }
+            });
+            if (dirty && typeof pfSaveAppState === 'function') pfSaveAppState();
+          }
+        } catch (_) {}
+      }
+
+      function scanRealChatsAndTriggerUrgents(triggerChat, triggerMsg, isTriggerCritical, showSummaryToast = false) {
+        const t = typeof getTenant === 'function' ? getTenant() : null;
+        if (!t || !Array.isArray(t.chats)) return { scanned: 0, urgentFound: 0, kbCount: 0 };
+
+        let scanned = 0, incCount = 0, kbCount = 0;
+        let preferredUrgentId = null;
+
+        t.chats.forEach(c => {
+          if (!c || !window.pfChatHasRealMessages(c)) return;
+          const isSame = triggerChat && c.id === triggerChat.id;
+          const candidateMsg = isSame && triggerMsg ? triggerMsg : (getLastInboundMessage(c) || getLastRealAnyMessage(c));
+          if (!candidateMsg) return;
+          const res = analyzeChat(c, {
+            msg: candidateMsg,
+            source: isSame ? (triggerMsg && triggerMsg.sender === 'agent' ? 'outbound' : 'incoming') : 'cross_scan',
+            channelLabel: c.channel || 'Omnicanal',
+            allowCreateCard: true,
+            allowPopup: false,
+            force: Boolean(isSame)
+          });
+          if (res) {
+            scanned += 1;
+            if (res.isIncident || res.isAdvice) incCount += 1;
+            if (res.kbSaved) kbCount += 1;
+            if (isSame && res.incidentCardId && (res.priority === 'Crítica' || res.priority === 'Alta')) {
+              preferredUrgentId = res.incidentCardId;
+            }
+          }
+        });
+
+        if (typeof renderChatList === 'function') renderChatList();
+
+        // Buscar incidencias urgentes (Crítica/Alta) SOLO de chats reales existentes
+        if (window.pfCriticalAlert) {
+          window.pfCriticalAlert.syncAlertsPill();
+          const api = window.__pfIncidentsApi;
+          const realUrgents = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
+            .filter(card => window.pfIsCardEligibleForUrgentAlert(card));
+
+          if (preferredUrgentId) {
+            const targetCard = api.getCardById(preferredUrgentId);
+            if (targetCard && window.pfIsCardEligibleForUrgentAlert(targetCard)) {
+              window.pfCriticalAlert.triggerImmediate(preferredUrgentId);
+            }
+          } else if (realUrgents.length > 0 && isTriggerCritical) {
+            const mineFirst = realUrgents.find(card => window.pfIsCurrentUserAssignedToCard(card));
+            if (mineFirst) window.pfCriticalAlert.triggerImmediate(mineFirst.id);
+          } else if (realUrgents.length > 0) {
+            window.pfCriticalAlert.checkAndShow(null, 'message_cross_scan');
+          }
+        }
+
+        if (showSummaryToast && typeof showToast === 'function') {
+          showToast(
+            scanned
+              ? `IA analizó ${scanned} chat(s) real(es): ${incCount} incidencia(s)/asesoría(s), ${kbCount} en KB.`
+              : 'No hay chats con mensajes reales enviados o recibidos aún.',
+            'ai'
+          );
+        }
+        return { scanned, incCount, kbCount };
+      }
+
       window.pfInboxAutoAI = {
         analyzeChat,
+        cleanupPhantomState,
         renderChatAiStrip,
         onIncomingMessage: function(chat, msg, channelLabel) {
-          analyzeChat(chat, { msg, source: 'incoming', channelLabel, allowCreateCard: true, allowPopup: true });
+          if (!chat || !msg) return;
+          const localCheck = classifyLocally(chat, msg.text || '');
+          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
+          if (isUrg) {
+            // Al llegar un mensaje crítico real, la IA analiza todos los chats reales y muestra la ventana de urgencia
+            scanRealChatsAndTriggerUrgents(chat, msg, true, false);
+          } else {
+            analyzeChat(chat, { msg, source: 'incoming', channelLabel, allowCreateCard: true, allowPopup: true });
+          }
+        },
+        onUserSentMessage: function(chat, msg, channelLabel) {
+          if (!chat || !msg || !String(msg.text || '').trim()) return;
+          const localCheck = classifyLocally(chat, msg.text || '');
+          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
+          // v56: Al enviar un mensaje real, analiza este chat y todos los demás chats reales;
+          // si encuentra incidencias urgentes reales, lanza la ventana de urgencia (solo al encargado).
+          scanRealChatsAndTriggerUrgents(chat, msg, isUrg, false);
+          if (isUrg && typeof showToast === 'function') {
+            showToast(`IA detectó mensaje ${localCheck.priority} y escaneó todos los chats reales.`, 'warning');
+          }
         },
         onChatOpened: function(chat) {
+          // Solo analizar automáticamente si el chat ya tiene mensajes reales enviados/recibidos
+          if (!window.pfChatHasRealMessages(chat)) {
+            if (chat && chat.aiAnalysis) { delete chat.aiAnalysis; if (typeof pfSaveAppState === 'function') pfSaveAppState(); }
+            if (appState.selectedChatId === chat.id) renderChatAiStrip(null);
+            return;
+          }
           analyzeChat(chat, { source: 'open', allowCreateCard: true, allowPopup: false });
         },
         reanalyzeActiveChat: function() {
           const c = typeof getChat === 'function' ? getChat() : null;
           if (!c) return;
-          analyzeChat(c, { source: 'manual', force: true, allowCreateCard: true, allowPopup: 'even_existing' });
+          if (!window.pfChatHasRealMessages(c)) {
+            if (typeof showToast === 'function') showToast('Envía o recibe primero un mensaje real en este chat para analizarlo con IA.', 'info');
+            return;
+          }
+          const lastReal = getLastInboundMessage(c) || getLastRealAnyMessage(c);
+          const localCheck = lastReal ? classifyLocally(c, lastReal.text || '') : { isIncident: false, priority: 'Media' };
+          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
+          scanRealChatsAndTriggerUrgents(c, lastReal, isUrg, false);
           if (typeof showToast === 'function') showToast(`Chat de ${c.name} analizado por IA.`, 'ai');
         },
         openActiveChatCard: function() {
@@ -47410,28 +47643,16 @@
           setTimeout(() => window.__pfIncidentsApi.openThread(cardId), 80);
         },
         scanAllChats: function(verbose = false) {
-          const t = typeof getTenant === 'function' ? getTenant() : null;
-          if (!t || !Array.isArray(t.chats)) return;
           const icon = document.getElementById('inbox-ai-scan-icon');
           if (icon && verbose) icon.classList.add('fa-spin');
-          let scanned = 0, incCount = 0, kbCount = 0;
-          t.chats.forEach(c => {
-            const res = analyzeChat(c, { source: 'boot', allowCreateCard: true, allowPopup: false, force: verbose });
-            if (res) {
-              scanned += 1;
-              if (res.isIncident || res.isAdvice) incCount += 1;
-              if (res.kbSaved) kbCount += 1;
-            }
-          });
+          const res = scanRealChatsAndTriggerUrgents(null, null, Boolean(verbose), Boolean(verbose));
           if (icon && verbose) setTimeout(() => icon.classList.remove('fa-spin'), 450);
-          if (typeof renderChatList === 'function') renderChatList();
-          if (verbose && typeof showToast === 'function') {
-            showToast(`IA analizó ${scanned} chat(s): ${incCount} incidencia(s)/asesoría(s) y ${kbCount} en Base de Conocimiento.`, 'ai');
-          }
-          const myNonUrgent = getMyAssignedPendingCards(false).filter(c => c.priority !== 'Crítica' && c.priority !== 'Alta');
-          const critOpen = document.getElementById('modal-critical-incident-alert');
-          if (myNonUrgent.length && (!critOpen || critOpen.classList.contains('hidden'))) {
-            renderMiniPopup(myNonUrgent[0], myNonUrgent.length, 0);
+          if (verbose && res.scanned > 0) {
+            const myNonUrgent = getMyAssignedPendingCards(false).filter(c => c.priority !== 'Crítica' && c.priority !== 'Alta');
+            const critOpen = document.getElementById('modal-critical-incident-alert');
+            if (myNonUrgent.length && (!critOpen || critOpen.classList.contains('hidden'))) {
+              renderMiniPopup(myNonUrgent[0], myNonUrgent.length, 0);
+            }
           }
         },
         nextMiniPopup: function() {
