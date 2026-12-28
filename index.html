@@ -9151,11 +9151,12 @@
                         <div>
                             <label class="block font-semibold text-slate-300 mb-1">Intervalo de lectura automática</label>
                             <select id="wb-interval" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="3">Cada 3 segundos</option>
-                                <option value="5" selected>Cada 5 segundos</option>
+                                <option value="5">Cada 5 segundos (alto uso Redis)</option>
                                 <option value="10">Cada 10 segundos</option>
+                                <option value="15" selected>Cada 15 segundos (Recomendado · Ahorro Redis)</option>
                                 <option value="20">Cada 20 segundos</option>
                                 <option value="30">Cada 30 segundos</option>
+                                <option value="60">Cada 60 segundos (Ultra ahorro)</option>
                                 <option value="0">Solo manual</option>
                             </select>
                         </div>
@@ -9584,11 +9585,12 @@
                         <div>
                             <label for="tg-interval" class="block font-semibold text-slate-300 mb-1">Intervalo de lectura automática</label>
                             <select id="tg-interval" class="w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="3">Cada 3 segundos</option>
-                                <option value="5" selected>Cada 5 segundos</option>
+                                <option value="5">Cada 5 segundos (alto uso Redis)</option>
                                 <option value="10">Cada 10 segundos</option>
-                                <option value="20">Cada 20 segundos</option>
+                                <option value="15">Cada 15 segundos</option>
+                                <option value="20" selected>Cada 20 segundos (Recomendado · Ahorro Redis)</option>
                                 <option value="30">Cada 30 segundos</option>
+                                <option value="60">Cada 60 segundos (Ultra ahorro)</option>
                                 <option value="0">Solo manual</option>
                             </select>
                         </div>
@@ -11547,7 +11549,7 @@
         // AUTENTICACIÓN EMPRESARIAL (LISTA BLANCA + SESIONES VERIFICADAS /api/auth)
         // =====================================================================
         const PF_AUTH_IDLE_MS = 30 * 60 * 1000;   // Auto-bloqueo tras 30 min sin actividad
-        const PF_AUTH_CHECK_MS = 2 * 60 * 1000;   // Re-verificación de revocación cada 2 min
+        const PF_AUTH_CHECK_MS = 5 * 60 * 1000;   // Re-verificación de revocación cada 5 min (ahorra cuota Redis)
         const PF_SESSION_TOKEN_KEY = 'pf_session_token_v1';
         const pfAuthState = {
             authenticated: false,
@@ -12184,8 +12186,15 @@
                 pfSetServerBadge('Sin usuarios en lista blanca', 'bg-amber-400');
                 pfSetAuthBanner(`<strong><i class="fa-solid fa-user-lock mr-1"></i>Lista blanca vacía:</strong> ${escapeHtml(d.bootstrapAdminIssue || 'Agrega AUTH_ADMIN_EMAIL y AUTH_ADMIN_PASSWORD en Vercel y haz Redeploy.')}`);
             } else if (d.redisConfigured && d.redisOk === false) {
-                pfSetServerBadge('Redis con error · Mem', 'bg-rose-500');
-                pfSetAuthBanner(`<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Upstash Redis falló:</strong> ${escapeHtml(d.redisError || 'Verifica credenciales')}. Sin Redis, los usuarios no se comparten entre dispositivos.`);
+                const errTxt = String(d.redisError || '');
+                const isQuota = Boolean(d.redisQuotaExceeded || /max requests limit exceeded|limit exceeded|daily request limit|quota/i.test(errTxt));
+                if (isQuota) {
+                    pfSetServerBadge('Límite Redis 500k · Mem', 'bg-amber-400');
+                    pfSetAuthBanner(`<strong><i class="fa-solid fa-gauge-high mr-1"></i>Cuota mensual de Upstash Redis agotada (500,000 comandos):</strong> Upstash bloquea temporalmente las lecturas/escrituras hasta renovar plan o cambiar de base Redis en Vercel (<code>UPSTASH_REDIS_REST_URL</code> y <code>UPSTASH_REDIS_REST_TOKEN</code>). <span class="block mt-1 opacity-90">El SuperAdmin configurado en Vercel aún puede iniciar sesión en modo temporal (Mem), pero los demás usuarios y mensajes no se sincronizan entre dispositivos hasta reconectar Redis.</span>`);
+                } else {
+                    pfSetServerBadge('Redis con error · Mem', 'bg-rose-500');
+                    pfSetAuthBanner(`<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Upstash Redis falló:</strong> ${escapeHtml(errTxt || 'Verifica credenciales')}. Sin Redis, los usuarios no se comparten entre dispositivos.`);
+                }
             } else if (pfAuthState.serverPersistence === 'memory') {
                 pfSetServerBadge('Lista blanca · Mem (temporal)', 'bg-amber-400');
                 pfSetAuthBanner('<strong>Aviso multi-dispositivo:</strong> Redis no está conectado a <code>api/auth</code>; los usuarios creados en memoria no estarán disponibles en otros dispositivos. Configura <code>UPSTASH_REDIS_REST_URL</code> y <code>UPSTASH_REDIS_REST_TOKEN</code>.');
@@ -13689,7 +13698,7 @@
             verifyToken: 'pulsedesk_verify_token_2026',
             wabaId: '',
             apiKey: '',
-            pollIntervalSec: 5,
+            pollIntervalSec: 15,
             autoCreateChats: true,
             markReadOnOpen: true,
             autoReplyAi: false
@@ -15751,8 +15760,15 @@
                 if (!String(waBridgeConfig.webhookUrl || '').trim()) {
                     waBridgeConfig.webhookUrl = `${PF_DEFAULT_BASE}/api/webhook`;
                 }
-                if (!waBridgeConfig.pollIntervalSec || Number(waBridgeConfig.pollIntervalSec) < 3) {
-                    waBridgeConfig.pollIntervalSec = 5;
+                if (!waBridgeConfig.pollIntervalSec || Number(waBridgeConfig.pollIntervalSec) < 5) {
+                    waBridgeConfig.pollIntervalSec = 15;
+                }
+                // Migración única v53: sube intervalos agresivos (3–5s) a 15s para proteger la cuota de Upstash Redis (500k/mes)
+                if (!localStorage.getItem('pf_redis_saver_migrated_v53')) {
+                    if (Number(waBridgeConfig.pollIntervalSec) > 0 && Number(waBridgeConfig.pollIntervalSec) <= 5) {
+                        waBridgeConfig.pollIntervalSec = 15;
+                    }
+                    localStorage.setItem('pf_redis_saver_migrated_v53', '1');
                 }
                 waBridgeConfig.sendUrlEnabled = true;
                 waBridgeConfig.receiveUrlEnabled = true;
@@ -16379,6 +16395,7 @@
 
         async function pollWaBridgeNow(showFeedback = false) {
             if (typeof pfAuthState !== 'undefined' && !pfAuthState.authenticated) return;
+            if (!showFeedback && waBridgeRuntime.quotaBackoffUntil && Date.now() < waBridgeRuntime.quotaBackoffUntil) return;
             if (waBridgeRuntime.polling) return;
             // Mantener sondeo activo incluso en segundo plano (ej. viendo YouTube) para que lleguen notificaciones al navegador
             if (!waBridgeConfig.receiveUrlEnabled) {
@@ -16423,18 +16440,27 @@
                 if (!resp.ok) {
                     waBridgeRuntime.connected = false;
                     waBridgeRuntime.hasError = true;
-                    waBridgeRuntime.lastStatus = resp.status === 401
-                        ? 'Error 401: revisa BRIDGE_API_KEY'
-                        : `HTTP ${resp.status} en GET`;
+                    const errBody = String((data && (data.error || data.raw)) || '');
+                    const isQuotaHttp = resp.status === 429 || /max requests limit exceeded|quota|limit exceeded/i.test(errBody);
+                    if (isQuotaHttp) waBridgeRuntime.quotaBackoffUntil = Date.now() + 120000;
+                    waBridgeRuntime.lastStatus = isQuotaHttp
+                        ? 'Límite Redis 500k (pausa 2 min)'
+                        : (resp.status === 401 ? 'Error 401: revisa BRIDGE_API_KEY' : `HTTP ${resp.status} en GET`);
                     if (showFeedback) {
                         pfSetWbLog({ action: 'GET', url: urlBase, httpStatus: resp.status, response: data });
-                        showToast(`Error GET (${resp.status}) al leer api-wabridge`, 'warning');
+                        showToast(isQuotaHttp ? 'Cuota de Upstash Redis agotada (pausa automática 2 min).' : `Error GET (${resp.status}) al leer api-wabridge`, 'warning');
                     }
                     return;
                 }
 
                 waBridgeRuntime.connected = true;
                 waBridgeRuntime.hasError = false;
+                if (data && (data.redisQuotaExceeded || /max requests limit exceeded/i.test(String(data.redisError || '')))) {
+                    waBridgeRuntime.quotaBackoffUntil = Date.now() + 120000;
+                    waBridgeRuntime.lastStatus = 'Límite Redis (Mem · pausa 2 min)';
+                } else {
+                    waBridgeRuntime.quotaBackoffUntil = 0;
+                }
                 if (data && data.persistence) waBridgeRuntime.persistence = data.persistence;
                 if (data && data.webhookStats) {
                     waBridgeRuntime.webhookMetaPosts = Number(data.webhookStats.totalMetaPosts || 0);
@@ -16585,9 +16611,11 @@
                 try { pfNotifState.workerTimer.terminate(); } catch (_) {}
                 pfNotifState.workerTimer = null;
             }
-            const sec = Number(waBridgeConfig.pollIntervalSec || 0);
+            const baseSec = Number(waBridgeConfig.pollIntervalSec || 0);
+            // Modo ahorro Redis: cuando la pestaña está en segundo plano, sondea cada 45s en vez de cada pocos segundos
+            const sec = (baseSec > 0 && document.hidden) ? Math.max(baseSec, 45) : baseSec;
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled() && sec > 0) {
-                // Web Worker inline: evita que Chrome/Edge suspendan el polling al ver YouTube en otra pestaña
+                // Web Worker inline: mantiene alertas en segundo plano pero con ritmo de ahorro Redis
                 let workerOk = false;
                 try {
                     if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && URL && URL.createObjectURL) {
@@ -16618,6 +16646,10 @@
         });
 
         document.addEventListener('visibilitychange', () => {
+            if (pfAuthState.authenticated) {
+                try { restartWaBridgeTimer(); } catch (_) {}
+                try { if (typeof restartTgBridgeTimer === 'function') restartTgBridgeTimer(); } catch (_) {}
+            }
             if (!document.hidden) {
                 pfStopTabTitleBlink();
                 if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
@@ -16660,7 +16692,7 @@
             const modalEl = document.getElementById('modal-wabridge');
             const autoOn = Boolean(document.getElementById('wb-log-autorefresh')?.checked);
             if (modalEl && !modalEl.classList.contains('hidden') && waBridgeRuntime.activeTab === 'log' && autoOn) {
-                waBridgeRuntime.logTimer = setInterval(() => fetchWebhookLogPanel(false), 3000);
+                waBridgeRuntime.logTimer = setInterval(() => fetchWebhookLogPanel(false), 10000);
             }
         }
 
@@ -20467,7 +20499,7 @@
             enabled: true,
             directBotToken: '',
             defaultChatId: '',
-            pollIntervalSec: 5,
+            pollIntervalSec: 20,
             autoCreateChats: true,
             autoReplyAi: false
         };
@@ -20511,6 +20543,13 @@
                     }
                 }
                 if (location.protocol === 'file:') tgBridgeConfig.mode = 'direct';
+                if (!localStorage.getItem('pf_tg_redis_saver_v53')) {
+                    if (Number(tgBridgeConfig.pollIntervalSec) > 0 && Number(tgBridgeConfig.pollIntervalSec) <= 5) {
+                        tgBridgeConfig.pollIntervalSec = 20;
+                        pfSaveTgBridgeConfig();
+                    }
+                    localStorage.setItem('pf_tg_redis_saver_v53', '1');
+                }
                 const seenRaw = localStorage.getItem(PF_TG_SEEN_KEY);
                 if (seenRaw) {
                     const arr = JSON.parse(seenRaw);
@@ -21063,6 +21102,7 @@
 
         async function pollTgBridgeNow(showFeedback = false) {
             if (typeof pfAuthState !== 'undefined' && !pfAuthState.authenticated) return;
+            if (!showFeedback && tgBridgeRuntime.quotaBackoffUntil && Date.now() < tgBridgeRuntime.quotaBackoffUntil) return;
             if (tgBridgeRuntime.polling) return;
             if (!tgBridgeConfig.enabled) {
                 if (showFeedback) showToast('La escucha de Telegram está pausada.', 'info');
@@ -21120,9 +21160,20 @@
                     if (!res.ok) {
                         tgBridgeRuntime.connected = false;
                         tgBridgeRuntime.hasError = true;
-                        tgBridgeRuntime.lastStatus = (res.data && res.data.error) || `HTTP ${res.status}`;
+                        const tErr = String((res.data && res.data.error) || '');
+                        if (res.status === 429 || /max requests limit exceeded|quota|limit exceeded/i.test(tErr)) {
+                            tgBridgeRuntime.quotaBackoffUntil = Date.now() + 120000;
+                            tgBridgeRuntime.lastStatus = 'Límite Redis (pausa 2 min)';
+                        } else {
+                            tgBridgeRuntime.lastStatus = tErr || `HTTP ${res.status}`;
+                        }
                         if (showFeedback) { pfSetTgLog(res.data); showToast(`Telegram: ${tgBridgeRuntime.lastStatus}`, 'warning'); }
                         return;
+                    }
+                    if (res.data && res.data.redisQuotaExceeded) {
+                        tgBridgeRuntime.quotaBackoffUntil = Date.now() + 120000;
+                    } else {
+                        tgBridgeRuntime.quotaBackoffUntil = 0;
                     }
                     pfApplyTgStatusPayload(res.data);
                     if (!tgBridgeRuntime.hasToken) {
@@ -21257,7 +21308,8 @@
                 try { pfNotifState.tgWorkerTimer.terminate(); } catch (_) {}
                 pfNotifState.tgWorkerTimer = null;
             }
-            const sec = Number(tgBridgeConfig.pollIntervalSec || 0);
+            const baseSec = Number(tgBridgeConfig.pollIntervalSec || 0);
+            const sec = (baseSec > 0 && document.hidden) ? Math.max(baseSec, 45) : baseSec;
             if (tgBridgeConfig.enabled && window.pfIsTgReceiveEnabled() && sec > 0) {
                 let workerOk = false;
                 try {
@@ -21302,7 +21354,7 @@
             const modalEl = document.getElementById('modal-tgbridge');
             const autoOn = Boolean(document.getElementById('tg-log-autorefresh')?.checked);
             if (modalEl && !modalEl.classList.contains('hidden') && tgBridgeRuntime.activeTab === 'log' && autoOn) {
-                tgBridgeRuntime.logTimer = setInterval(() => fetchTgWebhookLogPanel(false), 3000);
+                tgBridgeRuntime.logTimer = setInterval(() => fetchTgWebhookLogPanel(false), 10000);
             }
         }
 
