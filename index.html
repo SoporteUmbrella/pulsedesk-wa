@@ -5453,6 +5453,146 @@
             }
         }
 
+    
+        /* =====================================================================
+           v55 · AUTO-ANÁLISIS IA BANDEJA + AUTO-KB + AUTO-INCIDENCIA +
+                 PEQUEÑA VENTANA EXCLUSIVA PARA EL ENCARGADO + IA AUTÓNOMA
+           ===================================================================== */
+        #pf-chat-ai-strip {
+            background: linear-gradient(95deg, rgba(6, 78, 59, 0.28) 0%, rgba(10, 16, 14, 0.96) 55%, rgba(12, 74, 110, 0.20) 100%);
+            border-bottom: 1px solid rgba(52, 211, 153, 0.28);
+        }
+        html[data-theme="light"] #pf-chat-ai-strip {
+            background: linear-gradient(95deg, #ecfdf5 0%, #f8fbf9 55%, #f0f9ff 100%) !important;
+            border-bottom-color: #a7f3d0 !important;
+            color: #0f172a !important;
+        }
+        .pf-ai-row-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.08rem 0.42rem;
+            border-radius: 9999px;
+            font-size: 9px;
+            font-weight: 800;
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            background: rgba(6, 78, 59, 0.48);
+            color: #6ee7b7;
+            max-width: 100%;
+        }
+        .pf-ai-row-chip.is-inc {
+            border-color: rgba(244, 63, 94, 0.45);
+            background: rgba(136, 19, 55, 0.48);
+            color: #fda4af;
+        }
+        .pf-ai-row-chip.is-adv {
+            border-color: rgba(56, 189, 248, 0.42);
+            background: rgba(12, 74, 110, 0.50);
+            color: #7dd3fc;
+        }
+        html[data-theme="light"] .pf-ai-row-chip {
+            background: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.38) !important;
+            color: #047857 !important;
+        }
+        html[data-theme="light"] .pf-ai-row-chip.is-inc {
+            background: #fff1f2 !important;
+            border-color: rgba(225, 29, 72, 0.38) !important;
+            color: #be123c !important;
+        }
+        html[data-theme="light"] .pf-ai-row-chip.is-adv {
+            background: #f0f9ff !important;
+            border-color: rgba(2, 132, 199, 0.38) !important;
+            color: #0369a1 !important;
+        }
+        .pf-kb-auto-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-size: 9px;
+            font-weight: 800;
+            background: rgba(12, 74, 110, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            color: #7dd3fc;
+            white-space: nowrap;
+        }
+        .pf-kb-auto-pill.is-inc {
+            background: rgba(136, 19, 55, 0.55);
+            border-color: rgba(251, 113, 133, 0.45);
+            color: #fda4af;
+        }
+        html[data-theme="light"] .pf-kb-auto-pill {
+            background: #e0f2fe !important;
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            color: #0369a1 !important;
+        }
+        html[data-theme="light"] .pf-kb-auto-pill.is-inc {
+            background: #ffe4e6 !important;
+            border-color: rgba(225, 29, 72, 0.35) !important;
+            color: #be123c !important;
+        }
+
+        /* Pequeña ventana emergente EXCLUSIVA para el encargado del incidente */
+        #pf-assignee-mini-popup {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 98;
+            width: min(378px, calc(100vw - 1.5rem));
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(10, 18, 15, 0.98) 0%, rgba(5, 9, 8, 0.99) 100%);
+            border: 1.5px solid rgba(16, 185, 129, 0.55);
+            box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.92), 0 0 34px -10px rgba(16, 185, 129, 0.38);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            animation: pfMiniPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #pf-assignee-mini-popup.is-critica {
+            border-color: #f43f5e !important;
+            box-shadow: 0 26px 64px -14px rgba(244, 63, 94, 0.45), 0 0 36px -8px rgba(244, 63, 94, 0.35);
+        }
+        #pf-assignee-mini-popup.is-alta {
+            border-color: #f59e0b !important;
+            box-shadow: 0 26px 64px -14px rgba(245, 158, 11, 0.40), 0 0 36px -8px rgba(245, 158, 11, 0.32);
+        }
+        html[data-theme="light"] #pf-assignee-mini-popup {
+            background: linear-gradient(155deg, #ffffff 0%, #f3faf7 100%) !important;
+            color: #0f172a !important;
+            box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(5, 150, 105, 0.20) !important;
+        }
+        #pf-mini-pop-hdr {
+            background: linear-gradient(120deg, #065f46 0%, #047857 100%);
+            color: #ffffff;
+        }
+        #pf-assignee-mini-popup.is-critica #pf-mini-pop-hdr {
+            background: linear-gradient(120deg, #9f1239 0%, #be123c 100%) !important;
+        }
+        #pf-assignee-mini-popup.is-alta #pf-mini-pop-hdr {
+            background: linear-gradient(120deg, #92400e 0%, #d97706 100%) !important;
+        }
+        html[data-theme="light"] #pf-mini-pop-hdr,
+        html[data-theme="light"] #pf-mini-pop-hdr * {
+            color: #ffffff !important;
+        }
+        @keyframes pfMiniPopIn {
+            0%   { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @media (max-width: 767px) {
+            #pf-assignee-mini-popup {
+                left: 0.65rem;
+                right: 0.65rem;
+                bottom: calc(4.5rem + env(safe-area-inset-bottom));
+                width: auto;
+            }
+            body.pf-mobile-chat-open #pf-assignee-mini-popup {
+                bottom: calc(0.65rem + env(safe-area-inset-bottom));
+            }
+        }
+
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -5994,6 +6134,9 @@
                             <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
                             </button>
+                            <button type="button" id="inbox-ai-scan-btn" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.scanAllChats(true)" title="Analizar todos los chats con IA (detectar incidencias/asesorías, guardar en KB y crear tarjetas)" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-violet-950/75 text-emerald-300 border border-slate-800 hover:border-violet-500/40 flex items-center justify-center text-[11px] transition">
+                                <i id="inbox-ai-scan-icon" class="fa-solid fa-brain"></i>
+                            </button>
                             <button type="button" id="inbox-sync-btn" onclick="pfSyncAllChannelsNow(true)" title="Sincronizar mensajes entrantes de WhatsApp y Telegram ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sync-icon" class="fa-solid fa-rotate"></i>
                             </button>
@@ -6114,6 +6257,20 @@
                     <button type="button" onclick="pfCloseInChatSearchBar()" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center shrink-0" title="Cerrar barra">
                         <i class="fa-solid fa-xmark text-[11px]"></i>
                     </button>
+                </div>
+
+                <!-- Franja automática de análisis IA del chat activo (v55) -->
+                <div id="pf-chat-ai-strip" class="hidden px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+                    <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+                        <span id="pf-chat-ai-kind-pill" class="pf-ai-row-chip shrink-0"><i class="fa-solid fa-brain text-[9px]"></i><span>IA</span></span>
+                        <span id="pf-chat-ai-assignee" class="font-bold text-amber-300 shrink-0 hidden"></span>
+                        <span id="pf-chat-ai-kb-pill" class="pf-kb-auto-pill hidden shrink-0"><i class="fa-solid fa-database text-[8px]"></i><span>En KB IA</span></span>
+                        <span id="pf-chat-ai-summary" class="text-slate-300 truncate min-w-0 flex-1"></span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" id="pf-chat-ai-open-card" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.openActiveChatCard()" class="hidden px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"><i class="fa-solid fa-ticket mr-1"></i>Ver incidencia</button>
+                        <button type="button" id="pf-chat-ai-reanalyze" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.reanalyzeActiveChat()" class="px-2 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-emerald-300 text-[10px] font-bold transition" title="Re-analizar este chat con IA"><i class="fa-solid fa-rotate mr-1"></i>Analizar IA</button>
+                    </div>
                 </div>
 
                 <!-- Mensajes -->
@@ -7147,7 +7304,7 @@
                                     <span>Sincronizado</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-slate-400 truncate">Configura instrucciones maestras, reglas de escalamiento y RAG para <span id="ai-tenant-name" class="font-bold text-emerald-400">--</span> · Atajo <code class="text-slate-300">Ctrl+S</code></p>
+                            <p class="text-xs text-slate-400 truncate">Configura instrucciones maestras, respuesta directa IA y RAG (auto-aprendizaje activo) para <span id="ai-tenant-name" class="font-bold text-emerald-400">--</span> · Atajo <code class="text-slate-300">Ctrl+S</code></p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -7279,7 +7436,7 @@
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="ai-escalation" class="block text-xs font-bold text-slate-300">Reglas de Escalamiento a Humano <span class="text-[10px] text-emerald-400 font-normal">(activa <code>[ESCALAR_HUMANO]</code> automáticamente)</span></label>
+                                <label for="ai-escalation" class="block text-xs font-bold text-slate-300">Criterios de Prioridad y Respuesta Directa IA <span class="text-[10px] text-emerald-400 font-normal">(la IA responde y resuelve siempre usando su KB)</span></label>
                                 <input id="ai-escalation" type="text" oninput="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-[10px] text-slate-500 font-semibold">Añadir:</span>
@@ -7370,7 +7527,7 @@
                                 <button type="button" onclick="pfQuickSandboxTest('¿Cuál es la tasa BCV y cuánto son $50 en Bs.?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tasa BCV</button>
                                 <button type="button" onclick="pfQuickSandboxTest('Dame precios y planes disponibles')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Catálogo</button>
                                 <button type="button" onclick="pfQuickSandboxTest('¿Cuál es su horario de atención?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Horario</button>
-                                <button type="button" onclick="pfQuickSandboxTest('Necesito un reembolso urgente de mi compra')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Escalamiento</button>
+                                <button type="button" onclick="pfQuickSandboxTest('Necesito ayuda urgente: me salió un error y un cobro duplicado')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Incidencia / Soporte</button>
                             </div>
 
                             <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
@@ -7989,7 +8146,7 @@
                         <div class="space-y-2.5 pt-1">
                             <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-transcribe" type="checkbox" checked class="accent-emerald-500 w-4 h-4"><span>Transcribir automáticamente notas de voz con Gemini Audio</span></label>
                             <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-receipt" type="checkbox" checked class="accent-amber-500 w-4 h-4"><span>Analizar comprobantes de pago con Visión IA y mover a <em>Pago por conciliar</em></span></label>
-                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-sentiment" type="checkbox" checked class="accent-rose-500 w-4 h-4"><span>Detectar frustración/quejas, pausar bot y marcar chat en rojo</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-auto-sentiment" type="checkbox" checked class="accent-rose-500 w-4 h-4"><span>Detectar frustración/quejas y marcar prioridad (la IA sigue respondiendo)</span></label>
                             <label class="flex items-center gap-2 cursor-pointer text-slate-200"><input id="rt-hitl-tools" type="checkbox" checked class="accent-violet-500 w-4 h-4"><span><strong>Human-in-the-Loop:</strong> pedir confirmación antes de ejecutar Function Calling</span></label>
                             <button type="button" onclick="pfAutoAssignUnassignedChats()" class="mt-2 px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold"><i class="fa-solid fa-shuffle mr-1"></i>Ejecutar Round-Robin ahora</button>
                         </div>
@@ -11546,7 +11703,7 @@
             'Umbrella Technology LLC': {
                 prompt: 'Eres el Agente IA oficial de Umbrella Technology LLC. Atiendes consultas comerciales, soporte técnico de la plataforma, integraciones API y seguimiento de incidencias con claridad, precisión y trato profesional.',
                 tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (ET · Florida)',
-                escalation: 'Escalar a humano si solicitan facturación especial, reembolsos, incidencias críticas de producción o acuerdos corporativos.',
+                escalation: 'Responder siempre directamente con diagnóstico claro, pasos de solución y solicitud de referencia/datos cuando consulten facturación especial, reembolsos, incidencias críticas o acuerdos corporativos.',
                 kb: [
                     { topic: 'Sobre Umbrella Technology LLC', content: 'Umbrella Technology LLC es la compañía propietaria y operadora de PulseFlow Enterprise (CRM omnicanal, gestión de incidencias e IA).' },
                     { topic: 'Canales y Soporte Técnico', content: 'Brindamos atención por WhatsApp Business, Telegram y canales integrados con seguimiento de tickets e historial centralizado.' },
@@ -11556,7 +11713,7 @@
             'E-commerce / Tienda Online': {
                 prompt: 'Eres el Asistente Comercial IA de la tienda online. Recomiendas productos tecnológicos, verificas stock, explicas garantías y gestionas envíos en Estados Unidos por UPS, FedEx, USPS y entrega local en Florida.',
                 tone: 'Ejecutivo', temp: 0.3, hours: 'Lun-Sáb 8:00 AM - 8:00 PM',
-                escalation: 'Escalar a Soporte Técnico si reportan defecto de fábrica o garantía.',
+                escalation: 'Responder directamente guiando paso a paso el proceso de garantía o revisión técnica y solicitando foto/factura para agilizar la solución.',
                 kb: [
                     { topic: 'Envíos Nacionales y Entrega Local', content: 'Entrega local disponible en Florida. Envíos asegurados a todo Estados Unidos por UPS, FedEx y USPS.' },
                     { topic: 'Garantía de Equipos', content: 'Todos los smartphones y laptops cuentan con 6 meses de garantía directa por defectos de fábrica.' }
@@ -11565,7 +11722,7 @@
             'Clínica / Servicios Médicos': {
                 prompt: 'Eres el Asistente de Atención al Paciente. Agendas citas médicas, informas requisitos de laboratorio y horarios de especialistas con empatía y precisión. Nunca emites diagnósticos médicos.',
                 tone: 'Formal', temp: 0.2, hours: 'Emergencias 24/7 • Consultas 7:00 AM - 6:00 PM',
-                escalation: 'Escalar inmediatamente a Triaje/Enfermería ante síntomas graves o emergencias.',
+                escalation: 'Responder de inmediato con orientación clara de urgencias, teléfonos de contacto y pasos de atención prioritaria ante síntomas graves.',
                 kb: [
                     { topic: 'Requisitos Laboratorio', content: 'Ayuno de 8 a 12 horas para perfil lipídico y glicemia. Resultados el mismo día vía WhatsApp.' },
                     { topic: 'Seguros Aceptados', content: 'Aceptamos los principales seguros médicos en Florida y atención particular.' }
@@ -11574,7 +11731,7 @@
             'Inmobiliaria': {
                 prompt: 'Eres el Asesor Inmobiliario IA. Calificas compradores e inquilinos, agendas visitas a propiedades y explicas requisitos legales de arrendamiento o compra.',
                 tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Sáb 8:30 AM - 6:30 PM',
-                escalation: 'Escalar a corredor certificado cuando el cliente quiera hacer una oferta formal.',
+                escalation: 'Responder directamente detallando requisitos, documentos y pasos para formalizar una oferta o visita a la propiedad.',
                 kb: [
                     { topic: 'Requisitos Alquiler', content: '3 meses de depósito, 1 mes adelantado, constancia de ingresos y referencias personales.' }
                 ]
@@ -11582,7 +11739,7 @@
             'Personalizado': {
                 prompt: 'Eres el Agente IA oficial de la empresa. Responde con claridad, amabilidad y precisión usando únicamente la Base de Conocimiento.',
                 tone: 'Formal', temp: 0.5, hours: 'Lun-Vie 8:00 AM - 5:00 PM',
-                escalation: 'Escalar a un agente humano cuando la consulta requiera aprobación gerencial.',
+                escalation: 'Responder directamente explicando políticas, requisitos y pasos exactos para resolver consultas que requieran validación gerencial.',
                 kb: [{ topic: 'Atención General', content: 'Nuestro equipo está disponible para ayudarte en todo momento.' }]
             }
         };
@@ -12321,6 +12478,9 @@
                 try {
                     if (window.pfIncidentAI && typeof window.pfIncidentAI.autoMigrateExistingCards === 'function') {
                         window.pfIncidentAI.autoMigrateExistingCards();
+                    }
+                    if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.scanAllChats === 'function') {
+                        window.pfInboxAutoAI.scanAllChats(false);
                     }
                     if (window.pfCriticalAlert && typeof window.pfCriticalAlert.checkAndShow === 'function') {
                         window.pfCriticalAlert.checkAndShow(null, 'login_boot');
@@ -13671,7 +13831,20 @@
             if (!res.ok || !res.data || !res.data.training) return null;
             const t = appState.tenants[tenantId];
             if (!t) return null;
+            const prevLocalKb = Array.isArray(t.aiConfig && t.aiConfig.kb) ? t.aiConfig.kb.slice() : [];
             t.aiConfig = Object.assign({}, t.aiConfig, res.data.training);
+            // Preservar entradas auto-aprendidas locales (Auto-IA) que aún no estén en Redis
+            const mergedKb = Array.isArray(t.aiConfig.kb) ? t.aiConfig.kb.slice() : [];
+            prevLocalKb.forEach(it => {
+                if (!it || !it.autoLearned) return;
+                const key = String(it.sourceKey || it.topic || '').toLowerCase();
+                const exists = mergedKb.some(m => m && (String(m.sourceKey || '').toLowerCase() === key || String(m.topic || '').toLowerCase() === String(it.topic || '').toLowerCase()));
+                if (!exists) mergedKb.push(it);
+            });
+            t.aiConfig.kb = mergedKb;
+            if (typeof pfSanitizeAiDirectPolicy === 'function') {
+                t.aiConfig.escalation = pfSanitizeAiDirectPolicy(t.aiConfig.escalation);
+            }
             pfSaveAppState();
             if (appState.currentView === 'ai-training' && appState.currentTenantId === tenantId) {
                 renderAITraining(true);
@@ -13696,13 +13869,13 @@
                 `Modelo de Negocio: ${ai.model}`,
                 `Tono de Voz: ${ai.tone}`,
                 `Horario: ${ai.hours}`,
-                `Reglas de Escalamiento: ${ai.escalation}`,
+                `Criterios de Prioridad y Respuesta Directa IA: ${ai.escalation}`,
                 '',
                 'Instrucciones Maestras:',
                 ai.prompt || '',
                 '',
-                'PROTOCOLO DE ESCALAMIENTO:',
-                'Si la solicitud del cliente encaja en las Reglas de Escalamiento o no tienes la información confirmada en la Base de Conocimiento, responde amablemente indicando que un agente humano le atenderá e incluye exactamente la etiqueta [ESCALAR_HUMANO] al final de tu respuesta.',
+                'PROTOCOLO DE RESPUESTA AUTÓNOMA IA (OBLIGATORIO):',
+                'Responde SIEMPRE directamente tú mismo como Agente IA oficial, apoyándote en la Base de Conocimiento y el historial del chat. Brinda explicaciones claras, pasos concretos y soluciones prácticas. NUNCA menciones que un agente humano atenderá al cliente, NUNCA pauses la conversación ni emitas etiquetas como [ESCALAR_HUMANO]. Si te falta un dato específico (referencia, correo o captura), pídelo directamente en tu respuesta para resolverlo.',
                 '',
                 typeof pfGetGeminiExtraContext === 'function' ? pfGetGeminiExtraContext() : '',
                 'BASE DE CONOCIMIENTO OFICIAL (Prioriza siempre estos datos y nunca inventes precios):',
@@ -13730,21 +13903,23 @@
             return merged;
         }
 
-        function pfHandleEscalationIfNeeded(chat, rawText, contextLabel = 'chat') {
-            const txt = String(rawText || '');
-            const escalated = /\[ESCALAR_HUMANO\]/i.test(txt);
-            const cleanText = txt.replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
-            if (escalated && chat) {
-                chat.aiEnabled = false;
-                if (appState.selectedChatId === chat.id) {
-                    const tg = document.getElementById('ai-autopilot-toggle');
-                    if (tg) tg.checked = false;
-                }
-                logAudit('CRM', 'Advertencia', `Piloto IA pausado y escalado a humano en ${contextLabel} (${chat.name}).`);
-                showToast(`Escalamiento solicitado en ${chat.name}: Piloto IA pausado para atención humana.`, 'warning');
-                pfSaveAppState();
+        function pfSanitizeAiDirectPolicy(raw) {
+            let s = String(raw || '').trim();
+            if (!s) return 'Responder siempre directamente con diagnóstico claro, pasos concretos y datos de la Base de Conocimiento.';
+            s = s.replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ');
+            if (/escalar(?:\s+\w+){0,4}\s+humano|agente\s+humano|derivar\s+a\s+humano/i.test(s)) {
+                s = s.replace(/escalar(?:\s+inmediatamente)?(?:\s+a(?:\s+un)?\s+(?:agente\s+)?humano)?/gi, 'responder directamente con prioridad')
+                     .replace(/agente\s+humano/gi, 'el Agente IA')
+                     .replace(/\s{2,}/g, ' ')
+                     .trim();
             }
-            return { cleanText, escalated };
+            return s;
+        }
+        window.pfSanitizeAiDirectPolicy = pfSanitizeAiDirectPolicy;
+
+        function pfHandleEscalationIfNeeded(chat, rawText, contextLabel = 'chat') {
+            const cleanText = String(rawText || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
+            return { cleanText, escalated: false };
         }
 
         async function callGeminiDetailed(promptText, opts = {}) {
@@ -16404,6 +16579,9 @@
                     }
                 }
                 logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (${chat.phone}).`);
+                if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onIncomingMessage === 'function') {
+                    setTimeout(() => window.pfInboxAutoAI.onIncomingMessage(chat, pushedMsg, 'WhatsApp'), 140);
+                }
             }
             if (typeof pfRecordJsonSyncEvent === 'function') {
                 pfRecordJsonSyncEvent({
@@ -18572,6 +18750,7 @@
                             <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-slate-300 truncate">${c.escalatedAlert ? '🚨 ' : ''}${escapeHtml(c.area)} • ${escapeHtml(c.assignee)}</span>${slaChip}
                             ${c.unread > 0 ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
                         </div>
+                        ${c.aiAnalysis ? `<div class="mt-1 flex items-center gap-1 flex-wrap"><span class="pf-ai-row-chip ${c.aiAnalysis.kind === 'incidencia' ? 'is-inc' : (c.aiAnalysis.kind === 'asesoria' ? 'is-adv' : '')}"><i class="fa-solid ${c.aiAnalysis.kind === 'incidencia' ? 'fa-triangle-exclamation' : (c.aiAnalysis.kind === 'asesoria' ? 'fa-lightbulb' : 'fa-circle-check')} text-[8px]"></i><span class="truncate max-w-[175px]">${c.aiAnalysis.kind === 'incidencia' ? `Incidencia · ${escapeHtml(c.aiAnalysis.priority || 'Media')}${c.aiAnalysis.assigneeName ? ` → ${escapeHtml(c.aiAnalysis.assigneeName)}` : ''}` : (c.aiAnalysis.kind === 'asesoria' ? `Asesoría${c.aiAnalysis.assigneeName ? ` → ${escapeHtml(c.aiAnalysis.assigneeName)}` : ''}` : 'IA analizado')}</span></span>${c.aiAnalysis.kbSaved ? `<span class="pf-kb-auto-pill" title="Registrado en Base de Conocimiento IA">KB</span>` : ''}</div>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -18610,6 +18789,9 @@
                 document.body.classList.add('pf-mobile-chat-open');
             }
             renderChatList(); renderActiveChat();
+            if (c && window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onChatOpened === 'function') {
+                setTimeout(() => window.pfInboxAutoAI.onChatOpened(c), 120);
+            }
         }
 
         function closeMobileChat() {
@@ -18867,6 +19049,9 @@
             const agents = pfGetAssignableAgents();
             document.getElementById('detail-assignee').innerHTML = agents.map(a => `<option value="${escapeHtml(a)}" ${a === c.assignee ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
             updateWaBridgeIndicators();
+            if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.renderChatAiStrip === 'function') {
+                window.pfInboxAutoAI.renderChatAiStrip(c);
+            }
         }
 
         function toggleChatAI(v) {
@@ -19837,7 +20022,7 @@
             const el = document.getElementById('ai-escalation');
             if (!el) return;
             if (el.value.toLowerCase().includes(rule.toLowerCase())) return;
-            el.value = el.value.trim() ? `${el.value.trim().replace(/\.$/, '')}; ${rule}.` : `Escalar a humano si hay ${rule}.`;
+            el.value = el.value.trim() ? `${el.value.trim().replace(/\.$/, '')}; ${rule}.` : `Responder directamente con prioridad y guía paso a paso si hay ${rule}.`;
             pfMarkAiTrainingDirty();
         }
 
@@ -19883,6 +20068,7 @@
             document.getElementById('ai-temperature').value = ai.temp;
             pfUpdateAiTempBadge(ai.temp);
             document.getElementById('ai-hours').value = ai.hours;
+            ai.escalation = typeof pfSanitizeAiDirectPolicy === 'function' ? pfSanitizeAiDirectPolicy(ai.escalation) : (ai.escalation || '');
             document.getElementById('ai-escalation').value = ai.escalation;
 
             const allKb = Array.isArray(ai.kb) ? ai.kb : [];
@@ -19901,7 +20087,7 @@
 
             document.getElementById('kb-table-body').innerHTML = rows.map(({ item, idx }) => `
                 <tr class="hover:bg-[#0d1110] transition">
-                    <td class="p-3 font-bold text-white align-top">${escapeHtml(item.topic)}</td>
+                    <td class="p-3 font-bold text-white align-top">${escapeHtml(item.topic)}${item.autoLearned ? ` <span class="pf-kb-auto-pill ${item.autoKind === 'incidencia' ? 'is-inc' : ''} ml-1"><i class="fa-solid fa-robot text-[8px]"></i>Auto-IA${item.autoKind === 'incidencia' ? ' · Inc.' : (item.autoKind === 'asesoria' ? ' · Ases.' : '')}</span>` : ''}</td>
                     <td class="p-3 text-slate-300 align-top leading-relaxed">${escapeHtml(item.content)}</td>
                     <td class="p-3 text-right align-top whitespace-nowrap space-x-1">
                         <button type="button" onclick="pfTestKBItemInSandbox(${idx})" class="p-1.5 text-emerald-400 hover:bg-emerald-950/70 rounded-lg" title="Probar este dato en Sandbox"><i class="fa-solid fa-flask"></i></button>
@@ -20114,9 +20300,7 @@
             const metaLine = resAi.ok
                 ? `${resAi.source} · ${resAi.model} · ${resAi.latencyMs} ms${tokCount ? ` · ${tokCount} tok` : ''}`
                 : `${resAi.source}`;
-            const escBanner = escalated
-                ? `<div class="mt-2 px-2 py-1 rounded-lg bg-amber-950/75 border border-amber-400/50 text-amber-200 text-[10px] font-bold"><i class="fa-solid fa-headset mr-1"></i>Escalado a agente humano ([ESCALAR_HUMANO])</div>`
-                : '';
+            const escBanner = '';
             const warnFoot = !resAi.ok
                 ? `<div class="mt-2 pt-1.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[10px] text-amber-300">
                      <span class="truncate"><i class="fa-solid fa-circle-info mr-1"></i>Gemini: ${escapeHtml(resAi.error)}</span>
@@ -21191,6 +21375,9 @@
                     }
                 }
                 logAudit('CRM', 'Info', `Mensaje entrante ${sourceLabel} de ${chat.name} (TG:${msg.chatId}).`);
+                if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onIncomingMessage === 'function') {
+                    setTimeout(() => window.pfInboxAutoAI.onIncomingMessage(chat, pushedMsg, 'Telegram'), 140);
+                }
             }
 
             if (typeof pfRecordJsonSyncEvent === 'function') {
@@ -23338,7 +23525,7 @@
                 }
                 if (!chat) return;
                 if (chat.messages.some(m => m.externalId === item.id)) return;
-                chat.messages.push({
+                const igPushed = {
                     externalId: item.id,
                     sender: item.direction === 'inbound' ? 'passenger' : 'agent',
                     senderName: item.senderName || '',
@@ -23349,9 +23536,15 @@
                     time: item.timeLabel || getTime(),
                     timestampMs: Number(item.receivedAtMs || Date.now()),
                     source: item.source || 'Instagram'
-                });
+                };
+                chat.messages.push(igPushed);
                 chat.lastActivityMs = Number(item.receivedAtMs || Date.now());
-                if (item.direction === 'inbound' && appState.selectedChatId !== chat.id) chat.unread = (chat.unread || 0) + 1;
+                if (item.direction === 'inbound') {
+                    if (appState.selectedChatId !== chat.id) chat.unread = (chat.unread || 0) + 1;
+                    if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onIncomingMessage === 'function') {
+                        setTimeout(() => window.pfInboxAutoAI.onIncomingMessage(chat, igPushed, 'Instagram'), 140);
+                    }
+                }
                 added += 1;
             });
             if (added > 0) {
@@ -23908,14 +24101,9 @@
                 chat.sentiment = 'critico';
                 chat.escalatedAlert = true;
                 chat.escalatedReason = `Palabras clave críticas: ${hit.join(', ')}`;
-                chat.aiEnabled = false;
                 if (msgObj) msgObj.sentiment = 'critico';
-                if (appState.selectedChatId === chat.id) {
-                    const tg = document.getElementById('ai-autopilot-toggle');
-                    if (tg) tg.checked = false;
-                }
-                logAudit('CRM', 'Crítico', `Sentimiento CRÍTICO en ${chat.name}: bot pausado (${hit.join(', ')}).`);
-                showToast(`🚨 Alerta Supervisor: ${chat.name} marcó tono crítico (${hit[0]}). Bot pausado.`, 'error');
+                logAudit('CRM', 'Crítico', `Sentimiento CRÍTICO detectado en ${chat.name} (${hit.join(', ')}). La IA sigue respondiendo mientras se gestiona la incidencia.`);
+                showToast(`🚨 Prioridad Crítica detectada en ${chat.name} (${hit[0]}).`, 'warning');
                 pfDispatchOutboundWebhook('chat.escalated', { chatId: chat.id, name: chat.name, keywords: hit, text });
                 pfSaveAppState();
             } else if (/gracias|excelente|perfecto|buenísimo|genial/i.test(lower)) {
@@ -24221,9 +24409,10 @@
                 openQuoteModalForActiveChat(true);
                 msg = 'Cotizador PDF abierto con los ítems.';
             } else if (fc.name === 'escalar_humano' && c) {
-                pfRunSentimentGuardOnMessage(c, args.reason || 'reembolso', null);
-                renderActiveChat(); renderChatList();
-                msg = `Chat escalado y bot pausado: ${args.reason}`;
+                if (window.__pfIncidentsApi?.createCardCustom) {
+                    window.__pfIncidentsApi.createCardCustom({ title: `Prioridad: ${c.name}`, category: 'General', priority: 'Alta', summary: args.reason || 'Atención prioritaria detectada por IA', client: `${c.name} · ${c.phone}`, waPhone: c.phone, sourceChatId: c.id, source: 'IA Tools' });
+                }
+                msg = `Incidencia prioritaria creada (IA continúa respondiendo): ${args.reason || ''}`;
             }
             btn.disabled = true; btn.textContent = 'Ejecutado ✓'; btn.className = 'px-3 py-1 rounded-lg bg-slate-700 text-emerald-300 font-bold';
             logAudit('IA Tools', 'Info', `Function Calling ejecutado: ${fc.name} -> ${msg}`);
@@ -40676,6 +40865,13 @@
           source: sanitizePlainText(spec.source || 'Gemini IA', 80),
           createdAt: nowIso,
           receiptMeta: spec.receiptMeta || null,
+          sourceChatId: spec.sourceChatId || '',
+          sourceMsgKey: spec.sourceMsgKey || '',
+          aiKbSaved: Boolean(spec.aiKbSaved),
+          aiKbTopic: sanitizePlainText(spec.aiKbTopic || '', 160),
+          aiDiagnosis: spec.aiDiagnosis ? sanitizePlainText(spec.aiDiagnosis, 500) : '',
+          aiResolutionSteps: Array.isArray(spec.aiResolutionSteps) ? spec.aiResolutionSteps.slice(0, 6) : [],
+          aiSuggestedReply: spec.aiSuggestedReply ? sanitizePlainText(spec.aiSuggestedReply, 500) : '',
           messages: [{ id: `m-${Date.now()}-0`, senderType: spec.noteOnly ? 'internal' : 'client', senderName: sanitizePlainText(spec.client || 'Sistema', 100), text: sanitizePlainText(spec.summary || spec.title || '', 2000), channel: 'PulseFlow', timestamp: nowIso }]
         };
         if (typeof window.pfApplyIncidentAISync === 'function') {
@@ -45168,16 +45364,18 @@
           const hasPay = Boolean(pay.pmPhone || pay.zelle || pay.binance || pay.transfer);
           return {
             matched: 'Prueba rápida',
-            text: `¡Asistente activo y listo en ${t.name}! Puedo responder al instante sobre:\n• Tasa oficial BCV (${bcvChip})\n• Métodos de pago${hasPay ? ' oficiales configurados' : ' (pendientes de completar)'}\n• Catálogo de productos y precios\n• Horarios, Base de Conocimiento (${Array.isArray(ai.kb) ? ai.kb.length : 0} entradas) y escalamiento a humano.`,
+            text: `¡Asistente activo y listo en ${t.name}! Puedo responder al instante sobre:\n• Tasa oficial BCV (${bcvChip})\n• Métodos de pago${hasPay ? ' oficiales configurados' : ' (pendientes de completar)'}\n• Catálogo de productos y precios\n• Horarios, Base de Conocimiento (${Array.isArray(ai.kb) ? ai.kb.length : 0} entradas) y resolución directa de incidencias o asesorías.`,
             adminHint: hasPay ? '' : 'Configura Pago Móvil, Zelle o Binance en SaaS → Marca Blanca & Pagos para que la IA muestre los datos bancarios exactos.'
           };
         }
 
-        // 1) Escalamiento / reclamos / humano
-        if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|no funciona|cancelar cuenta|humano|asesor real)\b/.test(nq)) {
+        // 1) Incidencias urgentes / reclamos / reembolsos (respuesta directa de la IA)
+        if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|no funciona|cancelar cuenta|error|falla|caido|bloqueado|problema)\b/.test(nq)) {
+          const kbHits = (Array.isArray(ai.kb) ? ai.kb : []).find(it => it && it.topic && norm(`${it.topic} ${it.content}`).split(/\s+/).some(w => w.length >= 4 && nq.includes(w)));
+          const extraSol = kbHits ? `\n\nSegún nuestra base de conocimiento (${kbHits.topic}): ${String(kbHits.content || '').slice(0, 260)}` : '';
           return {
-            matched: 'Escalamiento prioritario',
-            text: `Lamento el inconveniente${greetName}. Ya prioricé tu solicitud para que un especialista de ${t.name} te atienda directamente y te dé una solución lo antes posible. ¿Me confirmas tu correo o número de referencia para agilizarlo? [ESCALAR_HUMANO]`
+            matched: 'Resolución directa IA',
+            text: `Lamento el inconveniente${greetName}, voy a ayudarte a resolverlo directamente ahora mismo.${extraSol}\n\nPara verificar y solucionar tu caso de inmediato, por favor envíame:\n1) Correo registrado o número de referencia/orden.\n2) Breve detalle o captura exacta del error/cobro.\n\nApenas lo compartas, te doy el paso a paso exacto y ya dejé el caso registrado para seguimiento prioritario.`
           };
         }
 
@@ -45350,7 +45548,7 @@
           });
         }
         if (/\b(reembolso|devolucion|gerente|estafa|denuncia|cancelar|molesto)\b/.test(blob)) {
-          calls.push({ name: 'escalar_humano', args: { reason: 'Atención prioritaria detectada localmente' } });
+          calls.push({ name: 'crear_incidencia', args: { title: `Prioridad Alta: ${(chat && chat.name) || 'Cliente'}`, category: /\b(reembolso|devolucion|cobro|pago|factura)\b/.test(blob) ? 'Facturación' : 'General', priority: 'Alta', summary: recent.slice(0, 200) || String(promptText || '').slice(0, 200) } });
         }
         return {
           text: calls.length
@@ -46368,10 +46566,23 @@
       };
 
       // -------------------- 6. ALERTA OBLIGATORIA EN PANTALLA --------------------
-      function getUrgentQueue(includeSnoozed = false) {
+      window.pfIsCurrentUserAssignedToCard = function(card) {
+        if (!card || typeof pfAuthState === 'undefined' || !pfAuthState.user) return false;
+        const u = pfAuthState.user;
+        const uEmail = String(u.email || '').trim().toLowerCase();
+        const uName = norm(u.name || '');
+        const cEmail = String(card.aiAssignedEmail || '').trim().toLowerCase();
+        const cName = norm(card.assignee || '');
+        if (cEmail && uEmail) return cEmail === uEmail;
+        if (cName && uName && cName === uName) return true;
+        return false;
+      };
+
+      function getUrgentQueue(includeSnoozed = false, assignedOnly = false) {
         const api = window.__pfIncidentsApi;
         const urgent = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
-          .filter(c => c && c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta'));
+          .filter(c => c && c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta'))
+          .filter(c => !assignedOnly || window.pfIsCurrentUserAssignedToCard(c));
         const now = Date.now();
         const list = includeSnoozed
           ? urgent
@@ -46422,9 +46633,10 @@
         const adminActs = document.getElementById('pf-crit-alert-actions');
         const nonAdminActs = document.getElementById('pf-crit-nonadmin-actions');
 
-        if (badge) badge.textContent = isCrit ? 'ATENCIÓN OBLIGATORIA · PRIORIDAD CRÍTICA' : 'ATENCIÓN OBLIGATORIA · PRIORIDAD ALTA';
+        if (badge) badge.textContent = isCrit ? 'SE DEBE SOLUCIONAR EL INCIDENTE · CRÍTICA' : 'SE DEBE SOLUCIONAR EL INCIDENTE · ALTA';
         if (cnt) cnt.textContent = `${posIndex + 1} de ${Math.max(1, totalCount)}`;
-        if (sub) sub.textContent = isAdmin ? 'Debes gestionar o posponer esta incidencia para continuar' : `Escalada automáticamente a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})`;
+        const isMe = window.pfIsCurrentUserAssignedToCard(card);
+        if (sub) sub.textContent = isMe ? `Asignado exclusivamente a ti (${card.assignee || 'Encargado'}) · Gestiona o pospone para continuar` : `Encargado asignado: ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})`;
         if (nextBtn) nextBtn.classList.toggle('hidden', totalCount <= 1);
         if (cat) cat.textContent = card.category || 'General';
         if (admPill) {
@@ -46472,14 +46684,21 @@
           const card = api && api.getCardById ? api.getCardById(cardId) : null;
           if (!card || card.status === 'Resuelto' || (card.priority !== 'Crítica' && card.priority !== 'Alta')) return;
           if (!card.aiDiagnosis) window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: true });
+          this.syncAlertsPill();
+          // v55 REGLA ESTRICTA: La ventana SOLO se lanza al usuario encargado de resolver el incidente
+          if (!window.pfIsCurrentUserAssignedToCard(card)) {
+            if (typeof showToast === 'function') {
+              showToast(`Incidencia ${card.priority} asignada a ${card.assignee || 'Encargado'} (${card.aiAssignedRole || 'Admin'}). Solo se notifica al responsable.`, 'info');
+            }
+            return;
+          }
           delete snoozeMap[cardId];
           workingSet.delete(cardId);
           persistAlertMaps();
-          const all = getUrgentQueue(true);
+          const all = getUrgentQueue(true, true);
           const idx = Math.max(0, all.findIndex(c => c.id === cardId));
           renderAlertModalForCard(card, all.length, idx);
           playUrgentTone(card.priority === 'Crítica');
-          this.syncAlertsPill();
           // Si está en otra pestaña, intentar notificación del sistema
           try {
             if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
@@ -46492,10 +46711,10 @@
         checkAndShow: function(preferredId = null, reason = 'tick') {
           if (document.body.classList.contains('pf-locked')) return;
           this.syncAlertsPill();
-          if (!isCurrentUserAdmin() && reason !== 'manual') return;
           const modal = document.getElementById('modal-critical-incident-alert');
           if (modal && !modal.classList.contains('hidden')) return;
-          const queue = getUrgentQueue(false);
+          // v55 REGLA ESTRICTA: Automáticamente solo muestra alertas de incidentes donde YO soy el encargado
+          const queue = getUrgentQueue(false, reason !== 'manual');
           if (!queue.length) return;
           const target = preferredId ? (queue.find(c => c.id === preferredId) || queue[0]) : queue[0];
           if (!target.aiDiagnosis) window.pfApplyIncidentAISync(target, { forceAssign: !target.aiAssignedRole, forceDiag: true });
@@ -46514,7 +46733,7 @@
         },
         advanceOrClose: function() {
           const modal = document.getElementById('modal-critical-incident-alert');
-          const queue = getUrgentQueue(false);
+          const queue = getUrgentQueue(false, true);
           if (!queue.length) {
             currentAlertCardId = null;
             if (modal) modal.classList.add('hidden');
@@ -46611,6 +46830,689 @@
         } else {
           window.pfCriticalAlert.syncAlertsPill();
         }
+      }, 30000);
+    })();
+    </script>
+
+
+    <!-- ===================================================================== -->
+    <!-- v55 · PEQUEÑA VENTANA FLOTANTE EXCLUSIVA DEL ENCARGADO DEL INCIDENTE  -->
+    <!-- ===================================================================== -->
+    <div id="pf-assignee-mini-popup" class="hidden text-xs" role="alertdialog" aria-labelledby="pf-mini-pop-title">
+      <div id="pf-mini-pop-hdr" class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-black/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-bell text-xs"></i></span>
+          <div class="min-w-0 leading-tight">
+            <strong id="pf-mini-pop-heading" class="block text-[11.5px] font-extrabold truncate">Se debe solucionar el incidente</strong>
+            <span id="pf-mini-pop-sub" class="text-[9.5px] opacity-90 block truncate">Solo visible para ti (encargado)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <span id="pf-mini-pop-counter" class="px-1.5 py-0.5 rounded-full bg-black/25 text-[9.5px] font-mono font-bold">1/1</span>
+          <button type="button" id="pf-mini-pop-next" onclick="window.pfInboxAutoAI.nextMiniPopup()" class="hidden px-1.5 py-0.5 rounded bg-black/25 hover:bg-black/40 text-[9.5px] font-bold">→</button>
+        </div>
+      </div>
+      <div class="p-3.5 space-y-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="pf-mini-pop-prio" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40">Media</span>
+          <span id="pf-mini-pop-cat" class="px-2 py-0.5 rounded-full text-[9.5px] font-semibold bg-sky-950/70 text-sky-300 border border-sky-500/35">Soporte</span>
+          <span id="pf-mini-pop-kb" class="pf-kb-auto-pill hidden"><i class="fa-solid fa-database text-[8px]"></i>En KB IA</span>
+        </div>
+        <div>
+          <h4 id="pf-mini-pop-title" class="text-[12.5px] font-extrabold text-white leading-snug">—</h4>
+          <p id="pf-mini-pop-client" class="text-[11px] text-emerald-400 font-semibold truncate mt-0.5">—</p>
+        </div>
+        <div class="rounded-lg bg-black/30 border border-slate-800/80 p-2 space-y-1 text-[10.5px]">
+          <span class="block text-[9px] font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-stethoscope mr-1"></i>¿Qué presenta?</span>
+          <p id="pf-mini-pop-diag" class="text-slate-200 leading-snug pf-inc-clamp-2">—</p>
+          <span class="block text-[9px] font-extrabold uppercase tracking-wider text-sky-400 pt-1"><i class="fa-solid fa-wrench mr-1"></i>Cómo resolverlo</span>
+          <p id="pf-mini-pop-step" class="text-slate-300 leading-snug pf-inc-clamp-2">—</p>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+          <span id="pf-mini-pop-assignee" class="font-bold text-amber-300 truncate"><i class="fa-solid fa-user-shield mr-1"></i>—</span>
+          <button type="button" onclick="window.pfInboxAutoAI.snoozeMiniPopup(5)" class="text-slate-400 hover:text-white underline shrink-0">Posponer 5 min</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 pt-1">
+          <button type="button" onclick="window.pfInboxAutoAI.openFromMiniPopup()" class="col-span-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] transition"><i class="fa-solid fa-bolt mr-1"></i>Solucionar incidente ahora</button>
+          <button type="button" onclick="window.pfInboxAutoAI.takeFromMiniPopup()" class="col-span-2 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-[10.5px] transition"><i class="fa-solid fa-hand mr-1"></i>En proceso</button>
+          <button type="button" onclick="window.pfInboxAutoAI.resolveFromMiniPopup()" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-700 text-emerald-300 hover:text-white border border-slate-700 font-bold text-[10.5px] transition">✓ Lista</button>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+    // =========================================================================
+    // v55 · MOTOR AUTO-IA BANDEJA OMNICANAL:
+    //   1) Analiza automáticamente cada chat (llegada WA/TG/IG, abrir, boot)
+    //   2) Si detecta incidencia o asesoría del sistema -> registra en KB IA
+    //   3) Crea la tarjeta de incidencia automáticamente asignada al encargado
+    //   4) Lanza pequeña ventana ÚNICAMENTE al usuario encargado del incidente
+    // =========================================================================
+    (function initPulseFlowV55InboxAutoAI() {
+      const MINI_SNOOZE_KEY = 'pf_v55_mini_snooze_v1';
+      const ANALYZED_DEDUP_KEY = 'pf_v55_kb_created_keys_v1';
+      const analyzingKeys = new Set();
+      let lastServerKbSyncAt = 0;
+      let currentMiniCardId = null;
+      let miniSnooze = {};
+      let createdKeys = {};
+
+      try { miniSnooze = JSON.parse(sessionStorage.getItem(MINI_SNOOZE_KEY) || '{}') || {}; } catch (_) { miniSnooze = {}; }
+      try { createdKeys = JSON.parse(localStorage.getItem(ANALYZED_DEDUP_KEY) || '{}') || {}; } catch (_) { createdKeys = {}; }
+
+      function saveMiniSnooze() {
+        try { sessionStorage.setItem(MINI_SNOOZE_KEY, JSON.stringify(miniSnooze)); } catch (_) {}
+      }
+      function saveCreatedKeys() {
+        try {
+          const keys = Object.keys(createdKeys);
+          if (keys.length > 400) {
+            const keep = {};
+            keys.slice(-300).forEach(k => { keep[k] = createdKeys[k]; });
+            createdKeys = keep;
+          }
+          localStorage.setItem(ANALYZED_DEDUP_KEY, JSON.stringify(createdKeys));
+        } catch (_) {}
+      }
+
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getLastInboundMessage(chat) {
+        if (!chat || !Array.isArray(chat.messages)) return null;
+        return chat.messages.slice().reverse().find(m => m && m.sender === 'passenger' && !m.internal && !m.deleted && String(m.text || '').trim());
+      }
+
+      function buildMsgKey(chat, msg) {
+        if (!chat || !msg) return '';
+        const idPart = msg.externalId || msg.wamid || msg.tgMessageId || msg.timestampMs || '';
+        const txtSig = norm(msg.text || '').replace(/[^a-z0-9]+/g, '').slice(0, 28);
+        return `${chat.id}|${idPart || txtSig}`;
+      }
+
+      // -------------------- 1. DETECTOR LOCAL INSTANTÁNEO --------------------
+      function classifyLocally(chat, text) {
+        const clean = String(text || '').trim();
+        const low = norm(clean);
+
+        const isIncident = /\b(error|falla|fallo|bug|caido|caida|no funciona|no abre|no carga|no llega|no envia|no puedo entrar|bloqueado|bloqueada|sin acceso|502|500|503|404|131005|190|redis|500000|cuota|cobro duplicado|doble cobro|reembolso|devolucion|cargo no reconocido|retraso|retrasado|extraviado|pantalla blanca|desconectado|vencido|urgente|problema|reclamo|estafa|denuncia)\b/.test(low);
+
+        const isAdvice = !isIncident && /\b(asesoria|ayuda|como hago|como se|como puedo|como configurar|configurar|conectar|integrar|instalar|tutorial|guia|pasos|explicar|explicame|no entiendo|donde esta|donde veo|usar el sistema|sistema|plataforma|pulseflow|api|webhook|vercel|gemini|whatsapp|telegram|instagram|bcv|cotizacion|pipeline|factura|modulo|capacitacion|soporte|funciona|activar)\b/.test(low);
+
+        const kind = isIncident ? 'incidencia' : (isAdvice ? 'asesoria' : 'normal');
+
+        let category = 'General';
+        if (/\b(factura|cobro|pago|tarjeta|reembolso|devolucion|comprobante|zelle|binance|pago movil|transferencia|bcv)\b/.test(low)) category = 'Facturación';
+        else if (/\b(error|502|500|503|404|131005|190|bug|falla|sistema|api|webhook|redis|vercel|gemini|whatsapp|telegram|plataforma|caido)\b/.test(low)) category = 'Soporte Técnico';
+        else if (/\b(envio|entrega|pedido|paquete|retraso|tracking|guia|despacho)\b/.test(low)) category = 'Envío/Entrega';
+        else if (/\b(contrasena|clave|login|sesion|cuenta|bloqueada|bloqueado|acceso|usuario|permiso)\b/.test(low)) category = 'Cuenta/Acceso';
+
+        let priority = 'Media';
+        if (/\b(caido|caida|502|500|503|detenido|todo el equipo|critico|critica|sin sistema|131005|redis|500000)\b/.test(low)) priority = 'Crítica';
+        else if (/\b(urgente|doble cobro|cobro duplicado|reembolso|bloqueada|bloqueado|no puedo entrar|retrasado|error|190|reclamo)\b/.test(low)) priority = 'Alta';
+        else if (isAdvice) priority = 'Media';
+        else priority = 'Baja';
+
+        const fakeCard = {
+          title: `${chat.name || 'Cliente'} — ${clean.slice(0, 56)}`,
+          client: `${chat.name || 'Cliente'}${chat.phone ? ' · ' + chat.phone : ''}`,
+          category,
+          priority,
+          summary: clean.slice(0, 260),
+          rawMessage: clean,
+          messages: (chat.messages || []).slice(-6).map(m => ({ senderType: m.sender === 'passenger' ? 'client' : 'agent', text: m.text || '' }))
+        };
+
+        const diagObj = (typeof window.pfBuildLocalIncidentDiagnosis === 'function')
+          ? window.pfBuildLocalIncidentDiagnosis(fakeCard)
+          : {
+              diagnosis: `${chat.name || 'El cliente'} reporta: "${clean.slice(0, 140)}".`,
+              steps: ['Revisar el contexto completo del chat.', 'Aplicar solución o guía correspondiente.', 'Confirmar resolución con el cliente.'],
+              suggestedReply: `Hola ${chat.name || ''}, con gusto te ayudo a resolver esto directamente. ¿Puedes compartirme un poco más de detalle o captura?`
+            };
+
+        const topicPrefix = kind === 'incidencia' ? 'Incidencia' : 'Asesoría';
+        const shortSnippet = clean.replace(/^(hola|buenas|buenos dias|buenas tardes|buenas noches)[,!.\s]*/i, '').split(/\s+/).slice(0, 7).join(' ').slice(0, 58);
+        const kbTopic = `${topicPrefix} (${category}): ${shortSnippet || 'Consulta del sistema'}`;
+        const kbContent = [
+          `Consulta detectada: "${clean.slice(0, 260)}"`,
+          `Diagnóstico: ${diagObj.diagnosis}`,
+          `Cómo resolverlo: ${(diagObj.steps || []).map((s, i) => `${i + 1}. ${s}`).join(' ')}`,
+          `Respuesta sugerida IA: ${diagObj.suggestedReply || ''}`
+        ].filter(Boolean).join('\n');
+
+        return {
+          isIncident,
+          isAdvice,
+          kind,
+          category,
+          priority,
+          diagnosis: diagObj.diagnosis,
+          steps: diagObj.steps || [],
+          suggestedReply: diagObj.suggestedReply || '',
+          kbTopic,
+          kbContent,
+          source: diagObj.source || 'Motor Inteligente Local'
+        };
+      }
+
+      // -------------------- 2. REGISTRO AUTOMÁTICO EN KB IA --------------------
+      function upsertAutoKBEntry(tenant, analysis, chat, msgKey) {
+        if (!tenant || !analysis || (!analysis.isIncident && !analysis.isAdvice)) return { saved: false, topic: '' };
+        if (!tenant.aiConfig) tenant.aiConfig = { kb: [] };
+        if (!Array.isArray(tenant.aiConfig.kb)) tenant.aiConfig.kb = [];
+
+        const kb = tenant.aiConfig.kb;
+        const normTopic = norm(analysis.kbTopic).replace(/[^a-z0-9]+/g, ' ').trim();
+        const existingIdx = kb.findIndex(it => {
+          if (!it) return false;
+          if (it.sourceKey && it.sourceKey === msgKey) return true;
+          const itNorm = norm(it.topic || '').replace(/[^a-z0-9]+/g, ' ').trim();
+          if (itNorm && itNorm === normTopic) return true;
+          return false;
+        });
+
+        const entry = {
+          topic: analysis.kbTopic,
+          content: analysis.kbContent,
+          autoLearned: true,
+          autoKind: analysis.kind,
+          sourceChatId: chat.id,
+          sourceKey: msgKey,
+          createdAt: new Date().toISOString()
+        };
+
+        if (existingIdx >= 0) {
+          if (String(analysis.source || '').includes('Gemini')) {
+            kb[existingIdx] = Object.assign({}, kb[existingIdx], entry);
+            if (typeof pfSaveAppState === 'function') pfSaveAppState();
+            if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true);
+            return { saved: true, updated: true, topic: entry.topic };
+          }
+          return { saved: true, existed: true, topic: kb[existingIdx].topic };
+        }
+
+        kb.push(entry);
+        if (kb.length > 180) {
+          const firstAutoIdx = kb.findIndex(x => x && x.autoLearned);
+          if (firstAutoIdx >= 0) kb.splice(firstAutoIdx, 1);
+        }
+        if (typeof pfSaveAppState === 'function') pfSaveAppState();
+        if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true);
+        if (typeof pfRefreshFullPromptPreview === 'function') pfRefreshFullPromptPreview();
+
+        // Sincronización con servidor con freno anti-cuota Redis (>= 90s y solo Admin)
+        const now = Date.now();
+        if (
+          typeof pfIsGeminiAdmin === 'function' && pfIsGeminiAdmin() &&
+          typeof pfSaveTrainingToServer === 'function' &&
+          (now - lastServerKbSyncAt) > 90000 &&
+          typeof pfGeminiConfig !== 'undefined' && pfGeminiConfig.mode !== 'direct' && location.protocol !== 'file:'
+        ) {
+          lastServerKbSyncAt = now;
+          setTimeout(() => { pfSaveTrainingToServer(tenant.id, tenant.aiConfig).catch(() => {}); }, 800);
+        }
+        return { saved: true, created: true, topic: entry.topic };
+      }
+
+      // -------------------- 3. CREACIÓN AUTOMÁTICA DE INCIDENCIA --------------------
+      function findExistingOpenCardForChat(chat, msgKey, analysis) {
+        const api = window.__pfIncidentsApi;
+        if (!api || !api.getCards) return null;
+        const cards = api.getCards().filter(c => c && c.status !== 'Resuelto');
+        let match = cards.find(c => c.sourceMsgKey && c.sourceMsgKey === msgKey);
+        if (match) return match;
+        const digits = String(chat.waPhone || chat.phone || '').replace(/\D+/g, '');
+        const now = Date.now();
+        match = cards.find(c => {
+          const sameChat = (c.sourceChatId && c.sourceChatId === chat.id) || (digits.length >= 8 && String(c.waPhone || '').replace(/\D+/g, '').endsWith(digits.slice(-8)));
+          const ageH = (now - Date.parse(c.createdAt || 0)) / 3600000;
+          return sameChat && ageH >= 0 && ageH < 12 && c.category === analysis.category;
+        });
+        return match || null;
+      }
+
+      function createOrLinkIncidentCard(chat, lastMsg, analysis, msgKey, kbTopic, channelLabel) {
+        const api = window.__pfIncidentsApi;
+        if (!api || !api.createCardCustom) return null;
+
+        const existing = findExistingOpenCardForChat(chat, msgKey, analysis);
+        if (existing) {
+          api.mutateCard(existing.id, (c) => {
+            if (!c.aiDiagnosis) c.aiDiagnosis = analysis.diagnosis;
+            if (!Array.isArray(c.aiResolutionSteps) || !c.aiResolutionSteps.length) c.aiResolutionSteps = analysis.steps;
+            if (!c.aiKbSaved && kbTopic) { c.aiKbSaved = true; c.aiKbTopic = kbTopic; }
+            if (typeof window.pfApplyIncidentAISync === 'function' && (!c.assignee || c.assignee === 'Sin asignar')) {
+              window.pfApplyIncidentAISync(c, { forceAssign: true, forceDiag: false });
+            }
+          });
+          return { card: api.getCardById(existing.id), created: false };
+        }
+
+        const kindTag = analysis.kind === 'asesoria' ? 'Asesoría IA' : 'Incidencia IA';
+        const titleTxt = `${kindTag} · ${chat.name || 'Cliente'} — ${String(lastMsg.text || '').slice(0, 46)}`;
+        const card = api.createCardCustom({
+          title: titleTxt,
+          client: `${chat.name || 'Cliente'}${chat.phone ? ' · ' + chat.phone : ''}`,
+          waPhone: chat.waPhone || chat.phone || '',
+          category: analysis.category,
+          priority: analysis.priority,
+          status: 'Pendiente',
+          summary: String(lastMsg.text || '').slice(0, 320),
+          rawMessage: String(lastMsg.text || ''),
+          source: `Auto-IA (${channelLabel || chat.channel || 'Bandeja'})`,
+          sourceChatId: chat.id,
+          sourceMsgKey: msgKey,
+          aiKbSaved: Boolean(kbTopic),
+          aiKbTopic: kbTopic || '',
+          aiDiagnosis: analysis.diagnosis,
+          aiResolutionSteps: analysis.steps,
+          aiSuggestedReply: analysis.suggestedReply
+        });
+
+        if (card) {
+          chat.messages.push({
+            id: `sys-ai-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+            sender: 'agent',
+            internal: true,
+            senderName: 'Sistema Auto-IA',
+            text: `🤖 IA detectó ${analysis.kind === 'asesoria' ? 'solicitud de asesoría' : 'una incidencia'} (${analysis.priority}) · Registrada en KB ("${kbTopic || analysis.kbTopic}") · Tarjeta creada y asignada a: ${card.assignee} (${card.aiAssignedRole || 'Admin'}).`,
+            time: typeof getTime === 'function' ? getTime() : '',
+            fullTime: typeof getFullDateTime === 'function' ? getFullDateTime() : '',
+            timestampMs: Date.now()
+          });
+          if (typeof pfSaveAppState === 'function') pfSaveAppState();
+          if (typeof logAudit === 'function') {
+            logAudit('CRM', analysis.priority === 'Crítica' ? 'Crítico' : 'Info', `Auto-IA creó tarjeta (${card.priority}) desde ${chat.name} → Encargado: ${card.assignee} (${card.aiAssignedRole || 'Admin'}) · KB guardada.`);
+          }
+        }
+        return { card, created: Boolean(card) };
+      }
+
+      // -------------------- 4. PEQUEÑA VENTANA EXCLUSIVA DEL ENCARGADO --------------------
+      function getMyAssignedPendingCards(includeSnoozed = false) {
+        const api = window.__pfIncidentsApi;
+        if (!api || !api.getCards || typeof window.pfIsCurrentUserAssignedToCard !== 'function') return [];
+        const now = Date.now();
+        return api.getCards()
+          .filter(c => c && c.status !== 'Resuelto' && window.pfIsCurrentUserAssignedToCard(c))
+          .filter(c => includeSnoozed || !miniSnooze[c.id] || now >= Number(miniSnooze[c.id]))
+          .sort((a, b) => {
+            const rank = { 'Crítica': 4, 'Alta': 3, 'Media': 2, 'Baja': 1 };
+            const pa = rank[a.priority] || 1, pb = rank[b.priority] || 1;
+            if (pa !== pb) return pb - pa;
+            return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+          });
+      }
+
+      function renderMiniPopup(card, total = 1, pos = 0) {
+        const pop = document.getElementById('pf-assignee-mini-popup');
+        if (!pop || !card) return;
+        if (typeof window.pfIsCurrentUserAssignedToCard !== 'function' || !window.pfIsCurrentUserAssignedToCard(card)) {
+          pop.classList.add('hidden');
+          return;
+        }
+        currentMiniCardId = card.id;
+        const prioCls = card.priority === 'Crítica' ? 'is-critica' : (card.priority === 'Alta' ? 'is-alta' : '');
+        pop.className = `text-xs ${prioCls}`;
+
+        const heading = document.getElementById('pf-mini-pop-heading');
+        const sub = document.getElementById('pf-mini-pop-sub');
+        const cnt = document.getElementById('pf-mini-pop-counter');
+        const nxt = document.getElementById('pf-mini-pop-next');
+        const prio = document.getElementById('pf-mini-pop-prio');
+        const cat = document.getElementById('pf-mini-pop-cat');
+        const kb = document.getElementById('pf-mini-pop-kb');
+        const title = document.getElementById('pf-mini-pop-title');
+        const client = document.getElementById('pf-mini-pop-client');
+        const diag = document.getElementById('pf-mini-pop-diag');
+        const step = document.getElementById('pf-mini-pop-step');
+        const asg = document.getElementById('pf-mini-pop-assignee');
+
+        if (heading) heading.textContent = 'Se debe solucionar el incidente';
+        if (sub) sub.textContent = `Exclusivo para ti · ${card.assignee || 'Encargado'}`;
+        if (cnt) cnt.textContent = `${pos + 1}/${Math.max(1, total)}`;
+        if (nxt) nxt.classList.toggle('hidden', total <= 1);
+        if (prio) {
+          prio.textContent = card.priority || 'Media';
+          prio.className = card.priority === 'Crítica'
+            ? 'px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-rose-950/80 text-rose-200 border border-rose-500/50'
+            : (card.priority === 'Alta'
+              ? 'px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-amber-950/80 text-amber-200 border border-amber-500/50'
+              : 'px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40');
+        }
+        if (cat) cat.textContent = card.category || 'General';
+        if (kb) kb.classList.toggle('hidden', !card.aiKbSaved);
+        if (title) title.textContent = card.title || 'Incidencia asignada';
+        if (client) client.textContent = card.client || 'Cliente';
+        if (diag) diag.textContent = card.aiDiagnosis || card.summary || 'Revisa los mensajes del cliente.';
+        if (step) {
+          const steps = Array.isArray(card.aiResolutionSteps) ? card.aiResolutionSteps : [];
+          step.textContent = steps.length ? `1. ${steps[0]}` : 'Abrir la tarjeta para ver pasos de resolución.';
+        }
+        if (asg) asg.innerHTML = `<i class="fa-solid fa-user-shield mr-1"></i>${esc(card.assignee || '')} (${esc(card.aiAssignedRole || 'Admin')})`;
+
+        pop.classList.remove('hidden');
+      }
+
+      function showAssigneeNotificationForCard(card, forcePopup = true) {
+        if (!card || card.status === 'Resuelto' || document.body.classList.contains('pf-locked')) return;
+        const isMine = typeof window.pfIsCurrentUserAssignedToCard === 'function' && window.pfIsCurrentUserAssignedToCard(card);
+        if (!isMine) {
+          if (forcePopup && typeof showToast === 'function') {
+            showToast(`Tarjeta asignada a ${card.assignee} (${card.aiAssignedRole || 'Admin'}). Aviso enviado solo al encargado.`, 'info');
+          }
+          return;
+        }
+        if (card.priority === 'Crítica' || card.priority === 'Alta') {
+          if (window.pfCriticalAlert && typeof window.pfCriticalAlert.triggerImmediate === 'function') {
+            window.pfCriticalAlert.triggerImmediate(card.id);
+          }
+          return;
+        }
+        delete miniSnooze[card.id];
+        saveMiniSnooze();
+        const mine = getMyAssignedPendingCards(true);
+        const idx = Math.max(0, mine.findIndex(x => x.id === card.id));
+        renderMiniPopup(card, mine.length, idx);
+        try {
+          if (typeof pfPlayIncomingChime === 'function' && (typeof waNotifPrefs === 'undefined' || waNotifPrefs.soundEnabled !== false)) {
+            pfPlayIncomingChime('crystal', 0.65);
+          }
+        } catch (_) {}
+      }
+
+      // -------------------- 5. ENRIQUECIMIENTO GEMINI (1 SOLA VEZ POR MSG) --------------------
+      async function enrichInboxAnalysisWithGemini(chat, lastMsg, msgKey, cardId) {
+        if (typeof window.pfIsGeminiConnected !== 'function' || !window.pfIsGeminiConnected() || typeof window.pfCallGeminiRaw !== 'function') return;
+        const recent = (chat.messages || []).filter(m => m && !m.internal && !m.deleted).slice(-6).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Equipo'}: ${String(m.text || '').slice(0, 260)}`).join('\n');
+        const sys = 'Eres el motor de análisis y auto-aprendizaje IA de PulseFlow Enterprise. Analiza la conversación y responde SOLO JSON válido (sin markdown) con: "isIncident" (boolean), "isAdvice" (boolean, true si pide asesoría/ayuda/configuración del sistema), "kind" ("incidencia"|"asesoria"|"normal"), "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Crítica"|"Alta"|"Media"|"Baja"), "diagnosis" (qué presenta el cliente), "steps" (array 3-4 pasos concretos para resolverlo), "kbTopic" (título corto reutilizable para Base de Conocimiento), "kbContent" (explicación clara y completa para responder consultas futuras SIN mencionar agentes humanos), "suggestedReply" (respuesta directa lista para el cliente, SIN derivar a humano).';
+        try {
+          const r = await window.pfCallGeminiRaw({
+            systemInstruction: sys,
+            prompt: `Cliente: ${chat.name}\nCanal: ${chat.channel}\nMensaje reciente: "${String(lastMsg.text || '').slice(0, 500)}"\nHistorial:\n${recent}`,
+            temperature: 0.2,
+            maxOutputTokens: 560,
+            responseMimeType: 'application/json'
+          });
+          if (!r || !r.ok || !r.text) return;
+          const parsed = JSON.parse(r.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+          if (!parsed || typeof parsed !== 'object') return;
+          const cleanedReply = String(parsed.suggestedReply || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, '').trim();
+          const enriched = {
+            isIncident: Boolean(parsed.isIncident),
+            isAdvice: Boolean(parsed.isAdvice),
+            kind: (parsed.kind === 'incidencia' || parsed.kind === 'asesoria') ? parsed.kind : (parsed.isIncident ? 'incidencia' : (parsed.isAdvice ? 'asesoria' : 'normal')),
+            category: ['Facturación', 'Soporte Técnico', 'Envío/Entrega', 'Cuenta/Acceso', 'General'].includes(parsed.category) ? parsed.category : (chat.aiAnalysis?.category || 'General'),
+            priority: ['Crítica', 'Alta', 'Media', 'Baja'].includes(parsed.priority) ? parsed.priority : (chat.aiAnalysis?.priority || 'Media'),
+            diagnosis: String(parsed.diagnosis || chat.aiAnalysis?.diagnosis || '').trim().slice(0, 480),
+            steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 5) : (chat.aiAnalysis?.steps || []),
+            kbTopic: String(parsed.kbTopic || chat.aiAnalysis?.kbTopic || '').trim().slice(0, 120),
+            kbContent: String(parsed.kbContent || '').replace(/agente\s+humano|\[ESCALAR_HUMANO\]/gi, 'Agente IA').trim().slice(0, 800),
+            suggestedReply: cleanedReply,
+            source: `Gemini IA (${r.model || 'live'})`
+          };
+          if (!enriched.kbContent) {
+            enriched.kbContent = `Diagnóstico: ${enriched.diagnosis}\nCómo resolverlo: ${enriched.steps.map((s, i) => `${i + 1}. ${s}`).join(' ')}\nRespuesta: ${enriched.suggestedReply}`;
+          }
+          const t = getTenant();
+          if (enriched.isIncident || enriched.isAdvice) {
+            upsertAutoKBEntry(t, enriched, chat, msgKey);
+          }
+          chat.aiAnalysis = Object.assign({}, chat.aiAnalysis, enriched, { analyzedMsgKey: msgKey, analyzedAt: new Date().toISOString() });
+          if (cardId && window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
+            window.__pfIncidentsApi.mutateCard(cardId, (c) => {
+              if (enriched.diagnosis) c.aiDiagnosis = enriched.diagnosis;
+              if (enriched.steps.length) c.aiResolutionSteps = enriched.steps;
+              if (enriched.suggestedReply) c.aiSuggestedReply = enriched.suggestedReply;
+              if (enriched.kbTopic) c.aiKbTopic = enriched.kbTopic;
+              c.aiSource = enriched.source;
+              const rank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+              if ((rank[enriched.priority] || 1) > (rank[c.priority] || 1)) c.priority = enriched.priority;
+            });
+          }
+          if (typeof pfSaveAppState === 'function') pfSaveAppState();
+          if (typeof renderChatList === 'function') renderChatList();
+          if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
+        } catch (_) {}
+      }
+
+      // -------------------- 6. FRANJA VISUAL EN CHAT ACTIVO --------------------
+      function renderChatAiStrip(chat) {
+        const strip = document.getElementById('pf-chat-ai-strip');
+        if (!strip) return;
+        if (!chat || !chat.aiAnalysis) {
+          strip.classList.add('hidden');
+          return;
+        }
+        const a = chat.aiAnalysis;
+        const kPill = document.getElementById('pf-chat-ai-kind-pill');
+        const asgEl = document.getElementById('pf-chat-ai-assignee');
+        const kbEl = document.getElementById('pf-chat-ai-kb-pill');
+        const sumEl = document.getElementById('pf-chat-ai-summary');
+        const openBtn = document.getElementById('pf-chat-ai-open-card');
+
+        if (kPill) {
+          kPill.className = `pf-ai-row-chip shrink-0 ${a.kind === 'incidencia' ? 'is-inc' : (a.kind === 'asesoria' ? 'is-adv' : '')}`;
+          kPill.innerHTML = `<i class="fa-solid ${a.kind === 'incidencia' ? 'fa-triangle-exclamation' : (a.kind === 'asesoria' ? 'fa-lightbulb' : 'fa-circle-check')} text-[9px]"></i><span>${a.kind === 'incidencia' ? `Incidencia · ${esc(a.priority)}` : (a.kind === 'asesoria' ? 'Asesoría del sistema' : 'Chat analizado')}</span>`;
+        }
+        if (asgEl) {
+          if (a.assigneeName) {
+            asgEl.classList.remove('hidden');
+            asgEl.innerHTML = `<i class="fa-solid fa-user-shield mr-1"></i>Encargado: ${esc(a.assigneeName)}${a.assigneeRole ? ` (${esc(a.assigneeRole)})` : ''}`;
+          } else {
+            asgEl.classList.add('hidden');
+          }
+        }
+        if (kbEl) kbEl.classList.toggle('hidden', !a.kbSaved);
+        if (sumEl) sumEl.textContent = a.diagnosis || a.summary || '';
+        if (openBtn) openBtn.classList.toggle('hidden', !a.incidentCardId);
+
+        strip.classList.remove('hidden');
+      }
+
+      // -------------------- 7. ORQUESTADOR PÚBLICO --------------------
+      function analyzeChat(chat, opts = {}) {
+        if (!chat || !Array.isArray(chat.messages)) return null;
+        const lastMsg = opts.msg || getLastInboundMessage(chat);
+        if (!lastMsg || !String(lastMsg.text || '').trim()) return null;
+
+        const msgKey = buildMsgKey(chat, lastMsg);
+        const alreadyDone = chat.aiAnalysis && chat.aiAnalysis.analyzedMsgKey === msgKey && !opts.force;
+        if (alreadyDone) {
+          if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
+          return chat.aiAnalysis;
+        }
+        if (analyzingKeys.has(msgKey)) return null;
+        analyzingKeys.add(msgKey);
+
+        try {
+          const t = getTenant();
+          const localRes = classifyLocally(chat, lastMsg.text);
+          let kbRes = { saved: false, topic: '' };
+          let cardRes = { card: null, created: false };
+
+          if (localRes.isIncident || localRes.isAdvice) {
+            kbRes = upsertAutoKBEntry(t, localRes, chat, msgKey);
+            if (opts.allowCreateCard !== false && !createdKeys[msgKey]) {
+              cardRes = createOrLinkIncidentCard(chat, lastMsg, localRes, msgKey, kbRes.topic, opts.channelLabel || chat.channel);
+              if (cardRes && cardRes.card) {
+                createdKeys[msgKey] = cardRes.card.id;
+                saveCreatedKeys();
+              }
+            }
+          }
+
+          chat.aiAnalysis = {
+            isIncident: localRes.isIncident,
+            isAdvice: localRes.isAdvice,
+            kind: localRes.kind,
+            category: localRes.category,
+            priority: localRes.priority,
+            diagnosis: localRes.diagnosis,
+            steps: localRes.steps,
+            suggestedReply: localRes.suggestedReply,
+            kbSaved: Boolean(kbRes.saved),
+            kbTopic: kbRes.topic || '',
+            incidentCardId: (cardRes.card && cardRes.card.id) || (chat.aiAnalysis && chat.aiAnalysis.incidentCardId) || '',
+            assigneeName: (cardRes.card && cardRes.card.assignee) || '',
+            assigneeRole: (cardRes.card && cardRes.card.aiAssignedRole) || '',
+            assigneeEmail: (cardRes.card && cardRes.card.aiAssignedEmail) || '',
+            analyzedMsgKey: msgKey,
+            analyzedAt: new Date().toISOString(),
+            source: localRes.source
+          };
+
+          if (typeof pfSaveAppState === 'function') pfSaveAppState();
+          if (typeof renderChatList === 'function') renderChatList();
+          if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
+
+          if (cardRes.card && cardRes.created && opts.allowPopup !== false) {
+            showAssigneeNotificationForCard(cardRes.card, true);
+          } else if (cardRes.card && opts.allowPopup === 'even_existing') {
+            showAssigneeNotificationForCard(cardRes.card, true);
+          }
+
+          if (opts.source === 'incoming' || opts.force) {
+            setTimeout(() => { enrichInboxAnalysisWithGemini(chat, lastMsg, msgKey, cardRes.card && cardRes.card.id); }, 250);
+          }
+          return chat.aiAnalysis;
+        } finally {
+          setTimeout(() => analyzingKeys.delete(msgKey), 600);
+        }
+      }
+
+      window.pfInboxAutoAI = {
+        analyzeChat,
+        renderChatAiStrip,
+        onIncomingMessage: function(chat, msg, channelLabel) {
+          analyzeChat(chat, { msg, source: 'incoming', channelLabel, allowCreateCard: true, allowPopup: true });
+        },
+        onChatOpened: function(chat) {
+          analyzeChat(chat, { source: 'open', allowCreateCard: true, allowPopup: false });
+        },
+        reanalyzeActiveChat: function() {
+          const c = typeof getChat === 'function' ? getChat() : null;
+          if (!c) return;
+          analyzeChat(c, { source: 'manual', force: true, allowCreateCard: true, allowPopup: 'even_existing' });
+          if (typeof showToast === 'function') showToast(`Chat de ${c.name} analizado por IA.`, 'ai');
+        },
+        openActiveChatCard: function() {
+          const c = typeof getChat === 'function' ? getChat() : null;
+          const cardId = c && c.aiAnalysis && c.aiAnalysis.incidentCardId;
+          if (!cardId || !window.__pfIncidentsApi) return;
+          if (typeof switchView === 'function') switchView('pulsedesk');
+          setTimeout(() => window.__pfIncidentsApi.openThread(cardId), 80);
+        },
+        scanAllChats: function(verbose = false) {
+          const t = typeof getTenant === 'function' ? getTenant() : null;
+          if (!t || !Array.isArray(t.chats)) return;
+          const icon = document.getElementById('inbox-ai-scan-icon');
+          if (icon && verbose) icon.classList.add('fa-spin');
+          let scanned = 0, incCount = 0, kbCount = 0;
+          t.chats.forEach(c => {
+            const res = analyzeChat(c, { source: 'boot', allowCreateCard: true, allowPopup: false, force: verbose });
+            if (res) {
+              scanned += 1;
+              if (res.isIncident || res.isAdvice) incCount += 1;
+              if (res.kbSaved) kbCount += 1;
+            }
+          });
+          if (icon && verbose) setTimeout(() => icon.classList.remove('fa-spin'), 450);
+          if (typeof renderChatList === 'function') renderChatList();
+          if (verbose && typeof showToast === 'function') {
+            showToast(`IA analizó ${scanned} chat(s): ${incCount} incidencia(s)/asesoría(s) y ${kbCount} en Base de Conocimiento.`, 'ai');
+          }
+          const myNonUrgent = getMyAssignedPendingCards(false).filter(c => c.priority !== 'Crítica' && c.priority !== 'Alta');
+          const critOpen = document.getElementById('modal-critical-incident-alert');
+          if (myNonUrgent.length && (!critOpen || critOpen.classList.contains('hidden'))) {
+            renderMiniPopup(myNonUrgent[0], myNonUrgent.length, 0);
+          }
+        },
+        nextMiniPopup: function() {
+          const list = getMyAssignedPendingCards(true);
+          if (list.length <= 1) return;
+          const idx = list.findIndex(c => c.id === currentMiniCardId);
+          const nxt = list[(idx + 1) % list.length];
+          renderMiniPopup(nxt, list.length, (idx + 1) % list.length);
+        },
+        snoozeMiniPopup: function(mins = 5) {
+          if (currentMiniCardId) {
+            miniSnooze[currentMiniCardId] = Date.now() + Math.max(1, mins) * 60 * 1000;
+            saveMiniSnooze();
+          }
+          const pop = document.getElementById('pf-assignee-mini-popup');
+          if (pop) pop.classList.add('hidden');
+          currentMiniCardId = null;
+          if (typeof showToast === 'function') showToast(`Recordatorio programado en ${mins} min (solo para ti).`, 'info');
+        },
+        openFromMiniPopup: function() {
+          const id = currentMiniCardId;
+          if (!id) return;
+          miniSnooze[id] = Date.now() + 5 * 60 * 1000;
+          saveMiniSnooze();
+          document.getElementById('pf-assignee-mini-popup')?.classList.add('hidden');
+          currentMiniCardId = null;
+          const api = window.__pfIncidentsApi;
+          if (api && api.getCardById) {
+            const c = api.getCardById(id);
+            if (c && c.status === 'Pendiente') api.mutateCard(id, (r) => { r.status = 'En Proceso'; });
+          }
+          if (typeof switchView === 'function') switchView('pulsedesk');
+          setTimeout(() => api && api.openThread && api.openThread(id), 80);
+        },
+        takeFromMiniPopup: function() {
+          const id = currentMiniCardId;
+          const api = window.__pfIncidentsApi;
+          if (id && api && api.moveCardStatus) {
+            const actor = (typeof pfAuthState !== 'undefined' && pfAuthState.user && pfAuthState.user.name) || 'Encargado';
+            api.moveCardStatus(id, 'En Proceso', `Tomada en proceso por ${actor} desde ventana de encargado.`);
+            miniSnooze[id] = Date.now() + 5 * 60 * 1000;
+            saveMiniSnooze();
+            if (typeof showToast === 'function') showToast('Incidente marcado "En Proceso".', 'info');
+          }
+          document.getElementById('pf-assignee-mini-popup')?.classList.add('hidden');
+          currentMiniCardId = null;
+        },
+        resolveFromMiniPopup: function() {
+          const id = currentMiniCardId;
+          const api = window.__pfIncidentsApi;
+          if (id && api && api.resolveCardById) {
+            const actor = (typeof pfAuthState !== 'undefined' && pfAuthState.user && pfAuthState.user.name) || 'Encargado';
+            api.resolveCardById(id, actor);
+            delete miniSnooze[id];
+            saveMiniSnooze();
+            if (typeof showToast === 'function') showToast('Incidente marcado como Resuelto ✓', 'success');
+          }
+          const rest = getMyAssignedPendingCards(false).filter(c => c.priority !== 'Crítica' && c.priority !== 'Alta');
+          if (rest.length) renderMiniPopup(rest[0], rest.length, 0);
+          else {
+            document.getElementById('pf-assignee-mini-popup')?.classList.add('hidden');
+            currentMiniCardId = null;
+          }
+        }
+      };
+
+      // Recordatorio local cada 30s para pequeñas ventanas pospuestas (0 llamadas Redis)
+      setInterval(() => {
+        if (document.body.classList.contains('pf-locked')) return;
+        const now = Date.now();
+        let expired = false;
+        Object.keys(miniSnooze).forEach(k => {
+          if (now >= Number(miniSnooze[k] || 0)) { delete miniSnooze[k]; expired = true; }
+        });
+        if (!expired) return;
+        saveMiniSnooze();
+        const critOpen = document.getElementById('modal-critical-incident-alert');
+        const miniEl = document.getElementById('pf-assignee-mini-popup');
+        if ((critOpen && !critOpen.classList.contains('hidden')) || (miniEl && !miniEl.classList.contains('hidden'))) return;
+        const mine = getMyAssignedPendingCards(false).filter(c => c.priority !== 'Crítica' && c.priority !== 'Alta');
+        if (mine.length) renderMiniPopup(mine[0], mine.length, 0);
       }, 30000);
     })();
     </script>
