@@ -5276,6 +5276,183 @@
             }
         }
 
+    
+        /* =====================================================================
+           v54 · AUTO-ASIGNACIÓN ADMIN IA + DIAGNÓSTICO & RESOLUCIÓN + ALERTA
+                 OBLIGATORIA EN PANTALLA (INCIDENCIAS CRÍTICAS / ALTAS)
+           ===================================================================== */
+        .pf-inc-admin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            background: rgba(6, 78, 59, 0.55);
+            color: #6ee7b7;
+        }
+        .pf-inc-admin-pill.is-super {
+            border-color: rgba(251, 191, 36, 0.48);
+            background: rgba(120, 53, 15, 0.50);
+            color: #fde68a;
+        }
+        html[data-theme="light"] .pf-inc-admin-pill {
+            background: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.40) !important;
+            color: #047857 !important;
+        }
+        html[data-theme="light"] .pf-inc-admin-pill.is-super {
+            background: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.45) !important;
+            color: #92400e !important;
+        }
+        .pf-inc-ai-box {
+            border-radius: 0.7rem;
+            padding: 0.55rem 0.65rem;
+            background: linear-gradient(155deg, rgba(6, 78, 59, 0.22) 0%, rgba(13, 17, 16, 0.96) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.26);
+            font-size: 10.5px;
+            line-height: 1.38;
+        }
+        html[data-theme="light"] .pf-inc-ai-box {
+            background: linear-gradient(155deg, #ecfdf5 0%, #f8fbf9 100%) !important;
+            border-color: #a7f3d0 !important;
+            color: #0f172a !important;
+        }
+        .pf-inc-ai-box .pf-ai-lbl {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #34d399;
+        }
+        html[data-theme="light"] .pf-inc-ai-box .pf-ai-lbl { color: #047857 !important; }
+        .pf-inc-ai-box .pf-ai-step-lbl {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #38bdf8;
+        }
+        html[data-theme="light"] .pf-inc-ai-box .pf-ai-step-lbl { color: #0369a1 !important; }
+        .pf-inc-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Panel interactivo dentro de #threadModal */
+        #threadAiGuidanceBox {
+            background: linear-gradient(145deg, rgba(6, 78, 59, 0.25) 0%, rgba(7, 13, 11, 0.97) 58%, rgba(12, 74, 110, 0.20) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.34);
+        }
+        html[data-theme="light"] #threadAiGuidanceBox {
+            background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%) !important;
+            border-color: #6ee7b7 !important;
+        }
+        .pf-res-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.45rem 0.6rem;
+            border-radius: 0.65rem;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            cursor: pointer;
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .pf-res-step-item:hover {
+            border-color: rgba(52, 211, 153, 0.42);
+            background: rgba(6, 78, 59, 0.24);
+        }
+        .pf-res-step-item.is-done {
+            opacity: 0.68;
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .pf-res-step-item.is-done .pf-res-step-txt { text-decoration: line-through; }
+        html[data-theme="light"] .pf-res-step-item {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: #d2dfd9 !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] .pf-res-step-item:hover {
+            background: #e6f5ee !important;
+            border-color: #059669 !important;
+        }
+
+        /* Modal obligatorio de pantalla para incidencias Críticas / Altas */
+        @keyframes pfCritPulseBorder {
+            0%, 100% { box-shadow: 0 28px 80px -12px rgba(244, 63, 94, 0.45), 0 0 0 2px rgba(244, 63, 94, 0.72), 0 0 42px -6px rgba(244, 63, 94, 0.35); }
+            50%      { box-shadow: 0 28px 90px -10px rgba(244, 63, 94, 0.68), 0 0 0 3px rgba(251, 113, 133, 0.95), 0 0 58px -2px rgba(244, 63, 94, 0.55); }
+        }
+        @keyframes pfHighPulseBorder {
+            0%, 100% { box-shadow: 0 28px 80px -12px rgba(245, 158, 11, 0.38), 0 0 0 2px rgba(245, 158, 11, 0.68), 0 0 38px -6px rgba(245, 158, 11, 0.28); }
+            50%      { box-shadow: 0 28px 88px -10px rgba(245, 158, 11, 0.58), 0 0 0 3px rgba(251, 191, 36, 0.92), 0 0 52px -2px rgba(245, 158, 11, 0.42); }
+        }
+        #modal-critical-incident-alert {
+            z-index: 99 !important;
+            background: rgba(2, 4, 3, 0.86) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        html[data-theme="light"] #modal-critical-incident-alert {
+            background: rgba(15, 23, 42, 0.62) !important;
+        }
+        #pf-crit-alert-card.is-critica {
+            border: 2px solid #f43f5e !important;
+            animation: pfCritPulseBorder 2.2s ease-in-out infinite;
+        }
+        #pf-crit-alert-card.is-alta {
+            border: 2px solid #f59e0b !important;
+            animation: pfHighPulseBorder 2.6s ease-in-out infinite;
+        }
+        #pf-crit-alert-hdr.is-critica {
+            background: linear-gradient(125deg, #9f1239 0%, #be123c 55%, #881337 100%) !important;
+            color: #ffffff !important;
+        }
+        #pf-crit-alert-hdr.is-alta {
+            background: linear-gradient(125deg, #92400e 0%, #d97706 55%, #b45309 100%) !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] #pf-crit-alert-hdr,
+        html[data-theme="light"] #pf-crit-alert-hdr * {
+            color: #ffffff !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #pf-crit-alert-card.is-critica,
+            #pf-crit-alert-card.is-alta { animation: none !important; }
+        }
+        @media (max-width: 767px) {
+            #modal-critical-incident-alert:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0.4rem !important;
+            }
+            #pf-crit-alert-card {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 94dvh !important;
+                border-radius: 1.25rem !important;
+            }
+            #pf-crit-alert-actions {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.4rem !important;
+            }
+            #pf-crit-alert-actions > button {
+                justify-content: center;
+                min-height: 42px;
+            }
+            #pf-crit-alert-actions > #pf-crit-btn-open {
+                grid-column: 1 / -1;
+            }
+        }
+
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -6739,6 +6916,12 @@
         </div>
 
         <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="pf-inc-alerts-pill" type="button" onclick="window.pfCriticalAlert && window.pfCriticalAlert.openUrgentCenter()" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white transition inline-flex items-center gap-1.5 animate-pulse" title="Abrir alerta obligatoria de incidencias Críticas/Altas pendientes">
+            <i class="fa-solid fa-triangle-exclamation"></i><span id="pf-inc-alerts-pill-lbl">0 Urgentes</span>
+          </button>
+          <button id="pf-inc-ai-batch-btn" type="button" onclick="window.pfIncidentAI && window.pfIncidentAI.batchAutoAssignAndDiagnose(true)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-950/75 hover:bg-violet-900/90 text-violet-200 border border-violet-500/45 transition inline-flex items-center gap-1.5" title="Auto-asignar incidencias a SuperAdmin/Admin Empresa y generar diagnóstico + pasos de resolución con IA">
+            <i class="fa-solid fa-wand-magic-sparkles text-emerald-300"></i><span>Auto-asignar IA</span>
+          </button>
           <button id="pf-inc-export-csv" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition inline-flex items-center gap-1.5">
             <i class="fa-solid fa-file-csv"></i><span>CSV</span>
           </button>
@@ -8920,6 +9103,34 @@
             <span id="threadSourceBadge" class="text-[11px] font-medium text-forest-400 bg-forest-950/60 px-2 py-0.5 rounded-md border border-forest-800/60"></span>
           </div>
           <p id="threadSummary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+        <div id="threadAiGuidanceBox" class="rounded-xl p-3.5 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap min-w-0">
+              <span class="inline-flex items-center gap-1.5 font-extrabold text-emerald-300 text-[11.5px]"><i class="fa-solid fa-brain"></i>Diagnóstico IA &amp; Plan de Resolución</span>
+              <span id="threadAiAdminBadge" class="pf-inc-admin-pill">SuperAdmin</span>
+              <span id="threadAiSourceBadge" class="px-2 py-0.5 rounded-full text-[9.5px] font-mono bg-black/40 border border-slate-700 text-slate-300">IA</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="window.pfIncidentAI && window.pfIncidentAI.reassignThreadCard()" title="Re-asignar automáticamente a SuperAdmin / Admin Empresa con menos carga" class="px-2 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-amber-300 text-[10px] font-bold transition"><i class="fa-solid fa-user-shield mr-1"></i>Admin IA</button>
+              <button type="button" id="threadAiRefreshBtn" onclick="window.pfIncidentAI && window.pfIncidentAI.reanalyzeThreadCard()" title="Volver a diagnosticar con Gemini IA / Motor Local" class="px-2 py-1 rounded-lg bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold transition"><i class="fa-solid fa-rotate mr-1"></i>Re-analizar</button>
+            </div>
+          </div>
+          <div class="rounded-lg bg-black/30 border border-slate-800/80 p-2.5">
+            <span class="block text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-400 mb-0.5"><i class="fa-solid fa-stethoscope mr-1"></i>¿Qué presenta el cliente?</span>
+            <p id="threadAiDiagnosisText" class="text-slate-200 leading-relaxed">—</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-list-check mr-1"></i>¿Cómo resolverlo? (Marca cada paso)</span>
+              <span id="threadAiStepsProgress" class="text-[10px] font-mono text-slate-400">0/0</span>
+            </div>
+            <div id="threadAiStepsList" class="space-y-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+            <button type="button" onclick="window.pfIncidentAI && window.pfIncidentAI.copyThreadPlan()" class="px-2.5 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10.5px] font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar plan</button>
+            <button type="button" onclick="window.pfIncidentAI && window.pfIncidentAI.insertSuggestedReply()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold transition"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Insertar respuesta sugerida</button>
+          </div>
         </div>
         <div id="threadMessagesList" class="space-y-2.5"></div>
       </div>
@@ -12091,6 +12302,31 @@
                 setTimeout(() => pfLoadServerAuditLogs(false), 600);
             }
             if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
+            // v54: Prefetch silencioso de SuperAdmin/Admin Empresa + chequeo obligatorio de incidencias Críticas/Altas
+            if (typeof pfIsAdminRole === 'function' && pfIsAdminRole()) {
+                setTimeout(async () => {
+                    try {
+                        const ur = await pfAuthFetch('GET', null, '?action=users');
+                        if (ur && ur.ok && ur.data && Array.isArray(ur.data.users)) {
+                            pfAuthState.serverUsers = ur.data.users;
+                            if (typeof window.pfCacheAdminResolvers === 'function') window.pfCacheAdminResolvers(ur.data.users);
+                            if (typeof window.pfSyncPulseDeskAdminAgents === 'function') window.pfSyncPulseDeskAdminAgents();
+                        }
+                    } catch (_) {}
+                }, 480);
+            } else if (pfAuthState.user && typeof window.pfSyncPulseDeskAdminAgents === 'function') {
+                setTimeout(() => window.pfSyncPulseDeskAdminAgents(), 550);
+            }
+            setTimeout(() => {
+                try {
+                    if (window.pfIncidentAI && typeof window.pfIncidentAI.autoMigrateExistingCards === 'function') {
+                        window.pfIncidentAI.autoMigrateExistingCards();
+                    }
+                    if (window.pfCriticalAlert && typeof window.pfCriticalAlert.checkAndShow === 'function') {
+                        window.pfCriticalAlert.checkAndShow(null, 'login_boot');
+                    }
+                } catch (_) {}
+            }, 1350);
             // Si llegó desde clic en notificación ?pf_open_chat=...
             try {
                 const openCid = new URLSearchParams(location.search).get('pf_open_chat');
@@ -14725,6 +14961,8 @@
                 return;
             }
             if (ev.key !== 'Escape') return;
+            const critMod = document.getElementById('modal-critical-incident-alert');
+            if (critMod && !critMod.classList.contains('hidden')) return;
             const nsModal = document.getElementById('modal-notif-settings');
             if (nsModal && !nsModal.classList.contains('hidden')) {
                 closeModal('modal-notif-settings');
@@ -20045,6 +20283,8 @@
                 return;
             }
             pfAuthState.serverUsers = Array.isArray(res.data.users) ? res.data.users : [];
+            if (typeof window.pfCacheAdminResolvers === 'function') window.pfCacheAdminResolvers(pfAuthState.serverUsers);
+            if (typeof window.pfSyncPulseDeskAdminAgents === 'function') window.pfSyncPulseDeskAdminAgents();
             if (storeEl) {
                 const isRedis = res.data.persistence === 'redis';
                 storeEl.textContent = isRedis ? 'Redis (persistente)' : 'Memoria (temporal)';
@@ -25331,8 +25571,26 @@
       dom.quickWaEndpointLabel.textContent = endpoints.length ? endpoints.join(' · ') : 'Sin endpoint externo configurado';
     }
 
+    function getCombinedAgentList() {
+      const seen = new Set();
+      const out = [];
+      const add = (n) => {
+        const clean = String(n || '').trim();
+        if (!clean || seen.has(clean)) return;
+        seen.add(clean);
+        out.push(clean);
+      };
+      if (typeof window.pfGetAdminResolvers === 'function') {
+        window.pfGetAdminResolvers().forEach(r => add(r && r.name));
+      }
+      SUPPORT_AGENTS.forEach(add);
+      (state.cards || []).forEach(c => { if (c && c.assignee && c.assignee !== 'Sin asignar') add(c.assignee); });
+      return out;
+    }
+
     function populateAgentSelects() {
-      const opts = SUPPORT_AGENTS.map(ag => `<option value="${escapeHtml(ag)}">${escapeHtml(ag)}</option>`).join('');
+      const combined = getCombinedAgentList();
+      const opts = combined.map(ag => `<option value="${escapeHtml(ag)}">${escapeHtml(ag)}</option>`).join('');
       dom.activeAgentSelect.innerHTML = opts;
       dom.activeAgentSelect.value = state.activeAgent;
       dom.filterAssignee.innerHTML = `<option value="ALL">Todos los agentes</option><option value="Sin asignar">Sin asignar</option>${opts}`;
@@ -25561,10 +25819,16 @@
         ]
       };
 
+      if (typeof window.pfApplyIncidentAISync === 'function') {
+        window.pfApplyIncidentAISync(newCard, { forceAssign: true, forceDiag: true });
+      }
       state.cards.unshift(newCard);
       state.activeJsonCardId = newCard.id;
       saveCardsToStorage();
       renderAll();
+      if (window.pfIncidentAI && typeof window.pfIncidentAI.afterCardCreatedOrEscalated === 'function') {
+        window.pfIncidentAI.afterCardCreatedOrEscalated(newCard, true);
+      }
       return newCard;
     }
 
@@ -25628,6 +25892,9 @@
         ? `Mostrando ${filtered.length} urgente(s) (Crítica / Alta sin resolver)`
         : (hasF ? `Mostrando ${filtered.length} de ${total} incidencias` : `Mostrando ${filtered.length} incidencias`);
       if (typeof window.__pfIncRefreshCharts === 'function') window.__pfIncRefreshCharts();
+      if (window.pfCriticalAlert && typeof window.pfCriticalAlert.syncAlertsPill === 'function') {
+        window.pfCriticalAlert.syncAlertsPill();
+      }
     }
 
     function renderCardHtml(card, draggable = false) {
@@ -25656,11 +25923,25 @@
             </div>
             <h4 class="text-xs font-extrabold text-white leading-snug">${escapeHtml(card.title)}</h4>
             <div class="text-[11px] text-slate-300 font-medium truncate"><i class="fa-regular fa-user text-slate-500 mr-1"></i>${escapeHtml(card.client)}</div>
-            <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
-              <span class="px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-emerald-300 font-semibold truncate">${escapeHtml(agencyData.nombre)}</span>
-              <span class="truncate"><i class="fa-solid fa-headset mr-1 text-slate-500"></i>${escapeHtml(card.assignee || 'Sin asignar')}</span>
+            <div class="flex items-center gap-1.5 flex-wrap text-[10px] text-slate-400">
+              <span class="px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-emerald-300 font-semibold truncate max-w-[140px]">${escapeHtml(agencyData.nombre)}</span>
+              <span class="pf-inc-admin-pill ${card.aiAssignedRole === 'SuperAdmin' ? 'is-super' : ''}" title="${card.aiAutoAssigned ? 'Asignada automáticamente por IA a ' + escapeHtml(card.aiAssignedRole || 'Admin') : 'Responsable asignado'}">
+                <i class="fa-solid ${card.aiAssignedRole === 'SuperAdmin' || card.aiAssignedRole === 'Admin Empresa' ? 'fa-user-shield' : 'fa-headset'} text-[9px]"></i>
+                <span class="truncate max-w-[130px]">${escapeHtml(card.assignee || 'Sin asignar')}${card.aiAssignedRole ? ` · ${card.aiAssignedRole === 'SuperAdmin' ? 'SuperAdmin' : 'Admin'}` : ''}</span>
+              </span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(card.summary)}</p>
+            ${card.aiDiagnosis ? `
+            <div class="pf-inc-ai-box space-y-1.5">
+              <div>
+                <span class="pf-ai-lbl block"><i class="fa-solid fa-stethoscope mr-1"></i>¿Qué presenta?</span>
+                <p class="text-slate-200 pf-inc-clamp-2">${escapeHtml(card.aiDiagnosis)}</p>
+              </div>
+              ${Array.isArray(card.aiResolutionSteps) && card.aiResolutionSteps.length ? `
+              <div class="pt-1 border-t border-slate-800/70">
+                <span class="pf-ai-step-lbl block"><i class="fa-solid fa-wrench mr-1"></i>Cómo resolverlo (${(card.aiResolutionDone || []).length}/${card.aiResolutionSteps.length})</span>
+                <p class="text-slate-300 pf-inc-clamp-2">1. ${escapeHtml(card.aiResolutionSteps[0])}</p>
+              </div>` : ''}
+            </div>` : `<p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(card.summary)}</p>`}
           </div>
           <div class="pt-2.5 border-t border-slate-800/80 space-y-2">
             <div class="flex items-center justify-between gap-1.5">
@@ -25720,7 +26001,7 @@
     }
 
     function renderIncidentsTableHtml(filtered) {
-      const agentsList = ['Sin asignar', ...SUPPORT_AGENTS];
+      const agentsList = ['Sin asignar', ...getCombinedAgentList()];
       const rows = filtered.map(card => {
         const isChecked = state.selectedCardIds && state.selectedCardIds.has(String(card.id));
         const msgCount = (card.messages || []).length;
@@ -25736,6 +26017,7 @@
             <td class="p-3 min-w-[210px] align-middle">
               <button type="button" data-action="thread" data-id="${escapeHtml(card.id)}" class="text-left font-bold text-xs text-white hover:text-emerald-300 transition block leading-snug">${escapeHtml(card.title)}</button>
               <div class="text-[11px] text-slate-400 truncate max-w-[260px] mt-0.5">${escapeHtml(card.client)}</div>
+              ${card.aiDiagnosis ? `<div class="text-[10px] text-emerald-300/90 truncate max-w-[280px] mt-0.5" title="${escapeHtml(card.aiDiagnosis)}"><i class="fa-solid fa-brain mr-1 text-[9px]"></i>${escapeHtml(card.aiDiagnosis)}</div>` : ''}
             </td>
             <td class="p-3 align-middle whitespace-nowrap">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${getCategoryBadgeClass(card.category)}">${escapeHtml(card.category)}</span>
@@ -25747,7 +26029,10 @@
               <select data-action="status" data-id="${escapeHtml(card.id)}" class="text-[11px] font-bold rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-100">${statusOpts}</select>
             </td>
             <td class="p-3 align-middle whitespace-nowrap">
-              <select data-action="assignee" data-id="${escapeHtml(card.id)}" class="text-[11px] font-medium rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-200 max-w-[165px]">${agentOpts}</select>
+              <div class="flex flex-col gap-0.5">
+                <select data-action="assignee" data-id="${escapeHtml(card.id)}" class="text-[11px] font-medium rounded-lg px-2 py-1 border border-slate-800 bg-[#0d1110] text-slate-200 max-w-[165px]">${agentOpts}</select>
+                ${card.aiAssignedRole ? `<span class="text-[9.5px] font-bold ${card.aiAssignedRole === 'SuperAdmin' ? 'text-amber-300' : 'text-emerald-300'}"><i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i>${escapeHtml(card.aiAssignedRole)}</span>` : ''}
+              </div>
             </td>
             <td class="p-3 align-middle text-[11px] text-slate-400 whitespace-nowrap">${formatRelativeTime(card.createdAt)}</td>
             <td class="p-3 align-middle text-right whitespace-nowrap">
@@ -25953,15 +26238,23 @@
             saveCardsToStorage();
           }
           renderAll();
+          if (window.pfCriticalAlert) window.pfCriticalAlert.syncAlertsPill();
           showToast(`Estado actualizado a "${newStatus}"`, 'info');
         }
       } else if (target.matches('select[data-action="priority"]')) {
         const newPrio = target.value;
         if (PRIORITIES.includes(newPrio)) {
+          const prevPrio = card.priority;
           card.priority = newPrio;
+          if ((newPrio === 'Crítica' || newPrio === 'Alta') && typeof window.pfApplyIncidentAISync === 'function') {
+            window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: !card.aiDiagnosis });
+          }
           saveCardsToStorage();
           renderAll();
           showToast(`Prioridad actualizada a "${newPrio}"`, 'info');
+          if ((newPrio === 'Crítica' || newPrio === 'Alta') && prevPrio !== newPrio && card.status !== 'Resuelto' && window.pfCriticalAlert) {
+            window.pfCriticalAlert.triggerImmediate(card.id);
+          }
         }
       } else if (target.matches('select[data-action="assignee"]')) {
         card.assignee = sanitizePlainText(target.value, 120) || 'Sin asignar';
@@ -26274,12 +26567,23 @@
       if (id) {
         const idx = state.cards.findIndex(c => c.id === id);
         if (idx !== -1) {
-          state.cards[idx] = { ...state.cards[idx], title, client, status, assignee, waPhone, category, priority, summary, rawMessage };
+          const prevPrio = state.cards[idx].priority;
+          const prevStatus = state.cards[idx].status;
+          const updatedCard = { ...state.cards[idx], title, client, status, assignee, waPhone, category, priority, summary, rawMessage };
+          const shouldReAssign = !assignee || assignee === 'Sin asignar';
+          if (typeof window.pfApplyIncidentAISync === 'function') {
+            window.pfApplyIncidentAISync(updatedCard, { forceAssign: shouldReAssign, forceDiag: true });
+          }
+          state.cards[idx] = updatedCard;
           state.activeJsonCardId = id;
           saveCardsToStorage();
           renderAll();
           closeCardModal();
           showToast('Tarjeta actualizada correctamente.');
+          const escalatedNow = (priority === 'Crítica' || priority === 'Alta') && status !== 'Resuelto' && (prevPrio !== priority || prevStatus === 'Resuelto');
+          if (escalatedNow && window.pfCriticalAlert) {
+            window.pfCriticalAlert.triggerImmediate(updatedCard.id);
+          }
         }
       } else {
         const newId = `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
@@ -26301,12 +26605,19 @@
             }
           ]
         };
+        if (typeof window.pfApplyIncidentAISync === 'function') {
+          const pickedIsAdmin = typeof window.pfIsNameAdminResolver === 'function' && window.pfIsNameAdminResolver(assignee);
+          window.pfApplyIncidentAISync(newCard, { forceAssign: !pickedIsAdmin, forceDiag: true });
+        }
         state.cards.unshift(newCard);
         state.activeJsonCardId = newId;
         saveCardsToStorage();
         renderAll();
         closeCardModal();
-        showToast('Nueva tarjeta creada y guardada.');
+        showToast(`Tarjeta creada y auto-asignada a ${newCard.assignee}.`);
+        if (window.pfIncidentAI && typeof window.pfIncidentAI.afterCardCreatedOrEscalated === 'function') {
+          window.pfIncidentAI.afterCardCreatedOrEscalated(newCard, true);
+        }
       }
     });
 
@@ -26391,6 +26702,9 @@
       dom.threadReplyInput.placeholder = 'Escribe una respuesta para el cliente por WhatsApp...';
       dom.threadReplyInput.value = '';
 
+      if (window.pfIncidentAI && typeof window.pfIncidentAI.ensureAndRenderThreadBox === 'function') {
+        window.pfIncidentAI.ensureAndRenderThreadBox(card);
+      }
       renderThreadMessages(card);
       dom.threadModal.classList.remove('hidden');
       dom.threadModal.classList.add('flex');
@@ -26407,13 +26721,30 @@
       if (!state.activeThreadCardId) return;
       const card = state.cards.find(c => c.id === state.activeThreadCardId);
       if (!card) return;
+      const prevPrio = card.priority;
       card.assignee = dom.threadAssigneeSelect.value;
       card.status = dom.threadStatusSelect.value;
       card.priority = dom.threadPrioritySelect.value;
+      if (card.status === 'Resuelto' && typeof moveCardToResolvedToday === 'function' && !card.resolvedToday) {
+        moveCardToResolvedToday(card.id, state.activeAgent || card.assignee);
+      }
       dom.threadPriorityBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-semibold ${getPriorityBadgeClass(card.priority)}`;
       dom.threadPriorityBadge.textContent = card.priority;
+      if ((card.priority === 'Crítica' || card.priority === 'Alta') && prevPrio !== card.priority && card.status !== 'Resuelto') {
+        if (typeof window.pfApplyIncidentAISync === 'function') {
+          window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: !card.aiDiagnosis });
+          dom.threadAssigneeSelect.value = card.assignee;
+        }
+        if (window.pfIncidentAI) window.pfIncidentAI.ensureAndRenderThreadBox(card);
+      }
       saveCardsToStorage();
       renderAll();
+      if (window.pfCriticalAlert) {
+        window.pfCriticalAlert.syncAlertsPill();
+        if ((card.priority === 'Crítica' || card.priority === 'Alta') && prevPrio !== card.priority && card.status !== 'Resuelto') {
+          window.pfCriticalAlert.triggerImmediate(card.id);
+        }
+      }
     }
 
     dom.threadAssigneeSelect.addEventListener('change', () => {
@@ -26908,6 +27239,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const critMod = document.getElementById('modal-critical-incident-alert');
+        if (critMod && !critMod.classList.contains('hidden')) return;
         closeCardModal();
         closeWaConnectModal();
         closeThreadModal();
@@ -40225,10 +40558,16 @@
           createdAt: nowIso,
           messages: msgs.length ? msgs : [{ id: `m-${Date.now()}-0`, senderType: 'client', senderName: clientName, text: rawText, channel: channelLabel || 'Bandeja Omnicanal', timestamp: nowIso }]
         };
+        if (typeof window.pfApplyIncidentAISync === 'function') {
+          window.pfApplyIncidentAISync(newCard, { forceAssign: true, forceDiag: true });
+        }
         state.cards.unshift(newCard);
         state.activeJsonCardId = newId;
         saveCardsToStorage();
         renderAll();
+        if (window.pfIncidentAI && typeof window.pfIncidentAI.afterCardCreatedOrEscalated === 'function') {
+          window.pfIncidentAI.afterCardCreatedOrEscalated(newCard, true);
+        }
         return newCard;
       },
       setViewMode: (m) => {
@@ -40281,6 +40620,37 @@
         return added;
       },
       getActiveThreadCardId: () => state.activeThreadCardId || null,
+      getCardById: (id) => (state.cards || []).find(c => c.id === id) || null,
+      mutateCard: (id, updater) => {
+        const card = (state.cards || []).find(c => c.id === id);
+        if (!card || typeof updater !== 'function') return null;
+        updater(card);
+        saveCardsToStorage();
+        renderAll();
+        return card;
+      },
+      resolveCardById: (id, agentName) => {
+        const card = (state.cards || []).find(c => c.id === id);
+        if (!card) return null;
+        if (typeof moveCardToResolvedToday === 'function') {
+          moveCardToResolvedToday(id, agentName || state.activeAgent || card.assignee);
+        } else {
+          card.status = 'Resuelto';
+          card.resolvedToday = true;
+          saveCardsToStorage();
+        }
+        renderAll();
+        return card;
+      },
+      syncAgentSelects: () => { if (typeof populateAgentSelects === 'function') populateAgentSelects(); },
+      insertReplyIntoThread: (txt) => {
+        if (dom.threadReplyInput) {
+          dom.threadInternalNoteCheckbox.checked = false;
+          dom.sendReplyBtnText.textContent = 'Enviar a WA';
+          dom.threadReplyInput.value = String(txt || '');
+          dom.threadReplyInput.focus();
+        }
+      },
       getUrgentMatches: () => (state.cards || []).filter(c => c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta')),
       openThread: (id) => { if (typeof openThreadModal === 'function') openThreadModal(id); },
       getCards: () => (state.cards || []).slice(),
@@ -40308,11 +40678,17 @@
           receiptMeta: spec.receiptMeta || null,
           messages: [{ id: `m-${Date.now()}-0`, senderType: spec.noteOnly ? 'internal' : 'client', senderName: sanitizePlainText(spec.client || 'Sistema', 100), text: sanitizePlainText(spec.summary || spec.title || '', 2000), channel: 'PulseFlow', timestamp: nowIso }]
         };
+        if (typeof window.pfApplyIncidentAISync === 'function') {
+          window.pfApplyIncidentAISync(card, { forceAssign: true, forceDiag: true });
+        }
         state.cards.unshift(card);
         saveCardsToStorage();
         renderAll();
         if (typeof window.pfDispatchOutboundWebhook === 'function') {
           window.pfDispatchOutboundWebhook(st === 'Pago por conciliar' ? 'receipt.pending' : 'card.created', { card });
+        }
+        if (window.pfIncidentAI && typeof window.pfIncidentAI.afterCardCreatedOrEscalated === 'function') {
+          window.pfIncidentAI.afterCardCreatedOrEscalated(card, true);
         }
         return card;
       },
@@ -45372,6 +45748,870 @@
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootV51, 200));
       else setTimeout(bootV51, 200);
+    })();
+    </script>
+
+
+    <!-- ===================================================================== -->
+    <!-- v54 · AVISO OBLIGATORIO EN PANTALLA PARA INCIDENCIAS CRÍTICAS / ALTAS -->
+    <!-- Sin botón X, sin cierre por clic afuera ni Escape.                    -->
+    <!-- ===================================================================== -->
+    <div id="modal-critical-incident-alert" class="hidden fixed inset-0 flex items-center justify-center p-3 sm:p-4" role="alertdialog" aria-modal="true" aria-labelledby="pf-crit-alert-title" aria-describedby="pf-crit-alert-diagnosis">
+      <div id="pf-crit-alert-card" class="is-critica bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden text-xs">
+        <!-- Encabezado pulsante -->
+        <div id="pf-crit-alert-hdr" class="is-critica px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-black/25 flex items-center justify-center text-base shrink-0 animate-pulse"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="pf-crit-alert-badge" class="text-[11px] font-extrabold uppercase tracking-wider">ATENCIÓN OBLIGATORIA · CRÍTICA</span>
+                <span id="pf-crit-alert-counter" class="px-2 py-0.5 rounded-full bg-black/30 text-[10px] font-mono font-bold">1 de 1</span>
+              </div>
+              <p id="pf-crit-alert-sub" class="text-[11px] opacity-90 truncate">Requiere acción inmediata de SuperAdmin / Admin Empresa</p>
+            </div>
+          </div>
+          <button type="button" id="pf-crit-btn-next" onclick="window.pfCriticalAlert.next()" class="hidden px-2.5 py-1 rounded-lg bg-black/25 hover:bg-black/40 text-[10.5px] font-bold shrink-0">Siguiente alerta →</button>
+        </div>
+
+        <!-- Cuerpo scrollable -->
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="pf-crit-alert-cat" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-950/75 text-sky-300 border border-sky-500/40">Categoría</span>
+              <span id="pf-crit-alert-admin-pill" class="pf-inc-admin-pill is-super"><i class="fa-solid fa-user-shield"></i><span>Asignada a Admin</span></span>
+              <span id="pf-crit-alert-age" class="text-[10px] font-mono text-slate-400 ml-auto">—</span>
+            </div>
+            <h3 id="pf-crit-alert-title" class="text-base sm:text-lg font-extrabold text-white leading-snug">—</h3>
+            <p id="pf-crit-alert-client" class="text-xs text-emerald-300 font-semibold truncate">—</p>
+          </div>
+
+          <div class="rounded-xl p-3.5 bg-rose-950/25 border border-rose-500/35 space-y-1" id="pf-crit-alert-diag-wrap">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-rose-300"><i class="fa-solid fa-stethoscope mr-1"></i>¿Qué presenta el cliente?</span>
+            <p id="pf-crit-alert-diagnosis" class="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-line">—</p>
+          </div>
+
+          <div class="rounded-xl p-3.5 bg-[#0d1110] border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-list-check mr-1"></i>¿Cómo resolverlo? (Guía paso a paso)</span>
+              <span id="pf-crit-alert-source" class="text-[9.5px] font-mono text-slate-400">IA</span>
+            </div>
+            <div id="pf-crit-alert-steps" class="space-y-1.5"></div>
+          </div>
+
+          <p id="pf-crit-alert-nonadmin-note" class="hidden p-2.5 rounded-xl bg-amber-950/45 border border-amber-500/40 text-amber-200 text-[11px] leading-snug"></p>
+        </div>
+
+        <!-- Pie de acción obligatoria (no se puede cerrar sin elegir una acción) -->
+        <div class="px-4 sm:px-5 py-3.5 bg-[#0d1110] border-t border-slate-800 shrink-0 space-y-2">
+          <div id="pf-crit-alert-actions" class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" id="pf-crit-btn-snooze" onclick="window.pfCriticalAlert.snoozeCurrent(5)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-[11px] transition" title="Solo si necesitas consultar otro chat — volverá a aparecer en 5 min">
+              <i class="fa-regular fa-clock mr-1"></i>Recordar en 5 min
+            </button>
+            <button type="button" id="pf-crit-btn-inprogress" onclick="window.pfCriticalAlert.takeInProgress()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] transition">
+              <i class="fa-solid fa-hand mr-1"></i>Tomar En Proceso
+            </button>
+            <button type="button" id="pf-crit-btn-resolve" onclick="window.pfCriticalAlert.markResolved()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[11px] transition">
+              <i class="fa-solid fa-circle-check mr-1"></i>Marcar Resuelta
+            </button>
+            <button type="button" id="pf-crit-btn-open" onclick="window.pfCriticalAlert.openAndResolve()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-[11px] shadow-md transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i><span>Abrir y Resolver Ahora</span>
+            </button>
+          </div>
+          <div id="pf-crit-nonadmin-actions" class="hidden flex items-center justify-end gap-2">
+            <button type="button" onclick="window.pfCriticalAlert.openAndResolve()" class="px-3.5 py-2 rounded-xl bg-[#070908] hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-[11px] transition">
+              <i class="fa-solid fa-ticket mr-1"></i>Ver incidencia
+            </button>
+            <button type="button" onclick="window.pfCriticalAlert.ackNonAdmin()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition">
+              <i class="fa-solid fa-check mr-1"></i>Entendido · Notificado a Admin
+            </button>
+          </div>
+          <p class="text-[10px] text-slate-500 text-center">Aviso obligatorio de SLA: esta alerta no se cierra con Esc ni clic afuera hasta gestionar o posponer la incidencia.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+    // =========================================================================
+    // v54 · AUTO-ASIGNACIÓN IA (SUPERADMIN / ADMIN EMPRESA) + DIAGNÓSTICO &
+    //       GUÍA DE RESOLUCIÓN + ALERTA OBLIGATORIA EN PANTALLA (CRÍTICA/ALTA)
+    // =========================================================================
+    (function initPulseFlowV54IncidentsAI() {
+      const RESOLVERS_CACHE_KEY = 'pf_admin_resolvers_v1';
+      const MIGRATED_KEY = 'pf_inc_v54_migrated_v1';
+      const SNOOZE_KEY = 'pf_crit_alert_snooze_v1';
+      const WORKING_KEY = 'pf_crit_alert_working_v1';
+      let currentAlertCardId = null;
+      let snoozeMap = {};
+      let workingSet = new Set();
+      let rrIdx = 0;
+
+      try { snoozeMap = JSON.parse(sessionStorage.getItem(SNOOZE_KEY) || '{}') || {}; } catch (_) { snoozeMap = {}; }
+      try {
+        const w = JSON.parse(sessionStorage.getItem(WORKING_KEY) || '[]');
+        if (Array.isArray(w)) workingSet = new Set(w);
+      } catch (_) {}
+
+      function persistAlertMaps() {
+        try { sessionStorage.setItem(SNOOZE_KEY, JSON.stringify(snoozeMap)); } catch (_) {}
+        try { sessionStorage.setItem(WORKING_KEY, JSON.stringify(Array.from(workingSet).slice(-100))); } catch (_) {}
+      }
+
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function isCurrentUserAdmin() {
+        return typeof pfIsAdminRole === 'function' ? pfIsAdminRole() : Boolean(
+          typeof pfAuthState !== 'undefined' && pfAuthState.user &&
+          (pfAuthState.user.role === 'SuperAdmin' || pfAuthState.user.role === 'Admin Empresa')
+        );
+      }
+
+      // -------------------- 1. POOL DE SUPERADMIN / ADMIN EMPRESA --------------------
+      window.pfCacheAdminResolvers = function(usersList) {
+        if (!Array.isArray(usersList)) return;
+        const admins = usersList
+          .filter(u => u && u.status !== 'Suspendido' && (u.role === 'SuperAdmin' || u.role === 'Admin Empresa') && u.name)
+          .map(u => ({
+            name: String(u.name).trim(),
+            email: String(u.email || '').trim().toLowerCase(),
+            role: u.role,
+            area: String(u.area || 'Operaciones').trim()
+          }));
+        if (admins.length) {
+          try { localStorage.setItem(RESOLVERS_CACHE_KEY, JSON.stringify(admins)); } catch (_) {}
+        }
+      };
+
+      window.pfGetAdminResolvers = function() {
+        const seen = new Set();
+        const out = [];
+        const add = (u) => {
+          if (!u || !u.name) return;
+          const nm = String(u.name).trim();
+          const key = nm.toLowerCase();
+          if (!nm || seen.has(key)) return;
+          if (u.role !== 'SuperAdmin' && u.role !== 'Admin Empresa') return;
+          seen.add(key);
+          out.push({
+            name: nm,
+            email: String(u.email || '').trim().toLowerCase(),
+            role: u.role,
+            area: String(u.area || 'Operaciones').trim()
+          });
+        };
+        if (typeof pfAuthState !== 'undefined' && Array.isArray(pfAuthState.serverUsers)) {
+          pfAuthState.serverUsers.filter(u => u && u.status !== 'Suspendido').forEach(add);
+        }
+        if (typeof pfAuthState !== 'undefined' && pfAuthState.user) {
+          add(pfAuthState.user);
+        }
+        try {
+          const cached = JSON.parse(localStorage.getItem(RESOLVERS_CACHE_KEY) || '[]');
+          if (Array.isArray(cached)) cached.forEach(add);
+        } catch (_) {}
+        if (!out.length) {
+          out.push({ name: 'Administrador Principal', email: '', role: 'SuperAdmin', area: 'Operaciones' });
+        }
+        return out;
+      };
+
+      window.pfIsNameAdminResolver = function(name) {
+        const target = String(name || '').trim().toLowerCase();
+        if (!target) return false;
+        return window.pfGetAdminResolvers().some(r => r.name.toLowerCase() === target);
+      };
+
+      window.pfSyncPulseDeskAdminAgents = function() {
+        if (window.__pfIncidentsApi && typeof window.__pfIncidentsApi.syncAgentSelects === 'function') {
+          window.__pfIncidentsApi.syncAgentSelects();
+        }
+      };
+
+      function pickBestAdminResolver(card) {
+        const pool = window.pfGetAdminResolvers();
+        if (!pool.length) return { name: 'Administrador Principal', role: 'SuperAdmin', email: '' };
+        const cards = (window.__pfIncidentsApi && window.__pfIncidentsApi.getCards) ? window.__pfIncidentsApi.getCards() : [];
+        const load = {};
+        pool.forEach(r => { load[r.name.toLowerCase()] = 0; });
+        cards.forEach(c => {
+          if (!c || c.status === 'Resuelto') return;
+          const k = String(c.assignee || '').trim().toLowerCase();
+          if (k in load) load[k] += (c.priority === 'Crítica' ? 2 : 1);
+        });
+
+        const catAreaMap = {
+          'Facturación': 'Facturación',
+          'Soporte Técnico': 'Soporte',
+          'Envío/Entrega': 'Operaciones',
+          'Cuenta/Acceso': 'Operaciones',
+          'General': 'Ventas'
+        };
+        const targetArea = catAreaMap[(card && card.category) || ''] || '';
+        const isCritical = card && card.priority === 'Crítica';
+
+        const scored = pool.map((r, i) => {
+          let score = -(load[r.name.toLowerCase()] || 0) * 10;
+          if (isCritical && r.role === 'SuperAdmin') score += 8;
+          if (targetArea && norm(r.area) === norm(targetArea)) score += 6;
+          // Desempate equitativo round-robin
+          if (((i + rrIdx) % pool.length) === 0) score += 1;
+          return { r, score };
+        }).sort((a, b) => b.score - a.score);
+
+        rrIdx = (rrIdx + 1) % pool.length;
+        return scored[0].r;
+      }
+
+      // -------------------- 2. DIAGNÓSTICO LOCAL INTELIGENTE --------------------
+      window.pfBuildLocalIncidentDiagnosis = function(card) {
+        const title = String((card && card.title) || '').trim();
+        const summary = String((card && card.summary) || '').trim();
+        const rawMsg = String((card && card.rawMessage) || '').trim();
+        const recentMsgs = Array.isArray(card && card.messages)
+          ? card.messages.filter(m => m && m.senderType === 'client').slice(-3).map(m => m.text).join(' ')
+          : '';
+        const textBlob = `${title} ${summary} ${rawMsg} ${recentMsgs}`.trim();
+        const low = norm(textBlob);
+        const cat = String((card && card.category) || 'General');
+        const clientName = String((card && card.client) || 'el cliente').split('·')[0].trim();
+        const excerpt = (rawMsg || summary || title).slice(0, 150);
+
+        if (/\b(131005|token|waba|phone number id|meta|whatsapp api|webhook|190|no enviado)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} o la operación reporta un fallo de permisos o token en Meta WhatsApp API (posible desajuste de Phone Number ID, permiso whatsapp_business_messaging o token vencido).`,
+            steps: [
+              'Abre Conectar WhatsApp → Token Meta y pulsa "Verificar en Meta" para ver el origen del token y los últimos 4 dígitos del Phone Number ID.',
+              'Confirma en Meta Developers → WhatsApp → Configuración de la API el Identificador de número de teléfono exacto (no el WABA ID).',
+              'Si persiste error 131005/190, genera un Token Permanente de Usuario del Sistema con permisos whatsapp_business_messaging y whatsapp_business_management.',
+              'Guarda el token validado en PulseFlow y reenvía el mensaje de prueba para confirmar entrega.'
+            ],
+            suggestedReply: `Hola ${clientName}, ya estamos revisando la conexión de mensajería para restablecer el envío de inmediato. Te confirmamos en unos minutos.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'SuperAdmin'
+          };
+        }
+
+        if (/\b(redis|500000|max requests|limit exceeded|cuota|upstash)\b/.test(low)) {
+          return {
+            diagnosis: `Se detectó alerta de cuota o conectividad en Upstash Redis (${excerpt}). Esto impide compartir sesiones/usuarios entre dispositivos hasta restablecer la base.`,
+            steps: [
+              'Verifica el estado en /api/auth?action=status (campos redisOk y redisQuotaExceeded).',
+              'Revisa el consumo mensual en Upstash Console → Usage.',
+              'Activa plan superior o apunta UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN a una base activa en Vercel.',
+              'Ejecuta Redeploy en Vercel y confirma indicador verde "Lista blanca activa · Redis" en el login.'
+            ],
+            suggestedReply: `Hola ${clientName}, estamos aplicando mantenimiento rápido en nuestra base de sincronización. Tu información está segura y te avisaremos al finalizar.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'SuperAdmin'
+          };
+        }
+
+        if (/\b(502|500|503|caido|caida|sistema caido|no abre|no carga|detenido|error grave|pantalla blanca|api caida)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} reporta una interrupción operativa o error de servidor ("${excerpt}"), con posible impacto directo sobre pedidos o atención.`,
+            steps: [
+              'Verifica inmediatamente el estado de los endpoints en Vercel → Logs y /api/auth?action=status.',
+              'Confirma si la falla es general o aislada a la cuenta/navegador del cliente pidiendo captura y hora exacta.',
+              'Si es un despliegue reciente con error, haz Rollback o Redeploy estable y limpia caché (Ctrl+F5).',
+              'Notifica al cliente apenas se recupere el servicio y deja nota de causa raíz antes de marcar Resuelto.'
+            ],
+            suggestedReply: `Hola ${clientName}, recibimos tu alerta crítica. Nuestro equipo administrador ya está atendiendo la caída con máxima prioridad y te actualizamos enseguida.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'SuperAdmin'
+          };
+        }
+
+        if (cat === 'Facturación' || /\b(cobro|duplicado|reembolso|devolucion|pago movil|zelle|binance|comprobante|factura|transferencia|cargo)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} presenta un incidente de facturación o verificación de pago ("${excerpt}"). Requiere conciliación manual segura antes de aprobar o reembolsar.`,
+            steps: [
+              'Solicita y verifica referencia bancaria, fecha, banco emisor, monto exacto y moneda (USD / EUR / Bs. BCV).',
+              'Revisa en Cobros & Pagos que la referencia no esté duplicada ni previamente conciliada.',
+              'Confirma la acreditación real en la cuenta bancaria o plataforma (Zelle / Binance / Pago Móvil).',
+              'Ejecuta el ajuste, emisión de recibo o reembolso correspondiente y envía comprobante al cliente.'
+            ],
+            suggestedReply: `Hola ${clientName}, estamos validando tu comprobante/cobro directamente con Administración y Facturación. En breve te confirmamos el estatus y el recibo.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'Admin Empresa'
+          };
+        }
+
+        if (cat === 'Cuenta/Acceso' || /\b(contrasena|clave|bloqueada|bloqueado|login|sesion|no puedo entrar|acceso|usuario|permiso)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} tiene un problema para acceder a su cuenta ("${excerpt}"), posiblemente por contraseña incorrecta, bloqueo temporal o permisos de usuario.`,
+            steps: [
+              'Verifica en Usuarios & Revocación que el correo esté registrado, con estado Activo y rol correcto.',
+              'Si hubo intentos fallidos repetidos, espera la expiración del bloqueo o revisa el log de auditoría.',
+              'Emite una contraseña temporal segura (cambio obligatorio en el primer ingreso) y revoca sesiones antiguas.',
+              'Confirma con el usuario que puede iniciar sesión en su dispositivo y cambiar su contraseña.'
+            ],
+            suggestedReply: `Hola ${clientName}, ya estamos revisando tu acceso en nuestro panel de administración. En un momento te enviaremos las instrucciones para ingresar sin problemas.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'SuperAdmin'
+          };
+        }
+
+        if (cat === 'Envío/Entrega' || /\b(envio|entrega|pedido|paquete|retraso|retrasado|guia|tracking|llegar|despacho)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} reporta una incidencia o retraso con la entrega de su pedido/servicio ("${excerpt}").`,
+            steps: [
+              'Localiza el número de pedido, orden o guía de seguimiento mencionada por el cliente.',
+              'Consulta el estado actual con el operador logístico o área de despacho responsable.',
+              'Comunica una fecha/hora estimada real de entrega y documenta cualquier novedad en el hilo.',
+              'Haz seguimiento hasta que el cliente confirme recepción satisfactoria para cerrar la tarjeta.'
+            ],
+            suggestedReply: `Hola ${clientName}, ya estamos consultando el estado exacto de tu pedido/entrega con nuestro equipo operativo. Te compartimos la actualización en breve.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'Admin Empresa'
+          };
+        }
+
+        if (/\b(gemini|modelo no disponible|api key|ia no responde|sandbox)\b/.test(low)) {
+          return {
+            diagnosis: `${clientName} o el equipo reporta un error en la integración de Google Gemini IA ("${excerpt}").`,
+            steps: [
+              'Abre Conectar Gemini IA o Entrenamiento IA y pulsa "Auto-reparar modelo" / "Auto-detectar".',
+              'Verifica que GEMINI_API_KEY sea válida en Google AI Studio y tenga cuota activa.',
+              'Guarda el modelo detectado y prueba con un mensaje en el Sandbox multi-turno.',
+              'Confirma que el encabezado cambie a "IA En Vivo" en verde antes de cerrar la incidencia.'
+            ],
+            suggestedReply: `Hola ${clientName}, estamos validando el motor de Inteligencia Artificial para asegurar respuestas continuas. Mientras tanto el asistente local sigue activo.`,
+            source: 'Motor Inteligente Local',
+            suggestedRole: 'SuperAdmin'
+          };
+        }
+
+        return {
+          diagnosis: `${clientName} presenta una solicitud en categoría ${cat} (prioridad ${card && card.priority || 'Media'}): "${excerpt}".`,
+          steps: [
+            `Revisa el historial completo de mensajes de ${clientName} y confirma si falta algún dato clave o captura.`,
+            `Coordina internamente con el área de ${cat} usando Notas Internas dentro del hilo.`,
+            'Aplica la solución o respuesta oficial basada en la Base de Conocimiento de la empresa.',
+            'Valida conformidad con el cliente y cambia el estado de la tarjeta a "Resuelto".'
+          ],
+          suggestedReply: `Hola ${clientName}, ya revisamos tu solicitud y nuestro equipo de administración está trabajando en darte solución. ¿Puedes confirmarnos si necesitas agregar algún detalle adicional?`,
+          source: 'Motor Inteligente Local',
+          suggestedRole: (card && card.priority === 'Crítica') ? 'SuperAdmin' : 'Admin Empresa'
+        };
+      };
+
+      // -------------------- 3. ASIGNACIÓN + ENRIQUECIMIENTO SINCRÓNICO --------------------
+      window.pfApplyIncidentAISync = function(card, opts = {}) {
+        if (!card || typeof card !== 'object') return card;
+        const needDiag = opts.forceDiag || !card.aiDiagnosis || !Array.isArray(card.aiResolutionSteps) || !card.aiResolutionSteps.length;
+        let localDiag = null;
+        if (needDiag) {
+          localDiag = window.pfBuildLocalIncidentDiagnosis(card);
+          card.aiDiagnosis = localDiag.diagnosis;
+          card.aiResolutionSteps = localDiag.steps;
+          if (!Array.isArray(card.aiResolutionDone)) card.aiResolutionDone = [];
+          card.aiSuggestedReply = localDiag.suggestedReply;
+          card.aiSource = localDiag.source;
+          card.aiAnalyzedAt = new Date().toISOString();
+        }
+        const needAssign = opts.forceAssign || !card.assignee || card.assignee === 'Sin asignar' || (!card.aiAutoAssigned && !window.pfIsNameAdminResolver(card.assignee));
+        if (needAssign) {
+          const picked = pickBestAdminResolver(card);
+          card.assignee = picked.name;
+          card.aiAssignedRole = picked.role;
+          card.aiAssignedEmail = picked.email || '';
+          card.aiAutoAssigned = true;
+        } else if (!card.aiAssignedRole && window.pfIsNameAdminResolver(card.assignee)) {
+          const match = window.pfGetAdminResolvers().find(r => r.name.toLowerCase() === String(card.assignee).toLowerCase());
+          if (match) {
+            card.aiAssignedRole = match.role;
+            card.aiAssignedEmail = match.email || '';
+          }
+        }
+        return card;
+      };
+
+      // -------------------- 4. ENRIQUECIMIENTO CON GEMINI EN VIVO --------------------
+      async function enrichCardWithGemini(cardId, forceToast = false) {
+        const api = window.__pfIncidentsApi;
+        if (!api || !api.getCardById) return false;
+        const card = api.getCardById(cardId);
+        if (!card) return false;
+        if (typeof window.pfIsGeminiConnected !== 'function' || !window.pfIsGeminiConnected() || typeof window.pfCallGeminiRaw !== 'function') {
+          if (forceToast) showToast('Diagnóstico actualizado con Motor Inteligente Local (conecta Gemini IA para análisis avanzado).', 'info');
+          return false;
+        }
+        const history = (card.messages || []).slice(-6).map(m => `${m.senderType === 'client' ? 'Cliente' : 'Equipo'}: ${String(m.text || '').slice(0, 300)}`).join('\n');
+        const sys = 'Eres un arquitecto senior de soporte y operaciones en PulseFlow Enterprise. Analiza la incidencia y responde SOLO JSON válido (sin markdown) con claves: "diagnosis" (1-2 frases claras explicando qué presenta el cliente e impacto), "steps" (array de 3 a 5 pasos concretos y accionables para el SuperAdmin o Admin Empresa), "suggestedReply" (respuesta cordial corta lista para enviar al cliente en español), "suggestedPriority" ("Crítica"|"Alta"|"Media"|"Baja").';
+        const prompt = `Título: ${card.title}\nCliente: ${card.client}\nCategoría: ${card.category}\nPrioridad actual: ${card.priority}\nResumen: ${card.summary}\nMensaje/Hilo:\n${history || card.rawMessage || card.summary}`;
+        try {
+          const res = await window.pfCallGeminiRaw({
+            systemInstruction: sys,
+            prompt,
+            temperature: 0.25,
+            maxOutputTokens: 520,
+            responseMimeType: 'application/json'
+          });
+          if (!res || !res.ok || !res.text) {
+            if (forceToast) showToast('Se conservó el diagnóstico local (Gemini no respondió).', 'warning');
+            return false;
+          }
+          const cleanJson = res.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const parsed = JSON.parse(cleanJson);
+          if (!parsed || typeof parsed !== 'object') return false;
+          const prevPrio = card.priority;
+          api.mutateCard(cardId, (c) => {
+            if (parsed.diagnosis) c.aiDiagnosis = String(parsed.diagnosis).trim().slice(0, 480);
+            if (Array.isArray(parsed.steps) && parsed.steps.length) {
+              c.aiResolutionSteps = parsed.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 6);
+              c.aiResolutionDone = [];
+            }
+            if (parsed.suggestedReply) c.aiSuggestedReply = String(parsed.suggestedReply).trim().slice(0, 480);
+            c.aiSource = `Gemini IA (${res.model || 'live'})`;
+            c.aiAnalyzedAt = new Date().toISOString();
+            const prioRank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+            if (prioRank[parsed.suggestedPriority] && prioRank[parsed.suggestedPriority] > (prioRank[c.priority] || 2)) {
+              c.priority = parsed.suggestedPriority;
+            }
+          });
+          const refreshed = api.getCardById(cardId);
+          if (refreshed && api.getActiveThreadCardId && api.getActiveThreadCardId() === cardId) {
+            renderThreadAiBox(refreshed);
+          }
+          if (refreshed && currentAlertCardId === cardId) {
+            renderAlertModalForCard(refreshed);
+          }
+          if (refreshed && (refreshed.priority === 'Crítica' || refreshed.priority === 'Alta') && refreshed.priority !== prevPrio && refreshed.status !== 'Resuelto') {
+            window.pfCriticalAlert.triggerImmediate(refreshed.id);
+          }
+          if (forceToast) showToast(`Diagnóstico IA actualizado (${res.model || 'Gemini'}).`, 'ai');
+          return true;
+        } catch (_) {
+          if (forceToast) showToast('Diagnóstico local conservado.', 'info');
+          return false;
+        }
+      }
+
+      // -------------------- 5. UI DE DIAGNÓSTICO EN #threadModal --------------------
+      function renderStepsChecklist(containerEl, card, compactPrefix, onToggleCb) {
+        if (!containerEl) return;
+        const steps = Array.isArray(card.aiResolutionSteps) ? card.aiResolutionSteps : [];
+        const done = new Set(Array.isArray(card.aiResolutionDone) ? card.aiResolutionDone : []);
+        if (!steps.length) {
+          containerEl.innerHTML = `<p class="text-[11px] text-slate-400">Sin pasos registrados aún. Pulsa <strong>Re-analizar</strong>.</p>`;
+          return;
+        }
+        containerEl.innerHTML = steps.map((st, idx) => {
+          const checked = done.has(idx);
+          return `<label class="pf-res-step-item ${checked ? 'is-done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} data-step-idx="${idx}" data-card-id="${esc(card.id)}" class="accent-emerald-500 mt-0.5 shrink-0 w-3.5 h-3.5 cursor-pointer" onchange="window.pfIncidentAI.toggleStep('${esc(card.id)}', ${idx}, this.checked)">
+            <span class="pf-res-step-txt text-[11.5px] leading-snug"><strong class="font-mono text-emerald-400 mr-1">${idx + 1}.</strong>${esc(st)}</span>
+          </label>`;
+        }).join('');
+      }
+
+      function renderThreadAiBox(card) {
+        if (!card) return;
+        const admBadge = document.getElementById('threadAiAdminBadge');
+        const srcBadge = document.getElementById('threadAiSourceBadge');
+        const diagTxt = document.getElementById('threadAiDiagnosisText');
+        const stepsList = document.getElementById('threadAiStepsList');
+        const prog = document.getElementById('threadAiStepsProgress');
+        if (admBadge) {
+          const role = card.aiAssignedRole || (window.pfIsNameAdminResolver(card.assignee) ? 'SuperAdmin' : 'Responsable');
+          admBadge.className = `pf-inc-admin-pill ${role === 'SuperAdmin' ? 'is-super' : ''}`;
+          admBadge.innerHTML = `<i class="fa-solid fa-user-shield text-[9px]"></i><span>${esc(card.assignee || 'Sin asignar')} · ${esc(role)}</span>`;
+        }
+        if (srcBadge) srcBadge.textContent = card.aiSource || 'Motor Local';
+        if (diagTxt) diagTxt.textContent = card.aiDiagnosis || card.summary || '—';
+        const totalSteps = Array.isArray(card.aiResolutionSteps) ? card.aiResolutionSteps.length : 0;
+        const doneSteps = Array.isArray(card.aiResolutionDone) ? card.aiResolutionDone.length : 0;
+        if (prog) prog.textContent = `${doneSteps}/${totalSteps} hechos`;
+        renderStepsChecklist(stepsList, card, 'thread');
+      }
+
+      window.pfIncidentAI = {
+        ensureAndRenderThreadBox: function(card) {
+          if (!card) return;
+          if (!card.aiDiagnosis || !Array.isArray(card.aiResolutionSteps) || !card.aiResolutionSteps.length) {
+            window.pfApplyIncidentAISync(card, { forceAssign: !card.assignee || card.assignee === 'Sin asignar', forceDiag: true });
+            if (window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
+              window.__pfIncidentsApi.mutateCard(card.id, () => {});
+            }
+          }
+          renderThreadAiBox(card);
+        },
+        toggleStep: function(cardId, idx, checked) {
+          const api = window.__pfIncidentsApi;
+          if (!api || !api.mutateCard) return;
+          const updated = api.mutateCard(cardId, (c) => {
+            const set = new Set(Array.isArray(c.aiResolutionDone) ? c.aiResolutionDone : []);
+            if (checked) set.add(Number(idx));
+            else set.delete(Number(idx));
+            c.aiResolutionDone = Array.from(set).sort((a, b) => a - b);
+          });
+          if (updated) {
+            if (api.getActiveThreadCardId && api.getActiveThreadCardId() === cardId) renderThreadAiBox(updated);
+            if (currentAlertCardId === cardId) renderAlertModalForCard(updated);
+          }
+        },
+        reanalyzeThreadCard: async function() {
+          const api = window.__pfIncidentsApi;
+          const id = api && api.getActiveThreadCardId ? api.getActiveThreadCardId() : null;
+          if (!id) return;
+          const btn = document.getElementById('threadAiRefreshBtn');
+          if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Analizando...'; }
+          try {
+            api.mutateCard(id, (c) => window.pfApplyIncidentAISync(c, { forceAssign: false, forceDiag: true }));
+            const okGemini = await enrichCardWithGemini(id, true);
+            const c = api.getCardById(id);
+            if (c) renderThreadAiBox(c);
+            if (!okGemini) showToast('Plan actualizado con Motor Inteligente Local.', 'info');
+          } finally {
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i>Re-analizar'; }
+          }
+        },
+        reassignThreadCard: function() {
+          const api = window.__pfIncidentsApi;
+          const id = api && api.getActiveThreadCardId ? api.getActiveThreadCardId() : null;
+          if (!id) return;
+          const updated = api.mutateCard(id, (c) => window.pfApplyIncidentAISync(c, { forceAssign: true, forceDiag: false }));
+          if (updated) {
+            const sel = document.getElementById('threadAssigneeSelect');
+            if (sel) sel.value = updated.assignee;
+            renderThreadAiBox(updated);
+            showToast(`Re-asignada automáticamente a ${updated.assignee} (${updated.aiAssignedRole || 'Admin'}).`, 'success');
+          }
+        },
+        copyThreadPlan: function() {
+          const api = window.__pfIncidentsApi;
+          const id = api && api.getActiveThreadCardId ? api.getActiveThreadCardId() : null;
+          const c = id && api.getCardById ? api.getCardById(id) : null;
+          if (!c) return;
+          const txt = [
+            `INCIDENCIA: ${c.title} (${c.priority})`,
+            `CLIENTE: ${c.client}`,
+            `ASIGNADA A: ${c.assignee} (${c.aiAssignedRole || 'Admin'})`,
+            `¿QUÉ PRESENTA?: ${c.aiDiagnosis || c.summary}`,
+            `¿CÓMO RESOLVERLO?:`,
+            ...(c.aiResolutionSteps || []).map((s, i) => `${i + 1}. ${s}`)
+          ].join('\n');
+          if (typeof copyText === 'function') copyText(txt);
+          else if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        },
+        insertSuggestedReply: function() {
+          const api = window.__pfIncidentsApi;
+          const id = api && api.getActiveThreadCardId ? api.getActiveThreadCardId() : null;
+          const c = id && api.getCardById ? api.getCardById(id) : null;
+          if (!c) return;
+          const draft = c.aiSuggestedReply || (window.pfBuildLocalIncidentDiagnosis(c).suggestedReply);
+          if (api.insertReplyIntoThread) api.insertReplyIntoThread(draft);
+          showToast('Respuesta sugerida insertada en el hilo.', 'ai');
+        },
+        afterCardCreatedOrEscalated: function(card, fireAlert = true) {
+          if (!card) return;
+          window.pfSyncPulseDeskAdminAgents();
+          if (typeof logAudit === 'function') {
+            logAudit('CRM', (card.priority === 'Crítica' || card.priority === 'Alta') ? 'Advertencia' : 'Info', `IA auto-asignó "${card.title}" a ${card.assignee} (${card.aiAssignedRole || 'Admin'}) [${card.priority}].`);
+          }
+          if (fireAlert && (card.priority === 'Crítica' || card.priority === 'Alta') && card.status !== 'Resuelto') {
+            window.pfCriticalAlert.triggerImmediate(card.id);
+          }
+          // Enriquecimiento asíncrono con Gemini si está conectado
+          setTimeout(() => { enrichCardWithGemini(card.id, false); }, 180);
+        },
+        batchAutoAssignAndDiagnose: async function(verbose = true) {
+          const api = window.__pfIncidentsApi;
+          if (!api || !api.getCards) return;
+          const btn = document.getElementById('pf-inc-ai-batch-btn');
+          if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i><span>Asignando...</span>'; }
+          try {
+            window.pfSyncPulseDeskAdminAgents();
+            const cards = api.getCards().filter(c => c && c.status !== 'Resuelto');
+            let count = 0;
+            for (const c of cards) {
+              api.mutateCard(c.id, (ref) => {
+                window.pfApplyIncidentAISync(ref, { forceAssign: true, forceDiag: true });
+              });
+              count += 1;
+            }
+            if (verbose) showToast(`${count} incidencia(s) activas auto-asignadas a SuperAdmin/Admin Empresa con guía de resolución.`, 'success');
+            if (window.pfCriticalAlert) {
+              window.pfCriticalAlert.syncAlertsPill();
+              window.pfCriticalAlert.checkAndShow(null, 'batch');
+            }
+          } finally {
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles text-emerald-300"></i><span>Auto-asignar IA</span>'; }
+          }
+        },
+        autoMigrateExistingCards: function() {
+          const api = window.__pfIncidentsApi;
+          if (!api || !api.getCards) return;
+          const firstRun = !localStorage.getItem(MIGRATED_KEY);
+          const cards = api.getCards().filter(c => c && c.status !== 'Resuelto');
+          let changed = 0;
+          cards.forEach(c => {
+            const needDiag = !c.aiDiagnosis || !Array.isArray(c.aiResolutionSteps) || !c.aiResolutionSteps.length;
+            const needAdmin = firstRun && (!c.aiAssignedRole || !window.pfIsNameAdminResolver(c.assignee));
+            if (needDiag || needAdmin) {
+              api.mutateCard(c.id, (ref) => window.pfApplyIncidentAISync(ref, { forceAssign: needAdmin, forceDiag: needDiag }));
+              changed += 1;
+            }
+          });
+          if (firstRun) {
+            try { localStorage.setItem(MIGRATED_KEY, '1'); } catch (_) {}
+          }
+          window.pfSyncPulseDeskAdminAgents();
+          if (changed > 0 && window.pfCriticalAlert) window.pfCriticalAlert.syncAlertsPill();
+        }
+      };
+
+      // -------------------- 6. ALERTA OBLIGATORIA EN PANTALLA --------------------
+      function getUrgentQueue(includeSnoozed = false) {
+        const api = window.__pfIncidentsApi;
+        const urgent = (api && api.getUrgentMatches ? api.getUrgentMatches() : [])
+          .filter(c => c && c.status !== 'Resuelto' && (c.priority === 'Crítica' || c.priority === 'Alta'));
+        const now = Date.now();
+        const list = includeSnoozed
+          ? urgent
+          : urgent.filter(c => !workingSet.has(c.id) && (!snoozeMap[c.id] || now >= Number(snoozeMap[c.id])));
+        // Críticas primero, luego más recientes
+        return list.sort((a, b) => {
+          const pa = a.priority === 'Crítica' ? 2 : 1;
+          const pb = b.priority === 'Crítica' ? 2 : 1;
+          if (pa !== pb) return pb - pa;
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        });
+      }
+
+      function playUrgentTone(isCritical) {
+        try {
+          if (typeof waNotifPrefs !== 'undefined' && waNotifPrefs.soundEnabled === false) return;
+          if (typeof pfPlayIncomingChime === 'function') {
+            pfPlayIncomingChime(isCritical ? 'pulse' : 'crystal', 0.9);
+          }
+        } catch (_) {}
+      }
+
+      function renderAlertModalForCard(card, totalCount = 1, posIndex = 0) {
+        const modal = document.getElementById('modal-critical-incident-alert');
+        const box = document.getElementById('pf-crit-alert-card');
+        const hdr = document.getElementById('pf-crit-alert-hdr');
+        if (!modal || !box || !hdr || !card) return;
+
+        currentAlertCardId = card.id;
+        const isCrit = card.priority === 'Crítica';
+        const isAdmin = isCurrentUserAdmin();
+        box.className = `bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden text-xs ${isCrit ? 'is-critica' : 'is-alta'}`;
+        hdr.className = `px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0 ${isCrit ? 'is-critica' : 'is-alta'}`;
+
+        const badge = document.getElementById('pf-crit-alert-badge');
+        const cnt = document.getElementById('pf-crit-alert-counter');
+        const sub = document.getElementById('pf-crit-alert-sub');
+        const nextBtn = document.getElementById('pf-crit-btn-next');
+        const cat = document.getElementById('pf-crit-alert-cat');
+        const admPill = document.getElementById('pf-crit-alert-admin-pill');
+        const age = document.getElementById('pf-crit-alert-age');
+        const title = document.getElementById('pf-crit-alert-title');
+        const client = document.getElementById('pf-crit-alert-client');
+        const diag = document.getElementById('pf-crit-alert-diagnosis');
+        const src = document.getElementById('pf-crit-alert-source');
+        const stepsEl = document.getElementById('pf-crit-alert-steps');
+        const nonAdminNote = document.getElementById('pf-crit-alert-nonadmin-note');
+        const adminActs = document.getElementById('pf-crit-alert-actions');
+        const nonAdminActs = document.getElementById('pf-crit-nonadmin-actions');
+
+        if (badge) badge.textContent = isCrit ? 'ATENCIÓN OBLIGATORIA · PRIORIDAD CRÍTICA' : 'ATENCIÓN OBLIGATORIA · PRIORIDAD ALTA';
+        if (cnt) cnt.textContent = `${posIndex + 1} de ${Math.max(1, totalCount)}`;
+        if (sub) sub.textContent = isAdmin ? 'Debes gestionar o posponer esta incidencia para continuar' : `Escalada automáticamente a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'})`;
+        if (nextBtn) nextBtn.classList.toggle('hidden', totalCount <= 1);
+        if (cat) cat.textContent = card.category || 'General';
+        if (admPill) {
+          const role = card.aiAssignedRole || (window.pfIsNameAdminResolver(card.assignee) ? 'SuperAdmin' : 'Admin');
+          admPill.className = `pf-inc-admin-pill ${role === 'SuperAdmin' ? 'is-super' : ''}`;
+          admPill.innerHTML = `<i class="fa-solid fa-user-shield text-[9px]"></i><span>${esc(card.assignee || 'Administrador')} · ${esc(role)}</span>`;
+        }
+        if (age) age.textContent = `ID: ${String(card.id || '').slice(-10)}`;
+        if (title) title.textContent = card.title || 'Incidencia Urgente';
+        if (client) client.innerHTML = `<i class="fa-regular fa-user mr-1"></i>${esc(card.client || 'Cliente')}${card.waPhone ? ` · <span class="font-mono text-slate-300">${esc(card.waPhone)}</span>` : ''}`;
+        if (diag) diag.textContent = card.aiDiagnosis || card.summary || 'Revisar detalles en el hilo.';
+        if (src) src.textContent = card.aiSource || 'Motor Inteligente Local';
+        renderStepsChecklist(stepsEl, card, 'crit');
+
+        if (nonAdminNote) {
+          nonAdminNote.classList.toggle('hidden', isAdmin);
+          nonAdminNote.textContent = `Aviso: esta tarjeta ${card.priority} fue asignada obligatoriamente a ${card.assignee || 'Administración'} (${card.aiAssignedRole || 'SuperAdmin'}) con diagnóstico y plan de resolución.`;
+        }
+        if (adminActs) adminActs.classList.toggle('hidden', !isAdmin);
+        if (nonAdminActs) nonAdminActs.classList.toggle('hidden', isAdmin);
+
+        modal.classList.remove('hidden');
+      }
+
+      window.pfCriticalAlert = {
+        syncAlertsPill: function() {
+          const pill = document.getElementById('pf-inc-alerts-pill');
+          const lbl = document.getElementById('pf-inc-alerts-pill-lbl');
+          if (!pill || !lbl) return;
+          const allUrg = getUrgentQueue(true);
+          pill.classList.toggle('hidden', allUrg.length === 0);
+          lbl.textContent = `${allUrg.length} Urgente${allUrg.length === 1 ? '' : 's'}`;
+        },
+        openUrgentCenter: function() {
+          const all = getUrgentQueue(true);
+          if (!all.length) { showToast('No hay incidencias Críticas ni Altas pendientes.', 'success'); return; }
+          workingSet.delete(all[0].id);
+          delete snoozeMap[all[0].id];
+          persistAlertMaps();
+          renderAlertModalForCard(all[0], all.length, 0);
+        },
+        triggerImmediate: function(cardId) {
+          if (document.body.classList.contains('pf-locked')) return;
+          const api = window.__pfIncidentsApi;
+          const card = api && api.getCardById ? api.getCardById(cardId) : null;
+          if (!card || card.status === 'Resuelto' || (card.priority !== 'Crítica' && card.priority !== 'Alta')) return;
+          if (!card.aiDiagnosis) window.pfApplyIncidentAISync(card, { forceAssign: !card.aiAssignedRole, forceDiag: true });
+          delete snoozeMap[cardId];
+          workingSet.delete(cardId);
+          persistAlertMaps();
+          const all = getUrgentQueue(true);
+          const idx = Math.max(0, all.findIndex(c => c.id === cardId));
+          renderAlertModalForCard(card, all.length, idx);
+          playUrgentTone(card.priority === 'Crítica');
+          this.syncAlertsPill();
+          // Si está en otra pestaña, intentar notificación del sistema
+          try {
+            if (document.hidden && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+              new Notification(`⚠ Incidencia ${card.priority}: ${card.title}`, {
+                body: `${card.client} → Asignada a ${card.assignee}. ${(card.aiDiagnosis || '').slice(0, 120)}`
+              });
+            }
+          } catch (_) {}
+        },
+        checkAndShow: function(preferredId = null, reason = 'tick') {
+          if (document.body.classList.contains('pf-locked')) return;
+          this.syncAlertsPill();
+          if (!isCurrentUserAdmin() && reason !== 'manual') return;
+          const modal = document.getElementById('modal-critical-incident-alert');
+          if (modal && !modal.classList.contains('hidden')) return;
+          const queue = getUrgentQueue(false);
+          if (!queue.length) return;
+          const target = preferredId ? (queue.find(c => c.id === preferredId) || queue[0]) : queue[0];
+          if (!target.aiDiagnosis) window.pfApplyIncidentAISync(target, { forceAssign: !target.aiAssignedRole, forceDiag: true });
+          const idx = Math.max(0, queue.findIndex(c => c.id === target.id));
+          renderAlertModalForCard(target, queue.length, idx);
+          if (reason === 'login_boot' || reason === 'snooze_expired') {
+            playUrgentTone(target.priority === 'Crítica');
+          }
+        },
+        next: function() {
+          const all = getUrgentQueue(true);
+          if (all.length <= 1) return;
+          const curIdx = all.findIndex(c => c.id === currentAlertCardId);
+          const nxt = all[(curIdx + 1) % all.length];
+          renderAlertModalForCard(nxt, all.length, (curIdx + 1) % all.length);
+        },
+        advanceOrClose: function() {
+          const modal = document.getElementById('modal-critical-incident-alert');
+          const queue = getUrgentQueue(false);
+          if (!queue.length) {
+            currentAlertCardId = null;
+            if (modal) modal.classList.add('hidden');
+            this.syncAlertsPill();
+            return;
+          }
+          renderAlertModalForCard(queue[0], queue.length, 0);
+          this.syncAlertsPill();
+        },
+        snoozeCurrent: function(minutes = 5) {
+          if (currentAlertCardId) {
+            snoozeMap[currentAlertCardId] = Date.now() + Math.max(1, minutes) * 60 * 1000;
+            persistAlertMaps();
+            showToast(`Recordatorio obligatorio programado en ${minutes} min.`, 'warning');
+          }
+          const modal = document.getElementById('modal-critical-incident-alert');
+          if (modal) modal.classList.add('hidden');
+          currentAlertCardId = null;
+          this.syncAlertsPill();
+        },
+        ackNonAdmin: function() {
+          if (currentAlertCardId) {
+            workingSet.add(currentAlertCardId);
+            persistAlertMaps();
+          }
+          const modal = document.getElementById('modal-critical-incident-alert');
+          if (modal) modal.classList.add('hidden');
+          currentAlertCardId = null;
+        },
+        openAndResolve: function() {
+          const id = currentAlertCardId;
+          if (!id) return;
+          // Posponer temporalmente mientras el admin atiende el hilo (si no se resuelve volverá a avisar)
+          snoozeMap[id] = Date.now() + 5 * 60 * 1000;
+          persistAlertMaps();
+          const modal = document.getElementById('modal-critical-incident-alert');
+          if (modal) modal.classList.add('hidden');
+          currentAlertCardId = null;
+          const api = window.__pfIncidentsApi;
+          if (isCurrentUserAdmin() && api && api.getCardById) {
+            const c = api.getCardById(id);
+            if (c && c.status === 'Pendiente') {
+              api.mutateCard(id, (ref) => { ref.status = 'En Proceso'; });
+            }
+          }
+          if (typeof switchView === 'function') switchView('pulsedesk');
+          setTimeout(() => {
+            if (api && api.openThread) api.openThread(id);
+          }, 80);
+          this.syncAlertsPill();
+        },
+        takeInProgress: function() {
+          const id = currentAlertCardId;
+          const api = window.__pfIncidentsApi;
+          if (id && api && api.moveCardStatus) {
+            const actor = (typeof pfAuthState !== 'undefined' && pfAuthState.user && pfAuthState.user.name) || 'Admin';
+            api.moveCardStatus(id, 'En Proceso', `Incidencia tomada en proceso por ${actor} desde aviso obligatorio.`);
+            snoozeMap[id] = Date.now() + 5 * 60 * 1000;
+            persistAlertMaps();
+            showToast(`Incidencia tomada "En Proceso" (volverá a recordar en 5 min si sigue sin resolver).`, 'info');
+          }
+          this.advanceOrClose();
+        },
+        markResolved: function() {
+          const id = currentAlertCardId;
+          const api = window.__pfIncidentsApi;
+          if (id && api && api.resolveCardById) {
+            const actor = (typeof pfAuthState !== 'undefined' && pfAuthState.user && pfAuthState.user.name) || 'Admin';
+            api.resolveCardById(id, actor);
+            delete snoozeMap[id];
+            workingSet.delete(id);
+            persistAlertMaps();
+            if (typeof logAudit === 'function') logAudit('CRM', 'Info', `Incidencia urgente (${id}) marcada como Resuelta desde alerta obligatoria por ${actor}.`);
+            showToast('Incidencia marcada como Resuelta y registrada en historial ✓', 'success');
+          }
+          this.advanceOrClose();
+        }
+      };
+
+      // Chequeo local liviano cada 30s (CERO llamadas a Redis) para reactivar alertas al vencer el recordatorio de 5 min
+      setInterval(() => {
+        if (document.body.classList.contains('pf-locked')) return;
+        const now = Date.now();
+        let expiredAny = false;
+        Object.keys(snoozeMap).forEach(k => {
+          if (now >= Number(snoozeMap[k] || 0)) {
+            delete snoozeMap[k];
+            expiredAny = true;
+          }
+        });
+        if (expiredAny) {
+          persistAlertMaps();
+          window.pfCriticalAlert.checkAndShow(null, 'snooze_expired');
+        } else {
+          window.pfCriticalAlert.syncAlertsPill();
+        }
+      }, 30000);
     })();
     </script>
 
