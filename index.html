@@ -6891,6 +6891,75 @@
                 padding-bottom: env(safe-area-inset-bottom) !important;
             }
         }
+
+        /* =====================================================================
+           v65 · SINCRONIZACIÓN FOTO DE PERFIL -> WHATSAPP BUSINESS
+           ===================================================================== */
+        #pf-prof-wa-sync-box,
+        #wb-wa-profile-card {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.24) 0%, rgba(13, 17, 16, 0.94) 100%);
+            border: 1px solid rgba(37, 211, 102, 0.34);
+            border-radius: 0.95rem;
+        }
+        html[data-theme="light"] #pf-prof-wa-sync-box,
+        html[data-theme="light"] #wb-wa-profile-card {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f7fbf9 100%) !important;
+            border-color: rgba(5, 150, 105, 0.38) !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] #pf-prof-wa-contract-box {
+            background: #f8fbfa !important;
+            border-color: #cbd8d2 !important;
+            color: #334155 !important;
+        }
+        #pf-prof-wa-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.14rem 0.48rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            background: rgba(15, 23, 20, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+        }
+        #pf-prof-wa-status-pill.is-ok {
+            background: rgba(6, 78, 59, 0.65);
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #a7f3d0;
+        }
+        #pf-prof-wa-status-pill.is-warn {
+            background: rgba(120, 53, 15, 0.55);
+            border-color: rgba(245, 158, 11, 0.5);
+            color: #fde68a;
+        }
+        #pf-prof-wa-status-pill.is-err {
+            background: rgba(136, 19, 55, 0.58);
+            border-color: rgba(244, 63, 94, 0.5);
+            color: #fecdd3;
+        }
+        html[data-theme="light"] #pf-prof-wa-status-pill {
+            background: #eef4f2 !important;
+            border-color: #cbd8d2 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] #pf-prof-wa-status-pill.is-ok {
+            background: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] #pf-prof-wa-status-pill.is-warn {
+            background: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        html[data-theme="light"] #pf-prof-wa-status-pill.is-err {
+            background: #ffe4e6 !important;
+            border-color: #fb7185 !important;
+            color: #9f1239 !important;
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -11292,6 +11361,37 @@
                             Escribe tu <strong>WABA ID</strong> y pulsa <strong>Verificar WABA</strong> para comprobar los números registrados y si la app está suscrita para recibir sus mensajes.
                         </div>
                     </div>
+
+                    <!-- v65 · Foto de perfil oficial del número de WhatsApp Business -->
+                    <div id="wb-wa-profile-card" class="p-3.5 space-y-2.5 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-white inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-whatsapp"></i>Foto de Perfil en WhatsApp Business</strong>
+                            <span id="wb-prof-pic-status" class="text-[10px] font-semibold text-emerald-300">Sin consultar</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div id="wb-prof-pic-preview" class="w-14 h-14 rounded-full bg-[#0d1110] border border-emerald-500/40 text-emerald-400 flex items-center justify-center overflow-hidden shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-[200px] space-y-1.5">
+                                <p class="text-[10.5px] text-slate-300 leading-snug">Esta es la imagen que ven los clientes en WhatsApp. Puedes usar tu foto de PulseFlow o subir una nueva (640×640 JPG).</p>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="pfFetchWaBusinessProfilePic(true)" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-emerald-300 font-bold text-[10.5px] inline-flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-rotate text-[9.5px]"></i><span>Ver actual</span>
+                                    </button>
+                                    <button type="button" onclick="pfSyncPhotoToWhatsApp(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10.5px] inline-flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-cloud-arrow-up text-[9.5px]"></i><span>Usar mi foto de perfil</span>
+                                    </button>
+                                    <label class="px-2.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-[10.5px] cursor-pointer inline-flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-image text-[9.5px]"></i><span>Subir nueva</span>
+                                        <input id="wb-prof-pic-input" type="file" accept="image/*" onchange="pfHandleWbProfilePicUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="pfDownloadWaProfileJpeg()" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-[10.5px] inline-flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-download text-[9.5px]"></i><span>JPG 640×640</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- TAB 4: TOKEN META (ACTUALIZAR SIN REDEPLOY + AUTO-EXTENSIÓN + GUÍA PERMANENTE) -->
@@ -13108,7 +13208,7 @@
                         <div id="pf-prof-avatar-preview" class="w-16 h-16 rounded-full bg-emerald-600 text-white font-extrabold text-xl flex items-center justify-center overflow-hidden ring-2 ring-emerald-400/50 shrink-0">--</div>
                         <div class="flex-1 min-w-[160px] space-y-1.5">
                             <p class="font-bold text-white text-xs">Foto de perfil</p>
-                            <p class="text-[10.5px] text-slate-400 leading-snug">Arrastra una imagen o selecciona JPG/PNG/WebP. Se recorta en cuadrado y comprime automáticamente (256×256 px).</p>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Arrastra una imagen o selecciona JPG/PNG/WebP. Se guarda comprimida (256×256) para PulseFlow y se genera en 640×640 JPG al publicar en WhatsApp.</p>
                             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                                 <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer inline-flex items-center gap-1.5 transition">
                                     <i class="fa-solid fa-upload text-[10px]"></i><span>Subir foto</span>
@@ -13119,6 +13219,48 @@
                                 </button>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- v65 · Sincronización con foto de perfil de WhatsApp Business (solo Admins) -->
+                    <div id="pf-prof-wa-sync-box" data-pf-admin-only="channels" class="pf-rbac-hidden p-3.5 space-y-2.5" data-pf-rbac-denied="1" aria-hidden="true">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-white text-xs inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-whatsapp text-sm"></i>
+                                <span>Foto visible en WhatsApp Business</span>
+                            </span>
+                            <span id="pf-prof-wa-status-pill">Solo local</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-300 leading-snug">
+                            La foto de arriba cambia tu avatar dentro de PulseFlow. Para que <strong>tus clientes también la vean en WhatsApp</strong>, publícala en tu número comercial (WhatsApp solo admite <strong>1 foto por número</strong>; formato cuadrado <strong>640×640 JPG</strong>).
+                        </p>
+                        <label class="flex items-start gap-2 cursor-pointer select-none text-[11px] text-slate-200 font-semibold">
+                            <input id="pf-prof-wa-sync-chk" type="checkbox" class="accent-emerald-500 mt-0.5 w-3.5 h-3.5 shrink-0">
+                            <span>Publicar también en WhatsApp al pulsar <em>Guardar cambios</em></span>
+                        </label>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="pf-prof-wa-push-btn" onclick="pfSyncPhotoToWhatsApp(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp"></i><span>Publicar en WhatsApp ahora</span>
+                            </button>
+                            <button type="button" id="pf-prof-wa-dl-btn" onclick="pfDownloadWaProfileJpeg()" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-[11px] inline-flex items-center gap-1 transition" title="Descargar imagen lista para subir manualmente en WhatsApp Business / Meta">
+                                <i class="fa-solid fa-download text-[10px]"></i><span>JPG 640×640</span>
+                            </button>
+                            <button type="button" onclick="pfFetchWaBusinessProfilePic(true)" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition" title="Consultar la foto actual configurada en WhatsApp Business">
+                                <i class="fa-solid fa-rotate text-[10px]"></i><span>Ver actual</span>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                            <label for="pf-prof-wa-app-id" class="text-[10px] font-semibold text-slate-400 shrink-0">META_APP_ID (si falta en Vercel):</label>
+                            <input id="pf-prof-wa-app-id" type="text" autocomplete="off" placeholder="Opcional · ej. 123456789012345" class="flex-1 min-w-[150px] border rounded-lg px-2.5 py-1 text-[10.5px] font-mono">
+                        </div>
+                        <div id="pf-prof-wa-status-msg" class="hidden p-2.5 rounded-lg bg-black/35 border border-slate-700/80 text-[10.5px] text-slate-200 leading-snug break-words"></div>
+                        <details id="pf-prof-wa-contract-box" class="rounded-lg bg-black/30 border border-slate-700/70 p-2 text-[10px] text-slate-300">
+                            <summary class="cursor-pointer font-bold text-emerald-300 select-none">Requisitos backend (/api/wa-bridge)</summary>
+                            <div class="mt-1.5 space-y-1 leading-snug">
+                                <p>• Envía <code>POST /api/wa-bridge</code> con <code>action: "update_profile_picture"</code>, <code>imageDataUrl</code> (JPEG 640×640) y <code>mimeType: "image/jpeg"</code>.</p>
+                                <p>• Para <strong>Meta Cloud API</strong>, el servidor sube la imagen con Resumable Upload API (<code>/{appId}/uploads</code> → handle <code>h</code>) y actualiza <code>/{phoneNumberId}/whatsapp_business_profile</code>.</p>
+                                <p>• Para <strong>Baileys / Evolution API</strong>, usa <code>updateProfilePicture</code>. Si el backend aún no tiene esta ruta, usa <strong>JPG 640×640</strong> para subirla directo en WhatsApp Business App o Meta WhatsApp Manager.</p>
+                            </div>
+                        </details>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -14739,8 +14881,10 @@
         // v64 · PERFIL DE USUARIO, FOTO COMPRIMIDA (256x256) Y AJUSTES PÁGINA
         // =====================================================================
         const PF_USER_PROFILES_KEY = 'pf_user_profiles_v1';
-        let pfProfileDraftPhoto = null; // undefined = sin cambio, '' = quitada, 'data:...' = nueva
+        let pfProfileDraftPhoto = null; // null = sin cambio, '' = quitada, 'data:...' = nueva
+        let pfProfileDraftFile = null;  // archivo original sin recomprimir para exportar 640×640 JPG nítido a WhatsApp
         let pfProfileDraftAccent = '#059669';
+        const PF_WA_PROF_APPID_KEY = 'pf_wa_profile_app_id_v1';
 
         function pfGetUserProfileKey(userObj = null) {
             const u = userObj || (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
@@ -14763,7 +14907,8 @@
                 status: typeof rec.status === 'string' ? rec.status : 'disponible',
                 defaultView: typeof rec.defaultView === 'string' ? rec.defaultView : 'inbox',
                 compactMode: Boolean(rec.compactMode),
-                showAvatarInBubbles: rec.showAvatarInBubbles !== false
+                showAvatarInBubbles: rec.showAvatarInBubbles !== false,
+                waPhotoSyncedAt: typeof rec.waPhotoSyncedAt === 'string' ? rec.waPhotoSyncedAt : ''
             };
         }
         window.pfGetUserProfile = pfGetUserProfile;
@@ -14874,6 +15019,7 @@
         async function pfApplyAvatarFile(file) {
             try {
                 const dataUrl = await pfCompressAvatarFile(file);
+                pfProfileDraftFile = file;
                 pfProfileDraftPhoto = dataUrl;
                 const u = getCurrentUser();
                 const nameNow = document.getElementById('pf-prof-display-name')?.value || u.name;
@@ -14903,6 +15049,7 @@
         }
         function pfRemoveProfPhoto() {
             pfProfileDraftPhoto = '';
+            pfProfileDraftFile = null;
             const u = getCurrentUser();
             const nameNow = document.getElementById('pf-prof-display-name')?.value || u.name;
             pfRenderProfilePreviewAvatar('', pfProfileDraftAccent, nameNow);
@@ -14941,6 +15088,7 @@
             const u = pfAuthState.user;
             const prof = pfGetUserProfile(u);
             pfProfileDraftPhoto = null;
+            pfProfileDraftFile = null;
             pfProfileDraftAccent = prof.accent || '#059669';
             document.getElementById('pf-prof-display-name').value = prof.displayName || u.name || '';
             document.getElementById('pf-prof-title').value = prof.title || '';
@@ -14961,12 +15109,23 @@
             pfRenderProfilePreviewAvatar(prof.photoDataUrl, pfProfileDraftAccent, prof.displayName || u.name);
             pfSyncProfPageControls();
             pfSwitchProfileTab(startTab);
+            const waAppEl = document.getElementById('pf-prof-wa-app-id');
+            if (waAppEl) {
+                let savedAppId = '';
+                try { savedAppId = localStorage.getItem(PF_WA_PROF_APPID_KEY) || ''; } catch (_) {}
+                waAppEl.value = (document.getElementById('wb-tok-app-id')?.value || '').trim() || savedAppId;
+            }
+            const waChk = document.getElementById('pf-prof-wa-sync-chk');
+            if (waChk) waChk.checked = false;
+            const waMsg = document.getElementById('pf-prof-wa-status-msg');
+            if (waMsg) { waMsg.classList.add('hidden'); waMsg.textContent = ''; }
+            pfSetWaProfileStatusPill(prof.waPhotoSyncedAt ? 'ok' : 'idle', prof.waPhotoSyncedAt ? 'Sincronizada WA' : 'Solo local');
             if (typeof pfApplyRbacMenuVisibility === 'function') pfApplyRbacMenuVisibility();
             openModal('modal-user-profile');
         }
         window.openUserProfileModal = openUserProfileModal;
 
-        function pfSaveUserProfile() {
+        async function pfSaveUserProfile() {
             if (!pfAuthState.authenticated || !pfAuthState.user) return;
             const cur = pfGetUserProfile(pfAuthState.user);
             const patch = {
@@ -14981,6 +15140,8 @@
                 photoDataUrl: pfProfileDraftPhoto !== null ? pfProfileDraftPhoto : cur.photoDataUrl
             };
             if (!pfSaveUserProfileObj(patch, pfAuthState.user)) return;
+            const appIdVal = (document.getElementById('pf-prof-wa-app-id')?.value || '').trim();
+            if (appIdVal) { try { localStorage.setItem(PF_WA_PROF_APPID_KEY, appIdVal); } catch (_) {} }
             if (typeof pfSetShiftStatus === 'function') {
                 try {
                     const sAll = JSON.parse(localStorage.getItem('pulseflow_shift_prefs_v1') || '{}') || {};
@@ -14993,11 +15154,259 @@
             renderUserWidgets();
             if (typeof pfUpdateOpsSidebarBadges === 'function') pfUpdateOpsSidebarBadges();
             if (appState.currentView === 'inbox' && typeof renderActiveChat === 'function') renderActiveChat();
+
+            const shouldSyncWa = Boolean(
+                document.getElementById('pf-prof-wa-sync-chk')?.checked &&
+                typeof pfIsAdminRole === 'function' && pfIsAdminRole() &&
+                (pfProfileDraftFile || patch.photoDataUrl)
+            );
+            if (shouldSyncWa) {
+                const waOk = await pfSyncPhotoToWhatsApp(false);
+                pfProfileDraftPhoto = null;
+                pfProfileDraftFile = null;
+                if (waOk) {
+                    closeModal('modal-user-profile');
+                    showToast('Perfil guardado y foto publicada en WhatsApp Business ✓', 'success');
+                } else {
+                    showToast('Perfil guardado en PulseFlow, pero revisa el aviso de WhatsApp arriba.', 'warning');
+                }
+                return;
+            }
             pfProfileDraftPhoto = null;
+            pfProfileDraftFile = null;
             closeModal('modal-user-profile');
             showToast('Perfil y ajustes de tu página guardados ✓', 'success');
         }
         window.pfSaveUserProfile = pfSaveUserProfile;
+
+        // =====================================================================
+        // v65 · HELPERS WHATSAPP BUSINESS PROFILE PICTURE (640×640 JPEG)
+        // =====================================================================
+        function pfSetWaProfileStatusPill(kind, label) {
+            const p = document.getElementById('pf-prof-wa-status-pill');
+            if (!p) return;
+            p.className = kind === 'ok' ? 'is-ok' : (kind === 'warn' ? 'is-warn' : (kind === 'err' ? 'is-err' : ''));
+            p.textContent = label || 'Solo local';
+        }
+        function pfShowWaProfileMsg(msg, kind = 'info') {
+            const el = document.getElementById('pf-prof-wa-status-msg');
+            if (el) {
+                const cls = kind === 'ok'
+                    ? 'p-2.5 rounded-lg bg-emerald-950/55 border border-emerald-500/40 text-[10.5px] text-emerald-200 leading-snug break-words'
+                    : (kind === 'warn'
+                        ? 'p-2.5 rounded-lg bg-amber-950/55 border border-amber-500/40 text-[10.5px] text-amber-200 leading-snug break-words'
+                        : (kind === 'err'
+                            ? 'p-2.5 rounded-lg bg-rose-950/55 border border-rose-500/40 text-[10.5px] text-rose-200 leading-snug break-words'
+                            : 'p-2.5 rounded-lg bg-black/35 border border-slate-700/80 text-[10.5px] text-slate-200 leading-snug break-words'));
+                el.className = cls;
+                el.textContent = msg;
+            }
+            const wbSt = document.getElementById('wb-prof-pic-status');
+            if (wbSt) {
+                wbSt.textContent = String(msg || '').slice(0, 72);
+                wbSt.className = `text-[10px] font-semibold ${kind === 'ok' ? 'text-emerald-300' : (kind === 'warn' ? 'text-amber-300' : (kind === 'err' ? 'text-rose-300' : 'text-slate-300'))}`;
+            }
+        }
+        function pfPaintWaProfilePreview(urlOrData) {
+            const prev = document.getElementById('wb-prof-pic-preview');
+            if (!prev) return;
+            const s = String(urlOrData || '').trim();
+            if (s && (/^https?:\/\//i.test(s) || /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(s))) {
+                prev.innerHTML = `<img src="${escapeHtml(s)}" alt="Foto WhatsApp Business" class="pf-user-avatar-img">`;
+            }
+        }
+
+        function pfBuildWaProfileJpeg(sourceFileOrDataUrl, targetSize = 640) {
+            return new Promise((resolve, reject) => {
+                const loadImg = (src) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('No se pudo procesar la imagen para WhatsApp.'));
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetSize;
+                        canvas.height = targetSize;
+                        const ctx = canvas.getContext('2d');
+                        const side = Math.min(img.width, img.height);
+                        const sx = Math.max(0, (img.width - side) / 2);
+                        const sy = Math.max(0, (img.height - side) / 2);
+                        ctx.fillStyle = '#070908';
+                        ctx.fillRect(0, 0, targetSize, targetSize);
+                        ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+                        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.90);
+                        if (!jpegDataUrl || !jpegDataUrl.startsWith('data:image/jpeg')) {
+                            reject(new Error('El navegador no pudo generar el JPEG para WhatsApp.'));
+                            return;
+                        }
+                        resolve({
+                            dataUrl: jpegDataUrl,
+                            mimeType: 'image/jpeg',
+                            sizeBytes: Math.floor((jpegDataUrl.split(',')[1] || '').length * 0.75)
+                        });
+                    };
+                    img.src = src;
+                };
+                if (!sourceFileOrDataUrl) {
+                    reject(new Error('Primero sube una foto de perfil.'));
+                } else if (typeof sourceFileOrDataUrl === 'string') {
+                    loadImg(sourceFileOrDataUrl);
+                } else {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+                    reader.onload = () => loadImg(String(reader.result || ''));
+                    reader.readAsDataURL(sourceFileOrDataUrl);
+                }
+            });
+        }
+        window.pfBuildWaProfileJpeg = pfBuildWaProfileJpeg;
+
+        async function pfDownloadWaProfileJpeg() {
+            const cur = pfGetUserProfile();
+            const src = pfProfileDraftFile || (pfProfileDraftPhoto !== null ? pfProfileDraftPhoto : cur.photoDataUrl);
+            if (!src) {
+                showToast('Sube primero una foto de perfil para generar el JPG 640×640.', 'warning');
+                return;
+            }
+            try {
+                const jpg = await pfBuildWaProfileJpeg(src, 640);
+                const a = document.createElement('a');
+                a.href = jpg.dataUrl;
+                a.download = 'foto-perfil-whatsapp-640x640.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast(`JPG 640×640 listo (${Math.round(jpg.sizeBytes / 1024)} KB) para WhatsApp Business.`, 'success');
+            } catch (err) {
+                showToast(err && err.message ? err.message : 'No se pudo generar el JPG.', 'error');
+            }
+        }
+        window.pfDownloadWaProfileJpeg = pfDownloadWaProfileJpeg;
+
+        async function pfSyncPhotoToWhatsApp(showFeedback = true, customFile = null) {
+            if (typeof pfRequireAdmin === 'function' && !pfRequireAdmin('cambiar la foto de perfil de WhatsApp Business')) return false;
+            const cur = pfGetUserProfile();
+            const src = customFile || pfProfileDraftFile || (pfProfileDraftPhoto !== null ? pfProfileDraftPhoto : cur.photoDataUrl);
+            if (!src) {
+                pfSetWaProfileStatusPill('warn', 'Sin foto');
+                pfShowWaProfileMsg('Primero selecciona o sube una foto de perfil antes de publicarla en WhatsApp.', 'warn');
+                if (showFeedback) showToast('Primero sube una foto de perfil.', 'warning');
+                return false;
+            }
+
+            const pushBtn = document.getElementById('pf-prof-wa-push-btn');
+            if (pushBtn) { pushBtn.disabled = true; pushBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Publicando...</span>'; }
+            pfSetWaProfileStatusPill('warn', 'Publicando...');
+            pfShowWaProfileMsg('Generando imagen cuadrada 640×640 JPEG y enviando a /api/wa-bridge...', 'info');
+
+            let jpg;
+            try {
+                jpg = await pfBuildWaProfileJpeg(src, 640);
+            } catch (err) {
+                if (pushBtn) { pushBtn.disabled = false; pushBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i><span>Publicar en WhatsApp ahora</span>'; }
+                pfSetWaProfileStatusPill('err', 'Error imagen');
+                pfShowWaProfileMsg(err?.message || 'Error procesando la imagen.', 'err');
+                if (showFeedback) showToast(err?.message || 'Error procesando la imagen.', 'error');
+                return false;
+            }
+
+            const appIdInput = (document.getElementById('pf-prof-wa-app-id')?.value || document.getElementById('wb-tok-app-id')?.value || '').trim();
+            let savedAppId = '';
+            try { savedAppId = localStorage.getItem(PF_WA_PROF_APPID_KEY) || ''; } catch (_) {}
+            const appId = appIdInput || savedAppId;
+            if (appId) { try { localStorage.setItem(PF_WA_PROF_APPID_KEY, appId); } catch (_) {} }
+
+            let res;
+            if (typeof pfWaAdminFetch === 'function') {
+                res = await pfWaAdminFetch('POST', {
+                    action: 'update_profile_picture',
+                    imageDataUrl: jpg.dataUrl,
+                    mimeType: jpg.mimeType,
+                    fileLength: jpg.sizeBytes,
+                    filename: 'whatsapp_profile.jpg',
+                    appId: appId || undefined
+                }, 'action=update_profile_picture');
+            } else {
+                res = { ok: false, status: 0, data: { error: 'Bridge de WhatsApp no disponible.' } };
+            }
+
+            if (pushBtn) { pushBtn.disabled = false; pushBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i><span>Publicar en WhatsApp ahora</span>'; }
+            if (typeof pfSetWbLog === 'function') {
+                pfSetWbLog({ action: 'UPDATE_PROFILE_PICTURE', httpStatus: res.status, response: res.data });
+            }
+
+            if (res.ok && res.data && res.data.updated !== false) {
+                const picUrl = (res.data && res.data.profilePictureUrl) || jpg.dataUrl;
+                pfPaintWaProfilePreview(picUrl);
+                pfSaveUserProfileObj({ waPhotoSyncedAt: new Date().toISOString() }, pfAuthState.user);
+                pfSetWaProfileStatusPill('ok', 'En WhatsApp ✓');
+                const okMsg = (res.data && res.data.message) || 'Foto publicada en WhatsApp Business correctamente. Puede tardar unos segundos en refrescarse en los teléfonos.';
+                pfShowWaProfileMsg(okMsg, 'ok');
+                if (typeof logAudit === 'function') logAudit('CRM', 'Info', 'Foto de perfil de WhatsApp Business actualizada desde PulseFlow.');
+                if (typeof pfPushSystemNotification === 'function') {
+                    pfPushSystemNotification('WhatsApp Business · Foto actualizada', okMsg, 'Info', 'inbox');
+                }
+                if (showFeedback) showToast('¡Foto publicada en WhatsApp Business! ✓', 'success');
+                return true;
+            }
+
+            const errTxt = (res.data && (res.data.hint || res.data.error)) || `HTTP ${res.status || 0}`;
+            const isUnsupported = res.status === 404 || res.status === 501 || (res.data && res.data.unsupported) || /unknown action|unsupported|not supported|no soport|falta|no implement/i.test(String(errTxt));
+            if (isUnsupported) {
+                pfSetWaProfileStatusPill('warn', 'Falta ruta API');
+                pfShowWaProfileMsg(`Tu /api/wa-bridge aún no tiene la acción "update_profile_picture" (${errTxt}). Agrega el manejador en Vercel o pulsa "JPG 640×640" para subirla manualmente en Meta WhatsApp Manager.`, 'warn');
+                if (showFeedback) showToast('Falta la acción update_profile_picture en tu api/wa-bridge.js (o descarga el JPG 640×640).', 'warning');
+            } else {
+                pfSetWaProfileStatusPill('err', 'Error WA');
+                pfShowWaProfileMsg(`No se pudo actualizar en WhatsApp: ${errTxt}`, 'err');
+                if (showFeedback) showToast(`WhatsApp: ${errTxt}`, 'error');
+            }
+            return false;
+        }
+        window.pfSyncPhotoToWhatsApp = pfSyncPhotoToWhatsApp;
+
+        async function pfFetchWaBusinessProfilePic(showFeedback = true) {
+            if (typeof pfRequireAdmin === 'function' && !pfRequireAdmin('consultar perfil de WhatsApp Business')) return null;
+            if (typeof pfWaAdminFetch !== 'function') return null;
+            pfShowWaProfileMsg('Consultando perfil actual de WhatsApp Business...', 'info');
+            const res = await pfWaAdminFetch('GET', null, `action=get_business_profile&_t=${Date.now()}`);
+            if (typeof pfSetWbLog === 'function') {
+                pfSetWbLog({ action: 'GET_BUSINESS_PROFILE', httpStatus: res.status, response: res.data });
+            }
+            if (res.ok && res.data) {
+                const pic = res.data.profilePictureUrl || (res.data.profile && res.data.profile.profile_picture_url) || '';
+                if (pic) {
+                    pfPaintWaProfilePreview(pic);
+                    pfSetWaProfileStatusPill('ok', 'Foto activa WA');
+                    pfShowWaProfileMsg('Foto actual de WhatsApp Business cargada correctamente.', 'ok');
+                    if (showFeedback) showToast('Foto actual de WhatsApp obtenida ✓', 'success');
+                } else {
+                    pfSetWaProfileStatusPill('idle', 'Sin foto WA');
+                    pfShowWaProfileMsg('Tu número de WhatsApp Business no tiene foto de perfil configurada aún.', 'warn');
+                    if (showFeedback) showToast('WhatsApp no tiene foto configurada aún.', 'info');
+                }
+                return res.data;
+            }
+            const errTxt = (res.data && (res.data.hint || res.data.error)) || `HTTP ${res.status || 0}`;
+            pfSetWaProfileStatusPill('warn', 'Sin ruta GET');
+            pfShowWaProfileMsg(`No se pudo leer el perfil actual (${errTxt}). Agrega action="get_business_profile" en /api/wa-bridge.`, 'warn');
+            if (showFeedback) showToast(`WhatsApp: ${errTxt}`, 'warning');
+            return null;
+        }
+        window.pfFetchWaBusinessProfilePic = pfFetchWaBusinessProfilePic;
+
+        async function pfHandleWbProfilePicUpload(ev) {
+            const file = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (ev && ev.target) ev.target.value = '';
+            if (!file) return;
+            try {
+                const localAvatar = await pfCompressAvatarFile(file);
+                pfPaintWaProfilePreview(localAvatar);
+                pfProfileDraftFile = file;
+                await pfSyncPhotoToWhatsApp(true, file);
+            } catch (err) {
+                showToast(err && err.message ? err.message : 'Error cargando imagen.', 'error');
+            }
+        }
+        window.pfHandleWbProfilePicUpload = pfHandleWbProfilePicUpload;
 
         async function pfSubmitProfilePasswordChange(e) {
             e.preventDefault();
@@ -19630,6 +20039,13 @@
                 footerSaveBtn.innerHTML = tab === 'token'
                     ? '<i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Validar Token'
                     : '<i class="fa-solid fa-floppy-disk mr-1"></i>Guardar y Conectar';
+            }
+            if (tab === 'meta') {
+                const curU = (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated) ? pfGetUserProfile() : null;
+                const prevEl = document.getElementById('wb-prof-pic-preview');
+                if (prevEl && !prevEl.querySelector('img') && curU && curU.photoDataUrl) {
+                    pfPaintWaProfilePreview(curU.photoDataUrl);
+                }
             }
             if (tab === 'log') {
                 fetchWebhookLogPanel(false);
