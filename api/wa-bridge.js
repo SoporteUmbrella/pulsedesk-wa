@@ -2,7 +2,9 @@
 // Backend unificado y atómico para Meta WhatsApp Cloud API en Vercel (ESM).
 // Requiere en package.json: "type": "module"
 // Actualizado: envío nativo de imágenes (image), documentos (document/file), audios (audio),
-//              gestor seguro de Token Meta en Redis (sin redeploy) y auto-extensión OAuth (~60 días).
+//              gestor seguro de Token Meta en Redis (sin redeploy), auto-extensión OAuth (~60 días),
+//              perfil oficial de WhatsApp Business (get_business_profile / update_profile_picture)
+//              y respuesta explícita 501 para delete_message (no soportado por Meta Cloud API).
 
 import crypto from "node:crypto";
 import {
@@ -1053,6 +1055,254 @@ async function sendWhatsAppTemplate({ token, phoneNumberId, cleanTo, templateNam
   };
 }
 
+function extractMetaErrorText(errObj, fallbackMsg) {
+  if (!errObj || typeof errObj !== "object") return fallbackMsg;
+  return String(
+    errObj.error_user_msg ||
+    (errObj.error_data && errObj.error_data.details) ||
+    errObj.message ||
+    fallbackMsg
+  );
+}
+
+function isValidProfileImageMagic(buffer, mime) {
+  if (!buffer || buffer.length < 8) return false;
+  if (mime === "image/jpeg") {
+    return buffer[0] === 0xff && buffer[1] === 0xd8;
+  }
+  if (mime === "image/png") {
+    return (
+      buffer[0] === 0x89 && buffer[1] === 0x50 &&
+      buffer[2] === 0x4e && buffer[3] === 0x47
+    );
+  }
+  return false;
+}
+
+async function getWhatsAppBusinessProfile({ token, phoneNumberId }) {
+  if (!token || !phoneNumberId) {
+    return {
+      ok: false,
+      status: 500,
+      error: "Falta WHATSAPP_ACCESS_TOKEN o WHATSAPP_PHONE_NUMBER_ID (en Redis o Vercel)."
+    };
+  }
+  try {
+    const resp = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/whatsapp_business_profile?fields=about,address,description,email,profile_picture_url,websites,vertical`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.error) {
+      const explained = explainMetaCode(
+        data.error && data.error.code,
+        extractMetaErrorText(data.error, `HTTP ${resp.status} al leer perfil de WhatsApp Business`)
+      );
+      return {
+        ok: false,
+        status: resp.status || 400,
+        code: explained.code,
+        error: explained.message,
+        hint: explained.hint,
+        details: data
+      };
+    }
+    const profile = (Array.isArray(data.data) && data.data[0]) ? data.data[0] : {};
+    return {
+      ok: true,
+      status: 200,
+      graphVersion: GRAPH_VERSION,
+      phoneNumberIdSuffix: String(phoneNumberId).slice(-4),
+      profilePictureUrl: String(profile.profile_picture_url || ""),
+      profile
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 502,
+      error: err.message || "Error de red al consultar perfil de WhatsApp Business"
+    };
+  }
+}
+
+async function updateWhatsAppBusinessProfilePicture({
+  token,
+  phoneNumberId,
+  appId,
+  imageDataUrl,
+  mimeType,
+  filename
+}) {
+  if (!token || !phoneNumberId) {
+    return {
+      ok: false,
+      status: 500,
+      error: "Falta WHATSAPP_ACCESS_TOKEN o WHATSAPP_PHONE_NUMBER_ID (en Redis o Vercel)."
+    };
+  }
+  const cleanAppId = String(appId || "").replace(/\D/g, "");
+  if (!cleanAppId || cleanAppId.length < 6 || cleanAppId.length > 30) {
+    return {
+      ok: false,
+      status: 400,
+      code: "MISSING_APP_ID",
+      error: "Falta un META_APP_ID válido para subir la foto a Meta.",
+      hint: "Ingresa el App ID de tu app en Meta Developers (en el campo META_APP_ID del modal de perfil, en Token Meta o como variable META_APP_ID en Vercel)."
+    };
+  }
+
+  const parsed = parseDataUrlStrict(imageDataUrl, mimeType || "image/jpeg");
+  if (!parsed || !parsed.buffer || parsed.buffer.length === 0) {
+    return { ok: false, status: 400, error: "La imagen enviada está vacía o tiene formato base64 inválido." };
+  }
+  if (parsed.buffer.length > MAX_MEDIA_BYTES) {
+    return { ok: false, status: 413, error: "La imagen supera el límite serverless (~3.3 MB)." };
+  }
+
+  let finalMime = String(parsed.mime || mimeType || "image/jpeg").split(";")[0].trim().toLowerCase();
+  if (finalMime === "image/jpg") finalMime = "image/jpeg";
+  if (finalMime !== "image/jpeg" && finalMime !== "image/png") {
+    return {
+      ok: false,
+      status: 400,
+      error: `Formato no soportado (${finalMime}). Meta requiere JPEG o PNG cuadrado (recomendado 640×640).`
+    };
+  }
+  if (!isValidProfileImageMagic(parsed.buffer, finalMime)) {
+    return {
+      ok: false,
+      status: 400,
+      error: "El contenido binario de la imagen no coincide con un archivo JPEG o PNG válido."
+    };
+  }
+
+  const safeName = sanitizeFilename(filename, finalMime === "image/png" ? "whatsapp_profile.png" : "whatsapp_profile.jpg");
+
+  // Paso A: Crear sesión en Resumable Upload API de Meta
+  let sResp, sData;
+  try {
+    const startUrl =
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(cleanAppId)}/uploads` +
+      `?file_name=${encodeURIComponent(safeName)}` +
+      `&file_length=${parsed.buffer.byteLength}` +
+      `&file_type=${encodeURIComponent(finalMime)}`;
+    sResp = await fetch(startUrl, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    sData = await sResp.json().catch(() => ({}));
+  } catch (err) {
+    return { ok: false, status: 502, error: err.message || "Error de red iniciando subida en Meta" };
+  }
+  if (!sResp.ok || sData.error || !sData.id) {
+    const explained = explainMetaCode(
+      sData.error && sData.error.code,
+      extractMetaErrorText(sData.error, `HTTP ${sResp.status} al iniciar sesión de subida en Meta`)
+    );
+    return {
+      ok: false,
+      status: sResp.status || 400,
+      code: explained.code,
+      error: explained.message,
+      hint: explained.hint || "Verifica que META_APP_ID corresponda a la misma app del token y que el token tenga permiso whatsapp_business_management.",
+      details: sData
+    };
+  }
+
+  // Preservar ':' y '?sig=...' si Meta los devuelve dentro de sData.id
+  const cleanSessionId = String(sData.id).trim().replace(/^\/+/, "");
+  if (!cleanSessionId || /^https?:/i.test(cleanSessionId) || /[\r\n]|\.\./.test(cleanSessionId)) {
+    return { ok: false, status: 502, error: "Meta devolvió un session_id de subida inesperado.", details: sData };
+  }
+
+  // Paso B: Subir bytes binarios para obtener el handle `h`
+  let uResp, uData;
+  try {
+    uResp = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${cleanSessionId}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `OAuth ${token}`,
+          file_offset: "0",
+          "Content-Type": finalMime
+        },
+        body: parsed.buffer
+      }
+    );
+    uData = await uResp.json().catch(() => ({}));
+  } catch (err) {
+    return { ok: false, status: 502, error: err.message || "Error de red subiendo imagen a Meta" };
+  }
+  const handle = String((uData && uData.h) || "").split("\n")[0].trim();
+  if (!uResp.ok || uData.error || !handle) {
+    const explained = explainMetaCode(
+      uData.error && uData.error.code,
+      extractMetaErrorText(uData.error, `HTTP ${uResp.status} al subir bytes de la imagen a Meta`)
+    );
+    return {
+      ok: false,
+      status: uResp.status || 400,
+      code: explained.code,
+      error: explained.message,
+      hint: explained.hint || "Verifica que el token tenga permiso whatsapp_business_management y corresponda a META_APP_ID.",
+      details: uData
+    };
+  }
+
+  // Paso C: Asignar profile_picture_handle en /{phoneNumberId}/whatsapp_business_profile
+  let pResp, pData;
+  try {
+    pResp = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/whatsapp_business_profile`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          profile_picture_handle: handle
+        })
+      }
+    );
+    pData = await pResp.json().catch(() => ({}));
+  } catch (err) {
+    return { ok: false, status: 502, error: err.message || "Error de red actualizando perfil en WhatsApp" };
+  }
+  if (!pResp.ok || pData.error || pData.success === false) {
+    const explained = explainMetaCode(
+      pData.error && pData.error.code,
+      extractMetaErrorText(pData.error, `HTTP ${pResp.status} al guardar la foto de perfil en WhatsApp`)
+    );
+    return {
+      ok: false,
+      status: pResp.status || 400,
+      code: explained.code,
+      error: explained.message,
+      hint: explained.hint || "Meta exige imagen cuadrada (mín. 192×192, ideal 640×640) y permiso whatsapp_business_management.",
+      details: pData
+    };
+  }
+
+  // Paso D: Consultar URL pública actualizada (mejor esfuerzo)
+  let profilePictureUrl = "";
+  const gRes = await getWhatsAppBusinessProfile({ token, phoneNumberId });
+  if (gRes.ok && gRes.profilePictureUrl) {
+    profilePictureUrl = gRes.profilePictureUrl;
+  }
+
+  return {
+    ok: true,
+    status: 200,
+    updated: true,
+    profilePictureUrl,
+    handlePreview: handle.length > 16 ? `${handle.slice(0, 8)}…${handle.slice(-6)}` : handle,
+    message: "Foto publicada en WhatsApp Business correctamente. Puede tardar unos segundos en refrescarse en los teléfonos."
+  };
+}
+
 async function markWhatsAppMessageRead({ token, phoneNumberId, messageId }) {
   const safeId = String(messageId || "").trim();
   if (!safeId || !safeId.startsWith("wamid.")) {
@@ -1786,6 +2036,8 @@ export default async function handler(req, res) {
       service: "wa-bridge",
       graphVersion: GRAPH_VERSION,
       mediaUploadSupported: true,
+      businessProfileSupported: true,
+      deleteMessageSupported: false,
       persistence,
       configured: {
         hasToken: Boolean(token),
@@ -1883,8 +2135,23 @@ export default async function handler(req, res) {
     });
   }
 
+  // Consultar foto y datos públicos del perfil de WhatsApp Business (solo Admin)
+  if (req.method === "GET" && action === "get_business_profile") {
+    const adminAuth = await requireAdminOrBridgeAuth(req, res, false);
+    if (!adminAuth) return;
+    const profRes = await getWhatsAppBusinessProfile({ token, phoneNumberId });
+    if (!profRes.ok) {
+      if (Number(profRes.code) === 190) {
+        await recordTokenFailureIf190(tokenCfg, 190, profRes.hint || profRes.error);
+      }
+      return res.status(profRes.status || 400).json(profRes);
+    }
+    await clearTokenFailureIfHealthy(tokenCfg);
+    return res.status(200).json(profRes);
+  }
+
   // Si la query indica acción admin de token, validar auth antes de leer el body
-  const tokenAdminActions = ["save_token", "exchange_token", "clear_saved_token"];
+  const tokenAdminActions = ["save_token", "exchange_token", "clear_saved_token", "update_profile_picture"];
   let earlyPostBody = null;
   let earlyAction = "";
   let preAdminAuth = null;
@@ -1905,6 +2172,27 @@ export default async function handler(req, res) {
     if (!adminAuth) return;
     const actorLabel = `${adminAuth.user.name} (${adminAuth.user.role})`;
     const nowIso = new Date().toISOString();
+
+    if (earlyAction === "update_profile_picture") {
+      const bodyAppId = String(earlyPostBody.appId || "").replace(/\D/g, "");
+      const targetAppId = bodyAppId || tokenCfg.appId;
+      const profRes = await updateWhatsAppBusinessProfilePicture({
+        token,
+        phoneNumberId,
+        appId: targetAppId,
+        imageDataUrl: earlyPostBody.imageDataUrl || earlyPostBody.dataUrl || "",
+        mimeType: earlyPostBody.mimeType || "image/jpeg",
+        filename: earlyPostBody.filename || "whatsapp_profile.jpg"
+      });
+      if (!profRes.ok) {
+        if (Number(profRes.code) === 190) {
+          await recordTokenFailureIf190(tokenCfg, 190, profRes.hint || profRes.error);
+        }
+        return res.status(profRes.status || 400).json(profRes);
+      }
+      await clearTokenFailureIfHealthy(tokenCfg);
+      return res.status(200).json(profRes);
+    }
 
     if (earlyAction === "clear_saved_token") {
       const clearAll = Boolean(earlyPostBody.clearAll);
@@ -2188,6 +2476,19 @@ export default async function handler(req, res) {
       const targetWaba = String(body.wabaId || envWabaId || "").trim();
       const subRes = await subscribeAppToWaba(token, targetWaba, phoneNumberId);
       return res.status(subRes.status || (subRes.ok ? 200 : 400)).json(subRes);
+    }
+
+    if (body && body.action === "delete_message") {
+      const msgId = String(body.wamid || body.messageId || body.externalId || "").trim();
+      return res.status(501).json({
+        ok: false,
+        deleted: false,
+        unsupported: true,
+        messageId: msgId,
+        code: "META_CLOUD_API_UNSUPPORTED",
+        error: "La WhatsApp Cloud API oficial de Meta no permite eliminar ni anular mensajes ya entregados.",
+        hint: "El mensaje ya se borró en PulseFlow y quedó bloqueado para no reaparecer. Para revocarlo en el teléfono del cliente se requiere un puente WhatsApp Web (Baileys / Evolution API)."
+      });
     }
 
     if (body && body.action === "mark_read") {
