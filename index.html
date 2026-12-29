@@ -23,10 +23,15 @@
             if (tc) tc.setAttribute('content', '#070908');
         })();
     </script>
+    <!-- Preconexiones para carga más veloz de fuentes e iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js diferido para no bloquear la pantalla inicial de login -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Fuente Inter -->
@@ -503,9 +508,20 @@
             visibility: hidden !important;
             pointer-events: none !important;
             user-select: none !important;
+            contain: layout style;
         }
-        #auth-overlay {
-            background: radial-gradient(circle at 50% 18%, rgba(6, 95, 70, 0.28), transparent 52%), #020504 !important;
+        /* Revelado suave del espacio de trabajo tras login exitoso */
+        body.pf-workspace-entering > aside,
+        body.pf-workspace-entering > div.flex-1 {
+            opacity: 0;
+            transform: scale(0.992) translateZ(0);
+            will-change: opacity, transform;
+        }
+        body.pf-workspace-ready > aside,
+        body.pf-workspace-ready > div.flex-1 {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
         #auth-overlay input {
             background-color: #0d1110 !important;
@@ -856,12 +872,30 @@
            TEMA CLARO EJECUTIVO ("DAYLIGHT EMERALD PRO") — html[data-theme="light"]
            NO altera el modo oscuro ni ninguna funcionalidad del sistema.
            ===================================================================== */
-        html.pf-theme-animating,
-        html.pf-theme-animating body,
-        html.pf-theme-animating body *,
-        html.pf-theme-animating body *::before,
-        html.pf-theme-animating body *::after {
-            transition: background-color 0.24s ease, color 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+        /* v58: Eliminado transition global en "body *" que trababa equipos al cambiar de tema.
+           En su lugar usamos View Transitions API (GPU compositor circular) + transición ligera acotada. */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+        ::view-transition-old(root) { z-index: 1; }
+        ::view-transition-new(root) { z-index: 9999; }
+        html.pf-vt-fallback.pf-theme-animating header.bg-white,
+        html.pf-vt-fallback.pf-theme-animating aside.bg-slate-900,
+        html.pf-vt-fallback.pf-theme-animating #pf-mobile-bottom-nav,
+        html.pf-vt-fallback.pf-theme-animating #auth-overlay .pf-auth-card,
+        html.pf-vt-fallback.pf-theme-animating #auth-overlay .pf-auth-trust-foot,
+        html.pf-vt-fallback.pf-theme-animating #pf-theme-toggle-auth {
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.16s ease !important;
+        }
+        @keyframes pfThemeIconSpin {
+            0%   { transform: rotate(-90deg) scale(0.78); opacity: 0.55; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+        .pf-theme-icon-spin {
+            animation: pfThemeIconSpin 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: inline-block;
         }
 
         :root {
@@ -2475,41 +2509,52 @@
 
 
         /* =====================================================================
-           v50 · LOGIN LIQUID AURORA & SILK FLOW (ULTRA FLUIDO + ALTO IMPACTO)
-           (Canvas 2D aditivo + 4 Auroras orbitales + Haz volumétrico + Halo)
+           v58 · LOGIN LIQUID AURORA & SILK FLOW (ULTRA FLUIDO 60FPS UNIVERSAL)
+           Cero filter:blur() en animaciones · Cero mix-blend-mode pesado ·
+           Halo compositor-only · Backdrop-filter ligero · Entrada profesional
            ===================================================================== */
 
         html[data-theme="dark"] {
             --pf-auth-base-1: #010403;
             --pf-auth-base-2: #031510;
             --pf-auth-base-3: #020a0d;
-            --pf-auth-grid-dot: rgba(52, 211, 153, 0.20);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.46);
-            --pf-auth-aurora-b: rgba(6, 182, 212, 0.34);
-            --pf-auth-aurora-c: rgba(52, 211, 153, 0.28);
-            --pf-auth-aurora-d: rgba(13, 148, 136, 0.36);
-            --pf-auth-vignette: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(1, 6, 5, 0.04) 0%, rgba(1, 3, 2, 0.56) 100%);
+            --pf-auth-grid-dot: rgba(52, 211, 153, 0.19);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.40);
+            --pf-auth-aurora-b: rgba(6, 182, 212, 0.30);
+            --pf-auth-aurora-c: rgba(52, 211, 153, 0.24);
+            --pf-auth-aurora-d: rgba(13, 148, 136, 0.30);
+            --pf-auth-vignette: radial-gradient(ellipse 74% 70% at 50% 50%, rgba(1, 6, 5, 0.04) 0%, rgba(1, 3, 2, 0.56) 100%);
         }
         html[data-theme="light"] {
             --pf-auth-base-1: #f4fbf8;
             --pf-auth-base-2: #dff3ec;
             --pf-auth-base-3: #e9f6f8;
-            --pf-auth-grid-dot: rgba(5, 150, 105, 0.20);
-            --pf-auth-aurora-a: rgba(16, 185, 129, 0.34);
-            --pf-auth-aurora-b: rgba(14, 165, 233, 0.26);
-            --pf-auth-aurora-c: rgba(45, 212, 191, 0.28);
-            --pf-auth-aurora-d: rgba(5, 150, 105, 0.22);
-            --pf-auth-vignette: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255, 255, 255, 0.20) 0%, rgba(203, 231, 222, 0.38) 100%);
+            --pf-auth-grid-dot: rgba(5, 150, 105, 0.18);
+            --pf-auth-aurora-a: rgba(16, 185, 129, 0.30);
+            --pf-auth-aurora-b: rgba(14, 165, 233, 0.24);
+            --pf-auth-aurora-c: rgba(45, 212, 191, 0.24);
+            --pf-auth-aurora-d: rgba(5, 150, 105, 0.18);
+            --pf-auth-vignette: radial-gradient(ellipse 76% 72% at 50% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(203, 231, 222, 0.38) 100%);
         }
 
         /* --- Lienzo de inicio de sesión --- */
         #auth-overlay {
             background:
-                radial-gradient(ellipse 85% 62% at 12% 88%, var(--pf-auth-aurora-a), transparent 60%),
-                radial-gradient(ellipse 80% 60% at 88% 12%, var(--pf-auth-aurora-b), transparent 58%),
-                radial-gradient(ellipse 65% 55% at 50% 50%, var(--pf-auth-aurora-d), transparent 66%),
+                radial-gradient(ellipse 85% 62% at 12% 88%, var(--pf-auth-aurora-a), transparent 62%),
+                radial-gradient(ellipse 80% 60% at 88% 12%, var(--pf-auth-aurora-b), transparent 60%),
+                radial-gradient(ellipse 65% 55% at 50% 50%, var(--pf-auth-aurora-d), transparent 68%),
                 linear-gradient(145deg, var(--pf-auth-base-1) 0%, var(--pf-auth-base-2) 50%, var(--pf-auth-base-3) 100%) !important;
             isolation: isolate;
+            contain: layout paint style;
+            transition: opacity 0.28s ease;
+        }
+        #auth-overlay.pf-auth-launching {
+            pointer-events: none;
+        }
+        #auth-overlay.pf-auth-launching .pf-auth-stage {
+            opacity: 0;
+            transform: translate3d(0, -14px, 0) scale(0.965);
+            transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .pf-auth-wave-bg {
             position: fixed;
@@ -2517,6 +2562,7 @@
             z-index: 0;
             overflow: hidden;
             pointer-events: none;
+            contain: strict;
             background: transparent;
         }
         #pf-auth-wave-canvas {
@@ -2526,121 +2572,109 @@
             height: 100%;
             display: block;
             pointer-events: none;
+            transform: translateZ(0);
         }
+        /* Grid de puntos cacheado en 1 solo tile GPU (sin animación de escala sobre mask-image) */
         .pf-auth-grid {
             position: absolute;
-            inset: -4%;
+            inset: 0;
             background-image: radial-gradient(var(--pf-auth-grid-dot) 1.05px, transparent 1.05px);
             background-size: 28px 28px;
-            -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 32%, transparent 100%);
-            mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 32%, transparent 100%);
-            opacity: 0.72;
-            will-change: transform, opacity;
-            animation: pfAuthGridFloat 16s ease-in-out infinite alternate;
+            -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 32%, transparent 100%);
+            mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 32%, transparent 100%);
+            opacity: 0.62;
+            transform: translateZ(0);
+            pointer-events: none;
         }
-        @keyframes pfAuthGridFloat {
-            0%   { transform: translate3d(-10px, -6px, 0) scale(1); opacity: 0.52; }
-            100% { transform: translate3d(10px, 8px, 0) scale(1.03); opacity: 0.85; }
-        }
+        /* Auroras suaves por radial-gradient puro: CERO filter:blur() y CERO mix-blend-mode */
         .pf-auth-aurora {
             position: absolute;
             border-radius: 9999px;
-            filter: blur(78px);
             will-change: transform, opacity;
-            mix-blend-mode: screen;
-        }
-        html[data-theme="light"] .pf-auth-aurora {
-            mix-blend-mode: normal;
-            filter: blur(84px);
+            transform: translate3d(0, 0, 0);
+            contain: layout paint style;
+            pointer-events: none;
         }
         .pf-auth-aurora-a {
-            width: min(64vw, 820px);
-            height: min(64vw, 820px);
-            bottom: -28%;
-            left: -16%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, rgba(16, 185, 129, 0.12) 45%, transparent 70%);
-            animation: pfAuroraOrbitA 13s ease-in-out infinite;
+            width: min(72vw, 900px);
+            height: min(72vw, 900px);
+            bottom: -34%;
+            left: -20%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-a) 0%, rgba(16, 185, 129, 0.16) 30%, rgba(16, 185, 129, 0.04) 55%, transparent 72%);
+            animation: pfAuroraOrbitA 15s ease-in-out infinite;
         }
         .pf-auth-aurora-b {
-            width: min(60vw, 760px);
-            height: min(60vw, 760px);
-            top: -26%;
-            right: -14%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, rgba(20, 184, 166, 0.12) 48%, transparent 72%);
-            animation: pfAuroraOrbitB 15s ease-in-out infinite;
+            width: min(68vw, 860px);
+            height: min(68vw, 860px);
+            top: -32%;
+            right: -18%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-b) 0%, rgba(20, 184, 166, 0.14) 32%, rgba(6, 182, 212, 0.03) 56%, transparent 73%);
+            animation: pfAuroraOrbitB 17s ease-in-out infinite;
         }
         .pf-auth-aurora-c {
-            width: min(48vw, 600px);
-            height: min(48vw, 600px);
-            top: 22%;
+            width: min(56vw, 700px);
+            height: min(56vw, 700px);
+            top: 18%;
             left: 50%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-c) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 74%);
+            background: radial-gradient(circle, var(--pf-auth-aurora-c) 0%, rgba(16, 185, 129, 0.08) 36%, transparent 70%);
             opacity: 0.72;
-            animation: pfAuroraOrbitC 11s ease-in-out infinite;
+            animation: pfAuroraOrbitC 13s ease-in-out infinite;
         }
         .pf-auth-aurora-d {
-            width: min(52vw, 640px);
-            height: min(52vw, 640px);
-            top: -12%;
-            left: -10%;
-            background: radial-gradient(circle, var(--pf-auth-aurora-d) 0%, transparent 72%);
-            opacity: 0.65;
-            animation: pfAuroraOrbitD 17s ease-in-out infinite;
+            width: min(58vw, 720px);
+            height: min(58vw, 720px);
+            top: -18%;
+            left: -14%;
+            background: radial-gradient(circle, var(--pf-auth-aurora-d) 0%, rgba(13, 148, 136, 0.07) 36%, transparent 70%);
+            opacity: 0.60;
+            animation: pfAuroraOrbitD 19s ease-in-out infinite;
         }
-        /* Haz de luz volumétrico diagonal suave */
+        /* Haz diagonal suave sin filter:blur() ni overdraw excesivo */
         .pf-auth-beam {
             position: absolute;
-            top: -35%;
-            left: -25%;
-            width: 150%;
-            height: 170%;
+            inset: -12%;
             background: linear-gradient(
                 115deg,
-                transparent 36%,
-                rgba(52, 211, 153, 0.07) 46%,
-                rgba(45, 212, 191, 0.13) 50%,
-                rgba(16, 185, 129, 0.06) 54%,
-                transparent 64%
+                transparent 30%,
+                rgba(52, 211, 153, 0.03) 40%,
+                rgba(45, 212, 191, 0.09) 48%,
+                rgba(16, 185, 129, 0.05) 54%,
+                transparent 68%
             );
-            filter: blur(28px);
             will-change: transform, opacity;
-            animation: pfAuthBeamSweep 12s ease-in-out infinite alternate;
+            animation: pfAuthBeamSweep 14s ease-in-out infinite alternate;
             pointer-events: none;
         }
         html[data-theme="light"] .pf-auth-beam {
             background: linear-gradient(
                 115deg,
-                transparent 36%,
-                rgba(16, 185, 129, 0.09) 46%,
-                rgba(14, 165, 233, 0.11) 50%,
-                rgba(20, 184, 166, 0.07) 54%,
-                transparent 64%
+                transparent 30%,
+                rgba(16, 185, 129, 0.04) 40%,
+                rgba(14, 165, 233, 0.08) 48%,
+                rgba(20, 184, 166, 0.04) 54%,
+                transparent 68%
             );
         }
-        /* Halo rotativo respiratorio detrás de la tarjeta de login */
+        /* Halo suave compositor-only detrás de la tarjeta (sin filter:blur ni conic-gradient giratorio) */
         .pf-auth-card-halo {
             position: absolute;
-            inset: -24px -26px 26px -26px;
-            border-radius: 2.5rem;
+            inset: -38px -42px -18px -42px;
+            border-radius: 3rem;
             z-index: -1;
             pointer-events: none;
-            filter: blur(36px);
-            opacity: 0.58;
-            background: conic-gradient(
-                from 0deg at 50% 50%,
-                rgba(16, 185, 129, 0.52),
-                rgba(6, 182, 212, 0.36),
-                rgba(5, 150, 105, 0.18),
-                rgba(110, 231, 183, 0.44),
-                rgba(13, 148, 136, 0.32),
-                rgba(16, 185, 129, 0.52)
-            );
-            animation: pfAuthHaloSpin 14s linear infinite, pfAuthHaloPulse 6s ease-in-out infinite alternate;
-            will-change: transform, opacity;
+            opacity: 0.68;
+            background:
+                radial-gradient(ellipse 64% 58% at 24% 26%, rgba(16, 185, 129, 0.34) 0%, transparent 72%),
+                radial-gradient(ellipse 60% 54% at 78% 72%, rgba(6, 182, 212, 0.26) 0%, transparent 72%),
+                radial-gradient(ellipse 72% 60% at 50% 45%, rgba(52, 211, 153, 0.16) 0%, transparent 76%);
+            animation: pfAuthHaloPulse 7s ease-in-out infinite alternate;
+            will-change: opacity;
         }
         html[data-theme="light"] .pf-auth-card-halo {
-            opacity: 0.38;
-            filter: blur(40px);
+            opacity: 0.52;
+            background:
+                radial-gradient(ellipse 64% 58% at 24% 26%, rgba(16, 185, 129, 0.24) 0%, transparent 72%),
+                radial-gradient(ellipse 60% 54% at 78% 72%, rgba(14, 165, 233, 0.20) 0%, transparent 72%);
         }
         .pf-auth-vignette {
             position: absolute;
@@ -2649,53 +2683,63 @@
             pointer-events: none;
         }
         @keyframes pfAuroraOrbitA {
-            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
-            33%  { transform: translate3d(13vw, -10vh, 0) scale(1.16); opacity: 1; }
-            66%  { transform: translate3d(6vw, -22vh, 0) scale(0.95); opacity: 0.85; }
-            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+            0%   { transform: translate3d(0, 0, 0); opacity: 0.72; }
+            33%  { transform: translate3d(9vw, -7vh, 0); opacity: 0.96; }
+            66%  { transform: translate3d(4vw, -14vh, 0); opacity: 0.84; }
+            100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
         }
         @keyframes pfAuroraOrbitB {
-            0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
-            35%  { transform: translate3d(-14vw, 14vh, 0) scale(1.18); opacity: 0.96; }
-            70%  { transform: translate3d(-5vw, 24vh, 0) scale(0.94); opacity: 0.78; }
-            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
+            0%   { transform: translate3d(0, 0, 0); opacity: 0.70; }
+            35%  { transform: translate3d(-10vw, 10vh, 0); opacity: 0.94; }
+            70%  { transform: translate3d(-4vw, 16vh, 0); opacity: 0.78; }
+            100% { transform: translate3d(0, 0, 0); opacity: 0.70; }
         }
         @keyframes pfAuroraOrbitC {
-            0%   { transform: translate3d(-50%, 0, 0) scale(0.92); opacity: 0.45; }
-            50%  { transform: translate3d(-38%, -8vh, 0) scale(1.22); opacity: 0.92; }
-            100% { transform: translate3d(-50%, 0, 0) scale(0.92); opacity: 0.45; }
+            0%   { transform: translate3d(-50%, 0, 0); opacity: 0.45; }
+            50%  { transform: translate3d(-42%, -6vh, 0); opacity: 0.82; }
+            100% { transform: translate3d(-50%, 0, 0); opacity: 0.45; }
         }
         @keyframes pfAuroraOrbitD {
-            0%   { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.48; }
-            50%  { transform: translate3d(26vw, 22vh, 0) scale(1.24); opacity: 0.88; }
-            100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.48; }
+            0%   { transform: translate3d(0, 0, 0); opacity: 0.48; }
+            50%  { transform: translate3d(16vw, 14vh, 0); opacity: 0.80; }
+            100% { transform: translate3d(0, 0, 0); opacity: 0.48; }
         }
         @keyframes pfAuthBeamSweep {
-            0%   { transform: translate3d(-16%, -4%, 0) rotate(-3deg); opacity: 0.55; }
-            100% { transform: translate3d(16%, 4%, 0) rotate(3deg); opacity: 1; }
-        }
-        @keyframes pfAuthHaloSpin {
-            0%   { transform: rotate(0deg) scale(1); }
-            100% { transform: rotate(360deg) scale(1); }
+            0%   { transform: translate3d(-10%, -2%, 0); opacity: 0.55; }
+            100% { transform: translate3d(10%, 2%, 0); opacity: 0.95; }
         }
         @keyframes pfAuthHaloPulse {
-            0%   { opacity: 0.42; }
-            100% { opacity: 0.72; }
+            0%   { opacity: 0.48; }
+            100% { opacity: 0.78; }
         }
-        @keyframes pfAuthLogoGlow {
-            0%, 100% { box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.58), 0 0 0 4px rgba(16, 185, 129, 0.14); }
-            50%      { box-shadow: 0 10px 32px -4px rgba(45, 212, 191, 0.82), 0 0 0 7px rgba(52, 211, 153, 0.10); }
+        @keyframes pfAuthStageIn {
+            0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes pfAuthRimSlide {
+            0%   { transform: translate3d(-65%, 0, 0); }
+            100% { transform: translate3d(65%, 0, 0); }
+        }
+        @keyframes pfAuthLogoPulse {
+            0%, 100% { opacity: 0.32; transform: scale(1); }
+            50%      { opacity: 0.68; transform: scale(1.12); }
+        }
+        .pf-auth-stage {
+            animation: pfAuthStageIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
         }
         @media (prefers-reduced-motion: reduce) {
-            .pf-auth-aurora, .pf-auth-grid, .pf-auth-beam, .pf-auth-card-halo, .pf-auth-logo-mark { animation: none !important; }
+            .pf-auth-aurora, .pf-auth-beam, .pf-auth-card-halo, .pf-auth-stage,
+            #auth-overlay .pf-auth-card::after, .pf-auth-logo-mark::after { animation: none !important; }
         }
 
-        /* --- Tarjeta de Login Glassmorphism Ejecutiva --- */
+        /* --- Tarjeta de Login Glassmorphism Ejecutiva (ligera & fluida) --- */
         #auth-overlay .pf-auth-card {
             position: relative;
-            backdrop-filter: blur(26px) saturate(155%);
-            -webkit-backdrop-filter: blur(26px) saturate(155%);
-            transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            contain: layout style;
+            backdrop-filter: blur(10px) saturate(128%);
+            -webkit-backdrop-filter: blur(10px) saturate(128%);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
         #auth-overlay .pf-auth-card::before {
             content: '';
@@ -2704,73 +2748,96 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #047857 0%, #10b981 26%, #5eead4 52%, #059669 78%, #047857 100%);
-            background-size: 220% 100%;
-            animation: pfAuthRimShimmer 9s linear infinite;
+            background: linear-gradient(90deg, #047857 0%, #10b981 35%, #5eead4 55%, #059669 80%, #047857 100%);
             pointer-events: none;
+            z-index: 2;
         }
-        @keyframes pfAuthRimShimmer {
-            0%   { background-position: 0% 0%; }
-            100% { background-position: 220% 0%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #auth-overlay .pf-auth-card::before { animation: none !important; }
+        #auth-overlay .pf-auth-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, rgba(236, 253, 245, 0.85) 50%, transparent 100%);
+            animation: pfAuthRimSlide 5.2s ease-in-out infinite;
+            pointer-events: none;
+            will-change: transform;
+            z-index: 3;
         }
         html[data-theme="dark"] #auth-overlay .pf-auth-card {
-            background: linear-gradient(160deg, rgba(8, 17, 14, 0.72) 0%, rgba(4, 9, 8, 0.78) 100%) !important;
+            background: linear-gradient(160deg, rgba(8, 17, 14, 0.82) 0%, rgba(4, 9, 8, 0.88) 100%) !important;
             border: 1px solid rgba(52, 211, 153, 0.30) !important;
-            backdrop-filter: blur(22px) saturate(175%) !important;
-            -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
             box-shadow:
-                0 34px 86px -20px rgba(0, 0, 0, 0.88),
-                0 0 70px -22px rgba(16, 185, 129, 0.38),
+                0 28px 68px -18px rgba(0, 0, 0, 0.86),
                 0 0 0 1px rgba(110, 231, 183, 0.08) inset,
-                0 1px 0 rgba(167, 243, 208, 0.24) inset !important;
+                0 1px 0 rgba(167, 243, 208, 0.22) inset !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(242, 250, 247, 0.76) 100%) !important;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 250, 247, 0.84) 100%) !important;
             border: 1px solid rgba(5, 150, 105, 0.28) !important;
-            backdrop-filter: blur(22px) saturate(165%) !important;
-            -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
             box-shadow:
-                0 30px 72px -24px rgba(15, 23, 42, 0.22),
-                0 14px 36px -16px rgba(5, 150, 105, 0.26),
+                0 24px 60px -20px rgba(15, 23, 42, 0.20),
+                0 12px 30px -16px rgba(5, 150, 105, 0.22),
                 0 0 0 1px rgba(255, 255, 255, 0.92) inset !important;
         }
-        html[data-theme="dark"] .pf-auth-logo-mark {
-            animation: pfAuthLogoGlow 4.2s ease-in-out infinite;
+        .pf-auth-logo-mark {
+            position: relative;
+            box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.55), 0 0 0 3px rgba(16, 185, 129, 0.14);
         }
-        html[data-theme="light"] .pf-auth-logo-mark {
-            box-shadow: 0 8px 22px -8px rgba(5, 150, 105, 0.45), 0 0 0 4px rgba(16, 185, 129, 0.14);
+        html[data-theme="dark"] .pf-auth-logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 1.15rem;
+            border: 1.5px solid rgba(52, 211, 153, 0.52);
+            animation: pfAuthLogoPulse 3.6s ease-in-out infinite;
+            pointer-events: none;
+            will-change: transform, opacity;
         }
         html[data-theme="dark"] #auth-overlay .pf-auth-card input {
-            background-color: rgba(3, 8, 7, 0.82) !important;
+            background-color: rgba(3, 8, 7, 0.86) !important;
             border-color: rgba(148, 163, 184, 0.22) !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card input {
-            background-color: rgba(255, 255, 255, 0.95) !important;
+            background-color: rgba(255, 255, 255, 0.96) !important;
             border-color: #c2d4cc !important;
         }
         #auth-overlay #auth-login-submit {
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
             color: #ffffff !important;
-            box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
         }
         #auth-overlay #auth-login-submit:hover:not(:disabled) {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
             transform: translateY(-1px);
-            box-shadow: 0 16px 30px -10px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
         #auth-overlay #auth-login-submit:active:not(:disabled) {
             transform: translateY(0);
         }
+        #auth-overlay #auth-login-submit.is-verifying::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+            transform: translate3d(-100%, 0, 0);
+            animation: pfAuthBtnSweep 1.15s ease-in-out infinite;
+        }
+        @keyframes pfAuthBtnSweep {
+            0%   { transform: translate3d(-100%, 0, 0); }
+            100% { transform: translate3d(100%, 0, 0); }
+        }
         html[data-theme="dark"] #auth-overlay #auth-diag-panel,
         html[data-theme="dark"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
-            background-color: rgba(5, 11, 9, 0.76) !important;
+            background-color: rgba(5, 11, 9, 0.80) !important;
             border-color: rgba(148, 163, 184, 0.16) !important;
         }
         html[data-theme="light"] #auth-overlay .rounded-xl.bg-\[\#0b0f0e\] {
-            background-color: rgba(242, 248, 245, 0.90) !important;
+            background-color: rgba(242, 248, 245, 0.92) !important;
             border-color: #d0ddd7 !important;
         }
         html[data-theme="light"] #auth-overlay .pf-auth-card button[onclick="backToLogin()"] {
@@ -2782,25 +2849,217 @@
             background-color: #dce7e2 !important;
         }
         .pf-auth-trust-foot {
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             letter-spacing: 0.015em;
         }
         html[data-theme="dark"] .pf-auth-trust-foot {
-            background: rgba(5, 13, 10, 0.68);
+            background: rgba(5, 13, 10, 0.74);
             border: 1px solid rgba(52, 211, 153, 0.25);
             color: #a7f3d0;
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.7);
         }
         html[data-theme="light"] .pf-auth-trust-foot {
-            background: rgba(255, 255, 255, 0.80);
+            background: rgba(255, 255, 255, 0.84);
             border: 1px solid rgba(5, 150, 105, 0.24);
             color: #065f46;
-            box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.20);
+            box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18);
         }
         #pf-theme-toggle-auth {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* =====================================================================
+           v58 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO (#pf-launch-overlay)
+           100% GPU compositor (transform + opacity). Cero lag en cualquier PC.
+           ===================================================================== */
+        #pf-launch-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            transform: scale(1.015) translateZ(0);
+            transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+            background:
+                radial-gradient(ellipse 68% 58% at 20% 80%, rgba(16, 185, 129, 0.22), transparent 65%),
+                radial-gradient(ellipse 62% 54% at 80% 18%, rgba(6, 182, 212, 0.18), transparent 64%),
+                linear-gradient(155deg, #020504 0%, #04130e 52%, #02080a 100%);
+            contain: strict;
+            overflow: hidden;
+        }
+        html[data-theme="light"] #pf-launch-overlay {
+            background:
+                radial-gradient(ellipse 68% 58% at 20% 80%, rgba(16, 185, 129, 0.20), transparent 65%),
+                radial-gradient(ellipse 62% 54% at 80% 18%, rgba(14, 165, 233, 0.16), transparent 64%),
+                linear-gradient(155deg, #f3faf7 0%, #e4f4ee 52%, #eef7fa 100%);
+        }
+        #pf-launch-overlay.is-visible {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+        }
+        #pf-launch-overlay.is-leaving {
+            opacity: 0;
+            transform: scale(1.028) translateZ(0);
+            pointer-events: none;
+            transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #pf-launch-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(52, 211, 153, 0.15) 1px, transparent 1px);
+            background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 18%, transparent 100%);
+            mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 18%, transparent 100%);
+            pointer-events: none;
+        }
+        #pf-launch-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 24.5rem;
+            border-radius: 1.65rem;
+            padding: 1.85rem 1.65rem 1.55rem;
+            background: linear-gradient(160deg, rgba(9, 18, 15, 0.90) 0%, rgba(4, 10, 8, 0.94) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(167, 243, 208, 0.18) inset;
+            text-align: center;
+            overflow: hidden;
+            transform: translate3d(0, 10px, 0);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #pf-launch-overlay.is-visible #pf-launch-card {
+            transform: translate3d(0, 0, 0);
+        }
+        #pf-launch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #047857 0%, #10b981 40%, #5eead4 62%, #059669 100%);
+        }
+        html[data-theme="light"] #pf-launch-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 251, 248, 0.95) 100%) !important;
+            border-color: rgba(5, 150, 105, 0.28) !important;
+            box-shadow: 0 26px 64px -20px rgba(15, 23, 42, 0.20), 0 1px 0 rgba(255, 255, 255, 0.95) inset !important;
+        }
+        .pf-launch-logo-wrap {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pf-launch-sonar {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.35rem;
+            border: 1.5px solid rgba(52, 211, 153, 0.55);
+            animation: pfLaunchSonar 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+            will-change: transform, opacity;
+            pointer-events: none;
+        }
+        .pf-launch-sonar.is-delay {
+            animation-delay: 0.72s;
+            border-color: rgba(45, 212, 191, 0.42);
+        }
+        @keyframes pfLaunchSonar {
+            0%   { transform: scale(0.92); opacity: 0.72; }
+            100% { transform: scale(1.62); opacity: 0; }
+        }
+        .pf-launch-logo-core {
+            position: relative;
+            z-index: 2;
+            width: 58px;
+            height: 58px;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: #047857;
+            box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.65), 0 0 0 2px rgba(110, 231, 183, 0.42);
+        }
+        #pf-launch-bar-track {
+            height: 5px;
+            width: 100%;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+        html[data-theme="light"] #pf-launch-bar-track {
+            background: rgba(5, 150, 105, 0.14);
+        }
+        #pf-launch-bar-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #059669 0%, #10b981 55%, #5eead4 100%);
+            transform-origin: left center;
+            transform: scaleX(0.06);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .pf-launch-step {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.42rem 0.6rem;
+            border-radius: 0.7rem;
+            font-size: 11.5px;
+            color: #64748b;
+            border: 1px solid transparent;
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+        .pf-launch-step.is-active {
+            color: #e2e8f0;
+            background: rgba(16, 185, 129, 0.10);
+            border-color: rgba(52, 211, 153, 0.26);
+        }
+        .pf-launch-step.is-done {
+            color: #a7f3d0;
+        }
+        html[data-theme="light"] .pf-launch-step.is-active {
+            color: #064e3b;
+            background: rgba(16, 185, 129, 0.11);
+            border-color: rgba(5, 150, 105, 0.28);
+        }
+        html[data-theme="light"] .pf-launch-step.is-done {
+            color: #047857;
+        }
+        .pf-launch-step-ico {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9.5px;
+            flex-shrink: 0;
+            background: rgba(148, 163, 184, 0.16);
+            color: #64748b;
+        }
+        .pf-launch-step.is-active .pf-launch-step-ico {
+            background: rgba(16, 185, 129, 0.22);
+            color: #34d399;
+        }
+        .pf-launch-step.is-done .pf-launch-step-ico {
+            background: #10b981;
+            color: #022c22;
+        }
+        html[data-theme="light"] .pf-launch-step.is-done .pf-launch-step-ico {
+            background: #059669;
+            color: #ffffff;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pf-launch-sonar, #auth-overlay #auth-login-submit.is-verifying::after { animation: none !important; }
+            #pf-launch-overlay, #pf-launch-card, #pf-launch-bar-fill,
+            body.pf-workspace-ready > aside, body.pf-workspace-ready > div.flex-1 { transition-duration: 0.08s !important; }
         }
         html[data-theme="dark"] #pf-theme-toggle-auth {
             background-color: rgba(10, 18, 15, 0.72) !important;
@@ -5688,7 +5947,7 @@
         <div class="pf-auth-stage my-auto w-full max-w-md relative z-10 flex flex-col items-center gap-3.5">
         <div class="pf-auth-card-halo" aria-hidden="true"></div>
         <div class="pf-auth-card bg-[#070908] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden">
-            <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-auth" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 text-[11px] font-bold">
+            <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-auth" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 text-[11px] font-bold">
                 <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 <span class="pf-theme-label">Claro</span>
             </button>
@@ -5835,6 +6094,58 @@
             <span aria-hidden="true" class="opacity-45">·</span>
             <span>Umbrella Technology LLC</span>
         </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- v58 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO             -->
+    <!-- ===================================================================== -->
+    <div id="pf-launch-overlay" class="hidden" role="status" aria-live="polite" aria-label="Iniciando espacio de trabajo PulseFlow">
+        <div id="pf-launch-grid" aria-hidden="true"></div>
+        <div id="pf-launch-card">
+            <div class="pf-launch-logo-wrap">
+                <span class="pf-launch-sonar" aria-hidden="true"></span>
+                <span class="pf-launch-sonar is-delay" aria-hidden="true"></span>
+                <div class="pf-launch-logo-core">
+                    <img id="pf-launch-logo-img" src="" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="58" height="58">
+                </div>
+            </div>
+            <h2 id="pf-launch-title" class="text-lg font-extrabold text-white tracking-tight leading-tight">Preparando tu espacio</h2>
+            <p id="pf-launch-sub" class="text-[11.5px] text-emerald-400 font-semibold mt-1 truncate">PulseFlow Enterprise</p>
+
+            <div class="mt-4 space-y-1.5">
+                <div class="flex items-center justify-between text-[10.5px] font-mono">
+                    <span id="pf-launch-status-msg" class="text-slate-400 truncate">Iniciando módulos...</span>
+                    <span id="pf-launch-pct" class="font-bold text-emerald-400 shrink-0 ml-2">0%</span>
+                </div>
+                <div id="pf-launch-bar-track">
+                    <div id="pf-launch-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="mt-4 space-y-1 text-left">
+                <div class="pf-launch-step" data-launch-step="0">
+                    <span class="pf-launch-step-ico"><i class="fa-solid fa-circle text-[5px]"></i></span>
+                    <span class="truncate font-semibold">Credenciales y sesión verificadas</span>
+                </div>
+                <div class="pf-launch-step" data-launch-step="1">
+                    <span class="pf-launch-step-ico"><i class="fa-solid fa-circle text-[5px]"></i></span>
+                    <span class="truncate font-semibold">Permisos de rol y módulos listos</span>
+                </div>
+                <div class="pf-launch-step" data-launch-step="2">
+                    <span class="pf-launch-step-ico"><i class="fa-solid fa-circle text-[5px]"></i></span>
+                    <span class="truncate font-semibold">Bandeja omnicanal e incidencias cargadas</span>
+                </div>
+                <div class="pf-launch-step" data-launch-step="3">
+                    <span class="pf-launch-step-ico"><i class="fa-solid fa-circle text-[5px]"></i></span>
+                    <span class="truncate font-semibold">Canales y servicios sincronizando</span>
+                </div>
+            </div>
+
+            <p class="mt-4 pt-3 border-t border-slate-800/75 text-[10px] text-slate-500 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-emerald-500/80"></i>
+                <span>Sesión cifrada · Arranque optimizado</span>
+            </p>
         </div>
     </div>
 
@@ -5999,7 +6310,7 @@
                     <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Sin sesión</p>
                     <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">No autenticado</p>
                 </div>
-                <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-sidebar" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="hidden xl:flex p-1.5 text-amber-300 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
+                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-sidebar" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="hidden xl:flex p-1.5 text-amber-300 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 </button>
                 <button type="button" onclick="openChangeOwnPasswordModal()" title="Cambiar mi contraseña" class="hidden xl:flex p-1.5 text-slate-400 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
@@ -6048,7 +6359,7 @@
             <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
             <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
-            <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
+            <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
             <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
             <button onclick="toggleMobileNav(); pfLogout();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
         </div>
@@ -6101,7 +6412,7 @@
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
                     <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Alertas PC</span>
                 </button>
-                <button type="button" onclick="pfToggleTheme()" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 flex items-center justify-center shrink-0">
+                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 flex items-center justify-center shrink-0">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 </button>
                 <div id="pf-notif-center-wrap" class="relative shrink-0">
@@ -12387,7 +12698,27 @@
             }, PF_AUTH_CHECK_MS);
         }
 
+        let pfLaunchToken = 0;
+        let pfLaunchSafetyTimer = null;
+
+        function pfHideLaunchOverlayInstant() {
+            pfLaunchToken += 1;
+            if (pfLaunchSafetyTimer) { clearTimeout(pfLaunchSafetyTimer); pfLaunchSafetyTimer = null; }
+            const lOv = document.getElementById('pf-launch-overlay');
+            if (lOv) {
+                lOv.classList.remove('is-visible', 'is-leaving');
+                lOv.classList.add('hidden');
+            }
+            const aOv = document.getElementById('auth-overlay');
+            if (aOv) aOv.classList.remove('pf-auth-launching');
+            document.body.classList.remove('pf-workspace-entering', 'pf-workspace-ready');
+            if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.setBoost === 'function') {
+                window.pfAuthWaveCtrl.setBoost(1);
+            }
+        }
+
         function pfForceLockSession(reasonMsg = '') {
+            pfHideLaunchOverlayInstant();
             pfAuthState.authenticated = false;
             pfAuthState.user = null;
             pfAuthState.serverUsers = [];
@@ -12402,6 +12733,9 @@
             try { pfApplyRbacMenuVisibility(); } catch (_) {}
             try { renderUserWidgets(); } catch (_) {}
             pfSetWorkspaceLocked(true);
+            if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.resume === 'function') {
+                window.pfAuthWaveCtrl.resume();
+            }
             if (reasonMsg) pfShowAuthError(reasonMsg);
         }
 
@@ -12424,42 +12758,63 @@
             pfShowAuthError('');
         }
 
-        function pfEnterWorkspace(userObj) {
-            pfAuthState.authenticated = true;
-            pfAuthState.user = userObj;
-            appState.currentUserId = userObj.id;
-            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
-            pfSetWorkspaceLocked(false);
-            pfShowAuthError('');
-            try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
-            try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
-            try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
+        function pfUpdateLaunchUI(pct, statusMsg, activeIdx) {
+            const bar = document.getElementById('pf-launch-bar-fill');
+            const pctEl = document.getElementById('pf-launch-pct');
+            const msgEl = document.getElementById('pf-launch-status-msg');
+            const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+            if (bar) bar.style.transform = `scaleX(${Math.max(0.04, clamped / 100).toFixed(4)})`;
+            if (pctEl) pctEl.textContent = `${clamped}%`;
+            if (msgEl && statusMsg) msgEl.textContent = statusMsg;
+            document.querySelectorAll('#pf-launch-overlay .pf-launch-step').forEach((row) => {
+                const idx = Number(row.getAttribute('data-launch-step'));
+                const ico = row.querySelector('.pf-launch-step-ico');
+                row.classList.remove('is-active', 'is-done');
+                if (idx < activeIdx) {
+                    row.classList.add('is-done');
+                    if (ico) ico.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === activeIdx) {
+                    row.classList.add('is-active');
+                    if (ico) ico.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+                } else {
+                    if (ico) ico.innerHTML = '<i class="fa-solid fa-circle text-[5px]"></i>';
+                }
+            });
+        }
+
+        function pfNextPaint() {
+            return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        }
+
+        function pfWaitMs(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        function pfSchedulePostLoginBackgroundTasks() {
             try { pfStartAuthTimers(); } catch (e) { console.warn('[PulseFlow] authTimers:', e); }
             try { restartWaBridgeTimer(); } catch (e) { console.warn('[PulseFlow] waTimer:', e); }
             if (typeof pfMarkActiveChatReadIfVisible === 'function') pfMarkActiveChatReadIfVisible();
             if (waBridgeConfig.enabled && window.pfIsWaReceiveEnabled()) {
-                setTimeout(() => pollWaBridgeNow(false), 200);
+                setTimeout(() => pollWaBridgeNow(false), 320);
             }
             try { if (typeof restartTgBridgeTimer === 'function') restartTgBridgeTimer(); } catch (e) { console.warn('[PulseFlow] tgTimer:', e); }
             if (typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.enabled && typeof pollTgBridgeNow === 'function') {
-                setTimeout(() => pollTgBridgeNow(false), 350);
+                setTimeout(() => pollTgBridgeNow(false), 460);
             }
-            if (typeof pfRefreshGeminiStatus === 'function') {
-                setTimeout(() => pfRefreshGeminiStatus(false), 300);
-            }
-            if (typeof pfRefreshDriveStatus === 'function') setTimeout(() => pfRefreshDriveStatus(false), 500);
-            if (typeof pfRefreshGmailStatus === 'function') setTimeout(() => pfRefreshGmailStatus(false), 580);
-            if (typeof pfRefreshIgStatus === 'function') setTimeout(() => pfRefreshIgStatus(false), 660);
-            if (typeof pfBootV32AfterAuth === 'function') setTimeout(() => pfBootV32AfterAuth(), 720);
+            if (typeof pfRefreshGeminiStatus === 'function') setTimeout(() => pfRefreshGeminiStatus(false), 420);
+            if (typeof pfRefreshDriveStatus === 'function') setTimeout(() => pfRefreshDriveStatus(false), 620);
+            if (typeof pfRefreshGmailStatus === 'function') setTimeout(() => pfRefreshGmailStatus(false), 740);
+            if (typeof pfRefreshIgStatus === 'function') setTimeout(() => pfRefreshIgStatus(false), 860);
+            if (typeof pfBootV32AfterAuth === 'function') setTimeout(() => pfBootV32AfterAuth(), 920);
             if (typeof restartIgBridgeTimer === 'function') { try { restartIgBridgeTimer(); } catch (_) {} }
             if (typeof pfLoadTrainingFromServer === 'function') {
-                setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 400);
+                setTimeout(() => pfLoadTrainingFromServer(appState.currentTenantId, true), 520);
             }
             if (typeof pfLoadServerAuditLogs === 'function' && pfCanAccessView('audit')) {
-                setTimeout(() => pfLoadServerAuditLogs(false), 600);
+                setTimeout(() => pfLoadServerAuditLogs(false), 760);
             }
             if (typeof pfUpdateAdminSidebarBadges === 'function') pfUpdateAdminSidebarBadges();
-            // v54: Prefetch silencioso de SuperAdmin/Admin Empresa + chequeo obligatorio de incidencias Críticas/Altas
+            // v54: Prefetch silencioso de SuperAdmin/Admin Empresa
             if (typeof pfIsAdminRole === 'function' && pfIsAdminRole()) {
                 setTimeout(async () => {
                     try {
@@ -12470,17 +12825,16 @@
                             if (typeof window.pfSyncPulseDeskAdminAgents === 'function') window.pfSyncPulseDeskAdminAgents();
                         }
                     } catch (_) {}
-                }, 480);
+                }, 600);
             } else if (pfAuthState.user && typeof window.pfSyncPulseDeskAdminAgents === 'function') {
-                setTimeout(() => window.pfSyncPulseDeskAdminAgents(), 550);
+                setTimeout(() => window.pfSyncPulseDeskAdminAgents(), 680);
             }
             setTimeout(() => {
                 try {
                     if (window.pfIncidentAI && typeof window.pfIncidentAI.autoMigrateExistingCards === 'function') {
                         window.pfIncidentAI.autoMigrateExistingCards();
                     }
-                    // v56: NO lanzar ventanas de urgencia ni escanear chats demo automáticamente al iniciar sesión.
-                    // Solo limpiar análisis fantasma de chats demo sin mensajes reales y actualizar la pastilla silenciosamente.
+                    // v56/v57/v58: NO lanzar ventanas de urgencia ni escanear chats demo automáticamente al iniciar sesión.
                     if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.cleanupPhantomState === 'function') {
                         window.pfInboxAutoAI.cleanupPhantomState();
                     }
@@ -12488,7 +12842,7 @@
                         window.pfCriticalAlert.syncAlertsPill();
                     }
                 } catch (_) {}
-            }, 1350);
+            }, 1500);
             // Si llegó desde clic en notificación ?pf_open_chat=...
             try {
                 const openCid = new URLSearchParams(location.search).get('pf_open_chat');
@@ -12499,6 +12853,133 @@
                     history.replaceState({}, '', location.pathname);
                 }
             } catch (_) {}
+        }
+
+        function pfEnterWorkspace(userObj, opts = {}) {
+            const myToken = ++pfLaunchToken;
+            if (pfLaunchSafetyTimer) { clearTimeout(pfLaunchSafetyTimer); pfLaunchSafetyTimer = null; }
+            pfAuthState.authenticated = true;
+            pfAuthState.user = userObj;
+            appState.currentUserId = userObj.id;
+            pfShowAuthError('');
+
+            const welcomeMsg = opts.welcomeToast || '';
+            const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            const launchOv = document.getElementById('pf-launch-overlay');
+            const authOv = document.getElementById('auth-overlay');
+
+            // Si no hay overlay o se pidió salto directo, entrar al instante de forma segura
+            if (!launchOv || opts.skipLaunch) {
+                try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
+                pfSetWorkspaceLocked(false);
+                try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
+                try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+                try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
+                if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.pause === 'function') window.pfAuthWaveCtrl.pause();
+                pfSchedulePostLoginBackgroundTasks();
+                if (welcomeMsg && typeof showToast === 'function') showToast(welcomeMsg, 'success');
+                return;
+            }
+
+            // Reutilizar el logo oficial base64 ya presente en el login (cero peso extra en HTML)
+            const launchImg = document.getElementById('pf-launch-logo-img');
+            const srcImg = document.querySelector('#auth-overlay .pf-auth-logo-mark img');
+            if (launchImg && srcImg && srcImg.src && launchImg.src !== srcImg.src) {
+                launchImg.src = srcImg.src;
+            }
+            const firstName = String(userObj.name || '').trim().split(/\s+/)[0] || 'Equipo';
+            const tenantName = (typeof getTenant === 'function' && getTenant() && getTenant().name) || 'Umbrella Technology LLC';
+            const lTitle = document.getElementById('pf-launch-title');
+            const lSub = document.getElementById('pf-launch-sub');
+            if (lTitle) lTitle.textContent = `Bienvenido, ${firstName}`;
+            if (lSub) lSub.textContent = `${userObj.role || 'Usuario'} · ${tenantName}`;
+
+            // Salvaguarda anti-bloqueo: pase lo que pase, desbloquea en <= 4.2s
+            pfLaunchSafetyTimer = setTimeout(() => {
+                if (myToken !== pfLaunchToken) return;
+                document.body.classList.remove('pf-locked', 'pf-workspace-entering', 'pf-workspace-ready');
+                if (authOv) { authOv.classList.remove('pf-auth-launching'); authOv.classList.add('hidden'); }
+                launchOv.classList.remove('is-visible', 'is-leaving');
+                launchOv.classList.add('hidden');
+            }, 4200);
+
+            const beat = reduced ? 35 : 165;
+            const exitWait = reduced ? 120 : 320;
+
+            (async () => {
+                try {
+                    // Fase 0: salida elegante de la tarjeta de login + entrada del launch screen
+                    if (authOv) authOv.classList.add('pf-auth-launching');
+                    if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.setBoost === 'function') {
+                        window.pfAuthWaveCtrl.setBoost(2.6);
+                    }
+                    pfUpdateLaunchUI(22, 'Sesión validada con /api/auth', 1);
+                    launchOv.classList.remove('hidden', 'is-leaving');
+                    await pfNextPaint();
+                    if (myToken !== pfLaunchToken) return;
+                    launchOv.classList.add('is-visible');
+                    await pfWaitMs(beat);
+                    if (myToken !== pfLaunchToken) return;
+
+                    // Fase 1: permisos RBAC + desbloqueo silencioso del workspace detrás del telón
+                    document.body.classList.add('pf-workspace-entering');
+                    document.body.classList.remove('pf-workspace-ready');
+                    try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
+                    document.body.classList.remove('pf-locked');
+                    pfUpdateLaunchUI(48, 'Configurando permisos y módulos...', 1);
+                    await pfNextPaint();
+                    if (myToken !== pfLaunchToken) return;
+                    await pfWaitMs(reduced ? 25 : 140);
+                    if (myToken !== pfLaunchToken) return;
+
+                    // Fase 2: renderizar Bandeja, Incidencias y widgets (cediendo fotograma antes y después)
+                    pfUpdateLaunchUI(74, 'Cargando conversaciones e incidencias...', 2);
+                    await pfNextPaint();
+                    if (myToken !== pfLaunchToken) return;
+                    try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
+                    try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+                    try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
+                    await pfNextPaint();
+                    if (myToken !== pfLaunchToken) return;
+                    await pfWaitMs(reduced ? 25 : 150);
+                    if (myToken !== pfLaunchToken) return;
+
+                    // Fase 3: listo para revelar — iniciar timers ligeros y pausar canvas login (0% GPU/CPU en app)
+                    pfUpdateLaunchUI(100, '¡Todo listo! Entrando al panel...', 4);
+                    if (authOv) {
+                        authOv.classList.remove('pf-auth-launching');
+                        authOv.classList.add('hidden');
+                    }
+                    if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.pause === 'function') {
+                        window.pfAuthWaveCtrl.pause();
+                    }
+                    await pfWaitMs(reduced ? 40 : 210);
+                    if (myToken !== pfLaunchToken) return;
+
+                    // Fase 4: revelado sedoso del espacio de trabajo
+                    launchOv.classList.remove('is-visible');
+                    launchOv.classList.add('is-leaving');
+                    document.body.classList.add('pf-workspace-ready');
+                    document.body.classList.remove('pf-workspace-entering');
+
+                    await pfWaitMs(exitWait);
+                    if (myToken !== pfLaunchToken) return;
+                    launchOv.classList.remove('is-leaving');
+                    launchOv.classList.add('hidden');
+                    document.body.classList.remove('pf-workspace-ready');
+                    if (pfLaunchSafetyTimer) { clearTimeout(pfLaunchSafetyTimer); pfLaunchSafetyTimer = null; }
+
+                    pfSchedulePostLoginBackgroundTasks();
+                    if (welcomeMsg && typeof showToast === 'function') showToast(welcomeMsg, 'success');
+                } catch (seqErr) {
+                    console.error('[PulseFlow] Error en transición de login:', seqErr);
+                    pfHideLaunchOverlayInstant();
+                    document.body.classList.remove('pf-locked');
+                    if (authOv) authOv.classList.add('hidden');
+                    try { renderAll(); switchView('inbox'); } catch (_) {}
+                    pfSchedulePostLoginBackgroundTasks();
+                }
+            })();
         }
 
         function pfToggleAuthDiagPanel() {
@@ -12658,14 +13139,15 @@
             const btn = document.getElementById('auth-login-submit');
             const spin = document.getElementById('auth-login-spinner');
             const lbl = document.getElementById('auth-login-label');
-            if (btn) btn.disabled = true;
+            if (btn) { btn.disabled = true; btn.classList.add('is-verifying'); }
             if (spin) spin.classList.remove('hidden');
-            if (lbl) lbl.textContent = 'Verificando...';
+            if (lbl) lbl.textContent = 'Verificando credenciales...';
             pfShowAuthError('');
 
             const res = await pfAuthFetch('POST', { action: 'login', email, password });
 
             if (spin) spin.classList.add('hidden');
+            if (btn) btn.classList.remove('is-verifying');
             if (btn && !pfAuthState.lockoutTimer) btn.disabled = false;
             if (lbl && !pfAuthState.lockoutTimer) lbl.textContent = 'Iniciar Sesión';
 
@@ -12702,11 +13184,10 @@
 
             pfOfferSaveCredential(email, password, user.name);
             try {
-                pfEnterWorkspace(user);
+                pfEnterWorkspace(user, { welcomeToast: `Acceso verificado: ${user.name} (${user.role})` });
                 setTimeout(() => {
                     if (pfAuthState.authenticated) pfClearLoginInputs(true);
-                }, 350);
-                showToast(`Acceso verificado: ${user.name} (${user.role})`, 'success');
+                }, 650);
             } catch (uiErr) {
                 pfSetWorkspaceLocked(false);
                 console.error('[PulseFlow] Error al renderizar panel tras login:', uiErr);
@@ -12735,8 +13216,7 @@
             document.getElementById('fcp-current').value = '';
             document.getElementById('fcp-new').value = '';
             document.getElementById('fcp-confirm').value = '';
-            pfEnterWorkspace(res.data.user);
-            showToast('Contraseña actualizada de forma segura. ¡Bienvenido!', 'success');
+            pfEnterWorkspace(res.data.user, { welcomeToast: 'Contraseña actualizada de forma segura. ¡Bienvenido!' });
         }
 
         async function pfLogout(reasonMsg = '') {
@@ -22288,17 +22768,10 @@
             });
         }
 
-        function pfApplyTheme(mode, opts = {}) {
-            const next = mode === 'light' ? 'light' : 'dark';
+        let pfThemeVtActive = false;
+
+        function pfCommitThemeDom(next, instantWave = false) {
             const root = document.documentElement;
-            if (opts.animate) {
-                root.classList.add('pf-theme-animating');
-                if (pfThemeAnimTimer) clearTimeout(pfThemeAnimTimer);
-                pfThemeAnimTimer = setTimeout(() => {
-                    root.classList.remove('pf-theme-animating');
-                    pfThemeAnimTimer = null;
-                }, 300);
-            }
             root.setAttribute('data-theme', next);
             root.classList.remove('dark', 'light');
             root.classList.add(next);
@@ -22307,28 +22780,127 @@
             const csMeta = document.querySelector('meta[name="color-scheme"]');
             if (csMeta) csMeta.setAttribute('content', next);
             pfUpdateThemeToggleUI(next);
+            document.querySelectorAll('.pf-theme-icon').forEach(ic => {
+                ic.classList.remove('pf-theme-icon-spin');
+                void ic.offsetWidth;
+                ic.classList.add('pf-theme-icon-spin');
+            });
             try {
                 if (typeof window.pfSyncAuthWaveTheme === 'function') {
-                    window.pfSyncAuthWaveTheme(next);
-                }
-            } catch (_) {}
-            // Redibujar gráficos Chart.js activos para adaptar ejes, leyendas y bordes
-            try {
-                if (appState && appState.currentView === 'reports' && typeof renderReports === 'function') {
-                    renderReports();
-                }
-            } catch (_) {}
-            try {
-                if (typeof window.__pfIncRefreshCharts === 'function') {
-                    window.__pfIncRefreshCharts();
+                    window.pfSyncAuthWaveTheme(next, instantWave);
                 }
             } catch (_) {}
         }
-        window.pfSetTheme = function(mode) { pfApplyTheme(mode, { animate: true }); };
-        window.pfToggleTheme = function() {
+
+        function pfScheduleChartsThemeRefresh() {
+            if (document.body.classList.contains('pf-locked')) return;
+            requestAnimationFrame(() => {
+                try {
+                    if (typeof appState !== 'undefined' && appState.currentView === 'reports' && typeof renderReports === 'function') {
+                        renderReports();
+                    }
+                } catch (_) {}
+                try {
+                    const statsSec = document.getElementById('pf-inc-stats-section');
+                    if (statsSec && !statsSec.classList.contains('pf-inc-tab-hidden') && !statsSec.classList.contains('hidden') && typeof window.__pfIncRefreshCharts === 'function') {
+                        window.__pfIncRefreshCharts();
+                    }
+                } catch (_) {}
+            });
+        }
+
+        function pfResolveThemeOrigin(ev) {
+            if (ev && typeof ev.clientX === 'number' && typeof ev.clientY === 'number' && (ev.clientX > 0 || ev.clientY > 0)) {
+                return { x: ev.clientX, y: ev.clientY };
+            }
+            const srcBtn = (ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect)
+                ? ev.currentTarget
+                : ['pf-theme-toggle-auth', 'pf-theme-toggle-header', 'pf-theme-toggle-sidebar']
+                    .map(id => document.getElementById(id))
+                    .find(el => el && el.offsetParent !== null);
+            if (srcBtn) {
+                const r = srcBtn.getBoundingClientRect();
+                return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            }
+            return { x: window.innerWidth * 0.85, y: 40 };
+        }
+
+        function pfApplyTheme(mode, opts = {}) {
+            const next = mode === 'light' ? 'light' : 'dark';
+            const root = document.documentElement;
+            const cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            if (cur === next && !opts.force) return;
+
+            const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            const isLocked = document.body.classList.contains('pf-locked');
+            const canVT = Boolean(
+                opts.animate &&
+                !reduced &&
+                !pfThemeVtActive &&
+                typeof document.startViewTransition === 'function' &&
+                !document.hidden &&
+                !(document.getElementById('auth-overlay')?.classList.contains('pf-auth-launching'))
+            );
+
+            if (canVT) {
+                pfThemeVtActive = true;
+                const origin = pfResolveThemeOrigin(opts.event || null);
+                const endR = Math.hypot(
+                    Math.max(origin.x, window.innerWidth - origin.x),
+                    Math.max(origin.y, window.innerHeight - origin.y)
+                );
+                try {
+                    const vt = document.startViewTransition(() => {
+                        // Con View Transitions snapshotamos el lienzo ya actualizado para un wipe circular a 60fps
+                        pfCommitThemeDom(next, isLocked);
+                    });
+                    vt.ready.then(() => {
+                        try {
+                            document.documentElement.animate(
+                                {
+                                    clipPath: [
+                                        `circle(0px at ${origin.x}px ${origin.y}px)`,
+                                        `circle(${Math.ceil(endR)}px at ${origin.x}px ${origin.y}px)`
+                                    ]
+                                },
+                                {
+                                    duration: 320,
+                                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                    pseudoElement: '::view-transition-new(root)'
+                                }
+                            );
+                        } catch (_) {}
+                    }).catch(() => {});
+                    vt.finished.finally(() => {
+                        pfThemeVtActive = false;
+                        pfScheduleChartsThemeRefresh();
+                    });
+                    return;
+                } catch (_) {
+                    pfThemeVtActive = false;
+                }
+            }
+
+            // Fallback ultra-ligero (solo transición acotada en top-level chrome, jamás "body *")
+            if (opts.animate && !reduced) {
+                root.classList.add('pf-vt-fallback', 'pf-theme-animating');
+                if (pfThemeAnimTimer) clearTimeout(pfThemeAnimTimer);
+                pfThemeAnimTimer = setTimeout(() => {
+                    root.classList.remove('pf-vt-fallback', 'pf-theme-animating');
+                    pfThemeAnimTimer = null;
+                }, 220);
+            }
+            pfCommitThemeDom(next, false);
+            pfScheduleChartsThemeRefresh();
+        }
+        window.pfSetTheme = function(mode, ev) { pfApplyTheme(mode, { animate: true, event: ev || null }); };
+        window.pfToggleTheme = function(ev) {
             const next = pfGetTheme() === 'light' ? 'dark' : 'light';
-            pfApplyTheme(next, { animate: true });
-            showToast(next === 'light' ? 'Tema claro activado ☀️' : 'Tema oscuro activado 🌙', 'info');
+            const srcEv = ev || (typeof window !== 'undefined' ? window.event : null);
+            pfApplyTheme(next, { animate: true, event: srcEv });
+            if (typeof showToast === 'function') {
+                showToast(next === 'light' ? 'Tema claro activado ☀️' : 'Tema oscuro activado 🌙', 'info');
+            }
         };
 
 
@@ -41422,74 +41994,77 @@
       const canvas = document.getElementById('pf-auth-wave-canvas');
       const overlay = document.getElementById('auth-overlay');
       if (!canvas || !overlay || !canvas.getContext) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return;
 
       const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      // ----- Detección automática de capacidad de hardware (3 niveles fluidos) -----
+      const hwCores = Number(navigator.hardwareConcurrency || 4);
+      const devMem = Number(navigator.deviceMemory || 4);
+      const isSmallScreen = window.innerWidth < 768;
+      let tier = 'high';
+      if (prefersReduced || hwCores <= 2 || devMem <= 2) tier = 'lite';
+      else if (isSmallScreen || hwCores <= 4 || devMem <= 4) tier = 'balanced';
+
+      const TIER_CFG = {
+        high:     { maxDpr: 1.5,  steps: 68, silkU: 8, silkH: 15, silkL: 7, nodes: 38, bokeh: 7, pulses: 5, additive: true,  constellationStep: 1 },
+        balanced: { maxDpr: 1.25, steps: 48, silkU: 6, silkH: 10, silkL: 5, nodes: 26, bokeh: 5, pulses: 4, additive: true,  constellationStep: 1 },
+        lite:     { maxDpr: 1.0,  steps: 34, silkU: 4, silkH: 7,  silkL: 3, nodes: 18, bokeh: 4, pulses: 3, additive: false, constellationStep: 1 }
+      };
+
       let width = 0;
       let height = 0;
       let dpr = 1;
       let rafId = null;
+      let bootTimer = null;
+      let resizeTimer = null;
       let lastTs = 0;
       let time = 2.6;
       let running = false;
+      let manuallyPaused = false;
+      let speedMult = 1;
+      let targetSpeedMult = 1;
 
-      // Interpolación fluida entre tema Oscuro (0) y Claro (1)
+      // Gobernador adaptativo de frame-time (baja un nivel sin parpadeo si un equipo va lento)
+      let avgFrameMs = 16.6;
+      let warmupFrames = 0;
+      let slowStreak = 0;
+
+      // Interpolación suave entre tema Oscuro (0) y Claro (1)
       let targetMix = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
       let themeMix = targetMix;
 
-      // Parallax del puntero + órbita cinematográfica automática cuando no se mueve el mouse
-      let ptrTargetX = 0;
-      let ptrTargetY = 0;
-      let ptrX = 0;
-      let ptrY = 0;
+      // Parallax puntero + órbita suave Lissajous
+      let ptrTargetX = 0, ptrTargetY = 0;
+      let ptrX = 0, ptrY = 0;
       let ptrActiveAt = 0;
-      let spotX = 0.5;
-      let spotY = 0.5;
-      let spotAlpha = 0;
-
-      // Ondas expansivas al hacer clic/tocar el fondo
+      let spotX = 0.5, spotY = 0.5, spotAlpha = 0;
       const ripples = [];
 
-      // Generador determinista reproducible
+      // Caches de alto rendimiento (cero createRadialGradient/createLinearGradient por hebra/nodo!)
+      const spriteCache = { dark: [], light: [], nodeDark: [], nodeLight: [], spotDark: null, spotLight: null, pulseDark: [], pulseLight: [] };
+      const gradCache = { width: -1, qMix: -1, curtains: [], silks: [] };
+
+      // Buffers reutilizables para evitar allocs y recalcular la onda base 1 sola vez por malla
+      let baseYBuf = new Float32Array(96);
+      let twistBuf = new Float32Array(96);
+      let braidBuf = new Float32Array(96);
+      let rippleBuf = new Float32Array(96);
+
+      function ensureBufLen(len) {
+        if (baseYBuf.length < len) {
+          baseYBuf = new Float32Array(len);
+          twistBuf = new Float32Array(len);
+          braidBuf = new Float32Array(len);
+          rippleBuf = new Float32Array(len);
+        }
+      }
+
       function hash(n) {
         const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
         return s - Math.floor(s);
       }
-
-      // Orbes bokeh luminosos de profundidad (fondo/medio)
-      const bokehOrbs = Array.from({ length: 9 }, (_, i) => ({
-        bx: 0.08 + hash(i + 1.1) * 0.84,
-        by: 0.10 + hash(i + 5.7) * 0.80,
-        rFrac: 0.08 + hash(i + 9.3) * 0.12,
-        ampX: 0.04 + hash(i + 13.4) * 0.06,
-        ampY: 0.03 + hash(i + 17.8) * 0.055,
-        spdX: 0.18 + hash(i + 21.2) * 0.24,
-        spdY: 0.14 + hash(i + 25.9) * 0.22,
-        ph: hash(i + 30.5) * Math.PI * 2,
-        hue: i % 3
-      }));
-
-      // Red de constelación / nodos omnicanal con movimiento orbital fluido
-      const NODE_COUNT = window.innerWidth < 768 ? 34 : 52;
-      const nodes = Array.from({ length: NODE_COUNT }, (_, idx) => {
-        const r1 = hash(idx * 1.37 + 2.1);
-        const r2 = hash(idx * 2.91 + 7.4);
-        const r3 = hash(idx * 4.13 + 11.8);
-        const depth = 0.45 + r3 * 0.9; // parallax plane
-        return {
-          u: r1,
-          v: 0.08 + r2 * 0.84,
-          vx: (0.014 + r2 * 0.022) * depth * (idx % 2 === 0 ? 1 : 0.72),
-          ampY: (12 + r3 * 26) * depth,
-          freqY: 0.45 + r1 * 0.65,
-          phase: r1 * Math.PI * 2,
-          size: (1.0 + r3 * 2.0) * (depth > 1.0 ? 1.15 : 0.85),
-          depth,
-          huePick: idx % 4
-        };
-      });
-
       function lerp(a, b, t) { return a + (b - a) * t; }
       function rgba(cDark, cLight, m, alphaOverride) {
         const r = Math.round(lerp(cDark[0], cLight[0], m));
@@ -41499,20 +42074,143 @@
         return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
       }
 
-      function resize() {
-        const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
-        dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.max(1, Math.round(width * dpr));
-        canvas.height = Math.max(1, Math.round(height * dpr));
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (!running) drawFrame(time);
+      // Pre-render de sprites radiales 64x64 / 96x96 (drawImage es ~25x más rápido que createRadialGradient!)
+      function makeGlowSprite(size, stops) {
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        const c = size / 2;
+        const g = octx.createRadialGradient(c, c, 0, c, c, c);
+        for (let i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+        octx.fillStyle = g;
+        octx.fillRect(0, 0, size, size);
+        return off;
       }
 
-      // Evalúa una onda líquida multi-armónica suave a lo ancho del viewport
+      function buildSprites() {
+        const bokehDark = [[16,185,129], [6,182,212], [52,211,153]];
+        const bokehLight = [[16,185,129], [14,165,233], [20,184,166]];
+        spriteCache.dark = bokehDark.map(rgb => makeGlowSprite(64, [
+          [0,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.15)`],
+          [0.52, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.06)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+        spriteCache.light = bokehLight.map(rgb => makeGlowSprite(64, [
+          [0,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.12)`],
+          [0.52, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.045)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+        const nDark = [[52,211,153], [45,212,191], [167,243,208], [56,189,248]];
+        const nLight = [[5,150,105], [13,148,136], [4,120,87], [2,132,199]];
+        spriteCache.nodeDark = nDark.map(rgb => makeGlowSprite(32, [
+          [0,    `rgba(236,253,245,0.95)`],
+          [0.24, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.58)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+        spriteCache.nodeLight = nLight.map(rgb => makeGlowSprite(32, [
+          [0,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.85)`],
+          [0.32, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.32)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+        spriteCache.spotDark = makeGlowSprite(96, [
+          [0,    'rgba(52,211,153,0.18)'],
+          [0.45, 'rgba(6,182,212,0.08)'],
+          [1,    'rgba(16,185,129,0)']
+        ]);
+        spriteCache.spotLight = makeGlowSprite(96, [
+          [0,    'rgba(16,185,129,0.12)'],
+          [0.45, 'rgba(14,165,233,0.045)'],
+          [1,    'rgba(16,185,129,0)']
+        ]);
+        const pDark = [[110,231,183], [45,212,191], [56,189,248], [52,211,153], [167,243,208]];
+        const pLight = [[5,150,105], [13,148,136], [2,132,199], [4,120,87], [5,150,105]];
+        spriteCache.pulseDark = pDark.map(rgb => makeGlowSprite(48, [
+          [0,    'rgba(236,253,245,0.98)'],
+          [0.26, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.62)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+        spriteCache.pulseLight = pLight.map(rgb => makeGlowSprite(48, [
+          [0,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.85)`],
+          [0.32, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.36)`],
+          [1,    `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`]
+        ]));
+      }
+      buildSprites();
+
+      // Orbes bokeh (pool máximo 7, se recorta según nivel activo)
+      const bokehOrbs = Array.from({ length: 7 }, (_, i) => ({
+        bx: 0.08 + hash(i + 1.1) * 0.84,
+        by: 0.10 + hash(i + 5.7) * 0.80,
+        rFrac: 0.09 + hash(i + 9.3) * 0.12,
+        ampX: 0.04 + hash(i + 13.4) * 0.06,
+        ampY: 0.03 + hash(i + 17.8) * 0.055,
+        spdX: 0.18 + hash(i + 21.2) * 0.22,
+        spdY: 0.14 + hash(i + 25.9) * 0.20,
+        ph: hash(i + 30.5) * Math.PI * 2,
+        hue: i % 3
+      }));
+
+      // Red de constelación (pool máximo 38, se recorta dinámicamente según nivel activo)
+      const MAX_NODES = 38;
+      const nodes = Array.from({ length: MAX_NODES }, (_, idx) => {
+        const r1 = hash(idx * 1.37 + 2.1);
+        const r2 = hash(idx * 2.91 + 7.4);
+        const r3 = hash(idx * 4.13 + 11.8);
+        const depth = 0.48 + r3 * 0.86;
+        return {
+          u: r1,
+          v: 0.08 + r2 * 0.84,
+          vx: (0.014 + r2 * 0.021) * depth * (idx % 2 === 0 ? 1 : 0.72),
+          ampY: (12 + r3 * 24) * depth,
+          freqY: 0.45 + r1 * 0.62,
+          phase: r1 * Math.PI * 2,
+          size: (1.1 + r3 * 1.9) * (depth > 1.0 ? 1.12 : 0.88),
+          depth,
+          huePick: idx % 4
+        };
+      });
+      const nodePts = Array.from({ length: MAX_NODES }, () => ({ x: 0, y: 0, nd: null }));
+      const edgeBuckets = [[], [], []];
+
+      const CURTAIN_DEFS = [
+        { fromTop: true,  dark: [[6,95,70,0.36],[13,148,136,0.26],[6,78,59,0.18]], light: [[167,243,208,0.42],[153,246,228,0.30],[209,250,229,0.36]] },
+        { fromTop: false, dark: [[5,150,105,0.38],[13,148,136,0.30],[6,182,212,0.20]], light: [[167,243,208,0.48],[125,211,252,0.32],[153,246,228,0.42]] },
+        { fromTop: false, dark: [[4,120,87,0.34],[6,182,212,0.20],[6,78,59,0.40]], light: [[110,231,183,0.34],[94,234,212,0.26],[52,211,153,0.26]] }
+      ];
+      const SILK_DEFS = [
+        { dark: [[16,185,129,0.34],[45,212,191,0.32],[56,189,248,0.26]], light: [[5,150,105,0.26],[13,148,136,0.24],[14,165,233,0.20]] },
+        { dark: [[16,185,129,0.42],[45,212,191,0.39],[110,231,183,0.36]], light: [[4,120,87,0.34],[13,148,136,0.32],[5,150,105,0.34]] },
+        { dark: [[52,211,153,0.34],[6,182,212,0.28],[16,185,129,0.30]], light: [[6,95,70,0.24],[15,118,110,0.24],[5,150,105,0.26]] }
+      ];
+
+      function ensureGradCache(m) {
+        // Cuantizar themeMix a pasos de 0.04 para evitar recrear gradientes en cada frame
+        const qMix = Math.round(m * 25) / 25;
+        if (gradCache.width === width && gradCache.height === height && gradCache.qMix === qMix) return;
+        gradCache.width = width;
+        gradCache.height = height;
+        gradCache.qMix = qMix;
+
+        gradCache.curtains = CURTAIN_DEFS.map(def => {
+          const g = ctx.createLinearGradient(0, def.fromTop ? 0 : height * 0.30, width, def.fromTop ? height * 0.50 : height);
+          g.addColorStop(0.0, rgba(def.dark[0], def.light[0], qMix));
+          g.addColorStop(0.45, rgba(def.dark[1], def.light[1], qMix));
+          g.addColorStop(1.0, rgba(def.dark[2], def.light[2], qMix));
+          return g;
+        });
+
+        gradCache.silks = SILK_DEFS.map(def => {
+          const g = ctx.createLinearGradient(0, 0, width, 0);
+          g.addColorStop(0.0, rgba(def.dark[0], def.light[0], qMix, lerp(def.dark[0][3], def.light[0][3], qMix) * 0.25));
+          g.addColorStop(0.24, rgba(def.dark[0], def.light[0], qMix));
+          g.addColorStop(0.54, rgba(def.dark[1], def.light[1], qMix));
+          g.addColorStop(0.80, rgba(def.dark[2], def.light[2], qMix));
+          g.addColorStop(1.0, rgba(def.dark[2], def.light[2], qMix, lerp(def.dark[2][3], def.light[2][3], qMix) * 0.25));
+          return g;
+        });
+      }
+
       function evalRibbonY(u, cfg, t, px, py) {
         const slope = (cfg.yEnd - cfg.yStart) * u;
         const w1 = Math.sin(u * cfg.freq1 + t * cfg.spd1 + cfg.ph1) * cfg.amp1;
@@ -41524,81 +42222,73 @@
         return (cfg.yStart + slope + arch) * height + w1 + w2 + w3 + breathe + ptrPull;
       }
 
-      // Cortina de aurora líquida con relleno vertical degradado suave
-      function drawAuroraCurtain(cfg, t, darkStops, lightStops, m, steps, fromTop) {
+      function drawAuroraCurtain(cfg, t, grad, steps, fromTop) {
         ctx.beginPath();
         ctx.moveTo(0, fromTop ? -4 : height + 4);
+        const inv = 1 / steps;
         for (let i = 0; i <= steps; i++) {
-          const u = i / steps;
+          const u = i * inv;
           ctx.lineTo(u * width, evalRibbonY(u, cfg, t, ptrX, ptrY));
         }
         ctx.lineTo(width, fromTop ? -4 : height + 4);
         ctx.closePath();
-
-        const grad = ctx.createLinearGradient(
-          0,
-          fromTop ? 0 : height * 0.30,
-          width,
-          fromTop ? height * 0.50 : height
-        );
-        grad.addColorStop(0.0, rgba(darkStops[0], lightStops[0], m));
-        grad.addColorStop(0.45, rgba(darkStops[1], lightStops[1], m));
-        grad.addColorStop(1.0, rgba(darkStops[2], lightStops[2], m));
         ctx.fillStyle = grad;
         ctx.fill();
       }
 
-      // Paquete de fibras de seda 3D con torsión líquida y brillo viajero por hebra
-      function drawSilkMesh(count, baseCfg, spreadFactor, twistSpeed, strokeDark, strokeLight, m, steps, lineWidthBase) {
+      // Precalcula la curva base UNA sola vez por malla -> ~15x menos trigonometría
+      function drawSilkMesh(count, baseCfg, spreadFactor, twistSpeed, grad, steps, lineWidthBase, t) {
+        ensureBufLen(steps + 1);
+        const inv = 1 / steps;
+        const baseSpreadPx = height * baseCfg.baseSpread;
+        const spreadPx = spreadFactor * height;
+        const braidSpreadPx = spreadPx * 0.42;
+
+        for (let i = 0; i <= steps; i++) {
+          const u = i * inv;
+          baseYBuf[i] = evalRibbonY(u, baseCfg, t, ptrX, ptrY);
+          const tw = Math.sin(u * Math.PI * 1.85 - t * twistSpeed + baseCfg.twistPhase) * spreadPx;
+          const br = Math.cos(u * Math.PI * 2.5 + t * (twistSpeed * 0.84) + baseCfg.twistPhase * 1.4) * braidSpreadPx;
+          twistBuf[i] = tw + br + baseSpreadPx;
+          rippleBuf[i] = Math.sin(u * 9.0 + t * 1.1) * 2.2;
+        }
+
+        ctx.strokeStyle = grad;
+        const prevAlpha = ctx.globalAlpha;
         for (let s = 0; s < count; s++) {
           const frac = count > 1 ? s / (count - 1) : 0.5;
           const centered = frac - 0.5;
-          const env = 1 - Math.abs(centered) * 1.38;
-          const shimmer = 0.72 + 0.28 * Math.sin(time * 1.85 - s * 0.55 + baseCfg.twistPhase);
-          const alphaScale = Math.max(0.20, env) * shimmer;
+          const env = 1 - Math.abs(centered) * 1.32;
+          const shimmer = 0.76 + 0.24 * Math.sin(t * 1.7 - s * 0.55 + baseCfg.twistPhase);
+          ctx.globalAlpha = Math.max(0.18, env) * shimmer * prevAlpha;
+          ctx.lineWidth = lineWidthBase + (1 - Math.abs(centered)) * 0.85;
+          const phaseRipple = (s & 1) === 0 ? 1 : -1;
 
           ctx.beginPath();
           for (let i = 0; i <= steps; i++) {
-            const u = i / steps;
-            const x = u * width;
-            const twist = Math.sin(u * Math.PI * 1.85 - time * twistSpeed + baseCfg.twistPhase) * spreadFactor * height;
-            const braid = Math.cos(u * Math.PI * 2.5 + time * (twistSpeed * 0.84) + baseCfg.twistPhase * 1.4) * (spreadFactor * 0.42) * height;
-            const ripple = Math.sin(u * 9.0 + time * 1.1 + s * 0.25) * 2.6;
-            const offset = centered * (twist + braid + height * baseCfg.baseSpread) + ripple;
-            const y = evalRibbonY(u, baseCfg, time, ptrX, ptrY) + offset;
+            const x = i * inv * width;
+            const y = baseYBuf[i] + centered * twistBuf[i] + rippleBuf[i] * phaseRipple;
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
-
-          const grad = ctx.createLinearGradient(0, 0, width, 0);
-          const a0 = lerp(strokeDark[0][3], strokeLight[0][3], m) * alphaScale;
-          const a1 = lerp(strokeDark[1][3], strokeLight[1][3], m) * alphaScale;
-          const a2 = lerp(strokeDark[2][3], strokeLight[2][3], m) * alphaScale;
-          grad.addColorStop(0.0, rgba(strokeDark[0], strokeLight[0], m, a0 * 0.28));
-          grad.addColorStop(0.24, rgba(strokeDark[0], strokeLight[0], m, a0));
-          grad.addColorStop(0.54, rgba(strokeDark[1], strokeLight[1], m, a1));
-          grad.addColorStop(0.80, rgba(strokeDark[2], strokeLight[2], m, a2));
-          grad.addColorStop(1.0, rgba(strokeDark[2], strokeLight[2], m, a2 * 0.28));
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = lineWidthBase + (1 - Math.abs(centered)) * 0.85;
           ctx.stroke();
         }
+        ctx.globalAlpha = prevAlpha;
       }
 
-      // Pulso energético PulseFlow con estela luminosa y doble halo
-      function drawTravelingPulse(cfg, offsetCentered, spreadFactor, twistSpeed, speed, phaseOffset, tailLen, coreDark, coreLight, m) {
-        const progress = ((time * speed + phaseOffset) % 1.36) - 0.18;
-        const steps = 46;
+      function drawTravelingPulse(cfg, offsetCentered, spreadFactor, twistSpeed, speed, phaseOffset, tailLen, coreDark, coreLight, spriteIdx, m, t) {
+        const progress = ((t * speed + phaseOffset) % 1.36) - 0.18;
         const uStart = Math.max(0, progress - tailLen);
         const uEnd = Math.min(1, progress);
-        if (uEnd <= uStart + 0.008) return;
+        if (uEnd <= uStart + 0.01) return;
 
+        const steps = tier === 'high' ? 28 : 18;
+        const baseSpreadPx = height * cfg.baseSpread;
+        const spreadPx = spreadFactor * height;
         const pointAt = (u) => {
-          const twist = Math.sin(u * Math.PI * 1.85 - time * twistSpeed + cfg.twistPhase) * spreadFactor * height;
-          const braid = Math.cos(u * Math.PI * 2.5 + time * (twistSpeed * 0.84) + cfg.twistPhase * 1.4) * (spreadFactor * 0.42) * height;
-          const offset = offsetCentered * (twist + braid + height * cfg.baseSpread);
-          return { x: u * width, y: evalRibbonY(u, cfg, time, ptrX, ptrY) + offset };
+          const tw = Math.sin(u * Math.PI * 1.85 - t * twistSpeed + cfg.twistPhase) * spreadPx;
+          const br = Math.cos(u * Math.PI * 2.5 + t * (twistSpeed * 0.84) + cfg.twistPhase * 1.4) * (spreadPx * 0.42);
+          return { x: u * width, y: evalRibbonY(u, cfg, t, ptrX, ptrY) + offsetCentered * (tw + br + baseSpreadPx) };
         };
 
         const p0 = pointAt(uStart);
@@ -41606,190 +42296,140 @@
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         for (let i = 1; i <= steps; i++) {
-          const u = uStart + (uEnd - uStart) * (i / steps);
-          const pt = pointAt(u);
+          const pt = pointAt(uStart + (uEnd - uStart) * (i / steps));
           ctx.lineTo(pt.x, pt.y);
         }
 
         const grad = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
         grad.addColorStop(0.0, rgba(coreDark, coreLight, m, 0));
-        grad.addColorStop(0.55, rgba(coreDark, coreLight, m, lerp(0.50, 0.36, m)));
-        grad.addColorStop(1.0, rgba([209, 250, 229, 1], coreLight, m, lerp(1.0, 0.88, m)));
+        grad.addColorStop(0.55, rgba(coreDark, coreLight, m, lerp(0.52, 0.36, m)));
+        grad.addColorStop(1.0, rgba([209,250,229,1], coreLight, m, lerp(0.98, 0.86, m)));
 
-        ctx.save();
         ctx.lineCap = 'round';
-        // Estela exterior difusa
         ctx.strokeStyle = grad;
-        ctx.lineWidth = lerp(6.0, 4.2, m);
-        ctx.globalAlpha = lerp(0.32, 0.20, m);
+        const prevA = ctx.globalAlpha;
+        ctx.globalAlpha = lerp(0.30, 0.18, m);
+        ctx.lineWidth = lerp(5.6, 4.0, m);
         ctx.stroke();
-        // Núcleo nítido
-        ctx.globalAlpha = 1;
-        ctx.lineWidth = lerp(2.6, 2.0, m);
+
+        ctx.globalAlpha = prevA;
+        ctx.lineWidth = lerp(2.4, 1.9, m);
         ctx.stroke();
-        ctx.restore();
 
-        const haloR = lerp(26, 18, m);
-        const halo = ctx.createRadialGradient(p1.x, p1.y, 0, p1.x, p1.y, haloR);
-        halo.addColorStop(0.0, rgba([236, 253, 245, 0.98], [5, 150, 105, 0.80], m));
-        halo.addColorStop(0.28, rgba(coreDark, coreLight, m, lerp(0.60, 0.35, m)));
-        halo.addColorStop(1.0, rgba(coreDark, coreLight, m, 0));
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(p1.x, p1.y, haloR, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = rgba([255, 255, 255, 0.98], [4, 120, 87, 0.95], m);
-        ctx.beginPath();
-        ctx.arc(p1.x, p1.y, 2.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Orbes bokeh flotantes suaves (profundidad atmosférica líquida)
-      function drawBokehOrbs(t, m) {
-        const palD = [
-          [16, 185, 129],
-          [6, 182, 212],
-          [52, 211, 153]
-        ];
-        const palL = [
-          [16, 185, 129],
-          [14, 165, 233],
-          [20, 184, 166]
-        ];
-        const minSide = Math.min(width, height);
-        for (let i = 0; i < bokehOrbs.length; i++) {
-          const o = bokehOrbs[i];
-          const x = (o.bx + Math.sin(t * o.spdX + o.ph) * o.ampX) * width + ptrX * (18 + i * 2);
-          const y = (o.by + Math.cos(t * o.spdY + o.ph * 1.2) * o.ampY) * height + ptrY * (14 + i * 1.8);
-          const pulse = 0.88 + 0.16 * Math.sin(t * 0.7 + o.ph);
-          const r = o.rFrac * minSide * pulse;
-          const cd = palD[o.hue];
-          const cl = palL[o.hue];
-          const a = lerp(0.14, 0.12, m);
-
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0.0, rgba([cd[0], cd[1], cd[2], a], [cl[0], cl[1], cl[2], a], m));
-          g.addColorStop(0.55, rgba([cd[0], cd[1], cd[2], a * 0.42], [cl[0], cl[1], cl[2], a * 0.35], m));
-          g.addColorStop(1.0, rgba([cd[0], cd[1], cd[2], 0], [cl[0], cl[1], cl[2], 0], m));
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+        // Blit rápido desde sprite pre-renderizado
+        const haloR = lerp(24, 17, m);
+        const sp = m < 0.5 ? spriteCache.pulseDark[spriteIdx] : spriteCache.pulseLight[spriteIdx];
+        if (sp) {
+          ctx.globalAlpha = m < 0.5 ? (1 - m * 0.5) : Math.min(1, 0.55 + m * 0.45);
+          ctx.drawImage(sp, p1.x - haloR, p1.y - haloR, haloR * 2, haloR * 2);
+          ctx.globalAlpha = prevA;
         }
       }
 
-      // Red omnicanal fluida: nodos brillantes + filamentos entre nodos cercanos
-      function drawConstellation(t, m) {
-        const palD = [
-          [52, 211, 153],
-          [45, 212, 191],
-          [167, 243, 208],
-          [56, 189, 248]
-        ];
-        const palL = [
-          [5, 150, 105],
-          [13, 148, 136],
-          [4, 120, 87],
-          [2, 132, 199]
-        ];
-        const linkDist = width < 640 ? 96 : 138;
-        const linkDistSq = linkDist * linkDist;
-        const pts = new Array(nodes.length);
+      function drawBokehOrbs(t, m, count) {
+        const minSide = Math.min(width, height);
+        const list = m < 0.5 ? spriteCache.dark : spriteCache.light;
+        const prevA = ctx.globalAlpha;
+        ctx.globalAlpha = m < 0.5 ? lerp(0.95, 0.45, m * 2) : lerp(0.5, 0.92, (m - 0.5) * 2);
+        for (let i = 0; i < count; i++) {
+          const o = bokehOrbs[i];
+          const x = (o.bx + Math.sin(t * o.spdX + o.ph) * o.ampX) * width + ptrX * (16 + i * 2);
+          const y = (o.by + Math.cos(t * o.spdY + o.ph * 1.2) * o.ampY) * height + ptrY * (12 + i * 1.6);
+          const r = o.rFrac * minSide * (0.92 + 0.12 * Math.sin(t * 0.65 + o.ph));
+          const sp = list[o.hue];
+          if (sp) ctx.drawImage(sp, x - r, y - r, r * 2, r * 2);
+        }
+        ctx.globalAlpha = prevA;
+      }
 
-        for (let i = 0; i < nodes.length; i++) {
+      function drawConstellation(t, m, count) {
+        const linkDist = width < 640 ? 96 : 134;
+        const linkDistSq = linkDist * linkDist;
+
+        for (let i = 0; i < count; i++) {
           const nd = nodes[i];
           const u = (nd.u + t * nd.vx) % 1;
-          const x = u * width + ptrX * (16 * nd.depth);
-          const y = nd.v * height + Math.sin(t * nd.freqY + nd.phase) * nd.ampY + ptrY * (12 * nd.depth);
-          pts[i] = { x, y, nd };
+          nodePts[i].x = u * width + ptrX * (14 * nd.depth);
+          nodePts[i].y = nd.v * height + Math.sin(t * nd.freqY + nd.phase) * nd.ampY + ptrY * (10 * nd.depth);
+          nodePts[i].nd = nd;
         }
 
-        // Líneas sutiles entre nodos cercanos
-        ctx.lineWidth = lerp(0.85, 0.75, m);
-        for (let i = 0; i < pts.length; i++) {
-          const a = pts[i];
-          for (let j = i + 1; j < pts.length; j++) {
-            const b = pts[j];
+        // Agrupar aristas en 3 cubetas de opacidad -> SOLO 3 stroke() por frame!
+        edgeBuckets[0].length = 0;
+        edgeBuckets[1].length = 0;
+        edgeBuckets[2].length = 0;
+        for (let i = 0; i < count; i++) {
+          const a = nodePts[i];
+          for (let j = i + 1; j < count; j++) {
+            const b = nodePts[j];
             const dx = a.x - b.x;
             const dy = a.y - b.y;
             const d2 = dx * dx + dy * dy;
             if (d2 < linkDistSq) {
-              const fade = (1 - Math.sqrt(d2) / linkDist);
-              const la = fade * fade * lerp(0.32, 0.20, m);
-              ctx.strokeStyle = rgba([52, 211, 153, la], [5, 150, 105, la], m);
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
+              const ratio = d2 / linkDistSq;
+              const bIdx = ratio < 0.28 ? 2 : (ratio < 0.62 ? 1 : 0);
+              edgeBuckets[bIdx].push(a.x, a.y, b.x, b.y);
             }
           }
         }
 
-        // Nodos con micro-resplandor
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * 2.1 + p.nd.phase * 2));
-          const cd = palD[p.nd.huePick];
-          const cl = palL[p.nd.huePick];
-          const a = tw * lerp(0.85, 0.50, m);
-
-          const hr = p.nd.size * 4.2;
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, hr);
-          g.addColorStop(0.0, rgba([cd[0], cd[1], cd[2], a * 0.55], [cl[0], cl[1], cl[2], a * 0.30], m));
-          g.addColorStop(1.0, rgba([cd[0], cd[1], cd[2], 0], [cl[0], cl[1], cl[2], 0], m));
-          ctx.fillStyle = g;
+        ctx.lineWidth = lerp(0.85, 0.72, m);
+        const bucketAlphas = [lerp(0.08, 0.05, m), lerp(0.18, 0.11, m), lerp(0.30, 0.19, m)];
+        for (let b = 0; b < 3; b++) {
+          const arr = edgeBuckets[b];
+          if (!arr.length) continue;
+          ctx.strokeStyle = rgba([52, 211, 153, bucketAlphas[b]], [5, 150, 105, bucketAlphas[b]], m);
           ctx.beginPath();
-          ctx.arc(p.x, p.y, hr, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = rgba([236, 253, 245, a], [cl[0], cl[1], cl[2], a], m);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.nd.size, 0, Math.PI * 2);
-          ctx.fill();
+          for (let k = 0; k < arr.length; k += 4) {
+            ctx.moveTo(arr[k], arr[k + 1]);
+            ctx.lineTo(arr[k + 2], arr[k + 3]);
+          }
+          ctx.stroke();
         }
+
+        // Nodos dibujados desde sprite pre-renderizado
+        const spList = m < 0.5 ? spriteCache.nodeDark : spriteCache.nodeLight;
+        const prevA = ctx.globalAlpha;
+        for (let i = 0; i < count; i++) {
+          const p = nodePts[i];
+          const tw = 0.48 + 0.52 * (0.5 + 0.5 * Math.sin(t * 2.0 + p.nd.phase * 2));
+          ctx.globalAlpha = tw * lerp(0.92, 0.64, m);
+          const hr = p.nd.size * 4.4;
+          ctx.drawImage(spList[p.nd.huePick], p.x - hr, p.y - hr, hr * 2, hr * 2);
+        }
+        ctx.globalAlpha = prevA;
       }
 
-      // Spotlight interactivo que sigue el puntero
       function drawPointerSpotlight(m) {
-        if (spotAlpha <= 0.01) return;
+        if (spotAlpha <= 0.015) return;
+        const sp = m < 0.5 ? spriteCache.spotDark : spriteCache.spotLight;
+        if (!sp) return;
         const sx = spotX * width;
         const sy = spotY * height;
-        const r = Math.min(width, height) * 0.34;
-        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
-        const baseA = spotAlpha * lerp(0.18, 0.12, m);
-        g.addColorStop(0.0, rgba([52, 211, 153, baseA], [16, 185, 129, baseA], m));
-        g.addColorStop(0.45, rgba([6, 182, 212, baseA * 0.45], [14, 165, 233, baseA * 0.35], m));
-        g.addColorStop(1.0, rgba([16, 185, 129, 0], [16, 185, 129, 0], m));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fill();
+        const r = Math.min(width, height) * 0.32;
+        const prevA = ctx.globalAlpha;
+        ctx.globalAlpha = spotAlpha;
+        ctx.drawImage(sp, sx - r, sy - r, r * 2, r * 2);
+        ctx.globalAlpha = prevA;
       }
 
-      // Ondas expansivas al hacer clic o tocar el fondo
       function drawRipples(t, m) {
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
           const age = t - rp.bornAt;
-          if (age >= rp.life) {
-            ripples.splice(i, 1);
-            continue;
-          }
+          if (age >= rp.life) { ripples.splice(i, 1); continue; }
           const k = age / rp.life;
           const ease = 1 - Math.pow(1 - k, 3);
           const rad = rp.maxR * ease;
-          const alpha = (1 - k) * (1 - k) * lerp(0.65, 0.45, m);
-
+          const alpha = (1 - k) * (1 - k) * lerp(0.62, 0.44, m);
           ctx.strokeStyle = rgba([110, 231, 183, alpha], [5, 150, 105, alpha], m);
-          ctx.lineWidth = Math.max(0.8, 2.8 * (1 - k));
+          ctx.lineWidth = Math.max(0.8, 2.6 * (1 - k));
           ctx.beginPath();
           ctx.arc(rp.x, rp.y, rad, 0, Math.PI * 2);
           ctx.stroke();
-
-          if (rad > 16) {
-            ctx.strokeStyle = rgba([45, 212, 191, alpha * 0.55], [13, 148, 136, alpha * 0.42], m);
-            ctx.lineWidth = 1.1;
+          if (rad > 18) {
+            ctx.strokeStyle = rgba([45, 212, 191, alpha * 0.52], [13, 148, 136, alpha * 0.40], m);
+            ctx.lineWidth = 1.0;
             ctx.beginPath();
             ctx.arc(rp.x, rp.y, rad * 0.68, 0, Math.PI * 2);
             ctx.stroke();
@@ -41799,143 +42439,112 @@
 
       function drawFrame(t) {
         if (!width || !height) return;
-        ctx.clearRect(0, 0, width, height);
+        const cfg = TIER_CFG[tier];
         const m = themeMix;
-        const steps = width < 640 ? 52 : 92;
-        const ampScale = Math.min(1.22, Math.max(0.68, height / 780));
+        const steps = width < 640 ? Math.min(cfg.steps, 40) : cfg.steps;
+        const ampScale = Math.min(1.20, Math.max(0.68, height / 780));
 
-        // 1. Cortinas volumétricas líquidas (fondo base suave)
-        const topBackCfg = {
-          yStart: 0.19, yEnd: 0.08, arch: 0.055,
-          freq1: 4.3, spd1: 0.46, ph1: 0.5, amp1: 36 * ampScale,
-          freq2: 7.4, spd2: 0.30, ph2: 1.8, amp2: 16 * ampScale,
-          freq3: 2.3, spd3: 0.22, ph3: 0.2, amp3: 11 * ampScale,
-          pWeight: 16
-        };
-        drawAuroraCurtain(
-          topBackCfg, t,
-          [[6, 95, 70, 0.38], [13, 148, 136, 0.28], [6, 78, 59, 0.20]],
-          [[167, 243, 208, 0.44], [153, 246, 228, 0.32], [209, 250, 229, 0.38]],
-          m, steps, true
-        );
+        ctx.clearRect(0, 0, width, height);
+        ensureGradCache(m);
 
-        const botBackCfg = {
-          yStart: 0.72, yEnd: 0.48, arch: -0.05,
-          freq1: 4.4, spd1: 0.44, ph1: 0.2, amp1: 46 * ampScale,
-          freq2: 8.1, spd2: 0.31, ph2: 2.1, amp2: 19 * ampScale,
-          freq3: 2.5, spd3: 0.20, ph3: 1.0, amp3: 12 * ampScale,
-          pWeight: 26
-        };
-        drawAuroraCurtain(
-          botBackCfg, t,
-          [[5, 150, 105, 0.40], [13, 148, 136, 0.32], [6, 182, 212, 0.22]],
-          [[167, 243, 208, 0.52], [125, 211, 252, 0.34], [153, 246, 228, 0.44]],
-          m, steps, false
-        );
+        // 1. Cortinas líquidas
+        drawAuroraCurtain({ yStart: 0.19, yEnd: 0.08, arch: 0.055, freq1: 4.3, spd1: 0.46, ph1: 0.5, amp1: 34 * ampScale, freq2: 7.4, spd2: 0.30, ph2: 1.8, amp2: 15 * ampScale, freq3: 2.3, spd3: 0.22, ph3: 0.2, amp3: 10 * ampScale, pWeight: 16 }, t, gradCache.curtains[0], steps, true);
+        drawAuroraCurtain({ yStart: 0.72, yEnd: 0.48, arch: -0.05, freq1: 4.4, spd1: 0.44, ph1: 0.2, amp1: 44 * ampScale, freq2: 8.1, spd2: 0.31, ph2: 2.1, amp2: 18 * ampScale, freq3: 2.5, spd3: 0.20, ph3: 1.0, amp3: 11 * ampScale, pWeight: 26 }, t, gradCache.curtains[1], steps, false);
+        drawAuroraCurtain({ yStart: 0.62, yEnd: 0.79, arch: 0.04, freq1: 3.8, spd1: 0.54, ph1: 2.3, amp1: 36 * ampScale, freq2: 7.2, spd2: 0.38, ph2: 0.6, amp2: 16 * ampScale, freq3: 2.8, spd3: 0.24, ph3: 1.7, amp3: 9 * ampScale, pWeight: 32 }, t, gradCache.curtains[2], steps, false);
 
-        const botMidCfg = {
-          yStart: 0.62, yEnd: 0.79, arch: 0.04,
-          freq1: 3.8, spd1: 0.54, ph1: 2.3, amp1: 38 * ampScale,
-          freq2: 7.2, spd2: 0.38, ph2: 0.6, amp2: 17 * ampScale,
-          freq3: 2.8, spd3: 0.24, ph3: 1.7, amp3: 10 * ampScale,
-          pWeight: 32
-        };
-        drawAuroraCurtain(
-          botMidCfg, t,
-          [[4, 120, 87, 0.36], [6, 182, 212, 0.22], [6, 78, 59, 0.42]],
-          [[110, 231, 183, 0.36], [94, 234, 212, 0.28], [52, 211, 153, 0.28]],
-          m, steps, false
-        );
-
-        // Activar mezcla aditiva luminosa en modo oscuro para brillo líquido real
-        const useAdditive = m < 0.55;
+        // Mezcla aditiva solo en equipos medios/altos y modo oscuro
+        const useAdditive = cfg.additive && m < 0.52;
         if (useAdditive) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
         }
 
-        // 2. Orbes bokeh suaves de profundidad
-        drawBokehOrbs(t, m);
-
-        // 3. Spotlight interactivo suave
+        // 2. Bokeh + spotlight
+        drawBokehOrbs(t, m, cfg.bokeh);
         drawPointerSpotlight(m);
 
-        // 4. Paquetes de seda 3D entrelazados (shimmer + torsión líquida)
-        const upperMeshCfg = {
-          yStart: 0.24, yEnd: 0.13, arch: -0.09,
-          freq1: 3.9, spd1: 0.50, ph1: 1.1, amp1: 30 * ampScale,
-          freq2: 6.7, spd2: 0.35, ph2: 2.7, amp2: 14 * ampScale,
-          freq3: 2.1, spd3: 0.25, ph3: 0.6, amp3: 8 * ampScale,
-          pWeight: 22, baseSpread: 0.068, twistPhase: 0.7
-        };
-        drawSilkMesh(
-          11, upperMeshCfg, 0.11, 0.58,
-          [[16, 185, 129, 0.32], [45, 212, 191, 0.30], [56, 189, 248, 0.24]],
-          [[5, 150, 105, 0.24], [13, 148, 136, 0.22], [14, 165, 233, 0.18]],
-          m, steps, 0.90
-        );
+        // 3. Mallas de seda 3D (baseline cacheado)
+        const upperCfg = { yStart: 0.24, yEnd: 0.13, arch: -0.09, freq1: 3.9, spd1: 0.50, ph1: 1.1, amp1: 30 * ampScale, freq2: 6.7, spd2: 0.35, ph2: 2.7, amp2: 14 * ampScale, freq3: 2.1, spd3: 0.25, ph3: 0.6, amp3: 8 * ampScale, pWeight: 22, baseSpread: 0.068, twistPhase: 0.7 };
+        const heroCfg  = { yStart: 0.74, yEnd: 0.49, arch: -0.065, freq1: 4.1, spd1: 0.56, ph1: 0.85, amp1: 44 * ampScale, freq2: 7.4, spd2: 0.36, ph2: 2.4, amp2: 18 * ampScale, freq3: 2.4, spd3: 0.26, ph3: 0.3, amp3: 12 * ampScale, pWeight: 38, baseSpread: 0.105, twistPhase: 1.9 };
+        const lowCfg   = { yStart: 0.84, yEnd: 0.74, arch: -0.04, freq1: 4.6, spd1: 0.62, ph1: 3.1, amp1: 28 * ampScale, freq2: 8.6, spd2: 0.41, ph2: 1.2, amp2: 13 * ampScale, freq3: 2.2, spd3: 0.24, ph3: 2.1, amp3: 8 * ampScale, pWeight: 24, baseSpread: 0.056, twistPhase: 3.2 };
 
-        const heroMeshCfg = {
-          yStart: 0.74, yEnd: 0.49, arch: -0.065,
-          freq1: 4.1, spd1: 0.56, ph1: 0.85, amp1: 44 * ampScale,
-          freq2: 7.4, spd2: 0.36, ph2: 2.4, amp2: 18 * ampScale,
-          freq3: 2.4, spd3: 0.26, ph3: 0.3, amp3: 12 * ampScale,
-          pWeight: 38, baseSpread: 0.105, twistPhase: 1.9
-        };
-        drawSilkMesh(
-          22, heroMeshCfg, 0.18, 0.64,
-          [[16, 185, 129, 0.38], [45, 212, 191, 0.36], [110, 231, 183, 0.34]],
-          [[4, 120, 87, 0.32], [13, 148, 136, 0.30], [5, 150, 105, 0.32]],
-          m, steps, 0.95
-        );
+        drawSilkMesh(cfg.silkU, upperCfg, 0.11, 0.58, gradCache.silks[0], steps, 0.90, t);
+        drawSilkMesh(cfg.silkH, heroCfg,  0.18, 0.64, gradCache.silks[1], steps, 0.95, t);
+        drawSilkMesh(cfg.silkL, lowCfg,   0.095,0.72, gradCache.silks[2], steps, 0.88, t);
 
-        const lowMeshCfg = {
-          yStart: 0.84, yEnd: 0.74, arch: -0.04,
-          freq1: 4.6, spd1: 0.62, ph1: 3.1, amp1: 28 * ampScale,
-          freq2: 8.6, spd2: 0.41, ph2: 1.2, amp2: 13 * ampScale,
-          freq3: 2.2, spd3: 0.24, ph3: 2.1, amp3: 8 * ampScale,
-          pWeight: 24, baseSpread: 0.056, twistPhase: 3.2
-        };
-        drawSilkMesh(
-          10, lowMeshCfg, 0.095, 0.72,
-          [[52, 211, 153, 0.32], [6, 182, 212, 0.26], [16, 185, 129, 0.28]],
-          [[6, 95, 70, 0.22], [15, 118, 110, 0.22], [5, 150, 105, 0.24]],
-          m, steps, 0.88
-        );
+        // 4. Pulsos energéticos
+        if (cfg.pulses >= 1) drawTravelingPulse(heroCfg,  0.00, 0.18, 0.64, 0.22, 0.04, 0.24, [110,231,183,1], [5,150,105,1], 0, m, t);
+        if (cfg.pulses >= 2) drawTravelingPulse(heroCfg, -0.32, 0.18, 0.64, 0.16, 0.56, 0.19, [45,212,191,1],  [13,148,136,1], 1, m, t);
+        if (cfg.pulses >= 3) drawTravelingPulse(upperCfg, 0.08, 0.11, 0.58, 0.14, 0.32, 0.20, [52,211,153,1],  [4,120,87,1], 3, m, t);
+        if (cfg.pulses >= 4) drawTravelingPulse(heroCfg,  0.30, 0.18, 0.64, 0.18, 0.84, 0.16, [56,189,248,1],  [2,132,199,1], 2, m, t);
+        if (cfg.pulses >= 5) drawTravelingPulse(lowCfg,  -0.06, 0.095,0.72, 0.19, 0.70, 0.18, [167,243,208,1], [5,150,105,1], 4, m, t);
 
-        // 5. Pulsos energéticos PulseFlow cruzando las cintas en cascada
-        drawTravelingPulse(heroMeshCfg,  0.00, 0.18, 0.64, 0.22, 0.04, 0.24, [110, 231, 183, 1], [5, 150, 105, 1], m);
-        drawTravelingPulse(heroMeshCfg, -0.32, 0.18, 0.64, 0.16, 0.56, 0.19, [45, 212, 191, 1],  [13, 148, 136, 1], m);
-        drawTravelingPulse(heroMeshCfg,  0.30, 0.18, 0.64, 0.18, 0.84, 0.16, [56, 189, 248, 1],  [2, 132, 199, 1], m);
-        drawTravelingPulse(upperMeshCfg, 0.08, 0.11, 0.58, 0.14, 0.32, 0.20, [52, 211, 153, 1],  [4, 120, 87, 1], m);
-        drawTravelingPulse(lowMeshCfg,  -0.06, 0.095,0.72, 0.19, 0.70, 0.18, [167, 243, 208, 1], [5, 150, 105, 1], m);
+        // 5. Constelación agrupada + ondas al clic
+        drawConstellation(t, m, cfg.nodes);
+        if (ripples.length) drawRipples(t, m);
 
-        // 6. Red de constelación interactiva + ondas al clic
-        drawConstellation(t, m);
-        drawRipples(t, m);
+        if (useAdditive) ctx.restore();
+      }
 
-        if (useAdditive) {
-          ctx.restore();
+      function applyCanvasSize() {
+        const cfg = TIER_CFG[tier];
+        dpr = Math.min(window.devicePixelRatio || 1, cfg.maxDpr);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gradCache.width = -1;
+      }
+
+      function scheduleResize() {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resizeTimer = null;
+          applyCanvasSize();
+          if (!running && !overlay.classList.contains('hidden')) drawFrame(time);
+        }, 80);
+      }
+
+      function downgradeTierIfSlow(frameMs) {
+        if (warmupFrames < 10) { warmupFrames += 1; return; }
+        if (frameMs > 120) return; // Ignorar picos por cambio de pestaña/alert
+        avgFrameMs = avgFrameMs * 0.88 + frameMs * 0.12;
+        if (avgFrameMs > 26 && tier !== 'lite') {
+          slowStreak += 1;
+          if (slowStreak >= 14) {
+            tier = tier === 'high' ? 'balanced' : 'lite';
+            slowStreak = 0;
+            avgFrameMs = 16.6;
+            applyCanvasSize();
+          }
+        } else {
+          slowStreak = Math.max(0, slowStreak - 1);
         }
       }
 
       function tick(ts) {
         if (!running) return;
-        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        const rawMs = lastTs ? (ts - lastTs) : 16.6;
+        const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000));
         lastTs = ts;
-        time += dt;
+        downgradeTierIfSlow(rawMs);
 
-        // Si el mouse no se mueve hace >2.2s (o en móvil), deriva suave Lissajous para mantener movimiento vivo
+        speedMult += (targetSpeedMult - speedMult) * Math.min(1, dt * 6.0);
+        time += dt * speedMult;
+
         const now = performance.now ? performance.now() : Date.now();
-        if (now - ptrActiveAt > 2200) {
-          ptrTargetX = Math.sin(time * 0.42) * 0.52;
-          ptrTargetY = Math.cos(time * 0.31) * 0.44;
+        if (now - ptrActiveAt > 2400) {
+          ptrTargetX = Math.sin(time * 0.40) * 0.48;
+          ptrTargetY = Math.cos(time * 0.30) * 0.42;
           spotAlpha += (0 - spotAlpha) * Math.min(1, dt * 1.4);
         } else {
           spotAlpha += (1 - spotAlpha) * Math.min(1, dt * 5.0);
         }
 
-        themeMix += (targetMix - themeMix) * Math.min(1, dt * 7.5);
+        themeMix += (targetMix - themeMix) * Math.min(1, dt * 8.0);
         ptrX += (ptrTargetX - ptrX) * Math.min(1, dt * 4.2);
         ptrY += (ptrTargetY - ptrY) * Math.min(1, dt * 4.2);
 
@@ -41944,7 +42553,7 @@
       }
 
       function shouldRun() {
-        return !prefersReduced && !document.hidden && !overlay.classList.contains('hidden');
+        return !manuallyPaused && !prefersReduced && !document.hidden && !overlay.classList.contains('hidden');
       }
 
       function syncLoop() {
@@ -41952,6 +42561,7 @@
           if (!running) {
             running = true;
             lastTs = 0;
+            warmupFrames = 0;
             rafId = window.requestAnimationFrame(tick);
           }
         } else {
@@ -41960,6 +42570,7 @@
             window.cancelAnimationFrame(rafId);
             rafId = null;
           }
+          if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
           if (!overlay.classList.contains('hidden')) {
             themeMix = targetMix;
             drawFrame(time);
@@ -41967,15 +42578,47 @@
         }
       }
 
-      window.pfSyncAuthWaveTheme = function(mode) {
+      window.pfSyncAuthWaveTheme = function(mode, instant = false) {
         targetMix = mode === 'light' ? 1 : 0;
-        if (!running) {
+        if (instant || !running) {
           themeMix = targetMix;
-          drawFrame(time);
+          gradCache.qMix = -1;
+          if (!overlay.classList.contains('hidden')) drawFrame(time);
         }
       };
 
-      window.addEventListener('resize', resize, { passive: true });
+      window.pfAuthWaveCtrl = {
+        pause: function() {
+          manuallyPaused = true;
+          syncLoop();
+        },
+        resume: function() {
+          manuallyPaused = false;
+          targetSpeedMult = 1;
+          speedMult = 1;
+          applyCanvasSize();
+          syncLoop();
+        },
+        setBoost: function(mult) {
+          targetSpeedMult = Math.max(0.5, Math.min(4, Number(mult || 1)));
+        },
+        setTheme: function(mode, instant = false) {
+          window.pfSyncAuthWaveTheme(mode, instant);
+        },
+        getPerfStats: function() {
+          const cfg = TIER_CFG[tier];
+          return {
+            tier, dpr, running, width, height,
+            avgFrameMs: Number(avgFrameMs.toFixed(1)),
+            estFps: Math.round(1000 / Math.max(1, avgFrameMs)),
+            nodes: cfg.nodes,
+            silkTotal: cfg.silkU + cfg.silkH + cfg.silkL,
+            additive: cfg.additive
+          };
+        }
+      };
+
+      window.addEventListener('resize', scheduleResize, { passive: true });
       window.addEventListener('pointermove', (ev) => {
         if (!running || !width || !height) return;
         ptrTargetX = (ev.clientX / width - 0.5) * 2;
@@ -41984,33 +42627,35 @@
         spotY = ev.clientY / height;
         ptrActiveAt = performance.now ? performance.now() : Date.now();
       }, { passive: true });
-      window.addEventListener('pointerleave', () => {
-        ptrActiveAt = 0;
-      }, { passive: true });
+      window.addEventListener('pointerleave', () => { ptrActiveAt = 0; }, { passive: true });
 
-      // Efecto de pulso expansivo al hacer clic o tocar el fondo del login
       overlay.addEventListener('pointerdown', (ev) => {
         if (!running || !ev.target || ev.target.closest('.pf-auth-card, .pf-auth-trust-foot, button, input, a')) return;
-        ripples.push({
-          x: ev.clientX,
-          y: ev.clientY,
-          bornAt: time,
-          life: 1.55,
-          maxR: Math.min(width, height) * 0.36
-        });
-        if (ripples.length > 6) ripples.shift();
+        ripples.push({ x: ev.clientX, y: ev.clientY, bornAt: time, life: 1.45, maxR: Math.min(width, height) * 0.34 });
+        if (ripples.length > 5) ripples.shift();
       }, { passive: true });
 
       document.addEventListener('visibilitychange', syncLoop);
-
       if (typeof MutationObserver === 'function') {
         const obs = new MutationObserver(syncLoop);
         obs.observe(overlay, { attributes: true, attributeFilter: ['class'] });
       }
 
-      resize();
+      // Render 1 fotograma nítido inmediato (cero pantalla en blanco) y arranca RAF en idle para 0 lag al cargar
+      applyCanvasSize();
       drawFrame(time);
-      syncLoop();
+      const startDeferred = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => { if (shouldRun()) syncLoop(); }, { timeout: 320 });
+        } else {
+          bootTimer = setTimeout(() => { bootTimer = null; if (shouldRun()) syncLoop(); }, 200);
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startDeferred, { once: true });
+      } else {
+        startDeferred();
+      }
     })();
     </script>
     <script>
@@ -47044,7 +47689,7 @@
 
     <script>
     // =========================================================================
-    // v55/v56/v57 · MOTOR AUTO-IA BANDEJA OMNICANAL:
+    // v55/v56/v57/v58 · MOTOR AUTO-IA BANDEJA OMNICANAL:
     //   1) Analiza automáticamente cada chat (llegada WA/TG/IG, abrir, boot)
     //   2) Si detecta incidencia o asesoría del sistema -> registra en KB IA
     //   3) Crea la tarjeta de incidencia automáticamente asignada al encargado
