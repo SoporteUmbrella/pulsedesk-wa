@@ -6252,6 +6252,335 @@
         html[data-theme="light"] #pf-chat-ctx-backdrop {
             background: rgba(15, 23, 42, 0.25);
         }
+
+        /* =====================================================================
+           v62 · ENTRENAMIENTO IA PRO (TABS + TONO AMABLE Y PROFESIONAL
+                 + RAG SELECTIVO + SANDBOX MULTI-TURNO ULTRA-EFICIENTE)
+           ===================================================================== */
+        #view-ai-training .pf-ai-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.35rem;
+            padding: 0.35rem;
+            border-radius: 1rem;
+            background: #070c0a;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        html[data-theme="light"] #view-ai-training .pf-ai-tabs {
+            background: #f1f6f4 !important;
+            border-color: #d2dfd9 !important;
+        }
+        #view-ai-training .pf-ai-tab-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.42rem;
+            padding: 0.56rem 0.65rem;
+            border-radius: 0.72rem;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        #view-ai-training .pf-ai-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(16, 185, 129, 0.08);
+        }
+        #view-ai-training .pf-ai-tab-btn.is-active {
+            color: #ecfdf5;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.88) 0%, rgba(4, 120, 87, 0.92) 100%);
+            border-color: rgba(110, 231, 183, 0.45);
+            box-shadow: 0 6px 18px -10px rgba(16, 185, 129, 0.65);
+        }
+        html[data-theme="light"] #view-ai-training .pf-ai-tab-btn {
+            color: #475569;
+        }
+        html[data-theme="light"] #view-ai-training .pf-ai-tab-btn:hover {
+            color: #065f46;
+            background: #e2f3eb;
+        }
+        html[data-theme="light"] #view-ai-training .pf-ai-tab-btn.is-active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            border-color: #047857 !important;
+        }
+        html[data-theme="light"] #view-ai-training .pf-ai-tab-btn.is-active * {
+            color: #ffffff !important;
+        }
+        @media (max-width: 639px) {
+            #view-ai-training .pf-ai-tabs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            #view-ai-training .pf-ai-tab-btn {
+                font-size: 11px;
+                padding: 0.5rem 0.45rem;
+            }
+        }
+
+        /* Tone Cards */
+        .pf-ai-tone-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.2rem;
+            padding: 0.68rem 0.75rem;
+            border-radius: 0.85rem;
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+        }
+        .pf-ai-tone-card:hover {
+            border-color: rgba(52, 211, 153, 0.45);
+            transform: translateY(-1px);
+        }
+        .pf-ai-tone-card.is-active {
+            background: linear-gradient(145deg, rgba(6, 78, 59, 0.55) 0%, rgba(9, 17, 14, 0.96) 100%);
+            border-color: #10b981;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28);
+        }
+        html[data-theme="light"] .pf-ai-tone-card {
+            background: #f8fbf9 !important;
+            border-color: #d2dfd9 !important;
+        }
+        html[data-theme="light"] .pf-ai-tone-card:hover {
+            background: #eef7f3 !important;
+            border-color: #059669 !important;
+        }
+        html[data-theme="light"] .pf-ai-tone-card.is-active {
+            background: linear-gradient(145deg, #e1f5eb 0%, #ffffff 100%) !important;
+            border-color: #059669 !important;
+            box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.24) !important;
+        }
+
+        /* Readiness meter & checklist pills */
+        .pf-ai-ready-wrap {
+            border-radius: 0.95rem;
+            padding: 0.85rem 0.95rem;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.22) 0%, rgba(13, 17, 16, 0.94) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.26);
+        }
+        html[data-theme="light"] .pf-ai-ready-wrap {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f8fbf9 100%) !important;
+            border-color: #a7f3d0 !important;
+        }
+        .pf-ai-check-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.16rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: rgba(15, 23, 20, 0.72);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: border-color 0.12s ease, background-color 0.12s ease;
+        }
+        .pf-ai-check-chip.is-ok {
+            background: rgba(6, 78, 59, 0.55);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+        }
+        .pf-ai-check-chip.is-miss {
+            background: rgba(120, 53, 15, 0.42);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: #fcd34d;
+        }
+        html[data-theme="light"] .pf-ai-check-chip.is-ok {
+            background: #d1fae5 !important;
+            border-color: #34d399 !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] .pf-ai-check-chip.is-miss {
+            background: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+
+        /* KB filter chips & category badges */
+        .pf-kb-filter-chip {
+            padding: 0.28rem 0.62rem;
+            border-radius: 9999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.12s ease;
+        }
+        .pf-kb-filter-chip:hover {
+            border-color: rgba(52, 211, 153, 0.48);
+            color: #ffffff;
+        }
+        .pf-kb-filter-chip.is-active {
+            background: #059669;
+            border-color: #34d399;
+            color: #ffffff;
+        }
+        html[data-theme="light"] .pf-kb-filter-chip {
+            background: #f1f6f4;
+            border-color: #cbd8d2;
+            color: #334155;
+        }
+        html[data-theme="light"] .pf-kb-filter-chip.is-active {
+            background: #059669 !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        .pf-kb-cat-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.08rem 0.42rem;
+            border-radius: 9999px;
+            font-size: 9px;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #cbd5e1;
+        }
+        html[data-theme="light"] .pf-kb-cat-tag {
+            background: #eef4f2;
+            border-color: #cbd8d2;
+            color: #334155;
+        }
+
+        /* Sandbox Pro Upgrades */
+        #sandbox-quick-strip {
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        #sandbox-quick-strip::-webkit-scrollbar { display: none; }
+        .pf-sb-msg-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.45rem;
+            padding-top: 0.35rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .pf-sb-act-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.18rem 0.48rem;
+            border-radius: 0.48rem;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: inherit;
+            cursor: pointer;
+            transition: background-color 0.12s ease, transform 0.1s ease;
+        }
+        .pf-sb-act-btn:hover {
+            background: rgba(0, 0, 0, 0.42);
+            transform: translateY(-1px);
+        }
+        .pf-sb-act-btn.is-voted-up {
+            background: rgba(16, 185, 129, 0.36);
+            border-color: #6ee7b7;
+            color: #ecfdf5 !important;
+        }
+        .pf-sb-act-btn.is-voted-down {
+            background: rgba(244, 63, 94, 0.38);
+            border-color: #fda4af;
+            color: #ffe4e6 !important;
+        }
+        .pf-sb-kb-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.12rem 0.42rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(167, 243, 208, 0.35);
+            color: #d1fae5;
+            max-width: 100%;
+        }
+        .pf-sb-local-bubble {
+            background: linear-gradient(145deg, #0d1c18 0%, #091512 100%);
+            border: 1px solid rgba(45, 212, 191, 0.38);
+            color: #f1f5f9;
+        }
+        html[data-theme="light"] .pf-sb-local-bubble {
+            background: linear-gradient(145deg, #ffffff 0%, #f1faf6 100%) !important;
+            border-color: rgba(15, 118, 110, 0.36) !important;
+            color: #0f172a !important;
+            box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.08);
+        }
+        html[data-theme="light"] .pf-sb-local-bubble .pf-sb-msg-actions {
+            border-top-color: #d2dfd9 !important;
+        }
+        html[data-theme="light"] .pf-sb-local-bubble .pf-sb-act-btn {
+            background: #e9f4ef !important;
+            border-color: #c2dbd0 !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] .pf-sb-local-bubble .pf-sb-act-btn:hover {
+            background: #d1fae5 !important;
+        }
+        html[data-theme="light"] .pf-sb-local-bubble .pf-sb-kb-pill {
+            background: #e0f2fe !important;
+            border-color: rgba(2, 132, 199, 0.32) !important;
+            color: #0369a1 !important;
+        }
+        .pf-ai-snap-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.75rem;
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        html[data-theme="light"] .pf-ai-snap-row {
+            background: #f6faf8 !important;
+            border-color: #d2dfd9 !important;
+        }
+        .pf-sb-user-bubble {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-sb-user-bubble {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            border-color: #047857 !important;
+            color: #ffffff !important;
+        }
+        html[data-theme="light"] .pf-sb-user-bubble * { color: #ffffff !important; }
+        html[data-theme="light"] #sandbox-messages .pf-sb-welcome {
+            background: #ffffff !important;
+            border-color: #d2dfd9 !important;
+            color: #334155 !important;
+        }
+        @media (max-width: 1023px) {
+            #view-ai-training #ai-sandbox-card {
+                position: static !important;
+                height: 540px !important;
+            }
+        }
+        @media (max-width: 767px) {
+            #view-ai-training #ai-sandbox-card {
+                height: 490px !important;
+            }
+            #view-ai-training .pf-ai-tone-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -8012,31 +8341,37 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Entrenamiento IA &amp; Base de Conocimiento</h2>
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Entrenamiento IA &amp; Sandbox Pro</h2>
                                 <span id="ai-dirty-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40 shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                     <span>Sincronizado</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-slate-400 truncate">Configura instrucciones maestras, respuesta directa IA y RAG (auto-aprendizaje activo) para <span id="ai-tenant-name" class="font-bold text-emerald-400">--</span> · Atajo <code class="text-slate-300">Ctrl+S</code></p>
+                            <p class="text-xs text-slate-400 truncate">Asistente amable, profesional y rápido para <span id="ai-tenant-name" class="font-bold text-emerald-400">--</span> · <code class="text-slate-300">Ctrl+S</code> guardar</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="pfScrollToSandboxMobile()" class="lg:hidden px-3 py-2 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-700 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-flask"></i><span>Sandbox</span>
+                        </button>
+                        <button type="button" id="ai-hdr-snap-btn" onclick="pfSwitchAiTrainingTab('preview')" title="Ver historial de versiones y diagnóstico del prompt" class="hidden sm:inline-flex px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl items-center gap-1.5 transition">
+                            <i class="fa-solid fa-clock-rotate-left text-sky-400"></i><span>Versiones</span>
+                        </button>
                         <button type="button" onclick="openGeminiConnectModal()" class="px-3.5 py-2 bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl flex items-center gap-2 transition">
                             <span id="ai-training-conn-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                             <span id="ai-training-conn-label">Conectar Gemini IA</span>
                         </button>
                         <button type="button" id="ai-save-btn" onclick="saveAITrainingConfig()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-floppy-disk"></i><span>Guardar Entrenamiento</span>
+                            <i class="fa-solid fa-floppy-disk"></i><span>Guardar</span>
                         </button>
                     </div>
                 </div>
             </div>
 
             <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
-                <!-- Franja de KPIs operativos IA -->
+                <!-- Franja de KPIs interactivos -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <button type="button" onclick="openGeminiConnectModal()" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
+                    <button type="button" onclick="openGeminiConnectModal()" class="pf-admin-kpi p-3.5 text-left flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <p class="text-[11px] font-semibold text-slate-400">Motor Gemini</p>
                             <p id="ai-kpi-status" class="text-sm font-extrabold text-amber-300 mt-1 truncate">Sin verificar</p>
@@ -8044,49 +8379,89 @@
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-emerald-950/65 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i></div>
                     </button>
-                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                    <button type="button" onclick="pfSwitchAiTrainingTab('kb')" class="pf-admin-kpi p-3.5 text-left flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-[11px] font-semibold text-slate-400">Base Conocimiento (RAG)</p>
-                            <p id="ai-kpi-kb-count" class="text-xl font-extrabold text-white mt-0.5 font-mono">0</p>
-                            <p id="ai-kpi-kb-size" class="text-[10px] text-slate-500 truncate">0 caracteres · ~0 tok</p>
+                            <p class="text-[11px] font-semibold text-slate-400">Base Conocimiento</p>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <p id="ai-kpi-kb-count" class="text-xl font-extrabold text-white font-mono">0</p>
+                                <span id="ai-kpi-kb-split" class="text-[9.5px] font-semibold text-sky-400 truncate">0 manual</span>
+                            </div>
+                            <p id="ai-kpi-kb-size" class="text-[10px] text-slate-500 truncate">0 chars · ~0 tok</p>
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-sky-950/65 border border-sky-500/35 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-sm"></i></div>
-                    </div>
-                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                    </button>
+                    <button type="button" onclick="pfSwitchAiTrainingTab('style')" class="pf-admin-kpi p-3.5 text-left flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-[11px] font-semibold text-slate-400">Perfil de Respuesta</p>
+                            <p class="text-[11px] font-semibold text-slate-400">Estilo &amp; Voz</p>
                             <p id="ai-kpi-temp" class="text-sm font-extrabold text-emerald-300 mt-1 truncate">0.4 · Equilibrado</p>
-                            <p id="ai-kpi-tone" class="text-[10px] text-slate-500 truncate mt-0.5">—</p>
+                            <p id="ai-kpi-tone" class="text-[10px] text-slate-400 truncate mt-0.5">—</p>
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-violet-950/65 border border-violet-500/35 text-violet-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-sliders text-sm"></i></div>
-                    </div>
-                    <div class="pf-admin-kpi p-4 flex items-center justify-between gap-2">
+                    </button>
+                    <button type="button" onclick="pfSwitchAiTrainingTab('preview')" class="pf-admin-kpi p-3.5 text-left flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-[11px] font-semibold text-slate-400">Consumo Real</p>
-                            <p id="ai-kpi-calls" class="text-xl font-extrabold text-white mt-0.5 font-mono">0</p>
+                            <p class="text-[11px] font-semibold text-slate-400">Consumo &amp; Calidad</p>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <p id="ai-kpi-calls" class="text-xl font-extrabold text-white font-mono">0</p>
+                                <span id="ai-kpi-quality" class="text-[10px] font-bold text-emerald-400">0% listo</span>
+                            </div>
                             <p id="ai-kpi-tokens" class="text-[10px] text-emerald-400 truncate">0 tokens acumulados</p>
                         </div>
                         <div class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/35 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-bolt text-sm"></i></div>
-                    </div>
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    <!-- Columna Izquierda: Configuración + Base de Conocimiento -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <!-- Casilla 1: Modelo, Prompt Maestro y Reglas -->
-                        <div class="pf-admin-card p-5 space-y-4">
+                    <!-- Columna Izquierda: Workspace organizado en 4 pestañas -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Selector de pestañas -->
+                        <div id="ai-training-tabs" class="pf-ai-tabs" role="tablist" aria-label="Secciones de entrenamiento IA">
+                            <button type="button" id="ai-tab-btn-identity" role="tab" aria-selected="true" onclick="pfSwitchAiTrainingTab('identity')" class="pf-ai-tab-btn is-active">
+                                <i class="fa-solid fa-robot text-[11px]"></i><span class="truncate">Identidad</span>
+                            </button>
+                            <button type="button" id="ai-tab-btn-style" role="tab" aria-selected="false" onclick="pfSwitchAiTrainingTab('style')" class="pf-ai-tab-btn">
+                                <i class="fa-solid fa-feather-pointed text-[11px]"></i><span class="truncate">Estilo &amp; Voz</span>
+                            </button>
+                            <button type="button" id="ai-tab-btn-kb" role="tab" aria-selected="false" onclick="pfSwitchAiTrainingTab('kb')" class="pf-ai-tab-btn">
+                                <i class="fa-solid fa-database text-[11px]"></i><span class="truncate">KB</span>
+                                <span id="ai-tab-kb-count" class="px-1.5 py-0.5 rounded-full bg-black/30 text-[9.5px] font-mono shrink-0">0</span>
+                            </button>
+                            <button type="button" id="ai-tab-btn-preview" role="tab" aria-selected="false" onclick="pfSwitchAiTrainingTab('preview')" class="pf-ai-tab-btn">
+                                <i class="fa-solid fa-stethoscope text-[11px]"></i><span class="truncate">Prompt Final</span>
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: IDENTIDAD & PROMPT MAESTRO -->
+                        <div id="ai-tab-panel-identity" class="pf-admin-card p-5 space-y-4">
+                            <!-- Indicador compacto de preparación -->
+                            <div class="pf-ai-ready-wrap space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-bold text-white inline-flex items-center gap-1.5"><i class="fa-solid fa-gauge-high text-emerald-400"></i>Nivel de preparación de tu IA</span>
+                                    <span id="ai-ready-pct" class="font-mono font-extrabold text-emerald-300">0%</span>
+                                </div>
+                                <div class="pf-progress-track">
+                                    <div id="ai-ready-bar" class="pf-progress-fill bg-gradient-to-r from-emerald-500 to-teal-300" style="width: 0%"></div>
+                                </div>
+                                <div id="ai-ready-chips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                            </div>
+
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
                                 <div>
                                     <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-robot text-emerald-400"></i>Identidad &amp; Instrucciones Maestras</h3>
-                                    <p class="text-[11px] text-slate-400">Define cómo habla, cotiza y escala tu agente en todos los canales.</p>
+                                    <p class="text-[11px] text-slate-400">Define el propósito, alcance y trato amable/profesional en todos los canales.</p>
                                 </div>
-                                <button type="button" onclick="pfOptimizePromptWithAI()" id="ai-optimize-btn" class="px-3 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i><span>Mejorar Prompt con IA</span>
-                                </button>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="pfUndoPromptSnapshot()" id="ai-undo-snap-btn" title="Deshacer el último cambio de prompt/plantilla" class="hidden px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-bold inline-flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-rotate-left"></i><span>Deshacer</span>
+                                    </button>
+                                    <button type="button" onclick="pfOptimizePromptWithAI()" id="ai-optimize-btn" class="px-3 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Optimizar Prompt</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="flex flex-wrap items-end gap-3">
-                                <div class="flex-1 min-w-[210px]">
+                                <div class="flex-1 min-w-[200px]">
                                     <label for="ai-business-model" class="block text-xs font-bold text-slate-300 mb-1">Modelo de Negocio</label>
                                     <select id="ai-business-model" onchange="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-white">
                                         <option value="Umbrella Technology LLC">Umbrella Technology LLC</option>
@@ -8100,110 +8475,183 @@
                                     <i class="fa-solid fa-wand-sparkles text-emerald-400 mr-1"></i>Cargar Plantilla
                                 </button>
                                 <button type="button" onclick="pfRevertAiTraining()" id="ai-revert-btn" class="hidden px-3 py-2 bg-rose-950/40 hover:bg-rose-950/70 border border-rose-500/35 text-rose-300 text-xs font-bold rounded-xl transition">
-                                    <i class="fa-solid fa-rotate-left mr-1"></i>Descartar
+                                    <i class="fa-solid fa-xmark mr-1"></i>Descartar
                                 </button>
                             </div>
+                            <p id="ai-template-hint" class="text-[10.5px] text-slate-500 -mt-2"><i class="fa-solid fa-shield-halved text-emerald-500/80 mr-1"></i>Antes de cargar una plantilla u optimizar, guardamos una copia automática en <strong>Versiones</strong>.</p>
 
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between gap-2">
                                     <label for="ai-system-prompt" class="text-xs font-bold text-slate-300">System Prompt (Instrucciones Maestras)</label>
                                     <span id="ai-prompt-stats" class="text-[10px] font-mono text-slate-400">0 chars · ~0 tok</span>
                                 </div>
-                                <textarea id="ai-system-prompt" rows="5" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" placeholder="Describe el rol de tu agente, productos/servicios, moneda, tono y objetivos de venta..." class="w-full bg-[#0d1110] border border-slate-800 rounded-xl p-3 text-xs text-slate-100 leading-relaxed focus:outline-none"></textarea>
+                                <textarea id="ai-system-prompt" rows="7" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" placeholder="Describe el rol de tu asistente, cómo debe saludar y ayudar con amabilidad y profesionalismo, tus productos/servicios y reglas de respuesta..." class="w-full bg-[#0d1110] border border-slate-800 rounded-xl p-3 text-xs text-slate-100 leading-relaxed focus:outline-none"></textarea>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-[10px] text-slate-500 font-semibold mr-0.5">Añadir regla rápida:</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold mr-0.5">Añadir regla:</span>
+                                    <button type="button" onclick="pfAppendPromptPreset('amable_pro')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold border-emerald-500/40 text-emerald-300">+ Amable y profesional</button>
                                     <button type="button" onclick="pfAppendPromptPreset('conciso')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Conciso WhatsApp</button>
-                                    <button type="button" onclick="pfAppendPromptPreset('venta')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Cierre de venta</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('empatia')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Empatía soporte</button>
+                                    <button type="button" onclick="pfAppendPromptPreset('venta')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Cierre cordial</button>
                                     <button type="button" onclick="pfAppendPromptPreset('estricto')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Anti-alucinación</button>
                                     <button type="button" onclick="pfAppendPromptPreset('bilingue')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Bilingüe ES/EN</button>
                                     <button type="button" onclick="pfAppendPromptPreset('datos')" class="pf-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold">+ Pedir datos clave</button>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                                <div>
-                                    <label for="ai-tone" class="block font-bold text-slate-300 mb-1">Tono de Voz</label>
-                                    <select id="ai-tone" onchange="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold text-white">
+                        <!-- TAB 2: ESTILO, VOZ AMABLE/PROFESIONAL, HORARIO Y REGLAS -->
+                        <div id="ai-tab-panel-style" class="hidden pf-admin-card p-5 space-y-4">
+                            <div class="pb-3 border-b border-slate-800/90">
+                                <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-feather-pointed text-emerald-400"></i>Personalidad, Cortesia &amp; Eficiencia</h3>
+                                <p class="text-[11px] text-slate-400">Ajusta cómo se expresa la IA para sonar siempre cercana, educada, clara y ejecutiva.</p>
+                            </div>
+
+                            <!-- Tarjetas visuales de tono sincronizadas con #ai-tone -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="ai-tone" class="text-xs font-bold text-slate-300">Tono de Voz</label>
+                                    <select id="ai-tone" onchange="pfMarkAiTrainingDirty(); pfSyncToneCardsFromSelect(); pfUpdateAiPromptStats();" class="bg-[#0d1110] border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white">
+                                        <option value="Amable y Profesional">Amable y Profesional (Recomendado)</option>
+                                        <option value="Ejecutivo">Ejecutivo</option>
                                         <option value="Formal">Formal</option>
                                         <option value="Cercano/Venezolano">Cercano/Venezolano</option>
-                                        <option value="Ejecutivo">Ejecutivo</option>
                                         <option value="Técnico">Técnico</option>
                                     </select>
                                 </div>
-                                <div class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label for="ai-temperature" class="font-bold text-slate-300">Temp: <span id="ai-temp-val" class="font-mono text-emerald-300">0.4</span></label>
-                                        <span id="ai-temp-label" class="text-[9.5px] font-bold text-sky-300">Equilibrado</span>
-                                    </div>
-                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="pfMarkAiTrainingDirty(); pfUpdateAiTempBadge(this.value);" class="w-full mt-1.5 cursor-pointer">
+                                <div id="ai-tone-cards" class="pf-ai-tone-grid grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    <button type="button" class="pf-ai-tone-card is-active" data-tone-val="Amable y Profesional" onclick="pfSelectAiToneCard('Amable y Profesional')">
+                                        <span class="text-[11.5px] font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-sparkles text-emerald-400 text-[10px]"></i>Amable y Pro</span>
+                                        <span class="text-[10px] text-slate-400 leading-snug">Cálido, educado, claro y resolutivo. Ideal para clientes.</span>
+                                    </button>
+                                    <button type="button" class="pf-ai-tone-card" data-tone-val="Ejecutivo" onclick="pfSelectAiToneCard('Ejecutivo')">
+                                        <span class="text-[11.5px] font-extrabold text-white">Ejecutivo</span>
+                                        <span class="text-[10px] text-slate-400 leading-snug">Directo, ordenado y enfocado en soluciones rápidas.</span>
+                                    </button>
+                                    <button type="button" class="pf-ai-tone-card" data-tone-val="Formal" onclick="pfSelectAiToneCard('Formal')">
+                                        <span class="text-[11.5px] font-extrabold text-white">Formal</span>
+                                        <span class="text-[10px] text-slate-400 leading-snug">Sobrio, protocolar y trato respetuoso de usted.</span>
+                                    </button>
+                                    <button type="button" class="pf-ai-tone-card" data-tone-val="Cercano/Venezolano" onclick="pfSelectAiToneCard('Cercano/Venezolano')">
+                                        <span class="text-[11.5px] font-extrabold text-white">Cercano VE</span>
+                                        <span class="text-[10px] text-slate-400 leading-snug">Natural, ameno y hospitalario sin perder seriedad.</span>
+                                    </button>
+                                    <button type="button" class="pf-ai-tone-card" data-tone-val="Técnico" onclick="pfSelectAiToneCard('Técnico')">
+                                        <span class="text-[11.5px] font-extrabold text-white">Técnico</span>
+                                        <span class="text-[10px] text-slate-400 leading-snug">Diagnóstico metódico paso a paso y preciso.</span>
+                                    </button>
                                 </div>
-                                <div>
-                                    <label for="ai-hours" class="block font-bold text-slate-300 mb-1">Horario de Atención</label>
-                                    <input id="ai-hours" type="text" oninput="pfMarkAiTrainingDirty()" placeholder="Lun-Dom 7:00 AM - 10:00 PM" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-white">
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-1.5 -mt-1.5">
-                                <span class="text-[10px] text-slate-500 font-semibold">Horarios rápidos:</span>
-                                <button type="button" onclick="pfSetQuickHours('Atención automatizada 24/7')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">24/7</button>
-                                <button type="button" onclick="pfSetQuickHours('Lun-Vie 8:00 AM - 5:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Vie 8-5</button>
-                                <button type="button" onclick="pfSetQuickHours('Lun-Dom 7:00 AM - 10:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Dom 7-10</button>
                             </div>
 
-                            <div class="space-y-1.5">
-                                <label for="ai-escalation" class="block text-xs font-bold text-slate-300">Criterios de Prioridad y Respuesta Directa IA <span class="text-[10px] text-emerald-400 font-normal">(la IA responde y resuelve siempre usando su KB)</span></label>
-                                <input id="ai-escalation" type="text" oninput="pfMarkAiTrainingDirty()" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                            <!-- Refinamientos de trato profesional -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div>
+                                    <label for="ai-address-style" class="block font-bold text-slate-300 mb-1">Tratamiento al cliente</label>
+                                    <select id="ai-address-style" onchange="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold text-white">
+                                        <option value="usted">Usted (Profesional)</option>
+                                        <option value="tu">Tú cordial</option>
+                                        <option value="auto">Adaptar al cliente</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ai-response-length" class="block font-bold text-slate-300 mb-1">Extensión ideal</label>
+                                    <select id="ai-response-length" onchange="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold text-white">
+                                        <option value="concisa">Concisa (2–3 líneas)</option>
+                                        <option value="equilibrada">Equilibrada (clara)</option>
+                                        <option value="detallada">Detallada (paso a paso)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ai-emoji-style" class="block font-bold text-slate-300 mb-1">Uso de emojis</label>
+                                    <select id="ai-emoji-style" onchange="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 font-semibold text-white">
+                                        <option value="subtle">Sutil (0–1 por respuesta)</option>
+                                        <option value="none">Ninguno (100% sobrio)</option>
+                                        <option value="warm">Cálido moderado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2.5">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <label for="ai-temperature" class="font-bold text-slate-300">Temperatura: <span id="ai-temp-val" class="font-mono text-emerald-300">0.4</span></label>
+                                        <span id="ai-temp-label" class="text-[9.5px] font-bold text-sky-300">Equilibrado</span>
+                                    </div>
+                                    <input id="ai-temperature" type="range" min="0" max="1" step="0.1" value="0.4" oninput="pfMarkAiTrainingDirty(); pfUpdateAiTempBadge(this.value);" class="w-full mt-2 cursor-pointer">
+                                    <div class="flex justify-between text-[9px] text-slate-500 font-mono mt-1">
+                                        <span>0.0 Exacto</span><span>0.4 Ideal</span><span>1.0 Creativo</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="ai-signature" class="block font-bold text-slate-300 mb-1">Firma / cierre opcional</label>
+                                    <input id="ai-signature" type="text" maxlength="100" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" placeholder="Ej. Quedo atento, equipo de soporte." class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-white">
+                                    <p class="text-[10px] text-slate-500 mt-1">Opcional: da un cierre uniforme y profesional en cada respuesta.</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 text-xs">
+                                <label for="ai-hours" class="block font-bold text-slate-300">Horario de Atención</label>
+                                <input id="ai-hours" type="text" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" placeholder="Lun-Dom 7:00 AM - 10:00 PM" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-white">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] text-slate-500 font-semibold">Horarios rápidos:</span>
+                                    <button type="button" onclick="pfSetQuickHours('Atención automatizada 24/7')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">24/7</button>
+                                    <button type="button" onclick="pfSetQuickHours('Lun-Vie 8:00 AM - 5:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Vie 8-5</button>
+                                    <button type="button" onclick="pfSetQuickHours('Lun-Sáb 8:00 AM - 8:00 PM')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Sáb 8-8</button>
+                                    <button type="button" onclick="pfSetQuickHours('Lun-Dom 7:00 AM - 10:00 PM (ET · Florida)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Lun-Dom 7-10</button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 text-xs">
+                                <label for="ai-escalation" class="block font-bold text-slate-300">Criterios de Prioridad y Respuesta Directa IA <span class="text-[10px] text-emerald-400 font-normal">(siempre con empatía y precisión)</span></label>
+                                <input id="ai-escalation" type="text" oninput="pfMarkAiTrainingDirty(); pfUpdateAiPromptStats();" class="w-full bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2 text-white">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-[10px] text-slate-500 font-semibold">Añadir:</span>
                                     <button type="button" onclick="pfAppendEscalationRule('reembolsos o devoluciones')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Reembolsos</button>
                                     <button type="button" onclick="pfAppendEscalationRule('cliente molesto o reclamo formal')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Reclamos</button>
-                                    <button type="button" onclick="pfAppendEscalationRule('reserva/compra grupal o corporativa (>6)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Corporativo &gt;6</button>
+                                    <button type="button" onclick="pfAppendEscalationRule('compra grupal o corporativa (>6)')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Corporativo &gt;6</button>
                                     <button type="button" onclick="pfAppendEscalationRule('comprobante o error de pago')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">+ Error pago</button>
                                 </div>
                             </div>
-
-                            <!-- Vista previa del Prompt Final -->
-                            <details class="rounded-xl bg-[#050807] border border-slate-800 overflow-hidden" ontoggle="if(this.open) pfRefreshFullPromptPreview()">
-                                <summary class="px-3.5 py-2.5 cursor-pointer text-[11px] font-bold text-slate-300 hover:text-emerald-300 flex items-center justify-between select-none">
-                                    <span><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>Ver System Instruction completo enviado a Google Gemini</span>
-                                    <span class="text-[10px] text-slate-500 font-mono">incluye KB</span>
-                                </summary>
-                                <div class="border-t border-slate-800 p-3 space-y-2">
-                                    <div class="flex justify-end">
-                                        <button type="button" onclick="copyText(buildGeminiSystemInstruction())" class="px-2.5 py-1 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-emerald-300"><i class="fa-regular fa-copy mr-1"></i>Copiar Prompt Completo</button>
-                                    </div>
-                                    <pre id="ai-full-prompt-preview" class="text-[10.5px] font-mono text-emerald-200/90 max-h-56 overflow-auto whitespace-pre-wrap break-words leading-relaxed"></pre>
-                                </div>
-                            </details>
                         </div>
 
-                        <!-- Casilla 2: Base de Conocimiento (RAG) -->
-                        <div class="pf-admin-card p-5 space-y-4">
+                        <!-- TAB 3: BASE DE CONOCIMIENTO (RAG SELECTIVO) -->
+                        <div id="ai-tab-panel-kb" class="hidden pf-admin-card p-5 space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i>Base de Conocimiento (Knowledge Base / RAG) <span id="kb-stats-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950/60 text-sky-300 border border-sky-500/35">0</span></h3>
-                                    <p class="text-[11px] text-slate-400">Tarifas, políticas y respuestas oficiales que Gemini prioriza en cada chat.</p>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i>Base de Conocimiento (RAG) <span id="kb-stats-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950/60 text-sky-300 border border-sky-500/35">0</span></h3>
+                                    <p class="text-[11px] text-slate-400">Tus ediciones no borran cambios pendientes del Prompt. RAG selectivo activo (&gt;14 entradas).</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <button type="button" onclick="exportKBJson()" title="Exportar Base de Conocimiento (.json)" class="px-2.5 py-1.5 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-[11px] font-bold rounded-xl transition"><i class="fa-solid fa-download mr-1"></i>JSON</button>
+                                    <select id="kb-import-mode" title="Modo de importación JSON" class="bg-[#0d1110] border border-slate-700 text-slate-200 text-[10.5px] font-bold rounded-xl px-2 py-1.5">
+                                        <option value="merge">Combinar</option>
+                                        <option value="replace">Reemplazar</option>
+                                    </select>
                                     <label title="Importar Base de Conocimiento (.json)" class="px-2.5 py-1.5 bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-slate-700 text-[11px] font-bold rounded-xl cursor-pointer transition">
                                         <i class="fa-solid fa-upload mr-1"></i>Importar
                                         <input type="file" accept="application/json,.json" onchange="importKBJson(event)" class="hidden">
                                     </label>
-                                    <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar Dato</button>
+                                    <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar</button>
                                 </div>
                             </div>
 
-                            <div class="relative">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px]"></i>
-                                <input id="kb-search" type="text" oninput="renderAITraining(true)" placeholder="Buscar tema, tarifa, método de pago o política..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500">
+                            <!-- Buscador + filtros de origen -->
+                            <div class="space-y-2">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px] pointer-events-none"></i>
+                                    <input id="kb-search" type="text" oninput="pfScheduleKbSearch()" placeholder="Buscar tema, categoría, tarifa, método de pago o política..." autocomplete="off" class="w-full pl-8 pr-8 py-2 bg-[#0d1110] border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500">
+                                    <button type="button" id="pf-kb-search-clear" onclick="pfClearKbSearch()" aria-label="Limpiar búsqueda KB" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-slate-400 hover:text-white flex items-center justify-center text-[10px]">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div id="pf-kb-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
                             </div>
 
                             <div class="overflow-x-auto rounded-xl border border-slate-800/90">
                                 <table class="w-full text-left text-xs">
                                     <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px] border-b border-slate-800">
                                         <tr>
-                                            <th class="p-3 w-[32%]">Tema / Pregunta</th>
-                                            <th class="p-3">Información / Tarifas / Políticas</th>
+                                            <th class="p-3 w-[34%]">Tema / Categoría</th>
+                                            <th class="p-3">Información oficial</th>
                                             <th class="p-3 text-right whitespace-nowrap">Acciones</th>
                                         </tr>
                                     </thead>
@@ -8211,47 +8659,111 @@
                                 </table>
                             </div>
                         </div>
+
+                        <!-- TAB 4: PROMPT FINAL, SALUD RAG Y VERSIONES -->
+                        <div id="ai-tab-panel-preview" class="hidden pf-admin-card p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-stethoscope text-emerald-400"></i>Prompt Final, Eficiencia &amp; Versiones</h3>
+                                    <p class="text-[11px] text-slate-400">Revisa exactamente lo que recibe Google Gemini y restaura versiones anteriores en 1 clic.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0d1110] border border-slate-700 text-[10.5px] font-bold text-slate-200 cursor-pointer">
+                                        <input id="ai-preview-draft-chk" type="checkbox" checked onchange="pfRefreshFullPromptPreview()" class="accent-emerald-500">
+                                        <span>Ver borrador</span>
+                                    </label>
+                                    <button type="button" onclick="copyText(document.getElementById('ai-full-prompt-preview')?.textContent || buildGeminiSystemInstruction())" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-[11px] font-bold text-emerald-300">
+                                        <i class="fa-regular fa-copy mr-1"></i>Copiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Medidor de eficiencia de tokens -->
+                            <div class="rounded-xl bg-[#0d1110] border border-slate-800 p-3.5 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="font-bold text-slate-200">Presupuesto de contexto por turno</span>
+                                    <div class="flex items-center gap-2">
+                                        <span id="ai-preview-rag-pill" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35">Óptimo</span>
+                                        <span id="ai-preview-budget-text" class="font-mono text-[10.5px] text-slate-400">~0 tok</span>
+                                    </div>
+                                </div>
+                                <div class="pf-progress-track">
+                                    <div id="ai-preview-budget-bar" class="pf-progress-fill bg-emerald-500" style="width: 15%"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-500">Con más de 14 entradas KB, el sistema filtra automáticamente solo las más relevantes para ahorrar tokens y responder más rápido.</p>
+                            </div>
+
+                            <!-- Checklist de diagnóstico -->
+                            <div id="ai-diag-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+                            <!-- Vista del System Instruction completo -->
+                            <div class="rounded-xl bg-[#050807] border border-slate-800 overflow-hidden">
+                                <div class="px-3.5 py-2 border-b border-slate-800 flex items-center justify-between text-[10.5px] font-bold text-slate-400">
+                                    <span><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>System Instruction completo (incluye protocolo amable y KB)</span>
+                                </div>
+                                <pre id="ai-full-prompt-preview" class="p-3.5 text-[10.5px] font-mono text-emerald-200/90 max-h-60 overflow-auto whitespace-pre-wrap break-words leading-relaxed"></pre>
+                            </div>
+
+                            <!-- Historial de snapshots locales -->
+                            <div class="space-y-2 pt-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i>Versiones guardadas automáticamente</h4>
+                                    <span class="text-[10px] text-slate-500">Últimas 6</span>
+                                </div>
+                                <div id="ai-snapshots-list" class="space-y-1.5"></div>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Columna Derecha: Simulador Sandbox Multi-turno -->
+                    <!-- Columna Derecha: Sandbox Multi-turno Pro (siempre visible en PC) -->
                     <div class="lg:col-span-5">
-                        <div class="pf-admin-card flex flex-col h-[520px] lg:h-[690px] lg:sticky lg:top-[4.5rem] overflow-hidden shadow-xl">
-                            <div class="px-4 py-3.5 gemini-gradient text-white flex items-center justify-between gap-2 shrink-0">
+                        <div id="ai-sandbox-card" class="pf-admin-card flex flex-col h-[540px] lg:h-[700px] lg:sticky lg:top-[4.5rem] overflow-hidden shadow-xl">
+                            <div class="px-4 py-3 gemini-gradient text-white flex items-center justify-between gap-2 shrink-0">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <div class="w-8 h-8 rounded-xl bg-black/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-flask text-sm"></i></div>
                                     <div class="min-w-0">
-                                        <div class="flex items-center gap-1.5">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
                                             <h3 class="font-bold text-sm truncate">Sandbox Multi-turno</h3>
                                             <span id="sandbox-turns-badge" class="px-1.5 py-0.5 rounded-full bg-black/30 text-[9.5px] font-mono font-bold shrink-0">0 turnos</span>
+                                            <span id="sandbox-last-latency" class="hidden px-1.5 py-0.5 rounded-full bg-black/30 text-[9.5px] font-mono font-bold shrink-0"></span>
                                         </div>
-                                        <p id="sandbox-model-subtitle" class="text-[11px] text-emerald-50/90 truncate">En vivo · conectado al motor global Gemini</p>
+                                        <p id="sandbox-model-subtitle" class="text-[10.5px] text-emerald-50/90 truncate">En vivo · trato amable y profesional</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" id="sandbox-autorepair-btn" onclick="pfAutoRepairGeminiModel(true)" title="Detectar y activar automáticamente el mejor modelo Gemini disponible en tu cuenta" class="text-[10.5px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-bold inline-flex items-center gap-1"><i class="fa-solid fa-wrench"></i><span class="hidden sm:inline">Auto-detectar</span></button>
+                                    <button type="button" id="sandbox-autorepair-btn" onclick="pfAutoRepairGeminiModel(true)" title="Auto-detectar el mejor modelo Gemini disponible" class="text-[10px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-bold inline-flex items-center gap-1"><i class="fa-solid fa-wrench"></i></button>
                                     <button type="button" onclick="pfCopySandboxTranscript()" title="Copiar conversación de prueba" class="text-[11px] bg-black/25 hover:bg-black/40 px-2 py-1 rounded-lg font-semibold"><i class="fa-regular fa-copy"></i></button>
-                                    <button type="button" onclick="clearSandbox()" class="text-[11px] bg-black/25 hover:bg-black/40 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
+                                    <button type="button" onclick="clearSandbox()" title="Reiniciar conversación" class="text-[11px] bg-black/25 hover:bg-black/40 px-2.5 py-1 rounded-lg font-semibold">Limpiar</button>
                                 </div>
                             </div>
 
-                            <!-- Pruebas rápidas -->
-                            <div class="px-3 py-2 bg-[#0d1110] border-b border-slate-800 flex flex-wrap items-center gap-1.5 shrink-0">
-                                <span class="text-[9.5px] font-bold uppercase text-slate-500">Probar:</span>
-                                <button type="button" onclick="pfQuickSandboxTest('¿Cuáles son sus métodos de pago en Venezuela?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
-                                <button type="button" onclick="pfQuickSandboxTest('¿Cuál es la tasa BCV y cuánto son $50 en Bs.?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tasa BCV</button>
-                                <button type="button" onclick="pfQuickSandboxTest('Dame precios y planes disponibles')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Catálogo</button>
-                                <button type="button" onclick="pfQuickSandboxTest('¿Cuál es su horario de atención?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Horario</button>
-                                <button type="button" onclick="pfQuickSandboxTest('Necesito ayuda urgente: me salió un error y un cobro duplicado')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35">Incidencia / Soporte</button>
-                            </div>
-
-                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-bg">
-                                <div class="bg-[#0d1110] border border-slate-800 rounded-2xl p-3 text-xs text-slate-300 leading-relaxed">
-                                    👋 Escribe una pregunta de prueba o pulsa un botón rápido arriba para validar cómo responde tu Agente IA con el entrenamiento actual.
+                            <!-- Barra de modo Borrador en vivo + escenarios -->
+                            <div class="px-3 py-2 bg-[#0a0f0d] border-b border-slate-800 space-y-1.5 shrink-0">
+                                <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200 font-semibold select-none">
+                                        <input id="sandbox-use-draft" type="checkbox" checked onchange="pfSyncSandboxModePill()" class="accent-emerald-500">
+                                        <span>Probar cambios en vivo</span>
+                                    </label>
+                                    <span id="sandbox-mode-pill" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35">Borrador activo</span>
+                                </div>
+                                <div id="sandbox-quick-strip" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                                    <span class="text-[9.5px] font-bold uppercase text-slate-500 shrink-0">Probar:</span>
+                                    <button type="button" onclick="pfQuickSandboxTest('Hola, buenos días, me gustaría recibir información sobre sus servicios')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Saludo</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('¿Cuáles son sus métodos de pago en Venezuela?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Pagos</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('¿Cuál es la tasa BCV y cuánto son $50 en Bs.?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Tasa BCV</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('¿Me indica los precios y planes disponibles?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Catálogo</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('¿Cuál es su horario de atención?')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Horario</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('Necesito ayuda urgente: me salió un error y un cobro duplicado')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-amber-300 border-amber-500/35 shrink-0">Incidencia</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('Estoy molesto, llevo esperando respuesta y nadie me soluciona')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] text-rose-300 border-rose-500/35 shrink-0">Cliente molesto</button>
+                                    <button type="button" onclick="pfQuickSandboxTest('Muchas gracias por la atención, muy amable')" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px] shrink-0">Despedida</button>
                                 </div>
                             </div>
+
+                            <div id="sandbox-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 chat-bg"></div>
+
                             <div id="sandbox-typing-indicator" class="hidden px-4 py-2 bg-emerald-950/55 border-t border-emerald-500/25 flex items-center gap-2 text-[11px] font-semibold text-emerald-300 shrink-0">
                                 <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
-                                <span>Gemini procesando con tu Knowledge Base</span>
+                                <span id="sandbox-typing-label">Preparando respuesta amable y precisa</span>
                                 <span class="flex gap-1 ml-1">
                                     <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></span>
                                     <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></span>
@@ -8259,15 +8771,16 @@
                                 </span>
                             </div>
                             <form onsubmit="sendSandboxMessage(event)" class="p-3 bg-[#070908] border-t border-slate-800 flex gap-2 shrink-0">
-                                <input id="sandbox-input" type="text" placeholder="Escribe una pregunta al Agente IA..." class="flex-1 bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500">
-                                <button type="submit" id="sandbox-btn" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shrink-0">Probar</button>
+                                <input id="sandbox-input" type="text" onkeydown="pfHandleSandboxInputKey(event)" placeholder="Escribe una prueba (↑ repite la anterior)..." autocomplete="off" class="flex-1 bg-[#0d1110] border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500">
+                                <button type="submit" id="sandbox-btn" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shrink-0 inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-paper-plane text-[10px]"></i><span>Probar</span>
+                                </button>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
-
         <!-- ================================================================= -->
         <!-- VISTA 5: PANEL ADMIN — USUARIOS, ROLES (RBAC) Y REVOCACIÓN        -->
         <!-- ================================================================= -->
@@ -12123,23 +12636,36 @@
             </div>
             <form onsubmit="saveKBItem(event)" class="space-y-3">
                 <input type="hidden" id="kb-edit-idx">
-                <div class="space-y-1.5">
-                    <label for="kb-topic" class="block font-semibold text-slate-300">Tema / Pregunta frecuente *</label>
-                    <input id="kb-topic" type="text" required maxlength="140" placeholder="Ej. Métodos de Pago y Facturación" class="w-full border rounded-xl px-3 py-2 text-xs">
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="document.getElementById('kb-topic').value='Métodos de Pago'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
-                        <button type="button" onclick="document.getElementById('kb-topic').value='Tarifas y Precios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
-                        <button type="button" onclick="document.getElementById('kb-topic').value='Envíos y Cobertura'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Envíos</button>
-                        <button type="button" onclick="document.getElementById('kb-topic').value='Garantía y Cambios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Garantía</button>
-                        <button type="button" onclick="document.getElementById('kb-topic').value='Ubicación y Horarios'" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Ubicación</button>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2 space-y-1.5">
+                        <label for="kb-topic" class="block font-semibold text-slate-300">Tema / Pregunta frecuente *</label>
+                        <input id="kb-topic" type="text" required maxlength="140" placeholder="Ej. Métodos de Pago y Facturación" class="w-full border rounded-xl px-3 py-2 text-xs">
                     </div>
+                    <div class="space-y-1.5">
+                        <label for="kb-category" class="block font-semibold text-slate-300">Categoría</label>
+                        <select id="kb-category" class="w-full border rounded-xl px-2.5 py-2 text-xs font-semibold">
+                            <option value="General">General</option>
+                            <option value="Pagos">Pagos</option>
+                            <option value="Precios">Precios</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Políticas">Políticas</option>
+                            <option value="Horarios">Horarios</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="document.getElementById('kb-topic').value='Métodos de Pago'; document.getElementById('kb-category').value='Pagos';" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Pagos</button>
+                    <button type="button" onclick="document.getElementById('kb-topic').value='Tarifas y Precios'; document.getElementById('kb-category').value='Precios';" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Tarifas</button>
+                    <button type="button" onclick="document.getElementById('kb-topic').value='Envíos y Cobertura'; document.getElementById('kb-category').value='General';" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Envíos</button>
+                    <button type="button" onclick="document.getElementById('kb-topic').value='Garantía y Cambios'; document.getElementById('kb-category').value='Políticas';" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Garantía</button>
+                    <button type="button" onclick="document.getElementById('kb-topic').value='Ubicación y Horarios'; document.getElementById('kb-category').value='Horarios';" class="pf-chip-btn px-2 py-0.5 rounded-md text-[10px]">Ubicación</button>
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="kb-content" class="block font-semibold text-slate-300">Información oficial (Gemini la usará tal cual) *</label>
                         <span id="kb-content-count" class="text-[10px] font-mono text-slate-500">0 / 2000</span>
                     </div>
-                    <textarea id="kb-content" rows="5" required maxlength="2000" oninput="document.getElementById('kb-content-count').textContent=this.value.length+' / 2000'" placeholder="Ej. Aceptamos Zelle, ACH, transferencia bancaria en USD y tarjetas de crédito." class="w-full border rounded-xl p-3 text-xs leading-relaxed"></textarea>
+                    <textarea id="kb-content" rows="5" required maxlength="2000" oninput="document.getElementById('kb-content-count').textContent=this.value.length+' / 2000'" placeholder="Ej. Aceptamos Pago Móvil, transferencia bancaria, Zelle y Binance Pay. Emitimos factura digital al confirmar el comprobante." class="w-full border rounded-xl p-3 text-xs leading-relaxed"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
                     <button type="button" onclick="closeModal('modal-kb')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
@@ -12148,7 +12674,6 @@
             </form>
         </div>
     </div>
-
     <!-- Modal Usuario Autorizado (Lista Blanca RBAC) -->
     <div id="modal-user" onclick="if(event.target===this) closeModal('modal-user')" class="hidden fixed inset-0 bg-black/80 z-[82] flex items-center justify-center p-4">
         <div class="bg-[#070908] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4">
@@ -12436,46 +12961,46 @@
 
         const MODEL_TEMPLATES = {
             'Umbrella Technology LLC': {
-                prompt: 'Eres el Agente IA oficial de Umbrella Technology LLC. Atiendes consultas comerciales, soporte técnico de la plataforma, integraciones API y seguimiento de incidencias con claridad, precisión y trato profesional.',
-                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (ET · Florida)',
-                escalation: 'Responder siempre directamente con diagnóstico claro, pasos de solución y solicitud de referencia/datos cuando consulten facturación especial, reembolsos, incidencias críticas o acuerdos corporativos.',
+                prompt: 'Eres el Asistente IA oficial de Umbrella Technology LLC. Saluda con cordialidad, escucha con atención y atiende consultas comerciales, soporte técnico de la plataforma, integraciones API e incidencias de forma clara, eficiente, amable y profesional. Cierra cada respuesta ofreciendo ayuda adicional de manera respetuosa.',
+                tone: 'Amable y Profesional', addressStyle: 'usted', responseLength: 'equilibrada', emojiStyle: 'subtle', signature: 'Estamos a su disposición para acompañarle.', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 6:00 PM (ET · Florida)',
+                escalation: 'Responder siempre directamente con empatía, diagnóstico claro, pasos concretos de solución y solicitud cordial de referencia o datos cuando consulten facturación especial, reembolsos, incidencias críticas o acuerdos corporativos.',
                 kb: [
-                    { topic: 'Sobre Umbrella Technology LLC', content: 'Umbrella Technology LLC es la compañía propietaria y operadora de PulseFlow Enterprise (CRM omnicanal, gestión de incidencias e IA).' },
-                    { topic: 'Canales y Soporte Técnico', content: 'Brindamos atención por WhatsApp Business, Telegram y canales integrados con seguimiento de tickets e historial centralizado.' },
-                    { topic: 'Métodos de Pago Corporativos', content: 'Consulta con el equipo de Facturación de Umbrella Technology LLC para confirmar los datos de pago y emisión de facturas vigentes.' }
+                    { topic: 'Sobre Umbrella Technology LLC', category: 'General', content: 'Umbrella Technology LLC es la compañía propietaria y operadora de PulseFlow Enterprise (CRM omnicanal, gestión de incidencias e IA).' },
+                    { topic: 'Canales y Soporte Técnico', category: 'Soporte', content: 'Brindamos atención por WhatsApp Business, Telegram y canales integrados con seguimiento de tickets e historial centralizado.' },
+                    { topic: 'Métodos de Pago Corporativos', category: 'Pagos', content: 'Consulta con el equipo de Facturación de Umbrella Technology LLC para confirmar los datos de pago y emisión de facturas vigentes.' }
                 ]
             },
             'E-commerce / Tienda Online': {
-                prompt: 'Eres el Asistente Comercial IA de la tienda online. Recomiendas productos tecnológicos, verificas stock, explicas garantías y gestionas envíos en Estados Unidos por UPS, FedEx, USPS y entrega local en Florida.',
-                tone: 'Ejecutivo', temp: 0.3, hours: 'Lun-Sáb 8:00 AM - 8:00 PM',
-                escalation: 'Responder directamente guiando paso a paso el proceso de garantía o revisión técnica y solicitando foto/factura para agilizar la solución.',
+                prompt: 'Eres el Asistente Comercial IA de la tienda online. Atiende con amabilidad y trato profesional; recomienda productos tecnológicos, verifica stock, explica garantías con claridad y gestiona envíos en Estados Unidos por UPS, FedEx, USPS y entrega local en Florida.',
+                tone: 'Amable y Profesional', addressStyle: 'tu', responseLength: 'equilibrada', emojiStyle: 'subtle', signature: 'Con mucho gusto te ayudamos a completar tu pedido.', temp: 0.3, hours: 'Lun-Sáb 8:00 AM - 8:00 PM',
+                escalation: 'Responder directamente con empatía guiando paso a paso el proceso de garantía o revisión técnica y solicitando foto o factura para agilizar la solución.',
                 kb: [
-                    { topic: 'Envíos Nacionales y Entrega Local', content: 'Entrega local disponible en Florida. Envíos asegurados a todo Estados Unidos por UPS, FedEx y USPS.' },
-                    { topic: 'Garantía de Equipos', content: 'Todos los smartphones y laptops cuentan con 6 meses de garantía directa por defectos de fábrica.' }
+                    { topic: 'Envíos Nacionales y Entrega Local', category: 'General', content: 'Entrega local disponible en Florida. Envíos asegurados a todo Estados Unidos por UPS, FedEx y USPS.' },
+                    { topic: 'Garantía de Equipos', category: 'Políticas', content: 'Todos los smartphones y laptops cuentan con 6 meses de garantía directa por defectos de fábrica.' }
                 ]
             },
             'Clínica / Servicios Médicos': {
-                prompt: 'Eres el Asistente de Atención al Paciente. Agendas citas médicas, informas requisitos de laboratorio y horarios de especialistas con empatía y precisión. Nunca emites diagnósticos médicos.',
-                tone: 'Formal', temp: 0.2, hours: 'Emergencias 24/7 • Consultas 7:00 AM - 6:00 PM',
-                escalation: 'Responder de inmediato con orientación clara de urgencias, teléfonos de contacto y pasos de atención prioritaria ante síntomas graves.',
+                prompt: 'Eres el Asistente de Atención al Paciente. Con calidez, respeto y profesionalismo agendas citas médicas, informas requisitos de laboratorio y horarios de especialistas. Nunca emites diagnósticos médicos.',
+                tone: 'Formal', addressStyle: 'usted', responseLength: 'equilibrada', emojiStyle: 'none', signature: 'Será un placer atenderle.', temp: 0.2, hours: 'Emergencias 24/7 • Consultas 7:00 AM - 6:00 PM',
+                escalation: 'Responder de inmediato con empatía, orientación clara de urgencias, teléfonos de contacto y pasos de atención prioritaria ante síntomas graves.',
                 kb: [
-                    { topic: 'Requisitos Laboratorio', content: 'Ayuno de 8 a 12 horas para perfil lipídico y glicemia. Resultados el mismo día vía WhatsApp.' },
-                    { topic: 'Seguros Aceptados', content: 'Aceptamos los principales seguros médicos en Florida y atención particular.' }
+                    { topic: 'Requisitos Laboratorio', category: 'General', content: 'Ayuno de 8 a 12 horas para perfil lipídico y glicemia. Resultados el mismo día vía WhatsApp.' },
+                    { topic: 'Seguros Aceptados', category: 'Pagos', content: 'Aceptamos los principales seguros médicos en Florida y atención particular.' }
                 ]
             },
             'Inmobiliaria': {
-                prompt: 'Eres el Asesor Inmobiliario IA. Calificas compradores e inquilinos, agendas visitas a propiedades y explicas requisitos legales de arrendamiento o compra.',
-                tone: 'Ejecutivo', temp: 0.4, hours: 'Lun-Sáb 8:30 AM - 6:30 PM',
+                prompt: 'Eres el Asesor Inmobiliario IA. Con trato cordial, ejecutivo y profesional calificas compradores e inquilinos, agendas visitas a propiedades y explicas requisitos legales de arrendamiento o compra.',
+                tone: 'Ejecutivo', addressStyle: 'usted', responseLength: 'equilibrada', emojiStyle: 'subtle', signature: 'Quedo atento para coordinar su visita.', temp: 0.4, hours: 'Lun-Sáb 8:30 AM - 6:30 PM',
                 escalation: 'Responder directamente detallando requisitos, documentos y pasos para formalizar una oferta o visita a la propiedad.',
                 kb: [
-                    { topic: 'Requisitos Alquiler', content: '3 meses de depósito, 1 mes adelantado, constancia de ingresos y referencias personales.' }
+                    { topic: 'Requisitos Alquiler', category: 'Políticas', content: '3 meses de depósito, 1 mes adelantado, constancia de ingresos y referencias personales.' }
                 ]
             },
             'Personalizado': {
-                prompt: 'Eres el Agente IA oficial de la empresa. Responde con claridad, amabilidad y precisión usando únicamente la Base de Conocimiento.',
-                tone: 'Formal', temp: 0.5, hours: 'Lun-Vie 8:00 AM - 5:00 PM',
-                escalation: 'Responder directamente explicando políticas, requisitos y pasos exactos para resolver consultas que requieran validación gerencial.',
-                kb: [{ topic: 'Atención General', content: 'Nuestro equipo está disponible para ayudarte en todo momento.' }]
+                prompt: 'Eres el Agente IA oficial de la empresa. Responde siempre con amabilidad, respeto, claridad y precisión profesional, usando únicamente la Base de Conocimiento y ofreciendo ayuda adicional al final.',
+                tone: 'Amable y Profesional', addressStyle: 'usted', responseLength: 'equilibrada', emojiStyle: 'subtle', signature: 'Con mucho gusto seguimos a su orden.', temp: 0.4, hours: 'Lun-Vie 8:00 AM - 5:00 PM',
+                escalation: 'Responder directamente con cordialidad explicando políticas, requisitos y pasos exactos para resolver consultas que requieran validación gerencial.',
+                kb: [{ topic: 'Atención General', category: 'General', content: 'Nuestro equipo está disponible para ayudarte en todo momento.' }]
             }
         };
 
@@ -13718,6 +14243,7 @@
             appState.currentTenantId = id;
             appState.selectedChatId = getTenant().chats[0]?.id || null;
             if (typeof pfSandboxHistory !== 'undefined') pfSandboxHistory = [];
+            if (typeof pfSandboxMeta !== 'undefined') pfSandboxMeta = [];
             renderAll();
             if (typeof pfLoadTrainingFromServer === 'function') pfLoadTrainingFromServer(id, false);
             if (typeof pfApplyTenantBranding === 'function') pfApplyTenantBranding();
@@ -14756,7 +15282,7 @@
             }
             pfSaveAppState();
             if (appState.currentView === 'ai-training' && appState.currentTenantId === tenantId) {
-                renderAITraining(true);
+                renderAITraining(true, Boolean(pfAiTrainingDirty));
             }
             if (!silent) showToast('Entrenamiento IA sincronizado desde Redis.', 'info');
             return t.aiConfig;
@@ -14770,24 +15296,118 @@
             return res.ok ? { ok: true, persistence: res.data.persistence } : { ok: false, error: (res.data && res.data.error) || `HTTP ${res.status}` };
         }
 
-        function buildGeminiSystemInstruction() {
-            const t = getTenant(), ai = t.aiConfig;
-            const kbText = (ai.kb || []).map((item, i) => `${i + 1}. [${item.topic}]: ${item.content}`).join('\n');
+        // v62: Selección inteligente de KB (RAG selectivo) + Protocolo Amable y Profesional
+        function pfNormalizeAiText(s) {
+            return String(s || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9\s$€.,_-]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function pfSelectRelevantKbEntries(allKb, queryText = '', maxItems = 14) {
+            const list = Array.isArray(allKb) ? allKb.filter(it => it && (it.topic || it.content)) : [];
+            if (list.length <= maxItems) {
+                return { selected: list, total: list.length, filtered: false };
+            }
+            const nq = pfNormalizeAiText(queryText);
+            const stop = new Set(['hola','buenos','buenas','dias','tardes','noches','como','esta','puedo','quiero','tengo','para','con','por','que','cual','donde','cuando','favor','gracias','sobre','este','esta','esto','unos','unas','del','las','los']);
+            const tokens = nq ? nq.split(' ').filter(w => w.length >= 3 && !stop.has(w)) : [];
+            const coreRx = /metodo|pago|tarifa|precio|horario|garantia|sobre|canal|contacto|envio|soporte/;
+            const scored = list.map((item, idx) => {
+                const nt = pfNormalizeAiText(item.topic || '');
+                const nc = pfNormalizeAiText(item.content || '');
+                const hay = `${nt} ${nc}`;
+                let score = coreRx.test(nt) ? 2.5 : (item.autoLearned ? 0.2 : 1.0);
+                if (nq && nt && nq.includes(nt)) score += 8;
+                tokens.forEach(tk => {
+                    const stem = tk.length >= 5 ? tk.slice(0, tk.length - 1) : tk;
+                    if (nt.includes(tk)) score += 3.5;
+                    else if (stem.length >= 4 && nt.includes(stem)) score += 2.2;
+                    else if (nc.includes(tk)) score += 1.4;
+                    else if (stem.length >= 4 && nc.includes(stem)) score += 0.9;
+                });
+                return { item, idx, score };
+            });
+            scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+            const top = scored.slice(0, maxItems).map(x => x.item);
+            return { selected: top, total: list.length, filtered: true };
+        }
+        window.pfSelectRelevantKbEntries = pfSelectRelevantKbEntries;
+
+        function pfBuildPoliteToneDirectives(aiCfg) {
+            const ai = aiCfg || {};
+            const tone = String(ai.tone || 'Amable y Profesional');
+            const addr = String(ai.addressStyle || 'usted');
+            const len = String(ai.responseLength || 'equilibrada');
+            const emo = String(ai.emojiStyle || 'subtle');
+            const sig = String(ai.signature || '').trim();
+
+            const toneMap = {
+                'Amable y Profesional': 'Mantén siempre un tono cálido, amable, respetuoso y altamente profesional: saluda con cortesía, valida la necesidad del cliente con empatía, responde con claridad y precisión ejecutiva y cierra ofreciendo apoyo adicional sin sonar robótico ni exagerado.',
+                'Ejecutivo': 'Usa un tono ejecutivo, cortés, directo y estructurado: ve al punto con datos claros, viñetas breves cuando ayuden y un cierre respetuoso.',
+                'Formal': 'Usa un tono formal, sobrio y diplomático, cuidando redacción, ortografía impecable y máxima cortesía corporativa.',
+                'Cercano/Venezolano': 'Usa un tono cercano, cordial y natural (con hospitalidad venezolana respetuosa), manteniendo siempre seriedad, claridad y confianza profesional.',
+                'Técnico': 'Usa un tono técnico, sereno, educado y metódico: explica causas y pasos claros con lenguaje comprensible.'
+            };
+            const addrMap = {
+                'usted': 'Trata al cliente de "usted" de forma cordial y uniforme.',
+                'tu': 'Trata al cliente de "tú" con amabilidad, respeto y profesionalismo.',
+                'auto': 'Adapta el tratamiento (tú o usted) reflejando con naturalidad cómo se dirige el cliente.'
+            };
+            const lenMap = {
+                'concisa': 'Sé breve y eficiente: máximo 2 a 3 oraciones claras (o hasta 3 viñetas cortas).',
+                'equilibrada': 'Mantén un largo equilibrado: claro, completo y agradable de leer (3 a 5 líneas o viñetas compactas).',
+                'detallada': 'Brinda explicaciones completas y ordenadas paso a paso, con títulos o viñetas breves para facilitar la lectura.'
+            };
+            const emoMap = {
+                'none': 'No utilices emojis; mantén una estética 100% sobria y textual.',
+                'subtle': 'Puedes usar como máximo 1 emoji sutil y profesional solo cuando aporte calidez (nunca en reclamos graves).',
+                'warm': 'Usa emojis moderados (1 a 2) para acompañar saludos y cierres cordiales, manteniendo siempre profesionalismo.'
+            };
+
+            const parts = [
+                toneMap[tone] || toneMap['Amable y Profesional'],
+                addrMap[addr] || addrMap['usted'],
+                lenMap[len] || lenMap['equilibrada'],
+                emoMap[emo] || emoMap['subtle']
+            ];
+            if (sig) parts.push(`Cuando sea un cierre o respuesta principal, puedes concluir con la idea de cortesía: "${sig}"`);
+            return parts.map(p => `- ${p}`).join('\n');
+        }
+        window.pfBuildPoliteToneDirectives = pfBuildPoliteToneDirectives;
+
+        function buildGeminiSystemInstruction(configOverride = null, queryHint = '') {
+            const t = getTenant();
+            const ai = configOverride ? Object.assign({}, t.aiConfig, configOverride) : (t.aiConfig || {});
+            const rag = pfSelectRelevantKbEntries(ai.kb || [], queryHint, 14);
+            const kbText = rag.selected.map((item, i) => {
+                const cat = item.category ? ` (${item.category})` : '';
+                return `${i + 1}. [${item.topic}${cat}]: ${item.content}`;
+            }).join('\n');
+            const ragNote = rag.filtered
+                ? `(${rag.selected.length} entradas más relevantes seleccionadas de ${rag.total} para máxima velocidad y precisión)`
+                : `(${rag.total} entradas activas)`;
             return [
                 `Empresa: ${t.name}`,
-                `Modelo de Negocio: ${ai.model}`,
-                `Tono de Voz: ${ai.tone}`,
-                `Horario: ${ai.hours}`,
-                `Criterios de Prioridad y Respuesta Directa IA: ${ai.escalation}`,
+                `Modelo de Negocio: ${ai.model || 'General'}`,
+                `Tono de Voz: ${ai.tone || 'Amable y Profesional'}`,
+                `Horario: ${ai.hours || 'Consultar disponibilidad'}`,
+                `Criterios de Prioridad y Respuesta Directa IA: ${ai.escalation || 'Responder directamente con empatía y precisión.'}`,
                 '',
                 'Instrucciones Maestras:',
                 ai.prompt || '',
                 '',
+                'ESTILO DE COMUNICACIÓN AMABLE Y PROFESIONAL (OBLIGATORIO):',
+                pfBuildPoliteToneDirectives(ai),
+                '',
                 'PROTOCOLO DE RESPUESTA AUTÓNOMA IA (OBLIGATORIO):',
-                'Responde SIEMPRE directamente tú mismo como Agente IA oficial, apoyándote en la Base de Conocimiento y el historial del chat. Brinda explicaciones claras, pasos concretos y soluciones prácticas. NUNCA menciones que un agente humano atenderá al cliente, NUNCA pauses la conversación ni emitas etiquetas como [ESCALAR_HUMANO]. Si te falta un dato específico (referencia, correo o captura), pídelo directamente en tu respuesta para resolverlo.',
+                'Responde SIEMPRE directamente tú mismo como representante IA oficial, apoyándote en la Base de Conocimiento y el historial del chat. Brinda explicaciones claras, pasos concretos y soluciones prácticas. NUNCA menciones que un agente humano atenderá al cliente, NUNCA pauses la conversación ni emitas etiquetas como [ESCALAR_HUMANO]. Si falta un dato específico (correo, referencia o captura), pídelo con cortesía y claridad para resolverlo.',
                 '',
                 typeof pfGetGeminiExtraContext === 'function' ? pfGetGeminiExtraContext() : '',
-                'BASE DE CONOCIMIENTO OFICIAL (Prioriza siempre estos datos y nunca inventes precios):',
+                `BASE DE CONOCIMIENTO OFICIAL ${ragNote} (prioriza estos datos y nunca inventes precios):`,
                 kbText || '(Sin datos adicionales cargados aún)'
             ].filter(Boolean).join('\n');
         }
@@ -14814,7 +15434,7 @@
 
         function pfSanitizeAiDirectPolicy(raw) {
             let s = String(raw || '').trim();
-            if (!s) return 'Responder siempre directamente con diagnóstico claro, pasos concretos y datos de la Base de Conocimiento.';
+            if (!s) return 'Responder siempre directamente con empatía, diagnóstico claro, pasos concretos y datos de la Base de Conocimiento.';
             s = s.replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ');
             if (/escalar(?:\s+\w+){0,4}\s+humano|agente\s+humano|derivar\s+a\s+humano/i.test(s)) {
                 s = s.replace(/escalar(?:\s+inmediatamente)?(?:\s+a(?:\s+un)?\s+(?:agente\s+)?humano)?/gi, 'responder directamente con prioridad')
@@ -14832,8 +15452,13 @@
         }
 
         async function callGeminiDetailed(promptText, opts = {}) {
-            const sys = opts.systemInstruction || buildGeminiSystemInstruction();
-            const temp = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : Number((getTenant().aiConfig && getTenant().aiConfig.temp) || 0.4);
+            const cfgObj = opts.configOverride ? Object.assign({}, getTenant().aiConfig, opts.configOverride) : (getTenant().aiConfig || {});
+            const lastUserMsg = (Array.isArray(opts.contents) && opts.contents.length)
+                ? ([...opts.contents].reverse().find(it => it && it.role === 'user')?.parts?.[0]?.text || promptText)
+                : promptText;
+            const sys = opts.systemInstruction || buildGeminiSystemInstruction(cfgObj, lastUserMsg);
+            const temp = Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : (Number.isFinite(Number(cfgObj.temp)) ? Number(cfgObj.temp) : 0.4);
+            const ragInfo = pfSelectRelevantKbEntries(cfgObj.kb || [], lastUserMsg, 14);
             const res = await window.pfCallGeminiRaw({
                 model: opts.model || '',
                 prompt: promptText,
@@ -14853,27 +15478,28 @@
                     source: res.source || 'Gemini IA',
                     error: '',
                     isModelError: false,
-                    adminHint: ''
+                    adminHint: '',
+                    kbTopics: ragInfo.filtered ? ragInfo.selected.slice(0, 3).map(x => x.topic) : [],
+                    ragNote: ragInfo.filtered ? `RAG ${ragInfo.selected.length}/${ragInfo.total}` : `${ragInfo.total} KB`
                 };
             }
-            const lastUserMsg = (Array.isArray(opts.contents) && opts.contents.length)
-                ? ([...opts.contents].reverse().find(it => it && it.role === 'user')?.parts?.[0]?.text || promptText)
-                : promptText;
             const ctxChat = opts.isSandbox ? null : (opts.chat !== undefined ? opts.chat : (typeof getChat === 'function' ? getChat() : null));
             const smart = typeof window.pfLocalIntelligentReply === 'function'
-                ? window.pfLocalIntelligentReply(lastUserMsg, ctxChat)
-                : { text: `¡Hola! Soy el asistente de ${getTenant().name}. Recibí tu consulta y con gusto te ayudaré. ¿Podrías darme un poco más de detalle?`, matched: 'Saludo general', adminHint: '' };
+                ? window.pfLocalIntelligentReply(lastUserMsg, ctxChat, cfgObj, opts.contents)
+                : { text: `Buenas, muchas gracias por comunicarse con ${getTenant().name}. Con mucho gusto le asistimos; ¿podría compartirnos un poco más de detalle sobre su consulta?`, matched: 'Saludo general', kbTopics: [], adminHint: '' };
             return {
                 ok: false,
                 localOk: true,
                 text: smart.text,
                 model: 'Motor Inteligente Local',
-                latencyMs: 12,
+                latencyMs: Number(smart.latencyMs || 6),
                 usage: {},
                 source: `Asistente Local (${smart.matched || 'KB + Empresa'})`,
                 error: res.error || 'Gemini no disponible',
                 isModelError: Boolean(res.isModelError),
-                adminHint: smart.adminHint || ''
+                adminHint: smart.adminHint || '',
+                kbTopics: Array.isArray(smart.kbTopics) ? smart.kbTopics : [],
+                ragNote: smart.matched || 'Local'
             };
         }
 
@@ -21448,6 +22074,265 @@
             }
         }
 
+        // =====================================================================
+        // v62 · HELPERS DE ENTRENAMIENTO IA (TABS, SNAPSHOTS, TONO, SANDBOX PRO)
+        // =====================================================================
+        const PF_AI_SNAP_KEY = 'pf_ai_prompt_snapshots_v1';
+        let pfAiTrainingActiveTab = 'identity';
+        let pfKbFilterMode = 'all';
+        let pfKbSearchTimer = null;
+        let pfSandboxMeta = [];
+        let pfSandboxPromptRecall = [];
+        let pfSandboxRecallIdx = -1;
+
+        function pfLoadAiSnapshots(tenantId) {
+            try {
+                const all = JSON.parse(localStorage.getItem(PF_AI_SNAP_KEY) || '{}') || {};
+                return Array.isArray(all[tenantId]) ? all[tenantId] : [];
+            } catch (_) { return []; }
+        }
+        function pfSaveAiSnapshot(label, cfgObj = null) {
+            const t = getTenant();
+            if (!t) return;
+            const ai = cfgObj || pfReadAiDraftConfig() || t.aiConfig || {};
+            if (!String(ai.prompt || '').trim()) return;
+            try {
+                const all = JSON.parse(localStorage.getItem(PF_AI_SNAP_KEY) || '{}') || {};
+                const list = Array.isArray(all[t.id]) ? all[t.id] : [];
+                const top = list[0];
+                if (top && top.prompt === ai.prompt && top.tone === ai.tone && top.addressStyle === ai.addressStyle) return;
+                list.unshift({
+                    id: `snap-${Date.now()}`,
+                    at: new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                    label: String(label || 'Versión guardada'),
+                    model: ai.model || t.aiConfig.model,
+                    tone: ai.tone || 'Amable y Profesional',
+                    addressStyle: ai.addressStyle || 'usted',
+                    responseLength: ai.responseLength || 'equilibrada',
+                    emojiStyle: ai.emojiStyle || 'subtle',
+                    signature: ai.signature || '',
+                    temp: Number.isFinite(Number(ai.temp)) ? Number(ai.temp) : 0.4,
+                    hours: ai.hours || '',
+                    escalation: ai.escalation || '',
+                    prompt: ai.prompt || ''
+                });
+                all[t.id] = list.slice(0, 6);
+                localStorage.setItem(PF_AI_SNAP_KEY, JSON.stringify(all));
+            } catch (_) {}
+            pfRenderAiSnapshotsList();
+            const ub = document.getElementById('ai-undo-snap-btn');
+            if (ub) ub.classList.toggle('hidden', pfLoadAiSnapshots(t.id).length === 0);
+        }
+        function pfRestoreAiSnapshot(snapId) {
+            const t = getTenant();
+            const snap = pfLoadAiSnapshots(t.id).find(s => s.id === snapId);
+            if (!snap) return;
+            pfApplyAiFieldsToForm(snap);
+            pfMarkAiTrainingDirty();
+            pfUpdateAiPromptStats();
+            showToast(`Versión "${snap.label}" restaurada en el borrador. Pulsa Guardar para confirmar.`, 'info');
+        }
+        function pfUndoPromptSnapshot() {
+            const t = getTenant();
+            const snaps = pfLoadAiSnapshots(t.id);
+            if (!snaps.length) { showToast('Aún no hay versiones anteriores guardadas.', 'info'); return; }
+            pfRestoreAiSnapshot(snaps[0].id);
+        }
+        function pfRenderAiSnapshotsList() {
+            const box = document.getElementById('ai-snapshots-list');
+            if (!box) return;
+            const t = getTenant();
+            const snaps = pfLoadAiSnapshots(t.id);
+            const ub = document.getElementById('ai-undo-snap-btn');
+            if (ub) ub.classList.toggle('hidden', snaps.length === 0);
+            if (!snaps.length) {
+                box.innerHTML = `<div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 text-[11px] text-slate-400">Sin copias aún. Se creará una automáticamente antes de cargar plantilla, optimizar o guardar.</div>`;
+                return;
+            }
+            box.innerHTML = snaps.map(s => `
+                <div class="pf-ai-snap-row">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <strong class="text-[11px] text-white truncate">${escapeHtml(s.label)}</strong>
+                            <span class="px-1.5 py-0.5 rounded bg-black/40 border border-slate-700 text-[9px] font-mono text-emerald-300">${escapeHtml(s.tone || '—')}</span>
+                            <span class="text-[9.5px] font-mono text-slate-500">${escapeHtml(s.at || '')}</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 truncate mt-0.5">${escapeHtml(String(s.prompt || '').slice(0, 120))}</p>
+                    </div>
+                    <button type="button" onclick="pfRestoreAiSnapshot('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/35 text-emerald-300 text-[10.5px] font-bold shrink-0">Restaurar</button>
+                </div>`).join('');
+        }
+
+        function pfReadAiDraftConfig() {
+            const t = getTenant();
+            const base = (t && t.aiConfig) ? t.aiConfig : {};
+            const el = id => document.getElementById(id);
+            if (!el('ai-system-prompt')) return Object.assign({}, base);
+            return Object.assign({}, base, {
+                model: el('ai-business-model')?.value || base.model || 'Umbrella Technology LLC',
+                prompt: el('ai-system-prompt')?.value ?? (base.prompt || ''),
+                tone: el('ai-tone')?.value || base.tone || 'Amable y Profesional',
+                addressStyle: el('ai-address-style')?.value || base.addressStyle || 'usted',
+                responseLength: el('ai-response-length')?.value || base.responseLength || 'equilibrada',
+                emojiStyle: el('ai-emoji-style')?.value || base.emojiStyle || 'subtle',
+                signature: el('ai-signature')?.value ?? (base.signature || ''),
+                temp: el('ai-temperature') ? Number(el('ai-temperature').value) : (Number.isFinite(Number(base.temp)) ? Number(base.temp) : 0.4),
+                hours: el('ai-hours')?.value ?? (base.hours || ''),
+                escalation: el('ai-escalation')?.value ?? (base.escalation || ''),
+                kb: Array.isArray(base.kb) ? base.kb : []
+            });
+        }
+
+        function pfApplyAiFieldsToForm(cfg) {
+            if (!cfg) return;
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+            set('ai-business-model', cfg.model || 'Umbrella Technology LLC');
+            set('ai-system-prompt', cfg.prompt || '');
+            const toneVal = cfg.tone || 'Amable y Profesional';
+            const toneEl = document.getElementById('ai-tone');
+            if (toneEl) {
+                if (!Array.from(toneEl.options).some(o => o.value === toneVal)) {
+                    const opt = document.createElement('option'); opt.value = toneVal; opt.textContent = toneVal;
+                    toneEl.appendChild(opt);
+                }
+                toneEl.value = toneVal;
+            }
+            pfSyncToneCardsFromSelect();
+            set('ai-address-style', cfg.addressStyle || 'usted');
+            set('ai-response-length', cfg.responseLength || 'equilibrada');
+            set('ai-emoji-style', cfg.emojiStyle || 'subtle');
+            set('ai-signature', cfg.signature || '');
+            const tmp = Number.isFinite(Number(cfg.temp)) ? Number(cfg.temp) : 0.4;
+            set('ai-temperature', tmp);
+            pfUpdateAiTempBadge(tmp);
+            set('ai-hours', cfg.hours || '');
+            set('ai-escalation', typeof pfSanitizeAiDirectPolicy === 'function' ? pfSanitizeAiDirectPolicy(cfg.escalation) : (cfg.escalation || ''));
+        }
+
+        function pfSwitchAiTrainingTab(tab) {
+            const valid = ['identity', 'style', 'kb', 'preview'];
+            pfAiTrainingActiveTab = valid.includes(tab) ? tab : 'identity';
+            valid.forEach(k => {
+                const panel = document.getElementById(`ai-tab-panel-${k}`);
+                const btn = document.getElementById(`ai-tab-btn-${k}`);
+                const on = k === pfAiTrainingActiveTab;
+                if (panel) panel.classList.toggle('hidden', !on);
+                if (btn) {
+                    btn.classList.toggle('is-active', on);
+                    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                }
+            });
+            if (pfAiTrainingActiveTab === 'preview') {
+                pfRefreshFullPromptPreview();
+                pfRenderAiSnapshotsList();
+                pfRenderAiDiagnostics();
+            } else if (pfAiTrainingActiveTab === 'kb') {
+                pfRenderKbSection();
+            }
+        }
+
+        function pfScrollToSandboxMobile() {
+            const card = document.getElementById('ai-sandbox-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => document.getElementById('sandbox-input')?.focus(), 320);
+        }
+
+        function pfSelectAiToneCard(val) {
+            const sel = document.getElementById('ai-tone');
+            if (sel) sel.value = val;
+            pfSyncToneCardsFromSelect();
+            if (val === 'Formal') {
+                const ad = document.getElementById('ai-address-style'); if (ad) ad.value = 'usted';
+                const em = document.getElementById('ai-emoji-style'); if (em) em.value = 'none';
+            } else if (val === 'Amable y Profesional') {
+                const em = document.getElementById('ai-emoji-style'); if (em) em.value = 'subtle';
+            } else if (val === 'Cercano/Venezolano') {
+                const ad = document.getElementById('ai-address-style'); if (ad) ad.value = 'tu';
+            }
+            pfMarkAiTrainingDirty();
+            pfUpdateAiPromptStats();
+        }
+
+        function pfSyncToneCardsFromSelect() {
+            const val = document.getElementById('ai-tone')?.value || 'Amable y Profesional';
+            document.querySelectorAll('#ai-tone-cards .pf-ai-tone-card').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-tone-val') === val);
+            });
+        }
+
+        function pfSyncSandboxModePill() {
+            const chk = document.getElementById('sandbox-use-draft');
+            const pill = document.getElementById('sandbox-mode-pill');
+            if (!pill) return;
+            const useDraft = !chk || chk.checked;
+            pill.textContent = useDraft ? 'Borrador activo' : 'Config. guardada';
+            pill.className = useDraft
+                ? 'px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35'
+                : 'px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700';
+        }
+
+        function pfComputeAiReadiness() {
+            const t = getTenant();
+            const ai = pfReadAiDraftConfig();
+            const ext = (typeof pfEnsureTenantExt === 'function' && t && t.id) ? pfEnsureTenantExt(t) : { catalog: [], payments: {} };
+            const pay = ext.payments || {};
+            const hasPrompt = String(ai.prompt || '').trim().length >= 80;
+            const hasPolite = /amable|cordial|profesional|respet|empati|cortes/i.test(`${ai.tone || ''} ${ai.prompt || ''}`);
+            const hasKb = Array.isArray(ai.kb) && ai.kb.length >= 3;
+            const hasHours = String(ai.hours || '').trim().length >= 6;
+            const hasPay = Boolean(pay.pmPhone || pay.zelle || pay.binance || pay.transfer || (ai.kb || []).some(it => /pago|zelle|binance|banco/i.test(String(it.topic || '')) && !/consulta con el equipo de facturaci[oó]n/i.test(String(it.content || ''))));
+            const hasGemini = typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected();
+            const items = [
+                { key: 'prompt', label: 'Prompt ≥80 chars', ok: hasPrompt, action: "pfSwitchAiTrainingTab('identity'); document.getElementById('ai-system-prompt')?.focus();" },
+                { key: 'polite', label: 'Trato amable y pro', ok: hasPolite, action: "pfSwitchAiTrainingTab('style')" },
+                { key: 'kb', label: `KB (${(ai.kb || []).length}/3+)`, ok: hasKb, action: "pfSwitchAiTrainingTab('kb')" },
+                { key: 'hours', label: 'Horario', ok: hasHours, action: "pfSwitchAiTrainingTab('style'); document.getElementById('ai-hours')?.focus();" },
+                { key: 'pay', label: 'Datos de pago', ok: hasPay, action: "pfCanAccessView('saas') ? switchView('saas') : pfSwitchAiTrainingTab('kb')" },
+                { key: 'gemini', label: 'Gemini API', ok: hasGemini, action: "openGeminiConnectModal()" }
+            ];
+            const score = Math.round((items.filter(x => x.ok).length / items.length) * 100);
+            return { score, items };
+        }
+
+        function pfRenderAiReadinessUI() {
+            const { score, items } = pfComputeAiReadiness();
+            const pct = document.getElementById('ai-ready-pct');
+            const bar = document.getElementById('ai-ready-bar');
+            const chips = document.getElementById('ai-ready-chips');
+            const kq = document.getElementById('ai-kpi-quality');
+            if (pct) pct.textContent = `${score}%`;
+            if (kq) kq.textContent = `${score}% listo`;
+            if (bar) {
+                bar.style.width = `${score}%`;
+                bar.className = `pf-progress-fill ${score >= 80 ? 'bg-gradient-to-r from-emerald-500 to-teal-300' : (score >= 50 ? 'bg-gradient-to-r from-amber-500 to-emerald-400' : 'bg-amber-500')}`;
+            }
+            if (chips) {
+                chips.innerHTML = items.map(it => `<button type="button" onclick="${it.action}" class="pf-ai-check-chip ${it.ok ? 'is-ok' : 'is-miss'}" title="${it.ok ? 'Listo' : 'Clic para completar'}"><i class="fa-solid ${it.ok ? 'fa-check' : 'fa-circle-exclamation'} text-[8.5px]"></i><span>${escapeHtml(it.label)}</span></button>`).join('');
+            }
+        }
+
+        function pfRenderAiDiagnostics() {
+            const box = document.getElementById('ai-diag-checklist');
+            if (!box) return;
+            const { items } = pfComputeAiReadiness();
+            const tips = {
+                prompt: 'Describe el propósito, productos y reglas en 2–4 oraciones claras.',
+                polite: 'Activa "Amable y Profesional" en Estilo & Voz para elevar la percepción de marca.',
+                kb: 'Agrega tarifas, preguntas frecuentes, políticas y garantía.',
+                hours: 'Configura el horario exacto para que la IA informe correctamente.',
+                pay: 'Carga Pago Móvil, Zelle o Binance en SaaS o en una entrada KB de Pagos.',
+                gemini: 'Conecta tu API Key de Google AI Studio (mientras tanto opera el motor local).'
+            };
+            box.innerHTML = items.map(it => `
+                <button type="button" onclick="${it.action}" class="text-left p-2.5 rounded-xl bg-[#0d1110] border ${it.ok ? 'border-emerald-500/30' : 'border-amber-500/35'} hover:border-emerald-400/60 transition flex items-start gap-2">
+                    <i class="fa-solid ${it.ok ? 'fa-circle-check text-emerald-400' : 'fa-triangle-exclamation text-amber-400'} mt-0.5 text-xs shrink-0"></i>
+                    <div class="min-w-0">
+                        <strong class="block text-[11px] text-white">${escapeHtml(it.label)}</strong>
+                        <span class="block text-[10px] text-slate-400 leading-snug mt-0.5">${it.ok ? 'Configurado correctamente.' : escapeHtml(tips[it.key] || 'Pendiente de completar.')}</span>
+                    </div>
+                </button>`).join('');
+        }
+
         function pfSetAiDirtyUI(dirty) {
             pfAiTrainingDirty = Boolean(dirty);
             const pill = document.getElementById('ai-dirty-pill');
@@ -21463,8 +22348,15 @@
             if (rev) rev.classList.toggle('hidden', !dirty);
         }
 
-        function pfMarkAiTrainingDirty() { pfSetAiDirtyUI(true); }
-        function pfRevertAiTraining() { renderAITraining(true); pfSetAiDirtyUI(false); showToast('Cambios sin guardar descartados.', 'info'); }
+        function pfMarkAiTrainingDirty() {
+            pfSetAiDirtyUI(true);
+            pfRenderAiReadinessUI();
+        }
+        function pfRevertAiTraining() {
+            renderAITraining(true, false);
+            pfSetAiDirtyUI(false);
+            showToast('Cambios sin guardar descartados.', 'info');
+        }
 
         function pfUpdateAiTempBadge(val) {
             const v = Number(val);
@@ -21472,7 +22364,7 @@
             const elL = document.getElementById('ai-temp-label');
             const kTemp = document.getElementById('ai-kpi-temp');
             const label = v <= 0.3 ? 'Preciso' : (v <= 0.6 ? 'Equilibrado' : 'Creativo');
-            if (elV) elV.textContent = String(v);
+            if (elV) elV.textContent = v.toFixed(1).replace(/\.0$/, '.0');
             if (elL) {
                 elL.textContent = label;
                 elL.className = `text-[9.5px] font-bold ${v <= 0.3 ? 'text-emerald-300' : (v <= 0.6 ? 'text-sky-300' : 'text-amber-300')}`;
@@ -21481,31 +22373,64 @@
         }
 
         function pfUpdateAiPromptStats() {
-            const p = document.getElementById('ai-system-prompt')?.value || '';
-            const tone = document.getElementById('ai-tone')?.value || '—';
+            const draft = pfReadAiDraftConfig();
+            const p = String(draft.prompt || '');
+            const tone = draft.tone || 'Amable y Profesional';
             const el = document.getElementById('ai-prompt-stats');
             const kTone = document.getElementById('ai-kpi-tone');
             const tokEst = Math.max(0, Math.ceil(p.length / 4));
             if (el) el.textContent = `${p.length} chars · ~${tokEst} tok`;
-            if (kTone) kTone.textContent = `Tono: ${tone}`;
-            pfRefreshFullPromptPreview();
+            if (kTone) kTone.textContent = `${tone} · ${draft.addressStyle === 'tu' ? 'tú' : (draft.addressStyle === 'auto' ? 'auto' : 'usted')}`;
+            pfRenderAiReadinessUI();
+            if (pfAiTrainingActiveTab === 'preview') {
+                pfRefreshFullPromptPreview();
+                pfRenderAiDiagnostics();
+            }
         }
 
         function pfRefreshFullPromptPreview() {
             const pre = document.getElementById('ai-full-prompt-preview');
             if (!pre) return;
-            pre.textContent = buildGeminiSystemInstruction();
+            const useDraft = document.getElementById('ai-preview-draft-chk')?.checked !== false;
+            const cfg = useDraft ? pfReadAiDraftConfig() : getTenant().aiConfig;
+            const full = buildGeminiSystemInstruction(cfg, '');
+            pre.textContent = full;
+            const estTok = Math.ceil(full.length / 4);
+            const bTxt = document.getElementById('ai-preview-budget-text');
+            const bBar = document.getElementById('ai-preview-budget-bar');
+            const rPill = document.getElementById('ai-preview-rag-pill');
+            if (bTxt) bTxt.textContent = `${full.length.toLocaleString()} chars · ~${estTok.toLocaleString()} tok`;
+            const pct = Math.min(100, Math.max(8, Math.round((estTok / 2200) * 100)));
+            if (bBar) {
+                bBar.style.width = `${pct}%`;
+                bBar.className = `pf-progress-fill ${estTok <= 900 ? 'bg-emerald-500' : (estTok <= 1600 ? 'bg-sky-500' : 'bg-amber-500')}`;
+            }
+            if (rPill) {
+                const kbLen = Array.isArray(cfg.kb) ? cfg.kb.length : 0;
+                if (kbLen > 14) {
+                    rPill.textContent = `RAG selectivo (14/${kbLen})`;
+                    rPill.className = 'px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950/75 text-sky-300 border border-sky-500/35';
+                } else if (estTok <= 1000) {
+                    rPill.textContent = 'Óptimo · Ultra rápido';
+                    rPill.className = 'px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35';
+                } else {
+                    rPill.textContent = 'Moderado';
+                    rPill.className = 'px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-950/75 text-amber-300 border border-amber-500/35';
+                }
+            }
         }
 
         function pfAppendPromptPreset(kind) {
             const ta = document.getElementById('ai-system-prompt');
             if (!ta) return;
             const snippets = {
-                conciso: 'Responde siempre de forma breve y clara (máx. 3 oraciones), con viñetas cortas cuando compares opciones.',
-                venta: 'Cierra cada respuesta con una pregunta concreta que invite a reservar, cotizar o confirmar pedido.',
+                amable_pro: 'Atiende siempre con calidez, respeto y tono profesional: saluda cordialmente, brinda soluciones claras y cierra ofreciendo apoyo adicional.',
+                conciso: 'Responde siempre de forma breve y eficiente (2 a 3 oraciones), con viñetas cortas cuando compares opciones.',
+                empatia: 'Ante reclamos o incidencias, expresa empatía sincera primero, pide los datos necesarios con amabilidad y brinda pasos claros de solución.',
+                venta: 'Cierra cada consulta comercial con una pregunta cordial que invite a cotizar, confirmar pedido o dar el siguiente paso.',
                 estricto: 'Usa exclusivamente los precios y políticas de la Base de Conocimiento. Nunca inventes tarifas ni descuentos.',
                 bilingue: 'Responde en el mismo idioma en que escriba el cliente (español o inglés).',
-                datos: 'Antes de emitir una cotización final, pide nombre completo, fecha o producto exacto y método de pago preferido.'
+                datos: 'Antes de emitir una cotización final, solicita amablemente nombre completo, producto o servicio exacto y método de pago preferido.'
             };
             const txt = snippets[kind];
             if (!txt) return;
@@ -21522,37 +22447,64 @@
             if (!el) return;
             el.value = val;
             pfMarkAiTrainingDirty();
+            pfUpdateAiPromptStats();
         }
 
         function pfAppendEscalationRule(rule) {
             const el = document.getElementById('ai-escalation');
             if (!el) return;
             if (el.value.toLowerCase().includes(rule.toLowerCase())) return;
-            el.value = el.value.trim() ? `${el.value.trim().replace(/\.$/, '')}; ${rule}.` : `Responder directamente con prioridad y guía paso a paso si hay ${rule}.`;
+            el.value = el.value.trim() ? `${el.value.trim().replace(/\.$/, '')}; ${rule}.` : `Responder directamente con empatía, prioridad y guía paso a paso si hay ${rule}.`;
             pfMarkAiTrainingDirty();
+            pfUpdateAiPromptStats();
+        }
+
+        function pfBuildLocalPolishedPrompt(current, model, tone) {
+            const t = getTenant();
+            const base = String(current || '').trim()
+                || `Eres el Asistente IA oficial de ${t.name} (${model}).`;
+            const lines = [base.split(/\n+/)[0].trim()];
+            if (!/amable|cordial|profesional/i.test(lines[0])) {
+                lines[0] = lines[0].replace(/\.?$/, '') + '. Atiende siempre de forma amable, respetuosa y profesional.';
+            }
+            const extras = [
+                'Saluda con cortesía y enfoca cada respuesta en resolver la necesidad del cliente con rapidez y claridad.',
+                'Usa únicamente precios, políticas y datos verificados de la Base de Conocimiento; nunca inventes tarifas ni promesas.',
+                'Ante cualquier incidencia o inconformidad, expresa empatía primero y solicita con tacto los datos necesarios (referencia, correo o captura).',
+                'Cierra de manera cordial ofreciendo ayuda adicional o proponiendo el siguiente paso claro.'
+            ];
+            extras.forEach(ex => { if (!base.toLowerCase().includes(ex.slice(0, 22).toLowerCase())) lines.push(`- ${ex}`); });
+            return lines.join('\n');
         }
 
         async function pfOptimizePromptWithAI() {
             if (!pfRequireAdmin('optimizar Prompt con IA')) return;
-            if (!window.pfIsGeminiConnected()) {
-                showToast('Primero conecta tu API Key en "Conectar Gemini IA".', 'warning', () => openGeminiConnectModal());
-                return;
-            }
             const ta = document.getElementById('ai-system-prompt');
             const model = document.getElementById('ai-business-model')?.value || 'Negocio';
-            const tone = document.getElementById('ai-tone')?.value || 'Ejecutivo';
+            const tone = document.getElementById('ai-tone')?.value || 'Amable y Profesional';
             const btn = document.getElementById('ai-optimize-btn');
             if (!ta) return;
-            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Optimizando...'; }
+            pfSaveAiSnapshot('Antes de optimizar');
+            if (!window.pfIsGeminiConnected()) {
+                ta.value = pfBuildLocalPolishedPrompt(ta.value, model, tone);
+                pfMarkAiTrainingDirty();
+                pfUpdateAiPromptStats();
+                showToast('Prompt optimizado localmente con trato amable y profesional. Pulsa Guardar.', 'ai');
+                return;
+            }
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Optimizando...</span>'; }
             const res = await window.pfCallGeminiRaw({
-                systemInstruction: 'Eres un ingeniero experto en prompts para agentes comerciales de WhatsApp. Devuelve SOLO el System Prompt mejorado en español, claro, conciso, orientado a conversión y precisión sin usar markdown ni explicaciones extra.',
-                prompt: `Modelo de negocio: ${model}\nTono: ${tone}\nPrompt actual:\n${ta.value || 'Asistente comercial de atención al cliente.'}\n\nMejora este System Prompt para ventas y soporte en producción:`,
-                temperature: 0.4,
-                maxOutputTokens: 500
+                systemInstruction: 'Eres un ingeniero experto en prompts para agentes de atención al cliente por WhatsApp. Devuelve SOLO el System Prompt mejorado en español, claro, eficiente, amable y profesional, sin markdown ni explicaciones extra.',
+                prompt: `Empresa: ${getTenant().name}\nModelo de negocio: ${model}\nTono deseado: ${tone}\nPrompt actual:\n${ta.value || 'Asistente de atención al cliente.'}\n\nReescribe este System Prompt para que sea muy eficiente, cordial, empático, profesional y enfocado en resolver con precisión:`,
+                temperature: 0.35,
+                maxOutputTokens: 520
             });
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Mejorar Prompt con IA</span>'; }
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Optimizar Prompt</span>'; }
             if (!res || !res.ok || !res.text) {
-                showToast(`No se pudo optimizar: ${(res && res.error) || 'Error Gemini'}`, 'error');
+                ta.value = pfBuildLocalPolishedPrompt(ta.value, model, tone);
+                pfMarkAiTrainingDirty();
+                pfUpdateAiPromptStats();
+                showToast('Prompt pulido localmente (Gemini no respondió). Puedes deshacer en Versiones.', 'info');
                 return;
             }
             ta.value = res.text.trim();
@@ -21562,50 +22514,117 @@
         }
 
         // =====================================================================
-        // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX
+        // PANEL ADMIN: ENTRENAMIENTO IA + KNOWLEDGE BASE + SANDBOX PRO
         // =====================================================================
-        function renderAITraining(skipRemote = false) {
-            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('ai-training')) return;
-            const t = getTenant(), ai = t.aiConfig;
-            document.getElementById('ai-tenant-name').textContent = t.name;
-            document.getElementById('ai-business-model').value = ai.model;
-            document.getElementById('ai-system-prompt').value = ai.prompt;
-            document.getElementById('ai-tone').value = ai.tone;
-            document.getElementById('ai-temperature').value = ai.temp;
-            pfUpdateAiTempBadge(ai.temp);
-            document.getElementById('ai-hours').value = ai.hours;
-            ai.escalation = typeof pfSanitizeAiDirectPolicy === 'function' ? pfSanitizeAiDirectPolicy(ai.escalation) : (ai.escalation || '');
-            document.getElementById('ai-escalation').value = ai.escalation;
+        function pfSetKbFilter(mode) {
+            pfKbFilterMode = mode || 'all';
+            pfRenderKbSection();
+        }
+        function pfScheduleKbSearch() {
+            const inp = document.getElementById('kb-search');
+            const clr = document.getElementById('pf-kb-search-clear');
+            if (clr) clr.classList.toggle('hidden', !(inp && inp.value));
+            if (pfKbSearchTimer) clearTimeout(pfKbSearchTimer);
+            pfKbSearchTimer = setTimeout(() => { pfKbSearchTimer = null; pfRenderKbSection(); }, 80);
+        }
+        function pfClearKbSearch() {
+            const inp = document.getElementById('kb-search');
+            const clr = document.getElementById('pf-kb-search-clear');
+            if (inp) { inp.value = ''; inp.focus(); }
+            if (clr) clr.classList.add('hidden');
+            pfRenderKbSection();
+        }
 
-            const allKb = Array.isArray(ai.kb) ? ai.kb : [];
+        function pfRenderKbSection() {
+            const t = getTenant();
+            const allKb = Array.isArray(t && t.aiConfig && t.aiConfig.kb) ? t.aiConfig.kb : [];
             const totalChars = allKb.reduce((acc, it) => acc + String(it.topic || '').length + String(it.content || '').length, 0);
+            const manualCount = allKb.filter(x => x && !x.autoLearned).length;
+            const autoCount = allKb.filter(x => x && x.autoLearned).length;
+            const incCount = allKb.filter(x => x && x.autoKind === 'incidencia').length;
+            const advCount = allKb.filter(x => x && x.autoKind === 'asesoria').length;
+
             const kbBadge = document.getElementById('kb-stats-badge');
+            const tabKb = document.getElementById('ai-tab-kb-count');
             const kCount = document.getElementById('ai-kpi-kb-count');
+            const kSplit = document.getElementById('ai-kpi-kb-split');
             const kSize = document.getElementById('ai-kpi-kb-size');
             if (kbBadge) kbBadge.textContent = `${allKb.length} dato${allKb.length === 1 ? '' : 's'}`;
+            if (tabKb) tabKb.textContent = String(allKb.length);
             if (kCount) kCount.textContent = String(allKb.length);
+            if (kSplit) kSplit.textContent = autoCount > 0 ? `${manualCount} man · ${autoCount} IA` : `${manualCount} manual`;
             if (kSize) kSize.textContent = `${totalChars.toLocaleString()} chars · ~${Math.ceil(totalChars / 4)} tok`;
 
+            const filterBar = document.getElementById('pf-kb-filter-bar');
+            if (filterBar) {
+                const pills = [
+                    ['all', `Todos (${allKb.length})`],
+                    ['manual', `Manual (${manualCount})`],
+                    ['auto', `Auto-IA (${autoCount})`],
+                    ['incidencia', `Incidencias (${incCount})`],
+                    ['asesoria', `Asesorías (${advCount})`]
+                ];
+                filterBar.innerHTML = pills.map(([k, lbl]) => `<button type="button" onclick="pfSetKbFilter('${k}')" class="pf-kb-filter-chip ${pfKbFilterMode === k ? 'is-active' : ''}">${lbl}</button>`).join('');
+            }
+
             const q = (document.getElementById('kb-search')?.value || '').trim().toLowerCase();
+            const tbody = document.getElementById('kb-table-body');
+            if (!tbody) return;
             const rows = allKb
                 .map((item, idx) => ({ item, idx }))
-                .filter(({ item }) => !q || String(item.topic || '').toLowerCase().includes(q) || String(item.content || '').toLowerCase().includes(q));
+                .filter(({ item }) => {
+                    if (!item) return false;
+                    if (pfKbFilterMode === 'manual' && item.autoLearned) return false;
+                    if (pfKbFilterMode === 'auto' && !item.autoLearned) return false;
+                    if (pfKbFilterMode === 'incidencia' && item.autoKind !== 'incidencia') return false;
+                    if (pfKbFilterMode === 'asesoria' && item.autoKind !== 'asesoria') return false;
+                    if (!q) return true;
+                    return String(item.topic || '').toLowerCase().includes(q)
+                        || String(item.category || '').toLowerCase().includes(q)
+                        || String(item.content || '').toLowerCase().includes(q);
+                });
 
-            document.getElementById('kb-table-body').innerHTML = rows.map(({ item, idx }) => `
+            tbody.innerHTML = rows.map(({ item, idx }) => `
                 <tr class="hover:bg-[#0d1110] transition">
-                    <td class="p-3 font-bold text-white align-top">${escapeHtml(item.topic)}${item.autoLearned ? ` <span class="pf-kb-auto-pill ${item.autoKind === 'incidencia' ? 'is-inc' : ''} ml-1"><i class="fa-solid fa-robot text-[8px]"></i>Auto-IA${item.autoKind === 'incidencia' ? ' · Inc.' : (item.autoKind === 'asesoria' ? ' · Ases.' : '')}</span>` : ''}</td>
+                    <td class="p-3 align-top">
+                        <div class="font-bold text-white leading-snug">${escapeHtml(item.topic)}</div>
+                        <div class="flex flex-wrap items-center gap-1 mt-1">
+                            ${item.category ? `<span class="pf-kb-cat-tag">${escapeHtml(item.category)}</span>` : ''}
+                            ${item.autoLearned ? `<span class="pf-kb-auto-pill ${item.autoKind === 'incidencia' ? 'is-inc' : ''}"><i class="fa-solid fa-robot text-[8px]"></i>Auto-IA${item.autoKind === 'incidencia' ? ' · Inc.' : (item.autoKind === 'asesoria' ? ' · Ases.' : '')}</span>` : ''}
+                        </div>
+                    </td>
                     <td class="p-3 text-slate-300 align-top leading-relaxed">${escapeHtml(item.content)}</td>
-                    <td class="p-3 text-right align-top whitespace-nowrap space-x-1">
+                    <td class="p-3 text-right align-top whitespace-nowrap space-x-0.5">
                         <button type="button" onclick="pfTestKBItemInSandbox(${idx})" class="p-1.5 text-emerald-400 hover:bg-emerald-950/70 rounded-lg" title="Probar este dato en Sandbox"><i class="fa-solid fa-flask"></i></button>
+                        <button type="button" onclick="copyText(getTenant().aiConfig.kb[${idx}].content)" class="p-1.5 text-slate-300 hover:bg-slate-800 rounded-lg" title="Copiar contenido"><i class="fa-regular fa-copy"></i></button>
                         <button type="button" onclick="pfDuplicateKBItem(${idx})" class="p-1.5 text-sky-400 hover:bg-sky-950/70 rounded-lg" title="Duplicar"><i class="fa-regular fa-clone"></i></button>
                         <button type="button" onclick="openKBModal(${idx})" class="p-1.5 text-slate-200 hover:bg-slate-800 rounded-lg" title="Editar"><i class="fa-solid fa-pen"></i></button>
                         <button type="button" onclick="deleteKBItem(${idx})" class="p-1.5 text-rose-400 hover:bg-rose-950/70 rounded-lg" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     </td>
-                </tr>`).join('') || `<tr><td colspan="3" class="p-6 text-center text-slate-400">${q ? 'Sin coincidencias para tu búsqueda.' : 'Sin datos aún. Pulsa <strong>+ Agregar Dato</strong> para entrenar al agente.'}</td></tr>`;
+                </tr>`).join('') || `<tr><td colspan="3" class="p-6 text-center text-slate-400">${q || pfKbFilterMode !== 'all' ? 'Sin coincidencias para este filtro.' : 'Sin datos aún. Pulsa <strong>+ Agregar</strong> para entrenar a tu asistente.'}</td></tr>`;
+        }
 
+        function renderAITraining(skipRemote = false, kbOnly = false) {
+            if (typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && !pfCanAccessView('ai-training')) return;
+            const t = getTenant(), ai = t.aiConfig || {};
+            const tnEl = document.getElementById('ai-tenant-name');
+            if (tnEl) tnEl.textContent = t.name;
+
+            // v62: Si solo cambió la KB (Auto-IA o edición KB), NO pisamos cambios pendientes del prompt!
+            if (!kbOnly) {
+                ai.escalation = typeof pfSanitizeAiDirectPolicy === 'function' ? pfSanitizeAiDirectPolicy(ai.escalation) : (ai.escalation || '');
+                pfApplyAiFieldsToForm(ai);
+            }
+
+            pfRenderKbSection();
             pfUpdateAiPromptStats();
             pfUpdateGeminiIndicators();
-            if (!skipRemote) {
+            pfSyncSandboxModePill();
+            pfRenderSandboxEmptyIfNeeded();
+            pfRenderAiSnapshotsList();
+            if (pfAiTrainingActiveTab === 'preview') pfRenderAiDiagnostics();
+
+            if (!skipRemote && !kbOnly) {
                 pfSetAiDirtyUI(false);
                 if (typeof pfLoadTrainingFromServer === 'function') pfLoadTrainingFromServer(t.id, true);
             }
@@ -21616,22 +22635,28 @@
             const model = document.getElementById('ai-business-model').value;
             const tpl = MODEL_TEMPLATES[model];
             if (!tpl) return;
+            pfSaveAiSnapshot(`Antes de plantilla ${model}`);
             const t = getTenant();
             t.aiConfig = { model, ...JSON.parse(JSON.stringify(tpl)) };
             pfSaveAppState();
             logAudit('Entrenamiento IA', 'Info', `Plantilla de modelo de negocio "${model}" cargada.`);
-            renderAITraining(true);
+            renderAITraining(true, false);
             pfSetAiDirtyUI(false);
             await pfSaveTrainingToServer(t.id, t.aiConfig);
-            showToast(`Plantilla "${model}" cargada y guardada`, 'ai');
+            showToast(`Plantilla "${model}" cargada y guardada (copia previa en Versiones).`, 'ai');
         }
 
         async function saveAITrainingConfig() {
             if (!pfRequireAdmin('guardar Entrenamiento IA')) return;
             const t = getTenant(), ai = t.aiConfig;
+            pfSaveAiSnapshot('Guardado anterior', ai);
             ai.model = document.getElementById('ai-business-model').value;
             ai.prompt = document.getElementById('ai-system-prompt').value.trim();
             ai.tone = document.getElementById('ai-tone').value;
+            ai.addressStyle = document.getElementById('ai-address-style')?.value || 'usted';
+            ai.responseLength = document.getElementById('ai-response-length')?.value || 'equilibrada';
+            ai.emojiStyle = document.getElementById('ai-emoji-style')?.value || 'subtle';
+            ai.signature = (document.getElementById('ai-signature')?.value || '').trim();
             ai.temp = Number(document.getElementById('ai-temperature').value);
             ai.hours = document.getElementById('ai-hours').value.trim();
             ai.escalation = document.getElementById('ai-escalation').value.trim();
@@ -21641,7 +22666,8 @@
             if (btn) btn.disabled = false;
             pfSetAiDirtyUI(false);
             pfUpdateAiPromptStats();
-            logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (${ai.model}, Tono: ${ai.tone}, Temp: ${ai.temp}, ${srv.persistence || 'local'}).`);
+            pfRenderAiSnapshotsList();
+            logAudit('Entrenamiento IA', 'Info', `Entrenamiento IA guardado (${ai.model}, Tono: ${ai.tone}, Trato: ${ai.addressStyle}, Temp: ${ai.temp}, ${srv.persistence || 'local'}).`);
             if (srv.ok && !srv.localOnly) {
                 showToast(`Entrenamiento IA guardado en servidor (${srv.persistence}).`, 'success');
             } else if (srv.localOnly) {
@@ -21651,17 +22677,24 @@
             }
         }
 
-        function openKBModal(idx = null) {
+        function openKBModal(idx = null, prefill = null) {
             if (!pfRequireAdmin('editar Base de Conocimiento IA')) return;
-            document.getElementById('kb-edit-idx').value = idx !== null ? idx : '';
+            document.getElementById('kb-edit-idx').value = idx !== null && idx !== undefined ? idx : '';
             const cEl = document.getElementById('kb-content');
-            if (idx !== null) {
+            const catEl = document.getElementById('kb-category');
+            if (idx !== null && idx !== undefined) {
                 const item = getTenant().aiConfig.kb[idx];
-                document.getElementById('kb-topic').value = item.topic;
-                cEl.value = item.content;
+                document.getElementById('kb-topic').value = item.topic || '';
+                cEl.value = item.content || '';
+                if (catEl) catEl.value = item.category || 'General';
+            } else if (prefill) {
+                document.getElementById('kb-topic').value = String(prefill.topic || '').slice(0, 140);
+                cEl.value = String(prefill.content || '').slice(0, 2000);
+                if (catEl) catEl.value = prefill.category || 'General';
             } else {
                 document.getElementById('kb-topic').value = '';
                 cEl.value = '';
+                if (catEl) catEl.value = 'General';
             }
             const cnt = document.getElementById('kb-content-count');
             if (cnt) cnt.textContent = `${cEl.value.length} / 2000`;
@@ -21673,12 +22706,20 @@
             if (!pfRequireAdmin('guardar Base de Conocimiento IA')) return;
             const t = getTenant();
             const idx = document.getElementById('kb-edit-idx').value;
-            const item = { topic: document.getElementById('kb-topic').value.trim(), content: document.getElementById('kb-content').value.trim() };
+            const item = {
+                topic: document.getElementById('kb-topic').value.trim(),
+                category: document.getElementById('kb-category')?.value || 'General',
+                content: document.getElementById('kb-content').value.trim()
+            };
             if (!Array.isArray(t.aiConfig.kb)) t.aiConfig.kb = [];
-            if (idx !== '') t.aiConfig.kb[Number(idx)] = item;
-            else t.aiConfig.kb.push(item);
+            if (idx !== '') {
+                const prev = t.aiConfig.kb[Number(idx)] || {};
+                t.aiConfig.kb[Number(idx)] = Object.assign({}, prev, item);
+            } else {
+                t.aiConfig.kb.push(item);
+            }
             closeModal('modal-kb');
-            renderAITraining(true);
+            renderAITraining(true, true);
             const srv = await pfSaveTrainingToServer(t.id, t.aiConfig);
             logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento actualizada: "${item.topic}".`);
             showToast(srv.ok && !srv.localOnly ? `Dato guardado y sincronizado (${srv.persistence}).` : 'Dato guardado en Base de Conocimiento.', 'success');
@@ -21688,8 +22729,8 @@
             const t = getTenant();
             const item = t.aiConfig.kb[idx];
             if (!item) return;
-            t.aiConfig.kb.splice(idx + 1, 0, { topic: `${item.topic} (Copia)`, content: item.content });
-            renderAITraining(true);
+            t.aiConfig.kb.splice(idx + 1, 0, { topic: `${item.topic} (Copia)`, category: item.category || 'General', content: item.content });
+            renderAITraining(true, true);
             await pfSaveTrainingToServer(t.id, t.aiConfig);
             showToast('Entrada KB duplicada.', 'info');
         }
@@ -21697,16 +22738,19 @@
         function pfTestKBItemInSandbox(idx) {
             const item = getTenant().aiConfig.kb[idx];
             if (!item) return;
-            pfQuickSandboxTest(`Explícame brevemente sobre: ${item.topic}`);
+            pfQuickSandboxTest(`Hola, ¿me podría explicar amablemente sobre: ${item.topic}?`);
         }
 
         async function deleteKBItem(idx) {
             if (!pfRequireAdmin('eliminar elemento de Base de Conocimiento IA')) return;
             const t = getTenant();
             const removed = t.aiConfig.kb.splice(idx, 1)[0];
-            renderAITraining(true);
+            renderAITraining(true, true);
             await pfSaveTrainingToServer(t.id, t.aiConfig);
-            if (removed) logAudit('Entrenamiento IA', 'Advertencia', `Dato eliminado de Base de Conocimiento: "${removed.topic}".`);
+            if (removed) {
+                logAudit('Entrenamiento IA', 'Advertencia', `Dato eliminado de Base de Conocimiento: "${removed.topic}".`);
+                showToast(`"${removed.topic}" eliminado de la KB.`, 'info');
+            }
         }
 
         function exportKBJson() {
@@ -21725,15 +22769,25 @@
                 const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.kb) ? parsed.kb : []);
                 const clean = items.map(x => ({
                     topic: String((x && x.topic) || '').trim().slice(0, 140),
+                    category: String((x && x.category) || 'General').trim().slice(0, 30),
                     content: String((x && x.content) || '').trim().slice(0, 2000)
                 })).filter(x => x.topic && x.content);
                 if (!clean.length) { showToast('El archivo no contiene entradas válidas { topic, content }.', 'warning'); return; }
                 const t = getTenant();
-                t.aiConfig.kb = clean;
-                renderAITraining(true);
+                const mode = document.getElementById('kb-import-mode')?.value || 'merge';
+                let finalKb;
+                if (mode === 'merge' && Array.isArray(t.aiConfig.kb) && t.aiConfig.kb.length) {
+                    const map = new Map(t.aiConfig.kb.map(it => [pfNormalizeAiText(it.topic), it]));
+                    clean.forEach(it => map.set(pfNormalizeAiText(it.topic), it));
+                    finalKb = Array.from(map.values());
+                } else {
+                    finalKb = clean;
+                }
+                t.aiConfig.kb = finalKb;
+                renderAITraining(true, true);
                 await pfSaveTrainingToServer(t.id, t.aiConfig);
-                logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento importada (${clean.length} registros).`);
-                showToast(`${clean.length} entradas KB importadas y guardadas.`, 'success');
+                logAudit('Entrenamiento IA', 'Info', `Base de Conocimiento importada (${clean.length} registros, modo ${mode}).`);
+                showToast(`${clean.length} entradas KB procesadas (${mode === 'merge' ? 'combinadas' : 'reemplazadas'}).`, 'success');
             } catch (_) {
                 showToast('No se pudo leer el archivo JSON de KB.', 'error');
             } finally {
@@ -21741,15 +22795,33 @@
             }
         }
 
+        function pfRenderSandboxEmptyIfNeeded() {
+            const box = document.getElementById('sandbox-messages');
+            if (!box || pfSandboxHistory.length > 0 || box.children.length > 0) return;
+            box.innerHTML = `
+                <div class="pf-sb-welcome bg-[#0d1110] border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-2.5 leading-relaxed">
+                    <div class="flex items-center gap-2 font-bold text-white">
+                        <span class="w-6 h-6 rounded-lg gemini-gradient text-white flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-sparkles"></i></span>
+                        <span>Sandbox Multi-turno · Amable y Profesional</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Prueba en tiempo real tu borrador (prompt, tono, trato <em>tú/usted</em>, extensión y KB) sin guardar todavía. Conserva memoria entre turnos en modo Gemini y Local.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="pfQuickSandboxTest('Hola, buenos días, ¿cómo funciona su plataforma?')" class="pf-chip-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold">Saludo profesional</button>
+                        <button type="button" onclick="pfQuickSandboxTest('¿Cuánto son $75 a tasa BCV y cómo puedo pagar?')" class="pf-chip-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold">BCV + Pagos</button>
+                        <button type="button" onclick="pfQuickSandboxTest('Disculpe, tengo un inconveniente con un pago y necesito ayuda')" class="pf-chip-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold">Soporte empático</button>
+                    </div>
+                </div>`;
+        }
+
         function pfUpdateSandboxTurnBadge() {
-            const turns = Math.floor(pfSandboxHistory.length / 2);
+            const turns = pfSandboxHistory.filter(m => m && m.role === 'user').length;
             const b = document.getElementById('sandbox-turns-badge');
             if (b) b.textContent = `${turns} turno${turns === 1 ? '' : 's'}`;
         }
 
         function pfCopySandboxTranscript() {
             if (!pfSandboxHistory.length) { showToast('El Sandbox aún no tiene mensajes.', 'info'); return; }
-            const txt = pfSandboxHistory.map(m => `${m.role === 'user' ? 'Cliente' : 'Gemini IA'}: ${(m.parts && m.parts[0] && m.parts[0].text) || ''}`).join('\n\n');
+            const txt = pfSandboxHistory.map(m => `${m.role === 'user' ? 'Cliente' : 'Asistente IA'}: ${(m.parts && m.parts[0] && m.parts[0].text) || ''}`).join('\n\n');
             copyText(txt);
         }
 
@@ -21758,28 +22830,89 @@
             if (!inp) return;
             inp.value = q;
             sendSandboxMessage({ preventDefault: () => {} });
+            if (window.innerWidth < 1024) pfScrollToSandboxMobile();
+        }
+
+        function pfHandleSandboxInputKey(ev) {
+            if (!ev) return;
+            if (ev.key === 'ArrowUp' && !ev.target.value && pfSandboxPromptRecall.length) {
+                ev.preventDefault();
+                pfSandboxRecallIdx = Math.min(pfSandboxPromptRecall.length - 1, pfSandboxRecallIdx + 1);
+                ev.target.value = pfSandboxPromptRecall[pfSandboxRecallIdx] || '';
+            } else if (ev.key === 'ArrowDown' && pfSandboxRecallIdx >= 0) {
+                pfSandboxRecallIdx -= 1;
+                ev.target.value = pfSandboxRecallIdx >= 0 ? (pfSandboxPromptRecall[pfSandboxRecallIdx] || '') : '';
+            }
         }
 
         function clearSandbox() {
             pfSandboxHistory = [];
+            pfSandboxMeta = [];
+            pfSandboxRecallIdx = -1;
+            const lat = document.getElementById('sandbox-last-latency');
+            if (lat) { lat.classList.add('hidden'); lat.textContent = ''; }
             pfUpdateSandboxTurnBadge();
-            document.getElementById('sandbox-messages').innerHTML = `<div class="bg-[#0d1110] border border-slate-800 rounded-2xl p-3 text-xs text-slate-300">Sandbox reiniciado. Haz una pregunta para probar el entrenamiento actual en conversación multi-turno.</div>`;
+            const box = document.getElementById('sandbox-messages');
+            if (box) { box.innerHTML = ''; pfRenderSandboxEmptyIfNeeded(); }
+        }
+
+        function pfVoteSandboxReply(turnIdx, vote, btnEl) {
+            const rec = pfSandboxMeta[turnIdx];
+            if (!rec) return;
+            rec.vote = rec.vote === vote ? '' : vote;
+            const wrap = btnEl && btnEl.closest('.pf-sb-msg-actions');
+            if (wrap) {
+                const up = wrap.querySelector('[data-sb-vote="up"]');
+                const dn = wrap.querySelector('[data-sb-vote="down"]');
+                if (up) up.classList.toggle('is-voted-up', rec.vote === 'up');
+                if (dn) dn.classList.toggle('is-voted-down', rec.vote === 'down');
+            }
+        }
+
+        function pfSaveSandboxReplyToKb(turnIdx) {
+            const rec = pfSandboxMeta[turnIdx];
+            if (!rec) return;
+            openKBModal(null, { topic: rec.query.slice(0, 110), content: rec.reply.slice(0, 1800), category: 'General' });
+        }
+
+        function pfRegenerateLastSandboxTurn() {
+            if (!pfSandboxMeta.length) return;
+            const last = pfSandboxMeta[pfSandboxMeta.length - 1];
+            const lastQ = last && last.query;
+            if (!lastQ) return;
+            // Remover último par user/model y re-ejecutar con la configuración/borrador actual
+            while (pfSandboxHistory.length && pfSandboxHistory[pfSandboxHistory.length - 1].role === 'model') pfSandboxHistory.pop();
+            if (pfSandboxHistory.length && pfSandboxHistory[pfSandboxHistory.length - 1].role === 'user') pfSandboxHistory.pop();
+            pfSandboxMeta.pop();
+            pfQuickSandboxTest(lastQ);
         }
 
         async function sendSandboxMessage(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
-            const inp = document.getElementById('sandbox-input'), txt = inp.value.trim();
+            const inp = document.getElementById('sandbox-input'), txt = (inp ? inp.value : '').trim();
             if (!txt) return;
-            inp.value = '';
+            if (inp) inp.value = '';
+            pfSandboxPromptRecall.unshift(txt);
+            if (pfSandboxPromptRecall.length > 20) pfSandboxPromptRecall.length = 20;
+            pfSandboxRecallIdx = -1;
+
             const box = document.getElementById('sandbox-messages');
-            box.innerHTML += `<div class="flex justify-end"><div class="max-w-[85%] bg-[#0f1715] border border-slate-700 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs leading-relaxed">${escapeHtml(txt)}</div></div>`;
-            box.scrollTop = box.scrollHeight;
+            if (box) {
+                const welcome = box.querySelector('.pf-sb-welcome');
+                if (welcome) welcome.remove();
+                box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] pf-sb-user-bubble rounded-2xl rounded-tr-sm px-3.5 py-2 text-xs leading-relaxed whitespace-pre-line">${escapeHtml(txt)}</div></div>`);
+                box.scrollTop = box.scrollHeight;
+            }
             const btn = document.getElementById('sandbox-btn');
             const typing = document.getElementById('sandbox-typing-indicator');
-            btn.disabled = true; btn.textContent = '...';
+            const tLbl = document.getElementById('sandbox-typing-label');
+            const useDraft = document.getElementById('sandbox-use-draft')?.checked !== false;
+            const cfg = useDraft ? pfReadAiDraftConfig() : getTenant().aiConfig;
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[10px]"></i><span>...</span>'; }
+            if (tLbl) tLbl.textContent = (window.pfIsGeminiConnected && window.pfIsGeminiConnected()) ? `Gemini (${cfg.tone || 'Amable y Pro'}) respondiendo` : `Motor local (${cfg.tone || 'Amable y Pro'}) respondiendo`;
             if (typing) typing.classList.remove('hidden');
 
-            // Normalizar historial Sandbox para alternar user/model sin romper Gemini
+            // Normalizar historial Sandbox alternando user/model sin romper Gemini
             if (pfSandboxHistory.length && pfSandboxHistory[pfSandboxHistory.length - 1].role === 'user') {
                 pfSandboxHistory[pfSandboxHistory.length - 1].parts[0].text += '\n' + txt;
             } else {
@@ -21790,37 +22923,63 @@
                 while (pfSandboxHistory.length && pfSandboxHistory[0].role !== 'user') pfSandboxHistory.shift();
             }
 
-            // isSandbox: true garantiza CERO filtración de nombres/áreas del chat activo en Bandeja
-            const resAi = await callGeminiDetailed('', { contents: pfSandboxHistory, isSandbox: true, chat: null });
+            const t0 = performance.now();
+            const resAi = await callGeminiDetailed('', {
+                contents: pfSandboxHistory,
+                isSandbox: true,
+                chat: null,
+                configOverride: cfg
+            });
+            const elapsed = Math.round(resAi.latencyMs || (performance.now() - t0));
             if (typing) typing.classList.add('hidden');
-            const escalated = /\[ESCALAR_HUMANO\]/i.test(resAi.text || '');
+
             const cleanText = String(resAi.text || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, ' ').trim();
-            if (resAi.ok && cleanText) {
+            // v62: Conserva SIEMPRE el turno en pfSandboxHistory (incluso en modo Local) para multi-turno real
+            if (cleanText) {
                 pfSandboxHistory.push({ role: 'model', parts: [{ text: cleanText }] });
-            } else {
-                pfSandboxHistory.pop();
             }
             pfUpdateSandboxTurnBadge();
 
+            const latEl = document.getElementById('sandbox-last-latency');
+            if (latEl) { latEl.textContent = `${elapsed} ms`; latEl.classList.remove('hidden'); }
+
+            const turnIdx = pfSandboxMeta.length;
+            pfSandboxMeta.push({ query: txt, reply: cleanText, vote: '', ok: Boolean(resAi.ok), ms: elapsed, draft: useDraft });
+
             const tokCount = Number((resAi.usage && resAi.usage.totalTokens) || 0);
             const metaLine = resAi.ok
-                ? `${resAi.source} · ${resAi.model} · ${resAi.latencyMs} ms${tokCount ? ` · ${tokCount} tok` : ''}`
-                : `${resAi.source}`;
-            const escBanner = '';
+                ? `${resAi.source} · ${resAi.model} · ${elapsed} ms${tokCount ? ` · ${tokCount} tok` : ''}`
+                : `${resAi.source} · ${elapsed} ms`;
+            const kbBadge = (Array.isArray(resAi.kbTopics) && resAi.kbTopics.length)
+                ? `<div class="mt-1.5 flex flex-wrap gap-1"><span class="pf-sb-kb-pill"><i class="fa-solid fa-book-open text-[8.5px]"></i><span class="truncate max-w-[210px]">${escapeHtml(resAi.kbTopics.slice(0, 2).join(' · '))}</span></span></div>`
+                : '';
+            const draftTag = useDraft ? `<span class="opacity-80 text-[9px] font-mono">borrador</span>` : '';
             const warnFoot = !resAi.ok
-                ? `<div class="mt-2 pt-1.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[10px] text-amber-300">
-                     <span class="truncate"><i class="fa-solid fa-circle-info mr-1"></i>Gemini: ${escapeHtml(resAi.error)}</span>
+                ? `<div class="mt-2 pt-1.5 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2 text-[10px] text-amber-300">
+                     <span class="truncate"><i class="fa-solid fa-circle-info mr-1"></i>Respaldo local (${escapeHtml(String(resAi.error || '').slice(0, 48))})</span>
                      ${pfIsGeminiAdmin() ? `<button type="button" onclick="pfAutoRepairGeminiModel(true)" class="px-2 py-0.5 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold shrink-0">Auto-reparar</button>` : ''}
                    </div>`
                 : '';
             const adminTip = (resAi.adminHint && pfIsGeminiAdmin())
-                ? `<div class="mt-1.5 px-2 py-1 rounded-lg bg-black/35 border border-slate-700 text-[10px] text-slate-300"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i>${escapeHtml(resAi.adminHint)}</div>`
+                ? `<div class="mt-1.5 px-2 py-1 rounded-lg bg-black/30 border border-slate-700/70 text-[10px] text-slate-200"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i>${escapeHtml(resAi.adminHint)}</div>`
                 : '';
-            const copyBtn = `<button type="button" onclick="copyText(this.dataset.txt)" data-txt="${escapeHtml(cleanText).replace(/"/g, '&quot;')}" title="Copiar respuesta" class="ml-2 opacity-75 hover:opacity-100"><i class="fa-regular fa-copy"></i></button>`;
+            const actionsRow = `
+                <div class="pf-sb-msg-actions">
+                    <button type="button" class="pf-sb-act-btn" onclick="copyText(pfSandboxMeta[${turnIdx}]?.reply || '')" title="Copiar respuesta"><i class="fa-regular fa-copy"></i><span>Copiar</span></button>
+                    <button type="button" class="pf-sb-act-btn" onclick="pfRegenerateLastSandboxTurn()" title="Volver a generar con la config actual"><i class="fa-solid fa-rotate-right"></i><span>Regenerar</span></button>
+                    <button type="button" class="pf-sb-act-btn" onclick="pfSaveSandboxReplyToKb(${turnIdx})" title="Guardar esta pregunta y respuesta en la Base de Conocimiento"><i class="fa-solid fa-bookmark"></i><span>+ KB</span></button>
+                    <span class="ml-auto inline-flex items-center gap-1">
+                        <button type="button" data-sb-vote="up" class="pf-sb-act-btn" onclick="pfVoteSandboxReply(${turnIdx}, 'up', this)" title="Buena respuesta"><i class="fa-regular fa-thumbs-up"></i></button>
+                        <button type="button" data-sb-vote="down" class="pf-sb-act-btn" onclick="pfVoteSandboxReply(${turnIdx}, 'down', this)" title="Mejorable"><i class="fa-regular fa-thumbs-down"></i></button>
+                    </span>
+                </div>`;
 
-            box.innerHTML += `<div class="flex justify-start"><div class="max-w-[90%] ${resAi.ok ? 'gemini-gradient text-white' : 'bg-[#0f1c19] border border-teal-500/40 text-slate-100'} rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs whitespace-pre-line leading-relaxed"><div class="flex items-center justify-between text-[10px] font-bold ${resAi.ok ? 'text-emerald-50/90' : 'text-teal-300'} mb-1"><span>${escapeHtml(metaLine)}</span>${copyBtn}</div>${escapeHtml(cleanText)}${escBanner}${adminTip}${warnFoot}</div></div>`;
-            box.scrollTop = box.scrollHeight;
-            btn.disabled = false; btn.textContent = 'Probar';
+            if (box) {
+                box.insertAdjacentHTML('beforeend', `<div class="flex justify-start"><div class="max-w-[92%] ${resAi.ok ? 'gemini-gradient text-white' : 'pf-sb-local-bubble'} rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs leading-relaxed"><div class="flex items-center justify-between gap-2 text-[10px] font-bold ${resAi.ok ? 'text-emerald-50/90' : 'text-teal-300'} mb-1"><span class="truncate">${escapeHtml(metaLine)}</span>${draftTag}</div><div class="whitespace-pre-line">${escapeHtml(cleanText)}</div>${kbBadge}${adminTip}${warnFoot}${actionsRow}</div></div>`);
+                box.scrollTop = box.scrollHeight;
+            }
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane text-[10px]"></i><span>Probar</span>'; }
+            if (inp) inp.focus();
         }
 
         // =====================================================================
@@ -47139,10 +48298,11 @@
           .trim();
       }
 
-      // -------------------- 1. MOTOR INTELIGENTE LOCAL REAL --------------------
-      window.pfLocalIntelligentReply = function(rawQuery, chatCtx) {
+      // -------------------- 1. MOTOR INTELIGENTE LOCAL AMABLE Y PROFESIONAL (v62) --------------------
+      window.pfLocalIntelligentReply = function(rawQuery, chatCtx, configOverride, historyContents) {
+        const t0 = Date.now();
         const t = (typeof getTenant === 'function' ? getTenant() : null) || { name: 'la empresa', aiConfig: {} };
-        const ai = t.aiConfig || {};
+        const ai = configOverride ? Object.assign({}, t.aiConfig || {}, configOverride) : (t.aiConfig || {});
         const ext = (typeof pfEnsureTenantExt === 'function' && t.id) ? pfEnsureTenantExt(t) : { catalog: [], payments: {} };
         let pay = Object.assign({}, ext.payments || {});
         if (!pay.pmPhone && !pay.zelle && !pay.binance && !pay.transfer && t.id) {
@@ -47155,32 +48315,103 @@
         const bcvEur = Number((typeof pfBcvState !== 'undefined' && pfBcvState.eur) || 0);
         const q = String(rawQuery || '').trim();
         const nq = norm(q);
-        const firstName = (chatCtx && chatCtx.name) ? String(chatCtx.name).split(/\s+/)[0] : '';
-        const greetName = firstName ? ` ${firstName}` : '';
+        const rawFirst = (chatCtx && chatCtx.name) ? String(chatCtx.name).split(/\s+/)[0] : '';
+        const firstName = rawFirst && !/^WhatsApp$|^Cliente$|^Telegram$/i.test(rawFirst) ? rawFirst : '';
 
-        // 0) Prueba rápida / diagnóstico
-        if (/^(prueba|test|probando|ping|hola prueba|prueba ia|funciona)\b/.test(nq) && nq.length <= 24) {
+        // Adaptar trato (usted / tú / auto) + estilo de emojis + firma + extensión
+        const tone = String(ai.tone || 'Amable y Profesional');
+        const addrPref = String(ai.addressStyle || (tone === 'Cercano/Venezolano' ? 'tu' : 'usted'));
+        const clientUsesTu = /\b(tienes|puedes|dame|dime|pasame|enviame|tu |tus |te |ayudame)\b/.test(nq);
+        const useTu = addrPref === 'tu' || (addrPref === 'auto' && clientUsesTu);
+        const emoStyle = String(ai.emojiStyle || (tone === 'Formal' ? 'none' : 'subtle'));
+        const lenStyle = String(ai.responseLength || 'equilibrada');
+        const customSig = String(ai.signature || '').trim();
+        const eSmile = emoStyle === 'none' ? '' : ' 😊';
+        const eSpark = emoStyle === 'warm' ? ' ✨' : '';
+        const eCheck = emoStyle === 'none' ? '' : ' ✅';
+        const eWave = emoStyle === 'warm' ? ' 👋' : '';
+        const nm = firstName ? `, ${firstName}` : '';
+        const greet = useTu
+          ? `¡Hola${nm}!${eWave} Con mucho gusto te ayudo`
+          : `Buenos días${nm},${eWave} es un placer atenderle`;
+        const closeLine = (fallback) => {
+          if (lenStyle === 'concisa' && !customSig) return '';
+          if (customSig) return `\n\n${customSig}`;
+          return `\n\n${fallback}`;
+        };
+
+        // Contexto multi-turno (último mensaje del asistente en Sandbox o Inbox)
+        const prevModelTxt = (() => {
+          if (Array.isArray(historyContents) && historyContents.length) {
+            for (let i = historyContents.length - 1; i >= 0; i--) {
+              const h = historyContents[i];
+              if (h && h.role === 'model' && h.parts && h.parts[0] && h.parts[0].text) return norm(h.parts[0].text);
+            }
+          }
+          if (chatCtx && Array.isArray(chatCtx.messages)) {
+            for (let i = chatCtx.messages.length - 1; i >= 0; i--) {
+              const m = chatCtx.messages[i];
+              if (m && !m.internal && !m.deleted && m.sender !== 'passenger' && m.text) return norm(m.text);
+            }
+          }
+          return '';
+        })();
+
+        const done = (matched, text, extra = {}) => ({
+          matched,
+          text: String(text || '').trim(),
+          kbTopics: extra.kbTopics || [],
+          adminHint: extra.adminHint || '',
+          latencyMs: Math.max(1, Date.now() - t0)
+        });
+
+        // 0) Prueba rápida / diagnóstico del Sandbox
+        if (/^(prueba|test|probando|ping|hola prueba|prueba ia|funciona)\b/.test(nq) && nq.length <= 26) {
           const bcvChip = bcvUsd > 0 ? `USD ${bcvUsd.toFixed(2)} Bs.${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(2)} Bs.` : ''}` : 'pendiente por sincronizar';
           const hasPay = Boolean(pay.pmPhone || pay.zelle || pay.binance || pay.transfer);
-          return {
-            matched: 'Prueba rápida',
-            text: `¡Asistente activo y listo en ${t.name}! Puedo responder al instante sobre:\n• Tasa oficial BCV (${bcvChip})\n• Métodos de pago${hasPay ? ' oficiales configurados' : ' (pendientes de completar)'}\n• Catálogo de productos y precios\n• Horarios, Base de Conocimiento (${Array.isArray(ai.kb) ? ai.kb.length : 0} entradas) y resolución directa de incidencias o asesorías.`,
-            adminHint: hasPay ? '' : 'Configura Pago Móvil, Zelle o Binance en SaaS → Marca Blanca & Pagos para que la IA muestre los datos bancarios exactos.'
-          };
+          return done(
+            'Prueba rápida',
+            `${useTu ? `¡Hola${nm}! El asistente de ${t.name} está activo y listo para atenderte.` : `Es un gusto saludarle${nm}. El asistente de ${t.name} se encuentra activo y listo para atenderle.`}${eCheck}\n\nPuedo ayudar con:\n• Tasa oficial BCV (${bcvChip})\n• Métodos de pago${hasPay ? ' oficiales configurados' : ' (pendientes de completar)'}\n• Catálogo, cotizaciones y horarios\n• Base de conocimiento (${Array.isArray(ai.kb) ? ai.kb.length : 0} entradas) y soporte con empatía.`,
+            { adminHint: hasPay ? '' : 'Configura Pago Móvil, Zelle o Binance en SaaS → Marca Blanca & Pagos para que la IA muestre tus cuentas exactas.' }
+          );
         }
 
-        // 1) Incidencias urgentes / reclamos / reembolsos (respuesta directa de la IA)
-        if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|no funciona|cancelar cuenta|error|falla|caido|bloqueado|problema)\b/.test(nq)) {
-          const kbHits = (Array.isArray(ai.kb) ? ai.kb : []).find(it => it && it.topic && norm(`${it.topic} ${it.content}`).split(/\s+/).some(w => w.length >= 4 && nq.includes(w)));
-          const extraSol = kbHits ? `\n\nSegún nuestra base de conocimiento (${kbHits.topic}): ${String(kbHits.content || '').slice(0, 260)}` : '';
-          return {
-            matched: 'Resolución directa IA',
-            text: `Lamento el inconveniente${greetName}, voy a ayudarte a resolverlo directamente ahora mismo.${extraSol}\n\nPara verificar y solucionar tu caso de inmediato, por favor envíame:\n1) Correo registrado o número de referencia/orden.\n2) Breve detalle o captura exacta del error/cobro.\n\nApenas lo compartas, te doy el paso a paso exacto y ya dejé el caso registrado para seguimiento prioritario.`
-          };
+        // 1) Seguimiento afirmativo corto ("sí, por favor", "claro", "me interesa")
+        if (/^(si|sip|claro|dale|ok|por favor|si por favor|me interesa|adelante)\b/.test(nq) && nq.length <= 24 && prevModelTxt) {
+          if (/datos de pago|pago movil|metodo/.test(prevModelTxt)) {
+            const methods = [];
+            if (pay.pmPhone || (pay.pmId && pay.pmBank)) methods.push(`• Pago Móvil: ${pay.pmBank || 'Banco'} · ${pay.pmPhone || ''} · ${pay.pmId || ''}`.trim());
+            if (pay.transfer) methods.push(`• Transferencia: ${pay.transfer}`);
+            if (pay.zelle) methods.push(`• Zelle: ${pay.zelle}`);
+            if (pay.binance) methods.push(`• Binance Pay: ${pay.binance}`);
+            if (methods.length) {
+              return done('Seguimiento · Pagos', `${useTu ? '¡Con mucho gusto! Aquí tienes' : 'Con todo gusto, le comparto'} los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${closeLine(useTu ? 'Cuando realices tu pago, envíanos el comprobante por aquí para verificarlo enseguida.' : 'Una vez realizado su pago, puede compartirnos el comprobante por este medio para validarlo con prioridad.')}`);
+            }
+          }
+          if (/cotizacion|pdf|plan/.test(prevModelTxt)) {
+            return done('Seguimiento · Cotización', `${useTu ? 'Excelente, con gusto te la preparo.' : 'Excelente, con todo gusto le preparamos su cotización.'}${eSmile} ${useTu ? 'Por favor indícame:' : 'Por favor indíquenos:'}\n1) Nombre completo o razón social\n2) Producto o plan exacto y cantidad\n3) Moneda preferida (USD o Bs. a tasa BCV)${closeLine(useTu ? 'Apenas lo confirmes, te enviamos el resumen formal.' : 'Apenas nos confirme estos datos, le compartiremos el detalle formal.')}`);
+          }
         }
 
-        // 2) Tasa BCV USD / EUR + cálculo automático de montos
-        if (/\b(bcv|tasa|dolar|usd|euro|eur|bolivar|bolivares|bs|cambio|cotiz)\b/.test(nq)) {
+        // 2) Incidencias urgentes / cliente molesto / reclamos / reembolsos (máxima empatía + profesionalismo)
+        if (/\b(reembolso|devolucion|demanda|estafa|denuncia|gerente|supervisor|queja|urgente|molesto|molesta|esperando|nadie|inconveniente|no funciona|cancelar cuenta|error|falla|caido|bloqueado|problema|cobro duplicado|duplicado)\b/.test(nq)) {
+          const kbHits = (typeof pfSelectRelevantKbEntries === 'function' ? pfSelectRelevantKbEntries(ai.kb || [], q, 2).selected : []).filter(it => {
+            const hay = norm(`${it.topic || ''} ${it.content || ''}`);
+            return nq.split(' ').some(w => w.length >= 4 && hay.includes(w));
+          });
+          const extraSol = kbHits.length ? `\n\nInformación relacionada (${kbHits[0].topic}): ${String(kbHits[0].content || '').slice(0, 260)}` : '';
+          const empathyLead = /molesto|molesta|esperando|nadie/.test(nq)
+            ? (useTu ? `Comprendo perfectamente tu molestia${nm} y te pido sinceras disculpas por la espera. Voy a ayudarte personalmente a solucionarlo ahora mismo.` : `Comprendo plenamente su inconformidad${nm} y le ofrezco nuestras sinceras disculpas por la demora. Le atenderé con prioridad para resolver su caso ahora mismo.`)
+            : (useTu ? `Lamento mucho el inconveniente${nm}. Estoy aquí para ayudarte a resolverlo de forma rápida y clara.` : `Lamento mucho el inconveniente presentado${nm}. Estoy a su disposición para ayudarle a resolverlo de manera ágil y transparente.`);
+          const steps = lenStyle === 'concisa'
+            ? (useTu ? `\n\nPor favor compárteme tu correo registrado o número de referencia y una breve captura del inconveniente.` : `\n\n¿Podría facilitarme su correo registrado o número de referencia junto con una breve captura del inconveniente?`)
+            : (useTu ? `\n\nPara verificar tu caso de inmediato, por favor envíame:\n1) Correo registrado o número de orden/referencia.\n2) Breve descripción o captura exacta del error o cobro.` : `\n\nPara verificar su caso con prioridad, le agradecería enviarnos:\n1) Correo registrado o número de orden/referencia.\n2) Breve detalle o captura exacta del error o movimiento.`);
+          return done('Soporte empático', `${empathyLead}${extraSol}${steps}${closeLine(useTu ? 'Apenas lo compartas, te guiaré paso a paso hasta dejarlo resuelto.' : 'Tan pronto nos comparta estos datos, le guiaremos paso a paso hasta dejarlo resuelto.')}`, { kbTopics: kbHits.map(x => x.topic) });
+        }
+
+        // 3) Tasa BCV USD / EUR + cálculo automático de montos (incluye seguimiento "¿y cuánto sería 100?")
+        const isFollowupAmt = /bcv|tasa|dolar|euro|bolivar/.test(prevModelTxt) && /\d+/.test(q) && nq.length <= 36;
+        if (/\b(bcv|tasa|dolar|usd|euro|eur|bolivar|bolivares|bs|cambio|cotiz)\b/.test(nq) || isFollowupAmt) {
           const amtMatch = q.replace(/,/g, '.').match(/(?:[$€]|\busd\b|\beur\b)?\s*(\d+(?:\.\d{1,2})?)/i);
           const amt = amtMatch ? Number(amtMatch[1]) : 0;
           const wantsEur = /\b(euro|eur|€)\b/.test(nq);
@@ -47191,74 +48422,66 @@
             let calc = '';
             if (amt > 0) {
               if (wantsEur && bcvEur > 0) {
-                calc = ` Para €${amt.toFixed(2)} a tasa Euro BCV el total es ${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
+                calc = `\n• Referencia para €${amt.toFixed(2)} (tasa EUR BCV): **${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.**`;
               } else if (bcvUsd > 0) {
-                calc = ` Para $${amt.toFixed(2)} a tasa USD BCV son ${(amt * bcvUsd).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` + (bcvEur > 0 ? ` (Ref. a tasa EUR BCV por €${amt.toFixed(2)}: ${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.)` : '');
+                calc = `\n• Referencia para $${amt.toFixed(2)} (tasa USD BCV): ${(amt * bcvUsd).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` + (bcvEur > 0 ? `\n• Referencia si calcula por €${amt.toFixed(2)} (tasa EUR BCV): ${(amt * bcvEur).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : '');
               }
             }
-            return {
-              matched: 'Tasa BCV USD/EUR',
-              text: `¡Hola${greetName}! La tasa oficial BCV vigente es ${parts.join(' · ')}.${calc} ¿Deseas que te enviemos los datos de pago o una cotización formal?`
-            };
+            const cleanCalc = calc.replace(/\*\*/g, '');
+            return done('Tasa BCV USD/EUR', `${greet} con la tasa oficial BCV vigente:\n• ${parts.join(' · ')}${cleanCalc}${closeLine(useTu ? '¿Deseas que te comparta los datos de pago o una cotización formal?' : '¿Desea que le compartamos los datos de pago o preparemos una cotización formal?')}`);
           }
         }
 
-        // 3) Métodos de pago (incluye Venezuela, transferencias, Pago Móvil, Zelle y Binance)
+        // 4) Métodos de pago
         if (/\b(pago movil|pagomovil|zelle|binance|transferencia|como pago|donde pago|datos de pago|cuenta bancaria|banco|metodo(?:s)? de pago|forma(?:s)? de pago|medio(?:s)? de pago|aceptan pago|pagar en venezuela|pagar|pagos|cobro|factura(?:cion)?)\b/.test(nq)) {
           const methods = [];
           if (pay.pmPhone || (pay.pmId && pay.pmBank)) methods.push(`• Pago Móvil: ${pay.pmBank || 'Banco'} · ${pay.pmPhone || ''} · ${pay.pmId || ''}`.trim());
           if (pay.transfer) methods.push(`• Transferencia bancaria: ${pay.transfer}`);
           if (pay.zelle) methods.push(`• Zelle: ${pay.zelle}`);
           if (pay.binance) methods.push(`• Binance Pay: ${pay.binance}`);
-          const bcvLine = bcvUsd > 0 ? `\nTasa oficial BCV vigente: USD ${bcvUsd.toFixed(4)} Bs./USD${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(4)} Bs./EUR` : ''}.` : '';
+          const bcvLine = bcvUsd > 0 ? `\n\nTasa oficial BCV vigente: USD ${bcvUsd.toFixed(4)} Bs./USD${bcvEur > 0 ? ` · EUR ${bcvEur.toFixed(4)} Bs./EUR` : ''}.` : '';
           if (methods.length) {
-            return {
-              matched: 'Métodos de pago',
-              text: `¡Con gusto${greetName}! Estos son los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${bcvLine}\nAl realizar tu pago, envíanos el comprobante por aquí para verificarlo.`
-            };
+            return done('Métodos de pago', `${useTu ? `¡Con mucho gusto${nm}! Estos son` : `Con todo gusto${nm}, le comparto`} los datos oficiales de pago de ${t.name}:\n${methods.join('\n')}${bcvLine}${closeLine(useTu ? 'Al realizar tu pago, envíanos el comprobante por aquí para verificarlo enseguida.' : 'Una vez realizado su pago, puede enviarnos el comprobante por este medio para verificarlo con prioridad.')}`);
           }
-          // Si no hay cuentas cargadas todavía en SaaS/Pagos, verificar si la KB tiene datos reales (no placeholder)
           const payKb = (Array.isArray(ai.kb) ? ai.kb : []).find(it => /pago|zelle|binance|banco/i.test(String((it && it.topic) || '')));
           const isPlaceholder = !payKb || /consulta con el equipo de facturaci[oó]n/i.test(String(payKb.content || ''));
           if (!isPlaceholder) {
-            return {
-              matched: payKb.topic || 'Métodos de pago',
-              text: `¡Con gusto${greetName}! ${String(payKb.content || '').trim()}${bcvLine}\n¿Con qué método prefieres cancelar para confirmar tu pedido?`
-            };
+            return done(payKb.topic || 'Métodos de pago', `${useTu ? `¡Con gusto${nm}!` : `Con mucho gusto${nm}:`} ${String(payKb.content || '').trim()}${bcvLine}${closeLine(useTu ? '¿Con qué método prefieres cancelar para confirmar tu solicitud?' : '¿Con qué método desea realizar su pago para confirmar su solicitud?')}`, { kbTopics: [payKb.topic] });
           }
-          return {
-            matched: 'Métodos de pago',
-            text: `¡Con gusto${greetName}! En ${t.name} procesamos pagos en Bolívares (tasa oficial BCV) y divisas.${bcvLine}\nPara enviarte los datos bancarios vigentes y emitir tu factura, indícanos el monto y si prefieres Pago Móvil, transferencia bancaria, Zelle o Binance Pay.`,
+          return done('Métodos de pago', `${useTu ? `¡Con mucho gusto${nm}! En ${t.name} procesamos pagos` : `Con todo gusto${nm}. En ${t.name} gestionamos pagos`} en Bolívares (tasa oficial BCV) y divisas.${bcvLine}${useTu ? '\nPara enviarte los datos bancarios exactos y tu factura, indícame el monto y si prefieres Pago Móvil, transferencia, Zelle o Binance Pay.' : '\nPara facilitarle los datos bancarios exactos y su factura, indíquenos por favor el monto y si prefiere Pago Móvil, transferencia, Zelle o Binance Pay.'}`, {
             adminHint: 'Aún no has cargado tus cuentas en SaaS → Marca Blanca & Pagos (ni editado "Métodos de Pago Corporativos" en la Base de Conocimiento).'
-          };
+          });
         }
 
-        // 4) Catálogo de productos
+        // 5) Catálogo de productos y precios
         const catalog = Array.isArray(ext.catalog) ? ext.catalog : [];
-        if (catalog.length && /\b(precio|costo|cuanto cuesta|plan|paquete|catalogo|servicio|producto|valor|tarifa)\b/.test(nq)) {
-          const stop = new Set(['el','la','los','las','de','del','en','para','por','con','que','cual','precio','costo','cuanto','cuesta','plan','paquete','catalogo','un','una','mi','tu','me']);
+        if (catalog.length && /\b(precio|costo|cuanto cuesta|plan|paquete|catalogo|servicio|producto|valor|tarifa|planes)\b/.test(nq)) {
+          const stop = new Set(['el','la','los','las','de','del','en','para','por','con','que','cual','precio','costo','cuanto','cuesta','plan','paquete','catalogo','un','una','mi','tu','me','indica','dame']);
           const qTokens = nq.split(' ').filter(w => w.length >= 3 && !stop.has(w));
-          let best = catalog.slice(0, 3);
+          let best = catalog.slice(0, lenStyle === 'detallada' ? 6 : 4);
           if (qTokens.length) {
             const scored = catalog.map(p => {
               const hay = norm(`${p.name} ${p.desc || ''} ${p.category || ''}`);
               const score = qTokens.reduce((s, tok) => s + (hay.includes(tok) ? 1 : 0), 0);
               return { p, score };
             }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
-            if (scored.length) best = scored.slice(0, 3).map(x => x.p);
+            if (scored.length) best = scored.slice(0, 4).map(x => x.p);
           }
           const lines = best.map(p => {
             const priceUsd = Number(p.priceUsd || 0);
             const bsTxt = bcvUsd > 0 ? ` / ${(priceUsd * bcvUsd).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.` : '';
-            return `• ${p.name}: $${priceUsd.toFixed(2)}${bsTxt}`;
+            const dsc = (lenStyle === 'detallada' && p.desc) ? ` — ${String(p.desc).slice(0, 90)}` : '';
+            return `• ${p.name}: $${priceUsd.toFixed(2)}${bsTxt}${dsc}`;
           });
-          return {
-            matched: 'Catálogo oficial',
-            text: `¡Claro${greetName}! Aquí tienes las opciones vigentes de ${t.name}:\n${lines.join('\n')}\n¿Te preparo una cotización en PDF con alguno de estos servicios?`
-          };
+          return done('Catálogo oficial', `${useTu ? `¡Claro${nm}! Aquí tienes` : `Con mucho gusto${nm}, le presento`} las opciones vigentes de ${t.name}:\n${lines.join('\n')}${closeLine(useTu ? '¿Te gustaría que te prepare una cotización formal en PDF con alguno de estos planes?' : '¿Desea que le preparemos una cotización formal en PDF con alguna de estas opciones?')}`);
         }
 
-        // 5) Base de Conocimiento oficial + FAQ local (soporta topic/content y title/body)
+        // 6) Horarios / ubicación
+        if (/\b(horario|hora|abiertos|atienden|abren|cierran|sabado|domingo|ubicacion|donde estan|direccion)\b/.test(nq) && ai.hours) {
+          return done('Horario de atención', `${useTu ? `¡Hola${nm}! Nuestro horario de atención en ${t.name} es:` : `Con mucho gusto${nm}. Nuestro horario de atención en ${t.name} es:`} ${ai.hours}.${closeLine(useTu ? '¿En qué más puedo ayudarte hoy?' : '¿En qué más podemos servirle hoy?')}`);
+        }
+
+        // 7) Base de Conocimiento (top 2 rankeadas con stemming simple)
         const kbList = Array.isArray(ai.kb) ? ai.kb.slice() : [];
         try {
           const localKb = JSON.parse(localStorage.getItem('pulseflow_local_kb_v1') || '[]');
@@ -47271,52 +48494,42 @@
           }
         } catch (_) {}
         if (kbList.length && nq.length >= 3) {
-          const stop = new Set(['hola','buenos','dias','tardes','noches','como','esta','puedo','quiero','tengo','una','uno','unos','unas','para','con','por','que','cual','donde','cuando','favor','gracias','desde','sobre','este','esta','esto']);
+          const stop = new Set(['hola','buenos','buenas','dias','tardes','noches','como','esta','puedo','quiero','tengo','una','uno','unos','unas','para','con','por','que','cual','donde','cuando','favor','gracias','desde','sobre','este','esta','esto','explicar','explicame','amablemente']);
           const tokens = nq.split(' ').filter(w => w.length >= 3 && !stop.has(w));
           if (tokens.length) {
-            let bestItem = null, bestScore = 0;
-            for (const item of kbList) {
-              const hay = norm(`${item.topic || ''} ${item.content || ''}`);
-              const score = tokens.reduce((acc, tk) => acc + (hay.includes(tk) ? (norm(item.topic || '').includes(tk) ? 2 : 1) : 0), 0);
-              if (score > bestScore) { bestScore = score; bestItem = item; }
-            }
-            if (bestItem && bestScore >= 2) {
-              return {
-                matched: bestItem.topic || 'Base de conocimiento',
-                text: `¡Hola${greetName}! Respecto a ${bestItem.topic}: ${String(bestItem.content || '').trim()}\n¿Te gustaría confirmar algún otro detalle?`
-              };
+            const scored = kbList.map(item => {
+              const nt = norm(item.topic || '');
+              const nc = norm(item.content || '');
+              let score = (nt && nq.includes(nt)) ? 5 : 0;
+              tokens.forEach(tk => {
+                const stem = tk.length >= 5 ? tk.slice(0, tk.length - 1) : tk;
+                if (nt.includes(tk)) score += 2.5;
+                else if (stem.length >= 4 && nt.includes(stem)) score += 1.5;
+                else if (nc.includes(tk)) score += 1.1;
+              });
+              return { item, score };
+            }).filter(x => x.score >= 2).sort((a, b) => b.score - a.score);
+            if (scored.length) {
+              const topHits = scored.slice(0, lenStyle === 'detallada' ? 2 : 1).map(x => x.item);
+              const body = topHits.length === 1
+                ? `${useTu ? `¡Hola${nm}! Con respecto a` : `Con mucho gusto${nm}, respecto a`} **${topHits[0].topic}**: ${String(topHits[0].content || '').trim()}`
+                : topHits.map(it => `• **${it.topic}**: ${String(it.content || '').trim()}`).join('\n');
+              return done(topHits[0].topic || 'Base de conocimiento', `${body.replace(/\*\*/g, '')}${closeLine(useTu ? '¿Hay algún otro detalle que desees confirmar?' : '¿Desea confirmar algún otro detalle o realizar otra consulta?')}`, { kbTopics: topHits.map(x => x.topic) });
             }
           }
         }
 
-        // 6) Horarios / ubicación
-        if (/\b(horario|hora|abiertos|atienden|abren|cierran|sabado|domingo)\b/.test(nq) && ai.hours) {
-          return {
-            matched: 'Horario de atención',
-            text: `¡Hola${greetName}! Nuestro horario de atención en ${t.name} es: ${ai.hours}. ¿En qué te podemos ayudar hoy?`
-          };
-        }
-
-        // 7) Saludo / agradecimiento
+        // 8) Saludo / agradecimiento / despedida
         if (/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|saludos|hey)\b/.test(nq)) {
-          return {
-            matched: 'Saludo contextual',
-            text: `¡Hola${greetName}! Bienvenido a ${t.name}. Con gusto te asisto con cotizaciones, tasa BCV, pagos o soporte técnico. ¿Qué necesitas hoy?`
-          };
+          return done('Saludo cordial', `${greet} en ${t.name}${eSpark}. ${useTu ? 'Puedo asistirte con cotizaciones, tasa oficial BCV, métodos de pago o soporte técnico.' : 'Puedo asistirle con cotizaciones, tasa oficial BCV, métodos de pago o soporte técnico.'}${closeLine(useTu ? '¿En qué te puedo apoyar hoy?' : '¿En qué podemos ayudarle el día de hoy?')}`);
         }
-        if (/\b(gracias|excelente|perfecto|listo|genial|muy bien)\b/.test(nq)) {
-          return {
-            matched: 'Cierre cordial',
-            text: `¡A ti${greetName}! En ${t.name} estamos siempre a la orden. Si necesitas algo más, escríbenos por aquí cuando quieras.`
-          };
+        if (/\b(gracias|muchas gracias|excelente|perfecto|listo|genial|muy bien|muy amable|hasta luego|adios|feliz dia)\b/.test(nq)) {
+          return done('Cierre cordial', `${useTu ? `¡Muchas gracias a ti${nm}!` : `¡Muchas gracias a usted${nm}!`}${eSmile} ${useTu ? `En ${t.name} estamos siempre a la orden. Si necesitas algo más, escríbenos cuando gustes.` : `En ${t.name} quedamos siempre a su entera disposición. Será un placer asistirle nuevamente cuando lo necesite.`}`);
         }
 
-        // 8) Respuesta profesional guiada
+        // 9) Respuesta profesional guiada
         const areaTxt = chatCtx && chatCtx.area ? ` en el área de ${chatCtx.area}` : '';
-        return {
-          matched: 'Asistente general',
-          text: `¡Hola${greetName}! Recibimos tu mensaje${areaTxt} en ${t.name}. Ya estamos revisando los detalles para darte una respuesta precisa. ¿Podrías confirmarnos si se trata de una cotización, verificación de pago o soporte técnico?`
-        };
+        return done('Asistente profesional', `${useTu ? `¡Hola${nm}! Gracias por escribir a ${t.name}${areaTxt}.` : `Gracias por comunicarse con ${t.name}${areaTxt}${nm}.`} ${useTu ? 'Con mucho gusto reviso tu solicitud para darte una respuesta precisa. ¿Podrías indicarme si se trata de una cotización, verificación de pago o soporte técnico?' : 'Con todo gusto revisaremos su solicitud para brindarle una respuesta precisa. ¿Podría indicarnos si desea realizar una cotización, verificar un pago o recibir soporte técnico?'}${closeLine('')}`);
       };
 
       // Detección local de Function Calling para IA Tools (funciona sin API Key)
@@ -49140,7 +50353,7 @@
           if (String(analysis.source || '').includes('Gemini')) {
             kb[existingIdx] = Object.assign({}, kb[existingIdx], entry);
             if (typeof pfSaveAppState === 'function') pfSaveAppState();
-            if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true);
+            if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true, true);
             return { saved: true, updated: true, topic: entry.topic };
           }
           return { saved: true, existed: true, topic: kb[existingIdx].topic };
@@ -49152,7 +50365,7 @@
           if (firstAutoIdx >= 0) kb.splice(firstAutoIdx, 1);
         }
         if (typeof pfSaveAppState === 'function') pfSaveAppState();
-        if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true);
+        if (appState.currentView === 'ai-training' && typeof renderAITraining === 'function') renderAITraining(true, true);
         if (typeof pfRefreshFullPromptPreview === 'function') pfRefreshFullPromptPreview();
 
         // Sincronización con servidor con freno anti-cuota Redis (>= 90s y solo Admin)
