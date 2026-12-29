@@ -2552,6 +2552,7 @@
             pointer-events: none;
         }
         #auth-overlay.pf-auth-launching .pf-auth-stage {
+            animation: none;
             opacity: 0;
             transform: translate3d(0, -14px, 0) scale(0.965);
             transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2871,14 +2872,15 @@
         }
 
         /* =====================================================================
-           v58 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO (#pf-launch-overlay)
+           v58/v59 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO (#pf-launch-overlay)
            100% GPU compositor (transform + opacity). Cero lag en cualquier PC.
            ===================================================================== */
         #pf-launch-overlay {
             position: fixed;
             inset: 0;
             z-index: 95;
-            display: flex;
+            display: none;
+            pointer-events: none;
             align-items: center;
             justify-content: center;
             padding: 1rem;
@@ -2892,6 +2894,13 @@
             contain: strict;
             overflow: hidden;
         }
+        #pf-launch-overlay.hidden {
+            display: none !important;
+            pointer-events: none !important;
+        }
+        #pf-launch-overlay:not(.hidden) {
+            display: flex;
+        }
         html[data-theme="light"] #pf-launch-overlay {
             background:
                 radial-gradient(ellipse 68% 58% at 20% 80%, rgba(16, 185, 129, 0.20), transparent 65%),
@@ -2900,6 +2909,7 @@
         }
         #pf-launch-overlay.is-visible {
             opacity: 1;
+            pointer-events: auto;
             transform: scale(1) translateZ(0);
         }
         #pf-launch-overlay.is-leaving {
@@ -6098,7 +6108,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- v58 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO             -->
+    <!-- v58/v59 · PANTALLA DE ENTRADA EJECUTIVA AL ESPACIO DE TRABAJO         -->
     <!-- ===================================================================== -->
     <div id="pf-launch-overlay" class="hidden" role="status" aria-live="polite" aria-label="Iniciando espacio de trabajo PulseFlow">
         <div id="pf-launch-grid" aria-hidden="true"></div>
@@ -6107,7 +6117,7 @@
                 <span class="pf-launch-sonar" aria-hidden="true"></span>
                 <span class="pf-launch-sonar is-delay" aria-hidden="true"></span>
                 <div class="pf-launch-logo-core">
-                    <img id="pf-launch-logo-img" src="" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="58" height="58">
+                    <img id="pf-launch-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="PulseFlow Enterprise" class="w-full h-full object-cover" width="58" height="58">
                 </div>
             </div>
             <h2 id="pf-launch-title" class="text-lg font-extrabold text-white tracking-tight leading-tight">Preparando tu espacio</h2>
@@ -12320,6 +12330,7 @@
             // Evitar que el navegador muestre el panel desbloqueado al usar Atrás/Adelante (bfcache), sin borrar Google Password Manager
             window.addEventListener('pageshow', () => {
                 if (!pfAuthState.authenticated) {
+                    if (typeof pfHideLaunchOverlayInstant === 'function') pfHideLaunchOverlayInstant();
                     pfSetWorkspaceLocked(true);
                     pfSyncLoginClearBtn();
                 }
@@ -13096,6 +13107,7 @@
             pfSaveSessionToken('');
             pfBindManualLoginGuard();
             try { renderUserWidgets(); } catch (_) {}
+            if (typeof pfHideLaunchOverlayInstant === 'function') pfHideLaunchOverlayInstant();
             pfSetWorkspaceLocked(true);
             pfSyncLoginClearBtn();
 
