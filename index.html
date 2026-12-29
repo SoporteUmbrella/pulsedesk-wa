@@ -6706,6 +6706,191 @@
             color: inherit;
             font-variant-numeric: tabular-nums;
         }
+
+        /* =====================================================================
+           v64 · PERFIL & AJUSTES DE MI PÁGINA (FOTO REAL + PREFERENCIAS)
+                 + ELIMINACIÓN DEFINITIVA SINCRONIZADA (WA / TG / IG)
+           ===================================================================== */
+        .pf-user-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px;
+            display: block;
+        }
+        #sidebar-user-card-trigger {
+            cursor: pointer;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
+        }
+        #sidebar-user-card-trigger:hover {
+            background-color: rgba(16, 185, 129, 0.10);
+        }
+        html[data-theme="light"] #sidebar-user-card-trigger:hover {
+            background-color: #e6f5ee;
+        }
+        #header-user-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #059669;
+            flex-shrink: 0;
+        }
+        .pf-bubble-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            align-self: flex-end;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            background: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        /* Tabs dentro de #modal-user-profile */
+        .pf-prof-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.3rem;
+            padding: 0.3rem;
+            border-radius: 0.9rem;
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        html[data-theme="light"] .pf-prof-tabs {
+            background: #f1f6f4 !important;
+            border-color: #d2dfd9 !important;
+        }
+        .pf-prof-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.48rem 0.55rem;
+            border-radius: 0.65rem;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .pf-prof-tab-btn:hover { color: #e2e8f0; background: rgba(16, 185, 129, 0.08); }
+        .pf-prof-tab-btn.is-active {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff !important;
+            border-color: rgba(110, 231, 183, 0.45);
+        }
+        html[data-theme="light"] .pf-prof-tab-btn { color: #475569; }
+        html[data-theme="light"] .pf-prof-tab-btn:hover { color: #065f46; background: #e2f3eb; }
+        html[data-theme="light"] .pf-prof-tab-btn.is-active * { color: #ffffff !important; }
+
+        /* Dropzone de foto de perfil */
+        #pf-prof-photo-drop {
+            border: 1.5px dashed rgba(52, 211, 153, 0.38);
+            background: rgba(13, 17, 16, 0.72);
+            border-radius: 1rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        #pf-prof-photo-drop.is-drag {
+            border-color: #10b981;
+            background: rgba(6, 78, 59, 0.32);
+        }
+        html[data-theme="light"] #pf-prof-photo-drop {
+            background: #f4f9f6 !important;
+            border-color: rgba(5, 150, 105, 0.42) !important;
+        }
+        html[data-theme="light"] #pf-prof-photo-drop.is-drag {
+            background: #d1fae5 !important;
+        }
+        .pf-accent-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .pf-accent-swatch:hover { transform: scale(1.1); }
+        .pf-accent-swatch.is-active {
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.65);
+        }
+        html[data-theme="light"] .pf-accent-swatch.is-active {
+            border-color: #0f172a;
+        }
+        #modal-user-profile input:not([type="checkbox"]):not([type="file"]),
+        #modal-user-profile select,
+        #modal-user-profile textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        html[data-theme="light"] #modal-user-profile input:not([type="checkbox"]):not([type="file"]),
+        html[data-theme="light"] #modal-user-profile select,
+        html[data-theme="light"] #modal-user-profile textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd8d2 !important;
+        }
+        /* Modo compacto opcional (Ajustes de mi página) */
+        html.pf-compact-mode .pf-chat-row {
+            padding: 0.46rem 0.62rem !important;
+            gap: 0.52rem !important;
+            contain-intrinsic-size: 0 58px;
+        }
+        html.pf-compact-mode #chat-messages-container .pf-msg-row {
+            padding: 0.08rem 0.2rem !important;
+        }
+        html.pf-compact-mode table th,
+        html.pf-compact-mode table td {
+            padding-top: 0.45rem !important;
+            padding-bottom: 0.45rem !important;
+        }
+        /* Sincronización remota dentro de #modal-msg-delete */
+        #pf-del-sync-remote-wrap {
+            background: rgba(12, 74, 110, 0.20);
+            border: 1px solid rgba(56, 189, 248, 0.34);
+            border-radius: 0.85rem;
+            padding: 0.7rem 0.75rem;
+        }
+        html[data-theme="light"] #pf-del-sync-remote-wrap {
+            background: #f0f9ff !important;
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] #pf-del-remote-doc {
+            background: #f8fbfa !important;
+            border-color: #cbd8d2 !important;
+            color: #334155 !important;
+        }
+        @media (max-width: 767px) {
+            #modal-user-profile:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-user-profile > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -7158,19 +7343,21 @@
 
         <!-- Usuario Activo en Sidebar -->
         <div class="p-3 border-t border-slate-800">
-            <div class="bg-slate-800/80 rounded-xl p-2.5 flex items-center gap-2.5">
-                <div class="relative shrink-0"><div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center">--</div><span id="sidebar-shift-dot" class="pf-v44-status-dot" title="Disponible"></span></div>
-                <div class="hidden xl:block min-w-0 flex-1">
-                    <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Sin sesión</p>
-                    <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">No autenticado</p>
-                </div>
-                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-sidebar" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="hidden xl:flex p-1.5 text-amber-300 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
+            <div class="bg-slate-800/80 rounded-xl p-2 flex items-center gap-1.5">
+                <button type="button" id="sidebar-user-card-trigger" onclick="openUserProfileModal('profile')" title="Mi Perfil, Foto y Ajustes de Página" class="flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-lg p-1">
+                    <div class="relative shrink-0"><div id="sidebar-user-avatar" class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center overflow-hidden">--</div><span id="sidebar-shift-dot" class="pf-v44-status-dot" title="Disponible"></span></div>
+                    <div class="hidden xl:block min-w-0 flex-1">
+                        <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Sin sesión</p>
+                        <p id="sidebar-user-role" class="text-[10px] text-emerald-400 font-semibold truncate">No autenticado</p>
+                    </div>
+                </button>
+                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-sidebar" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="hidden xl:flex p-1.5 text-amber-300 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition shrink-0">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 </button>
-                <button type="button" onclick="openChangeOwnPasswordModal()" title="Cambiar mi contraseña" class="hidden xl:flex p-1.5 text-slate-400 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition">
-                    <i class="fa-solid fa-key text-xs"></i>
+                <button type="button" onclick="openUserProfileModal('page')" title="Ajustes de mi página y perfil" class="hidden xl:flex p-1.5 text-slate-400 hover:text-emerald-300 rounded-lg hover:bg-slate-700 transition shrink-0">
+                    <i class="fa-solid fa-gear text-xs"></i>
                 </button>
-                <button type="button" onclick="pfLogout()" title="Cerrar Sesión segura" class="hidden xl:flex p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-700 transition">
+                <button type="button" onclick="pfLogout()" title="Cerrar Sesión segura" class="hidden xl:flex p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-700 transition shrink-0">
                     <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
@@ -7214,7 +7401,8 @@
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
             <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
             <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
-            <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
+            <button type="button" onclick="toggleMobileNav(); openUserProfileModal('profile');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-circle-user w-5"></i> Mi Perfil y Ajustes</button>
+            <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
             <button onclick="toggleMobileNav(); pfLogout();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-rose-400 hover:bg-slate-800"><i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión</button>
         </div>
     </div>
@@ -7242,8 +7430,8 @@
 
             <!-- Controles de Usuario / Sesión -->
             <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="header-user-badge" onclick="openChangeOwnPasswordModal()" title="Cuenta autenticada — pulsa para cambiar tu contraseña" class="hidden md:flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2 py-1.5 transition shrink-0">
-                    <i class="fa-solid fa-user-shield text-emerald-400 text-[11px]"></i>
+                <button type="button" id="header-user-badge" onclick="openUserProfileModal('profile')" title="Mi Perfil, Foto y Ajustes de Página" class="hidden md:flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2 py-1 transition shrink-0">
+                    <span id="header-user-avatar" aria-hidden="true">--</span>
                     <span id="header-user-name" class="hidden 2xl:inline text-xs font-bold text-white max-w-[140px] truncate">—</span>
                     <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
                 </button>
@@ -12890,6 +13078,180 @@
         </div>
     </div>
 
+
+    <!-- Modal: Mi Perfil, Foto & Ajustes de Página (v64) -->
+    <div id="modal-user-profile" onclick="if(event.target===this) closeModal('modal-user-profile')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[84] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-lg w-full shadow-2xl border border-slate-800 overflow-hidden flex flex-col max-h-[90vh] text-xs" onclick="event.stopPropagation()">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-gear text-xs"></i></span>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-white text-sm truncate">Mi Perfil &amp; Ajustes de Página</h3>
+                        <p id="pf-prof-sync-note" class="text-[10px] text-slate-400 truncate">Personaliza tu foto, estado y apariencia local.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-user-profile')" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="px-5 pt-3.5 pb-2 shrink-0">
+                <div class="pf-prof-tabs" role="tablist" aria-label="Ajustes de cuenta y página">
+                    <button type="button" id="pf-prof-tab-profile" role="tab" aria-selected="true" onclick="pfSwitchProfileTab('profile')" class="pf-prof-tab-btn is-active"><i class="fa-solid fa-camera text-[10px]"></i><span>Mi Perfil</span></button>
+                    <button type="button" id="pf-prof-tab-page" role="tab" aria-selected="false" onclick="pfSwitchProfileTab('page')" class="pf-prof-tab-btn"><i class="fa-solid fa-sliders text-[10px]"></i><span>Mi Página</span></button>
+                    <button type="button" id="pf-prof-tab-security" role="tab" aria-selected="false" onclick="pfSwitchProfileTab('security')" class="pf-prof-tab-btn"><i class="fa-solid fa-shield-halved text-[10px]"></i><span>Seguridad</span></button>
+                </div>
+            </div>
+
+            <div class="p-5 pt-2.5 overflow-y-auto flex-1 space-y-4">
+                <!-- TAB 1: MI PERFIL & FOTO -->
+                <div id="pf-prof-panel-profile" class="space-y-4">
+                    <div id="pf-prof-photo-drop" class="p-3.5 flex flex-wrap items-center gap-3.5" ondragover="pfHandleProfPhotoDrag(event, true)" ondragleave="pfHandleProfPhotoDrag(event, false)" ondrop="pfHandleProfPhotoDrop(event)">
+                        <div id="pf-prof-avatar-preview" class="w-16 h-16 rounded-full bg-emerald-600 text-white font-extrabold text-xl flex items-center justify-center overflow-hidden ring-2 ring-emerald-400/50 shrink-0">--</div>
+                        <div class="flex-1 min-w-[160px] space-y-1.5">
+                            <p class="font-bold text-white text-xs">Foto de perfil</p>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Arrastra una imagen o selecciona JPG/PNG/WebP. Se recorta en cuadrado y comprime automáticamente (256×256 px).</p>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer inline-flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-upload text-[10px]"></i><span>Subir foto</span>
+                                    <input id="pf-prof-photo-input" type="file" accept="image/*" onchange="pfHandleProfPhotoSelect(event)" class="hidden">
+                                </label>
+                                <button type="button" id="pf-prof-remove-photo-btn" onclick="pfRemoveProfPhoto()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/35 text-rose-300 font-semibold text-[11px] transition">
+                                    <i class="fa-regular fa-trash-can mr-1"></i>Quitar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="pf-prof-display-name" class="block font-bold text-slate-300 mb-1">Nombre visible</label>
+                            <input id="pf-prof-display-name" type="text" maxlength="60" placeholder="Tu nombre o alias" class="w-full border rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label for="pf-prof-title" class="block font-bold text-slate-300 mb-1">Cargo / Especialidad</label>
+                            <input id="pf-prof-title" type="text" maxlength="60" placeholder="Ej. Soporte Técnico · Ventas" class="w-full border rounded-xl px-3 py-2 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="pf-prof-status" class="block font-bold text-slate-300 mb-1">Estado actual</label>
+                            <select id="pf-prof-status" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="disponible">🟢 Disponible</option>
+                                <option value="ocupado">🟡 Ocupado</option>
+                                <option value="pausa">🟠 En pausa</option>
+                                <option value="ausente">⚪ Ausente</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-300 mb-1.5">Color de acento (avatar)</span>
+                            <div id="pf-prof-accent-row" class="flex items-center gap-2 pt-0.5">
+                                <button type="button" class="pf-accent-swatch is-active" data-pf-accent="#059669" style="background:#059669" onclick="pfSelectProfAccent('#059669')" title="Esmeralda"></button>
+                                <button type="button" class="pf-accent-swatch" data-pf-accent="#0284c7" style="background:#0284c7" onclick="pfSelectProfAccent('#0284c7')" title="Azul"></button>
+                                <button type="button" class="pf-accent-swatch" data-pf-accent="#7c3aed" style="background:#7c3aed" onclick="pfSelectProfAccent('#7c3aed')" title="Violeta"></button>
+                                <button type="button" class="pf-accent-swatch" data-pf-accent="#d97706" style="background:#d97706" onclick="pfSelectProfAccent('#d97706')" title="Ámbar"></button>
+                                <button type="button" class="pf-accent-swatch" data-pf-accent="#e11d48" style="background:#e11d48" onclick="pfSelectProfAccent('#e11d48')" title="Carmesí"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pf-prof-bio" class="block font-bold text-slate-300 mb-1">Firma o nota corta (opcional)</label>
+                        <textarea id="pf-prof-bio" rows="2" maxlength="140" placeholder="Ej. Atención comercial y soporte técnico · Florida (ET)" class="w-full border rounded-xl p-2.5 text-xs leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] bg-[#0d1110] border border-slate-800 rounded-xl p-3">
+                        <div class="truncate"><span class="text-slate-500">Correo:</span> <strong id="pf-prof-email-readonly" class="text-slate-200">—</strong></div>
+                        <div class="truncate"><span class="text-slate-500">Rol:</span> <strong id="pf-prof-role-readonly" class="text-emerald-400">—</strong></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: AJUSTES DE MI PÁGINA -->
+                <div id="pf-prof-panel-page" class="hidden space-y-3.5">
+                    <div>
+                        <label for="pf-page-default-view" class="block font-bold text-slate-300 mb-1">Vista inicial al iniciar sesión</label>
+                        <select id="pf-page-default-view" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="inbox">Bandeja Omnicanal</option>
+                            <option value="pulsedesk">Centro de Incidencias</option>
+                            <option value="dashboard">Mi Panel del Día</option>
+                            <option value="contacts">Directorio CRM</option>
+                            <option value="tasks">Agenda &amp; Tareas</option>
+                            <option value="pipeline">Pipeline Comercial</option>
+                            <option value="payments">Cobros &amp; Pagos</option>
+                            <option value="catalog">Catálogo &amp; Cotizador</option>
+                            <option value="kb">Base de Ayuda &amp; FAQ</option>
+                            <option value="performance">Rendimiento &amp; Turno</option>
+                        </select>
+                        <p class="text-[10px] text-slate-500 mt-1">Si tu rol no tiene acceso a una vista, abrirá automáticamente Bandeja Omnicanal.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0d1110] border border-slate-800">
+                        <div>
+                            <strong class="block text-white text-xs">Tema visual</strong>
+                            <span id="pf-page-theme-label" class="text-[10.5px] text-slate-400">Obsidian Dark activo</span>
+                        </div>
+                        <button type="button" onclick="pfToggleTheme(event); setTimeout(pfSyncProfPageControls, 80);" class="px-3 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                            <i class="pf-theme-icon fa-solid fa-sun text-xs"></i><span class="pf-theme-label">Cambiar</span>
+                        </button>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer">
+                        <input id="pf-page-compact-chk" type="checkbox" class="accent-emerald-500 mt-0.5 w-4 h-4 shrink-0">
+                        <span>
+                            <strong class="block text-white text-xs">Modo compacto</strong>
+                            <span class="text-[10.5px] text-slate-400">Reduce el espaciado en la lista de chats y tablas para mostrar más registros en pantalla.</span>
+                        </span>
+                    </label>
+
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#0d1110] border border-slate-800 cursor-pointer">
+                        <input id="pf-page-show-avatar-bubbles" type="checkbox" checked class="accent-emerald-500 mt-0.5 w-4 h-4 shrink-0">
+                        <span>
+                            <strong class="block text-white text-xs">Mostrar mi foto en mis mensajes enviados</strong>
+                            <span class="text-[10.5px] text-slate-400">Agrega tu foto en miniatura junto a las burbujas que envías en Bandeja Omnicanal.</span>
+                        </span>
+                    </label>
+
+                    <div id="pf-page-brand-shortcut" data-pf-admin-only="saas" class="pf-rbac-hidden p-3 rounded-xl bg-cyan-950/35 border border-cyan-500/35 flex items-center justify-between gap-2" data-pf-rbac-denied="1" aria-hidden="true">
+                        <div class="min-w-0">
+                            <strong class="block text-cyan-300 text-xs">Logo y Marca Blanca de la Empresa</strong>
+                            <span class="text-[10px] text-slate-400">Configura el logo, nombre y color principal del panel.</span>
+                        </div>
+                        <button type="button" onclick="closeModal('modal-user-profile'); switchView('saas');" class="px-3 py-1.5 rounded-lg bg-cyan-900/60 hover:bg-cyan-800 text-cyan-100 border border-cyan-500/40 font-bold text-[10.5px] shrink-0 transition">Abrir</button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SEGURIDAD -->
+                <div id="pf-prof-panel-security" class="hidden space-y-3">
+                    <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 text-[11px] text-slate-300">
+                        <i class="fa-solid fa-lock text-emerald-400 mr-1.5"></i>Al actualizar tu contraseña se cierran automáticamente las sesiones abiertas en otros dispositivos.
+                    </div>
+                    <form id="pf-prof-sec-form" onsubmit="pfSubmitProfilePasswordChange(event)" class="space-y-3">
+                        <div>
+                            <label for="pf-prof-sec-current" class="block font-semibold text-slate-300 mb-1">Contraseña actual</label>
+                            <input id="pf-prof-sec-current" type="password" required autocomplete="current-password" class="w-full border rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label for="pf-prof-sec-new" class="block font-semibold text-slate-300 mb-1">Nueva contraseña segura</label>
+                            <input id="pf-prof-sec-new" type="password" required minlength="10" autocomplete="new-password" oninput="pfRenderPwChecklist(this.value, 'pf-prof-sec-checklist')" class="w-full border rounded-xl px-3 py-2 text-xs">
+                            <div id="pf-prof-sec-checklist" class="mt-1.5 text-[10px] text-slate-400"></div>
+                        </div>
+                        <div>
+                            <label for="pf-prof-sec-confirm" class="block font-semibold text-slate-300 mb-1">Confirmar nueva contraseña</label>
+                            <input id="pf-prof-sec-confirm" type="password" required minlength="10" autocomplete="new-password" class="w-full border rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs transition">Actualizar Contraseña</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 bg-[#0d1110] border-t border-slate-800 flex items-center justify-end gap-2 shrink-0">
+                <button type="button" onclick="closeModal('modal-user-profile')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cerrar</button>
+                <button type="button" id="pf-prof-save-btn" onclick="pfSaveUserProfile()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold inline-flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-floppy-disk"></i><span>Guardar cambios</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Usuario: Cambiar mi propia contraseña -->
     <div id="modal-change-own-password" onclick="if(event.target===this) closeModal('modal-change-own-password')" class="hidden fixed inset-0 bg-black/80 z-[82] flex items-center justify-center p-4">
         <div class="bg-[#070908] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-xs">
@@ -13032,21 +13394,37 @@
             </div>
             <div class="p-5 space-y-3">
                 <p id="pf-del-modal-desc" class="text-slate-300 leading-relaxed">Elige cómo deseas eliminar este mensaje en PulseFlow CRM:</p>
-                <div id="pf-del-remote-warn" class="hidden p-2.5 rounded-xl bg-amber-950/45 border border-amber-500/40 text-amber-200 text-[11px] leading-snug">
-                    <i class="fa-solid fa-circle-info mr-1"></i>Nota: Meta WhatsApp / Telegram conservan la copia ya entregada en el teléfono del cliente; el cambio aplica a tu Bandeja PulseFlow y Centro JSON.
+                <div id="pf-del-sync-remote-wrap" class="hidden space-y-2 text-[11px]">
+                    <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                        <input id="pf-del-sync-remote-chk" type="checkbox" checked class="accent-emerald-500 mt-0.5 w-4 h-4 shrink-0">
+                        <span class="min-w-0">
+                            <strong class="block text-white">Sincronizar eliminación con el canal remoto</strong>
+                            <span id="pf-del-sync-channel-note" class="block text-[10.5px] text-slate-300 leading-snug mt-0.5">Al eliminar definitivamente, enviará la solicitud de borrado al canal (WhatsApp / Telegram / Instagram).</span>
+                        </span>
+                    </label>
+                    <details id="pf-del-remote-doc" class="rounded-lg bg-black/35 border border-slate-700/70 p-2 text-[10px] text-slate-300">
+                        <summary class="cursor-pointer font-bold text-sky-300 select-none">Ver soporte real por canal / API</summary>
+                        <div id="pf-del-remote-doc-body" class="mt-1.5 space-y-1 leading-snug">
+                            <p>• <strong>Telegram:</strong> soporte nativo vía <code>deleteMessage</code> (generalmente dentro de las primeras 48 h).</p>
+                            <p>• <strong>WhatsApp:</strong> la Cloud API oficial de Meta no permite anular mensajes entregados; funciona si tu <code>/api/wa-bridge</code> usa un puente WA Web compatible (Baileys / Evolution API) con <code>action: "delete_message"</code>.</p>
+                            <p>• <strong>Instagram:</strong> la Messaging API oficial de Meta no permite anular DMs enviados por API; se envía <code>POST /api/ig-bridge</code> con <code>action: "delete_message"</code> si tu puente lo admite.</p>
+                        </div>
+                    </details>
                 </div>
+                <div id="pf-del-remote-warn" class="hidden p-2.5 rounded-xl bg-amber-950/45 border border-amber-500/40 text-amber-200 text-[10.5px] leading-snug"></div>
+                <div id="pf-del-last-report" class="hidden p-2.5 rounded-xl bg-[#0d1110] border border-slate-700 text-[10.5px] text-slate-200 leading-snug"></div>
                 <button type="button" onclick="pfConfirmDeleteMsgs('soft')" class="pf-del-opt w-full text-left p-3 rounded-xl bg-[#0d1110] hover:bg-amber-950/40 border border-slate-800 hover:border-amber-500/40 transition flex items-start gap-2.5">
                     <i class="fa-solid fa-ban text-amber-400 mt-0.5 shrink-0"></i>
                     <span>
                         <strong class="block text-white">Marcar como &ldquo;Mensaje eliminado&rdquo;</strong>
-                        <span class="text-[10.5px] text-slate-400">Oculta el contenido pero deja rastro visible del horario en la línea de tiempo.</span>
+                        <span class="text-[10.5px] text-slate-400">Oculta el contenido solo en PulseFlow dejando rastro del horario en la línea de tiempo.</span>
                     </span>
                 </button>
-                <button type="button" onclick="pfConfirmDeleteMsgs('hard')" class="pf-del-opt w-full text-left p-3 rounded-xl bg-rose-950/35 hover:bg-rose-950/65 border border-rose-500/35 hover:border-rose-500/65 transition flex items-start gap-2.5">
+                <button type="button" id="pf-del-hard-btn" onclick="pfConfirmDeleteMsgs('hard')" class="pf-del-opt w-full text-left p-3 rounded-xl bg-rose-950/35 hover:bg-rose-950/65 border border-rose-500/35 hover:border-rose-500/65 transition flex items-start gap-2.5">
                     <i class="fa-solid fa-trash-can text-rose-400 mt-0.5 shrink-0"></i>
                     <span>
                         <strong class="block text-rose-200">Eliminar definitivamente del chat</strong>
-                        <span class="text-[10.5px] text-slate-400">Borra el registro por completo de la conversación y del JSON sincronizado.</span>
+                        <span class="text-[10.5px] text-slate-400">Borra el mensaje del chat, del JSON, evita que reaparezca en polling e intenta borrarlo en el canal remoto si marcaste la casilla arriba.</span>
                     </span>
                 </button>
             </div>
@@ -13960,7 +14338,7 @@
                 try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI:', e); }
                 pfSetWorkspaceLocked(false);
                 try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
-                try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+                try { switchView(pfGetPreferredStartView()); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
                 try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
                 if (window.pfAuthWaveCtrl && typeof window.pfAuthWaveCtrl.pause === 'function') window.pfAuthWaveCtrl.pause();
                 pfSchedulePostLoginBackgroundTasks();
@@ -14024,7 +14402,7 @@
                     await pfNextPaint();
                     if (myToken !== pfLaunchToken) return;
                     try { renderAll(); } catch (e) { console.warn('[PulseFlow] renderAll:', e); }
-                    try { switchView('inbox'); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
+                    try { switchView(pfGetPreferredStartView()); } catch (e) { console.warn('[PulseFlow] switchView:', e); }
                     try { pfApplyRbacMenuVisibility(); } catch (e) { console.warn('[PulseFlow] RBAC UI post:', e); }
                     await pfNextPaint();
                     if (myToken !== pfLaunchToken) return;
@@ -14063,7 +14441,7 @@
                     pfHideLaunchOverlayInstant();
                     document.body.classList.remove('pf-locked');
                     if (authOv) authOv.classList.add('hidden');
-                    try { renderAll(); switchView('inbox'); } catch (_) {}
+                    try { renderAll(); switchView(pfGetPreferredStartView()); } catch (_) {}
                     pfSchedulePostLoginBackgroundTasks();
                 }
             })();
@@ -14357,19 +14735,315 @@
                 .map(t => `<option value="${t.id}" ${t.id === appState.currentTenantId ? 'selected' : ''}>${t.name}</option>`).join('');
         }
 
+        // =====================================================================
+        // v64 · PERFIL DE USUARIO, FOTO COMPRIMIDA (256x256) Y AJUSTES PÁGINA
+        // =====================================================================
+        const PF_USER_PROFILES_KEY = 'pf_user_profiles_v1';
+        let pfProfileDraftPhoto = null; // undefined = sin cambio, '' = quitada, 'data:...' = nueva
+        let pfProfileDraftAccent = '#059669';
+
+        function pfGetUserProfileKey(userObj = null) {
+            const u = userObj || (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+            if (!u) return 'anon';
+            return String(u.email || u.id || 'anon').trim().toLowerCase();
+        }
+        function pfLoadAllUserProfiles() {
+            try { return JSON.parse(localStorage.getItem(PF_USER_PROFILES_KEY) || '{}') || {}; } catch (_) { return {}; }
+        }
+        function pfGetUserProfile(userObj = null) {
+            const all = pfLoadAllUserProfiles();
+            const k = pfGetUserProfileKey(userObj);
+            const rec = (all && all[k] && typeof all[k] === 'object') ? all[k] : {};
+            return {
+                photoDataUrl: typeof rec.photoDataUrl === 'string' ? rec.photoDataUrl : '',
+                displayName: typeof rec.displayName === 'string' ? rec.displayName : '',
+                title: typeof rec.title === 'string' ? rec.title : '',
+                bio: typeof rec.bio === 'string' ? rec.bio : '',
+                accent: typeof rec.accent === 'string' && /^#[0-9a-f]{6}$/i.test(rec.accent) ? rec.accent : '#059669',
+                status: typeof rec.status === 'string' ? rec.status : 'disponible',
+                defaultView: typeof rec.defaultView === 'string' ? rec.defaultView : 'inbox',
+                compactMode: Boolean(rec.compactMode),
+                showAvatarInBubbles: rec.showAvatarInBubbles !== false
+            };
+        }
+        window.pfGetUserProfile = pfGetUserProfile;
+
+        function pfSaveUserProfileObj(patch, userObj = null) {
+            const all = pfLoadAllUserProfiles();
+            const k = pfGetUserProfileKey(userObj);
+            all[k] = Object.assign({}, pfGetUserProfile(userObj), patch || {});
+            try { localStorage.setItem(PF_USER_PROFILES_KEY, JSON.stringify(all)); } catch (e) {
+                showToast('No se pudo guardar localmente (espacio lleno). Usa una imagen más ligera.', 'warning');
+                return false;
+            }
+            return true;
+        }
+
+        function pfApplyUserPagePrefs() {
+            const isAuthed = typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && pfAuthState.user;
+            const prof = isAuthed ? pfGetUserProfile(pfAuthState.user) : null;
+            document.documentElement.classList.toggle('pf-compact-mode', Boolean(prof && prof.compactMode));
+        }
+        window.pfApplyUserPagePrefs = pfApplyUserPagePrefs;
+
+        function pfGetPreferredStartView() {
+            const isAuthed = typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && pfAuthState.user;
+            if (!isAuthed) return 'inbox';
+            const desired = pfGetUserProfile(pfAuthState.user).defaultView || 'inbox';
+            if (typeof pfCanAccessView === 'function' && !pfCanAccessView(desired)) return 'inbox';
+            return document.getElementById(`view-${desired}`) ? desired : 'inbox';
+        }
+
+        function pfRenderAvatarIntoEl(el, prof, fallbackName) {
+            if (!el) return;
+            const name = (prof && prof.displayName) || fallbackName || 'U';
+            const photo = prof && prof.photoDataUrl;
+            const accent = (prof && prof.accent) || '#059669';
+            if (photo && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(photo)) {
+                el.style.background = accent;
+                el.innerHTML = `<img src="${photo}" alt="${escapeHtml(name)}" class="pf-user-avatar-img">`;
+            } else {
+                el.style.background = accent;
+                el.textContent = getInitials(name);
+            }
+        }
+
+        function pfRenderProfilePreviewAvatar(photoUrl, accent, name) {
+            const el = document.getElementById('pf-prof-avatar-preview');
+            const rmBtn = document.getElementById('pf-prof-remove-photo-btn');
+            if (!el) return;
+            if (photoUrl && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(photoUrl)) {
+                el.style.background = accent || '#059669';
+                el.innerHTML = `<img src="${photoUrl}" alt="Vista previa" class="pf-user-avatar-img">`;
+                if (rmBtn) rmBtn.classList.remove('hidden');
+            } else {
+                el.style.background = accent || '#059669';
+                el.textContent = getInitials(name || 'U');
+                if (rmBtn) rmBtn.classList.add('hidden');
+            }
+        }
+
+        function pfSelectProfAccent(hex) {
+            pfProfileDraftAccent = hex || '#059669';
+            document.querySelectorAll('#pf-prof-accent-row .pf-accent-swatch').forEach(b => {
+                b.classList.toggle('is-active', b.getAttribute('data-pf-accent') === pfProfileDraftAccent);
+            });
+            const u = getCurrentUser();
+            const cur = pfGetUserProfile(u);
+            const photoNow = pfProfileDraftPhoto !== null ? pfProfileDraftPhoto : cur.photoDataUrl;
+            const nameNow = document.getElementById('pf-prof-display-name')?.value || cur.displayName || u.name;
+            pfRenderProfilePreviewAvatar(photoNow, pfProfileDraftAccent, nameNow);
+        }
+
+        function pfCompressAvatarFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !/^image\//i.test(file.type || '')) {
+                    reject(new Error('Selecciona una imagen válida (JPG, PNG o WebP).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Archivo de imagen dañado o no compatible.'));
+                    img.onload = () => {
+                        const size = 256;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        const side = Math.min(img.width, img.height);
+                        const sx = Math.max(0, (img.width - side) / 2);
+                        const sy = Math.max(0, (img.height - side) / 2);
+                        ctx.fillStyle = '#070908';
+                        ctx.fillRect(0, 0, size, size);
+                        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                        let dataUrl = '';
+                        try { dataUrl = canvas.toDataURL('image/webp', 0.84); } catch (_) {}
+                        if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = String(reader.result || '');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function pfApplyAvatarFile(file) {
+            try {
+                const dataUrl = await pfCompressAvatarFile(file);
+                pfProfileDraftPhoto = dataUrl;
+                const u = getCurrentUser();
+                const nameNow = document.getElementById('pf-prof-display-name')?.value || u.name;
+                pfRenderProfilePreviewAvatar(dataUrl, pfProfileDraftAccent, nameNow);
+                const note = document.getElementById('pf-prof-sync-note');
+                if (note) note.textContent = 'Foto lista · Pulsa "Guardar cambios" para aplicarla en toda la página.';
+                showToast('Foto cargada y optimizada. Pulsa Guardar cambios.', 'success');
+            } catch (err) {
+                showToast(err && err.message ? err.message : 'Error procesando imagen.', 'error');
+            }
+        }
+
+        function pfHandleProfPhotoSelect(ev) {
+            const file = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (file) pfApplyAvatarFile(file);
+            if (ev && ev.target) ev.target.value = '';
+        }
+        function pfHandleProfPhotoDrag(ev, active) {
+            ev.preventDefault();
+            document.getElementById('pf-prof-photo-drop')?.classList.toggle('is-drag', Boolean(active));
+        }
+        function pfHandleProfPhotoDrop(ev) {
+            ev.preventDefault();
+            document.getElementById('pf-prof-photo-drop')?.classList.remove('is-drag');
+            const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+            if (file) pfApplyAvatarFile(file);
+        }
+        function pfRemoveProfPhoto() {
+            pfProfileDraftPhoto = '';
+            const u = getCurrentUser();
+            const nameNow = document.getElementById('pf-prof-display-name')?.value || u.name;
+            pfRenderProfilePreviewAvatar('', pfProfileDraftAccent, nameNow);
+        }
+
+        function pfSyncProfPageControls() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const lbl = document.getElementById('pf-page-theme-label');
+            if (lbl) lbl.textContent = isLight ? 'Daylight Emerald Pro (Claro)' : 'Obsidian Emerald Pro (Oscuro)';
+            const sel = document.getElementById('pf-page-default-view');
+            if (sel && typeof pfCanAccessView === 'function') {
+                Array.from(sel.options).forEach(opt => {
+                    opt.hidden = !pfCanAccessView(opt.value);
+                });
+            }
+        }
+
+        function pfSwitchProfileTab(tab) {
+            const valid = ['profile', 'page', 'security'];
+            const active = valid.includes(tab) ? tab : 'profile';
+            valid.forEach(k => {
+                document.getElementById(`pf-prof-panel-${k}`)?.classList.toggle('hidden', k !== active);
+                const b = document.getElementById(`pf-prof-tab-${k}`);
+                if (b) {
+                    b.classList.toggle('is-active', k === active);
+                    b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+                }
+            });
+            const saveBtn = document.getElementById('pf-prof-save-btn');
+            if (saveBtn) saveBtn.classList.toggle('hidden', active === 'security');
+            if (active === 'page') pfSyncProfPageControls();
+        }
+
+        function openUserProfileModal(startTab = 'profile') {
+            if (!pfAuthState.authenticated || !pfAuthState.user) return;
+            const u = pfAuthState.user;
+            const prof = pfGetUserProfile(u);
+            pfProfileDraftPhoto = null;
+            pfProfileDraftAccent = prof.accent || '#059669';
+            document.getElementById('pf-prof-display-name').value = prof.displayName || u.name || '';
+            document.getElementById('pf-prof-title').value = prof.title || '';
+            document.getElementById('pf-prof-bio').value = prof.bio || '';
+            document.getElementById('pf-prof-status').value = prof.status || 'disponible';
+            document.getElementById('pf-prof-email-readonly').textContent = u.email || '—';
+            document.getElementById('pf-prof-role-readonly').textContent = u.role || '—';
+            document.getElementById('pf-page-default-view').value = prof.defaultView || 'inbox';
+            document.getElementById('pf-page-compact-chk').checked = Boolean(prof.compactMode);
+            document.getElementById('pf-page-show-avatar-bubbles').checked = prof.showAvatarInBubbles !== false;
+            document.getElementById('pf-prof-sec-current').value = '';
+            document.getElementById('pf-prof-sec-new').value = '';
+            document.getElementById('pf-prof-sec-confirm').value = '';
+            if (typeof pfRenderPwChecklist === 'function') pfRenderPwChecklist('', 'pf-prof-sec-checklist');
+            const note = document.getElementById('pf-prof-sync-note');
+            if (note) note.textContent = 'Personaliza tu foto, estado y apariencia local.';
+            pfSelectProfAccent(pfProfileDraftAccent);
+            pfRenderProfilePreviewAvatar(prof.photoDataUrl, pfProfileDraftAccent, prof.displayName || u.name);
+            pfSyncProfPageControls();
+            pfSwitchProfileTab(startTab);
+            if (typeof pfApplyRbacMenuVisibility === 'function') pfApplyRbacMenuVisibility();
+            openModal('modal-user-profile');
+        }
+        window.openUserProfileModal = openUserProfileModal;
+
+        function pfSaveUserProfile() {
+            if (!pfAuthState.authenticated || !pfAuthState.user) return;
+            const cur = pfGetUserProfile(pfAuthState.user);
+            const patch = {
+                displayName: (document.getElementById('pf-prof-display-name')?.value || '').trim().slice(0, 60),
+                title: (document.getElementById('pf-prof-title')?.value || '').trim().slice(0, 60),
+                bio: (document.getElementById('pf-prof-bio')?.value || '').trim().slice(0, 140),
+                status: document.getElementById('pf-prof-status')?.value || 'disponible',
+                accent: pfProfileDraftAccent || '#059669',
+                defaultView: document.getElementById('pf-page-default-view')?.value || 'inbox',
+                compactMode: Boolean(document.getElementById('pf-page-compact-chk')?.checked),
+                showAvatarInBubbles: Boolean(document.getElementById('pf-page-show-avatar-bubbles')?.checked),
+                photoDataUrl: pfProfileDraftPhoto !== null ? pfProfileDraftPhoto : cur.photoDataUrl
+            };
+            if (!pfSaveUserProfileObj(patch, pfAuthState.user)) return;
+            if (typeof pfSetShiftStatus === 'function') {
+                try {
+                    const sAll = JSON.parse(localStorage.getItem('pulseflow_shift_prefs_v1') || '{}') || {};
+                    const sk = String(pfAuthState.user.email || pfAuthState.user.id || 'anon').toLowerCase();
+                    sAll[sk] = Object.assign({}, sAll[sk] || {}, { status: patch.status });
+                    localStorage.setItem('pulseflow_shift_prefs_v1', JSON.stringify(sAll));
+                } catch (_) {}
+            }
+            pfApplyUserPagePrefs();
+            renderUserWidgets();
+            if (typeof pfUpdateOpsSidebarBadges === 'function') pfUpdateOpsSidebarBadges();
+            if (appState.currentView === 'inbox' && typeof renderActiveChat === 'function') renderActiveChat();
+            pfProfileDraftPhoto = null;
+            closeModal('modal-user-profile');
+            showToast('Perfil y ajustes de tu página guardados ✓', 'success');
+        }
+        window.pfSaveUserProfile = pfSaveUserProfile;
+
+        async function pfSubmitProfilePasswordChange(e) {
+            e.preventDefault();
+            const cur = document.getElementById('pf-prof-sec-current')?.value || '';
+            const nw = document.getElementById('pf-prof-sec-new')?.value || '';
+            const cf = document.getElementById('pf-prof-sec-confirm')?.value || '';
+            const err = pfValidateStrongPwClient(nw);
+            if (err) { showToast(err, 'warning'); return; }
+            if (nw !== cf) { showToast('Las contraseñas nuevas no coinciden.', 'error'); return; }
+            const res = await pfAuthFetch('POST', { action: 'change_password', currentPassword: cur, newPassword: nw });
+            if (!res.ok) { showToast((res.data && res.data.error) || 'Error actualizando contraseña.', 'error'); return; }
+            if (res.data && res.data.token) pfSaveSessionToken(res.data.token);
+            pfAuthState.user = res.data.user;
+            closeModal('modal-user-profile');
+            showToast('Contraseña actualizada. Las demás sesiones fueron cerradas.', 'success');
+        }
+
         function renderUserWidgets() {
             const u = getCurrentUser();
             const av = document.getElementById('sidebar-user-avatar');
+            const hav = document.getElementById('header-user-avatar');
             const sn = document.getElementById('sidebar-user-name');
             const sr = document.getElementById('sidebar-user-role');
             const hn = document.getElementById('header-user-name');
             const hr = document.getElementById('header-user-role');
             const isAuthed = typeof pfAuthState !== 'undefined' && pfAuthState.authenticated && pfAuthState.user;
-            if (av) av.textContent = isAuthed ? getInitials(u.name || 'U') : '--';
-            if (sn) sn.textContent = isAuthed ? (u.name || 'Usuario') : 'Sin sesión';
-            if (sr) sr.textContent = isAuthed ? (u.role || '—') : 'No autenticado';
-            if (hn) hn.textContent = isAuthed ? (u.name || 'Usuario') : '—';
-            if (hr) hr.textContent = isAuthed ? (u.role || '—') : '—';
+            if (!isAuthed) {
+                if (av) { av.style.background = '#059669'; av.textContent = '--'; }
+                if (hav) { hav.style.background = '#059669'; hav.textContent = '--'; }
+                if (sn) sn.textContent = 'Sin sesión';
+                if (sr) sr.textContent = 'No autenticado';
+                if (hn) hn.textContent = '—';
+                if (hr) hr.textContent = '—';
+                pfApplyUserPagePrefs();
+                return;
+            }
+            const prof = pfGetUserProfile(u);
+            const shownName = prof.displayName || u.name || 'Usuario';
+            const shownSub = prof.title ? `${u.role || '—'} · ${prof.title}` : (u.role || '—');
+            pfRenderAvatarIntoEl(av, prof, shownName);
+            pfRenderAvatarIntoEl(hav, prof, shownName);
+            if (sn) sn.textContent = shownName;
+            if (sr) sr.textContent = shownSub;
+            if (hn) hn.textContent = shownName;
+            if (hr) hr.textContent = u.role || '—';
+            pfApplyUserPagePrefs();
         }
 
         function switchTenant(id) {
@@ -18280,6 +18954,10 @@
         function pfIngestIncomingWhatsAppMessage(msg, sourceLabel = 'WA-Bridge') {
             if (!msg || !msg.text) return false;
             if (waBridgeRuntime.seenIds.has(msg.id)) return false;
+            if (typeof pfIsDeletedRemoteMsgId === 'function' && pfIsDeletedRemoteMsgId('wa', msg.id)) {
+                waBridgeRuntime.seenIds.add(msg.id);
+                return false;
+            }
 
             const t = getTenant();
             let chat = pfMatchWhatsAppChat(msg.fromDigits);
@@ -20575,6 +21253,45 @@
         }
         window.pfShouldSkipDeletedBridgeMsg = pfShouldSkipDeletedBridgeMsg;
 
+        // v64: Registro persistente de mensajes borrados definitivamente (anti-resurrección en polling)
+        const PF_DELETED_MSGS_KEY = 'pf_deleted_msg_ids_v1';
+        function pfLoadDeletedMsgIds() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(PF_DELETED_MSGS_KEY) || '[]');
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        }
+        function pfRememberDeletedMsgs(chat, msgs) {
+            if (!Array.isArray(msgs) || !msgs.length) return;
+            const list = pfLoadDeletedMsgIds();
+            const set = new Set(list);
+            const ch = (chat && chat.channel) || '';
+            const tgChat = (chat && chat.tgChatId) ? String(chat.tgChatId) : '';
+            msgs.forEach(m => {
+                if (!m) return;
+                if (m.id) set.add(String(m.id));
+                if (m.externalId) set.add(String(m.externalId));
+                if (m.wamid) set.add(`wa:${String(m.wamid)}`);
+                if (m.tgMessageId && tgChat) set.add(`tg:${tgChat}:${String(m.tgMessageId)}`);
+                else if (m.tgMessageId) set.add(`tg:${String(m.tgMessageId)}`);
+                if (ch === 'instagram' && m.externalId) set.add(`ig:${String(m.externalId)}`);
+            });
+            const trimmed = Array.from(set).slice(-600);
+            try { localStorage.setItem(PF_DELETED_MSGS_KEY, JSON.stringify(trimmed)); } catch (_) {}
+        }
+        function pfIsDeletedRemoteMsgId(channel, rawId, chatId = '') {
+            if (!rawId) return false;
+            const set = new Set(pfLoadDeletedMsgIds());
+            const idStr = String(rawId);
+            if (set.has(idStr)) return true;
+            if (channel === 'wa' && set.has(`wa:${idStr}`)) return true;
+            if (channel === 'tg' && (set.has(`tg:${idStr}`) || (chatId && set.has(`tg:${chatId}:${idStr}`)))) return true;
+            if (channel === 'ig' && set.has(`ig:${idStr}`)) return true;
+            return false;
+        }
+        window.pfRememberDeletedMsgs = pfRememberDeletedMsgs;
+        window.pfIsDeletedRemoteMsgId = pfIsDeletedRemoteMsgId;
+
         function pfIsChatMuted(chat) {
             if (!chat || !chat.muted) return false;
             const until = Number(chat.mutedUntilMs || 0);
@@ -21416,7 +22133,17 @@
                             return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-ai rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-bold text-emerald-100 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Agente IA (Gemini)</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/90">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
                         }
                         const senderLbl = m.source === 'WhatsApp App' ? 'WhatsApp Business App' : (m.senderName || getCurrentUser()?.name || 'Agente');
-                        return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap"><div class="pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
+                        let agentAvatarHtml = '';
+                        if (typeof pfGetUserProfile === 'function' && m.source !== 'WhatsApp App') {
+                            const myProf = pfGetUserProfile();
+                            if (myProf && myProf.showAvatarInBubbles) {
+                                const avInner = (myProf.photoDataUrl && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(myProf.photoDataUrl))
+                                    ? `<img src="${myProf.photoDataUrl}" alt="${escapeHtml(senderLbl)}" class="pf-user-avatar-img">`
+                                    : escapeHtml(getInitials(myProf.displayName || senderLbl));
+                                agentAvatarHtml = `<span class="pf-bubble-avatar" style="background:${escapeHtml(myProf.accent || '#059669')}" aria-hidden="true">${avInner}</span>`;
+                            }
+                        }
+                        return `<div class="${rowCls}" data-msg-id="${mid}" ${rowClick}>${checkHtml}<div class="pf-msg-bubble-wrap">${agentAvatarHtml}<div class="pf-bubble-agent rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm" title="${escapeHtml(m.fullTime || m.time || '')}"><div class="text-[10px] font-semibold text-emerald-200 mb-1"><i class="fa-solid ${m.source === 'WhatsApp App' ? 'fa-mobile-screen' : 'fa-headset'} mr-1"></i>${escapeHtml(senderLbl)}</div>${fwdTag}${quoteHtml}<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${typeof pfFormatMsgTextSafe === 'function' ? pfFormatMsgTextSafe(m.text, qInChat) : escapeHtml(m.text)}</p>${pfRenderIncomingMediaBtn(m)}${failNote}<div class="flex items-center justify-end mt-1"><span class="text-[10px] text-emerald-100/80">${starBadge}${editedBadge}${escapeHtml(m.time || '')}</span>${pfRenderMsgStatus(m)}</div></div>${actionsHtml}</div></div>`;
                     }).join('');
                     if (preserveScroll) {
                         msgBox.scrollTop = prevScrollTop;
@@ -24289,6 +25016,10 @@
         function pfIngestIncomingTelegramMessage(msg, sourceLabel = 'Telegram Bot') {
             if (!msg || !msg.text || !msg.chatId) return false;
             if (tgBridgeRuntime.seenIds.has(msg.id)) return false;
+            if (typeof pfIsDeletedRemoteMsgId === 'function' && (pfIsDeletedRemoteMsgId('tg', msg.id, msg.chatId) || (msg.messageId && pfIsDeletedRemoteMsgId('tg', msg.messageId, msg.chatId)))) {
+                tgBridgeRuntime.seenIds.add(msg.id);
+                return false;
+            }
 
             const isOutbound = msg.direction === 'outbound' || msg.direction === 'outbound_echo';
             const t = getTenant();
@@ -26632,6 +27363,10 @@
             let added = 0;
             msgs.forEach(item => {
                 if (!item || !item.id || pfIgState.seenIds.has(item.id)) return;
+                if (typeof pfIsDeletedRemoteMsgId === 'function' && pfIsDeletedRemoteMsgId('ig', item.id, item.igUserId)) {
+                    pfIgState.seenIds.add(item.id);
+                    return;
+                }
                 pfIgState.seenIds.add(item.id);
                 let chat = t.chats.find(c => c.channel === 'instagram' && (String(c.igUserId || '') === String(item.igUserId || '') || String(c.phone || '') === `IG:${item.igUserId}`));
                 if (!chat && item.direction === 'inbound') {
@@ -45842,24 +46577,200 @@
       pfPrepareDeleteModal(c, list);
     };
 
+    function pfIsMsgSyncableRemote(chat, m) {
+      if (!chat || !m || m.status === 'local_only' || m.sender === 'internal' || m.internal) return false;
+      if (chat.channel === 'telegram') return Boolean(m.tgMessageId && (chat.tgChatId || /^TG:-?\d+/i.test(String(chat.phone || ''))));
+      if (chat.channel === 'whatsapp') return Boolean((m.wamid || (m.externalId && !String(m.externalId).startsWith('local-'))));
+      if (chat.channel === 'instagram') return Boolean(m.externalId && !String(m.externalId).startsWith('local-'));
+      return false;
+    }
+
     function pfPrepareDeleteModal(chat, list) {
       const n = list.length;
       document.getElementById('pf-del-modal-title').textContent = n === 1 ? '¿Eliminar este mensaje?' : `¿Eliminar ${n} mensajes?`;
       document.getElementById('pf-del-modal-desc').textContent = n === 1
         ? `Elige cómo eliminar el mensaje en el chat con ${chat?.name || 'este contacto'}:`
         : `Se aplicará la acción a ${n} mensajes seleccionados en el chat con ${chat?.name || 'este contacto'}:`;
-      const hasRemote = list.some(m => (m.wamid || m.tgMessageId) && m.status !== 'local_only');
-      document.getElementById('pf-del-remote-warn')?.classList.toggle('hidden', !hasRemote);
+
+      const ch = (chat && chat.channel) || '';
+      const syncable = list.filter(m => pfIsMsgSyncableRemote(chat, m));
+      const syncWrap = document.getElementById('pf-del-sync-remote-wrap');
+      const syncChk = document.getElementById('pf-del-sync-remote-chk');
+      const chNote = document.getElementById('pf-del-sync-channel-note');
+      const warnEl = document.getElementById('pf-del-remote-warn');
+      const repEl = document.getElementById('pf-del-last-report');
+      if (repEl) { repEl.classList.add('hidden'); repEl.textContent = ''; }
+
+      if (syncable.length > 0) {
+        if (syncWrap) syncWrap.classList.remove('hidden');
+        if (syncChk) syncChk.checked = true;
+        if (chNote) {
+          if (ch === 'telegram') {
+            chNote.textContent = `Telegram: borrará ${syncable.length} mensaje(s) usando Bot API deleteMessage (nativo, habitualmente < 48 h).`;
+          } else if (ch === 'whatsapp') {
+            chNote.textContent = `WhatsApp: enviará delete_message a tu puente activo (${syncable.length} id). La Cloud API oficial de Meta no permite anular mensajes ya entregados.`;
+          } else if (ch === 'instagram') {
+            chNote.textContent = `Instagram: enviará delete_message a /api/ig-bridge (${syncable.length} id). La Messaging API oficial de Meta no admite unsend para DMs de cuenta comercial.`;
+          }
+        }
+        if (warnEl) warnEl.classList.add('hidden');
+      } else {
+        if (syncWrap) syncWrap.classList.add('hidden');
+        if (syncChk) syncChk.checked = false;
+        if (warnEl) {
+          warnEl.textContent = 'Estos mensajes no tienen ID remoto verificable (o son notas internas/locales); se borrarán únicamente de PulseFlow y del JSON.';
+          warnEl.classList.remove('hidden');
+        }
+      }
       openModal('modal-msg-delete');
     }
 
-    window.pfConfirmDeleteMsgs = function(mode) {
+    async function pfDeleteMessagesOnRemoteChannel(chat, msgs) {
+      const result = { ok: 0, unsupported: 0, failed: 0, skipped: 0, reasons: [] };
+      const ch = (chat && chat.channel) || '';
+      const addReason = (txt) => {
+        const clean = String(txt || '').trim().slice(0, 110);
+        if (clean && !result.reasons.includes(clean) && result.reasons.length < 3) result.reasons.push(clean);
+      };
+
+      const tgTarget = typeof pfGetTgChatTarget === 'function'
+        ? pfGetTgChatTarget(chat)
+        : String(chat?.tgChatId || '').replace(/^TG:/i, '').trim();
+      const waDigits = String(chat?.waPhone || chat?.phone || '').replace(/\D+/g, '');
+      const waUrl = (typeof window.pfGetWaSendUrl === 'function' && window.pfGetWaSendUrl())
+        || (typeof window.pfGetWaReceiveUrl === 'function' && window.pfGetWaReceiveUrl()) || '';
+      const igRecipient = String(chat?.igUserId || '').replace(/^IG:/i, '').trim();
+
+      for (const m of msgs) {
+        if (!pfIsMsgSyncableRemote(chat, m)) { result.skipped += 1; continue; }
+
+        if (ch === 'telegram') {
+          const msgIdNum = Number(m.tgMessageId);
+          if (!tgTarget || !Number.isFinite(msgIdNum)) { result.skipped += 1; continue; }
+          if (typeof tgBridgeConfig !== 'undefined' && tgBridgeConfig.mode === 'direct') {
+            const tok = String(tgBridgeConfig.directBotToken || '').trim();
+            if (!tok) { result.failed += 1; addReason('Falta Bot Token local de Telegram'); continue; }
+            try {
+              const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/deleteMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: tgTarget, message_id: msgIdNum })
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d.ok) result.ok += 1;
+              else {
+                const desc = d.description || `HTTP ${r.status}`;
+                if (/can't be deleted|message to delete not found/i.test(desc)) result.unsupported += 1;
+                else result.failed += 1;
+                addReason(`Telegram: ${desc}`);
+              }
+            } catch (e) { result.failed += 1; addReason(`Telegram: ${e?.message || 'Error de red'}`); }
+          } else if (typeof pfTgBridgeFetch === 'function') {
+            const res = await pfTgBridgeFetch('POST', { action: 'delete_message', chatId: tgTarget, messageId: msgIdNum });
+            if (res.ok && res.data && res.data.deleted !== false) result.ok += 1;
+            else {
+              const err = (res.data && (res.data.error || res.data.description)) || `HTTP ${res.status}`;
+              if (res.status === 404 || res.status === 501 || /unknown action|not supported|unsupported|no soport|can't be deleted/i.test(String(err))) {
+                result.unsupported += 1;
+              } else {
+                result.failed += 1;
+              }
+              addReason(`Telegram: ${err}`);
+            }
+          } else {
+            result.unsupported += 1;
+          }
+          continue;
+        }
+
+        if (ch === 'whatsapp') {
+          if (!waUrl || (typeof pfIsRelativeOnFile === 'function' && pfIsRelativeOnFile(waUrl))) {
+            result.unsupported += 1;
+            addReason('WhatsApp: puente /api/wa-bridge no disponible');
+            continue;
+          }
+          try {
+            const r = await fetch(waUrl, {
+              method: 'POST',
+              headers: typeof pfBuildBridgeHeaders === 'function' ? pfBuildBridgeHeaders(true) : { 'Content-Type': 'application/json' },
+              cache: 'no-store',
+              body: JSON.stringify({
+                action: 'delete_message',
+                phone: waDigits,
+                to: waDigits,
+                wamid: m.wamid || '',
+                messageId: m.wamid || m.externalId || '',
+                externalId: m.externalId || '',
+                fromMe: m.sender !== 'passenger'
+              })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (r.ok && d.ok !== false && d.deleted !== false) {
+              result.ok += 1;
+            } else {
+              const err = d.hint || d.error || `HTTP ${r.status}`;
+              if (r.status === 404 || r.status === 501 || d.unsupported === true || /unsupported|not supported|cloud api|no soport|unknown action/i.test(String(err))) {
+                result.unsupported += 1;
+              } else {
+                result.failed += 1;
+              }
+              addReason(`WhatsApp: ${err}`);
+            }
+          } catch (e) { result.failed += 1; addReason(`WhatsApp: ${e?.message || 'Error de red'}`); }
+          continue;
+        }
+
+        if (ch === 'instagram') {
+          if (typeof pfApiJsonFetch !== 'function') { result.unsupported += 1; continue; }
+          const res = await pfApiJsonFetch('/api/ig-bridge', 'POST', {
+            action: 'delete_message',
+            recipientId: igRecipient,
+            igUserId: igRecipient,
+            messageId: m.externalId || '',
+            externalId: m.externalId || ''
+          });
+          if (res.ok && res.data && res.data.deleted !== false) {
+            result.ok += 1;
+          } else {
+            const err = (res.data && res.data.error) || `HTTP ${res.status}`;
+            if (res.status === 404 || res.status === 501 || (res.data && res.data.unsupported) || /unsupported|not supported|no soport|unknown action/i.test(String(err))) {
+              result.unsupported += 1;
+            } else {
+              result.failed += 1;
+            }
+            addReason(`Instagram: ${err}`);
+          }
+          continue;
+        }
+
+        result.skipped += 1;
+      }
+      return result;
+    }
+    window.pfDeleteMessagesOnRemoteChannel = pfDeleteMessagesOnRemoteChannel;
+
+    window.pfConfirmDeleteMsgs = async function(mode) {
       const c = getChat();
-      const ids = window.pfMsgUI.deleteMsgIds || [];
+      const ids = (window.pfMsgUI.deleteMsgIds || []).slice();
       if (!c || !ids.length) { closeModal('modal-msg-delete'); return; }
       pfEnsureMessageIds(c);
       const idSet = new Set(ids);
+      const targetMsgs = (c.messages || []).filter(m => m && idSet.has(m.id));
       const actor = (typeof getCurrentUser === 'function' ? getCurrentUser()?.name : '') || 'Agente';
+      const syncRemote = mode === 'hard' && Boolean(document.getElementById('pf-del-sync-remote-chk')?.checked);
+      const hardBtn = document.getElementById('pf-del-hard-btn');
+
+      let remoteRes = null;
+      if (syncRemote && targetMsgs.some(m => pfIsMsgSyncableRemote(c, m))) {
+        if (hardBtn) { hardBtn.disabled = true; hardBtn.style.opacity = '0.6'; }
+        const repEl = document.getElementById('pf-del-last-report');
+        if (repEl) {
+          repEl.classList.remove('hidden');
+          repEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1 text-emerald-400"></i>Sincronizando eliminación con ${escapeHtml(c.channel || 'canal')}...`;
+        }
+        try { remoteRes = await pfDeleteMessagesOnRemoteChannel(c, targetMsgs); } catch (_) { remoteRes = { ok: 0, unsupported: 0, failed: 1, skipped: 0, reasons: ['Error inesperado de red'] }; }
+        if (hardBtn) { hardBtn.disabled = false; hardBtn.style.opacity = ''; }
+      }
 
       if (mode === 'soft') {
         c.messages.forEach(m => {
@@ -45878,14 +46789,28 @@
           }
         });
       } else {
+        if (typeof pfRememberDeletedMsgs === 'function') pfRememberDeletedMsgs(c, targetMsgs);
         c.messages = c.messages.filter(m => !idSet.has(m.id));
       }
 
+      const syncSummary = remoteRes
+        ? ` · Remoto: ${remoteRes.ok} borrado(s)${remoteRes.unsupported ? `, ${remoteRes.unsupported} no soportado(s)` : ''}${remoteRes.failed ? `, ${remoteRes.failed} error(es)` : ''}`
+        : '';
+
       if (typeof pfRecordJsonSyncEvent === 'function') {
-        pfRecordJsonSyncEvent({ type: 'delete_msg', targetTab: 'chats', targetId: c.id, label: `${ids.length} mensaje(s) ${mode === 'soft' ? 'marcado(s) como eliminado(s)' : 'borrado(s)'} en ${c.name}` });
+        pfRecordJsonSyncEvent({ type: 'delete_msg', targetTab: 'chats', targetId: c.id, label: `${ids.length} mensaje(s) ${mode === 'soft' ? 'marcado(s) como eliminado(s)' : 'borrado(s)'} en ${c.name}${syncSummary}` });
       }
       if (typeof logAudit === 'function') {
-        logAudit('CRM', 'Advertencia', `${ids.length} mensaje(s) ${mode === 'soft' ? 'ocultado(s)' : 'eliminado(s) definitivamente'} en chat de ${c.name} por ${actor}.`);
+        logAudit('CRM', 'Advertencia', `${ids.length} mensaje(s) ${mode === 'soft' ? 'ocultado(s)' : 'eliminado(s) definitivamente'} en chat de ${c.name} por ${actor}${syncSummary}.`);
+      }
+      if (remoteRes && (remoteRes.unsupported > 0 || remoteRes.failed > 0) && typeof pfPushSystemNotification === 'function') {
+        pfPushSystemNotification(
+          `Eliminación remota parcial (${c.channel || 'canal'})`,
+          `${c.name}: ${remoteRes.ok} borrado(s) en canal, ${remoteRes.unsupported} no soportado(s), ${remoteRes.failed} error(es). ${remoteRes.reasons.join(' | ')}`,
+          remoteRes.failed > 0 ? 'Advertencia' : 'Info',
+          'inbox',
+          { chatId: c.id }
+        );
       }
 
       closeModal('modal-msg-delete');
@@ -45897,7 +46822,17 @@
       }
       renderChatList();
       pfSaveAppState();
-      showToast(mode === 'soft' ? `${ids.length} mensaje(s) marcado(s) como eliminado(s)` : `${ids.length} mensaje(s) eliminado(s)`, 'info');
+
+      if (mode === 'soft') {
+        showToast(`${ids.length} mensaje(s) marcado(s) como eliminado(s) en PulseFlow.`, 'info');
+      } else if (!remoteRes) {
+        showToast(`${ids.length} mensaje(s) eliminado(s) definitivamente (solo PulseFlow).`, 'info');
+      } else if (remoteRes.ok > 0 && remoteRes.failed === 0 && remoteRes.unsupported === 0) {
+        showToast(`${ids.length} mensaje(s) eliminado(s) en PulseFlow y en ${c.channel} ✓`, 'success');
+      } else {
+        const extraNote = remoteRes.reasons.length ? ` (${remoteRes.reasons[0]})` : '';
+        showToast(`Local: ${ids.length} eliminado(s)${syncSummary}${extraNote}`, remoteRes.failed > 0 ? 'warning' : 'info');
+      }
     };
 
     // --- Reenviar (1 o varios mensajes hacia 1 o varios chats de cualquier canal) ---
@@ -46115,6 +47050,8 @@
         const fwd = document.getElementById('modal-msg-forward');
         const del = document.getElementById('modal-msg-delete');
         if (fwd && !fwd.classList.contains('hidden')) { closeModal('modal-msg-forward'); return; }
+        const profM = document.getElementById('modal-user-profile');
+        if (profM && !profM.classList.contains('hidden')) { closeModal('modal-user-profile'); return; }
         if (del && !del.classList.contains('hidden')) { closeModal('modal-msg-delete'); return; }
         const detP = document.getElementById('inbox-detail-panel');
         if (detP && detP.classList.contains('pf-detail-drawer-open') && typeof pfCloseContactDetailDrawer === 'function') { pfCloseContactDetailDrawer(); return; }
@@ -46318,6 +47255,9 @@
       // =======================================================================
       window.pfSetShiftStatus = function (status) {
         updateUserPrefs({ status });
+        if (typeof pfSaveUserProfileObj === 'function' && typeof pfAuthState !== 'undefined' && pfAuthState.authenticated) {
+          pfSaveUserProfileObj({ status });
+        }
         pfUpdateOpsSidebarBadges();
         pfSyncShiftButtons();
         const info = getShiftColorInfo(status);
