@@ -5862,6 +5862,396 @@
             }
         }
 
+
+        /* =====================================================================
+           v61 · BANDEJA OMNICANAL TIPO WHATSAPP (SOLO #inbox-list-panel)
+                 + ORGANIZACIÓN LIMPIA + RENDIMIENTO ULTRA-FLUIDO (60FPS)
+           ===================================================================== */
+        #inbox-list-panel,
+        #inbox-chat-panel,
+        #chat-messages-container {
+            contain: layout style;
+        }
+        #chat-list-container {
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+        .pf-chat-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.68rem 0.72rem;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+            content-visibility: auto;
+            contain-intrinsic-size: 0 74px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .pf-chat-row:hover {
+            background-color: rgba(16, 185, 129, 0.06);
+        }
+        .pf-chat-row.is-selected {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 100%) !important;
+            border-left-color: #10b981 !important;
+        }
+        .pf-chat-row.is-menu-open {
+            background-color: rgba(16, 185, 129, 0.11) !important;
+        }
+        .pf-chat-row.pf-chat-escalated {
+            border-left-color: #f43f5e !important;
+        }
+        html[data-theme="light"] .pf-chat-row:hover {
+            background-color: #f2f7f5 !important;
+        }
+        html[data-theme="light"] .pf-chat-row.is-selected {
+            background: linear-gradient(90deg, #e1f5eb 0%, #f3faf6 100%) !important;
+            border-left-color: #059669 !important;
+        }
+        html[data-theme="light"] .pf-chat-row.is-menu-open {
+            background-color: #eaf5ef !important;
+        }
+        .pf-chat-row-top-right {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-width: 50px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .pf-chat-time {
+            font-size: 10px;
+            color: #64748b;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transition: opacity 0.12s ease;
+        }
+        .pf-chat-time.is-unread {
+            color: #34d399;
+            font-weight: 700;
+        }
+        html[data-theme="light"] .pf-chat-time.is-unread {
+            color: #059669;
+        }
+        .pf-chat-more-btn {
+            position: absolute;
+            right: -2px;
+            top: 50%;
+            transform: translateY(-50%) scale(0.9);
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            background: rgba(9, 15, 13, 0.92);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.12s ease, transform 0.12s ease, background-color 0.12s ease;
+            font-size: 11px;
+            z-index: 3;
+        }
+        .pf-chat-row:hover .pf-chat-more-btn,
+        .pf-chat-row:focus-within .pf-chat-more-btn,
+        .pf-chat-row.is-menu-open .pf-chat-more-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(-50%) scale(1);
+        }
+        .pf-chat-row:hover .pf-chat-time,
+        .pf-chat-row.is-menu-open .pf-chat-time {
+            opacity: 0;
+        }
+        .pf-chat-more-btn:hover {
+            background: rgba(6, 78, 59, 0.92);
+            color: #ffffff;
+            border-color: rgba(110, 231, 183, 0.55);
+        }
+        html[data-theme="light"] .pf-chat-more-btn {
+            background: rgba(255, 255, 255, 0.96);
+            color: #334155;
+            border-color: #cbd8d2;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+        }
+        html[data-theme="light"] .pf-chat-more-btn:hover {
+            background: #e6f5ee;
+            color: #047857;
+            border-color: #059669;
+        }
+        @media (hover: none), (max-width: 767px) {
+            .pf-chat-more-btn {
+                position: static;
+                transform: none;
+                opacity: 0.78;
+                pointer-events: auto;
+                width: 26px;
+                height: 26px;
+                margin-left: 2px;
+                background: transparent;
+                border-color: transparent;
+            }
+            .pf-chat-row:hover .pf-chat-more-btn,
+            .pf-chat-row.is-menu-open .pf-chat-more-btn {
+                transform: none;
+                opacity: 1;
+            }
+            .pf-chat-row:hover .pf-chat-time,
+            .pf-chat-row.is-menu-open .pf-chat-time {
+                opacity: 1;
+            }
+            .pf-chat-row-top-right {
+                min-width: auto;
+                height: auto;
+                gap: 2px;
+            }
+        }
+        .pf-chat-unread-pill {
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9999px;
+            background: #10b981;
+            color: #022c22;
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+        .pf-chat-unread-pill.is-muted {
+            background: #475569;
+            color: #e2e8f0;
+        }
+        html[data-theme="light"] .pf-chat-unread-pill {
+            background: #059669;
+            color: #ffffff;
+        }
+        html[data-theme="light"] .pf-chat-unread-pill.is-muted {
+            background: #94a3b8;
+            color: #ffffff;
+        }
+        .pf-chat-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.28rem;
+            min-width: 0;
+            overflow: hidden;
+            flex-wrap: nowrap;
+        }
+        .pf-chat-meta-chip {
+            font-size: 9.5px;
+            font-weight: 600;
+            padding: 0.06rem 0.42rem;
+            border-radius: 0.38rem;
+            background: rgba(13, 17, 16, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            min-width: 0;
+            flex: 0 1 auto;
+        }
+        html[data-theme="light"] .pf-chat-meta-chip {
+            background: #f1f6f4;
+            border-color: #d4e0db;
+            color: #334155;
+        }
+        .pf-chat-meta-ai {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 0.06rem 0.38rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: rgba(136, 19, 55, 0.48);
+            color: #fda4af;
+        }
+        .pf-chat-meta-ai.is-adv {
+            border-color: rgba(56, 189, 248, 0.42);
+            background: rgba(12, 74, 110, 0.50);
+            color: #7dd3fc;
+        }
+        html[data-theme="light"] .pf-chat-meta-ai {
+            background: #fff1f2;
+            border-color: rgba(225, 29, 72, 0.38);
+            color: #be123c;
+        }
+        html[data-theme="light"] .pf-chat-meta-ai.is-adv {
+            background: #f0f9ff;
+            border-color: rgba(2, 132, 199, 0.38);
+            color: #0369a1;
+        }
+
+        /* Fila Archivados estilo WhatsApp (exclusiva de #chat-list-container) */
+        .pf-chat-archive-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding: 0.62rem 0.85rem;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(13, 17, 16, 0.72);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+        .pf-chat-archive-bar:hover {
+            background: rgba(16, 185, 129, 0.10);
+        }
+        html[data-theme="light"] .pf-chat-archive-bar {
+            background: #f4f8f6;
+            color: #0f172a;
+            border-bottom-color: #d4e0db;
+        }
+        html[data-theme="light"] .pf-chat-archive-bar:hover {
+            background: #e6f5ee;
+        }
+
+        /* Menú contextual tipo WhatsApp para la lista de chats */
+        #pf-chat-ctx-menu {
+            position: fixed;
+            z-index: 96;
+            min-width: 224px;
+            max-width: 268px;
+            border-radius: 0.95rem;
+            padding: 0.35rem;
+            background: rgba(8, 14, 12, 0.98);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu {
+            background: rgba(255, 255, 255, 0.99) !important;
+            border-color: #cbd8d2 !important;
+            box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.28) !important;
+        }
+        #pf-chat-ctx-menu button.pf-cctx-item {
+            width: 100%;
+            text-align: left;
+            padding: 0.5rem 0.7rem;
+            border-radius: 0.62rem;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: background-color 0.1s ease, color 0.1s ease;
+        }
+        #pf-chat-ctx-menu button.pf-cctx-item:hover {
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #ffffff;
+        }
+        #pf-chat-ctx-menu button.pf-cctx-item.is-danger {
+            color: #fda4af;
+        }
+        #pf-chat-ctx-menu button.pf-cctx-item.is-danger:hover {
+            background-color: rgba(244, 63, 94, 0.18);
+            color: #fecdd3;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu button.pf-cctx-item {
+            color: #1e293b;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu button.pf-cctx-item:hover {
+            background-color: #e6f5ee;
+            color: #065f46;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu button.pf-cctx-item.is-danger {
+            color: #be123c;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu button.pf-cctx-item.is-danger:hover {
+            background-color: #ffe4e6;
+            color: #9f1239;
+        }
+        #pf-chat-ctx-menu .pf-cctx-sep {
+            height: 1px;
+            margin: 0.25rem 0.45rem;
+            background: rgba(148, 163, 184, 0.16);
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu .pf-cctx-sep {
+            background: #e2ebe7;
+        }
+        #pf-chat-ctx-menu .pf-cctx-mute-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.25rem;
+            padding: 0.15rem 0.45rem 0.3rem;
+        }
+        #pf-chat-ctx-menu .pf-cctx-mute-chip {
+            padding: 0.3rem 0.2rem;
+            border-radius: 0.5rem;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            color: #cbd5e1;
+            background: rgba(15, 23, 20, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        #pf-chat-ctx-menu .pf-cctx-mute-chip:hover {
+            background: rgba(6, 78, 59, 0.65);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #ffffff;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu .pf-cctx-mute-chip {
+            background: #f1f6f4;
+            border-color: #cbd8d2;
+            color: #334155;
+        }
+        html[data-theme="light"] #pf-chat-ctx-menu .pf-cctx-mute-chip:hover {
+            background: #d1fae5;
+            border-color: #059669;
+            color: #065f46;
+        }
+        @media (max-width: 767px) {
+            #pf-chat-ctx-menu.pf-ctx-sheet {
+                left: 0.65rem !important;
+                right: 0.65rem !important;
+                top: auto !important;
+                bottom: calc(0.65rem + env(safe-area-inset-bottom)) !important;
+                max-width: none !important;
+                width: auto !important;
+                border-radius: 1.15rem !important;
+                padding: 0.5rem !important;
+                animation: pfSheetUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            #pf-chat-ctx-menu.pf-ctx-sheet button.pf-cctx-item {
+                min-height: 44px;
+                font-size: 13.5px;
+                padding: 0.58rem 0.85rem;
+            }
+            #pf-chat-ctx-menu.pf-ctx-sheet .pf-cctx-mute-chip {
+                min-height: 36px;
+                font-size: 11px;
+            }
+        }
+        #pf-chat-ctx-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            background: rgba(0, 0, 0, 0.45);
+        }
+        html[data-theme="light"] #pf-chat-ctx-backdrop {
+            background: rgba(15, 23, 42, 0.25);
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -6448,10 +6838,10 @@
         <main id="view-inbox" class="flex-1 flex overflow-hidden">
             <!-- Lista de Conversaciones -->
             <section id="inbox-list-panel" class="w-full md:w-72 lg:w-72 xl:w-80 bg-obsidian-900 border-r border-slate-800 flex md:flex flex-col shrink-0">
-                <div class="p-3 border-b border-slate-800 space-y-2.5">
+                <div class="p-3 border-b border-slate-800 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-white tracking-tight truncate">Chats Omnicanal</span>
-                        <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-sm font-extrabold text-white tracking-tight shrink-0" title="Chats Omnicanal">Chats</span>
+                        <div class="flex items-center gap-1 shrink-0">
                             <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
                             </button>
@@ -6461,9 +6851,9 @@
                             <button type="button" id="inbox-sync-btn" onclick="pfSyncAllChannelsNow(true)" title="Sincronizar mensajes entrantes de WhatsApp y Telegram ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sync-icon" class="fa-solid fa-rotate"></i>
                             </button>
-                            <button type="button" onclick="openNewChatModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition shrink-0">
+                            <button type="button" onclick="openNewChatModal()" title="Iniciar nuevo chat" class="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shadow-sm transition shrink-0">
                                 <i class="fa-solid fa-plus text-[10px]"></i>
-                                <span>Nuevo Chat</span>
+                                <span>Nuevo</span>
                             </button>
                         </div>
                     </div>
@@ -6484,10 +6874,13 @@
                             <span id="inbox-tg-live-count" class="hidden 2xl:inline font-mono text-[9px] text-sky-400 shrink-0"></span>
                         </button>
                     </div>
-                    <!-- Búsqueda -->
+                    <!-- Búsqueda (con debounce ultra rápido y botón limpiar) -->
                     <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                        <input id="chat-search" type="text" oninput="renderChatList()" placeholder="Buscar cliente, número o mensaje..." class="w-full pl-8 pr-3 py-2 bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+                        <input id="chat-search" type="text" oninput="pfScheduleChatListSearch()" placeholder="Buscar cliente, número o mensaje..." autocomplete="off" class="w-full pl-8 pr-8 py-2 bg-[#0d1110] border border-slate-800 focus:border-emerald-500 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none">
+                        <button type="button" id="pf-chat-search-clear" onclick="pfClearChatSearchInput()" aria-label="Limpiar búsqueda" title="Limpiar búsqueda" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-slate-400 hover:text-white flex items-center justify-center text-[10px] transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
                     </div>
                     <!-- Filtro Canal (cuadrícula simétrica 3×2 sin botones huérfanos) -->
                     <div id="channel-filter-grid" class="grid grid-cols-3 gap-1.5 pb-0.5">
@@ -11904,6 +12297,27 @@
     <!-- Menú contextual (clic derecho sobre burbuja) -->
     <div id="pf-msg-ctx-menu" class="hidden" role="menu" aria-label="Acciones del mensaje"></div>
 
+    <!-- v61 · Menú tipo WhatsApp EXCLUSIVO para filas de chats en #inbox-list-panel -->
+    <div id="pf-chat-ctx-backdrop" class="hidden" onclick="pfCloseChatCtxMenu()"></div>
+    <div id="pf-chat-ctx-menu" class="hidden" role="menu" aria-label="Opciones del chat"></div>
+
+    <!-- v61 · Confirmación elegante para vaciar / eliminar chat -->
+    <div id="modal-chat-confirm" class="hidden fixed inset-0 bg-black/75 z-[97] flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-chat-confirm')">
+        <div class="bg-[#070908] border border-slate-800 rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden text-xs" onclick="event.stopPropagation()">
+            <div class="px-5 py-4 flex items-start gap-3">
+                <span id="pf-cconf-icon" class="w-9 h-9 rounded-xl bg-rose-950/75 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0 text-sm"><i class="fa-solid fa-trash-can"></i></span>
+                <div class="min-w-0 flex-1">
+                    <h3 id="pf-cconf-title" class="font-extrabold text-white text-sm leading-tight">Confirmar acción</h3>
+                    <p id="pf-cconf-desc" class="text-[11.5px] text-slate-400 mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="px-5 py-3 bg-[#0d1110] border-t border-slate-800 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeModal('modal-chat-confirm')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">Cancelar</button>
+                <button type="button" id="pf-cconf-ok-btn" onclick="pfExecChatConfirmAction()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal: Reenviar Mensaje(s) a cualquier chat / canal -->
     <div id="modal-msg-forward" class="hidden fixed inset-0 bg-black/75 z-[85] flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-msg-forward')">
         <div class="bg-[#070908] border border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[86vh]" onclick="event.stopPropagation()">
@@ -12085,6 +12499,7 @@
             currentUserId: null,
             selectedChatId: 'c1',
             channelFilter: 'all',
+            chatListView: 'active',
             composerMode: 'agent',
             currentJsonType: 'chats',
             selectedJsonItemId: 'ALL',
@@ -15652,6 +16067,9 @@
             if (tgModal && !tgModal.classList.contains('hidden') && typeof closeTgBridgeModal === 'function') {
                 closeTgBridgeModal();
             }
+            const ccMod = document.getElementById('modal-chat-confirm');
+            if (ccMod && !ccMod.classList.contains('hidden')) closeModal('modal-chat-confirm');
+            if (typeof pfCloseChatCtxMenu === 'function') pfCloseChatCtxMenu();
             closeNotifCenterPopover();
         });
 
@@ -16277,7 +16695,10 @@
         function pfUpdateTabUnreadTitle() {
             try {
                 const t = getTenant();
-                const total = (t.chats || []).reduce((a, c) => a + Number(c.unread || 0), 0);
+                const total = (t.chats || []).reduce((a, c) => {
+                    if (!c || c.archived || (typeof pfIsChatMuted === 'function' && pfIsChatMuted(c))) return a;
+                    return a + Number(c.unread || 0);
+                }, 0);
                 if (!pfNotifState.titleBlinkTimer) {
                     document.title = total > 0 ? `(${total}) ${waBridgeRuntime.baseTitle}` : waBridgeRuntime.baseTitle;
                 }
@@ -16477,6 +16898,22 @@
             }
             return savedOk;
         }
+
+        // v61: Guardado diferido no bloqueante para acciones rápidas de UI (select, fijar, silenciar, archivar)
+        let __pfSaveStateTimer = null;
+        function pfSaveAppStateDebounced(delayMs = 220) {
+            if (__pfSaveStateTimer) clearTimeout(__pfSaveStateTimer);
+            __pfSaveStateTimer = setTimeout(() => {
+                __pfSaveStateTimer = null;
+                pfSaveAppState();
+            }, delayMs);
+        }
+        window.addEventListener('pagehide', () => {
+            if (__pfSaveStateTimer) { clearTimeout(__pfSaveStateTimer); __pfSaveStateTimer = null; pfSaveAppState(); }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && __pfSaveStateTimer) { clearTimeout(__pfSaveStateTimer); __pfSaveStateTimer = null; pfSaveAppState(); }
+        });
 
         function pfLoadAppState() {
             try {
@@ -16749,13 +17186,18 @@
             if (barDot) barDot.className = `w-2 h-2 rounded-full shrink-0 ${dotClass}`;
             if (barTxt) {
                 const whHint = waBridgeRuntime.webhookPhoneMismatch
-                    ? ' · ID distinto!'
+                    ? ' · ID!'
                     : (waBridgeRuntime.webhookMetaPosts > 0 ? ` · ${waBridgeRuntime.webhookMetaPosts} WH` : '');
-                barTxt.textContent = !anyEnabled
+                const fullWa = !anyEnabled
                     ? 'WA: deshabilitado (toca para activar)'
                     : (isLive
                         ? `WA en vivo${waBridgeRuntime.persistence === 'redis' ? ' · Redis' : (waBridgeRuntime.persistence === 'memory' ? ' · Mem' : '')}${whHint}`
                         : `WA: ${statusLabel}`);
+                barTxt.textContent = !anyEnabled
+                    ? 'WA pausado'
+                    : (isLive ? (waBridgeRuntime.webhookPhoneMismatch ? 'WA · ID!' : 'WA en vivo') : 'WA revisando');
+                const barEl = document.getElementById('inbox-wa-live-bar');
+                if (barEl) barEl.title = `${fullWa} — Clic para configuración de WhatsApp API`;
             }
             if (barCnt) {
                 barCnt.textContent = waBridgeRuntime.lastSyncAt ? waBridgeRuntime.lastSyncAt : '';
@@ -16971,6 +17413,10 @@
             const isEcho = msg.direction === 'outbound_echo';
             const isOutbound = isEcho || msg.direction === 'outbound';
             if (!chat) {
+                if (typeof pfShouldSkipDeletedBridgeMsg === 'function' && pfShouldSkipDeletedBridgeMsg('wa', msg.fromDigits, msg.receivedAtMs)) {
+                    waBridgeRuntime.seenIds.add(msg.id);
+                    return false;
+                }
                 if (!waBridgeConfig.autoCreateChats) return false;
                 const phoneFmt = pfFormatPhoneDisplay(msg.fromDigits) || 'WhatsApp API';
                 chat = {
@@ -17125,7 +17571,8 @@
                 renderChatList();
                 if (appState.selectedChatId === res.chat.id) renderActiveChat();
                 updateWaBridgeIndicators();
-                if (normMsg.direction !== 'outbound_echo') {
+                const _waMuted = typeof pfIsChatSilencedForAlerts === 'function' && pfIsChatSilencedForAlerts(res.chat);
+                if (normMsg.direction !== 'outbound_echo' && !_waMuted) {
                     pfShowIncomingNotificationCard({
                         msgId: normMsg.id,
                         chatId: res.chat.id,
@@ -17459,8 +17906,12 @@
                         pfUpdateNotifBellUI(false);
                     }
 
-                    if (freshBatch.length > 0) {
-                        const latestItem = freshBatch[freshBatch.length - 1];
+                    const audibleWaBatch = freshBatch.filter(nItem => {
+                        const chObj = (getTenant().chats || []).find(x => x && x.id === nItem.chatId);
+                        return !(typeof pfIsChatSilencedForAlerts === 'function' && pfIsChatSilencedForAlerts(chObj));
+                    });
+                    if (audibleWaBatch.length > 0) {
+                        const latestItem = audibleWaBatch[audibleWaBatch.length - 1];
                         if (latestItem) {
                             pfTriggerAlertSoundAndDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
                                 channel: latestItem.channel,
@@ -17470,7 +17921,7 @@
                                 pfStartTabTitleBlink(latestItem.senderName);
                             }
                         }
-                        freshBatch.slice(-4).forEach(nItem => {
+                        audibleWaBatch.slice(-4).forEach(nItem => {
                             pfShowIncomingNotificationCard(nItem);
                         });
                     }
@@ -17589,8 +18040,11 @@
         function pfClearInboxFilters() {
             const s = document.getElementById('chat-search');
             const a = document.getElementById('area-filter');
+            const clr = document.getElementById('pf-chat-search-clear');
             if (s) s.value = '';
             if (a) a.value = 'all';
+            if (clr) clr.classList.add('hidden');
+            appState.chatListView = 'active';
             setChannelFilter('all');
         }
 
@@ -19197,57 +19651,613 @@
             renderChatList();
         }
 
-        function renderChatList() {
-            const t = getTenant(), q = (document.getElementById('chat-search')?.value || '').toLowerCase(), area = document.getElementById('area-filter')?.value || 'all';
-            const unread = t.chats.reduce((a, c) => a + (c.unread || 0), 0);
-            const ub = document.getElementById('sidebar-unread-badge');
-            const _mbnUb = document.getElementById('pf-mbn-unread-badge');
-            if (_mbnUb) { _mbnUb.textContent = unread > 99 ? '99+' : unread; _mbnUb.classList.toggle('hidden', unread === 0); }
-            if (ub) { ub.textContent = unread; ub.classList.toggle('hidden', unread === 0); }
-            pfUpdateTabUnreadTitle();
-            const filtered = t.chats
-                .filter(c =>
-                    (appState.channelFilter === 'all' || c.channel === appState.channelFilter) &&
-                    (area === 'all' || c.area === area) &&
-                    (c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || String(c.tgChatId || '').toLowerCase().includes(q) || c.messages.some(m => (m.text || '').toLowerCase().includes(q)))
-                )
-                .slice()
-                .sort((a, b) => Number(b.lastActivityMs || 0) - Number(a.lastActivityMs || 0));
-            const box = document.getElementById('chat-list-container');
-            if (!box) return;
-            const hiddenUnreadLive = t.chats.filter(c => (c.channel === 'whatsapp' || c.channel === 'telegram') && (c.unread || 0) > 0 && !filtered.some(f => f.id === c.id)).length;
-            const hiddenBanner = hiddenUnreadLive > 0
-                ? `<button type="button" onclick="pfClearInboxFilters()" class="w-full px-3 py-2 bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-200 text-[11px] font-bold text-left flex items-center justify-between border-b border-emerald-500/30 transition"><span><i class="fa-solid fa-bell mr-1.5 text-emerald-400"></i>${hiddenUnreadLive} chat(s) WA/TG sin leer ocultos</span><span class="underline">Ver todos</span></button>`
+        // =====================================================================
+        // v61 · GESTIÓN TIPO WHATSAPP EXCLUSIVA DE #inbox-list-panel
+        //       (Fijar · Silenciar · No leído · Archivar · Vaciar · Eliminar)
+        // =====================================================================
+        const PF_DELETED_CHATS_KEY = 'pf_deleted_chat_marks_v1';
+        let __pfChatSearchTimer = null;
+        let __pfChatCtxTargetId = null;
+        let __pfChatConfirmState = null;
+        let __pfLastChatListHtml = '';
+        let __pfChatListDelegated = false;
+
+        function pfLoadDeletedChatMarks() {
+            try { return JSON.parse(localStorage.getItem(PF_DELETED_CHATS_KEY) || '{}') || {}; } catch (_) { return {}; }
+        }
+        function pfSaveDeletedChatMarks(map) {
+            try { localStorage.setItem(PF_DELETED_CHATS_KEY, JSON.stringify(map || {})); } catch (_) {}
+        }
+        function pfMarkChatDeletedWatermark(chat) {
+            if (!chat) return;
+            const marks = pfLoadDeletedChatMarks();
+            const now = Date.now();
+            if (chat.id) marks[String(chat.id)] = now;
+            const d = String(chat.waPhone || chat.phone || '').replace(/\D+/g, '');
+            if (d.length >= 8) marks[`wa:${d.slice(-8)}`] = now;
+            if (chat.tgChatId) marks[`tg:${String(chat.tgChatId)}`] = now;
+            pfSaveDeletedChatMarks(marks);
+        }
+        function pfShouldSkipDeletedBridgeMsg(kind, rawKey, msgTsMs) {
+            const marks = pfLoadDeletedChatMarks();
+            const ts = Number(msgTsMs || 0);
+            if (!ts) return false;
+            const key = kind === 'wa'
+                ? (() => { const d = String(rawKey || '').replace(/\D+/g, ''); return d.length >= 8 ? `wa:${d.slice(-8)}` : ''; })()
+                : `tg:${String(rawKey || '')}`;
+            const wm = Number((key && marks[key]) || 0);
+            if (!wm) return false;
+            if (ts <= wm + 1000) return true;
+            // Mensaje genuinamente nuevo recibido después de eliminar -> limpiar marca
+            delete marks[key];
+            pfSaveDeletedChatMarks(marks);
+            return false;
+        }
+        window.pfShouldSkipDeletedBridgeMsg = pfShouldSkipDeletedBridgeMsg;
+
+        function pfIsChatMuted(chat) {
+            if (!chat || !chat.muted) return false;
+            const until = Number(chat.mutedUntilMs || 0);
+            if (until > 0 && Date.now() >= until) {
+                chat.muted = false;
+                chat.mutedUntilMs = 0;
+                return false;
+            }
+            return true;
+        }
+        function pfIsChatSilencedForAlerts(chat) {
+            return Boolean(chat && (chat.archived || pfIsChatMuted(chat)));
+        }
+        window.pfIsChatMuted = pfIsChatMuted;
+        window.pfIsChatSilencedForAlerts = pfIsChatSilencedForAlerts;
+
+        function pfGetLastVisibleChatMessage(chat) {
+            const msgs = Array.isArray(chat && chat.messages) ? chat.messages : [];
+            for (let i = msgs.length - 1; i >= 0; i--) {
+                const m = msgs[i];
+                if (m && !m.internal && !m.isInternal) return m;
+            }
+            return null;
+        }
+
+        function pfFormatChatRowPreview(lastMsg) {
+            if (!lastMsg) return 'Sin mensajes aún...';
+            if (lastMsg.deleted) return 'Mensaje eliminado';
+            const raw = String(lastMsg.text || '').trim();
+            if (raw) {
+                const prefix = lastMsg.sender === 'agent' ? 'Tú: ' : (lastMsg.sender === 'ai' ? 'IA: ' : '');
+                return prefix + raw.replace(/\s+/g, ' ');
+            }
+            if (lastMsg.type === 'audio') return '🎤 Nota de voz';
+            if (lastMsg.type === 'image') return '📷 Imagen';
+            if (lastMsg.mediaId || lastMsg.filename) return `📎 ${lastMsg.filename || 'Archivo adjunto'}`;
+            return 'Sin mensajes aún...';
+        }
+
+        function pfGetChatByIdLocal(chatId) {
+            const t = getTenant();
+            return (t && Array.isArray(t.chats)) ? t.chats.find(c => c && c.id === chatId) || null : null;
+        }
+
+        function pfScheduleChatListSearch() {
+            const inp = document.getElementById('chat-search');
+            const clr = document.getElementById('pf-chat-search-clear');
+            if (clr) clr.classList.toggle('hidden', !(inp && inp.value));
+            if (__pfChatSearchTimer) clearTimeout(__pfChatSearchTimer);
+            __pfChatSearchTimer = setTimeout(() => {
+                __pfChatSearchTimer = null;
+                requestAnimationFrame(() => renderChatList(true));
+            }, 90);
+        }
+
+        function pfClearChatSearchInput() {
+            const inp = document.getElementById('chat-search');
+            const clr = document.getElementById('pf-chat-search-clear');
+            if (inp) { inp.value = ''; inp.focus(); }
+            if (clr) clr.classList.add('hidden');
+            renderChatList(true);
+        }
+
+        function pfSetChatListView(mode) {
+            appState.chatListView = mode === 'archived' ? 'archived' : 'active';
+            pfCloseChatCtxMenu();
+            renderChatList(true);
+        }
+
+        function pfCloseChatCtxMenu() {
+            const menu = document.getElementById('pf-chat-ctx-menu');
+            const bg = document.getElementById('pf-chat-ctx-backdrop');
+            if (menu) { menu.classList.add('hidden'); menu.classList.remove('pf-ctx-sheet'); }
+            if (bg) bg.classList.add('hidden');
+            if (__pfChatCtxTargetId) {
+                document.querySelectorAll('#chat-list-container .pf-chat-row.is-menu-open').forEach(el => el.classList.remove('is-menu-open'));
+                __pfChatCtxTargetId = null;
+            }
+        }
+
+        function pfOpenChatCtxMenu(chatId, ev, anchorEl) {
+            const chat = pfGetChatByIdLocal(chatId);
+            const menu = document.getElementById('pf-chat-ctx-menu');
+            const bg = document.getElementById('pf-chat-ctx-backdrop');
+            if (!chat || !menu) return;
+            pfCloseChatCtxMenu();
+            __pfChatCtxTargetId = chatId;
+
+            const isMuted = pfIsChatMuted(chat);
+            const isPinned = Boolean(chat.pinned);
+            const isArchived = Boolean(chat.archived);
+            const hasUnread = Number(chat.unread || 0) > 0;
+            const escId = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
+                ? CSS.escape(chatId)
+                : String(chatId).replace(/"/g, '\"');
+            const rowEl = document.querySelector(`#chat-list-container .pf-chat-row[data-chat-id="${escId}"]`);
+            if (rowEl) rowEl.classList.add('is-menu-open');
+
+            const muteRemain = isMuted && chat.mutedUntilMs > 0
+                ? (() => {
+                    const hrs = Math.max(1, Math.ceil((Number(chat.mutedUntilMs) - Date.now()) / 3600000));
+                    return hrs >= 24 ? `${Math.ceil(hrs / 24)}d` : `${hrs}h`;
+                })()
                 : '';
 
-            if (!filtered.length) {
-                box.innerHTML = hiddenBanner + `<div class="p-8 text-center space-y-3"><p class="text-xs text-slate-400">No hay chats que coincidan.</p><button type="button" onclick="pfClearInboxFilters()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold mr-1">Ver todos</button><button type="button" onclick="openNewChatModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Nuevo Chat</button></div>`;
-                return;
+            menu.innerHTML = `
+                <div class="px-2.5 py-1.5 text-[10.5px] font-bold text-slate-400 truncate border-b border-slate-800/70 mb-1">${escapeHtml(chat.name || 'Chat')}</div>
+                <button type="button" class="pf-cctx-item" data-cctx-act="pin">
+                    <i class="fa-solid fa-thumbtack w-4 text-center ${isPinned ? 'text-emerald-400' : 'text-slate-400'}" style="transform:rotate(45deg)"></i>
+                    <span>${isPinned ? 'Desfijar chat' : 'Fijar chat'}</span>
+                </button>
+                <button type="button" class="pf-cctx-item" data-cctx-act="archive">
+                    <i class="fa-solid ${isArchived ? 'fa-box-open text-emerald-400' : 'fa-box-archive text-sky-400'} w-4 text-center"></i>
+                    <span>${isArchived ? 'Desarchivar chat' : 'Archivar chat'}</span>
+                </button>
+                <button type="button" class="pf-cctx-item" data-cctx-act="unread">
+                    <i class="fa-solid ${hasUnread ? 'fa-envelope-open text-slate-300' : 'fa-envelope text-emerald-400'} w-4 text-center"></i>
+                    <span>${hasUnread ? 'Marcar como leído' : 'Marcar como no leído'}</span>
+                </button>
+                ${isMuted
+                    ? `<button type="button" class="pf-cctx-item" data-cctx-act="unmute">
+                        <i class="fa-solid fa-bell text-emerald-400 w-4 text-center"></i>
+                        <span>Activar notificaciones${muteRemain ? ` (${muteRemain})` : ''}</span>
+                      </button>`
+                    : `<div class="px-2.5 pt-1.5 pb-0.5 text-[10px] font-semibold text-slate-400 flex items-center gap-2"><i class="fa-solid fa-bell-slash w-4 text-center text-amber-400"></i><span>Silenciar notificaciones</span></div>
+                       <div class="pf-cctx-mute-row">
+                         <button type="button" class="pf-cctx-mute-chip" data-cctx-act="mute-8h">8 horas</button>
+                         <button type="button" class="pf-cctx-mute-chip" data-cctx-act="mute-1w">1 sem</button>
+                         <button type="button" class="pf-cctx-mute-chip" data-cctx-act="mute-forever">Siempre</button>
+                       </div>`
+                }
+                <div class="pf-cctx-sep"></div>
+                <button type="button" class="pf-cctx-item" data-cctx-act="clear">
+                    <i class="fa-solid fa-broom w-4 text-center text-amber-400"></i>
+                    <span>Vaciar mensajes</span>
+                </button>
+                <button type="button" class="pf-cctx-item is-danger" data-cctx-act="delete">
+                    <i class="fa-solid fa-trash-can w-4 text-center"></i>
+                    <span>Eliminar chat</span>
+                </button>
+            `;
+
+            menu.querySelectorAll('[data-cctx-act]').forEach(btn => {
+                btn.addEventListener('click', (clickEv) => {
+                    clickEv.stopPropagation();
+                    const act = btn.getAttribute('data-cctx-act');
+                    const tid = __pfChatCtxTargetId;
+                    pfCloseChatCtxMenu();
+                    if (!tid) return;
+                    if (act === 'pin') pfTogglePinChat(tid);
+                    else if (act === 'archive') pfToggleArchiveChat(tid);
+                    else if (act === 'unread') pfToggleUnreadChat(tid);
+                    else if (act === 'mute-8h') pfMuteChat(tid, 8 * 3600 * 1000, '8 horas');
+                    else if (act === 'mute-1w') pfMuteChat(tid, 7 * 24 * 3600 * 1000, '1 semana');
+                    else if (act === 'mute-forever') pfMuteChat(tid, 0, 'siempre');
+                    else if (act === 'unmute') pfUnmuteChat(tid);
+                    else if (act === 'clear') pfRequestClearChat(tid);
+                    else if (act === 'delete') pfRequestDeleteChat(tid);
+                });
+            });
+
+            const isMobileSheet = window.innerWidth < 768;
+            if (isMobileSheet) {
+                menu.style.left = '';
+                menu.style.top = '';
+                menu.classList.add('pf-ctx-sheet');
+                menu.classList.remove('hidden');
+                if (bg) bg.classList.remove('hidden');
+            } else {
+                menu.classList.remove('pf-ctx-sheet', 'hidden');
+                const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+                let x = ev && ev.clientX ? ev.clientX : (rect ? rect.right - 220 : 120);
+                let y = ev && ev.clientY ? ev.clientY : (rect ? rect.bottom + 4 : 160);
+                const mw = menu.offsetWidth || 230;
+                const mh = menu.offsetHeight || 290;
+                if (x + mw > window.innerWidth - 10) x = window.innerWidth - mw - 10;
+                if (y + mh > window.innerHeight - 10) y = window.innerHeight - mh - 10;
+                menu.style.left = `${Math.max(8, x)}px`;
+                menu.style.top = `${Math.max(8, y)}px`;
+            }
+        }
+
+        function pfTogglePinChat(chatId) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            c.pinned = !c.pinned;
+            c.pinnedAtMs = c.pinned ? Date.now() : 0;
+            pfSaveAppStateDebounced(120);
+            renderChatList(true);
+            showToast(c.pinned ? `Chat de ${c.name} fijado arriba.` : `Chat de ${c.name} desfijado.`, 'info');
+        }
+
+        function pfMuteChat(chatId, durationMs, label) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            c.muted = true;
+            c.mutedUntilMs = durationMs > 0 ? (Date.now() + durationMs) : 0;
+            pfSaveAppStateDebounced(120);
+            pfUpdateTabUnreadTitle();
+            renderChatList(true);
+            showToast(`Notificaciones silenciadas (${label}) para ${c.name}.`, 'info');
+        }
+
+        function pfUnmuteChat(chatId) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            c.muted = false;
+            c.mutedUntilMs = 0;
+            pfSaveAppStateDebounced(120);
+            pfUpdateTabUnreadTitle();
+            renderChatList(true);
+            showToast(`Notificaciones activadas para ${c.name}.`, 'success');
+        }
+
+        function pfToggleUnreadChat(chatId) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            c.unread = Number(c.unread || 0) > 0 ? 0 : 1;
+            pfSaveAppStateDebounced(120);
+            renderChatList(true);
+        }
+
+        function pfToggleArchiveChat(chatId, skipUndoToast = false) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            const willArchive = !c.archived;
+            c.archived = willArchive;
+            if (willArchive) c.pinned = false;
+            if (willArchive && appState.chatListView !== 'archived' && appState.selectedChatId === chatId) {
+                const nextVisible = (getTenant().chats || []).find(x => x && !x.archived && x.id !== chatId);
+                appState.selectedChatId = nextVisible ? nextVisible.id : null;
+                if (window.innerWidth >= 768) renderActiveChat();
+            }
+            pfSaveAppStateDebounced(120);
+            renderChatList(true);
+            if (!skipUndoToast) {
+                const tc = document.getElementById('toast-container');
+                if (tc) {
+                    const el = document.createElement('div');
+                    el.className = 'pointer-events-auto bg-slate-900 border border-emerald-500/45 text-white px-3.5 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-3';
+                    el.innerHTML = `<span class="truncate">${escapeHtml(willArchive ? `Chat archivado: ${c.name}` : `Chat devuelto a Chats: ${c.name}`)}</span><button type="button" class="text-emerald-300 hover:text-emerald-200 font-extrabold underline shrink-0">Deshacer</button>`;
+                    el.querySelector('button')?.addEventListener('click', () => {
+                        el.remove();
+                        pfToggleArchiveChat(chatId, true);
+                    });
+                    tc.appendChild(el);
+                    setTimeout(() => el.remove(), 4200);
+                }
+            }
+        }
+
+        function pfOpenChatConfirm(cfg) {
+            __pfChatConfirmState = cfg;
+            const t = document.getElementById('pf-cconf-title');
+            const d = document.getElementById('pf-cconf-desc');
+            const ok = document.getElementById('pf-cconf-ok-btn');
+            const ico = document.getElementById('pf-cconf-icon');
+            if (t) t.textContent = cfg.title || 'Confirmar';
+            if (d) d.textContent = cfg.desc || '';
+            if (ok) {
+                ok.textContent = cfg.okLabel || 'Confirmar';
+                ok.className = cfg.danger
+                    ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition'
+                    : 'px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold transition';
+            }
+            if (ico) {
+                ico.className = cfg.danger
+                    ? 'w-9 h-9 rounded-xl bg-rose-950/75 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0 text-sm'
+                    : 'w-9 h-9 rounded-xl bg-amber-950/75 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 text-sm';
+                ico.innerHTML = `<i class="fa-solid ${cfg.danger ? 'fa-trash-can' : 'fa-broom'}"></i>`;
+            }
+            openModal('modal-chat-confirm');
+        }
+
+        function pfExecChatConfirmAction() {
+            const cfg = __pfChatConfirmState;
+            __pfChatConfirmState = null;
+            closeModal('modal-chat-confirm');
+            if (cfg && typeof cfg.onConfirm === 'function') cfg.onConfirm();
+        }
+
+        function pfRequestClearChat(chatId) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            pfOpenChatConfirm({
+                title: `Vaciar mensajes de ${c.name}`,
+                desc: 'Se eliminarán todos los mensajes visibles de esta conversación en este dispositivo, pero el contacto seguirá en la lista.',
+                okLabel: 'Vaciar chat',
+                danger: false,
+                onConfirm: () => {
+                    const target = pfGetChatByIdLocal(chatId);
+                    if (!target) return;
+                    target.messages = [];
+                    target.unread = 0;
+                    target.escalatedAlert = false;
+                    delete target.aiAnalysis;
+                    pfSaveAppState();
+                    renderChatList(true);
+                    if (appState.selectedChatId === chatId) renderActiveChat();
+                    showToast(`Mensajes de ${target.name} vaciados.`, 'info');
+                }
+            });
+        }
+
+        function pfRequestDeleteChat(chatId) {
+            const c = pfGetChatByIdLocal(chatId);
+            if (!c) return;
+            pfOpenChatConfirm({
+                title: `Eliminar chat de ${c.name}`,
+                desc: 'Esta conversación desaparecerá de la bandeja. Los mensajes antiguos ya guardados no volverán a aparecer; si el cliente te escribe de nuevo se abrirá un chat limpio.',
+                okLabel: 'Eliminar',
+                danger: true,
+                onConfirm: () => {
+                    const t = getTenant();
+                    const idx = (t.chats || []).findIndex(x => x && x.id === chatId);
+                    if (idx < 0) return;
+                    const removed = t.chats[idx];
+                    pfMarkChatDeletedWatermark(removed);
+                    t.chats.splice(idx, 1);
+                    if (appState.selectedChatId === chatId) {
+                        const nextVis = t.chats.find(x => x && !x.archived) || t.chats[0] || null;
+                        appState.selectedChatId = nextVis ? nextVis.id : null;
+                        renderActiveChat();
+                    }
+                    pfSaveAppState();
+                    renderChatList(true);
+                    if (typeof logAudit === 'function') logAudit('CRM', 'Info', `Chat eliminado de bandeja: ${removed.name}`);
+                    showToast(`Chat de ${removed.name} eliminado.`, 'success');
+                }
+            });
+        }
+
+        function pfBindChatListDelegation(box) {
+            if (!box || __pfChatListDelegated) return;
+            __pfChatListDelegated = true;
+
+            box.addEventListener('click', (ev) => {
+                const archBtn = ev.target.closest('[data-chat-view-switch]');
+                if (archBtn) {
+                    ev.stopPropagation();
+                    pfSetChatListView(archBtn.getAttribute('data-chat-view-switch'));
+                    return;
+                }
+                const resetBtn = ev.target.closest('[data-chat-reset-filters]');
+                if (resetBtn) {
+                    ev.stopPropagation();
+                    pfClearInboxFilters();
+                    return;
+                }
+                const newBtn = ev.target.closest('[data-chat-new-btn]');
+                if (newBtn) {
+                    ev.stopPropagation();
+                    openNewChatModal();
+                    return;
+                }
+                const moreBtn = ev.target.closest('.pf-chat-more-btn');
+                if (moreBtn) {
+                    ev.stopPropagation();
+                    const cid = moreBtn.getAttribute('data-chat-id');
+                    if (cid) pfOpenChatCtxMenu(cid, ev, moreBtn);
+                    return;
+                }
+                const row = ev.target.closest('.pf-chat-row');
+                if (row && row.dataset.chatId) {
+                    selectChat(row.dataset.chatId);
+                }
+            });
+
+            box.addEventListener('keydown', (ev) => {
+                if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                const row = ev.target.closest('.pf-chat-row');
+                if (row && row === ev.target && row.dataset.chatId) {
+                    ev.preventDefault();
+                    selectChat(row.dataset.chatId);
+                }
+            });
+
+            box.addEventListener('contextmenu', (ev) => {
+                const row = ev.target.closest('.pf-chat-row');
+                if (!row || !row.dataset.chatId) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                pfOpenChatCtxMenu(row.dataset.chatId, ev, row);
+            });
+
+            box.addEventListener('scroll', () => {
+                if (__pfChatCtxTargetId) pfCloseChatCtxMenu();
+            }, { passive: true });
+
+            // Long-press táctil (480ms) estilo WhatsApp móvil
+            let lpTimer = null;
+            let lpStartX = 0, lpStartY = 0;
+            box.addEventListener('touchstart', (ev) => {
+                const row = ev.target.closest('.pf-chat-row');
+                if (!row || ev.target.closest('.pf-chat-more-btn')) return;
+                const touch = ev.touches && ev.touches[0];
+                if (!touch) return;
+                lpStartX = touch.clientX;
+                lpStartY = touch.clientY;
+                lpTimer = setTimeout(() => {
+                    lpTimer = null;
+                    if (row.dataset.chatId) pfOpenChatCtxMenu(row.dataset.chatId, null, row);
+                }, 480);
+            }, { passive: true });
+            box.addEventListener('touchmove', (ev) => {
+                if (!lpTimer) return;
+                const touch = ev.touches && ev.touches[0];
+                if (!touch || Math.hypot(touch.clientX - lpStartX, touch.clientY - lpStartY) > 12) {
+                    clearTimeout(lpTimer); lpTimer = null;
+                }
+            }, { passive: true });
+            ['touchend', 'touchcancel'].forEach(en => {
+                box.addEventListener(en, () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }, { passive: true });
+            });
+
+            document.addEventListener('click', (ev) => {
+                if (__pfChatCtxTargetId && !ev.target.closest('#pf-chat-ctx-menu') && !ev.target.closest('.pf-chat-more-btn')) {
+                    pfCloseChatCtxMenu();
+                }
+            });
+            window.addEventListener('resize', () => { if (__pfChatCtxTargetId) pfCloseChatCtxMenu(); }, { passive: true });
+        }
+
+        function renderChatList(force = false) {
+            const t = getTenant();
+            const allChats = Array.isArray(t.chats) ? t.chats : [];
+            const qRaw = (document.getElementById('chat-search')?.value || '').trim();
+            const q = qRaw.toLowerCase();
+            const area = document.getElementById('area-filter')?.value || 'all';
+            const inArchived = appState.chatListView === 'archived';
+
+            let activeUnread = 0;
+            let archivedCount = 0;
+            let archivedUnread = 0;
+            for (let i = 0; i < allChats.length; i++) {
+                const c = allChats[i];
+                if (!c) continue;
+                const u = Number(c.unread || 0);
+                if (c.archived) {
+                    archivedCount += 1;
+                    if (u > 0) archivedUnread += u;
+                } else if (u > 0 && !pfIsChatMuted(c)) {
+                    activeUnread += u;
+                }
             }
 
-            box.innerHTML = hiddenBanner + filtered.map(c => {
-                const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
-                const last = c.messages[c.messages.length - 1];
-                const sel = c.id === appState.selectedChatId;
-                const escCls = c.escalatedAlert ? 'pf-chat-escalated' : (sel ? 'bg-emerald-950/45 border-l-[3px] border-emerald-500' : 'hover:bg-[#0d1110] border-l-[3px] border-transparent');
-                const slaChip = typeof pfRenderChatSlaChip === 'function' ? pfRenderChatSlaChip(c) : '';
-                return `
-                <div onclick="selectChat('${c.id}')" class="p-3 cursor-pointer flex gap-3 transition ${escCls}">
-                    <div class="w-10 h-10 rounded-full bg-[#131a18] border border-slate-700/70 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 relative">
-                        ${getInitials(c.name)}
-                        <span class="w-4 h-4 rounded-full ${cm.bg} text-white flex items-center justify-center text-[9px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070908]"><i class="${cm.icon}"></i></span>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-center gap-2"><h4 class="font-bold text-xs text-white truncate">${escapeHtml(c.name)}</h4><span class="text-[10px] text-slate-500 shrink-0">${last?.time || ''}</span></div>
-                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${last?.deleted ? '<i class="fa-solid fa-ban mr-1 opacity-70"></i>Mensaje eliminado' : escapeHtml(last?.text || (last?.mediaId ? '📎 Archivo adjunto' : 'Sin mensajes aún...'))}</p>
-                        <div class="flex items-center justify-between gap-2 mt-1.5">
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0d1110] border border-slate-800 text-slate-300 truncate">${c.escalatedAlert ? '🚨 ' : ''}${escapeHtml(c.area)} • ${escapeHtml(c.assignee)}</span>${slaChip}
-                            ${c.unread > 0 ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
+            const ub = document.getElementById('sidebar-unread-badge');
+            const _mbnUb = document.getElementById('pf-mbn-unread-badge');
+            if (_mbnUb) { _mbnUb.textContent = activeUnread > 99 ? '99+' : activeUnread; _mbnUb.classList.toggle('hidden', activeUnread === 0); }
+            if (ub) { ub.textContent = activeUnread; ub.classList.toggle('hidden', activeUnread === 0); }
+            pfUpdateTabUnreadTitle();
+
+            const box = document.getElementById('chat-list-container');
+            if (!box) return;
+            pfBindChatListDelegation(box);
+
+            const filtered = [];
+            for (let i = 0; i < allChats.length; i++) {
+                const c = allChats[i];
+                if (!c) continue;
+                if (Boolean(c.archived) !== inArchived) continue;
+                if (appState.channelFilter !== 'all' && c.channel !== appState.channelFilter) continue;
+                if (area !== 'all' && c.area !== area) continue;
+                if (q) {
+                    const hit = (c.name || '').toLowerCase().includes(q)
+                        || (c.phone || '').toLowerCase().includes(q)
+                        || String(c.tgChatId || '').toLowerCase().includes(q)
+                        || (Array.isArray(c.messages) && c.messages.some(m => m && !m.internal && (m.text || '').toLowerCase().includes(q)));
+                    if (!hit) continue;
+                }
+                filtered.push(c);
+            }
+
+            filtered.sort((a, b) => {
+                const ap = a.pinned ? 1 : 0;
+                const bp = b.pinned ? 1 : 0;
+                if (ap !== bp) return bp - ap;
+                if (ap && bp && Number(b.pinnedAtMs || 0) !== Number(a.pinnedAtMs || 0)) {
+                    return Number(b.pinnedAtMs || 0) - Number(a.pinnedAtMs || 0);
+                }
+                return Number(b.lastActivityMs || 0) - Number(a.lastActivityMs || 0);
+            });
+
+            let topBarHtml = '';
+            if (inArchived) {
+                topBarHtml = `<button type="button" data-chat-view-switch="active" class="pf-chat-archive-bar"><span class="inline-flex items-center gap-2"><i class="fa-solid fa-arrow-left text-emerald-400"></i><span>Archivados (${archivedCount})</span></span><span class="text-[10px] font-semibold text-emerald-400">Volver</span></button>`;
+            } else if (archivedCount > 0 && !q) {
+                topBarHtml = `<button type="button" id="pf-chat-archive-bar" data-chat-view-switch="archived" class="pf-chat-archive-bar"><span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-box-archive text-emerald-400 text-xs"></i><span>Archivados</span></span><span class="inline-flex items-center gap-1.5 text-[11px] font-mono ${archivedUnread > 0 ? 'text-emerald-400 font-extrabold' : 'text-slate-400'}">${archivedUnread > 0 ? `<span class="pf-chat-unread-pill">${archivedUnread}</span>` : ''}<span>${archivedCount}</span></span></button>`;
+            }
+
+            const hiddenUnreadLive = !inArchived
+                ? allChats.filter(c => c && !c.archived && (c.channel === 'whatsapp' || c.channel === 'telegram') && Number(c.unread || 0) > 0 && !filtered.includes(c)).length
+                : 0;
+            const hiddenBanner = hiddenUnreadLive > 0
+                ? `<button type="button" data-chat-reset-filters="1" class="w-full px-3 py-2 bg-emerald-950/70 hover:bg-emerald-900/75 text-emerald-200 text-[11px] font-bold text-left flex items-center justify-between border-b border-emerald-500/30 transition"><span><i class="fa-solid fa-bell mr-1.5 text-emerald-400"></i>${hiddenUnreadLive} chat(s) WA/TG sin leer ocultos</span><span class="underline">Ver todos</span></button>`
+                : '';
+
+            let htmlOut;
+            if (!filtered.length) {
+                htmlOut = topBarHtml + hiddenBanner + (inArchived
+                    ? `<div class="p-8 text-center space-y-2.5"><i class="fa-solid fa-box-archive text-2xl text-slate-600"></i><p class="text-xs text-slate-400">No hay chats archivados.</p><button type="button" data-chat-view-switch="active" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Volver a Chats</button></div>`
+                    : `<div class="p-8 text-center space-y-3"><p class="text-xs text-slate-400">No hay chats que coincidan.</p><button type="button" data-chat-reset-filters="1" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold mr-1">Ver todos</button><button type="button" data-chat-new-btn="1" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i>Nuevo</button></div>`);
+            } else {
+                const slaFn = typeof pfRenderChatSlaChip === 'function' ? pfRenderChatSlaChip : null;
+                const rowsHtml = filtered.map(c => {
+                    const cm = CHANNEL_META[c.channel] || CHANNEL_META.whatsapp;
+                    const last = pfGetLastVisibleChatMessage(c);
+                    const previewTxt = pfFormatChatRowPreview(last);
+                    const sel = c.id === appState.selectedChatId;
+                    const muted = pfIsChatMuted(c);
+                    const pinned = Boolean(c.pinned);
+                    const unreadCount = Number(c.unread || 0);
+                    const rowCls = [
+                        'pf-chat-row',
+                        sel ? 'is-selected' : '',
+                        c.escalatedAlert ? 'pf-chat-escalated' : '',
+                        __pfChatCtxTargetId === c.id ? 'is-menu-open' : ''
+                    ].filter(Boolean).join(' ');
+                    const slaChip = slaFn ? slaFn(c) : '';
+                    const isSysFail = c.aiAnalysis && c.aiAnalysis.kind === 'incidencia' && c.aiAnalysis.isSystemFailure !== false;
+                    const aiTag = isSysFail
+                        ? `<span class="pf-chat-meta-ai" title="Falla de sistema detectada"><i class="fa-solid fa-triangle-exclamation text-[8px]"></i>${escapeHtml(c.aiAnalysis.systemTarget && c.aiAnalysis.systemTarget !== 'Ninguno' ? c.aiAnalysis.systemTarget : (c.aiAnalysis.priority || 'Falla'))}</span>`
+                        : (c.aiAnalysis && c.aiAnalysis.kind === 'asesoria'
+                            ? `<span class="pf-chat-meta-ai is-adv" title="Asesoría registrada en KB"><i class="fa-solid fa-lightbulb text-[8px]"></i>KB</span>`
+                            : '');
+                    const safeId = escapeHtml(c.id);
+                    const timeTxt = last && last.time ? escapeHtml(last.time) : '';
+                    return `
+                    <div class="${rowCls}" data-chat-id="${safeId}" role="button" tabindex="0">
+                        <div class="w-10 h-10 rounded-full bg-[#131a18] border border-slate-700/70 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 relative">
+                            ${getInitials(c.name)}
+                            <span class="w-4 h-4 rounded-full ${cm.bg} text-white flex items-center justify-center text-[9px] absolute -bottom-0.5 -right-0.5 ring-2 ring-[#070908]"><i class="${cm.icon}"></i></span>
                         </div>
-                        ${c.aiAnalysis ? `<div class="mt-1 flex items-center gap-1 flex-wrap"><span class="pf-ai-row-chip ${c.aiAnalysis.kind === 'incidencia' ? 'is-inc' : (c.aiAnalysis.kind === 'asesoria' ? 'is-adv' : '')}"><i class="fa-solid ${c.aiAnalysis.kind === 'incidencia' ? 'fa-triangle-exclamation' : (c.aiAnalysis.kind === 'asesoria' ? 'fa-lightbulb' : 'fa-circle-check')} text-[8px]"></i><span class="truncate max-w-[175px]">${c.aiAnalysis.kind === 'incidencia' ? `Incidencia · ${escapeHtml(c.aiAnalysis.priority || 'Media')}${c.aiAnalysis.assigneeName ? ` → ${escapeHtml(c.aiAnalysis.assigneeName)}` : ''}` : (c.aiAnalysis.kind === 'asesoria' ? `Asesoría${c.aiAnalysis.assigneeName ? ` → ${escapeHtml(c.aiAnalysis.assigneeName)}` : ''}` : 'IA analizado')}</span></span>${c.aiAnalysis.kbSaved ? `<span class="pf-kb-auto-pill" title="Registrado en Base de Conocimiento IA">KB</span>` : ''}</div>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-[12.5px] text-white truncate">${escapeHtml(c.name)}</h4>
+                                <span class="pf-chat-row-top-right">
+                                    <span class="pf-chat-time ${unreadCount > 0 && !muted ? 'is-unread' : ''}">${timeTxt}</span>
+                                    <button type="button" class="pf-chat-more-btn" data-chat-id="${safeId}" title="Opciones del chat (archivar, silenciar, fijar, eliminar)" aria-label="Opciones del chat"><i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 mt-0.5">
+                                <p class="text-[11px] ${last && last.deleted ? 'italic opacity-70' : 'text-slate-400'} truncate min-w-0 flex-1">${escapeHtml(previewTxt)}</p>
+                                <span class="inline-flex items-center gap-1 shrink-0">
+                                    ${pinned ? `<i class="fa-solid fa-thumbtack text-[9.5px] text-emerald-400/90" style="transform:rotate(45deg)" title="Chat fijado"></i>` : ''}
+                                    ${muted ? `<i class="fa-solid fa-bell-slash text-[9.5px] text-slate-500" title="Silenciado"></i>` : ''}
+                                    ${unreadCount > 0 ? `<span class="pf-chat-unread-pill ${muted ? 'is-muted' : ''}">${unreadCount > 99 ? '99+' : unreadCount}</span>` : ''}
+                                </span>
+                            </div>
+                            <div class="pf-chat-meta-row">
+                                <span class="pf-chat-meta-chip">${c.escalatedAlert ? '🚨 ' : ''}${escapeHtml(c.area)} · ${escapeHtml(c.assignee || 'IA')}</span>
+                                ${slaChip}
+                                ${aiTag}
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+                htmlOut = topBarHtml + hiddenBanner + rowsHtml;
+            }
+
+            if (!force && htmlOut === __pfLastChatListHtml) return;
+            __pfLastChatListHtml = htmlOut;
+            box.innerHTML = htmlOut;
         }
 
         function selectChat(id) {
@@ -19274,7 +20284,7 @@
                 });
                 if (changedN && typeof pfUpdateNotifBellUI === 'function') pfUpdateNotifBellUI(false);
             }
-            pfSaveAppState();
+            pfSaveAppStateDebounced(220);
             pfUpdateTabUnreadTitle();
             if (window.innerWidth < 768) {
                 document.getElementById('inbox-list-panel').classList.add('hidden');
@@ -19282,7 +20292,7 @@
                 document.getElementById('inbox-chat-panel').classList.add('flex');
                 document.body.classList.add('pf-mobile-chat-open');
             }
-            renderChatList(); renderActiveChat();
+            renderChatList(true); renderActiveChat();
             if (c && window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onChatOpened === 'function') {
                 setTimeout(() => window.pfInboxAutoAI.onChatOpened(c), 120);
             }
@@ -21652,11 +22662,16 @@
             if (modTxt) modTxt.textContent = statusLabel;
             if (barDot) barDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`;
             if (barTxt) {
-                barTxt.textContent = !tgBridgeConfig.enabled
+                const fullTg = !tgBridgeConfig.enabled
                     ? 'TG: pausado'
                     : (isLive
                         ? `TG en vivo${tgBridgeRuntime.webhookActive ? ' · WH' : ''}`
                         : (!hasTok ? 'TG: configurar' : (tgBridgeRuntime.hasError ? 'TG: revisar' : 'TG: iniciando...')));
+                barTxt.textContent = !tgBridgeConfig.enabled
+                    ? 'TG pausado'
+                    : (isLive ? 'TG en vivo' : (!hasTok ? 'TG configurar' : (tgBridgeRuntime.hasError ? 'TG revisar' : 'TG iniciando')));
+                const barEl = document.getElementById('inbox-tg-live-bar');
+                if (barEl) barEl.title = `${fullTg} — Clic para configuración de Telegram Bot API`;
             }
             if (barCnt) barCnt.textContent = tgBridgeRuntime.lastSyncAt || '';
             if (statStore) {
@@ -21766,6 +22781,10 @@
             const phoneDisplay = msg.username ? `@${String(msg.username).replace(/^@/, '')}` : `TG:${msg.chatId}`;
 
             if (!chat) {
+                if (typeof pfShouldSkipDeletedBridgeMsg === 'function' && pfShouldSkipDeletedBridgeMsg('tg', msg.chatId, msg.receivedAtMs)) {
+                    tgBridgeRuntime.seenIds.add(msg.id);
+                    return false;
+                }
                 if (!tgBridgeConfig.autoCreateChats) return false;
                 const displayName = isOutbound
                     ? (msg.chatName || phoneDisplay)
@@ -22174,14 +23193,18 @@
                         if (pfNotifState.history.length > 40) pfNotifState.history = pfNotifState.history.slice(0, 40);
                         pfUpdateNotifBellUI(false);
                     }
-                    if (freshBatch.length > 0) {
-                        const latestItem = freshBatch[freshBatch.length - 1];
+                    const audibleTgBatch = freshBatch.filter(nItem => {
+                        const chObj = (getTenant().chats || []).find(x => x && x.id === nItem.chatId);
+                        return !(typeof pfIsChatSilencedForAlerts === 'function' && pfIsChatSilencedForAlerts(chObj));
+                    });
+                    if (audibleTgBatch.length > 0) {
+                        const latestItem = audibleTgBatch[audibleTgBatch.length - 1];
                         pfTriggerAlertSoundAndDesktop(latestItem.senderName, latestItem.text, latestItem.chatId, {
                             channel: 'telegram',
                             phone: latestItem.phone
                         });
                         if (pfIsOutsidePageNow()) pfStartTabTitleBlink(latestItem.senderName);
-                        freshBatch.slice(-4).forEach(nItem => pfShowIncomingNotificationCard(nItem));
+                        audibleTgBatch.slice(-4).forEach(nItem => pfShowIncomingNotificationCard(nItem));
                     }
                 } else if (showFeedback) {
                     showToast(`Telegram sincronizado (${incoming.length} revisados, sin nuevos).`, 'info');
@@ -24079,7 +25102,7 @@
             if (pfIgState.timer) { clearInterval(pfIgState.timer); pfIgState.timer = null; }
             if (pfAuthState.authenticated && pfIgState.hasToken) {
                 pfIgState.timer = setInterval(() => {
-                    if (pfAuthState.authenticated && pfIgState.hasToken) pollIgBridgeNow(false);
+                    if (!document.hidden && pfAuthState.authenticated && pfIgState.hasToken) pollIgBridgeNow(false);
                 }, 8000);
             }
         }
@@ -25681,7 +26704,7 @@
             // Actualizador visual del temporizador SLA cada 60s
             if (!window.__pfSlaTimer) {
                 window.__pfSlaTimer = setInterval(() => {
-                    if (appState.currentView === 'inbox') { renderChatList(); const c = getChat(); if (c) pfUpdateChatHeaderBadges(c); }
+                    if (!document.hidden && !document.body.classList.contains('pf-locked') && appState.currentView === 'inbox') { renderChatList(); const c = getChat(); if (c) pfUpdateChatHeaderBadges(c); }
                 }, 60000);
             }
             const colInp = document.getElementById('wl-color');
@@ -33711,7 +34734,7 @@
         } catch (_) {}
       }
 
-      setInterval(pollBridgeForInboundMessages, 6000);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) pollBridgeForInboundMessages(); }, 8000);
       if (document.readyState === 'complete' || document.readyState === 'interactive') {
         setTimeout(pollBridgeForInboundMessages, 1500);
       } else {
@@ -36069,10 +37092,10 @@
       };
 
       setInterval(() => {
-        if (typeof window.pdPollIncomingWhatsAppNow === 'function') {
+        if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd() && typeof window.pdPollIncomingWhatsAppNow === 'function') {
           window.pdPollIncomingWhatsAppNow();
         }
-      }, 5000);
+      }, 8000);
 
       setTimeout(() => {
         if (typeof window.pdPollIncomingWhatsAppNow === 'function') {
@@ -36819,6 +37842,13 @@
         });
       }
     })();
+    // v61: Guard global de rendimiento — evita bucles DOM/red en segundo plano cuando no toca PulseDesk
+    window.pfShouldRunLegacyPd = function() {
+      if (document.hidden) return false;
+      if (document.body && document.body.classList.contains('pf-locked')) return false;
+      return (typeof appState === 'undefined' || appState.currentView === 'pulsedesk');
+    };
+
     // =====================================================================
     // 151. REPARACIÓN DE ESTILOS FORZADOS QUE ROMPEN EL DISEÑO EN CELULAR
     // =====================================================================
@@ -36851,8 +37881,11 @@
         });
       }
 
-      window.addEventListener('resize', cleanBrokenInlineStyles);
-      setInterval(cleanBrokenInlineStyles, 1500);
+      let __pdCleanTimer151 = null;
+      window.addEventListener('resize', () => {
+        if (__pdCleanTimer151) clearTimeout(__pdCleanTimer151);
+        __pdCleanTimer151 = setTimeout(cleanBrokenInlineStyles, 200);
+      }, { passive: true });
       setTimeout(cleanBrokenInlineStyles, 350);
     })();
 
@@ -36877,8 +37910,11 @@
         }
       }
 
-      window.addEventListener('resize', fixOverflow);
-      setInterval(fixOverflow, 2000);
+      let __pdOvTimer154 = null;
+      window.addEventListener('resize', () => {
+        if (__pdOvTimer154) clearTimeout(__pdOvTimer154);
+        __pdOvTimer154 = setTimeout(fixOverflow, 220);
+      }, { passive: true });
       fixOverflow();
     })();
 
@@ -36938,7 +37974,7 @@
         }
       }
 
-      setInterval(ensurePhoneNotBlank, 1500);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) ensurePhoneNotBlank(); }, 4000);
     })();
 
     // =====================================================================
@@ -37033,10 +38069,10 @@
       };
 
       setInterval(() => {
-        if (typeof window.pdStabilizePulseDeskUi === 'function') {
+        if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd() && typeof window.pdStabilizePulseDeskUi === 'function') {
           window.pdStabilizePulseDeskUi();
         }
-      }, 1000);
+      }, 3000);
     })();
   
     // =====================================================================
@@ -39121,7 +40157,7 @@
         });
       }
 
-      setInterval(purgeExistingBusyToasts, 250);
+      setInterval(() => { if (!document.hidden && window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) purgeExistingBusyToasts(); }, 2500);
     })();
     // =====================================================================
     // 245. EVITAR DOBLE VENTANA DE CONVERSACIÓN ANTES DE ENVIAR UN MENSAJE
@@ -39451,7 +40487,7 @@
         }
       }
       cleanExtraChatBoxes();
-      setInterval(cleanExtraChatBoxes, 400);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) cleanExtraChatBoxes(); }, 4000);
     })();
 
     // =====================================================================
@@ -39532,7 +40568,7 @@
         });
       }
       dedupeCards();
-      setInterval(dedupeCards, 450);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) dedupeCards(); }, 3000);
     })();
 
     // =====================================================================
@@ -39596,7 +40632,7 @@
         });
       }
       clean502Toasts();
-      setInterval(clean502Toasts, 300);
+      setInterval(() => { if (!document.hidden && window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) clean502Toasts(); }, 2500);
     })();
 
     // =====================================================================
@@ -39615,7 +40651,7 @@
         });
       }
       dedupeTags();
-      setInterval(dedupeTags, 400);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) dedupeTags(); }, 3000);
     })();
 
     // =====================================================================
@@ -40106,7 +41142,7 @@
       }
 
       pollBridge();
-      setInterval(pollBridge, 2500);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) pollBridge(); }, 6000);
     })();
 
     // =====================================================================
@@ -40201,7 +41237,7 @@
       };
 
       window.__pdRenderInboundToUi278();
-      setInterval(() => window.__pdRenderInboundToUi278(), 1200);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) window.__pdRenderInboundToUi278(); }, 3000);
     })();
 
     // =====================================================================
@@ -40562,7 +41598,7 @@
       });
 
       setTimeout(checkIncomingFromBridge, 800);
-      setInterval(checkIncomingFromBridge, 3500);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) checkIncomingFromBridge(); }, 7000);
     })();
     // =====================================================================
     // 284. IDENTIFICAR RESPUESTAS DE CLIENTE EN PAYLOADS DE /API/WA-BRIDGE
@@ -40774,7 +41810,7 @@
       }
 
       setTimeout(pollReplies, 600);
-      setInterval(pollReplies, 3000);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) pollReplies(); }, 6000);
     })();
 
     // =====================================================================
@@ -40845,7 +41881,7 @@
       }
 
       alignClientBubblesLeft();
-      setInterval(alignClientBubblesLeft, 1200);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) alignClientBubblesLeft(); }, 3000);
     })();
 
     // =====================================================================
@@ -40868,7 +41904,7 @@
       }
 
       labelClientMessages();
-      setInterval(labelClientMessages, 1200);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) labelClientMessages(); }, 3000);
     })();
 
     // =====================================================================
@@ -40905,7 +41941,7 @@
         }
       }
 
-      setInterval(updateHeaderReplyBadge, 1000);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) updateHeaderReplyBadge(); }, 2500);
     })();
 
     // =====================================================================
@@ -40933,7 +41969,7 @@
         });
       }
 
-      setInterval(syncSidebarSnippet, 1400);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) syncSidebarSnippet(); }, 3000);
     })();
 
     // =====================================================================
@@ -40961,7 +41997,7 @@
         });
       }
 
-      setInterval(markCardsWithClientReply, 1400);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) markCardsWithClientReply(); }, 3000);
     })();
 
     // =====================================================================
@@ -40982,7 +42018,7 @@
         }
       }
 
-      setInterval(refreshJsonCodeBox, 1500);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) refreshJsonCodeBox(); }, 3000);
     })();
 
     // =====================================================================
@@ -41059,7 +42095,7 @@
       }
 
       restoreClientSenderIfMarked();
-      setInterval(restoreClientSenderIfMarked, 1500);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) restoreClientSenderIfMarked(); }, 4000);
     })();
 
     // =====================================================================
@@ -41081,7 +42117,7 @@
         prevClientCount = clientRows;
       }
 
-      setInterval(checkNewClientBubbleAndScroll, 800);
+      setInterval(() => { if (window.pfShouldRunLegacyPd && window.pfShouldRunLegacyPd()) checkNewClientBubbleAndScroll(); }, 2000);
     })();
     init();
     
@@ -47430,7 +48466,7 @@
 
         const hasFailureSymptom = /\b(error|errores|falla|fallo|fallando|fallas|bug|bugs|caido|caida|cayo|no funciona|no responde|no abre|no carga|no guarda|no envia|no salen|no llega|no llegan|no recibe|no recibo|no deja|no me deja|no conecta|no sincroniza|no actualiza|no descarga|no sube|no genera|no imprime|no reconoce|se cierra|se congela|se traba|se queda cargando|se colgo|colgado|colgada|trabado|trabada|bloqueado|bloqueada|sin acceso|sin conexion|desconectado|desconectada|detenido|detenida|paralizado|paralizada|colapso|lento|lenta|muy lento|lag|laguea|expirado|vencido|vencida|invalido|invalida|corrupto|corrupta|denegado|denegada|rechazado|rechazada|duplicado|doble cobro|cobro duplicado|no aparece|desaparecio|desaparecieron|se borro|error al)\b/.test(low);
 
-        const hasDirectPlatformPhrase = /\b(no puedo entrar|no puedo iniciar sesion|no me deja entrar|no me deja iniciar|no me deja enviar|no me deja guardar|no me deja abrir|no me deja acceder|no me deja subir|no me deja descargar|no me deja facturar|no me deja cobrar|no llegan los mensajes|no llegan mensajes|no me llegan mensajes|no envia los mensajes|no salen los mensajes|no carga la pagina|no abre la pagina|no carga el sistema|no abre el sistema|no carga el panel|no abre el panel|no carga el chat|no abre el chat|no carga el archivo|no sube el archivo|no sube el pdf|no descarga el pdf|no funciona la app|no funciona el sistema|no funciona la plataforma|no abre la app|no funciona el bot|no funciona la ia|se queda cargando|se congela|se traba|se cierra sola|se cierra solo|error al enviar|error al guardar|error al cargar|error al entrar|error al iniciar|error al conectar|error al subir|error al generar)\b/.test(low);
+        const hasDirectPlatformPhrase = /\b(no puedo entrar|no puedo iniciar sesion|no me deja entrar|no me deja iniciar|no me deja enviar|no me deja guardar|no me deja abrir|no me deja acceder|no me deja subir|no me deja descargar|no me deja facturar|no me deja cobrar|no (?:me |nos |le |se )?(?:llegan|envian|envia|salen|reciben|recibo)(?: los| las)? mensajes|no carga la pagina|no abre la pagina|no carga el sistema|no abre el sistema|no carga el panel|no abre el panel|no carga el chat|no abre el chat|no carga el archivo|no sube el archivo|no sube el pdf|no descarga el pdf|no funciona la app|no funciona el sistema|no funciona la plataforma|no abre la app|no funciona el bot|no funciona la ia|se queda cargando|se congela|se traba|se cierra sola|se cierra solo|error al enviar|error al guardar|error al cargar|error al entrar|error al iniciar|error al conectar|error al subir|error al generar)\b/.test(low);
 
         const isSystemFailure = Boolean(hasHardCode || hasDirectPlatformPhrase || (mentionsPlatformOrModule && hasFailureSymptom));
 
@@ -47861,7 +48897,7 @@
 
       // Chequeo local liviano cada 30s (CERO llamadas a Redis) para reactivar alertas al vencer el recordatorio de 5 min
       setInterval(() => {
-        if (document.body.classList.contains('pf-locked')) return;
+        if (document.hidden || document.body.classList.contains('pf-locked')) return;
         const now = Date.now();
         let expiredAny = false;
         Object.keys(snoozeMap).forEach(k => {
@@ -48845,7 +49881,7 @@
 
       // Recordatorio local cada 30s para pequeñas ventanas pospuestas (0 llamadas Redis)
       setInterval(() => {
-        if (document.body.classList.contains('pf-locked')) return;
+        if (document.hidden || document.body.classList.contains('pf-locked')) return;
         const now = Date.now();
         let expired = false;
         Object.keys(miniSnooze).forEach(k => {
