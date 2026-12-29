@@ -6960,6 +6960,134 @@
             border-color: #fb7185 !important;
             color: #9f1239 !important;
         }
+
+        /* =====================================================================
+           v66 · NORMALIZACIÓN UMBRELLA CRM + CARPETAS DRIVE POR MÓDULO
+                 + REGISTRO DE CLIENTE IA + RESEÑAS (GOOGLE / TRIPADVISOR)
+           ===================================================================== */
+        .pf-v66-card {
+            background: linear-gradient(145deg, rgba(13, 17, 16, 0.96) 0%, rgba(7, 10, 9, 0.98) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            border-radius: 0.95rem;
+        }
+        html[data-theme="light"] .pf-v66-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f4f9f6 100%) !important;
+            border-color: #cbd8d2 !important;
+            color: #0f172a !important;
+        }
+        #drv-app-folders-box {
+            background: rgba(120, 53, 15, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            border-radius: 0.95rem;
+        }
+        html[data-theme="light"] #drv-app-folders-box {
+            background: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.34) !important;
+            color: #0f172a !important;
+        }
+        #ai-drive-sync-card {
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.18) 0%, rgba(13, 17, 16, 0.95) 60%, rgba(6, 78, 59, 0.18) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.34);
+            border-radius: 0.9rem;
+        }
+        html[data-theme="light"] #ai-drive-sync-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 60%, #ecfdf5 100%) !important;
+            border-color: rgba(217, 119, 6, 0.34) !important;
+        }
+        #cat-drive-strip {
+            background: rgba(120, 53, 15, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            border-radius: 0.9rem;
+        }
+        html[data-theme="light"] #cat-drive-strip {
+            background: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.34) !important;
+        }
+        #qt-reviews-box {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.22) 0%, rgba(12, 74, 110, 0.20) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            border-radius: 0.9rem;
+        }
+        html[data-theme="light"] #qt-reviews-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%) !important;
+            border-color: rgba(5, 150, 105, 0.35) !important;
+            color: #0f172a !important;
+        }
+        .pf-star-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(13, 17, 16, 0.85);
+            color: #64748b;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+        }
+        .pf-star-btn:hover { transform: scale(1.08); }
+        .pf-star-btn.is-on {
+            color: #fbbf24 !important;
+            border-color: rgba(251, 191, 36, 0.65) !important;
+            background: rgba(120, 53, 15, 0.45) !important;
+        }
+        html[data-theme="light"] .pf-star-btn {
+            background: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #94a3b8 !important;
+        }
+        html[data-theme="light"] .pf-star-btn.is-on {
+            background: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #d97706 !important;
+        }
+        .pf-cat-drive-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        #modal-client-register input:not([type="checkbox"]),
+        #modal-client-register select,
+        #modal-client-register textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        html[data-theme="light"] #modal-client-register input:not([type="checkbox"]),
+        html[data-theme="light"] #modal-client-register select,
+        html[data-theme="light"] #modal-client-register textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd8d2 !important;
+        }
+        html[data-theme="light"] #umb-json-preview {
+            background: #f8fbfa !important;
+            color: #1e293b !important;
+            border-color: #cbd8d2 !important;
+        }
+        @media (max-width: 767px) {
+            #modal-client-register:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-client-register > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -7908,6 +8036,12 @@
                     <button type="button" onclick="pfOpenPaymentModalForChat(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-violet-950/65 hover:bg-violet-900/80 text-violet-300 border border-violet-500/40 transition inline-flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-money-bill-transfer"></i><span>Cobro</span>
                     </button>
+                    <button type="button" id="pf-detail-client-reg-btn" onclick="pfOpenClientRegModal(appState.selectedChatId)" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-sky-950/70 hover:bg-sky-900/80 text-sky-300 border border-sky-500/40 transition inline-flex items-center justify-center gap-1.5" title="Extraer datos generales enviados por el cliente y guardar en CRM + Drive (Datos_Clientes)">
+                        <i class="fa-solid fa-id-card"></i><span>Registrar Cliente</span>
+                    </button>
+                    <button type="button" id="pf-detail-review-btn" onclick="pfSendReviewSurveyToActiveChat()" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-amber-950/70 hover:bg-amber-900/80 text-amber-200 border border-amber-500/40 transition inline-flex items-center justify-center gap-1.5" title="Enviar enlaces de Google Reviews y TripAdvisor al chat">
+                        <i class="fa-solid fa-star text-amber-400"></i><span>Reseña / Encuesta</span>
+                    </button>
                 </div>
                 <!-- v63 · Actividad conectada entre módulos (Incidencias, Pipeline, Cobros, Tareas) -->
                 <div id="pf-detail-connected" class="space-y-2 text-xs">
@@ -8582,6 +8716,9 @@
                         <button type="button" data-pf-admin-only="audit" onclick="downloadFullSystemBackupJSON()" class="pf-rbac-hidden px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Descargar respaldo completo: chats + incidencias + historial + IA + auditoría" data-pf-rbac-denied="1" aria-hidden="true">
                             <i class="fa-solid fa-database"></i><span class="hidden sm:inline">Todo</span>
                         </button>
+                        <button type="button" data-pf-admin-only="audit" onclick="pfOpenUmbrellaFromJsonCenter()" class="pf-rbac-hidden px-3 py-2 rounded-xl bg-cyan-950/75 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/40 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Abrir exportación y contrato normalizado para Umbrella CRM" data-pf-rbac-denied="1" aria-hidden="true">
+                            <i class="fa-solid fa-diagram-project"></i><span class="hidden sm:inline">Umbrella JSON</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -9024,6 +9161,33 @@
                                     </label>
                                     <button type="button" onclick="openKBModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-plus mr-1"></i>Agregar</button>
                                 </div>
+                            </div>
+
+                            <!-- v66 · Carpeta Drive dedicada: Entrenamiento_IA -->
+                            <div id="ai-drive-sync-card" class="p-3.5 space-y-2.5 text-xs">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <i class="fa-brands fa-google-drive text-amber-400 text-sm shrink-0"></i>
+                                        <strong class="text-white truncate">Carpeta Drive · Entrenamiento IA</strong>
+                                        <span id="ai-drive-folder-pill" class="px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-amber-950/70 text-amber-300 border border-amber-500/40 shrink-0">Entrenamiento_IA</span>
+                                    </div>
+                                    <button type="button" onclick="openDriveConnectModal('conn')" class="text-[10.5px] font-bold text-amber-300 hover:underline shrink-0">Configurar carpetas</button>
+                                </div>
+                                <p class="text-[10.5px] text-slate-300 leading-snug">Sube manuales, políticas o catálogos de entrenamiento directo a la subcarpeta <strong>Entrenamiento_IA</strong> de Google Drive (o respalda toda tu Base de Conocimiento actual en JSON).</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] cursor-pointer inline-flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i><span>Subir archivo a Entrenamiento_IA</span>
+                                        <input id="ai-drive-file-input" type="file" accept=".pdf,.txt,.md,.json,.csv,.doc,.docx" onchange="pfUploadAiFileToDrive(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="pfExportAiTrainingToDrive()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-floppy-disk"></i><span>Enviar Entrenamiento IA + KB a Drive</span>
+                                    </button>
+                                    <label class="inline-flex items-center gap-1.5 text-[10.5px] text-sky-300 font-semibold cursor-pointer">
+                                        <input id="ai-drive-auto-kb-chk" type="checkbox" checked class="accent-sky-500 w-3.5 h-3.5">
+                                        <span>Incorporar texto/JSON a la KB</span>
+                                    </label>
+                                </div>
+                                <div id="ai-drive-status-msg" class="hidden p-2 rounded-lg bg-black/35 border border-slate-700 text-[10.5px] text-slate-200 leading-snug"></div>
                             </div>
 
                             <!-- Buscador + filtros de origen -->
@@ -9583,6 +9747,26 @@
                     <input id="cat-search" type="text" oninput="renderCatalogView()" placeholder="Buscar producto, SKU, paquete o categoría..." class="flex-1 min-w-[220px] rounded-xl px-3.5 py-2 text-xs border">
                     <span id="cat-bcv-note" class="text-[11px] font-mono text-amber-300 bg-amber-950/45 border border-amber-500/35 px-3 py-1.5 rounded-xl">Tasa BCV: —</span>
                 </div>
+                <!-- v66 · Sincronización del catálogo con Google Drive (Catalogos_Productos) -->
+                <div id="cat-drive-strip" class="p-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-brands fa-google-drive text-amber-400 text-base shrink-0"></i>
+                        <div class="min-w-0">
+                            <strong class="text-white text-[11.5px] block truncate">Google Drive · Carpeta de Catálogos y Productos</strong>
+                            <span id="cat-drive-folder-label" class="text-[10px] font-mono text-amber-300">PulseFlow_Enterprise / Catalogos_Productos</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <label class="inline-flex items-center gap-1.5 text-[10.5px] text-slate-200 font-semibold cursor-pointer">
+                            <input id="cat-auto-drive-chk" type="checkbox" class="accent-amber-500 w-3.5 h-3.5">
+                            <span>Auto-enviar al guardar</span>
+                        </label>
+                        <button type="button" onclick="openDriveConnectModal('conn')" class="px-2.5 py-1.5 rounded-lg bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-[11px] transition">Carpetas</button>
+                        <button type="button" id="cat-drive-sync-all-btn" onclick="pfSyncAllCatalogToDrive()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-cloud-arrow-up"></i><span>Enviar Catálogo a Drive</span>
+                        </button>
+                    </div>
+                </div>
                 <div id="cat-form-card" class="hidden pf-admin-card p-5 space-y-3 text-xs">
                     <div class="flex items-center justify-between"><h3 class="font-bold text-white text-sm">Guardar Producto / Servicio / Paquete</h3><button type="button" onclick="document.getElementById('cat-form-card').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
                     <form onsubmit="pfSaveCatalogItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -9595,9 +9779,15 @@
                         <div class="sm:col-span-3"><label class="block font-semibold text-slate-300 mb-1">Subir Foto</label><input id="cat-photo-file" type="file" accept="image/*" onchange="pfHandleCatalogPhotoPicked(event)" class="w-full rounded-xl px-2 py-1.5 border text-[10px]"></div>
                         <div class="sm:col-span-4"><label class="block font-semibold text-slate-300 mb-1">Disponibilidad / Stock</label><input id="cat-stock" type="text" value="Disponible" class="w-full rounded-xl px-3 py-2 border"></div>
                         <div class="sm:col-span-12"><label class="block font-semibold text-slate-300 mb-1">Descripción / Qué incluye</label><textarea id="cat-desc" rows="2" placeholder="Incluye equipaje de mano, soporte 24/7, garantía..." class="w-full rounded-xl p-2.5 border"></textarea></div>
-                        <div class="sm:col-span-12 flex justify-end gap-2">
-                            <button type="button" onclick="document.getElementById('cat-form-card').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Cancelar</button>
-                            <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar en Catálogo</button>
+                        <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <label class="inline-flex items-center gap-2 text-[11px] text-amber-300 font-semibold cursor-pointer">
+                                <input id="cat-send-drive-on-save" type="checkbox" class="accent-amber-500 w-3.5 h-3.5">
+                                <span>Enviar ficha (e imagen) a Google Drive → <code>Catalogos_Productos</code> al guardar</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="document.getElementById('cat-form-card').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl font-semibold">Cancelar</button>
+                                <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar en Catálogo</button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -9681,6 +9871,7 @@
                         <button type="button" id="saas-tab-btn-brand" onclick="switchSaasTab('brand')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Marca Blanca &amp; Pagos</button>
                         <button type="button" id="saas-tab-btn-routing" onclick="switchSaasTab('routing')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Routing, SLA &amp; IA</button>
                         <button type="button" id="saas-tab-btn-webhooks" onclick="switchSaasTab('webhooks')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0">Make / n8n / Zapier</button>
+                        <button type="button" id="saas-tab-btn-umbrella" onclick="switchSaasTab('umbrella')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-cyan-300 border border-cyan-500/35 shrink-0"><i class="fa-solid fa-diagram-project mr-1"></i>Umbrella CRM</button>
                     </div>
                 </div>
             </div>
@@ -9748,6 +9939,45 @@
                         </div>
                         <div class="flex justify-end"><button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold">Guardar Datos de Pago</button></div>
                     </form>
+
+                    <!-- v66 · Enlaces Google Reviews & TripAdvisor + Satisfacción de Clientes -->
+                    <div id="saas-reviews-card" class="lg:col-span-2 pf-admin-card p-5 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                            <div>
+                                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-star text-amber-400 mr-1.5"></i>Reseñas, Satisfacción &amp; Enlaces (Google Reviews / TripAdvisor)</h3>
+                                <p class="text-[10.5px] text-slate-400">Estos enlaces aparecen en tus Cotizaciones PDF (clicables) y al enviar encuestas desde la Bandeja Omnicanal.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="rv-avg-rating" class="px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-500/40 text-amber-300 font-mono font-bold text-[11px]">★ — (0)</span>
+                                <button type="button" onclick="pfExportReviewsToDrive()" class="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-[10.5px] inline-flex items-center gap-1 transition"><i class="fa-brands fa-google-drive"></i><span>Respaldar en Drive</span></button>
+                            </div>
+                        </div>
+                        <form onsubmit="pfSaveReviewsSettings(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label for="rv-google-url" class="block font-semibold text-slate-300 mb-1"><i class="fa-brands fa-google text-sky-400 mr-1"></i>Enlace Google Reviews</label>
+                                <input id="rv-google-url" type="url" placeholder="https://g.page/r/tu-empresa/review" class="w-full rounded-xl px-3 py-2 border font-mono">
+                            </div>
+                            <div>
+                                <label for="rv-tripadvisor-url" class="block font-semibold text-slate-300 mb-1"><i class="fa-solid fa-owl text-emerald-400 mr-1"></i>Enlace TripAdvisor</label>
+                                <input id="rv-tripadvisor-url" type="url" placeholder="https://www.tripadvisor.com/UserReviewEdit-..." class="w-full rounded-xl px-3 py-2 border font-mono">
+                            </div>
+                            <div>
+                                <label for="rv-headline" class="block font-semibold text-slate-300 mb-1">Título del recuadro en Cotización PDF</label>
+                                <input id="rv-headline" type="text" maxlength="90" value="¿Cómo fue tu experiencia con nosotros?" class="w-full rounded-xl px-3 py-2 border">
+                            </div>
+                            <div>
+                                <label for="rv-invite-text" class="block font-semibold text-slate-300 mb-1">Mensaje de invitación al cliente</label>
+                                <input id="rv-invite-text" type="text" maxlength="200" value="Cuéntanos cómo te sentiste y califícanos en Google Reviews o TripAdvisor:" class="w-full rounded-xl px-3 py-2 border">
+                            </div>
+                            <div class="md:col-span-2 flex justify-end">
+                                <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Guardar Enlaces de Reseñas</button>
+                            </div>
+                        </form>
+                        <div class="pt-2 border-t border-slate-800 space-y-2">
+                            <span class="block font-bold text-slate-300 text-[11px]">Últimas valoraciones de clientes sobre la app y servicio</span>
+                            <div id="rv-feedback-list" class="space-y-1.5 max-h-48 overflow-y-auto text-[11px]"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- TAB 3: ROUTING, SLA & IA AUTÓNOMA -->
@@ -9806,6 +10036,72 @@
                         <div class="pf-admin-card p-5 space-y-2.5">
                             <h3 class="font-bold text-white text-sm">Registro de Entregas (Últimas)</h3>
                             <div id="who-logs" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: INTEGRACIÓN NORMALIZADA UMBRELLA CRM (v66) -->
+                <div id="saas-panel-umbrella" class="hidden space-y-4">
+                    <div class="pf-admin-card p-5 space-y-3 border-cyan-500/35">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-diagram-project"></i></span>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-white text-sm truncate">Capa de Normalización · Umbrella Desarrollos Tecnológicos</h3>
+                                    <p class="text-[11px] text-slate-400">Esquema canónico <code>v1.0.0</code> (snake_case, ISO-8601 y claves cruzadas <code>tenant_id</code> / <code>contact_id</code>) listo para integrar con administración y cobranza sin alterar PulseFlow.</p>
+                                </div>
+                            </div>
+                            <span id="umb-sync-status" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-950/75 text-cyan-300 border border-cyan-500/40 shrink-0">Listo para exportar</span>
+                        </div>
+                        <div id="umb-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 pt-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-5 pf-admin-card p-5 space-y-3">
+                            <h4 class="font-bold text-white text-sm"><i class="fa-solid fa-sliders text-cyan-400 mr-1.5"></i>Configuración del Conector Umbrella</h4>
+                            <div>
+                                <label for="umb-endpoint-url" class="block font-semibold text-slate-300 mb-1">Endpoint Receptor (Umbrella CRM POST)</label>
+                                <input id="umb-endpoint-url" type="url" placeholder="https://crm.umbrella.com/api/integrations/pulseflow" class="w-full rounded-xl px-3 py-2 border font-mono">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="umb-api-key" class="block font-semibold text-slate-300 mb-1">API Key / Bearer (opcional)</label>
+                                    <input id="umb-api-key" type="password" placeholder="Header X-Umbrella-Key" class="w-full rounded-xl px-3 py-2 border font-mono">
+                                </div>
+                                <div>
+                                    <label for="umb-ext-prefix" class="block font-semibold text-slate-300 mb-1">Prefijo ID externo</label>
+                                    <input id="umb-ext-prefix" type="text" value="PF" maxlength="12" class="w-full rounded-xl px-3 py-2 border font-mono uppercase">
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 pt-1">
+                                <span class="block font-bold text-slate-300 text-[11px]">Módulos incluidos en el paquete normalizado:</span>
+                                <div class="grid grid-cols-2 gap-1.5 text-[10.5px] text-slate-300">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-chats" type="checkbox" checked class="accent-cyan-500">Clientes &amp; Chats</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-payments" type="checkbox" checked class="accent-cyan-500">Cobros &amp; Pagos</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-quotes" type="checkbox" checked class="accent-cyan-500">Cotizaciones &amp; Deals</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-catalog" type="checkbox" checked class="accent-cyan-500">Catálogo &amp; SKUs</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-incidents" type="checkbox" checked class="accent-cyan-500">Incidencias &amp; Tareas</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="umb-include-reviews" type="checkbox" checked class="accent-cyan-500">Reseñas &amp; Satisfacción</label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer col-span-2"><input id="umb-include-ai" type="checkbox" checked class="accent-cyan-500">Entrenamiento IA, KB y Mapa Drive</label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                                <button type="button" onclick="pfSaveUmbrellaConfig()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition">Guardar Config</button>
+                                <button type="button" onclick="pfRenderUmbrellaTab()" class="py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-200 font-bold transition"><i class="fa-solid fa-rotate mr-1"></i>Refrescar</button>
+                                <button type="button" onclick="pfDownloadUmbrellaJson()" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition"><i class="fa-solid fa-download mr-1"></i>Descargar JSON</button>
+                                <button type="button" onclick="pfCopyUmbrellaContract()" class="py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar Contrato</button>
+                                <button type="button" onclick="pfBackupUmbrellaToDrive()" class="py-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-bold transition"><i class="fa-brands fa-google-drive mr-1"></i>Respaldar Drive</button>
+                                <button type="button" onclick="pfPushUmbrellaWebhook()" class="py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold transition"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar Webhook</button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 pf-admin-card p-5 space-y-2.5 flex flex-col">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-white text-sm"><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>Vista Previa del Paquete Normalizado (<code>PulseFlowUmbrellaBridge</code>)</h4>
+                                <span class="text-[10px] font-mono text-slate-400">schema: 1.0.0</span>
+                            </div>
+                            <pre id="umb-json-preview" class="flex-1 min-h-[280px] max-h-[430px] overflow-auto rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-emerald-300/95 whitespace-pre-wrap break-words"></pre>
+                            <p id="umb-schema-modal-body" class="text-[10.5px] text-slate-400 leading-snug">También accesible desde consola o scripts externos mediante <code>window.PulseFlowUmbrellaBridge.buildNormalizedPayload()</code> y <code>getSchemaContract()</code>.</p>
                         </div>
                     </div>
                 </div>
@@ -12240,6 +12536,49 @@
                         <button type="button" onclick="pfLoadDriveVault(true); switchDriveTab('vault');" class="px-3 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900/75 text-sky-300 border border-sky-500/35 font-semibold transition"><i class="fa-solid fa-shield-halved mr-1"></i>Ver bóveda verificada</button>
                     </div>
 
+                    <!-- v66 · Estructura de Carpetas de la Aplicación en Google Drive -->
+                    <div id="drv-app-folders-box" class="p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-white text-xs inline-flex items-center gap-1.5"><i class="fa-solid fa-folder-tree text-amber-400"></i>Estructura de Carpetas de la Aplicación</strong>
+                            <button type="button" onclick="pfSetupAllAppDriveFolders()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10.5px] inline-flex items-center gap-1 transition"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Crear / Vincular 5 carpetas</span></button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-[10.5px]">
+                            <label for="drv-folder-root-name" class="font-semibold text-amber-200 shrink-0">Carpeta raíz:</label>
+                            <input id="drv-folder-root-name" type="text" value="PulseFlow_Enterprise" class="flex-1 min-w-[160px] rounded-lg px-2.5 py-1 border font-mono text-[11px]">
+                            <button type="button" onclick="pfSaveDriveFoldersFromUi()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10.5px]">Guardar mapa</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px]">
+                            <div class="p-2 rounded-lg bg-[#0d1110] border border-slate-800 space-y-1">
+                                <div class="flex items-center justify-between"><span class="font-bold text-sky-300"><i class="fa-solid fa-brain mr-1"></i>Entrenamiento IA</span><button type="button" onclick="pfCreateSingleAppDriveFolder('ai')" class="text-[10px] font-bold text-amber-300 hover:underline">Crear</button></div>
+                                <input id="drv-folder-ai-name" type="text" value="Entrenamiento_IA" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Nombre subcarpeta">
+                                <input id="drv-folder-ai-id" type="text" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Folder ID (opcional)">
+                            </div>
+                            <div class="p-2 rounded-lg bg-[#0d1110] border border-slate-800 space-y-1">
+                                <div class="flex items-center justify-between"><span class="font-bold text-emerald-300"><i class="fa-solid fa-id-card mr-1"></i>Datos de Clientes</span><button type="button" onclick="pfCreateSingleAppDriveFolder('clients')" class="text-[10px] font-bold text-amber-300 hover:underline">Crear</button></div>
+                                <input id="drv-folder-client-name" type="text" value="Datos_Clientes" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Nombre subcarpeta">
+                                <input id="drv-folder-client-id" type="text" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Folder ID (opcional)">
+                            </div>
+                            <div class="p-2 rounded-lg bg-[#0d1110] border border-slate-800 space-y-1">
+                                <div class="flex items-center justify-between"><span class="font-bold text-violet-300"><i class="fa-solid fa-store mr-1"></i>Catálogos y Productos</span><button type="button" onclick="pfCreateSingleAppDriveFolder('catalog')" class="text-[10px] font-bold text-amber-300 hover:underline">Crear</button></div>
+                                <input id="drv-folder-catalog-name" type="text" value="Catalogos_Productos" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Nombre subcarpeta">
+                                <input id="drv-folder-catalog-id" type="text" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Folder ID (opcional)">
+                            </div>
+                            <div class="p-2 rounded-lg bg-[#0d1110] border border-slate-800 space-y-1">
+                                <div class="flex items-center justify-between"><span class="font-bold text-amber-300"><i class="fa-solid fa-file-pdf mr-1"></i>Cotizaciones PDF</span><button type="button" onclick="pfCreateSingleAppDriveFolder('quotes')" class="text-[10px] font-bold text-amber-300 hover:underline">Crear</button></div>
+                                <input id="drv-folder-quotes-name" type="text" value="Cotizaciones_PDF" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Nombre subcarpeta">
+                                <input id="drv-folder-quotes-id" type="text" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Folder ID (opcional)">
+                            </div>
+                            <div class="p-2 rounded-lg bg-[#0d1110] border border-slate-800 space-y-1 sm:col-span-2">
+                                <div class="flex items-center justify-between"><span class="font-bold text-pink-300"><i class="fa-solid fa-star mr-1"></i>Reseñas y Satisfacción</span><button type="button" onclick="pfCreateSingleAppDriveFolder('reviews')" class="text-[10px] font-bold text-amber-300 hover:underline">Crear</button></div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                    <input id="drv-folder-reviews-name" type="text" value="Resenas_Feedback" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Nombre subcarpeta">
+                                    <input id="drv-folder-reviews-id" type="text" class="w-full rounded px-2 py-1 border font-mono text-[10px]" placeholder="Folder ID (opcional)">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="drv-folder-setup-status" class="hidden p-2 rounded-lg bg-black/35 border border-slate-700 text-[10px] text-slate-200 leading-snug"></div>
+                    </div>
+
                     <pre id="drv-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-amber-200/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Configura tus credenciales de Google Drive (o define GOOGLE_DRIVE_* / GOOGLE_SERVICE_ACCOUNT_JSON en Vercel) y pulsa "Diagnóstico Drive"...</pre>
                 </div>
 
@@ -12721,6 +13060,46 @@
                         <label class="inline-flex items-center gap-1.5 text-sky-300 cursor-pointer"><input id="qt-show-eur" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-sky-500"><span>Ref. EUR BCV</span></label>
                     </div>
                     <div><label class="block font-semibold text-slate-300 mb-1">Notas / Validez</label><textarea id="qt-notes" rows="2" oninput="pfRenderQuotePreview()" class="w-full rounded-xl p-2.5 border">Cotización válida por 48 horas. Pagos disponibles vía Pago Móvil (BCV), Zelle y Binance Pay.</textarea></div>
+                    <!-- v66 · Recuadro Google Reviews, TripAdvisor & Cómo se sintió el cliente -->
+                    <div id="qt-reviews-box" class="p-3 space-y-2.5 text-[11px]">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="inline-flex items-center gap-2 font-bold text-white cursor-pointer select-none">
+                                <input id="qt-include-reviews" type="checkbox" checked onchange="pfRenderQuotePreview()" class="accent-emerald-500 w-3.5 h-3.5">
+                                <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>Incluir Google Reviews &amp; TripAdvisor</span>
+                            </label>
+                            <button type="button" onclick="pfSendReviewInviteFromQuoteModal()" class="px-2.5 py-1 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-[10px] inline-flex items-center gap-1 transition"><i class="fa-solid fa-paper-plane"></i><span>Enviar encuesta</span></button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label for="qt-google-review-url" class="block text-[10px] font-semibold text-slate-300 mb-0.5"><i class="fa-brands fa-google text-sky-400 mr-1"></i>Google Reviews URL</label>
+                                <input id="qt-google-review-url" type="url" oninput="pfRenderQuotePreview()" placeholder="https://g.page/r/.../review" class="w-full rounded-lg px-2.5 py-1.5 border font-mono text-[10px]">
+                            </div>
+                            <div>
+                                <label for="qt-tripadvisor-url" class="block text-[10px] font-semibold text-slate-300 mb-0.5"><i class="fa-solid fa-owl text-emerald-400 mr-1"></i>TripAdvisor URL</label>
+                                <input id="qt-tripadvisor-url" type="url" oninput="pfRenderQuotePreview()" placeholder="https://www.tripadvisor.com/..." class="w-full rounded-lg px-2.5 py-1.5 border font-mono text-[10px]">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[10.5px] font-semibold text-slate-200">¿Cómo se sintió el cliente?</span>
+                            <div class="flex items-center gap-1.5">
+                                <div id="qt-review-stars" class="flex items-center gap-1">
+                                    <button type="button" class="pf-star-btn" data-star="1" onclick="pfSetQuoteReviewStars(1)" title="1 estrella">★</button>
+                                    <button type="button" class="pf-star-btn" data-star="2" onclick="pfSetQuoteReviewStars(2)" title="2 estrellas">★</button>
+                                    <button type="button" class="pf-star-btn" data-star="3" onclick="pfSetQuoteReviewStars(3)" title="3 estrellas">★</button>
+                                    <button type="button" class="pf-star-btn" data-star="4" onclick="pfSetQuoteReviewStars(4)" title="4 estrellas">★</button>
+                                    <button type="button" class="pf-star-btn" data-star="5" onclick="pfSetQuoteReviewStars(5)" title="5 estrellas">★</button>
+                                </div>
+                                <span id="qt-review-mood-label" class="text-[10px] font-bold text-amber-300 min-w-[78px] text-right">Sin calificar</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="qt-review-comment" class="block text-[10px] font-semibold text-slate-300 mb-0.5">Opinión / ¿Qué le pareció la aplicación o atención?</label>
+                            <textarea id="qt-review-comment" rows="2" maxlength="260" oninput="pfRenderQuotePreview()" placeholder="Ej. Atención rápida, la cotización llegó clara y fácil de entender..." class="w-full rounded-lg p-2 border text-[10.5px]"></textarea>
+                        </div>
+                        <input id="qt-review-invite-msg" type="hidden" value="">
+                        <p id="qt-reviews-status" class="hidden text-[10px] text-emerald-300 font-semibold"></p>
+                    </div>
+
                 </div>
                 <div class="lg:col-span-6">
                     <div id="pf-quote-preview-paper" class="rounded-xl p-5 shadow-xl border border-slate-300 space-y-3 text-[11px]"></div>
@@ -13391,6 +13770,56 @@
                     <i class="fa-solid fa-floppy-disk"></i><span>Guardar cambios</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+
+    <!-- Modal v66: Registrar Datos Generales del Cliente (IA -> CRM + Drive Datos_Clientes) -->
+    <div id="modal-client-register" onclick="if(event.target===this) closeModal('modal-client-register')" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-[80] flex items-center justify-center p-4">
+        <div class="bg-[#070908] rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-sky-500/40 overflow-hidden text-xs" onclick="event.stopPropagation()">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-sky-950/80 border border-sky-500/40 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-id-card text-xs"></i></span>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-white text-sm truncate">Registrar Datos del Cliente · CRM &amp; Drive</h3>
+                        <p class="text-[10.5px] text-slate-400 truncate">Extrae datos generales del chat, guarda en CRM y archiva en <code>Datos_Clientes</code> (normalizado para Umbrella)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-client-register')" class="w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="pfSubmitClientRegistration(event)" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="cr-chat-id" onchange="pfPrefillClientRegFromChat(this.value)" class="flex-1 min-w-[180px] rounded-xl px-3 py-2 border font-semibold"></select>
+                    <button type="button" onclick="pfExtractClientDataFromChat()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Auto-extraer con IA</span>
+                    </button>
+                </div>
+                <div id="cr-ai-status-msg" class="hidden p-2.5 rounded-xl bg-emerald-950/45 border border-emerald-500/35 text-emerald-200 text-[10.5px] leading-snug"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label for="cr-name" class="block font-semibold text-slate-300 mb-1">Nombre completo / Razón social *</label><input id="cr-name" required type="text" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div><label for="cr-doc-id" class="block font-semibold text-slate-300 mb-1">Cédula / RIF / ID Fiscal</label><input id="cr-doc-id" type="text" placeholder="V-12345678 / J-50123456-7" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                    <div><label for="cr-phone" class="block font-semibold text-slate-300 mb-1">Teléfono / WhatsApp *</label><input id="cr-phone" required type="text" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                    <div><label for="cr-email" class="block font-semibold text-slate-300 mb-1">Correo electrónico</label><input id="cr-email" type="email" placeholder="cliente@correo.com" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div><label for="cr-company" class="block font-semibold text-slate-300 mb-1">Empresa / Organización</label><input id="cr-company" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div><label for="cr-city" class="block font-semibold text-slate-300 mb-1">Ciudad / Estado / País</label><input id="cr-city" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div class="sm:col-span-2"><label for="cr-address" class="block font-semibold text-slate-300 mb-1">Dirección fiscal / Entrega</label><input id="cr-address" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div><label for="cr-payment-method" class="block font-semibold text-slate-300 mb-1">Método de pago preferido</label><select id="cr-payment-method" class="w-full rounded-xl px-3 py-2 border font-semibold"><option value="">Sin especificar</option><option value="Pago Móvil">Pago Móvil (BCV)</option><option value="Zelle">Zelle</option><option value="Binance Pay">Binance Pay</option><option value="Transferencia">Transferencia Bancaria</option><option value="Tarjeta / USD">Tarjeta / Efectivo USD</option></select></div>
+                    <div><label for="cr-interest" class="block font-semibold text-slate-300 mb-1">Producto / Servicio de interés</label><input id="cr-interest" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
+                    <div class="sm:col-span-2"><label for="cr-notes" class="block font-semibold text-slate-300 mb-1">Resumen y observaciones</label><textarea id="cr-notes" rows="2" class="w-full rounded-xl p-2.5 border"></textarea></div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2 text-[11px]">
+                    <label class="flex items-center gap-2 cursor-pointer text-emerald-300 font-semibold"><input id="cr-save-crm-chk" type="checkbox" checked class="accent-emerald-500 w-3.5 h-3.5"><span>Actualizar ficha del cliente en PulseFlow CRM</span></label>
+                    <label class="flex items-center gap-2 cursor-pointer text-amber-300 font-semibold"><input id="cr-send-drive-chk" type="checkbox" checked class="accent-amber-500 w-3.5 h-3.5"><span>Archivar expediente JSON en Google Drive → <code>Datos_Clientes</code></span></label>
+                    <label class="flex items-center gap-2 cursor-pointer text-sky-300 font-semibold"><input id="cr-include-attach-chk" type="checkbox" class="accent-sky-500 w-3.5 h-3.5"><span>Incluir también archivos adjuntos guardados en caché de este chat</span></label>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="closeModal('modal-client-register')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" id="cr-submit-btn" class="px-5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-cloud-arrow-up"></i><span>Registrar Cliente + Drive</span></button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -23722,6 +24151,7 @@
                     btn.setAttribute('aria-selected', on ? 'true' : 'false');
                 }
             });
+            if (pfAiTrainingActiveTab === 'kb' && typeof pfRefreshAiDrivePill === 'function') pfRefreshAiDrivePill();
             if (pfAiTrainingActiveTab === 'preview') {
                 pfRefreshFullPromptPreview();
                 pfRenderAiSnapshotsList();
@@ -27021,6 +27451,8 @@
             if (sendDrive) {
                 msgObj.drive = { status: 'uploading', verified: false };
                 renderActiveChat();
+                const drvCat = String(opts.driveCategory || '').trim();
+                const drvMeta = (drvCat && typeof pfResolveAppDriveFolder === 'function') ? pfResolveAppDriveFolder(drvCat) : null;
                 const dRes = await pfApiJsonFetch('/api/drive-bridge', 'POST', {
                     action: 'upload',
                     filename: msgObj.filename || 'archivo',
@@ -27030,7 +27462,14 @@
                     chatId: chat.id,
                     clientName: chat.name,
                     channel: chat.channel,
-                    autoVerify: true
+                    autoVerify: true,
+                    ...(drvMeta ? {
+                        category: drvCat,
+                        subfolder: drvMeta.name,
+                        folderName: drvMeta.name,
+                        folderPath: drvMeta.path,
+                        ...(drvMeta.id ? { folderId: drvMeta.id, targetFolderId: drvMeta.id } : {})
+                    } : {})
                 });
                 if (dRes.ok && dRes.data?.file) {
                     driveFile = dRes.data.file;
@@ -27140,7 +27579,8 @@
                 const pipe = await pfStoreAndVerifyAttachment(chat, msgObj, att.dataUrl, {
                     sendDrive,
                     sendGmail: sendGmail && !isGmailChat,
-                    gmailTo
+                    gmailTo,
+                    driveCategory: att.driveCategory || ''
                 });
                 driveInfo = pipe.driveFile;
             }
@@ -27355,6 +27795,7 @@
                 const fi = document.getElementById('drv-folder-id'); if (fi) fi.value = c.folderId || '';
                 const fn = document.getElementById('drv-folder-name'); if (fn) fn.value = c.folderName || 'PulseFlow Enterprise · Archivos';
                 pfSyncDriveAuthModeUI();
+                if (typeof pfHydrateDriveFolderInputs === 'function') pfHydrateDriveFolderInputs();
             }
             return r;
         }
@@ -27887,6 +28328,16 @@
             if (!Array.isArray(t.ext.catalog)) t.ext.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
             if (!Array.isArray(t.ext.quickReplies)) t.ext.quickReplies = JSON.parse(JSON.stringify(DEFAULT_QUICK_REPLIES));
             if (!Array.isArray(t.ext.campaigns)) t.ext.campaigns = [];
+            if (!t.ext.reviews || typeof t.ext.reviews !== 'object') {
+                t.ext.reviews = {
+                    googleUrl: '',
+                    tripadvisorUrl: '',
+                    headline: '¿Cómo fue tu experiencia con nosotros?',
+                    inviteText: 'Cuéntanos cómo te sentiste y califícanos en Google Reviews o TripAdvisor:',
+                    includeInQuotePdf: true
+                };
+            }
+            if (!Array.isArray(t.ext.reviewFeedbacks)) t.ext.reviewFeedbacks = [];
             return t.ext;
         }
 
@@ -28741,6 +29192,7 @@
             const grid = document.getElementById('catalog-grid');
             if (!grid) return;
             pfUpdateBcvUI();
+            if (typeof pfRefreshCatalogDriveLabel === 'function') pfRefreshCatalogDriveLabel();
             const items = ext.catalog.filter(p => !q || `${p.name} ${p.sku} ${p.category} ${p.desc}`.toLowerCase().includes(q));
             if (!items.length) {
                 grid.innerHTML = `<div class="col-span-full p-10 text-center text-slate-400 border border-dashed border-slate-800 rounded-2xl">No hay productos en el catálogo. Pulsa <strong>Agregar Producto</strong>.</div>`;
@@ -28751,7 +29203,7 @@
                     ${p.photoUrl ? `<img src="${escapeHtml(p.photoUrl)}" class="w-full h-36 object-cover border-b border-slate-800">` : `<div class="w-full h-24 bg-[#0d1110] border-b border-slate-800 flex items-center justify-center text-emerald-500/40"><i class="fa-solid fa-box-open text-3xl"></i></div>`}
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
                         <div class="space-y-1">
-                            <div class="flex justify-between gap-2"><span class="text-[10px] font-mono text-sky-300">${escapeHtml(p.sku || 'SKU')}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/35">${escapeHtml(p.stock || 'Disponible')}</span></div>
+                            <div class="flex justify-between gap-2 items-center"><span class="text-[10px] font-mono text-sky-300">${escapeHtml(p.sku || 'SKU')}</span><div class="flex items-center gap-1"><span class="pf-cat-drive-pill ${p.driveStatus === 'synced' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : (p.driveStatus === 'error' ? 'bg-rose-950 text-rose-300 border border-rose-500/40' : 'bg-amber-950/70 text-amber-300 border border-amber-500/35')}">${p.driveStatus === 'synced' ? 'Drive ✓' : (p.driveStatus === 'error' ? 'Error Drive' : 'Sin Drive')}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/35">${escapeHtml(p.stock || 'Disponible')}</span></div></div>
                             <h4 class="font-bold text-white text-sm">${escapeHtml(p.name)}</h4>
                             <p class="text-[11px] text-slate-400">${escapeHtml(p.desc || '')}</p>
                         </div>
@@ -28760,6 +29212,7 @@
                             ${pfBcvState.eur > 0 ? `<div class="flex items-center justify-between text-[10.5px] font-mono text-sky-300"><span>Tasa EUR BCV (€${Number(p.priceUsd || 0).toFixed(2)}):</span><span>${escapeHtml(pfFmtBsEur(p.priceUsd))}</span></div>` : ''}
                             <div class="flex gap-1.5">
                                 <button type="button" onclick="pfSendCatalogCardToChat('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar al chat</button>
+                                <button type="button" onclick="pfSyncCatalogItemToDrive('${escapeHtml(p.id)}')" title="Enviar ficha y foto a Google Drive → Catalogos_Productos" class="px-2.5 h-8 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold inline-flex items-center gap-1 transition"><i class="fa-brands fa-google-drive text-[11px]"></i><span class="hidden sm:inline">Drive</span></button>
                                 <button type="button" onclick="pfEditCatalogItem('${escapeHtml(p.id)}')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
                                 <button type="button" onclick="pfDeleteCatalogItem('${escapeHtml(p.id)}')" class="w-8 h-8 rounded-lg bg-rose-950 text-rose-300 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
                             </div>
@@ -28811,11 +29264,25 @@
                 desc: document.getElementById('cat-desc').value.trim()
             };
             const idx = ext.catalog.findIndex(x => x.id === id);
-            if (idx >= 0) ext.catalog[idx] = rec; else ext.catalog.unshift(rec);
+            if (idx >= 0) {
+                const prev = ext.catalog[idx];
+                rec.driveStatus = prev.driveStatus || '';
+                rec.driveFileId = prev.driveFileId || '';
+                rec.driveWebViewLink = prev.driveWebViewLink || '';
+                rec.driveSyncedAt = prev.driveSyncedAt || '';
+                ext.catalog[idx] = rec;
+            } else {
+                ext.catalog.unshift(rec);
+            }
             await pfSaveTenantExtSection('catalog', ext.catalog);
             document.getElementById('cat-form-card').classList.add('hidden');
             renderCatalogView();
-            showToast('Producto guardado en el catálogo.', 'success');
+            const wantDrive = Boolean(document.getElementById('cat-send-drive-on-save')?.checked || document.getElementById('cat-auto-drive-chk')?.checked);
+            if (wantDrive && typeof pfSyncCatalogItemToDrive === 'function') {
+                await pfSyncCatalogItemToDrive(id);
+            } else {
+                showToast('Producto guardado en el catálogo.', 'success');
+            }
         }
 
         async function pfDeleteCatalogItem(id) {
@@ -28894,6 +29361,7 @@
                 const first = pfEnsureTenantExt(getTenant()).catalog[0];
                 pfQuoteItems = first ? [{ name: first.name, qty: 1, unitPriceUsd: Number(first.priceUsd || 0) }] : [{ name: 'Servicio profesional', qty: 1, unitPriceUsd: 100 }];
             }
+            if (typeof pfHydrateQuoteReviewsUI === 'function') pfHydrateQuoteReviewsUI();
             openModal('modal-quote-pdf');
             pfRenderQuoteItemsEditor();
             pfRenderQuotePreview();
@@ -28974,7 +29442,8 @@
                     ${(!isEurMode && showEurRef) ? `<div style="font-size:10px; color:#0369a1; font-weight:600;">A tasa EUR BCV (${tot.eurRate.toFixed(4)}): €${tot.totalUsd.toFixed(2)} = ${fmtBsVal(tot.totalBsEur)} Bs.${tot.eurEquivCross > 0 ? ` · Equiv. USD: €${tot.eurEquivCross.toFixed(2)}` : ''}</div>` : ''}
                     ${(isEurMode && tot.usdRate > 0) ? `<div style="font-size:10px; color:#64748b;">Ref. a tasa USD BCV (${tot.usdRate.toFixed(4)}): ${fmtBsVal(tot.totalBsUsd)} Bs.</div>` : ''}
                 </div>
-                <div style="font-size:9px; color:#475569; border-top:1px solid #e2e8f0; padding-top:6px;">${escapeHtml(notes)}</div>`;
+                <div style="font-size:9px; color:#475569; border-top:1px solid #e2e8f0; padding-top:6px;">${escapeHtml(notes)}</div>
+                ${typeof pfBuildQuoteReviewsPreviewHtml === 'function' ? pfBuildQuoteReviewsPreviewHtml() : ''}`;
         }
 
         function pfPdfSafeText(str) {
@@ -29052,17 +29521,59 @@
                 y -= 14;
                 cmds.push(`0.3 0.35 0.42 rg BT /F1 8.5 Tf 40 ${y} Td (${pfPdfSafeText(`Pago Movil: ${pm.pmBank || ''} ${pm.pmPhone || ''} ${pm.pmId || ''} | Zelle: ${pm.zelle || ''} | Binance: ${pm.binance || ''}`.slice(0, 110))}) Tj ET`);
             }
+            const linkAnnots = [];
+            const pdfSafeUri = (u) => String(u || '').trim().replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+            const rvData = typeof pfGetQuoteReviewsDraft === 'function' ? pfGetQuoteReviewsDraft() : null;
+            if (rvData && rvData.include && (rvData.googleUrl || rvData.tripadvisorUrl || rvData.stars > 0 || rvData.comment)) {
+                const boxH = 88;
+                let boxTop = Math.max(138, y - 20);
+                let boxBot = boxTop - boxH;
+                if (boxBot < 46) { boxBot = 46; boxTop = boxBot + boxH; }
+                cmds.push(`0.94 0.99 0.96 rg 0.06 0.58 0.41 RG 0.8 w 40 ${boxBot} 515 ${boxH} re B`);
+                cmds.push(`0.02 0.37 0.27 rg BT /F2 9.5 Tf 52 ${boxTop - 16} Td (${pfPdfSafeText(rvData.headline || 'Tu opinion nos importa!')}) Tj ET`);
+                let ry = boxTop - 30;
+                if (rvData.stars > 0) {
+                    const starStr = `${'*'.repeat(rvData.stars)}${'-'.repeat(5 - rvData.stars)} (${rvData.stars}/5 - ${rvData.moodLabel})`;
+                    cmds.push(`0.70 0.33 0.04 rg BT /F2 8.5 Tf 52 ${ry} Td (Como se sintio el cliente: ${pfPdfSafeText(starStr)}) Tj ET`);
+                    ry -= 13;
+                }
+                if (rvData.comment) {
+                    cmds.push(`0.20 0.25 0.33 rg BT /F1 8 Tf 52 ${ry} Td (${pfPdfSafeText('"' + rvData.comment.slice(0, 96) + '"')}) Tj ET`);
+                    ry -= 14;
+                } else {
+                    cmds.push(`0.28 0.35 0.42 rg BT /F1 8 Tf 52 ${ry} Td (${pfPdfSafeText((rvData.inviteText || 'Cuentanos que te parecio nuestro servicio y la aplicacion:').slice(0, 96))}) Tj ET`);
+                    ry -= 14;
+                }
+                const btnY = boxBot + 10;
+                if (rvData.googleUrl && /^https?:\/\//i.test(rvData.googleUrl)) {
+                    cmds.push(`0.01 0.41 0.63 rg 52 ${btnY} 185 19 re f`);
+                    cmds.push(`1 1 1 rg BT /F2 8 Tf 66 ${btnY + 6} Td (Calificar en Google Reviews) Tj ET`);
+                    linkAnnots.push({ rect: [52, btnY, 237, btnY + 19], uri: pdfSafeUri(rvData.googleUrl) });
+                }
+                if (rvData.tripadvisorUrl && /^https?:\/\//i.test(rvData.tripadvisorUrl)) {
+                    const tx = (rvData.googleUrl && /^https?:\/\//i.test(rvData.googleUrl)) ? 250 : 52;
+                    cmds.push(`0.02 0.47 0.34 rg ${tx} ${btnY} 175 19 re f`);
+                    cmds.push(`1 1 1 rg BT /F2 8 Tf ${tx + 14} ${btnY + 6} Td (Opina en TripAdvisor) Tj ET`);
+                    linkAnnots.push({ rect: [tx, btnY, tx + 175, btnY + 19], uri: pdfSafeUri(rvData.tripadvisorUrl) });
+                }
+            }
             cmds.push(`0.55 0.6 0.65 rg BT /F1 7.5 Tf 40 28 Td (Generado por PulseFlow Enterprise - ${pfPdfSafeText(brand)}) Tj ET`);
 
             const stream = cmds.join('\n');
+            const annotObjIds = linkAnnots.map((_, idx) => 7 + idx);
+            const annotRefStr = annotObjIds.length ? ` /Annots [${annotObjIds.map(n => `${n} 0 R`).join(' ')}]` : '';
             const objs = [
                 '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
                 '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
-                '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj\n',
+                `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R${annotRefStr} >> endobj\n`,
                 '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj\n',
                 '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj\n',
                 `6 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`
             ];
+            linkAnnots.forEach((an, idx) => {
+                const oid = 7 + idx;
+                objs.push(`${oid} 0 obj << /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${an.rect.join(' ')}] /A << /S /URI /URI (${an.uri}) >> >> endobj\n`);
+            });
             let pdf = '%PDF-1.4\n';
             const offsets = [0];
             objs.forEach(o => { offsets.push(pdf.length); pdf += o; });
@@ -29098,15 +29609,17 @@
             const filename = `Cotizacion_${client}_${new Date().toISOString().slice(0, 10)}.pdf`;
             const tot = pfCalcQuoteTotals();
             const sha = await pfComputeSha256FromDataUrl(dataUrl);
-            pfPendingAttachment = { kind: 'document', filename, mimeType: 'application/pdf', size: bytes.length, dataUrl, sha256: sha };
+            pfPendingAttachment = { kind: 'document', filename, mimeType: 'application/pdf', size: bytes.length, dataUrl, sha256: sha, driveCategory: 'quotes' };
+            const rvMeta = typeof pfSaveQuoteFeedbackIfAny === 'function' ? await pfSaveQuoteFeedbackIfAny(c, filename) : null;
             closeModal('modal-quote-pdf');
             switchView('inbox');
             pfRenderPendingAttachmentBar();
             const eurTail = (tot.rateMode === 'USD' && tot.eurRate > 0) ? ` · A tasa EUR BCV (${tot.eurRate.toFixed(4)}): €${tot.totalUsd.toFixed(2)} = ${pfFmtBsEur(tot.totalUsd)}` : '';
             const curLabel = tot.rateMode === 'EUR' ? `€${tot.totalUsd.toFixed(2)} EUR` : `$${tot.totalUsd.toFixed(2)} USD`;
-            document.getElementById('message-input').value = `Adjunto tu cotización PDF por ${curLabel}${tot.activeRate > 0 ? ` (${tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs. a tasa BCV ${tot.rateMode} ${tot.activeRate.toFixed(4)})` : ''}${eurTail}.`;
-            pfDispatchOutboundWebhook('quote.pdf_created', { chatId: c.id, client: c.name, totalUsd: tot.totalUsd, rateMode: tot.rateMode, bcvRate: tot.activeRate, bcvEurRate: tot.eurRate, filename });
-            showToast('PDF listo en el compositor: pulsa Enviar para despachar + Drive/Gmail.', 'success');
+            const rvTail = typeof pfBuildQuoteReviewsChatTail === 'function' ? pfBuildQuoteReviewsChatTail() : '';
+            document.getElementById('message-input').value = `Adjunto tu cotización PDF por ${curLabel}${tot.activeRate > 0 ? ` (${tot.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs. a tasa BCV ${tot.rateMode} ${tot.activeRate.toFixed(4)})` : ''}${eurTail}.${rvTail}`;
+            pfDispatchOutboundWebhook('quote.pdf_created', { chatId: c.id, client: c.name, totalUsd: tot.totalUsd, rateMode: tot.rateMode, bcvRate: tot.activeRate, bcvEurRate: tot.eurRate, filename, reviewFeedback: rvMeta });
+            showToast('PDF listo en el compositor (carpeta Drive: Cotizaciones_PDF). Pulsa Enviar.', 'success');
         }
 
         // -------------------- 9. CAMPAÑAS MASIVAS (BROADCASTS) & 48H --------------------
@@ -29218,14 +29731,16 @@
 
         // -------------------- 10. SAAS PLANS, CUOTAS & WHITE-LABEL --------------------
         function switchSaasTab(tab) {
-            ['plans', 'brand', 'routing', 'webhooks'].forEach(t => {
+            ['plans', 'brand', 'routing', 'webhooks', 'umbrella'].forEach(t => {
                 document.getElementById(`saas-panel-${t}`)?.classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`saas-tab-btn-${t}`);
                 if (btn) btn.className = t === tab
                     ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shrink-0'
-                    : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] text-slate-300 border border-slate-800 shrink-0';
+                    : `px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1110] ${t === 'umbrella' ? 'text-cyan-300 border border-cyan-500/35' : 'text-slate-300 border border-slate-800'} shrink-0`;
             });
             if (tab === 'webhooks') pfLoadOutboundWebhooks(false);
+            if (tab === 'umbrella' && typeof pfRenderUmbrellaTab === 'function') pfRenderUmbrellaTab();
+            if (tab === 'brand' && typeof pfRenderReviewsFeedbackPanel === 'function') pfRenderReviewsFeedbackPanel();
         }
 
         async function renderSaasView() {
@@ -29272,6 +29787,8 @@
             const mrrEl = document.getElementById('saas-mrr-total'); if (mrrEl) mrrEl.textContent = `$${mrr}/mes`;
             const tbl = document.getElementById('saas-tenants-table');
             if (tbl) tbl.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]"><tr><th class="p-2.5">Empresa</th><th class="p-2.5">Plan</th><th class="p-2.5">Límites</th><th class="p-2.5 text-right">Mensualidad</th></tr></thead><tbody>${rows}</tbody></table>`;
+            if (typeof pfRenderReviewsFeedbackPanel === 'function') pfRenderReviewsFeedbackPanel();
+            if (typeof pfRenderUmbrellaTab === 'function') pfRenderUmbrellaTab();
         }
 
         async function pfApplyTenantPlanPreset(planName) {
@@ -29379,6 +29896,1111 @@
         }
         window.pfDispatchOutboundWebhook = pfDispatchOutboundWebhook;
 
+
+        // =====================================================================
+        // v66 · CARPETAS DRIVE POR MÓDULO + IA ENTRENAMIENTO/REGISTRO CLIENTE
+        //       + CATÁLOGO -> DRIVE + RESEÑAS (GOOGLE / TRIPADVISOR)
+        //       + CAPA DE NORMALIZACIÓN UMBRELLA CRM (window.PulseFlowUmbrellaBridge)
+        // =====================================================================
+        const PF_APP_DRIVE_FOLDERS_KEY = 'pf_app_drive_folders_v1';
+        const PF_UMBRELLA_CFG_KEY = 'pf_umbrella_integration_v1';
+        let pfQuoteReviewStarsDraft = 0;
+
+        const PF_APP_DRIVE_DEFAULT = {
+            rootName: 'PulseFlow_Enterprise',
+            ai:      { name: 'Entrenamiento_IA',    id: '' },
+            clients: { name: 'Datos_Clientes',      id: '' },
+            catalog: { name: 'Catalogos_Productos', id: '' },
+            quotes:  { name: 'Cotizaciones_PDF',    id: '' },
+            reviews: { name: 'Resenas_Feedback',    id: '' }
+        };
+
+        function pfGetAppDriveFolders() {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(PF_APP_DRIVE_FOLDERS_KEY) || '{}') || {}; } catch (_) {}
+            const out = { rootName: String(saved.rootName || PF_APP_DRIVE_DEFAULT.rootName).trim() || 'PulseFlow_Enterprise' };
+            ['ai', 'clients', 'catalog', 'quotes', 'reviews'].forEach(k => {
+                const s = (saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
+                out[k] = {
+                    name: String(s.name || PF_APP_DRIVE_DEFAULT[k].name).trim() || PF_APP_DRIVE_DEFAULT[k].name,
+                    id: String(s.id || '').trim()
+                };
+            });
+            return out;
+        }
+        window.pfGetAppDriveFolders = pfGetAppDriveFolders;
+
+        function pfSaveAppDriveFolders(map) {
+            try { localStorage.setItem(PF_APP_DRIVE_FOLDERS_KEY, JSON.stringify(map || {})); } catch (_) {}
+        }
+
+        function pfResolveAppDriveFolder(cat) {
+            const m = pfGetAppDriveFolders();
+            const entry = m[cat] || { name: 'General', id: '' };
+            return {
+                category: cat,
+                rootName: m.rootName,
+                name: entry.name,
+                id: entry.id || pfDriveState.folderId || '',
+                ownId: entry.id || '',
+                path: `${m.rootName}/${entry.name}`
+            };
+        }
+        window.pfResolveAppDriveFolder = pfResolveAppDriveFolder;
+
+        function pfHydrateDriveFolderInputs() {
+            const m = pfGetAppDriveFolders();
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setV('drv-folder-root-name', m.rootName);
+            setV('drv-folder-ai-name', m.ai.name); setV('drv-folder-ai-id', m.ai.id);
+            setV('drv-folder-client-name', m.clients.name); setV('drv-folder-client-id', m.clients.id);
+            setV('drv-folder-catalog-name', m.catalog.name); setV('drv-folder-catalog-id', m.catalog.id);
+            setV('drv-folder-quotes-name', m.quotes.name); setV('drv-folder-quotes-id', m.quotes.id);
+            setV('drv-folder-reviews-name', m.reviews.name); setV('drv-folder-reviews-id', m.reviews.id);
+            pfRefreshAiDrivePill();
+            pfRefreshCatalogDriveLabel();
+        }
+        window.pfHydrateDriveFolderInputs = pfHydrateDriveFolderInputs;
+
+        function pfSaveDriveFoldersFromUi() {
+            const g = (id, fb) => (document.getElementById(id)?.value || fb || '').trim();
+            const next = {
+                rootName: g('drv-folder-root-name', 'PulseFlow_Enterprise'),
+                ai:      { name: g('drv-folder-ai-name', 'Entrenamiento_IA'),         id: g('drv-folder-ai-id', '') },
+                clients: { name: g('drv-folder-client-name', 'Datos_Clientes'),       id: g('drv-folder-client-id', '') },
+                catalog: { name: g('drv-folder-catalog-name', 'Catalogos_Productos'), id: g('drv-folder-catalog-id', '') },
+                quotes:  { name: g('drv-folder-quotes-name', 'Cotizaciones_PDF'),     id: g('drv-folder-quotes-id', '') },
+                reviews: { name: g('drv-folder-reviews-name', 'Resenas_Feedback'),    id: g('drv-folder-reviews-id', '') }
+            };
+            pfSaveAppDriveFolders(next);
+            pfRefreshAiDrivePill();
+            pfRefreshCatalogDriveLabel();
+            showToast('Mapa de carpetas de Google Drive guardado ✓', 'success');
+            return next;
+        }
+        window.pfSaveDriveFoldersFromUi = pfSaveDriveFoldersFromUi;
+
+        function pfRefreshAiDrivePill() {
+            const el = document.getElementById('ai-drive-folder-pill');
+            if (!el) return;
+            const meta = pfResolveAppDriveFolder('ai');
+            el.textContent = meta.ownId ? `${meta.name} ✓` : meta.name;
+        }
+        window.pfRefreshAiDrivePill = pfRefreshAiDrivePill;
+
+        function pfRefreshCatalogDriveLabel() {
+            const el = document.getElementById('cat-drive-folder-label');
+            if (!el) return;
+            const meta = pfResolveAppDriveFolder('catalog');
+            el.textContent = `${meta.path}${meta.ownId ? ` (ID: ${meta.ownId.slice(0, 8)}…)` : ''}`;
+        }
+        window.pfRefreshCatalogDriveLabel = pfRefreshCatalogDriveLabel;
+
+        async function pfCreateSingleAppDriveFolder(cat, quiet = false) {
+            if (!pfRequireAdmin('crear carpetas en Google Drive')) return false;
+            const m = pfSaveDriveFoldersFromUi();
+            const entry = m[cat];
+            if (!entry) return false;
+            const statusEl = document.getElementById('drv-folder-setup-status');
+            if (statusEl && !quiet) { statusEl.classList.remove('hidden'); statusEl.textContent = `Creando ${m.rootName}/${entry.name} en Drive...`; }
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', {
+                action: 'create_folder',
+                folderName: entry.name,
+                parentId: pfDriveState.folderId || undefined,
+                rootName: m.rootName,
+                category: cat
+            });
+            if (r.ok && r.data && r.data.folder && r.data.folder.id) {
+                m[cat].id = r.data.folder.id;
+                pfSaveAppDriveFolders(m);
+                pfHydrateDriveFolderInputs();
+                if (statusEl && !quiet) { statusEl.textContent = `Carpeta "${entry.name}" vinculada (ID: ${r.data.folder.id}).`; }
+                if (!quiet) showToast(`Carpeta "${entry.name}" creada y vinculada en Drive ✓`, 'success');
+                return true;
+            }
+            const err = (r.data && r.data.error) || `HTTP ${r.status || 0}`;
+            if (statusEl && !quiet) { statusEl.textContent = `No se pudo crear "${entry.name}": ${err}. El nombre queda guardado para cuando conectes Drive.`; }
+            if (!quiet) showToast(`Drive: ${err}`, 'warning');
+            return false;
+        }
+        window.pfCreateSingleAppDriveFolder = pfCreateSingleAppDriveFolder;
+
+        async function pfSetupAllAppDriveFolders() {
+            if (!pfRequireAdmin('crear estructura de carpetas Drive')) return;
+            pfSaveDriveFoldersFromUi();
+            const statusEl = document.getElementById('drv-folder-setup-status');
+            if (statusEl) { statusEl.classList.remove('hidden'); statusEl.textContent = 'Creando/vinculando las 5 carpetas en Google Drive...'; }
+            let ok = 0, fail = 0;
+            for (const cat of ['ai', 'clients', 'catalog', 'quotes', 'reviews']) {
+                const res = await pfCreateSingleAppDriveFolder(cat, true);
+                if (res) ok += 1; else fail += 1;
+            }
+            if (statusEl) {
+                statusEl.textContent = `Resultado: ${ok}/5 carpetas vinculadas en Drive${fail ? ` · ${fail} pendiente(s) (verifica credenciales/parentId en api/drive-bridge.js)` : ' ✓'}.`;
+            }
+            showToast(ok === 5 ? '¡Las 5 carpetas fueron creadas/vinculadas en Drive!' : `Drive: ${ok}/5 creadas (${fail} pendiente(s)).`, ok === 5 ? 'success' : 'warning');
+        }
+        window.pfSetupAllAppDriveFolders = pfSetupAllAppDriveFolders;
+
+        function pfUtf8ToBase64DataUrl(text, mimeType = 'application/json') {
+            const bytes = new TextEncoder().encode(String(text || ''));
+            let bin = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return `data:${mimeType};base64,${btoa(bin)}`;
+        }
+
+        function pfTriggerBlobDownload(dataUrl, filename) {
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        async function pfUploadToAppDriveFolder(category, opts = {}) {
+            const meta = pfResolveAppDriveFolder(category);
+            const filename = String(opts.filename || `${category}_${Date.now()}.json`).trim();
+            const mimeType = String(opts.mimeType || 'application/json');
+            const dataUrl = opts.dataUrl || pfUtf8ToBase64DataUrl(opts.jsonObj ? JSON.stringify(opts.jsonObj, null, 2) : (opts.text || ''), mimeType);
+            const sha256 = opts.sha256 || await pfComputeSha256FromDataUrl(dataUrl);
+
+            const r = await pfApiJsonFetch('/api/drive-bridge', 'POST', {
+                action: 'upload',
+                filename,
+                mimeType,
+                dataUrl,
+                sha256Client: sha256,
+                category,
+                subfolder: meta.name,
+                folderName: meta.name,
+                folderPath: meta.path,
+                ...(meta.id ? { folderId: meta.id, targetFolderId: meta.id } : {}),
+                clientName: opts.clientName || meta.name,
+                channel: opts.channel || `app_${category}`,
+                autoVerify: true
+            });
+            if (r.ok && r.data && r.data.file) {
+                pfDriveState.stats.totalUploads = Number(pfDriveState.stats.totalUploads || 0) + 1;
+                if (typeof logAudit === 'function') logAudit('CRM', 'Info', `Archivo enviado a Drive (${meta.path}): ${filename}.`);
+                if (typeof pfRecordJsonSyncEvent === 'function') pfRecordJsonSyncEvent({ type: 'drive_upload', targetTab: 'chats', targetId: category, label: `${filename} → ${meta.path}` });
+                return { ok: true, file: r.data.file, folder: meta, dataUrl, sha256 };
+            }
+            const err = (r.data && r.data.error) || `HTTP ${r.status || 0}`;
+            if (opts.fallbackDownload) {
+                pfTriggerBlobDownload(dataUrl, filename);
+            }
+            return { ok: false, error: err, folder: meta, dataUrl, sha256, downloadedLocally: Boolean(opts.fallbackDownload) };
+        }
+        window.pfUploadToAppDriveFolder = pfUploadToAppDriveFolder;
+
+        // ------------------------- 1. ENTRENAMIENTO IA -> DRIVE -------------------------
+        async function pfUploadAiFileToDrive(ev) {
+            const f = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (ev && ev.target) ev.target.value = '';
+            if (!f) return;
+            const statusEl = document.getElementById('ai-drive-status-msg');
+            const setSt = (msg) => { if (statusEl) { statusEl.classList.remove('hidden'); statusEl.textContent = msg; } };
+            setSt(`Subiendo "${f.name}" a Google Drive → Entrenamiento_IA...`);
+            try {
+                const dataUrl = await pfReadFileAsDataUrl(f);
+                const res = await pfUploadToAppDriveFolder('ai', {
+                    filename: f.name,
+                    mimeType: f.type || 'application/octet-stream',
+                    dataUrl,
+                    clientName: 'Entrenamiento IA',
+                    channel: 'ai_training',
+                    fallbackDownload: false
+                });
+                let kbAdded = 0;
+                const wantKb = Boolean(document.getElementById('ai-drive-auto-kb-chk')?.checked);
+                if (wantKb && /\.(txt|md|csv|json)$/i.test(f.name)) {
+                    const txt = await f.text();
+                    const t = getTenant();
+                    if (!Array.isArray(t.aiConfig.kb)) t.aiConfig.kb = [];
+                    const existingTopics = new Set(t.aiConfig.kb.map(x => String(x.topic || '').toLowerCase()));
+                    if (/\.json$/i.test(f.name)) {
+                        try {
+                            const parsed = JSON.parse(txt);
+                            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.kb) ? parsed.kb : []);
+                            arr.forEach(it => {
+                                const tp = String((it && it.topic) || '').trim().slice(0, 140);
+                                const ct = String((it && it.content) || '').trim().slice(0, 2000);
+                                if (tp && ct && !existingTopics.has(tp.toLowerCase())) {
+                                    t.aiConfig.kb.push({ topic: tp, category: String(it.category || 'Drive IA').slice(0, 30), content: ct });
+                                    existingTopics.add(tp.toLowerCase());
+                                    kbAdded += 1;
+                                }
+                            });
+                        } catch (_) {}
+                    } else {
+                        const tp = `Archivo Drive: ${f.name}`.slice(0, 140);
+                        const ct = txt.trim().slice(0, 2000);
+                        if (ct && !existingTopics.has(tp.toLowerCase())) {
+                            t.aiConfig.kb.push({ topic: tp, category: 'Drive IA', content: ct });
+                            kbAdded += 1;
+                        }
+                    }
+                    if (kbAdded > 0) {
+                        if (typeof renderAITraining === 'function') renderAITraining(true, true);
+                        if (typeof pfSaveTrainingToServer === 'function') pfSaveTrainingToServer(t.id, t.aiConfig);
+                    }
+                }
+                if (res.ok) {
+                    setSt(`Subido a ${res.folder.path}: "${f.name}" ✓${kbAdded ? ` · ${kbAdded} entrada(s) agregada(s) a la KB.` : ''}`);
+                    showToast(`"${f.name}" guardado en Drive (${res.folder.name})${kbAdded ? ` + ${kbAdded} dato(s) KB` : ''} ✓`, 'success');
+                } else {
+                    setSt(`Drive pendiente (${res.error}).${kbAdded ? ` Sin embargo, se incorporaron ${kbAdded} entrada(s) a la KB local.` : ''}`);
+                    showToast(`Drive: ${res.error}${kbAdded ? ` (${kbAdded} dato(s) agregados a KB)` : ''}`, 'warning');
+                }
+            } catch (err) {
+                setSt(`Error procesando archivo: ${err?.message || err}`);
+                showToast(err?.message || 'Error subiendo archivo de entrenamiento.', 'error');
+            }
+        }
+        window.pfUploadAiFileToDrive = pfUploadAiFileToDrive;
+
+        async function pfExportAiTrainingToDrive() {
+            const t = getTenant();
+            const statusEl = document.getElementById('ai-drive-status-msg');
+            const setSt = (msg) => { if (statusEl) { statusEl.classList.remove('hidden'); statusEl.textContent = msg; } };
+            const payload = {
+                schema_version: '1.0.0',
+                exported_at: new Date().toISOString(),
+                tenant_id: t.id,
+                tenant_name: t.name,
+                ai_config: t.aiConfig || {},
+                local_faq: (() => { try { return (JSON.parse(localStorage.getItem('pulseflow_local_kb_v1') || '{}')[t.id]) || []; } catch (_) { return []; } })()
+            };
+            const fn = `entrenamiento_ia_${t.id}_${new Date().toISOString().slice(0, 10)}.json`;
+            setSt(`Exportando ${fn} hacia Drive → Entrenamiento_IA...`);
+            const res = await pfUploadToAppDriveFolder('ai', { filename: fn, jsonObj: payload, clientName: 'Entrenamiento IA', channel: 'ai_training', fallbackDownload: true });
+            if (res.ok) {
+                setSt(`Entrenamiento IA + KB enviado a ${res.folder.path} (${fn}) ✓`);
+                showToast(`Entrenamiento IA respaldado en Drive (${res.folder.name}) ✓`, 'success');
+            } else {
+                setSt(`Drive no disponible (${res.error}). Se descargó "${fn}" localmente como respaldo.`);
+                showToast(`Drive pendiente: se descargó "${fn}" localmente.`, 'warning');
+            }
+        }
+        window.pfExportAiTrainingToDrive = pfExportAiTrainingToDrive;
+
+        // ------------------------- 2. REGISTRO CLIENTE (IA -> CRM + DRIVE) -------------------------
+        function pfHeuristicExtractClientFromChat(chat) {
+            const userMsgs = (chat && Array.isArray(chat.messages))
+                ? chat.messages.filter(m => m && m.sender === 'passenger' && m.text).map(m => String(m.text))
+                : [];
+            const fullTxt = userMsgs.join('\n');
+            const emailM = fullTxt.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+            const docM = fullTxt.match(/\b([VEJPG]-?\d{6,10}(?:-\d)?)\b/i);
+            const phoneM = fullTxt.match(/(?:\+?\d[\d\s\-()]{7,16}\d)/);
+            const payM = fullTxt.match(/\b(pago\s*m[oó]vil|zelle|binance|transferencia|efectivo|tarjeta)\b/i);
+            const payNorm = payM ? (/m[oó]vil/i.test(payM[1]) ? 'Pago Móvil' : /zelle/i.test(payM[1]) ? 'Zelle' : /binance/i.test(payM[1]) ? 'Binance Pay' : /transf/i.test(payM[1]) ? 'Transferencia' : 'Tarjeta / USD') : '';
+            const addrM = fullTxt.match(/(?:direcci[oó]n|ubicaci[oó]n|vivo en|sector|av\.?|calle)[:\s]+([^\n.]{6,100})/i);
+            const compM = fullTxt.match(/(?:empresa|compa[ñn][ií]a|negocio|trabajo en)[:\s]+([^\n.,]{2,60})/i);
+            const intM = fullTxt.match(/(?:interesad[oa]\s+en|cotizar|precio\s+de|quiero|necesito)[:\s]+([^\n.]{3,80})/i);
+            return {
+                name: (chat && chat.name) || '',
+                docId: (chat && chat.docId) || (docM ? docM[1].toUpperCase() : ''),
+                phone: (chat && (chat.waPhone || chat.phone)) || (phoneM ? phoneM[0].trim() : ''),
+                email: (chat && chat.email) || (emailM ? emailM[0].toLowerCase() : ''),
+                company: (chat && chat.company) || (compM ? compM[1].trim() : ''),
+                city: (chat && chat.city && !/^(WhatsApp|Telegram|Instagram Direct)$/i.test(chat.city)) ? chat.city : '',
+                address: (chat && chat.address) || (addrM ? addrM[1].trim() : ''),
+                paymentMethod: (chat && chat.paymentMethod) || payNorm,
+                interest: (chat && chat.interest) || (intM ? intM[1].trim() : ''),
+                notes: (chat && chat.notes) || ''
+            };
+        }
+
+        function pfPrefillClientRegFromChat(chatId) {
+            const c = (getTenant().chats || []).find(x => x.id === chatId);
+            if (!c) return;
+            const ext = pfHeuristicExtractClientFromChat(c);
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setV('cr-name', ext.name); setV('cr-doc-id', ext.docId); setV('cr-phone', ext.phone);
+            setV('cr-email', ext.email); setV('cr-company', ext.company); setV('cr-city', ext.city);
+            setV('cr-address', ext.address); setV('cr-payment-method', ext.paymentMethod);
+            setV('cr-interest', ext.interest); setV('cr-notes', ext.notes);
+            const st = document.getElementById('cr-ai-status-msg');
+            if (st) { st.classList.add('hidden'); st.textContent = ''; }
+        }
+        window.pfPrefillClientRegFromChat = pfPrefillClientRegFromChat;
+
+        function pfOpenClientRegModal(chatId) {
+            const chats = getTenant().chats || [];
+            const sel = document.getElementById('cr-chat-id');
+            if (sel) {
+                sel.innerHTML = chats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name || 'Cliente')} (${escapeHtml(c.phone || c.channel || '')})</option>`).join('');
+            }
+            const targetId = chatId || appState.selectedChatId || (chats[0] && chats[0].id) || '';
+            if (sel && targetId) sel.value = targetId;
+            if (targetId) pfPrefillClientRegFromChat(targetId);
+            openModal('modal-client-register');
+        }
+        window.pfOpenClientRegModal = pfOpenClientRegModal;
+
+        async function pfExtractClientDataFromChat() {
+            const cid = document.getElementById('cr-chat-id')?.value;
+            const c = (getTenant().chats || []).find(x => x.id === cid);
+            if (!c) { showToast('Selecciona primero una conversación.', 'warning'); return; }
+            const st = document.getElementById('cr-ai-status-msg');
+            const setSt = (msg) => { if (st) { st.classList.remove('hidden'); st.textContent = msg; } };
+            const base = pfHeuristicExtractClientFromChat(c);
+            const msgsTxt = (c.messages || []).filter(m => m && m.sender === 'passenger' && m.text).slice(-18).map(m => `- ${m.text}`).join('\n');
+            if (!msgsTxt) {
+                pfPrefillClientRegFromChat(cid);
+                setSt('El cliente aún no ha enviado mensajes de texto con datos. Completa los campos manualmente.');
+                return;
+            }
+            if (typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected() && typeof callGeminiDetailed === 'function') {
+                setSt('Analizando mensajes del cliente con Gemini IA...');
+                try {
+                    const aiRes = await callGeminiDetailed(
+                        `Extrae los datos generales del cliente de estos mensajes. Devuelve SOLO JSON válido con las claves: name, docId, phone, email, company, city, address, paymentMethod, interest, notes. Deja "" lo que no se mencione.\n\nMensajes:\n${msgsTxt}`,
+                        { temperature: 0.1, responseMimeType: 'application/json' }
+                    );
+                    if (aiRes && aiRes.ok && aiRes.text) {
+                        const clean = String(aiRes.text).replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+                        const parsed = JSON.parse(clean);
+                        const merge = (a, b) => (String(b || '').trim() || String(a || '').trim());
+                        document.getElementById('cr-name').value = merge(base.name, parsed.name);
+                        document.getElementById('cr-doc-id').value = merge(base.docId, parsed.docId);
+                        document.getElementById('cr-phone').value = merge(base.phone, parsed.phone);
+                        document.getElementById('cr-email').value = merge(base.email, parsed.email);
+                        document.getElementById('cr-company').value = merge(base.company, parsed.company);
+                        document.getElementById('cr-city').value = merge(base.city, parsed.city);
+                        document.getElementById('cr-address').value = merge(base.address, parsed.address);
+                        if (parsed.paymentMethod) {
+                            const pmSel = document.getElementById('cr-payment-method');
+                            const matchOpt = Array.from(pmSel.options).find(o => o.value && String(parsed.paymentMethod).toLowerCase().includes(o.value.toLowerCase().split(' ')[0]));
+                            if (matchOpt) pmSel.value = matchOpt.value;
+                        }
+                        document.getElementById('cr-interest').value = merge(base.interest, parsed.interest);
+                        if (parsed.notes) document.getElementById('cr-notes').value = String(parsed.notes).trim();
+                        setSt('Datos extraídos con Gemini IA ✓ Revisa y pulsa Registrar Cliente + Drive.');
+                        return;
+                    }
+                } catch (_) {}
+            }
+            pfPrefillClientRegFromChat(cid);
+            setSt('Extracción local completada (sin Gemini IA activo o sin JSON). Revisa los campos antes de registrar.');
+        }
+        window.pfExtractClientDataFromChat = pfExtractClientDataFromChat;
+
+        async function pfSubmitClientRegistration(e) {
+            e.preventDefault();
+            const cid = document.getElementById('cr-chat-id')?.value;
+            const c = (getTenant().chats || []).find(x => x.id === cid);
+            if (!c) { showToast('No se encontró el chat seleccionado.', 'error'); return; }
+            const g = (id) => (document.getElementById(id)?.value || '').trim();
+            const rec = {
+                schema_version: '1.0.0',
+                source_app: 'pulseflow-enterprise',
+                registered_at: new Date().toISOString(),
+                tenant_id: getTenant().id,
+                contact_id: c.id,
+                external_id: `${pfGetUmbrellaConfig().extPrefix}-CLI-${c.id}`,
+                channel: c.channel || '',
+                name: g('cr-name'),
+                doc_id: g('cr-doc-id'),
+                phone: g('cr-phone'),
+                email: g('cr-email'),
+                company: g('cr-company'),
+                city: g('cr-city'),
+                address: g('cr-address'),
+                payment_method: g('cr-payment-method'),
+                interest: g('cr-interest'),
+                notes: g('cr-notes'),
+                registered_by: (getCurrentUser() && getCurrentUser().name) || 'Agente'
+            };
+
+            if (document.getElementById('cr-save-crm-chk')?.checked) {
+                if (rec.name) c.name = rec.name;
+                c.docId = rec.doc_id;
+                if (rec.phone) c.phone = rec.phone;
+                c.email = rec.email;
+                c.company = rec.company;
+                if (rec.city) c.city = rec.city;
+                c.address = rec.address;
+                c.paymentMethod = rec.payment_method;
+                c.interest = rec.interest;
+                if (rec.notes) c.notes = rec.notes;
+                c.registeredAt = rec.registered_at;
+                pfSaveAppState();
+                renderChatList();
+                renderActiveChat();
+            }
+
+            let driveStatusTxt = '';
+            if (document.getElementById('cr-send-drive-chk')?.checked) {
+                const slug = rec.name.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 36) || 'cliente';
+                const fn = `registro_cliente_${slug}_${new Date().toISOString().slice(0, 10)}.json`;
+                const up = await pfUploadToAppDriveFolder('clients', {
+                    filename: fn,
+                    jsonObj: rec,
+                    clientName: rec.name,
+                    channel: c.channel || 'crm',
+                    fallbackDownload: true
+                });
+                let attCount = 0;
+                if (document.getElementById('cr-include-attach-chk')?.checked) {
+                    const msgsWithCache = (c.messages || []).filter(m => m && m.localCacheId);
+                    for (const mm of msgsWithCache) {
+                        const bin = await pfGetCachedMediaBinary(mm.localCacheId);
+                        if (bin && bin.dataUrl) {
+                            const ar = await pfUploadToAppDriveFolder('clients', {
+                                filename: `${slug}_${bin.filename || mm.filename || 'adjunto'}`,
+                                mimeType: bin.mimeType || mm.mimeType || 'application/octet-stream',
+                                dataUrl: bin.dataUrl,
+                                clientName: rec.name,
+                                channel: c.channel || 'crm'
+                            });
+                            if (ar.ok) attCount += 1;
+                        }
+                    }
+                }
+                driveStatusTxt = up.ok
+                    ? ` · Drive (${up.folder.name}): OK${attCount ? ` + ${attCount} adjunto(s)` : ''}`
+                    : ` · Drive pendiente (descargado ${fn})`;
+            }
+
+            pfDispatchOutboundWebhook('client.registered', rec);
+            if (typeof logAudit === 'function') logAudit('CRM', 'Info', `Cliente registrado y normalizado: ${rec.name} (${rec.doc_id || rec.phone})${driveStatusTxt}`);
+            closeModal('modal-client-register');
+            showToast(`Cliente "${rec.name}" registrado en CRM${driveStatusTxt}`, 'success');
+        }
+        window.pfSubmitClientRegistration = pfSubmitClientRegistration;
+
+        // ------------------------- 3. CATÁLOGO -> DRIVE (Catalogos_Productos) -------------------------
+        async function pfSyncCatalogItemToDrive(id) {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const p = (ext.catalog || []).find(x => x.id === id);
+            if (!p) return false;
+            const slug = String(p.sku || p.name || 'producto').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32);
+            const norm = window.PulseFlowUmbrellaBridge.normalizeCatalogItem(p, t.id);
+            const res = await pfUploadToAppDriveFolder('catalog', {
+                filename: `producto_${slug}.json`,
+                jsonObj: norm,
+                clientName: p.name,
+                channel: 'catalog',
+                fallbackDownload: false
+            });
+            let imgNote = '';
+            if (res.ok && p.photoUrl && /^data:image\//i.test(p.photoUrl)) {
+                const mime = (p.photoUrl.match(/^data:([^;,]+)/) || [])[1] || 'image/jpeg';
+                const extn = mime.includes('png') ? 'png' : 'jpg';
+                const imgRes = await pfUploadToAppDriveFolder('catalog', {
+                    filename: `producto_${slug}.${extn}`,
+                    mimeType: mime,
+                    dataUrl: p.photoUrl,
+                    clientName: p.name,
+                    channel: 'catalog'
+                });
+                if (imgRes.ok) imgNote = ' + imagen';
+            }
+            if (res.ok) {
+                p.driveStatus = 'synced';
+                p.driveFileId = res.file.id || '';
+                p.driveWebViewLink = res.file.webViewLink || '';
+                p.driveSyncedAt = new Date().toISOString();
+                await pfSaveTenantExtSection('catalog', ext.catalog);
+                renderCatalogView();
+                showToast(`"${p.name}" enviado a Drive → ${res.folder.name}${imgNote} ✓`, 'success');
+                return true;
+            }
+            p.driveStatus = 'error';
+            await pfSaveTenantExtSection('catalog', ext.catalog);
+            renderCatalogView();
+            showToast(`Drive (${res.folder.name}): ${res.error}`, 'warning');
+            return false;
+        }
+        window.pfSyncCatalogItemToDrive = pfSyncCatalogItemToDrive;
+
+        async function pfSyncAllCatalogToDrive() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const payload = {
+                schema_version: '1.0.0',
+                exported_at: new Date().toISOString(),
+                tenant_id: t.id,
+                tenant_name: t.name,
+                bcv_usd: Number(pfBcvState.usd || 0),
+                bcv_eur: Number(pfBcvState.eur || 0),
+                items: (ext.catalog || []).map(p => window.PulseFlowUmbrellaBridge.normalizeCatalogItem(p, t.id))
+            };
+            const fn = `catalogo_${t.id}_${new Date().toISOString().slice(0, 10)}.json`;
+            const res = await pfUploadToAppDriveFolder('catalog', {
+                filename: fn,
+                jsonObj: payload,
+                clientName: 'Catálogo completo',
+                channel: 'catalog',
+                fallbackDownload: true
+            });
+            if (res.ok) {
+                (ext.catalog || []).forEach(p => { p.driveStatus = 'synced'; p.driveSyncedAt = new Date().toISOString(); });
+                await pfSaveTenantExtSection('catalog', ext.catalog);
+                renderCatalogView();
+                showToast(`Catálogo (${payload.items.length} productos) respaldado en Drive → ${res.folder.name} ✓`, 'success');
+            } else {
+                showToast(`Drive pendiente (${res.error}). Se descargó "${fn}" localmente.`, 'warning');
+            }
+        }
+        window.pfSyncAllCatalogToDrive = pfSyncAllCatalogToDrive;
+
+        // ------------------------- 4. RESEÑAS (GOOGLE REVIEWS & TRIPADVISOR) -------------------------
+        const PF_REVIEW_MOODS = ['', 'Muy insatisfecho', 'Insatisfecho', 'Regular', 'Satisfecho', '¡Excelente!'];
+
+        function pfSetQuoteReviewStars(n) {
+            const v = Math.max(0, Math.min(5, Number(n || 0)));
+            pfQuoteReviewStarsDraft = v;
+            document.querySelectorAll('#qt-review-stars .pf-star-btn').forEach(b => {
+                b.classList.toggle('is-on', Number(b.getAttribute('data-star')) <= v);
+            });
+            const lbl = document.getElementById('qt-review-mood-label');
+            if (lbl) lbl.textContent = v > 0 ? `${v}/5 · ${PF_REVIEW_MOODS[v]}` : 'Sin calificar';
+            if (typeof pfRenderQuotePreview === 'function') pfRenderQuotePreview();
+        }
+        window.pfSetQuoteReviewStars = pfSetQuoteReviewStars;
+
+        function pfHydrateQuoteReviewsUI() {
+            const rv = pfEnsureTenantExt(getTenant()).reviews || {};
+            const gEl = document.getElementById('qt-google-review-url');
+            const tEl = document.getElementById('qt-tripadvisor-url');
+            const iEl = document.getElementById('qt-include-reviews');
+            const cEl = document.getElementById('qt-review-comment');
+            const sEl = document.getElementById('qt-reviews-status');
+            if (gEl) gEl.value = rv.googleUrl || '';
+            if (tEl) tEl.value = rv.tripadvisorUrl || '';
+            if (iEl) iEl.checked = rv.includeInQuotePdf !== false;
+            if (cEl) cEl.value = '';
+            if (sEl) { sEl.classList.add('hidden'); sEl.textContent = ''; }
+            pfSetQuoteReviewStars(0);
+        }
+
+        function pfGetQuoteReviewsDraft() {
+            const rv = pfEnsureTenantExt(getTenant()).reviews || {};
+            const stars = Number(pfQuoteReviewStarsDraft || 0);
+            return {
+                include: Boolean(document.getElementById('qt-include-reviews')?.checked),
+                googleUrl: (document.getElementById('qt-google-review-url')?.value || rv.googleUrl || '').trim(),
+                tripadvisorUrl: (document.getElementById('qt-tripadvisor-url')?.value || rv.tripadvisorUrl || '').trim(),
+                headline: rv.headline || '¿Cómo fue tu experiencia con nosotros?',
+                inviteText: rv.inviteText || 'Cuéntanos cómo te sentiste y califícanos en Google Reviews o TripAdvisor:',
+                stars,
+                moodLabel: PF_REVIEW_MOODS[stars] || '',
+                comment: (document.getElementById('qt-review-comment')?.value || '').trim()
+            };
+        }
+
+        function pfBuildQuoteReviewsPreviewHtml() {
+            const d = pfGetQuoteReviewsDraft();
+            if (!d.include || (!d.googleUrl && !d.tripadvisorUrl && !d.stars && !d.comment)) return '';
+            const safeLink = (u, lbl, bg) => (u && /^https?:\/\//i.test(u))
+                ? `<a href="${escapeHtml(u)}" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;border-radius:6px;background:${bg};color:#fff;text-decoration:none;font-weight:700;font-size:9.5px;margin-right:6px;">${lbl}</a>`
+                : '';
+            const starHtml = d.stars > 0
+                ? `<div style="font-size:10px;color:#b45309;font-weight:700;">Cómo se sintió el cliente: ${'★'.repeat(d.stars)}${'☆'.repeat(5 - d.stars)} (${d.stars}/5 · ${escapeHtml(d.moodLabel)})</div>`
+                : '';
+            const cmtHtml = d.comment
+                ? `<div style="font-size:9.5px;color:#334155;font-style:italic;">“${escapeHtml(d.comment)}”</div>`
+                : `<div style="font-size:9px;color:#475569;">${escapeHtml(d.inviteText)}</div>`;
+            return `<div style="margin-top:8px;padding:9px;border-radius:8px;background:#ecfdf5;border:1px solid #10b981;line-height:1.45;">
+                <div style="font-size:10.5px;font-weight:800;color:#065f46;margin-bottom:3px;">${escapeHtml(d.headline)}</div>
+                ${starHtml}${cmtHtml}
+                <div style="margin-top:6px;">${safeLink(d.googleUrl, '⭐ Google Reviews', '#0284c7')}${safeLink(d.tripadvisorUrl, '🦉 TripAdvisor', '#059669')}</div>
+            </div>`;
+        }
+
+        function pfBuildQuoteReviewsChatTail() {
+            const d = pfGetQuoteReviewsDraft();
+            if (!d.include) return '';
+            const links = [];
+            if (d.googleUrl && /^https?:\/\//i.test(d.googleUrl)) links.push(`⭐ Google Reviews: ${d.googleUrl}`);
+            if (d.tripadvisorUrl && /^https?:\/\//i.test(d.tripadvisorUrl)) links.push(`🦉 TripAdvisor: ${d.tripadvisorUrl}`);
+            if (!links.length) return '';
+            return `\n\n${d.headline}\n${d.inviteText}\n${links.join('\n')}`;
+        }
+
+        async function pfSaveQuoteFeedbackIfAny(chat, quoteFilename) {
+            const d = pfGetQuoteReviewsDraft();
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            if (d.googleUrl !== ext.reviews.googleUrl || d.tripadvisorUrl !== ext.reviews.tripadvisorUrl) {
+                ext.reviews.googleUrl = d.googleUrl;
+                ext.reviews.tripadvisorUrl = d.tripadvisorUrl;
+                ext.reviews.includeInQuotePdf = d.include;
+                await pfSaveTenantExtSection('reviews', ext.reviews);
+            }
+            if (!d.stars && !d.comment) return null;
+            const fb = {
+                id: `rev-${Date.now()}`,
+                at: new Date().toISOString(),
+                tenant_id: t.id,
+                contact_id: chat ? chat.id : '',
+                client_name: (chat && chat.name) || (document.getElementById('qt-client')?.value || 'Cliente'),
+                quote_file: quoteFilename || '',
+                stars: d.stars,
+                mood: d.moodLabel,
+                comment: d.comment,
+                google_url: d.googleUrl,
+                tripadvisor_url: d.tripadvisorUrl
+            };
+            ext.reviewFeedbacks.unshift(fb);
+            if (ext.reviewFeedbacks.length > 100) ext.reviewFeedbacks.length = 100;
+            await pfSaveTenantExtSection('reviewFeedbacks', ext.reviewFeedbacks);
+            pfDispatchOutboundWebhook('review.feedback_recorded', fb);
+            return fb;
+        }
+
+        async function pfSendReviewSurveyText(chat, d) {
+            if (!chat) { showToast('Abre primero un chat en Bandeja Omnicanal.', 'warning'); return false; }
+            const links = [];
+            if (d.googleUrl && /^https?:\/\//i.test(d.googleUrl)) links.push(`⭐ Google Reviews: ${d.googleUrl}`);
+            if (d.tripadvisorUrl && /^https?:\/\//i.test(d.tripadvisorUrl)) links.push(`🦉 TripAdvisor: ${d.tripadvisorUrl}`);
+            if (!links.length) {
+                showToast('Configura primero tus enlaces de Google Reviews o TripAdvisor en SaaS → Marca Blanca & Pagos (o en Cotización PDF).', 'warning');
+                return false;
+            }
+            const text = `Hola ${chat.name || ''}, ${d.headline}\n${d.inviteText}\n\n${links.join('\n')}\n\n¿Cómo te sentiste con nuestra atención y la aplicación? ¡Tu opinión nos ayuda muchísimo!`;
+            const curU = getCurrentUser();
+            const msgObj = {
+                sender: 'agent',
+                senderName: (curU && curU.name) || 'Agente',
+                text,
+                time: getTime(),
+                fullTime: getFullDateTime(),
+                timestampMs: Date.now(),
+                status: (chat.channel === 'whatsapp' || chat.channel === 'telegram') ? 'sending' : 'local_only'
+            };
+            chat.messages.push(msgObj);
+            chat.lastActivityMs = msgObj.timestampMs;
+            renderActiveChat(); renderChatList(); pfSaveAppState();
+            if (chat.channel === 'whatsapp' && window.pfIsWaSendEnabled && window.pfIsWaSendEnabled()) {
+                const r = await pfSendViaWaBridge(chat.waPhone || chat.phone, text, { senderRole: 'agent', senderName: msgObj.senderName });
+                msgObj.status = r.ok ? (r.wamid ? 'sent_api' : 'sent_bridge') : 'failed';
+                if (r.wamid) msgObj.wamid = r.wamid;
+                renderActiveChat(); pfSaveAppState();
+            } else if (chat.channel === 'telegram' && window.pfIsTgSendEnabled && window.pfIsTgSendEnabled()) {
+                const tgt = pfGetTgChatTarget(chat);
+                if (tgt) {
+                    const r = await pfSendViaTgBridge(tgt, text, { senderRole: 'agent', senderName: msgObj.senderName });
+                    msgObj.status = r.ok ? 'sent_api' : 'failed';
+                    if (r.messageId) msgObj.tgMessageId = String(r.messageId);
+                    renderActiveChat(); pfSaveAppState();
+                }
+            }
+            showToast(`Encuesta de reseñas enviada a ${chat.name} ✓`, 'success');
+            return true;
+        }
+
+        async function pfSendReviewSurveyToActiveChat() {
+            const c = getChat();
+            const rv = pfEnsureTenantExt(getTenant()).reviews || {};
+            await pfSendReviewSurveyText(c, {
+                googleUrl: rv.googleUrl || '',
+                tripadvisorUrl: rv.tripadvisorUrl || '',
+                headline: rv.headline || '¿Cómo fue tu experiencia con nosotros?',
+                inviteText: rv.inviteText || 'Cuéntanos cómo te sentiste y califícanos en Google Reviews o TripAdvisor:'
+            });
+        }
+        window.pfSendReviewSurveyToActiveChat = pfSendReviewSurveyToActiveChat;
+
+        async function pfSendReviewInviteFromQuoteModal() {
+            const c = getChat();
+            const d = pfGetQuoteReviewsDraft();
+            const ok = await pfSendReviewSurveyText(c, d);
+            const sEl = document.getElementById('qt-reviews-status');
+            if (ok && sEl) { sEl.classList.remove('hidden'); sEl.textContent = `Encuesta enviada al chat de ${c.name} ✓`; }
+        }
+        window.pfSendReviewInviteFromQuoteModal = pfSendReviewInviteFromQuoteModal;
+
+        async function pfSaveReviewsSettings(e) {
+            e.preventDefault();
+            if (!pfRequireAdmin('guardar enlaces de reseñas')) return;
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const data = {
+                googleUrl: (document.getElementById('rv-google-url')?.value || '').trim(),
+                tripadvisorUrl: (document.getElementById('rv-tripadvisor-url')?.value || '').trim(),
+                headline: (document.getElementById('rv-headline')?.value || '').trim() || '¿Cómo fue tu experiencia con nosotros?',
+                inviteText: (document.getElementById('rv-invite-text')?.value || '').trim() || 'Cuéntanos cómo te sentiste y califícanos en Google Reviews o TripAdvisor:',
+                includeInQuotePdf: ext.reviews.includeInQuotePdf !== false
+            };
+            await pfSaveTenantExtSection('reviews', data);
+            pfRenderReviewsFeedbackPanel();
+            showToast('Enlaces de Google Reviews y TripAdvisor guardados ✓', 'success');
+        }
+        window.pfSaveReviewsSettings = pfSaveReviewsSettings;
+
+        function pfRenderReviewsFeedbackPanel() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const rv = ext.reviews || {};
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setV('rv-google-url', rv.googleUrl); setV('rv-tripadvisor-url', rv.tripadvisorUrl);
+            setV('rv-headline', rv.headline); setV('rv-invite-text', rv.inviteText);
+            const list = Array.isArray(ext.reviewFeedbacks) ? ext.reviewFeedbacks : [];
+            const rated = list.filter(x => Number(x.stars) > 0);
+            const avg = rated.length ? (rated.reduce((a, b) => a + Number(b.stars), 0) / rated.length).toFixed(1) : '—';
+            const avgEl = document.getElementById('rv-avg-rating');
+            if (avgEl) avgEl.textContent = `★ ${avg} (${list.length})`;
+            const box = document.getElementById('rv-feedback-list');
+            if (!box) return;
+            if (!list.length) {
+                box.innerHTML = `<div class="p-3 rounded-xl bg-[#0d1110] border border-dashed border-slate-800 text-slate-500 text-center">Aún no hay valoraciones registradas desde Cotizaciones PDF.</div>`;
+                return;
+            }
+            box.innerHTML = list.slice(0, 20).map(fb => `
+                <div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800 flex flex-wrap justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <strong class="text-white">${escapeHtml(fb.client_name || 'Cliente')}</strong>
+                        ${fb.stars ? `<span class="ml-1.5 text-amber-400 font-bold">${'★'.repeat(fb.stars)}${'☆'.repeat(5 - fb.stars)} (${escapeHtml(fb.mood || '')})</span>` : ''}
+                        ${fb.comment ? `<p class="text-slate-300 mt-0.5 italic">“${escapeHtml(fb.comment)}”</p>` : ''}
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-500 shrink-0">${escapeHtml(String(fb.at || '').slice(0, 10))}</span>
+                </div>`).join('');
+        }
+        window.pfRenderReviewsFeedbackPanel = pfRenderReviewsFeedbackPanel;
+
+        async function pfExportReviewsToDrive() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const payload = {
+                schema_version: '1.0.0',
+                exported_at: new Date().toISOString(),
+                tenant_id: t.id,
+                links: ext.reviews || {},
+                feedbacks: ext.reviewFeedbacks || []
+            };
+            const fn = `resenas_feedback_${t.id}_${new Date().toISOString().slice(0, 10)}.json`;
+            const res = await pfUploadToAppDriveFolder('reviews', { filename: fn, jsonObj: payload, clientName: 'Reseñas', channel: 'reviews', fallbackDownload: true });
+            showToast(res.ok ? `Reseñas respaldadas en Drive → ${res.folder.name} ✓` : `Drive pendiente: descargado "${fn}" localmente.`, res.ok ? 'success' : 'warning');
+        }
+        window.pfExportReviewsToDrive = pfExportReviewsToDrive;
+
+        // ------------------------- 5. NORMALIZACIÓN UMBRELLA CRM -------------------------
+        function pfGetUmbrellaConfig() {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(PF_UMBRELLA_CFG_KEY) || '{}') || {}; } catch (_) {}
+            return {
+                endpointUrl: String(saved.endpointUrl || '').trim(),
+                apiKey: String(saved.apiKey || '').trim(),
+                extPrefix: String(saved.extPrefix || 'PF').trim().toUpperCase() || 'PF',
+                includeChats: saved.includeChats !== false,
+                includePayments: saved.includePayments !== false,
+                includeQuotes: saved.includeQuotes !== false,
+                includeCatalog: saved.includeCatalog !== false,
+                includeIncidents: saved.includeIncidents !== false,
+                includeReviews: saved.includeReviews !== false,
+                includeAi: saved.includeAi !== false
+            };
+        }
+
+        function pfSaveUmbrellaConfig() {
+            const cfg = {
+                endpointUrl: (document.getElementById('umb-endpoint-url')?.value || '').trim(),
+                apiKey: (document.getElementById('umb-api-key')?.value || '').trim(),
+                extPrefix: ((document.getElementById('umb-ext-prefix')?.value || 'PF').trim().toUpperCase()) || 'PF',
+                includeChats: Boolean(document.getElementById('umb-include-chats')?.checked),
+                includePayments: Boolean(document.getElementById('umb-include-payments')?.checked),
+                includeQuotes: Boolean(document.getElementById('umb-include-quotes')?.checked),
+                includeCatalog: Boolean(document.getElementById('umb-include-catalog')?.checked),
+                includeIncidents: Boolean(document.getElementById('umb-include-incidents')?.checked),
+                includeReviews: Boolean(document.getElementById('umb-include-reviews')?.checked),
+                includeAi: Boolean(document.getElementById('umb-include-ai')?.checked)
+            };
+            try { localStorage.setItem(PF_UMBRELLA_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+            pfRenderUmbrellaTab();
+            showToast('Configuración del conector Umbrella CRM guardada ✓', 'success');
+            return cfg;
+        }
+        window.pfSaveUmbrellaConfig = pfSaveUmbrellaConfig;
+
+        function pfSafeReadJsonStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (_) { return fallback; }
+        }
+
+        window.PulseFlowUmbrellaBridge = {
+            schemaVersion: '1.0.0',
+            sourceApp: 'pulseflow-enterprise',
+            integrationTarget: 'umbrella-crm-admin-billing',
+            normalizeCatalogItem(p, tenantId) {
+                const cfg = pfGetUmbrellaConfig();
+                const usd = Number(p.priceUsd || 0);
+                return {
+                    external_id: `${cfg.extPrefix}-SKU-${p.id}`,
+                    tenant_id: tenantId,
+                    sku: p.sku || '',
+                    name: p.name || '',
+                    category: p.category || 'General',
+                    description: p.desc || '',
+                    price_usd: usd,
+                    price_bs_bcv_usd: Number(pfBcvState.usd || 0) > 0 ? Number((usd * pfBcvState.usd).toFixed(2)) : null,
+                    price_bs_bcv_eur: Number(pfBcvState.eur || 0) > 0 ? Number((usd * pfBcvState.eur).toFixed(2)) : null,
+                    stock_status: p.stock || 'Disponible',
+                    drive_folder: pfResolveAppDriveFolder('catalog').path,
+                    drive_status: p.driveStatus || 'pending',
+                    drive_file_id: p.driveFileId || '',
+                    drive_url: p.driveWebViewLink || '',
+                    has_inline_photo: Boolean(p.photoUrl && /^data:image\//i.test(p.photoUrl))
+                };
+            },
+            buildNormalizedPayload(opts = {}) {
+                const t = getTenant();
+                const ext = pfEnsureTenantExt(t);
+                const cfg = Object.assign(pfGetUmbrellaConfig(), opts || {});
+                const tid = t.id;
+                const pre = cfg.extPrefix;
+                const payAll = pfSafeReadJsonStorage('pulseflow_payments_v1', {});
+                const qtAll = pfSafeReadJsonStorage('pulseflow_quotes_log_v1', {});
+                const dlAll = pfSafeReadJsonStorage('pulseflow_deals_v1', {});
+                const tkAll = pfSafeReadJsonStorage('pulseflow_tasks_v1', {});
+                const kbLocAll = pfSafeReadJsonStorage('pulseflow_local_kb_v1', {});
+                const rawCards = pfSafeReadJsonStorage('pulsedesk_wa_cards_v1', []);
+
+                const listFor = (src) => Array.isArray(src) ? src : (Array.isArray(src[tid]) ? src[tid] : []);
+                const payments = listFor(payAll);
+                const quotes = listFor(qtAll);
+                const deals = listFor(dlAll);
+                const tasks = listFor(tkAll);
+                const localKb = listFor(kbLocAll);
+                const cards = Array.isArray(rawCards) ? rawCards : [];
+
+                const payload = {
+                    meta: {
+                        schema_version: this.schemaVersion,
+                        source_app: this.sourceApp,
+                        integration_target: this.integrationTarget,
+                        generated_at: new Date().toISOString(),
+                        tenant_id: tid,
+                        tenant_name: t.name,
+                        external_prefix: pre,
+                        bcv_usd_rate: Number(pfBcvState.usd || 0),
+                        bcv_eur_rate: Number(pfBcvState.eur || 0)
+                    },
+                    drive_folders: pfGetAppDriveFolders()
+                };
+
+                if (cfg.includeChats) {
+                    payload.clients_and_conversations = (t.chats || []).map(c => ({
+                        external_id: `${pre}-CLI-${c.id}`,
+                        contact_id: c.id,
+                        tenant_id: tid,
+                        name: c.name || '',
+                        doc_id: c.docId || '',
+                        company: c.company || '',
+                        email: c.email || '',
+                        phone: c.waPhone || c.phone || '',
+                        channel: c.channel || '',
+                        area: c.area || '',
+                        assignee: c.assignee || '',
+                        city: c.city || '',
+                        address: c.address || '',
+                        payment_method: c.paymentMethod || '',
+                        interest: c.interest || '',
+                        vip: Boolean(c.vip),
+                        tags: Array.isArray(c.tags) ? c.tags : [],
+                        unread_count: Number(c.unread || 0),
+                        messages_count: Array.isArray(c.messages) ? c.messages.length : 0,
+                        last_activity_iso: c.lastActivityMs ? new Date(Number(c.lastActivityMs)).toISOString() : null,
+                        notes: c.notes || ''
+                    }));
+                }
+                if (cfg.includePayments) {
+                    payload.payments = payments.map(p => ({
+                        external_id: `${pre}-PAY-${p.id || Date.now()}`,
+                        tenant_id: tid,
+                        contact_id: p.chatId || '',
+                        client_name: p.client || p.clientName || '',
+                        amount_usd: Number(p.amountUsd || p.amount || 0),
+                        amount_bs: Number(p.amountBs || 0),
+                        method: p.method || '',
+                        reference: p.reference || p.ref || '',
+                        status: p.status || '',
+                        date: p.date || '',
+                        notes: p.notes || ''
+                    }));
+                }
+                if (cfg.includeQuotes) {
+                    payload.quotes = quotes.map(q => ({
+                        external_id: `${pre}-QT-${q.id || Date.now()}`,
+                        tenant_id: tid,
+                        contact_id: q.chatId || '',
+                        client_name: q.client || '',
+                        phone: q.phone || '',
+                        total_usd: Number(q.totalUsd || 0),
+                        items_count: Number(q.itemsCount || 0),
+                        date: q.date || '',
+                        action: q.action || ''
+                    }));
+                    payload.pipeline_deals = deals.map(d => ({
+                        external_id: `${pre}-DL-${d.id || Date.now()}`,
+                        tenant_id: tid,
+                        contact_id: d.chatId || '',
+                        title: d.title || '',
+                        stage: d.stage || '',
+                        value_usd: Number(d.valueUsd || d.amount || 0),
+                        owner: d.assignee || d.owner || ''
+                    }));
+                }
+                if (cfg.includeCatalog) {
+                    payload.catalog = (ext.catalog || []).map(p => this.normalizeCatalogItem(p, tid));
+                }
+                if (cfg.includeIncidents) {
+                    payload.incidents = cards.map(cd => ({
+                        external_id: `${pre}-INC-${cd.id || Date.now()}`,
+                        tenant_id: tid,
+                        sender: cd.sender || '',
+                        category: cd.category || '',
+                        priority: cd.priority || '',
+                        status: cd.status || '',
+                        assignee: cd.assignee || '',
+                        summary: cd.summary || cd.issue || cd.text || '',
+                        created_at: cd.createdAt || ''
+                    }));
+                    payload.tasks = tasks.map(tk => ({
+                        external_id: `${pre}-TSK-${tk.id || Date.now()}`,
+                        tenant_id: tid,
+                        contact_id: tk.chatId || '',
+                        title: tk.title || '',
+                        due_date: tk.dueDate || '',
+                        done: Boolean(tk.done)
+                    }));
+                }
+                if (cfg.includeReviews) {
+                    payload.reviews = {
+                        google_reviews_url: (ext.reviews && ext.reviews.googleUrl) || '',
+                        tripadvisor_url: (ext.reviews && ext.reviews.tripadvisorUrl) || '',
+                        headline: (ext.reviews && ext.reviews.headline) || '',
+                        feedbacks: Array.isArray(ext.reviewFeedbacks) ? ext.reviewFeedbacks : []
+                    };
+                }
+                if (cfg.includeAi) {
+                    payload.ai_knowledge = {
+                        model: (t.aiConfig && t.aiConfig.model) || '',
+                        tone: (t.aiConfig && t.aiConfig.tone) || '',
+                        kb_entries: Array.isArray(t.aiConfig && t.aiConfig.kb) ? t.aiConfig.kb.length : 0,
+                        kb: (t.aiConfig && Array.isArray(t.aiConfig.kb)) ? t.aiConfig.kb : [],
+                        local_faq: localKb
+                    };
+                }
+                return payload;
+            },
+            getSchemaContract() {
+                return {
+                    schema_version: this.schemaVersion,
+                    source_app: this.sourceApp,
+                    integration_target: this.integrationTarget,
+                    auth_headers: ['Content-Type: application/json', 'X-Umbrella-Key: <API_KEY>'],
+                    naming_convention: 'snake_case, ISO-8601 UTC timestamps, cross-reference via tenant_id + contact_id',
+                    webhook_events: ['client.registered', 'quote.pdf_created', 'review.feedback_recorded', 'umbrella.full_sync'],
+                    drive_folder_hierarchy: pfGetAppDriveFolders(),
+                    entities: ['clients_and_conversations', 'payments', 'quotes', 'pipeline_deals', 'catalog', 'incidents', 'tasks', 'reviews', 'ai_knowledge']
+                };
+            }
+        };
+
+        function pfRenderUmbrellaTab() {
+            const cfg = pfGetUmbrellaConfig();
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v !== false; };
+            setV('umb-endpoint-url', cfg.endpointUrl); setV('umb-api-key', cfg.apiKey); setV('umb-ext-prefix', cfg.extPrefix);
+            setC('umb-include-chats', cfg.includeChats); setC('umb-include-payments', cfg.includePayments);
+            setC('umb-include-quotes', cfg.includeQuotes); setC('umb-include-catalog', cfg.includeCatalog);
+            setC('umb-include-incidents', cfg.includeIncidents); setC('umb-include-reviews', cfg.includeReviews);
+            setC('umb-include-ai', cfg.includeAi);
+
+            const payload = window.PulseFlowUmbrellaBridge.buildNormalizedPayload(cfg);
+            const grid = document.getElementById('umb-stats-grid');
+            if (grid) {
+                const stat = (lbl, val, cls) => `<div class="p-2.5 rounded-xl bg-[#0d1110] border border-slate-800"><span class="text-[10px] text-slate-400 block">${lbl}</span><strong class="text-base font-extrabold font-mono ${cls}">${val}</strong></div>`;
+                grid.innerHTML = [
+                    stat('Clientes / Chats', (payload.clients_and_conversations || []).length, 'text-emerald-400'),
+                    stat('Cobros', (payload.payments || []).length, 'text-amber-300'),
+                    stat('Cotizaciones', (payload.quotes || []).length, 'text-sky-300'),
+                    stat('Negocios', (payload.pipeline_deals || []).length, 'text-violet-300'),
+                    stat('Catálogo', (payload.catalog || []).length, 'text-cyan-300'),
+                    stat('Incidencias', (payload.incidents || []).length, 'text-rose-300'),
+                    stat('Tareas', (payload.tasks || []).length, 'text-amber-200'),
+                    stat('Reseñas', (payload.reviews && payload.reviews.feedbacks || []).length, 'text-pink-300'),
+                    stat('Entradas KB IA', (payload.ai_knowledge && payload.ai_knowledge.kb_entries) || 0, 'text-emerald-300')
+                ].join('');
+            }
+            const pre = document.getElementById('umb-json-preview');
+            if (pre) {
+                const txt = JSON.stringify(payload, null, 2);
+                pre.textContent = txt.length > 9000 ? txt.slice(0, 9000) + '\n... (truncado solo en vista previa; usa Descargar JSON para el paquete completo)' : txt;
+            }
+        }
+        window.pfRenderUmbrellaTab = pfRenderUmbrellaTab;
+
+        function pfDownloadUmbrellaJson() {
+            const payload = window.PulseFlowUmbrellaBridge.buildNormalizedPayload();
+            const fn = `umbrella_sync_${payload.meta.tenant_id}_${new Date().toISOString().slice(0, 10)}.json`;
+            downloadJSONFile(payload, fn);
+            showToast(`Paquete normalizado descargado: ${fn}`, 'success');
+        }
+        window.pfDownloadUmbrellaJson = pfDownloadUmbrellaJson;
+
+        function pfCopyUmbrellaContract() {
+            const txt = JSON.stringify(window.PulseFlowUmbrellaBridge.getSchemaContract(), null, 2);
+            copyText(txt);
+            showToast('Contrato JSON v1.0.0 copiado al portapapeles ✓', 'success');
+        }
+        window.pfCopyUmbrellaContract = pfCopyUmbrellaContract;
+
+        async function pfBackupUmbrellaToDrive() {
+            const payload = window.PulseFlowUmbrellaBridge.buildNormalizedPayload();
+            const fn = `umbrella_sync_${payload.meta.tenant_id}_${new Date().toISOString().slice(0, 10)}.json`;
+            const res = await pfUploadToAppDriveFolder('clients', { filename: fn, jsonObj: payload, clientName: 'Umbrella Sync', channel: 'umbrella_crm', fallbackDownload: true });
+            showToast(res.ok ? `Paquete Umbrella respaldado en Drive (${res.folder.name}) ✓` : `Drive pendiente: descargado "${fn}" localmente.`, res.ok ? 'success' : 'warning');
+        }
+        window.pfBackupUmbrellaToDrive = pfBackupUmbrellaToDrive;
+
+        async function pfPushUmbrellaWebhook() {
+            const cfg = pfSaveUmbrellaConfig();
+            const stEl = document.getElementById('umb-sync-status');
+            if (!cfg.endpointUrl || !/^https?:\/\//i.test(cfg.endpointUrl)) {
+                showToast('Ingresa primero la URL HTTPS del endpoint receptor de Umbrella CRM.', 'warning');
+                return;
+            }
+            const payload = window.PulseFlowUmbrellaBridge.buildNormalizedPayload(cfg);
+            if (stEl) stEl.textContent = 'Enviando...';
+            try {
+                const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+                if (cfg.apiKey) { headers['X-Umbrella-Key'] = cfg.apiKey; headers['Authorization'] = `Bearer ${cfg.apiKey}`; }
+                const resp = await fetch(cfg.endpointUrl, { method: 'POST', headers, body: JSON.stringify({ event: 'umbrella.full_sync', payload }) });
+                if (resp.ok) {
+                    if (stEl) stEl.textContent = 'Sincronizado ✓';
+                    showToast('Paquete enviado correctamente a Umbrella CRM ✓', 'success');
+                } else {
+                    if (stEl) stEl.textContent = `HTTP ${resp.status}`;
+                    showToast(`Umbrella CRM respondió HTTP ${resp.status}. Revisa CORS o API Key.`, 'warning');
+                }
+            } catch (err) {
+                if (stEl) stEl.textContent = 'Error red/CORS';
+                showToast(`No se pudo conectar con Umbrella CRM: ${err?.message || 'Error CORS/red'}. Usa Descargar JSON o configúralo en Webhooks.`, 'warning');
+            }
+        }
+        window.pfPushUmbrellaWebhook = pfPushUmbrellaWebhook;
+
+        function pfOpenUmbrellaFromJsonCenter() {
+            if (!pfCanAccessView('saas')) { showToast('Solo SuperAdmin / Admin Empresa pueden exportar el paquete Umbrella CRM.', 'info'); return; }
+            switchView('saas');
+            switchSaasTab('umbrella');
+        }
+        window.pfOpenUmbrellaFromJsonCenter = pfOpenUmbrellaFromJsonCenter;
+
         function pfBootPulseFlow() {
             if (window.__pfBootDone) return;
             window.__pfBootDone = true;
@@ -29388,6 +31010,7 @@
             try { if (typeof pfLoadTgBridgeConfig === 'function') pfLoadTgBridgeConfig(); } catch (e) { console.warn('[PulseFlow] pfLoadTgBridgeConfig:', e); }
             try { pfLoadGeminiPrefs(); } catch (e) { console.warn('[PulseFlow] pfLoadGeminiPrefs:', e); }
             try { if (typeof pfLoadDrivePrefs === 'function') pfLoadDrivePrefs(); } catch (_) {}
+            try { if (typeof pfHydrateDriveFolderInputs === 'function') pfHydrateDriveFolderInputs(); } catch (_) {}
             try { if (typeof pfLoadGmailPrefs === 'function') pfLoadGmailPrefs(); } catch (_) {}
             try { pfLoadSoundPref(); } catch (e) { console.warn('[PulseFlow] pfLoadSoundPref:', e); }
             try { if (typeof pfSyncNotifQuickToggles === 'function') pfSyncNotifQuickToggles(); } catch (_) {}
@@ -47466,6 +49089,8 @@
         const fwd = document.getElementById('modal-msg-forward');
         const del = document.getElementById('modal-msg-delete');
         if (fwd && !fwd.classList.contains('hidden')) { closeModal('modal-msg-forward'); return; }
+        const crM = document.getElementById('modal-client-register');
+        if (crM && !crM.classList.contains('hidden')) { closeModal('modal-client-register'); return; }
         const profM = document.getElementById('modal-user-profile');
         if (profM && !profM.classList.contains('hidden')) { closeModal('modal-user-profile'); return; }
         if (del && !del.classList.contains('hidden')) { closeModal('modal-msg-delete'); return; }
