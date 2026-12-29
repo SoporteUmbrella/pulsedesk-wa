@@ -6455,7 +6455,7 @@
                             <button type="button" id="inbox-sound-btn" onclick="toggleWaSound()" title="Activar/silenciar sonido de mensajes nuevos" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-slate-800 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-sound-icon" class="fa-solid fa-bell"></i>
                             </button>
-                            <button type="button" id="inbox-ai-scan-btn" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.scanAllChats(true)" title="Analizar todos los chats reales con IA (detecta incidencias urgentes, guarda en KB y crea tarjetas)" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-violet-950/75 text-emerald-300 border border-slate-800 hover:border-violet-500/40 flex items-center justify-center text-[11px] transition">
+                            <button type="button" id="inbox-ai-scan-btn" onclick="window.pfInboxAutoAI && window.pfInboxAutoAI.scanAllChats(true)" title="Analizar solo mensajes de clientes con IA (alerta únicamente por fallas del sistema PulseFlow o Umbrella)" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-violet-950/75 text-emerald-300 border border-slate-800 hover:border-violet-500/40 flex items-center justify-center text-[11px] transition">
                                 <i id="inbox-ai-scan-icon" class="fa-solid fa-brain"></i>
                             </button>
                             <button type="button" id="inbox-sync-btn" onclick="pfSyncAllChannelsNow(true)" title="Sincronizar mensajes entrantes de WhatsApp y Telegram ahora" class="w-7 h-7 rounded-lg bg-[#0d1110] hover:bg-emerald-950/70 text-emerald-300 border border-slate-800 hover:border-emerald-500/40 flex items-center justify-center text-[11px] transition">
@@ -19632,11 +19632,7 @@
                 }
                 renderActiveChat(); renderChatList(); pfSaveAppState();
 
-                // v56: Al enviar un mensaje real desde la Bandeja, la IA analiza este mensaje y todos los chats reales
-                if (window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onUserSentMessage === 'function') {
-                    const chLbl = (CHANNEL_META[c.channel] && CHANNEL_META[c.channel].name) || c.channel || 'Omnicanal';
-                    setTimeout(() => window.pfInboxAutoAI.onUserSentMessage(c, msgObj, chLbl), 180);
-                }
+                // v60: NO analizar mensajes enviados por el equipo/agente; la IA solo analiza mensajes del cliente.
 
                 if (isWa) {
                     if (typeof pfMarkChatLastInboundReadOnMeta === 'function') pfMarkChatLastInboundReadOnMeta(c);
@@ -23450,10 +23446,7 @@
             chat.lastActivityMs = tsMs;
             chat.messages.push(msgObj);
             renderActiveChat(); renderChatList(); pfSaveAppState();
-            if (captionTxt && window.pfInboxAutoAI && typeof window.pfInboxAutoAI.onUserSentMessage === 'function') {
-                const chLblAtt = (CHANNEL_META[chat.channel] && CHANNEL_META[chat.channel].name) || chat.channel || 'Omnicanal';
-                setTimeout(() => window.pfInboxAutoAI.onUserSentMessage(chat, msgObj, chLblAtt), 220);
-            }
+            // v60: NO analizar mensajes/captions enviados por el equipo/agente.
 
             // 1. Almacenar & verificar en Drive + Gmail si se solicitó
             let driveInfo = null;
@@ -24994,14 +24987,20 @@
                 msg = `${matches.length} producto(s) encontrados en catálogo.`;
                 switchView('catalog');
             } else if (fc.name === 'crear_incidencia' && window.__pfIncidentsApi?.createCardCustom) {
+                const fcEval = (typeof window.pfEvaluateSystemFailureText === 'function')
+                    ? window.pfEvaluateSystemFailureText(`${args.title || ''} ${args.summary || ''}`)
+                    : { isSystemFailure: false, systemTarget: 'Ninguno' };
                 window.__pfIncidentsApi.createCardCustom({
                     ...args,
-                    client: c ? `${c.name} · ${c.phone}` : 'Cliente',
+                    client: c ? `${c.name}${c.phone && !String(c.name || '').includes(c.phone) ? ' · ' + c.phone : ''}` : 'Cliente',
                     waPhone: c ? (c.waPhone || c.phone || '') : '',
                     sourceChatId: c ? c.id : '',
                     tgChatId: (c && c.tgChatId) ? String(c.tgChatId) : '',
                     triggeredByRealMsg: true,
                     explicitUserTrigger: true,
+                    sourceSender: 'passenger',
+                    aiSystemFailure: Boolean(fcEval.isSystemFailure),
+                    aiSystemTarget: fcEval.systemTarget || 'Ninguno',
                     source: 'Function Calling IA'
                 });
                 msg = `Tarjeta Kanban creada: "${args.title}"`;
@@ -25016,19 +25015,24 @@
             } else if (fc.name === 'escalar_humano' && c) {
                 if (window.__pfIncidentsApi?.createCardCustom) {
                     const escTxt = String(args.reason || 'Atención prioritaria detectada por IA');
-                    const detPrio = (typeof analyzeMessageLocally === 'function') ? analyzeMessageLocally(escTxt, c.name).priority : 'Alta';
+                    const escEval = (typeof window.pfEvaluateSystemFailureText === 'function')
+                        ? window.pfEvaluateSystemFailureText(escTxt)
+                        : { isSystemFailure: false, systemTarget: 'Ninguno', priority: 'Media' };
                     window.__pfIncidentsApi.createCardCustom({
                         title: `Prioridad: ${c.name}`,
-                        category: 'General',
-                        priority: (detPrio === 'Crítica' ? 'Crítica' : 'Alta'),
+                        category: escEval.category || 'General',
+                        priority: escEval.isSystemFailure ? (escEval.priority === 'Crítica' ? 'Crítica' : 'Alta') : 'Media',
                         summary: escTxt,
                         rawMessage: escTxt,
-                        client: `${c.name} · ${c.phone}`,
+                        client: `${c.name}${c.phone && !String(c.name || '').includes(c.phone) ? ' · ' + c.phone : ''}`,
                         waPhone: c.waPhone || c.phone || '',
                         sourceChatId: c.id,
                         tgChatId: c.tgChatId ? String(c.tgChatId) : '',
                         triggeredByRealMsg: true,
                         explicitUserTrigger: true,
+                        sourceSender: 'passenger',
+                        aiSystemFailure: Boolean(escEval.isSystemFailure),
+                        aiSystemTarget: escEval.systemTarget || 'Ninguno',
                         source: 'IA Tools'
                     });
                 }
@@ -26480,7 +26484,28 @@
       const title = (titleBase || 'Solicitud por WhatsApp').slice(0, 60);
       const summary = cleanText.length > 180 ? `${cleanText.slice(0, 175)}...` : cleanText;
 
-      return { title: title.charAt(0).toUpperCase() + title.slice(1), client, category: bestCategory, priority, summary, source: 'IA Local' };
+      const sysEval = (typeof window.pfEvaluateSystemFailureText === 'function')
+        ? window.pfEvaluateSystemFailureText(cleanText)
+        : null;
+      if (sysEval) {
+        if (!sysEval.isSystemFailure) {
+          priority = 'Baja';
+          if (sysEval.reason === 'test_or_greeting') bestCategory = 'General';
+        } else {
+          priority = sysEval.priority || priority;
+          if (bestCategory === 'General' && sysEval.category) bestCategory = sysEval.category;
+        }
+      }
+      return {
+        title: title.charAt(0).toUpperCase() + title.slice(1),
+        client,
+        category: bestCategory,
+        priority,
+        summary,
+        isSystemFailure: sysEval ? Boolean(sysEval.isSystemFailure) : false,
+        systemTarget: sysEval ? (sysEval.systemTarget || 'Ninguno') : 'Ninguno',
+        source: 'IA Local'
+      };
     }
 
     async function analyzeMessageWithFallback(rawText, senderHint = '') {
@@ -26628,6 +26653,10 @@
         tgChatId: meta.tgChatId ? String(meta.tgChatId) : '',
         triggeredByRealMsg: Boolean(meta.triggeredByRealMsg),
         explicitUserTrigger: Boolean(meta.explicitUserTrigger),
+        sourceSender: meta.sourceSender || 'passenger',
+        aiSystemFailure: typeof extracted.isSystemFailure === 'boolean' ? extracted.isSystemFailure : undefined,
+        aiSystemTarget: extracted.systemTarget || '',
+        aiDismissedAsNoise: false,
         createdAt: new Date().toISOString(),
         messages: [
           {
@@ -27076,6 +27105,9 @@
           renderAll();
           showToast(`Prioridad actualizada a "${newPrio}"`, 'info');
           if ((newPrio === 'Crítica' || newPrio === 'Alta') && prevPrio !== newPrio && card.status !== 'Resuelto' && window.pfCriticalAlert) {
+            card.manualUrgentOverride = true;
+            card.aiDismissedAsNoise = false;
+            saveCardsToStorage();
             window.pfCriticalAlert.triggerImmediate(card.id);
           }
         }
@@ -27405,6 +27437,9 @@
           showToast('Tarjeta actualizada correctamente.');
           const escalatedNow = (priority === 'Crítica' || priority === 'Alta') && status !== 'Resuelto' && (prevPrio !== priority || prevStatus === 'Resuelto');
           if (escalatedNow && window.pfCriticalAlert) {
+            updatedCard.manualUrgentOverride = true;
+            updatedCard.aiDismissedAsNoise = false;
+            saveCardsToStorage();
             window.pfCriticalAlert.triggerImmediate(updatedCard.id);
           }
         }
@@ -27565,6 +27600,9 @@
       if (window.pfCriticalAlert) {
         window.pfCriticalAlert.syncAlertsPill();
         if ((card.priority === 'Crítica' || card.priority === 'Alta') && prevPrio !== card.priority && card.status !== 'Resuelto') {
+          card.manualUrgentOverride = true;
+          card.aiDismissedAsNoise = false;
+          saveCardsToStorage();
           window.pfCriticalAlert.triggerImmediate(card.id);
         }
       }
@@ -41352,10 +41390,13 @@
         const phoneStr = String(chat.waPhone || chat.phone || '').trim();
         const clientName = sanitizePlainText(chat.name || 'Cliente', 100).trim();
         const clientLabel = phoneStr && !clientName.includes(phoneStr) ? `${clientName} · ${phoneStr}` : clientName;
-        const lastInbound = (chat.messages || []).slice().reverse().find(m => m && m.sender === 'passenger');
+        const lastInbound = (chat.messages || []).slice().reverse().find(m => m && m.sender === 'passenger' && !m.internal && !m.deleted);
         const rawText = sanitizePlainText((lastInbound && lastInbound.text) || (chat.notes || 'Escalado desde Bandeja Omnicanal.'), 3000);
         const catMap = { 'Facturación': 'Facturación', 'Soporte': 'Soporte Técnico', 'Operaciones': 'Envío/Entrega', 'Ventas': 'General' };
-        const category = catMap[chat.area] || 'General';
+        const sysEval = (lastInbound && typeof window.pfEvaluateSystemFailureText === 'function')
+          ? window.pfEvaluateSystemFailureText(rawText)
+          : { isSystemFailure: false, systemTarget: 'Ninguno', category: catMap[chat.area] || 'General', priority: 'Media' };
+        const category = sysEval.isSystemFailure && sysEval.category ? sysEval.category : (catMap[chat.area] || 'General');
         const nowIso = new Date().toISOString();
         const msgs = (chat.messages || []).slice(-12).map((m, idx) => ({
           id: `m-${Date.now()}-${idx}`,
@@ -41365,6 +41406,7 @@
           channel: channelLabel || 'Bandeja Omnicanal',
           timestamp: m.timestampMs ? new Date(Number(m.timestampMs)).toISOString() : nowIso
         }));
+        const hasRealClientMsg = Boolean(lastInbound && (typeof window.pfIsRealChatMessage !== 'function' || window.pfIsRealChatMessage(lastInbound)));
         const newCard = {
           id: newId,
           archivo_json: slugifyFilename(clientName, newId),
@@ -41372,7 +41414,7 @@
           client: clientLabel,
           waPhone: phoneStr,
           category,
-          priority: (typeof analyzeMessageLocally === 'function' ? analyzeMessageLocally(rawText, clientName).priority : 'Media'),
+          priority: sysEval.isSystemFailure ? (sysEval.priority || 'Alta') : 'Media',
           status: 'Pendiente',
           assignee: sanitizePlainText(chat.assignee && chat.assignee !== 'Agente IA' ? chat.assignee : (state.activeAgent || SUPPORT_AGENTS[0]), 120),
           summary: sanitizePlainText(rawText.slice(0, 320), 600),
@@ -41380,8 +41422,11 @@
           source: `Bandeja (${channelLabel || chat.channel || 'Omnicanal'})`,
           sourceChatId: chat.id || '',
           tgChatId: chat.tgChatId ? String(chat.tgChatId) : '',
-          triggeredByRealMsg: typeof window.pfChatHasRealMessages === 'function' ? window.pfChatHasRealMessages(chat) : false,
-          explicitUserTrigger: typeof window.pfChatHasRealMessages === 'function' ? window.pfChatHasRealMessages(chat) : false,
+          sourceSender: lastInbound ? 'passenger' : 'agent',
+          aiSystemFailure: Boolean(sysEval.isSystemFailure),
+          aiSystemTarget: sysEval.systemTarget || 'Ninguno',
+          triggeredByRealMsg: hasRealClientMsg,
+          explicitUserTrigger: hasRealClientMsg && Boolean(sysEval.isSystemFailure),
           createdAt: nowIso,
           messages: msgs.length ? msgs : [{ id: `m-${Date.now()}-0`, senderType: 'client', senderName: clientName, text: rawText, channel: channelLabel || 'Bandeja Omnicanal', timestamp: nowIso }]
         };
@@ -41506,6 +41551,11 @@
           sourceChatId: spec.sourceChatId || '',
           tgChatId: spec.tgChatId ? String(spec.tgChatId) : '',
           sourceMsgKey: spec.sourceMsgKey || '',
+          sourceSender: spec.sourceSender || '',
+          aiSystemFailure: typeof spec.aiSystemFailure === 'boolean' ? spec.aiSystemFailure : undefined,
+          aiSystemTarget: sanitizePlainText(spec.aiSystemTarget || '', 60),
+          aiDismissedAsNoise: Boolean(spec.aiDismissedAsNoise),
+          manualUrgentOverride: Boolean(spec.manualUrgentOverride),
           triggeredByRealMsg: Boolean(spec.triggeredByRealMsg),
           explicitUserTrigger: Boolean(spec.explicitUserTrigger),
           aiKbSaved: Boolean(spec.aiKbSaved),
@@ -46737,7 +46787,7 @@
               <i class="fa-solid fa-check mr-1"></i>Entendido · Notificado a Admin
             </button>
           </div>
-          <p class="text-[10px] text-slate-500 text-center">Solo se muestran incidencias urgentes de chats reales o enviadas desde el Analizador IA. Toda incidencia Crítica se muestra de inmediato y no se cierra con Esc ni clic afuera hasta gestionar o posponer.</p>
+          <p class="text-[10px] text-slate-500 text-center">Solo se alerta automáticamente cuando un mensaje real del cliente reporta una falla del sistema <strong>PulseFlow</strong> o <strong>Umbrella</strong>. Los mensajes de prueba, saludos y respuestas del equipo no abren esta ventana.</p>
         </div>
       </div>
     </div>
@@ -47054,9 +47104,9 @@
           if (forceToast) showToast('Diagnóstico actualizado con Motor Inteligente Local (conecta Gemini IA para análisis avanzado).', 'info');
           return false;
         }
-        const history = (card.messages || []).slice(-6).map(m => `${m.senderType === 'client' ? 'Cliente' : 'Equipo'}: ${String(m.text || '').slice(0, 300)}`).join('\n');
-        const sys = 'Eres un arquitecto senior de soporte y operaciones en PulseFlow Enterprise. Analiza la incidencia y responde SOLO JSON válido (sin markdown) con claves: "diagnosis" (1-2 frases claras explicando qué presenta el cliente e impacto), "steps" (array de 3 a 5 pasos concretos y accionables para el SuperAdmin o Admin Empresa), "suggestedReply" (respuesta cordial corta lista para enviar al cliente en español), "suggestedPriority" ("Crítica"|"Alta"|"Media"|"Baja").';
-        const prompt = `Título: ${card.title}\nCliente: ${card.client}\nCategoría: ${card.category}\nPrioridad actual: ${card.priority}\nResumen: ${card.summary}\nMensaje/Hilo:\n${history || card.rawMessage || card.summary}`;
+        const clientHistory = (card.messages || []).filter(m => m && m.senderType === 'client').slice(-6).map(m => `Cliente: ${String(m.text || '').slice(0, 300)}`).join('\n');
+        const sys = 'Eres un arquitecto senior de soporte técnico para PulseFlow Enterprise y el sistema Umbrella. Analiza ÚNICAMENTE lo que escribió el CLIENTE (ignora mensajes de prueba como "probando", "test", "hola", "ok", "gracias" y consultas no técnicas). Responde SOLO JSON válido (sin markdown) con claves: "isSystemFailure" (boolean: true ÚNICAMENTE si el cliente reporta una falla, caída, error, bug, bloqueo, problema de acceso/login o fallo real de integración/módulo en el sistema PulseFlow o Umbrella; false si es prueba, saludo, consulta normal o sin falla real), "systemTarget" ("PulseFlow"|"Umbrella"|"Ambos"|"Ninguno"), "diagnosis" (1-2 frases claras explicando qué presenta el cliente e impacto), "steps" (array de 3 a 5 pasos concretos para el SuperAdmin o Admin Empresa), "suggestedReply" (respuesta cordial corta lista para enviar al cliente en español), "suggestedPriority" ("Crítica"|"Alta"|"Media"|"Baja" — usa "Baja" obligatoriamente si isSystemFailure es false).';
+        const prompt = `Título: ${card.title}\nCliente: ${card.client}\nCategoría: ${card.category}\nPrioridad actual: ${card.priority}\nResumen: ${card.summary}\nMensajes SOLO del cliente:\n${clientHistory || card.rawMessage || card.summary}`;
         try {
           const res = await window.pfCallGeminiRaw({
             systemInstruction: sys,
@@ -47073,8 +47123,14 @@
           const parsed = JSON.parse(cleanJson);
           if (!parsed || typeof parsed !== 'object') return false;
           const prevPrio = card.priority;
+          const diagClean = String(parsed.diagnosis || '').trim().slice(0, 480);
+          const diagSaysNoFailure = typeof window.pfLooksLikeNonFailureDiagnosis === 'function' && window.pfLooksLikeNonFailureDiagnosis(diagClean);
+          const sysTargetValid = ['PulseFlow', 'Umbrella', 'Ambos', 'Ninguno'].includes(parsed.systemTarget) ? parsed.systemTarget : '';
+          const gemIsSysFail = parsed.isSystemFailure === true && !diagSaysNoFailure && sysTargetValid !== 'Ninguno';
+          const isAutoCard = String(card.source || '').startsWith('Auto-IA');
+
           api.mutateCard(cardId, (c) => {
-            if (parsed.diagnosis) c.aiDiagnosis = String(parsed.diagnosis).trim().slice(0, 480);
+            if (diagClean) c.aiDiagnosis = diagClean;
             if (Array.isArray(parsed.steps) && parsed.steps.length) {
               c.aiResolutionSteps = parsed.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 6);
               c.aiResolutionDone = [];
@@ -47082,20 +47138,41 @@
             if (parsed.suggestedReply) c.aiSuggestedReply = String(parsed.suggestedReply).trim().slice(0, 480);
             c.aiSource = `Gemini IA (${res.model || 'live'})`;
             c.aiAnalyzedAt = new Date().toISOString();
-            const prioRank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
-            if (prioRank[parsed.suggestedPriority] && prioRank[parsed.suggestedPriority] > (prioRank[c.priority] || 2)) {
-              c.priority = parsed.suggestedPriority;
+
+            if (!gemIsSysFail && (parsed.isSystemFailure === false || diagSaysNoFailure) && !c.manualUrgentOverride) {
+              c.aiSystemFailure = false;
+              c.aiSystemTarget = 'Ninguno';
+              if (isAutoCard) {
+                c.aiDismissedAsNoise = true;
+                c.priority = 'Baja';
+              }
+            } else if (gemIsSysFail) {
+              c.aiSystemFailure = true;
+              c.aiDismissedAsNoise = false;
+              c.aiSystemTarget = sysTargetValid === 'Ambos' ? 'PulseFlow / Umbrella' : (sysTargetValid || c.aiSystemTarget || 'PulseFlow / Umbrella');
+              const prioRank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+              if (prioRank[parsed.suggestedPriority] && prioRank[parsed.suggestedPriority] > (prioRank[c.priority] || 2)) {
+                c.priority = parsed.suggestedPriority;
+              }
             }
           });
           const refreshed = api.getCardById(cardId);
           if (refreshed && api.getActiveThreadCardId && api.getActiveThreadCardId() === cardId) {
             renderThreadAiBox(refreshed);
           }
-          if (refreshed && currentAlertCardId === cardId) {
-            renderAlertModalForCard(refreshed);
-          }
-          if (refreshed && (refreshed.priority === 'Crítica' || refreshed.priority === 'Alta') && refreshed.priority !== prevPrio && refreshed.status !== 'Resuelto') {
-            window.pfCriticalAlert.triggerImmediate(refreshed.id);
+          if (refreshed && !gemIsSysFail && (refreshed.aiDismissedAsNoise || refreshed.aiSystemFailure === false) && !refreshed.manualUrgentOverride) {
+            if (currentAlertCardId === cardId) {
+              document.getElementById('modal-critical-incident-alert')?.classList.add('hidden');
+              currentAlertCardId = null;
+            }
+            if (window.pfCriticalAlert) window.pfCriticalAlert.syncAlertsPill();
+          } else {
+            if (refreshed && currentAlertCardId === cardId) {
+              renderAlertModalForCard(refreshed);
+            }
+            if (refreshed && gemIsSysFail && (refreshed.priority === 'Crítica' || refreshed.priority === 'Alta') && refreshed.priority !== prevPrio && refreshed.status !== 'Resuelto') {
+              window.pfCriticalAlert.triggerImmediate(refreshed.id);
+            }
           }
           if (forceToast) showToast(`Diagnóstico IA actualizado (${res.model || 'Gemini'}).`, 'ai');
           return true;
@@ -47269,6 +47346,24 @@
           const cards = api.getCards().filter(c => c && c.status !== 'Resuelto' && (typeof window.pfIsSeedDemoIncidentCard !== 'function' || !window.pfIsSeedDemoIncidentCard(c)));
           let changed = 0;
           cards.forEach(c => {
+            const isAutoCard = String(c.source || '').startsWith('Auto-IA');
+            // v60: Si una tarjeta Auto-IA previa (ej. "Probando", "Hola") no es falla real de PulseFlow/Umbrella,
+            // silenciarla para que deje de mostrar ventanas emergentes falsas.
+            if (isAutoCard && !c.manualUrgentOverride && (
+              (typeof window.pfLooksLikeNonFailureDiagnosis === 'function' && window.pfLooksLikeNonFailureDiagnosis(c.aiDiagnosis)) ||
+              (typeof window.pfIsCardSystemFailure === 'function' && !window.pfIsCardSystemFailure(c))
+            )) {
+              if (!c.aiDismissedAsNoise || c.aiSystemFailure !== false || c.priority === 'Crítica' || c.priority === 'Alta') {
+                api.mutateCard(c.id, (ref) => {
+                  ref.aiSystemFailure = false;
+                  ref.aiSystemTarget = 'Ninguno';
+                  ref.aiDismissedAsNoise = true;
+                  if (ref.priority === 'Crítica' || ref.priority === 'Alta') ref.priority = 'Baja';
+                });
+                changed += 1;
+              }
+              return;
+            }
             const hasRealChat = typeof window.pfFindRealChatForCard === 'function' && Boolean(window.pfFindRealChatForCard(c));
             if (!hasRealChat) return;
             const needDiag = !c.aiDiagnosis || !Array.isArray(c.aiResolutionSteps) || !c.aiResolutionSteps.length;
@@ -47286,8 +47381,115 @@
         }
       };
 
-      // -------------------- 6. FILTROS ESTRICTOS DE CHAT REAL (v56) + ALERTA --------------------
+      // -------------------- 6. FILTROS ESTRICTOS DE CHAT REAL & FALLA DE SISTEMA (v60) --------------------
       const PF_SEED_DEMO_INC_IDS = new Set(['inc-101', 'inc-102', 'inc-103', 'inc-104', 'inc-201', 'inc-202', 'inc-203', 'inc-204']);
+
+      // Detecta diagnósticos donde la propia IA admite que NO es una falla técnica real
+      window.pfLooksLikeNonFailureDiagnosis = function(diagText) {
+        const d = norm(diagText || '');
+        if (!d) return false;
+        return /(mensaje de prueba|sin especificar una incidencia|sin incidencia tecnica|no especifica (?:ninguna )?(?:incidencia|falla|error|problema)|no se reporta ninguna falla|no reporta (?:ninguna )?falla|no hay (?:ninguna )?falla|impacto es nulo|impacto nulo|sin impacto|consulta\/prueba|no es una falla|no constituye una incidencia|solo (?:un )?saludo|simple saludo|sin problema tecnico|prueba sin error|mensaje trivial|no presenta (?:ninguna )?falla)/.test(d);
+      };
+
+      // Evalúa si el texto DE UN CLIENTE reporta una falla real del sistema PulseFlow o Umbrella
+      window.pfEvaluateSystemFailureText = function(rawText) {
+        const clean = String(rawText || '').trim();
+        const low = norm(clean).replace(/\s+/g, ' ').trim();
+        const baseOut = {
+          isSystemFailure: false,
+          isAdvice: false,
+          kind: 'normal',
+          systemTarget: 'Ninguno',
+          category: 'General',
+          priority: 'Baja',
+          reason: 'no_failure'
+        };
+        if (!low || low.replace(/[^a-z0-9]+/g, '').length < 3) {
+          return Object.assign({}, baseOut, { reason: 'test_or_greeting' });
+        }
+
+        const hasHardCode = /\b(500|502|503|504|401|403|404|429|131005|131026|131030|131047|131051|131052|131053|132000|132001|190|500000|max requests|limit exceeded|quota exceeded|timeout|econnrefused|fetch failed|internal server error|bad gateway|service unavailable|gateway timeout|pantalla blanca|pantalla negra|sin sistema|sin servicio|sistema caido|plataforma caida|app caida|servidor caido|todo caido|produccion detenida|sistema abajo|perdida de datos|hackeado|hackeo|crash|excepcion|typeerror|referenceerror|no puedo entrar|no me deja entrar|no puedo iniciar sesion|no me deja iniciar|no deja facturar|no deja cobrar|no podemos trabajar)\b/.test(low);
+
+        // Descartar de inmediato mensajes de prueba, saludos y confirmaciones simples
+        const _pfNoiseAtom = '(?:hola|buenas|buenos dias|buenas tardes|buenas noches|hey|hi|hello|saludos|alo|que tal|probando|prueba|test|testing|testeo|ok|okay|okey|listo|gracias|muchas gracias|mil gracias|perfecto|excelente|genial|bien|muy bien|chevere|entendido|recibido|de acuerdo|vale|dale|si|no|claro|jaja+|jeje+|ping|eco|123+|haciendo prueba|mensaje de prueba|esta es una prueba|solo probando|prueba de whatsapp|prueba de mensaje|prueba de sistema)';
+        const isPureNoiseOrTest = new RegExp(`^${_pfNoiseAtom}(?:[\\s,!.?]+${_pfNoiseAtom}){0,2}[.!?\\s0-9]*$`).test(low);
+        const isTestOnly = !hasHardCode && /\b(probando|prueba|test|testing|testeo|ping|eco)\b/.test(low) && !/\b(error|falla|fallo|bug|caido|caida|cayo|no funciona|no responde|no abre|no carga|no envia|no llega|bloqueado|bloqueada|500|502|503|504|404|131005|190)\b/.test(low);
+        if (isPureNoiseOrTest || isTestOnly) {
+          return Object.assign({}, baseOut, { reason: 'test_or_greeting' });
+        }
+
+        // Descartar negaciones explícitas ("sin error", "no hay fallas", "todo funciona bien")
+        const isNegatedOk = !hasHardCode && /\b(sin error(?:es)?|sin falla(?:s)?|no hay error(?:es)?|no hay falla(?:s)?|no tiene error(?:es)?|no tiene falla(?:s)?|ya funciona|todo funciona|funciona bien|funciona perfecto|funciona excelente|ya se arreglo|ya se resolvio|todo bien|todo ok)\b/.test(low);
+        if (isNegatedOk) {
+          return Object.assign({}, baseOut, { reason: 'negated_or_resolved' });
+        }
+
+        const mentionsUmbrella = /\b(umbrella|umbtech|umbrella technology)\b/.test(low);
+        const mentionsPulseFlow = /\b(pulseflow|pulsedesk|crm|bandeja omnicanal|centro de incidencias|centro json|pipeline|cotizador|wa-bridge|tg-bridge|ig-bridge|drive-bridge|gmail-bridge)\b/.test(low);
+        const mentionsPlatformOrModule = mentionsUmbrella || mentionsPulseFlow || /\b(sistema|plataforma|aplicacion|app|pagina|web|portal|panel|dashboard|modulo|servidor|backend|frontend|api|webhook|vercel|redis|upstash|base de datos|database|gemini|ia|inteligencia artificial|bot|piloto ia|whatsapp|telegram|instagram|gmail|google drive|drive|bcv|tasa bcv|login|sesion|acceso|contrasena|clave|autenticacion|token|waba|phone number id|meta|facturacion|conciliacion|comprobante|pdf|notificacion|notificaciones|tarjeta|incidencia|json|sincronizacion|permisos|rol|usuario|usuarios|catalogo|campana|reportes)\b/.test(low);
+
+        const hasFailureSymptom = /\b(error|errores|falla|fallo|fallando|fallas|bug|bugs|caido|caida|cayo|no funciona|no responde|no abre|no carga|no guarda|no envia|no salen|no llega|no llegan|no recibe|no recibo|no deja|no me deja|no conecta|no sincroniza|no actualiza|no descarga|no sube|no genera|no imprime|no reconoce|se cierra|se congela|se traba|se queda cargando|se colgo|colgado|colgada|trabado|trabada|bloqueado|bloqueada|sin acceso|sin conexion|desconectado|desconectada|detenido|detenida|paralizado|paralizada|colapso|lento|lenta|muy lento|lag|laguea|expirado|vencido|vencida|invalido|invalida|corrupto|corrupta|denegado|denegada|rechazado|rechazada|duplicado|doble cobro|cobro duplicado|no aparece|desaparecio|desaparecieron|se borro|error al)\b/.test(low);
+
+        const hasDirectPlatformPhrase = /\b(no puedo entrar|no puedo iniciar sesion|no me deja entrar|no me deja iniciar|no me deja enviar|no me deja guardar|no me deja abrir|no me deja acceder|no me deja subir|no me deja descargar|no me deja facturar|no me deja cobrar|no llegan los mensajes|no llegan mensajes|no me llegan mensajes|no envia los mensajes|no salen los mensajes|no carga la pagina|no abre la pagina|no carga el sistema|no abre el sistema|no carga el panel|no abre el panel|no carga el chat|no abre el chat|no carga el archivo|no sube el archivo|no sube el pdf|no descarga el pdf|no funciona la app|no funciona el sistema|no funciona la plataforma|no abre la app|no funciona el bot|no funciona la ia|se queda cargando|se congela|se traba|se cierra sola|se cierra solo|error al enviar|error al guardar|error al cargar|error al entrar|error al iniciar|error al conectar|error al subir|error al generar)\b/.test(low);
+
+        const isSystemFailure = Boolean(hasHardCode || hasDirectPlatformPhrase || (mentionsPlatformOrModule && hasFailureSymptom));
+
+        let category = 'General';
+        if (/\b(factura|facturacion|cobro|pago|tarjeta|reembolso|devolucion|comprobante|zelle|binance|pago movil|transferencia|bcv|conciliacion)\b/.test(low)) category = 'Facturación';
+        else if (/\b(contrasena|clave|login|sesion|cuenta|bloqueada|bloqueado|acceso|usuario|permiso|rol|autenticacion)\b/.test(low)) category = 'Cuenta/Acceso';
+        else if (/\b(error|502|500|503|504|404|403|401|429|timeout|131005|190|bug|falla|fallo|sistema|plataforma|pulseflow|umbrella|api|webhook|redis|vercel|gemini|whatsapp|telegram|instagram|gmail|drive|pdf|caido|caida|cayo|no responde|sin servicio|hackeado|hackeo|perdida de datos|servidor)\b/.test(low)) category = 'Soporte Técnico';
+        else if (/\b(envio|entrega|pedido|paquete|retraso|tracking|guia|despacho)\b/.test(low)) category = 'Envío/Entrega';
+
+        if (!isSystemFailure) {
+          const isAdvice = /\b(asesoria|como hago|como se|como puedo|como configurar|como conectar|como integrar|tutorial|guia|pasos|explicar|explicame|donde esta|donde veo|usar el sistema|capacitacion|ayuda para configurar|ayuda con el sistema|ayuda con pulseflow|ayuda con umbrella)\b/.test(low);
+          return {
+            isSystemFailure: false,
+            isAdvice,
+            kind: isAdvice ? 'asesoria' : 'normal',
+            systemTarget: 'Ninguno',
+            category,
+            priority: isAdvice ? 'Media' : 'Baja',
+            reason: isAdvice ? 'advice_only' : 'not_system_failure'
+          };
+        }
+
+        const systemTarget = (mentionsPulseFlow && mentionsUmbrella)
+          ? 'PulseFlow / Umbrella'
+          : (mentionsUmbrella ? 'Umbrella' : (mentionsPulseFlow ? 'PulseFlow' : 'PulseFlow / Umbrella'));
+
+        let priority = 'Alta';
+        if (/\b(caido|caida|cayo|502|500|503|504|timeout|detenido|detenida|paralizado|paralizada|todo el equipo|critico|critica|incidencia critica|sin sistema|sin servicio|no responde|no deja facturar|no deja cobrar|no podemos trabajar|produccion detenida|sistema abajo|todo caido|pantalla blanca|pantalla negra|emergencia|urgencia maxima|grave|severo|severa|perdida de datos|hackeado|hackeo|131005|redis|500000|max requests|limit exceeded|quota|no puedo entrar|no me deja entrar|no puedo iniciar sesion)\b/.test(low)) {
+          priority = 'Crítica';
+        } else if (/\b(lento|lenta|muy lento|lag|laguea)\b/.test(low) && !/\b(error|falla|fallo|no funciona|no abre|no carga|no envia|bloqueado)\b/.test(low)) {
+          priority = 'Media';
+        }
+
+        return {
+          isSystemFailure: true,
+          isAdvice: false,
+          kind: 'incidencia',
+          systemTarget,
+          category,
+          priority,
+          reason: 'system_failure'
+        };
+      };
+
+      window.pfIsCardSystemFailure = function(card) {
+        if (!card) return false;
+        if (card.aiDismissedAsNoise === true) return false;
+        if (card.aiSystemFailure === false) return false;
+        if (window.pfLooksLikeNonFailureDiagnosis(card.aiDiagnosis)) return false;
+        if (card.aiSystemFailure === true) return true;
+        // Evaluar únicamente texto del cliente (rawMessage, summary, mensajes senderType === 'client')
+        const clientTexts = [];
+        if (card.rawMessage) clientTexts.push(card.rawMessage);
+        if (card.summary && card.summary !== card.rawMessage) clientTexts.push(card.summary);
+        if (Array.isArray(card.messages)) {
+          card.messages.filter(m => m && m.senderType === 'client' && m.text).slice(-3).forEach(m => clientTexts.push(m.text));
+        }
+        return window.pfEvaluateSystemFailureText(clientTexts.join(' ')).isSystemFailure;
+      };
 
       window.pfIsSeedDemoIncidentCard = function(card) {
         if (!card) return false;
@@ -47349,18 +47551,32 @@
         if (!card || card.status === 'Resuelto') return false;
         if (card.priority !== 'Crítica' && card.priority !== 'Alta') return false;
         if (window.pfIsSeedDemoIncidentCard(card)) return false;
+        if (card.aiDismissedAsNoise === true) return false;
+        if (card.manualUrgentOverride === true) return true;
+        // Bloquear si el diagnóstico propio de IA dice que no hubo falla real
+        if (typeof window.pfLooksLikeNonFailureDiagnosis === 'function' && window.pfLooksLikeNonFailureDiagnosis(card.aiDiagnosis)) return false;
+        // Si fue generada desde un mensaje que NO es del cliente (ej. enviado por el agente), no alertar
+        if (card.sourceSender && card.sourceSender !== 'passenger' && !card.explicitUserTrigger) return false;
+        // v60 REGLA ESTRICTA: SOLO fallas reales del sistema PulseFlow o Umbrella
+        if (!window.pfIsCardSystemFailure(card)) return false;
         if (card.explicitUserTrigger === true && card.triggeredByRealMsg === true) return true;
         const matchedChat = window.pfFindRealChatForCard(card);
         if (!matchedChat) return false;
-        return Boolean(card.triggeredByRealMsg || window.pfChatHasRealMessages(matchedChat));
+        const hasRealClientMsg = Array.isArray(matchedChat.messages) && matchedChat.messages.some(m => m && m.sender === 'passenger' && window.pfIsRealChatMessage(m));
+        return Boolean(hasRealClientMsg || (card.triggeredByRealMsg && card.sourceSender === 'passenger'));
       };
 
       window.pfIsCardEligibleForMiniPopup = function(card) {
         if (!card || card.status === 'Resuelto') return false;
         if (window.pfIsSeedDemoIncidentCard(card)) return false;
+        if (card.aiDismissedAsNoise === true) return false;
+        if (typeof window.pfLooksLikeNonFailureDiagnosis === 'function' && window.pfLooksLikeNonFailureDiagnosis(card.aiDiagnosis)) return false;
+        if (card.sourceSender && card.sourceSender !== 'passenger') return false;
+        if (!window.pfIsCardSystemFailure(card)) return false;
         const matchedChat = window.pfFindRealChatForCard(card);
         if (!matchedChat) return false;
-        return Boolean(card.triggeredByRealMsg || window.pfChatHasRealMessages(matchedChat));
+        const hasRealClientMsg = Array.isArray(matchedChat.messages) && matchedChat.messages.some(m => m && m.sender === 'passenger' && window.pfIsRealChatMessage(m));
+        return Boolean(hasRealClientMsg);
       };
 
       window.pfIsCurrentUserAssignedToCard = function(card) {
@@ -47431,7 +47647,8 @@
         const adminActs = document.getElementById('pf-crit-alert-actions');
         const nonAdminActs = document.getElementById('pf-crit-nonadmin-actions');
 
-        if (badge) badge.textContent = isCrit ? 'INCIDENCIA CRÍTICA · RESOLVER URGENTE' : 'SE DEBE SOLUCIONAR EL INCIDENTE · ALTA';
+        const sysLbl = (card.aiSystemTarget && card.aiSystemTarget !== 'Ninguno') ? card.aiSystemTarget : 'PulseFlow / Umbrella';
+        if (badge) badge.textContent = isCrit ? `FALLA CRÍTICA ${sysLbl.toUpperCase()} · RESOLVER URGENTE` : `FALLA DEL SISTEMA ${sysLbl.toUpperCase()} · ALTA`;
         if (cnt) cnt.textContent = `${posIndex + 1} de ${Math.max(1, totalCount)}`;
         const isMe = window.pfIsCurrentUserAssignedToCard(card);
         const origChat = typeof window.pfFindRealChatForCard === 'function' ? window.pfFindRealChatForCard(card) : null;
@@ -47450,7 +47667,10 @@
         }
         if (age) age.textContent = `ID: ${String(card.id || '').slice(-10)}`;
         if (title) title.textContent = card.title || 'Incidencia Urgente';
-        if (client) client.innerHTML = `<i class="fa-regular fa-user mr-1"></i>${esc(card.client || 'Cliente')}${card.waPhone ? ` · <span class="font-mono text-slate-300">${esc(card.waPhone)}</span>` : ''}`;
+        const clientClean = String(card.client || 'Cliente');
+        const waPhoneClean = String(card.waPhone || '').trim();
+        const showExtraPhone = waPhoneClean && !clientClean.replace(/\D+/g, '').includes(waPhoneClean.replace(/\D+/g, ''));
+        if (client) client.innerHTML = `<i class="fa-regular fa-user mr-1"></i>${esc(clientClean)}${showExtraPhone ? ` · <span class="font-mono text-slate-300">${esc(waPhoneClean)}</span>` : ''}`;
         if (diag) diag.textContent = card.aiDiagnosis || card.summary || 'Revisar detalles en el hilo.';
         if (src) src.textContent = card.aiSource || 'Motor Inteligente Local';
         renderStepsChecklist(stepsEl, card, 'crit');
@@ -47478,7 +47698,7 @@
         },
         openUrgentCenter: function() {
           const all = getUrgentQueue(true, false);
-          if (!all.length) { showToast('No hay incidencias urgentes provenientes de chats reales.', 'success'); return; }
+          if (!all.length) { showToast('No hay fallas urgentes del sistema (PulseFlow / Umbrella) reportadas por clientes.', 'success'); return; }
           workingSet.delete(all[0].id);
           delete snoozeMap[all[0].id];
           persistAlertMaps();
@@ -47570,6 +47790,14 @@
           const modal = document.getElementById('modal-critical-incident-alert');
           if (modal) modal.classList.add('hidden');
           currentAlertCardId = null;
+          this.syncAlertsPill();
+        },
+        dismissIfCard: function(cardId) {
+          if (cardId && currentAlertCardId === cardId) {
+            const modal = document.getElementById('modal-critical-incident-alert');
+            if (modal) modal.classList.add('hidden');
+            currentAlertCardId = null;
+          }
           this.syncAlertsPill();
         },
         ackNonAdmin: function() {
@@ -47701,11 +47929,11 @@
 
     <script>
     // =========================================================================
-    // v55/v56/v57/v58 · MOTOR AUTO-IA BANDEJA OMNICANAL:
-    //   1) Analiza automáticamente cada chat (llegada WA/TG/IG, abrir, boot)
-    //   2) Si detecta incidencia o asesoría del sistema -> registra en KB IA
-    //   3) Crea la tarjeta de incidencia automáticamente asignada al encargado
-    //   4) Lanza pequeña ventana ÚNICAMENTE al usuario encargado del incidente
+    // v55-v60 · MOTOR AUTO-IA BANDEJA OMNICANAL (ESTRICTAMENTE MENSAJES DEL CLIENTE):
+    //   1) Analiza SOLO mensajes reales entrantes del cliente (sender === 'passenger')
+    //   2) Ignora mensajes de prueba, saludos, respuestas del equipo y chats sin fallas
+    //   3) SOLO crea tarjeta y muestra ventana si es falla real de PulseFlow o Umbrella
+    //   4) Las asesorías sin falla solo se registran en KB IA (sin alerta invasiva)
     // =========================================================================
     (function initPulseFlowV55InboxAutoAI() {
       const MINI_SNOOZE_KEY = 'pf_v55_mini_snooze_v1';
@@ -47759,63 +47987,84 @@
         return `${chat.id}|${idPart || txtSig}`;
       }
 
-      // -------------------- 1. DETECTOR LOCAL INSTANTÁNEO --------------------
+      // -------------------- 1. DETECTOR LOCAL ESTRICTO (v60: SOLO FALLAS DE SISTEMA) --------------------
       function classifyLocally(chat, text) {
         const clean = String(text || '').trim();
-        const low = norm(clean);
+        const evalRes = (typeof window.pfEvaluateSystemFailureText === 'function')
+          ? window.pfEvaluateSystemFailureText(clean)
+          : { isSystemFailure: false, isAdvice: false, kind: 'normal', systemTarget: 'Ninguno', category: 'General', priority: 'Baja', reason: 'no_evaluator' };
 
-        const isIncident = /\b(error|falla|fallo|bug|caido|caida|cayo|no funciona|no responde|no abre|no carga|no llega|no envia|no deja facturar|no deja cobrar|no podemos trabajar|no puedo entrar|bloqueado|bloqueada|sin acceso|sin sistema|sin servicio|sistema abajo|todo caido|produccion detenida|detenido|detenida|paralizado|paralizada|emergencia|grave|severo|severa|critico|critica|incidencia critica|urgencia maxima|perdida de datos|hackeado|hackeo|fraude|502|500|503|504|404|timeout|131005|190|redis|500000|cuota|cobro duplicado|doble cobro|reembolso|devolucion|cargo no reconocido|retraso|retrasado|extraviado|pantalla blanca|desconectado|vencido|urgente|problema|reclamo|estafa|denuncia)\b/.test(low);
+        const isSystemFailure = Boolean(evalRes.isSystemFailure);
+        const isIncident = isSystemFailure;
+        const isAdvice = !isSystemFailure && Boolean(evalRes.isAdvice);
+        const kind = isSystemFailure ? 'incidencia' : (isAdvice ? 'asesoria' : 'normal');
+        const category = evalRes.category || 'General';
+        const priority = evalRes.priority || (isAdvice ? 'Media' : 'Baja');
+        const systemTarget = evalRes.systemTarget || 'Ninguno';
 
-        const isAdvice = !isIncident && /\b(asesoria|ayuda|como hago|como se|como puedo|como configurar|configurar|conectar|integrar|instalar|tutorial|guia|pasos|explicar|explicame|no entiendo|donde esta|donde veo|usar el sistema|sistema|plataforma|pulseflow|api|webhook|vercel|gemini|whatsapp|telegram|instagram|bcv|cotizacion|pipeline|factura|modulo|capacitacion|soporte|funciona|activar)\b/.test(low);
+        if (!isSystemFailure && !isAdvice) {
+          return {
+            isSystemFailure: false,
+            isIncident: false,
+            isAdvice: false,
+            kind: 'normal',
+            systemTarget: 'Ninguno',
+            category,
+            priority: 'Baja',
+            reason: evalRes.reason || 'not_system_failure',
+            diagnosis: evalRes.reason === 'test_or_greeting'
+              ? 'Mensaje de prueba o saludo del cliente (sin falla técnica del sistema).'
+              : 'Mensaje normal del cliente sin falla reportada en PulseFlow ni Umbrella.',
+            steps: [],
+            suggestedReply: '',
+            kbTopic: '',
+            kbContent: '',
+            source: 'Filtro Inteligente Local'
+          };
+        }
 
-        const kind = isIncident ? 'incidencia' : (isAdvice ? 'asesoria' : 'normal');
-
-        let category = 'General';
-        if (/\b(factura|cobro|pago|tarjeta|reembolso|devolucion|comprobante|zelle|binance|pago movil|transferencia|bcv)\b/.test(low)) category = 'Facturación';
-        else if (/\b(error|502|500|503|504|404|timeout|131005|190|bug|falla|fallo|sistema|api|webhook|redis|vercel|gemini|whatsapp|telegram|plataforma|caido|caida|cayo|no responde|sin servicio|hackeado|hackeo|perdida de datos)\b/.test(low)) category = 'Soporte Técnico';
-        else if (/\b(envio|entrega|pedido|paquete|retraso|tracking|guia|despacho)\b/.test(low)) category = 'Envío/Entrega';
-        else if (/\b(contrasena|clave|login|sesion|cuenta|bloqueada|bloqueado|acceso|usuario|permiso)\b/.test(low)) category = 'Cuenta/Acceso';
-
-        let priority = 'Media';
-        if (/\b(caido|caida|cayo|502|500|503|504|timeout|detenido|detenida|paralizado|paralizada|todo el equipo|critico|critica|incidencia critica|sin sistema|sin servicio|no responde|no deja facturar|no deja cobrar|no podemos trabajar|produccion detenida|sistema abajo|todo caido|emergencia|urgencia maxima|grave|severo|severa|perdida de datos|hackeado|hackeo|fraude|estafa|131005|redis|500000)\b/.test(low)) priority = 'Crítica';
-        else if (/\b(urgente|doble cobro|cobro duplicado|reembolso|bloqueada|bloqueado|no puedo entrar|retrasado|error|190|reclamo)\b/.test(low)) priority = 'Alta';
-        else if (isAdvice) priority = 'Media';
-        else priority = 'Baja';
+        const clientOnlyMsgs = (chat.messages || [])
+          .filter(m => m && m.sender === 'passenger' && !m.internal && !m.deleted)
+          .slice(-6)
+          .map(m => ({ senderType: 'client', text: m.text || '' }));
 
         const fakeCard = {
           title: `${chat.name || 'Cliente'} — ${clean.slice(0, 56)}`,
-          client: `${chat.name || 'Cliente'}${chat.phone ? ' · ' + chat.phone : ''}`,
+          client: `${chat.name || 'Cliente'}${chat.phone && !String(chat.name || '').includes(chat.phone) ? ' · ' + chat.phone : ''}`,
           category,
           priority,
           summary: clean.slice(0, 260),
           rawMessage: clean,
-          messages: (chat.messages || []).slice(-6).map(m => ({ senderType: m.sender === 'passenger' ? 'client' : 'agent', text: m.text || '' }))
+          messages: clientOnlyMsgs
         };
 
         const diagObj = (typeof window.pfBuildLocalIncidentDiagnosis === 'function')
           ? window.pfBuildLocalIncidentDiagnosis(fakeCard)
           : {
               diagnosis: `${chat.name || 'El cliente'} reporta: "${clean.slice(0, 140)}".`,
-              steps: ['Revisar el contexto completo del chat.', 'Aplicar solución o guía correspondiente.', 'Confirmar resolución con el cliente.'],
-              suggestedReply: `Hola ${chat.name || ''}, con gusto te ayudo a resolver esto directamente. ¿Puedes compartirme un poco más de detalle o captura?`
+              steps: ['Revisar el contexto del mensaje del cliente.', 'Aplicar solución o guía correspondiente.', 'Confirmar resolución con el cliente.'],
+              suggestedReply: `Hola ${chat.name || ''}, con gusto te ayudo a revisar esto directamente. ¿Puedes compartirme captura o más detalle?`
             };
 
-        const topicPrefix = kind === 'incidencia' ? 'Incidencia' : 'Asesoría';
+        const topicPrefix = isSystemFailure ? `Falla ${systemTarget}` : 'Asesoría';
         const shortSnippet = clean.replace(/^(hola|buenas|buenos dias|buenas tardes|buenas noches)[,!.\s]*/i, '').split(/\s+/).slice(0, 7).join(' ').slice(0, 58);
         const kbTopic = `${topicPrefix} (${category}): ${shortSnippet || 'Consulta del sistema'}`;
         const kbContent = [
-          `Consulta detectada: "${clean.slice(0, 260)}"`,
+          `Consulta detectada del cliente: "${clean.slice(0, 260)}"`,
           `Diagnóstico: ${diagObj.diagnosis}`,
           `Cómo resolverlo: ${(diagObj.steps || []).map((s, i) => `${i + 1}. ${s}`).join(' ')}`,
           `Respuesta sugerida IA: ${diagObj.suggestedReply || ''}`
         ].filter(Boolean).join('\n');
 
         return {
+          isSystemFailure,
           isIncident,
           isAdvice,
           kind,
+          systemTarget,
           category,
           priority,
+          reason: evalRes.reason || (isSystemFailure ? 'system_failure' : 'advice_only'),
           diagnosis: diagObj.diagnosis,
           steps: diagObj.steps || [],
           suggestedReply: diagObj.suggestedReply || '',
@@ -47903,8 +48152,12 @@
 
       function createOrLinkIncidentCard(chat, lastMsg, analysis, msgKey, kbTopic, channelLabel) {
         const api = window.__pfIncidentsApi;
-        if (!api || !api.createCardCustom) return null;
+        if (!api || !api.createCardCustom) return { card: null, created: false, escalated: false };
+        // v60: JAMÁS crear o escalar tarjetas si no es mensaje real del cliente y falla del sistema PulseFlow/Umbrella
+        if (!lastMsg || lastMsg.sender !== 'passenger') return { card: null, created: false, escalated: false };
+        if (!analysis || analysis.isSystemFailure !== true) return { card: null, created: false, escalated: false };
 
+        const targetLabel = (analysis.systemTarget && analysis.systemTarget !== 'Ninguno') ? analysis.systemTarget : 'PulseFlow / Umbrella';
         const existing = findExistingOpenCardForChat(chat, msgKey, analysis);
         if (existing) {
           const prioRank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
@@ -47920,6 +48173,10 @@
               escalated = true;
             }
             c.triggeredByRealMsg = true;
+            c.sourceSender = 'passenger';
+            c.aiSystemFailure = true;
+            c.aiSystemTarget = targetLabel;
+            c.aiDismissedAsNoise = false;
             if (!c.sourceChatId) c.sourceChatId = chat.id;
             if (!c.tgChatId && chat.tgChatId) c.tgChatId = String(chat.tgChatId);
             if (!c.aiDiagnosis) c.aiDiagnosis = analysis.diagnosis;
@@ -47936,7 +48193,7 @@
               sender: 'agent',
               internal: true,
               senderName: 'Sistema Auto-IA',
-              text: `⚠ IA elevó la incidencia existente "${refreshed.title}" a prioridad ${refreshed.priority} · Encargado: ${refreshed.assignee} (${refreshed.aiAssignedRole || 'Admin'}).`,
+              text: `⚠ IA detectó falla de ${targetLabel} y elevó "${refreshed.title}" a prioridad ${refreshed.priority} · Encargado: ${refreshed.assignee} (${refreshed.aiAssignedRole || 'Admin'}).`,
               time: typeof getTime === 'function' ? getTime() : '',
               fullTime: typeof getFullDateTime === 'function' ? getFullDateTime() : '',
               timestampMs: Date.now()
@@ -47946,12 +48203,16 @@
           return { card: refreshed, created: false, escalated };
         }
 
-        const kindTag = analysis.kind === 'asesoria' ? 'Asesoría IA' : 'Incidencia IA';
-        const titleTxt = `${kindTag} · ${chat.name || 'Cliente'} — ${String(lastMsg.text || '').slice(0, 46)}`;
+        const phoneClean = String(chat.waPhone || chat.phone || '').trim();
+        const nameClean = String(chat.name || 'Cliente').trim();
+        const clientLabel = (phoneClean && !nameClean.replace(/\D+/g, '').includes(phoneClean.replace(/\D+/g, '')))
+          ? `${nameClean} · ${phoneClean}`
+          : nameClean;
+        const titleTxt = `Falla ${targetLabel} · ${nameClean} — ${String(lastMsg.text || '').slice(0, 46)}`;
         const card = api.createCardCustom({
           title: titleTxt,
-          client: `${chat.name || 'Cliente'}${chat.phone ? ' · ' + chat.phone : ''}`,
-          waPhone: chat.waPhone || chat.phone || '',
+          client: clientLabel,
+          waPhone: phoneClean,
           category: analysis.category,
           priority: analysis.priority,
           status: 'Pendiente',
@@ -47961,6 +48222,10 @@
           sourceChatId: chat.id,
           tgChatId: chat.tgChatId ? String(chat.tgChatId) : '',
           sourceMsgKey: msgKey,
+          sourceSender: 'passenger',
+          aiSystemFailure: true,
+          aiSystemTarget: targetLabel,
+          aiDismissedAsNoise: false,
           triggeredByRealMsg: true,
           aiKbSaved: Boolean(kbTopic),
           aiKbTopic: kbTopic || '',
@@ -47975,17 +48240,17 @@
             sender: 'agent',
             internal: true,
             senderName: 'Sistema Auto-IA',
-            text: `🤖 IA detectó ${analysis.kind === 'asesoria' ? 'solicitud de asesoría' : 'una incidencia'} (${analysis.priority}) · Registrada en KB ("${kbTopic || analysis.kbTopic}") · Tarjeta creada y asignada a: ${card.assignee} (${card.aiAssignedRole || 'Admin'}).`,
+            text: `🚨 IA detectó falla del sistema ${targetLabel} (${analysis.priority}) en mensaje del cliente · Registrada en KB ("${kbTopic || analysis.kbTopic}") · Tarjeta asignada a: ${card.assignee} (${card.aiAssignedRole || 'Admin'}).`,
             time: typeof getTime === 'function' ? getTime() : '',
             fullTime: typeof getFullDateTime === 'function' ? getFullDateTime() : '',
             timestampMs: Date.now()
           });
           if (typeof pfSaveAppState === 'function') pfSaveAppState();
           if (typeof logAudit === 'function') {
-            logAudit('CRM', analysis.priority === 'Crítica' ? 'Crítico' : 'Info', `Auto-IA creó tarjeta (${card.priority}) desde ${chat.name} → Encargado: ${card.assignee} (${card.aiAssignedRole || 'Admin'}) · KB guardada.`);
+            logAudit('CRM', analysis.priority === 'Crítica' ? 'Crítico' : 'Info', `Auto-IA creó tarjeta de falla ${targetLabel} (${card.priority}) desde ${chat.name} → Encargado: ${card.assignee} (${card.aiAssignedRole || 'Admin'}).`);
           }
         }
-        return { card, created: Boolean(card) };
+        return { card, created: Boolean(card), escalated: false };
       }
 
       // -------------------- 4. PEQUEÑA VENTANA EXCLUSIVA DEL ENCARGADO --------------------
@@ -48085,45 +48350,66 @@
 
       // -------------------- 5. ENRIQUECIMIENTO GEMINI (1 SOLA VEZ POR MSG) --------------------
       async function enrichInboxAnalysisWithGemini(chat, lastMsg, msgKey, cardId) {
+        if (!lastMsg || lastMsg.sender !== 'passenger') return;
         if (typeof window.pfIsGeminiConnected !== 'function' || !window.pfIsGeminiConnected() || typeof window.pfCallGeminiRaw !== 'function') return;
-        const recent = (chat.messages || []).filter(m => m && !m.internal && !m.deleted).slice(-6).map(m => `${m.sender === 'passenger' ? 'Cliente' : 'Equipo'}: ${String(m.text || '').slice(0, 260)}`).join('\n');
-        const sys = 'Eres el motor de análisis y auto-aprendizaje IA de PulseFlow Enterprise. Analiza la conversación y responde SOLO JSON válido (sin markdown) con: "isIncident" (boolean), "isAdvice" (boolean, true si pide asesoría/ayuda/configuración del sistema), "kind" ("incidencia"|"asesoria"|"normal"), "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Crítica"|"Alta"|"Media"|"Baja"), "diagnosis" (qué presenta el cliente), "steps" (array 3-4 pasos concretos para resolverlo), "kbTopic" (título corto reutilizable para Base de Conocimiento), "kbContent" (explicación clara y completa para responder consultas futuras SIN mencionar agentes humanos), "suggestedReply" (respuesta directa lista para el cliente, SIN derivar a humano).';
+        // v60: Enviar ÚNICAMENTE mensajes del cliente a Gemini (jamás mensajes del equipo ni notas internas)
+        const recentClientOnly = (chat.messages || [])
+          .filter(m => m && m.sender === 'passenger' && !m.internal && !m.deleted)
+          .slice(-5)
+          .map(m => `Cliente: ${String(m.text || '').slice(0, 260)}`)
+          .join('\n');
+        const sys = 'Eres el detector estricto de fallas técnicas de PulseFlow Enterprise y del sistema Umbrella. Analiza ÚNICAMENTE los mensajes del CLIENTE y responde SOLO JSON válido (sin markdown) con: "isSystemFailure" (boolean: true ÚNICAMENTE si el cliente reporta una falla técnica, caída, error, bug, bloqueo, problema de acceso/login o fallo real de módulo/integración de PulseFlow o Umbrella; false para mensajes de prueba como "probando"/"test"/"prueba", saludos, "ok", "gracias", consultas comerciales, preguntas de uso o temas ajenos al sistema), "systemTarget" ("PulseFlow"|"Umbrella"|"Ambos"|"Ninguno"), "isIncident" (boolean: igual a isSystemFailure), "isAdvice" (boolean: true solo si pide ayuda de uso/configuración del sistema SIN falla), "kind" ("incidencia"|"asesoria"|"normal"), "category" ("Facturación"|"Soporte Técnico"|"Envío/Entrega"|"Cuenta/Acceso"|"General"), "priority" ("Crítica"|"Alta"|"Media"|"Baja" — OBLIGATORIO "Baja" si isSystemFailure es false), "diagnosis" (qué presenta el cliente), "steps" (array 3-4 pasos concretos si hay falla; [] si es normal), "kbTopic" (título corto si isSystemFailure o isAdvice; "" si es normal), "kbContent" (explicación reutilizable SIN mencionar agentes humanos; "" si es normal), "suggestedReply" (respuesta cordial corta al cliente).';
         try {
           const r = await window.pfCallGeminiRaw({
             systemInstruction: sys,
-            prompt: `Cliente: ${chat.name}\nCanal: ${chat.channel}\nMensaje reciente: "${String(lastMsg.text || '').slice(0, 500)}"\nHistorial:\n${recent}`,
-            temperature: 0.2,
+            prompt: `Cliente: ${chat.name}\nCanal: ${chat.channel}\nÚltimo mensaje del cliente: "${String(lastMsg.text || '').slice(0, 500)}"\nHistorial SOLO del cliente:\n${recentClientOnly}`,
+            temperature: 0.15,
             maxOutputTokens: 560,
             responseMimeType: 'application/json'
           });
           if (!r || !r.ok || !r.text) return;
           const parsed = JSON.parse(r.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
           if (!parsed || typeof parsed !== 'object') return;
+
+          const diagClean = String(parsed.diagnosis || '').trim().slice(0, 480);
+          const diagNoFailure = typeof window.pfLooksLikeNonFailureDiagnosis === 'function' && window.pfLooksLikeNonFailureDiagnosis(diagClean);
+          const rawTarget = ['PulseFlow', 'Umbrella', 'Ambos', 'Ninguno'].includes(parsed.systemTarget) ? parsed.systemTarget : 'Ninguno';
+          const isSystemFailure = Boolean(parsed.isSystemFailure === true && !diagNoFailure && rawTarget !== 'Ninguno');
+          const systemTarget = isSystemFailure ? (rawTarget === 'Ambos' ? 'PulseFlow / Umbrella' : rawTarget) : 'Ninguno';
+          const isAdvice = !isSystemFailure && Boolean(parsed.isAdvice);
           const cleanedReply = String(parsed.suggestedReply || '').replace(/\s*\[ESCALAR_HUMANO\]\s*/gi, '').trim();
+
           const enriched = {
-            isIncident: Boolean(parsed.isIncident),
-            isAdvice: Boolean(parsed.isAdvice),
-            kind: (parsed.kind === 'incidencia' || parsed.kind === 'asesoria') ? parsed.kind : (parsed.isIncident ? 'incidencia' : (parsed.isAdvice ? 'asesoria' : 'normal')),
+            isSystemFailure,
+            isIncident: isSystemFailure,
+            isAdvice,
+            kind: isSystemFailure ? 'incidencia' : (isAdvice ? 'asesoria' : 'normal'),
+            systemTarget,
             category: ['Facturación', 'Soporte Técnico', 'Envío/Entrega', 'Cuenta/Acceso', 'General'].includes(parsed.category) ? parsed.category : (chat.aiAnalysis?.category || 'General'),
-            priority: ['Crítica', 'Alta', 'Media', 'Baja'].includes(parsed.priority) ? parsed.priority : (chat.aiAnalysis?.priority || 'Media'),
-            diagnosis: String(parsed.diagnosis || chat.aiAnalysis?.diagnosis || '').trim().slice(0, 480),
-            steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 5) : (chat.aiAnalysis?.steps || []),
-            kbTopic: String(parsed.kbTopic || chat.aiAnalysis?.kbTopic || '').trim().slice(0, 120),
-            kbContent: String(parsed.kbContent || '').replace(/agente\s+humano|\[ESCALAR_HUMANO\]/gi, 'Agente IA').trim().slice(0, 800),
+            priority: isSystemFailure
+              ? (['Crítica', 'Alta', 'Media', 'Baja'].includes(parsed.priority) ? parsed.priority : 'Alta')
+              : (isAdvice ? 'Media' : 'Baja'),
+            diagnosis: diagClean || (isSystemFailure ? (chat.aiAnalysis?.diagnosis || '') : 'Sin falla reportada en PulseFlow ni Umbrella.'),
+            steps: isSystemFailure
+              ? (Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 5) : (chat.aiAnalysis?.steps || []))
+              : [],
+            kbTopic: (isSystemFailure || isAdvice) ? String(parsed.kbTopic || chat.aiAnalysis?.kbTopic || '').trim().slice(0, 120) : '',
+            kbContent: (isSystemFailure || isAdvice) ? String(parsed.kbContent || '').replace(/agente\s+humano|\[ESCALAR_HUMANO\]/gi, 'Agente IA').trim().slice(0, 800) : '',
             suggestedReply: cleanedReply,
             source: `Gemini IA (${r.model || 'live'})`
           };
-          if (!enriched.kbContent) {
+          if ((isSystemFailure || isAdvice) && !enriched.kbContent && enriched.diagnosis) {
             enriched.kbContent = `Diagnóstico: ${enriched.diagnosis}\nCómo resolverlo: ${enriched.steps.map((s, i) => `${i + 1}. ${s}`).join(' ')}\nRespuesta: ${enriched.suggestedReply}`;
           }
+
           const t = getTenant();
           let resolvedCardId = cardId || (chat.aiAnalysis && chat.aiAnalysis.incidentCardId) || '';
           let gemCardObj = (resolvedCardId && window.__pfIncidentsApi && window.__pfIncidentsApi.getCardById) ? window.__pfIncidentsApi.getCardById(resolvedCardId) : null;
           if (gemCardObj && gemCardObj.status === 'Resuelto') { resolvedCardId = ''; gemCardObj = null; }
           let upgradedToUrgent = false;
-          let kbResGem = { saved: Boolean(chat.aiAnalysis && chat.aiAnalysis.kbSaved), topic: (chat.aiAnalysis && chat.aiAnalysis.kbTopic) || '' };
+          let kbResGem = { saved: false, topic: '' };
 
-          if (enriched.isIncident || enriched.isAdvice) {
+          if (isSystemFailure) {
             kbResGem = upsertAutoKBEntry(t, enriched, chat, msgKey);
             if (!resolvedCardId) {
               const createdByGem = createOrLinkIncidentCard(chat, lastMsg, enriched, msgKey, kbResGem.topic || enriched.kbTopic, chat.channel);
@@ -48135,34 +48421,64 @@
                 if (enriched.priority === 'Crítica' || enriched.priority === 'Alta') upgradedToUrgent = true;
               }
             }
-          }
-          if (resolvedCardId && window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
-            const rank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
-            window.__pfIncidentsApi.mutateCard(resolvedCardId, (c) => {
-              const prevR = rank[c.priority] || 1;
-              const nextR = rank[enriched.priority] || 1;
-              if (nextR > prevR) {
-                c.priority = enriched.priority;
-                if (enriched.priority === 'Crítica' || enriched.priority === 'Alta') upgradedToUrgent = true;
+            if (resolvedCardId && window.__pfIncidentsApi && window.__pfIncidentsApi.mutateCard) {
+              const rank = { 'Baja': 1, 'Media': 2, 'Alta': 3, 'Crítica': 4 };
+              window.__pfIncidentsApi.mutateCard(resolvedCardId, (c) => {
+                const prevR = rank[c.priority] || 1;
+                const nextR = rank[enriched.priority] || 1;
+                if (nextR > prevR) {
+                  c.priority = enriched.priority;
+                  if (enriched.priority === 'Crítica' || enriched.priority === 'Alta') upgradedToUrgent = true;
+                }
+                c.triggeredByRealMsg = true;
+                c.sourceSender = 'passenger';
+                c.aiSystemFailure = true;
+                c.aiSystemTarget = systemTarget;
+                c.aiDismissedAsNoise = false;
+                if (!c.sourceChatId) c.sourceChatId = chat.id;
+                if (!c.tgChatId && chat.tgChatId) c.tgChatId = String(chat.tgChatId);
+                if (enriched.diagnosis) c.aiDiagnosis = enriched.diagnosis;
+                if (enriched.steps.length) c.aiResolutionSteps = enriched.steps;
+                if (enriched.suggestedReply) c.aiSuggestedReply = enriched.suggestedReply;
+                if (enriched.kbTopic) { c.aiKbTopic = enriched.kbTopic; c.aiKbSaved = true; }
+                c.aiSource = enriched.source;
+              });
+              gemCardObj = window.__pfIncidentsApi.getCardById(resolvedCardId);
+            }
+          } else {
+            // Asesoría sin falla: solo guardar en KB silenciosamente; NO crear tarjeta ni abrir ventana
+            if (isAdvice) {
+              kbResGem = upsertAutoKBEntry(t, enriched, chat, msgKey);
+            }
+            // Si había una tarjeta Auto-IA creada previamente por falso positivo local, silenciarla y cerrar modal si estaba abierto
+            if (gemCardObj && String(gemCardObj.source || '').startsWith('Auto-IA') && !gemCardObj.manualUrgentOverride) {
+              window.__pfIncidentsApi.mutateCard(resolvedCardId, (c) => {
+                c.aiSystemFailure = false;
+                c.aiSystemTarget = 'Ninguno';
+                c.aiDismissedAsNoise = true;
+                c.priority = 'Baja';
+                if (enriched.diagnosis) c.aiDiagnosis = enriched.diagnosis;
+                c.aiSource = enriched.source;
+              });
+              if (currentMiniCardId === resolvedCardId) {
+                document.getElementById('pf-assignee-mini-popup')?.classList.add('hidden');
+                currentMiniCardId = null;
               }
-              c.triggeredByRealMsg = true;
-              if (!c.sourceChatId) c.sourceChatId = chat.id;
-              if (!c.tgChatId && chat.tgChatId) c.tgChatId = String(chat.tgChatId);
-              if (enriched.diagnosis) c.aiDiagnosis = enriched.diagnosis;
-              if (enriched.steps.length) c.aiResolutionSteps = enriched.steps;
-              if (enriched.suggestedReply) c.aiSuggestedReply = enriched.suggestedReply;
-              if (enriched.kbTopic) { c.aiKbTopic = enriched.kbTopic; c.aiKbSaved = true; }
-              c.aiSource = enriched.source;
-            });
-            gemCardObj = window.__pfIncidentsApi.getCardById(resolvedCardId);
+              if (window.pfCriticalAlert && typeof window.pfCriticalAlert.dismissIfCard === 'function') {
+                window.pfCriticalAlert.dismissIfCard(resolvedCardId);
+              }
+              resolvedCardId = '';
+              gemCardObj = null;
+            }
           }
+
           chat.aiAnalysis = Object.assign({}, chat.aiAnalysis, enriched, {
-            kbSaved: Boolean(kbResGem.saved || (chat.aiAnalysis && chat.aiAnalysis.kbSaved)),
-            kbTopic: kbResGem.topic || enriched.kbTopic || (chat.aiAnalysis && chat.aiAnalysis.kbTopic) || '',
+            kbSaved: Boolean(kbResGem.saved),
+            kbTopic: kbResGem.topic || enriched.kbTopic || '',
             incidentCardId: resolvedCardId || '',
-            assigneeName: (gemCardObj && gemCardObj.assignee) || (chat.aiAnalysis && chat.aiAnalysis.assigneeName) || '',
-            assigneeRole: (gemCardObj && gemCardObj.aiAssignedRole) || (chat.aiAnalysis && chat.aiAnalysis.assigneeRole) || '',
-            assigneeEmail: (gemCardObj && gemCardObj.aiAssignedEmail) || (chat.aiAnalysis && chat.aiAnalysis.assigneeEmail) || '',
+            assigneeName: (gemCardObj && gemCardObj.assignee) || '',
+            assigneeRole: (gemCardObj && gemCardObj.aiAssignedRole) || '',
+            assigneeEmail: (gemCardObj && gemCardObj.aiAssignedEmail) || '',
             analyzedMsgKey: msgKey,
             analyzedAt: new Date().toISOString()
           });
@@ -48170,10 +48486,13 @@
           if (typeof renderChatList === 'function') renderChatList();
           if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
 
-          // v57: Si Gemini creó o elevó una incidencia a Crítica/Alta, mostrar ventana urgente de inmediato
-          if (window.pfCriticalAlert && resolvedCardId && (upgradedToUrgent || (gemCardObj && gemCardObj.priority === 'Crítica'))) {
+          if (window.pfCriticalAlert) {
             window.pfCriticalAlert.syncAlertsPill();
-            window.pfCriticalAlert.triggerImmediate(resolvedCardId);
+            if (isSystemFailure && resolvedCardId && (upgradedToUrgent || (gemCardObj && gemCardObj.priority === 'Crítica'))) {
+              window.pfCriticalAlert.triggerImmediate(resolvedCardId);
+            } else if (isSystemFailure && gemCardObj && (gemCardObj.priority === 'Media' || gemCardObj.priority === 'Baja')) {
+              showAssigneeNotificationForCard(gemCardObj, true);
+            }
           }
         } catch (_) {}
       }
@@ -48194,8 +48513,10 @@
         const openBtn = document.getElementById('pf-chat-ai-open-card');
 
         if (kPill) {
-          kPill.className = `pf-ai-row-chip shrink-0 ${a.kind === 'incidencia' ? 'is-inc' : (a.kind === 'asesoria' ? 'is-adv' : '')}`;
-          kPill.innerHTML = `<i class="fa-solid ${a.kind === 'incidencia' ? 'fa-triangle-exclamation' : (a.kind === 'asesoria' ? 'fa-lightbulb' : 'fa-circle-check')} text-[9px]"></i><span>${a.kind === 'incidencia' ? `Incidencia · ${esc(a.priority)}` : (a.kind === 'asesoria' ? 'Asesoría del sistema' : 'Chat analizado')}</span>`;
+          const isSysFail = a.kind === 'incidencia' && a.isSystemFailure !== false;
+          const sysName = (a.systemTarget && a.systemTarget !== 'Ninguno') ? ` ${a.systemTarget}` : '';
+          kPill.className = `pf-ai-row-chip shrink-0 ${isSysFail ? 'is-inc' : (a.kind === 'asesoria' ? 'is-adv' : '')}`;
+          kPill.innerHTML = `<i class="fa-solid ${isSysFail ? 'fa-triangle-exclamation' : (a.kind === 'asesoria' ? 'fa-lightbulb' : 'fa-circle-check')} text-[9px]"></i><span>${isSysFail ? `Falla${esc(sysName)} · ${esc(a.priority)}` : (a.kind === 'asesoria' ? 'Asesoría del sistema' : 'Mensaje del cliente · Sin falla')}</span>`;
         }
         if (asgEl) {
           if (a.assigneeName) {
@@ -48215,9 +48536,9 @@
       // -------------------- 7. ORQUESTADOR PÚBLICO --------------------
       function analyzeChat(chat, opts = {}) {
         if (!chat || !Array.isArray(chat.messages)) return null;
-        const lastMsg = opts.msg || getLastInboundMessage(chat);
-        if (!lastMsg || !String(lastMsg.text || '').trim()) return null;
-        // v56: Rechazar análisis automático de mensajes demo sin timestampMs/externalId salvo clic manual forzado
+        // v60: Analizar ESTRICTAMENTE mensajes del cliente (sender === 'passenger')
+        const lastMsg = (opts.msg && opts.msg.sender === 'passenger') ? opts.msg : getLastInboundMessage(chat);
+        if (!lastMsg || lastMsg.sender !== 'passenger' || !String(lastMsg.text || '').trim()) return null;
         if (!opts.force && typeof window.pfIsRealChatMessage === 'function' && !window.pfIsRealChatMessage(lastMsg)) {
           return null;
         }
@@ -48237,29 +48558,33 @@
           let kbRes = { saved: false, topic: '' };
           let cardRes = { card: null, created: false, escalated: false };
 
-          if (localRes.isIncident || localRes.isAdvice) {
+          // Asesorías sin falla: solo KB silenciosa, SIN tarjeta ni popup
+          if (localRes.isSystemFailure || localRes.isAdvice) {
             kbRes = upsertAutoKBEntry(t, localRes, chat, msgKey);
-            if (opts.allowCreateCard !== false) {
-              const cachedId = createdKeys[msgKey];
-              const apiRef = window.__pfIncidentsApi;
-              const cachedCard = (cachedId && apiRef && apiRef.getCardById) ? apiRef.getCardById(cachedId) : null;
-              const hasLiveOpenCard = Boolean(cachedCard && cachedCard.status !== 'Resuelto');
-              if (!hasLiveOpenCard || opts.force) {
-                cardRes = createOrLinkIncidentCard(chat, lastMsg, localRes, msgKey, kbRes.topic, opts.channelLabel || chat.channel) || cardRes;
-                if (cardRes && cardRes.card) {
-                  createdKeys[msgKey] = cardRes.card.id;
-                  saveCreatedKeys();
-                }
-              } else {
-                cardRes = { card: cachedCard, created: false, escalated: false };
+          }
+          // SOLO fallas reales del sistema PulseFlow o Umbrella crean tarjeta y alertan
+          if (localRes.isSystemFailure && opts.allowCreateCard !== false) {
+            const cachedId = createdKeys[msgKey];
+            const apiRef = window.__pfIncidentsApi;
+            const cachedCard = (cachedId && apiRef && apiRef.getCardById) ? apiRef.getCardById(cachedId) : null;
+            const hasLiveOpenCard = Boolean(cachedCard && cachedCard.status !== 'Resuelto' && !cachedCard.aiDismissedAsNoise);
+            if (!hasLiveOpenCard || opts.force) {
+              cardRes = createOrLinkIncidentCard(chat, lastMsg, localRes, msgKey, kbRes.topic, opts.channelLabel || chat.channel) || cardRes;
+              if (cardRes && cardRes.card) {
+                createdKeys[msgKey] = cardRes.card.id;
+                saveCreatedKeys();
               }
+            } else {
+              cardRes = { card: cachedCard, created: false, escalated: false };
             }
           }
 
           chat.aiAnalysis = {
-            isIncident: localRes.isIncident,
+            isSystemFailure: localRes.isSystemFailure,
+            isIncident: localRes.isSystemFailure,
             isAdvice: localRes.isAdvice,
             kind: localRes.kind,
+            systemTarget: localRes.systemTarget || 'Ninguno',
             category: localRes.category,
             priority: localRes.priority,
             diagnosis: localRes.diagnosis,
@@ -48267,7 +48592,7 @@
             suggestedReply: localRes.suggestedReply,
             kbSaved: Boolean(kbRes.saved),
             kbTopic: kbRes.topic || '',
-            incidentCardId: (cardRes.card && cardRes.card.id) || (chat.aiAnalysis && chat.aiAnalysis.incidentCardId) || '',
+            incidentCardId: (cardRes.card && cardRes.card.id) || '',
             assigneeName: (cardRes.card && cardRes.card.assignee) || '',
             assigneeRole: (cardRes.card && cardRes.card.aiAssignedRole) || '',
             assigneeEmail: (cardRes.card && cardRes.card.aiAssignedEmail) || '',
@@ -48282,13 +48607,15 @@
           if (typeof renderChatList === 'function') renderChatList();
           if (appState.selectedChatId === chat.id) renderChatAiStrip(chat);
 
-          if (cardRes.card && (cardRes.created || cardRes.escalated) && opts.allowPopup !== false) {
+          if (localRes.isSystemFailure && cardRes.card && (cardRes.created || cardRes.escalated) && opts.allowPopup !== false) {
             showAssigneeNotificationForCard(cardRes.card, true);
-          } else if (cardRes.card && opts.allowPopup === 'even_existing') {
+          } else if (localRes.isSystemFailure && cardRes.card && opts.allowPopup === 'even_existing') {
             showAssigneeNotificationForCard(cardRes.card, true);
           }
 
-          if (opts.source === 'incoming' || opts.source === 'outbound' || opts.force) {
+          // Consultar Gemini en mensajes entrantes del cliente que NO sean saludos/pruebas triviales (ahorra cuota y evita falsos positivos)
+          const shouldCallGemini = (opts.source === 'incoming' || opts.force) && (localRes.reason !== 'test_or_greeting' || opts.forceManual);
+          if (shouldCallGemini) {
             setTimeout(() => { enrichInboxAnalysisWithGemini(chat, lastMsg, msgKey, cardRes.card && cardRes.card.id); }, 250);
           }
           return chat.aiAnalysis;
@@ -48325,24 +48652,28 @@
         t.chats.forEach(c => {
           if (!c || !window.pfChatHasRealMessages(c)) return;
           const isSame = triggerChat && c.id === triggerChat.id;
-          const candidateMsg = isSame && triggerMsg ? triggerMsg : (getLastInboundMessage(c) || getLastRealAnyMessage(c));
-          if (!candidateMsg) return;
+          // v60: SOLO considerar mensajes entrantes reales del CLIENTE (jamás del equipo)
+          const candidateMsg = (isSame && triggerMsg && triggerMsg.sender === 'passenger')
+            ? triggerMsg
+            : getLastInboundMessage(c);
+          if (!candidateMsg || candidateMsg.sender !== 'passenger') return;
           const res = analyzeChat(c, {
             msg: candidateMsg,
-            source: isSame ? (triggerMsg && triggerMsg.sender === 'agent' ? 'outbound' : 'incoming') : 'cross_scan',
+            source: isSame ? 'incoming' : 'cross_scan',
             channelLabel: c.channel || 'Omnicanal',
             allowCreateCard: true,
             allowPopup: false,
-            force: Boolean(isSame)
+            force: Boolean(isSame),
+            forceManual: Boolean(isSame && showSummaryToast)
           });
           if (res) {
             scanned += 1;
-            if (res.isIncident || res.isAdvice) incCount += 1;
+            if (res.isSystemFailure) incCount += 1;
             if (res.kbSaved) kbCount += 1;
-            if (isSame && res.incidentCardId && (res.priority === 'Crítica' || res.priority === 'Alta')) {
+            if (isSame && res.isSystemFailure && res.incidentCardId && (res.priority === 'Crítica' || res.priority === 'Alta')) {
               preferredUrgentId = res.incidentCardId;
             }
-            if (!firstNewCriticalId && res.incidentCardId && res.priority === 'Crítica' && (res._lastCardCreated || res._lastCardEscalated)) {
+            if (!firstNewCriticalId && res.isSystemFailure && res.incidentCardId && res.priority === 'Crítica' && (res._lastCardCreated || res._lastCardEscalated)) {
               firstNewCriticalId = res.incidentCardId;
             }
           }
@@ -48378,8 +48709,8 @@
         if (showSummaryToast && typeof showToast === 'function') {
           showToast(
             scanned
-              ? `IA analizó ${scanned} chat(s) real(es): ${incCount} incidencia(s)/asesoría(s), ${kbCount} en KB.`
-              : 'No hay chats con mensajes reales enviados o recibidos aún.',
+              ? `IA analizó ${scanned} chat(s) de cliente(s): ${incCount} falla(s) de sistema (PulseFlow/Umbrella), ${kbCount} en KB.`
+              : 'No hay chats con mensajes reales de clientes aún.',
             'ai'
           );
         }
@@ -48391,26 +48722,18 @@
         cleanupPhantomState,
         renderChatAiStrip,
         onIncomingMessage: function(chat, msg, channelLabel) {
-          if (!chat || !msg) return;
+          if (!chat || !msg || msg.sender !== 'passenger') return;
           const localCheck = classifyLocally(chat, msg.text || '');
-          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
+          const isUrg = localCheck.isSystemFailure && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
           if (isUrg) {
-            // Al llegar un mensaje crítico real, la IA analiza todos los chats reales y muestra la ventana de urgencia
             scanRealChatsAndTriggerUrgents(chat, msg, true, false);
           } else {
             analyzeChat(chat, { msg, source: 'incoming', channelLabel, allowCreateCard: true, allowPopup: true });
           }
         },
-        onUserSentMessage: function(chat, msg, channelLabel) {
-          if (!chat || !msg || !String(msg.text || '').trim()) return;
-          const localCheck = classifyLocally(chat, msg.text || '');
-          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
-          // v56: Al enviar un mensaje real, analiza este chat y todos los demás chats reales;
-          // si encuentra incidencias urgentes reales, lanza la ventana de urgencia (solo al encargado).
-          scanRealChatsAndTriggerUrgents(chat, msg, isUrg, false);
-          if (isUrg && typeof showToast === 'function') {
-            showToast(`IA detectó mensaje ${localCheck.priority} y escaneó todos los chats reales.`, 'warning');
-          }
+        onUserSentMessage: function() {
+          // v60: Deshabilitado intencionalmente. La IA analiza SOLO mensajes enviados por el cliente.
+          return null;
         },
         onChatOpened: function(chat) {
           // Solo analizar automáticamente si el chat ya tiene mensajes reales enviados/recibidos
@@ -48424,15 +48747,17 @@
         reanalyzeActiveChat: function() {
           const c = typeof getChat === 'function' ? getChat() : null;
           if (!c) return;
-          if (!window.pfChatHasRealMessages(c)) {
-            if (typeof showToast === 'function') showToast('Envía o recibe primero un mensaje real en este chat para analizarlo con IA.', 'info');
+          const lastClientMsg = getLastInboundMessage(c);
+          if (!lastClientMsg) {
+            if (typeof showToast === 'function') showToast('Este chat aún no tiene mensajes reales del cliente para analizar.', 'info');
             return;
           }
-          const lastReal = getLastInboundMessage(c) || getLastRealAnyMessage(c);
-          const localCheck = lastReal ? classifyLocally(c, lastReal.text || '') : { isIncident: false, priority: 'Media' };
-          const isUrg = localCheck.isIncident && (localCheck.priority === 'Crítica' || localCheck.priority === 'Alta');
-          scanRealChatsAndTriggerUrgents(c, lastReal, isUrg, false);
-          if (typeof showToast === 'function') showToast(`Chat de ${c.name} analizado por IA.`, 'ai');
+          const res = analyzeChat(c, { msg: lastClientMsg, source: 'incoming', channelLabel: c.channel || 'Omnicanal', allowCreateCard: true, allowPopup: true, force: true, forceManual: true });
+          if (typeof showToast === 'function') {
+            showToast(res && res.isSystemFailure
+              ? `Falla detectada (${res.systemTarget} · ${res.priority}) en mensaje de ${c.name}.`
+              : `Mensaje de ${c.name} analizado: sin falla de sistema PulseFlow/Umbrella.`, 'ai');
+          }
         },
         openActiveChatCard: function() {
           const c = typeof getChat === 'function' ? getChat() : null;
