@@ -7088,6 +7088,360 @@
                 padding-bottom: env(safe-area-inset-bottom) !important;
             }
         }
+
+        /* =====================================================================
+           v67 · HEADER EJECUTIVO SIN SOLAPAMIENTOS + PERSONALIZACIÓN MÓVIL PRO
+                 (Vista de PC en módulos inferiores 100% intacta)
+           ===================================================================== */
+        #pf-top-header {
+            min-height: 3.5rem;
+        }
+        .pf-hdr-sep {
+            width: 1px;
+            height: 20px;
+            background: rgba(148, 163, 184, 0.22);
+            flex-shrink: 0;
+            margin: 0 2px;
+        }
+        html[data-theme="light"] .pf-hdr-sep {
+            background: #cbd8d2 !important;
+        }
+        .pf-hdr-wide-lbl {
+            display: none;
+        }
+        @media (min-width: 1680px) {
+            .pf-hdr-wide-lbl { display: inline; }
+            .pf-hdr-new-btn { width: auto !important; padding: 0 0.65rem !important; }
+        }
+        #pf-tenant-switcher-wrap {
+            background-color: #0d1110 !important;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+        }
+        html[data-theme="light"] #pf-tenant-switcher-wrap {
+            background-color: #f1f6f4 !important;
+            border-color: #d2dfd9 !important;
+        }
+        #pf-tenant-switcher-wrap select#tenant-selector {
+            background-color: transparent !important;
+            border-color: transparent !important;
+            color: #f8fafc !important;
+            padding-left: 0.35rem;
+            padding-right: 1.25rem;
+            box-shadow: none !important;
+        }
+        html[data-theme="light"] #pf-tenant-switcher-wrap select#tenant-selector {
+            background-color: transparent !important;
+            border-color: transparent !important;
+            color: #0f172a !important;
+        }
+        #pf-tenant-switcher-wrap select#tenant-selector:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+        }
+        #pf-tenant-switcher-wrap select#tenant-selector option {
+            background-color: #0d1110;
+            color: #f8fafc;
+        }
+        html[data-theme="light"] #pf-tenant-switcher-wrap select#tenant-selector option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        html[data-theme="light"] #pf-top-header button[aria-label="Abrir menú"] {
+            background-color: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] #pf-header-cmd-btn kbd {
+            background-color: #e6efeb !important;
+            border-color: #cbd8d2 !important;
+            color: #475569 !important;
+        }
+        #pf-header-logout-btn:hover {
+            background-color: rgba(136, 19, 55, 0.45) !important;
+            border-color: rgba(244, 63, 94, 0.45) !important;
+            color: #fda4af !important;
+        }
+        html[data-theme="light"] #pf-header-logout-btn {
+            background-color: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] #pf-header-logout-btn:hover {
+            background-color: #ffe4e6 !important;
+            border-color: rgba(225, 29, 72, 0.38) !important;
+            color: #be123c !important;
+        }
+        html[data-theme="light"] #pf-header-pd-shortcut {
+            background-color: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.35) !important;
+            color: #047857 !important;
+        }
+        html[data-theme="light"] #pf-header-pd-shortcut:hover {
+            background-color: #d1fae5 !important;
+        }
+        html[data-theme="light"] #pf-header-enable-notif-pill {
+            background-color: #ecfdf5 !important;
+            border-color: rgba(5, 150, 105, 0.38) !important;
+            color: #047857 !important;
+        }
+        html[data-theme="light"] #header-user-badge {
+            background-color: #f4f8f6 !important;
+            border-color: #d2dfd9 !important;
+        }
+        html[data-theme="light"] #pf-header-bcv-pill {
+            background-color: #fffbeb !important;
+            border-color: rgba(217, 119, 6, 0.38) !important;
+            color: #92400e !important;
+        }
+
+        /* --- Badges alineados perfectamente en la barra inferior móvil (< 1024px) --- */
+        @media (max-width: 1023px) {
+            #pf-mobile-bottom-nav #pf-mbn-unread-badge,
+            #pf-mobile-bottom-nav #pf-mbn-notif-badge {
+                top: 6px !important;
+                right: auto !important;
+                left: calc(50% + 5px) !important;
+            }
+            #pf-mobile-bottom-nav button {
+                font-size: 10.5px;
+                gap: 0.22rem;
+            }
+        }
+
+        /* --- Personalización exclusiva para vista celular (<= 767px) --- */
+        @media (max-width: 767px) {
+            /* Header celular ultra limpio: [≡] [Empresa flex] [BCV] [IA] [Campana] */
+            #pf-top-header {
+                height: auto !important;
+                min-height: calc(3.5rem + env(safe-area-inset-top)) !important;
+                padding: calc(0.45rem + env(safe-area-inset-top)) 0.65rem 0.45rem !important;
+                gap: 0.4rem !important;
+            }
+            #pf-tenant-switcher-wrap {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+                padding: 2px 4px !important;
+            }
+            #pf-tenant-switcher-wrap select#tenant-selector {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                font-size: 13px !important;
+                padding: 0.35rem 0.25rem !important;
+                font-weight: 700 !important;
+            }
+            #pf-header-ai-pill {
+                width: 34px !important;
+                height: 34px !important;
+                padding: 0 !important;
+                border-radius: 0.7rem !important;
+                gap: 0 !important;
+                position: relative;
+            }
+            #pf-header-ai-pill #pf-header-ai-dot {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                width: 6px;
+                height: 6px;
+            }
+            #pf-header-bcv-pill {
+                height: 34px !important;
+                padding: 0 0.55rem !important;
+                border-radius: 0.7rem !important;
+                font-size: 10.5px !important;
+                gap: 0.3rem !important;
+            }
+            #pf-header-bcv-label {
+                max-width: 96px !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #pf-notif-bell-btn {
+                width: 34px !important;
+                height: 34px !important;
+                border-radius: 0.7rem !important;
+            }
+            #btn-new-tenant-header {
+                display: none !important;
+            }
+
+            /* Paneles Admin & v66 en celular: SaaS, Umbrella, Campañas, Usuarios, Auditoría, Reportes */
+            #view-saas .grid > *,
+            #view-campaigns .grid > *,
+            #view-users .grid > *,
+            #view-audit .grid > *,
+            #view-reports .grid > * {
+                min-width: 0 !important;
+            }
+            #view-saas > div.sticky,
+            #view-campaigns > div.sticky {
+                padding: 0.65rem 0.75rem !important;
+            }
+            #view-saas > div.sticky h2,
+            #view-campaigns > div.sticky h2 {
+                font-size: 0.96rem !important;
+            }
+            #view-saas > div.sticky > div > div:last-child {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+            #view-saas > div.sticky > div > div:last-child::-webkit-scrollbar { display: none; }
+            #view-saas > div.sticky > div > div:last-child button {
+                min-height: 36px;
+                font-size: 11px !important;
+            }
+            #view-saas > div.max-w-7xl,
+            #view-campaigns > div.max-w-7xl {
+                padding: 0.75rem !important;
+            }
+            #saas-panel-brand,
+            #saas-panel-webhooks,
+            #saas-panel-umbrella > .grid,
+            #saas-reviews-card form {
+                grid-template-columns: 1fr !important;
+            }
+            #saas-panel-umbrella #umb-stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.45rem !important;
+            }
+            #umb-json-preview {
+                min-height: 210px !important;
+                max-height: 300px !important;
+                font-size: 10px !important;
+            }
+            #view-campaigns > div.sticky button {
+                width: 100%;
+                justify-content: center;
+                min-height: 38px;
+            }
+            #view-campaigns .grid.grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            #view-users > div.sticky > div > div:last-child,
+            #view-audit > div.sticky > div > div:last-child,
+            #view-reports > div.sticky > div > div:last-child {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #view-users > div.sticky button,
+            #view-audit > div.sticky button,
+            #view-reports > div.sticky button,
+            #view-reports > div.sticky select {
+                justify-content: center;
+                min-height: 36px;
+                width: 100%;
+            }
+
+            /* Bloques v66 (Drive por módulo, Catálogo Drive, Reseñas PDF) en celular */
+            #ai-drive-sync-card,
+            #cat-drive-strip,
+            #drv-app-folders-box,
+            #qt-reviews-box {
+                padding: 0.72rem !important;
+            }
+            #ai-drive-sync-card label,
+            #ai-drive-sync-card button,
+            #cat-drive-strip button {
+                min-height: 36px;
+                justify-content: center;
+            }
+            #cat-drive-strip > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+            }
+            #cat-drive-strip #cat-drive-sync-all-btn {
+                flex: 1 1 100%;
+            }
+            #drv-app-folders-box .grid.sm\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            #qt-reviews-box .grid.sm\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            .pf-star-btn {
+                width: 34px !important;
+                height: 34px !important;
+                font-size: 16px !important;
+            }
+
+            /* Modales de Conectores y Gestión como hojas inferiores cómodas en celular */
+            #modal-drive:not(.hidden),
+            #modal-wabridge:not(.hidden),
+            #modal-tgbridge:not(.hidden),
+            #modal-gmail:not(.hidden),
+            #modal-instagram:not(.hidden),
+            #modal-gemini-connect:not(.hidden),
+            #modal-new-chat:not(.hidden),
+            #modal-new-tenant:not(.hidden),
+            #modal-user:not(.hidden),
+            #modal-kb:not(.hidden),
+            #modal-quick-replies:not(.hidden),
+            #modal-notif-settings:not(.hidden),
+            #modal-change-own-password:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-drive > div,
+            #modal-wabridge > div,
+            #modal-tgbridge > div,
+            #modal-gmail > div,
+            #modal-instagram > div,
+            #modal-gemini-connect > div,
+            #modal-new-chat > div,
+            #modal-new-tenant > div,
+            #modal-user > div,
+            #modal-kb > div,
+            #modal-quick-replies > div,
+            #modal-notif-settings > div,
+            #modal-change-own-password > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: 92dvh !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                padding-bottom: env(safe-area-inset-bottom) !important;
+            }
+            #modal-drive > div > div:last-child button,
+            #modal-wabridge > div > div:last-child button,
+            #modal-tgbridge > div > div:last-child button,
+            #modal-gmail > div > div:last-child button,
+            #modal-instagram > div > div:last-child button,
+            #modal-gemini-connect > div > div:last-child button {
+                min-height: 40px;
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            #modal-drive .px-5,
+            #modal-wabridge .px-5,
+            #modal-tgbridge .px-5,
+            #modal-gmail .px-5,
+            #modal-instagram .px-5 {
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+            }
+        }
+        @media (max-width: 400px) {
+            #pf-header-bcv-label {
+                max-width: 78px !important;
+                font-size: 9.5px !important;
+            }
+            #pf-top-header {
+                gap: 0.3rem !important;
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+            }
+            #pf-tenant-switcher-wrap select#tenant-selector {
+                font-size: 12px !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -7609,64 +7963,73 @@
     <!-- ===================================================================== -->
     <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-        <!-- Header Superior (responsive sin solapamientos en 1280px+) -->
-        <header class="h-16 bg-white border-b border-slate-200 px-3 xl:px-4 flex items-center justify-between shrink-0 z-20 gap-2 overflow-hidden">
-            <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
-                <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0"><i class="fa-solid fa-bars"></i></button>
+        <!-- Header Superior v67 (organizado en zonas claras, sin recortes ni solapamientos) -->
+        <header id="pf-top-header" class="h-14 lg:h-16 bg-white border-b border-slate-200 px-3 lg:px-4 flex items-center justify-between shrink-0 z-20 gap-2.5">
+            <!-- Zona Izquierda: Menú móvil + Selector de Empresa -->
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+                <button type="button" onclick="toggleMobileNav()" aria-label="Abrir menú" class="lg:hidden w-9 h-9 rounded-xl text-slate-300 hover:bg-slate-800 border border-slate-800/80 flex items-center justify-center shrink-0 transition"><i class="fa-solid fa-bars text-sm"></i></button>
                 <!-- Selector Multiempresa -->
-                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 min-w-0 max-w-full">
-                    <span class="hidden 2xl:inline-flex items-center px-2 text-[10.5px] font-bold text-slate-500 uppercase shrink-0">
-                        <i class="fa-solid fa-building mr-1 text-brand-600"></i>Empresa:
+                <div id="pf-tenant-switcher-wrap" class="flex items-center gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200 min-w-0 max-w-full">
+                    <span class="hidden sm:inline-flex items-center justify-center w-6 h-7 text-brand-600 shrink-0" title="Empresa activa">
+                        <i class="fa-solid fa-building text-xs"></i>
                     </span>
-                    <select id="tenant-selector" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer max-w-[140px] sm:max-w-[175px] 2xl:max-w-[230px] truncate min-w-0"></select>
-                    <button id="btn-new-tenant-header" data-pf-admin-only="new-tenant" onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" class="pf-rbac-hidden ml-1 px-2.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shrink-0 whitespace-nowrap" data-pf-rbac-denied="1" aria-hidden="true">
-                        <i class="fa-solid fa-plus"></i><span class="hidden 2xl:inline">Nueva Empresa</span><span class="hidden xl:inline 2xl:hidden">Nueva</span>
+                    <select id="tenant-selector" aria-label="Seleccionar empresa" onchange="switchTenant(this.value)" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer min-w-[110px] sm:min-w-[140px] max-w-[180px] xl:max-w-[230px] truncate"></select>
+                    <button type="button" id="btn-new-tenant-header" data-pf-admin-only="new-tenant" onclick="openModal('modal-new-tenant')" title="Crear nueva empresa" aria-label="Crear nueva empresa" class="pf-rbac-hidden w-7 h-7 pf-hdr-new-btn bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-lg transition inline-flex items-center justify-center gap-1 shrink-0 whitespace-nowrap" data-pf-rbac-denied="1" aria-hidden="true">
+                        <i class="fa-solid fa-plus text-[11px]"></i><span class="pf-hdr-wide-lbl">Nueva</span>
                     </button>
                 </div>
-            </div>
-
-            <!-- Controles de Usuario / Sesión -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="header-user-badge" onclick="openUserProfileModal('profile')" title="Mi Perfil, Foto y Ajustes de Página" class="hidden md:flex items-center gap-1.5 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-2 py-1 transition shrink-0">
-                    <span id="header-user-avatar" aria-hidden="true">--</span>
-                    <span id="header-user-name" class="hidden 2xl:inline text-xs font-bold text-white max-w-[140px] truncate">—</span>
-                    <span id="header-user-role" class="text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
-                </button>
-                <button type="button" id="pf-header-cmd-btn" onclick="pfOpenCommandPalette()" title="Buscar módulo, chat, catálogo o acción (Ctrl+K)" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 whitespace-nowrap">
+                <button type="button" id="pf-header-cmd-btn" onclick="pfOpenCommandPalette()" title="Buscar módulo, chat, catálogo o acción (Ctrl+K)" aria-label="Buscar o ir a (Ctrl+K)" class="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-[11px] font-semibold shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-magnifying-glass text-[10.5px] opacity-80"></i>
-                    <span class="hidden 2xl:inline">Ir a...</span>
+                    <span class="hidden xl:inline text-slate-400">Buscar...</span>
                     <kbd class="hidden xl:inline px-1.5 py-0.5 rounded bg-black/40 border border-slate-700 text-[9.5px] font-mono text-slate-400">Ctrl K</kbd>
                 </button>
-                <button type="button" id="pf-header-ai-pill" onclick="pfOpenAiCopilot('improve')" title="Abrir Copiloto IA Universal (Alt+I) — disponible para todos los usuarios" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 whitespace-nowrap">
+            </div>
+
+            <!-- Zona Derecha: Operación · Utilidades · Cuenta -->
+            <div id="pf-header-right" class="flex items-center gap-1.5 shrink-0">
+                <!-- Grupo 1: Indicadores en vivo -->
+                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD / EUR ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
+                    <i class="fa-solid fa-coins text-amber-400 text-[11px] shrink-0"></i>
+                    <span id="pf-header-bcv-label" class="font-mono whitespace-nowrap">BCV: —</span>
+                    <span id="pf-header-bcv-eur-wrap" class="pf-hdr-wide-lbl text-sky-300 font-mono whitespace-nowrap"></span>
+                </button>
+                <button type="button" id="pf-header-ai-pill" onclick="pfOpenAiCopilot('improve')" title="Abrir Copiloto IA Universal (Alt+I) — disponible para todos los usuarios" aria-label="Abrir Copiloto IA" class="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-xl text-[11px] font-bold shrink-0 whitespace-nowrap">
                     <span id="pf-header-ai-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 pf-pulse-dot shrink-0"></span>
                     <i class="fa-solid fa-wand-magic-sparkles text-[10.5px]"></i>
                     <span id="pf-header-ai-label" class="hidden md:inline whitespace-nowrap">IA Lista</span>
                 </button>
-                <button type="button" id="pf-header-bcv-pill" onclick="openBcvModal()" title="Tasa Oficial BCV (USD / EUR ↔ Bs.) — pulsa para convertir o actualizar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/75 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
-                    <i class="fa-solid fa-coins text-amber-400 text-[11px]"></i>
-                    <span id="pf-header-bcv-label" class="font-mono whitespace-nowrap">BCV: —</span>
-                    <span id="pf-header-bcv-eur-wrap" class="hidden 2xl:inline text-sky-300 font-mono whitespace-nowrap"></span>
-                </button>
-                <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en YouTube u otra pestaña" class="hidden 2xl:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0 whitespace-nowrap">
+
+                <span class="pf-hdr-sep hidden md:inline-block" aria-hidden="true"></span>
+
+                <!-- Grupo 2: Herramientas rápidas compactas -->
+                <button type="button" id="pf-header-enable-notif-pill" onclick="requestWaDesktopNotifications()" title="Activa notificaciones del navegador para enterarte aunque estés en otra pestaña" aria-label="Activar alertas del navegador" class="hidden md:inline-flex pf-notif-perm-pill items-center justify-center w-8 h-8 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-xs transition shrink-0">
                     <i class="fa-solid fa-bell-concierge text-emerald-400 text-[11px]"></i>
-                    <span id="pf-header-enable-notif-label" class="whitespace-nowrap">Alertas PC</span>
+                    <span id="pf-header-enable-notif-label" class="sr-only">Alertas PC</span>
                 </button>
-                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 flex items-center justify-center shrink-0">
+                <button type="button" id="pf-header-pd-shortcut" onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" aria-label="Centro de Incidencias" class="hidden md:inline-flex items-center gap-1 h-8 px-2.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-[11px] font-bold rounded-xl border border-emerald-700/60 transition whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-ticket text-[11px]"></i>
+                    <span id="of-pd-kpi" class="font-mono">0</span>
+                </button>
+                <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-header" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema" class="pf-theme-toggle-btn hidden md:flex w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-amber-300 items-center justify-center shrink-0">
                     <i class="pf-theme-icon fa-solid fa-sun text-xs"></i>
                 </button>
                 <div id="pf-notif-center-wrap" class="relative shrink-0">
-                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones (Alt+N) — disponible en todos los módulos" class="relative w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
+                    <button type="button" id="pf-notif-bell-btn" onclick="toggleNotifCenterPopover(event)" title="Centro de Notificaciones (Alt+N) — disponible en todos los módulos" aria-label="Centro de Notificaciones" class="relative w-8 h-8 rounded-xl bg-[#0d1110] hover:bg-emerald-950/70 border border-slate-800 hover:border-emerald-500/45 text-emerald-300 flex items-center justify-center transition">
                         <i id="pf-notif-bell-icon" class="fa-solid fa-bell text-xs"></i>
                         <span id="pf-notif-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-500 text-black text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#070908]">0</span>
                     </button>
                 </div>
-                <button onclick="switchView('pulsedesk')" title="Ir a Centro de Incidencias" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-700/60 transition whitespace-nowrap shrink-0">
-                    <i class="fa-solid fa-ticket"></i>
-                    <span class="hidden 2xl:inline">Incidencias:</span>
-                    <span id="of-pd-kpi">0</span>
+
+                <span class="pf-hdr-sep hidden md:inline-block" aria-hidden="true"></span>
+
+                <!-- Grupo 3: Perfil & Salir -->
+                <button type="button" id="header-user-badge" onclick="openUserProfileModal('profile')" title="Mi Perfil, Foto y Ajustes de Página" class="hidden md:flex items-center gap-1.5 h-8 bg-[#0d1110] hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 rounded-xl px-1.5 transition shrink-0">
+                    <span id="header-user-avatar" aria-hidden="true">--</span>
+                    <span id="header-user-name" class="pf-hdr-wide-lbl text-xs font-bold text-white max-w-[125px] truncate">—</span>
+                    <span id="header-user-role" class="hidden xl:inline-block text-[10px] font-bold text-emerald-300 bg-emerald-950/75 border border-emerald-500/35 px-1.5 py-0.5 rounded-md whitespace-nowrap">—</span>
                 </button>
-                <button type="button" onclick="pfLogout()" title="Cerrar Sesión" class="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                    <i class="fa-solid fa-right-from-bracket"></i><span class="hidden xl:inline">Salir</span>
+                <button type="button" id="pf-header-logout-btn" onclick="pfLogout()" title="Cerrar Sesión" aria-label="Cerrar Sesión" class="hidden md:flex w-8 h-8 bg-slate-900 hover:bg-rose-950 hover:text-rose-400 text-slate-300 rounded-xl border border-slate-700 transition items-center justify-center shrink-0">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
         </header>
@@ -17883,14 +18246,17 @@
             if (hdrPill) {
                 if (!supported || perm === 'granted') {
                     hdrPill.classList.add('hidden');
-                    hdrPill.classList.remove('sm:inline-flex');
+                    hdrPill.classList.remove('md:inline-flex');
                 } else {
                     hdrPill.classList.remove('hidden');
-                    hdrPill.classList.add('sm:inline-flex');
-                    if (hdrLbl) hdrLbl.textContent = perm === 'denied' ? 'Alertas bloqueadas' : 'Activar alertas PC';
+                    hdrPill.classList.add('md:inline-flex');
+                    const statusTxt = perm === 'denied' ? 'Alertas bloqueadas — pulsa el candado junto a la URL' : 'Activar alertas de escritorio (PC)';
+                    if (hdrLbl) hdrLbl.textContent = statusTxt;
+                    hdrPill.title = statusTxt;
+                    hdrPill.setAttribute('aria-label', statusTxt);
                     hdrPill.className = perm === 'denied'
-                        ? 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/80 text-rose-300 border border-rose-500/45 text-[11px] font-bold transition shrink-0'
-                        : 'hidden sm:inline-flex pf-notif-perm-pill items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-[11px] font-bold transition shrink-0';
+                        ? 'hidden md:inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-950/75 hover:bg-rose-900/80 text-rose-300 border border-rose-500/45 text-xs transition shrink-0'
+                        : 'hidden md:inline-flex pf-notif-perm-pill items-center justify-center w-8 h-8 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-500/45 text-xs transition shrink-0';
                 }
             }
 
