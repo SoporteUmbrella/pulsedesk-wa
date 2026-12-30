@@ -7609,6 +7609,159 @@
                 color: #0f172a !important;
             }
         }
+
+        /* =====================================================================
+           v69 · ACABADO COMERCIAL B2B SAAS + MODO PRESENTACIÓN + ROI & GTM
+           ===================================================================== */
+        .pf-plan-card {
+            transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .pf-plan-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .pf-plan-featured {
+            border: 1.5px solid rgba(56, 189, 248, 0.62) !important;
+            background: linear-gradient(165deg, rgba(12, 74, 110, 0.24) 0%, #070b0a 62%) !important;
+            box-shadow: 0 18px 40px -20px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.16) !important;
+        }
+        html[data-theme="light"] .pf-plan-featured {
+            border-color: #0284c7 !important;
+            background: linear-gradient(165deg, #f0f9ff 0%, #ffffff 62%) !important;
+            box-shadow: 0 14px 32px -18px rgba(2, 132, 199, 0.30) !important;
+        }
+        .pf-plan-pop-badge {
+            position: absolute;
+            top: -11px;
+            right: 16px;
+            padding: 0.18rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.65);
+        }
+        html[data-theme="light"] #saas-bill-monthly:not(.bg-emerald-600),
+        html[data-theme="light"] #saas-bill-annual:not(.bg-emerald-600) {
+            color: #334155 !important;
+        }
+
+        /* Executive Hero & Value Cards */
+        .pf-ue-hero {
+            background:
+                radial-gradient(ellipse 70% 80% at 95% 15%, rgba(6, 182, 212, 0.22), transparent 62%),
+                radial-gradient(ellipse 65% 80% at 8% 95%, rgba(16, 185, 129, 0.24), transparent 62%),
+                linear-gradient(145deg, #07120e 0%, #060b0a 100%);
+            border: 1px solid rgba(52, 211, 153, 0.36);
+            box-shadow: 0 20px 48px -26px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+        }
+        html[data-theme="light"] .pf-ue-hero {
+            background:
+                radial-gradient(ellipse 70% 80% at 95% 15%, rgba(14, 165, 233, 0.16), transparent 62%),
+                radial-gradient(ellipse 65% 80% at 8% 95%, rgba(16, 185, 129, 0.18), transparent 62%),
+                #ffffff !important;
+            border-color: rgba(5, 150, 105, 0.35) !important;
+            box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14) !important;
+        }
+        .pf-ue-val-card {
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            transition: border-color 0.16s ease, transform 0.12s ease;
+        }
+        .pf-ue-val-card:hover {
+            border-color: rgba(52, 211, 153, 0.42);
+            transform: translateY(-1px);
+        }
+        html[data-theme="light"] .pf-ue-val-card {
+            background: #f6faf8 !important;
+            border-color: #d2dfd9 !important;
+        }
+        .pf-ue-nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.38rem 0.72rem;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: #0d1110;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+            flex-shrink: 0;
+        }
+        .pf-ue-nav-pill:hover {
+            background: rgba(6, 78, 59, 0.55);
+            border-color: rgba(52, 211, 153, 0.50);
+            color: #ecfdf5;
+        }
+        html[data-theme="light"] .pf-ue-nav-pill {
+            background: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #334155 !important;
+        }
+        html[data-theme="light"] .pf-ue-nav-pill:hover {
+            background: #e6f5ee !important;
+            border-color: #059669 !important;
+            color: #065f46 !important;
+        }
+        #ue-quick-nav { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        #ue-quick-nav::-webkit-scrollbar { display: none; }
+
+        /* Modo Presentación Ejecutiva (pantalla completa para reuniones) */
+        body.pf-present-mode > aside,
+        body.pf-present-mode #pf-top-header,
+        body.pf-present-mode #pf-mobile-bottom-nav {
+            display: none !important;
+        }
+        body.pf-present-mode #pf-present-exit-bar {
+            display: inline-flex !important;
+        }
+        body.pf-present-mode #view-umbrella-eval > div.sticky {
+            padding-right: 13rem !important;
+        }
+
+        /* Pulido ligero de tarjetas y sliders ROI */
+        #view-umbrella-eval input[type="range"] {
+            background: transparent !important;
+            border: 0 !important;
+            cursor: pointer;
+        }
+        html[data-theme="dark"] .pf-admin-card {
+            box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+        }
+        @media (max-width: 767px) {
+            body.pf-present-mode #view-umbrella-eval > div.sticky {
+                padding-right: 0.75rem !important;
+                padding-top: 3.25rem !important;
+            }
+            #pf-present-exit-bar {
+                font-size: 10.5px !important;
+                padding: 0.42rem 0.75rem !important;
+            }
+            #ue-sec-roi .grid.grid-cols-2 {
+                gap: 0.45rem !important;
+            }
+            #ue-roi-mrr, #ue-roi-arr { font-size: 1.25rem !important; }
+            #ue-roi-y1, #ue-roi-gross { font-size: 1.1rem !important; }
+        }
+        @media print {
+            .pf-ue-hero {
+                background: #f8fafc !important;
+                border: 1.5px solid #059669 !important;
+                box-shadow: none !important;
+            }
+            .pf-ue-val-card {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            #ue-sec-roi input[type="range"] { display: none !important; }
+            #pf-present-exit-bar { display: none !important; }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -8034,9 +8187,9 @@
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
-            <button onclick="switchView('umbrella-eval')" id="nav-umbrella-eval" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-cyan-300 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true" title="Evaluación ejecutiva para decidir integración con Umbrella CRM">
+            <button onclick="switchView('umbrella-eval')" id="nav-umbrella-eval" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-cyan-300 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true" title="Caso de negocio, ROI, hoja de ruta y decisión para Dirección">
                 <i class="fa-solid fa-briefcase w-5 text-center text-sm text-cyan-400"></i>
-                <span class="hidden xl:inline">Evaluación Fusión</span>
+                <span class="hidden xl:inline">Plan de Fusión &amp; ROI</span>
             </button>
             <button type="button" id="sidebar-commercial-heading" class="pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('commercial')"><span id="sidebar-commercial-heading-label">Comercial &amp; Ventas</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
             <button onclick="switchView('pipeline')" id="nav-pipeline" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
@@ -8116,7 +8269,7 @@
             <button onclick="switchView('users'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
-            <button id="nav-mobile-umbrella-eval" onclick="switchView('umbrella-eval'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-briefcase w-5 text-cyan-400"></i> Evaluación Fusión</button>
+            <button id="nav-mobile-umbrella-eval" onclick="switchView('umbrella-eval'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-briefcase w-5 text-cyan-400"></i> Plan de Fusión &amp; ROI</button>
             <p id="mobile-commercial-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
             <button onclick="switchView('pipeline'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-handshake w-5 text-emerald-400"></i> Pipeline Comercial</button>
             <button onclick="switchView('payments'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-money-bill-transfer w-5 text-amber-400"></i> Cobros &amp; Pagos</button>
@@ -10022,7 +10175,7 @@
                                 <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Historial de Auditoría &amp; Seguridad</h2>
                                 <span id="audit-server-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0d1110] border border-slate-700 text-slate-300">Local + Servidor</span>
                             </div>
-                            <p class="text-xs text-slate-400 truncate">Eventos combinados del CRM/IA local y el registro real de <code>/api/auth</code> en Redis · clic en una fila para copiar</p>
+                            <p class="text-xs text-slate-400 truncate">Registro unificado de seguridad, acciones del equipo y eventos de acceso del servidor · clic en una fila para copiar</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -10340,7 +10493,7 @@
                         <div class="w-9 h-9 rounded-xl bg-amber-950/80 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-bullhorn text-sm"></i></div>
                         <div class="min-w-0">
                             <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Campañas Masivas (Broadcasts) &amp; Seguimiento 48 h</h2>
-                            <p class="text-xs text-slate-400 truncate">Envío por lotes con <em>rate-limiting</em>, consentimiento opt-in y plantillas Meta aprobadas para recuperar cotizaciones</p>
+                            <p class="text-xs text-slate-400 truncate">Envío controlado por lotes, consentimiento opt-in y plantillas aprobadas para recuperar cotizaciones</p>
                         </div>
                     </div>
                     <button type="button" onclick="pfRunFollowUp48hCheck()" class="px-3.5 py-2 bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Detectar cotizaciones &gt;48 h</button>
@@ -10398,7 +10551,7 @@
                         <div class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-cubes text-sm"></i></div>
                         <div class="min-w-0">
                             <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Administración SaaS · Marca, Pagos &amp; Integración</h2>
-                            <p class="text-xs text-slate-400 truncate">Control de cuotas por empresa, White-Label, datos bancarios VE, Round-Robin/SLA y webhooks hacia Make / n8n / Zapier</p>
+                            <p class="text-xs text-slate-400 truncate">Planes comerciales, marca blanca, métodos de pago, SLA inteligente y automatizaciones conectables</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 overflow-x-auto">
@@ -10414,26 +10567,113 @@
             <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5 text-xs">
                 <!-- TAB 1: PLANES & CUOTAS -->
                 <div id="saas-panel-plans" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="pf-admin-card p-4 space-y-2 border-slate-700">
-                            <div class="flex justify-between"><strong class="text-white text-sm">Plan Básico</strong><span class="font-mono font-bold text-emerald-400">$49/mes</span></div>
-                            <p class="text-slate-400">3 usuarios · 2 canales · 1,000 msgs IA · 500k tokens/mes</p>
-                            <button type="button" onclick="pfApplyTenantPlanPreset('Básico')" class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">Asignar a empresa activa</button>
+                    <div class="pf-admin-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <strong class="text-white text-xs sm:text-sm block">Empaquetamiento Comercial SaaS · Multi-Empresa</strong>
+                            <span class="text-[11px] text-slate-400">Estructura de precios lista para comercializar PulseFlow de forma recurrente (la vista anual muestra un 15% de descuento referencial).</span>
                         </div>
-                        <div class="pf-admin-card p-4 space-y-2 border-sky-500/40">
-                            <div class="flex justify-between"><strong class="text-sky-300 text-sm">Plan Pro</strong><span class="font-mono font-bold text-sky-300">$99/mes</span></div>
-                            <p class="text-slate-400">10 usuarios · 4 canales · 5,000 msgs IA · 2.5M tokens/mes</p>
-                            <button type="button" onclick="pfApplyTenantPlanPreset('Pro')" class="w-full py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold">Asignar a empresa activa</button>
-                        </div>
-                        <div class="pf-admin-card p-4 space-y-2 border-emerald-500/50">
-                            <div class="flex justify-between"><strong class="text-emerald-300 text-sm">Plan Enterprise</strong><span class="font-mono font-bold text-emerald-300">$199/mes</span></div>
-                            <p class="text-slate-400">50 usuarios · 6 canales · 25,000 msgs IA · 15M tokens/mes</p>
-                            <button type="button" onclick="pfApplyTenantPlanPreset('Enterprise')" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Asignar a empresa activa</button>
+                        <div class="inline-flex items-center p-1 rounded-xl bg-[#0d1110] border border-slate-800 gap-1 shrink-0" role="group" aria-label="Vista de facturación">
+                            <button type="button" id="saas-bill-monthly" onclick="pfSetSaasBillingView('monthly')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition">Mensual</button>
+                            <button type="button" id="saas-bill-annual" onclick="pfSetSaasBillingView('annual')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition">Anual <span class="text-[9.5px] font-extrabold text-emerald-300 ml-0.5">-15%</span></button>
                         </div>
                     </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <!-- Plan Básico -->
+                        <div class="pf-admin-card pf-plan-card p-5 flex flex-col justify-between gap-4 border-slate-700">
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Inicio Rápido</span>
+                                        <h3 class="text-white text-base font-extrabold mt-0.5">Plan Básico</h3>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700">PyME</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline gap-1">
+                                        <strong id="saas-price-basic" class="text-3xl font-extrabold font-mono text-white">$49</strong>
+                                        <span class="text-[11px] text-slate-400">/mes</span>
+                                    </div>
+                                    <p id="saas-sub-basic" class="text-[10.5px] text-slate-500 mt-0.5">Facturación mensual · sin permanencia</p>
+                                </div>
+                                <ul class="space-y-1.5 text-[11px] text-slate-300 pt-2 border-t border-slate-800/80">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>3 usuarios</strong> con roles y permisos</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>2 canales</strong> conectados + Bandeja</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>1,000 msgs IA</strong> (500k tokens/mes)</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span>Catálogo USD/Bs. BCV y Cotizador PDF</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span>Tablero de incidencias y agenda CRM</span></li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Básico')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition">Asignar a empresa activa</button>
+                        </div>
+
+                        <!-- Plan Pro (Destacado) -->
+                        <div class="pf-admin-card pf-plan-card pf-plan-featured p-5 flex flex-col justify-between gap-4 relative">
+                            <span class="pf-plan-pop-badge"><i class="fa-solid fa-star mr-1"></i>Más Popular</span>
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Crecimiento Comercial</span>
+                                        <h3 class="text-sky-300 text-base font-extrabold mt-0.5">Plan Pro</h3>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/40">Recomendado</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline gap-1">
+                                        <strong id="saas-price-pro" class="text-3xl font-extrabold font-mono text-sky-300">$99</strong>
+                                        <span class="text-[11px] text-slate-400">/mes</span>
+                                    </div>
+                                    <p id="saas-sub-pro" class="text-[10.5px] text-slate-400 mt-0.5">Facturación mensual · ahorro anual disponible</p>
+                                </div>
+                                <ul class="space-y-1.5 text-[11px] text-slate-200 pt-2 border-t border-slate-800/80">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i><span><strong>10 usuarios</strong> · SLA &amp; asignación automática</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i><span><strong>4 canales</strong> (WA, TG, IG, Gmail)</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i><span><strong>5,000 msgs IA</strong> (2.5M tokens/mes)</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i><span>Campañas por lotes y seguimiento 48 h</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i><span>Google Drive estructurado + Reseñas PDF</span></li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Pro')" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold shadow-sm transition">Asignar a empresa activa</button>
+                        </div>
+
+                        <!-- Plan Enterprise -->
+                        <div class="pf-admin-card pf-plan-card p-5 flex flex-col justify-between gap-4 border-emerald-500/45">
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Operación Corporativa</span>
+                                        <h3 class="text-emerald-300 text-base font-extrabold mt-0.5">Plan Enterprise</h3>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/40">Full Suite</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline gap-1">
+                                        <strong id="saas-price-ent" class="text-3xl font-extrabold font-mono text-emerald-300">$199</strong>
+                                        <span class="text-[11px] text-slate-400">/mes</span>
+                                    </div>
+                                    <p id="saas-sub-ent" class="text-[10.5px] text-slate-400 mt-0.5">Facturación mensual · listo para integración ERP</p>
+                                </div>
+                                <ul class="space-y-1.5 text-[11px] text-slate-200 pt-2 border-t border-slate-800/80">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>50 usuarios</strong> · auditoría avanzada</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>6 canales</strong> completos + Marca Blanca</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span><strong>25,000 msgs IA</strong> (15M tokens/mes)</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span>Integración API / Webhooks &amp; Umbrella CRM</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[10px]"></i><span>Multi-empresa con dominio personalizado</span></li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="pfApplyTenantPlanPreset('Enterprise')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition">Asignar a empresa activa</button>
+                        </div>
+                    </div>
+
                     <div id="saas-quota-usage-card" class="pf-admin-card p-5 space-y-3"></div>
                     <div class="pf-admin-card p-5 space-y-3">
-                        <div class="flex justify-between items-center"><h3 class="font-bold text-white text-sm">Resumen Multi-Empresa (MRR Estimado)</h3><strong id="saas-mrr-total" class="text-emerald-400 font-mono text-sm">$0/mes</strong></div>
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="font-bold text-white text-sm">Resumen Multi-Empresa (MRR / ARR Estimado)</h3>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/35 text-emerald-300 font-mono font-bold text-xs">MRR: <strong id="saas-mrr-total">$0/mes</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-950/60 border border-sky-500/35 text-sky-300 font-mono font-bold text-xs">ARR: <strong id="saas-arr-total">$0/año</strong></span>
+                            </div>
+                        </div>
                         <div id="saas-tenants-table" class="overflow-x-auto"></div>
                     </div>
                 </div>
@@ -10587,7 +10827,7 @@
                                 </div>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button type="button" onclick="switchView('umbrella-eval')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-briefcase"></i><span>Ver Evaluación para Dirección</span></button>
+                                <button type="button" onclick="switchView('umbrella-eval')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-briefcase"></i><span>Ver Plan de Fusión &amp; ROI</span></button>
                                 <span id="umb-sync-status" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-950/75 text-cyan-300 border border-cyan-500/40 shrink-0">Listo para exportar</span>
                             </div>
                         </div>
@@ -10712,12 +10952,12 @@
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-briefcase text-sm"></i></span>
                         <div class="min-w-0">
-                            <p class="font-extrabold text-white text-xs sm:text-sm truncate">Evaluación para Dirección · Integración con Umbrella CRM</p>
-                            <p class="text-[11px] text-slate-400 truncate">Resumen ejecutivo, comparativa de módulos, estado real de datos y 3 opciones para decidir si unir ambas aplicaciones.</p>
+                            <p class="font-extrabold text-white text-xs sm:text-sm truncate">Propuesta Ejecutiva &amp; Plan de Fusión · Listo para Comercialización</p>
+                            <p class="text-[11px] text-slate-400 truncate">Caso de negocio, comparativa Front/Back-Office, proyección MRR/ARR, hoja de ruta 30-60-90 días y modo presentación.</p>
                         </div>
                     </div>
                     <button type="button" onclick="switchView('umbrella-eval')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 transition">
-                        <span>Abrir Evaluación Ejecutiva</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        <span>Abrir Plan Ejecutivo</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </button>
                 </div>
                 <div id="dash-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
@@ -11494,64 +11734,121 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- VISTA 15: EVALUACIÓN EJECUTIVA · INTEGRACIÓN CON UMBRELLA CRM     -->
+        <!-- VISTA 15: PROPUESTA EJECUTIVA, ROI & PLAN DE FUSIÓN (v69)           -->
         <!-- ================================================================= -->
         <main id="view-umbrella-eval" class="hidden flex-1 overflow-y-auto bg-black">
             <!-- Cabecera solo visible en pantalla -->
             <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
                 <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600/30 to-cyan-600/30 border border-emerald-500/45 text-emerald-300 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-briefcase text-sm"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Evaluación Ejecutiva · PulseFlow × Umbrella CRM</h2>
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Plan Ejecutivo de Fusión &amp; Comercialización</h2>
                                 <span id="ue-decision-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/70 text-amber-300 border border-amber-500/40 shrink-0">En evaluación</span>
                             </div>
-                            <p class="text-xs text-slate-400 truncate">Documento estandarizado para decidir la integración o fusión con el CRM administrativo y de cobranza de <strong>Umbrella Desarrollos Tecnológicos</strong></p>
+                            <p class="text-xs text-slate-400 truncate">Caso de negocio para unificar <strong>PulseFlow Enterprise</strong> (Front-Office Comercial e IA) + <strong>Umbrella CRM</strong> (Administración y Cobranza)</p>
                         </div>
                     </div>
                     <div id="ue-hdr-actions" class="pf-ue-no-print flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="ue-btn-present" onclick="pfTogglePresentMode()" class="px-3 py-2 bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 border border-cyan-500/45 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition" title="Proyectar a pantalla completa sin menús laterales"><i class="fa-solid fa-expand"></i><span>Presentar</span></button>
                         <button type="button" id="ue-btn-print" onclick="pfPrintExecutiveEval()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-print"></i><span>Imprimir / PDF</span></button>
-                        <button type="button" id="ue-btn-copy" onclick="pfCopyExecutiveSummary()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar Resumen</span></button>
+                        <button type="button" id="ue-btn-copy" onclick="pfCopyExecutiveSummary()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar Acta</span></button>
                         <button type="button" id="ue-btn-export" onclick="pfDownloadUmbrellaJson()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-sky-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-download"></i><span>Ficha JSON</span></button>
-                        <button type="button" id="ue-btn-tech" onclick="switchView('saas'); switchSaasTab('umbrella');" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plug"></i><span>Conector Técnico</span></button>
+                        <button type="button" id="ue-btn-tech" onclick="switchView('saas'); switchSaasTab('umbrella');" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plug"></i><span>Conector</span></button>
                     </div>
                 </div>
             </div>
+
+            <!-- Botón flotante para salir de Modo Presentación -->
+            <button type="button" id="pf-present-exit-bar" onclick="pfTogglePresentMode(false)" class="hidden pf-ue-no-print fixed top-3 right-3 z-[95] px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-rose-950 text-white border border-emerald-500/45 shadow-2xl text-xs font-bold inline-flex items-center gap-2 transition">
+                <i class="fa-solid fa-compress text-emerald-400"></i><span>Salir de Presentación (Esc)</span>
+            </button>
 
             <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5 text-xs">
                 <!-- Membrete exclusivo para impresión / PDF -->
                 <div id="ue-print-header">
                     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
                         <div>
-                            <h1 style="font-size:18px;font-weight:800;margin:0;color:#0f172a;">Ficha Ejecutiva · Evaluación de Integración</h1>
-                            <p style="font-size:11px;margin:2px 0 0;color:#475569;">PulseFlow Enterprise × Umbrella Desarrollos Tecnológicos (Administración &amp; Cobranza)</p>
+                            <h1 style="font-size:18px;font-weight:800;margin:0;color:#0f172a;">Dossier Ejecutivo · Plan de Unificación &amp; Comercialización</h1>
+                            <p style="font-size:11px;margin:2px 0 0;color:#475569;">PulseFlow Enterprise (Atención Omnicanal &amp; IA) × Umbrella CRM (Administración &amp; Cobranza)</p>
                         </div>
                         <div style="text-align:right;font-size:10px;color:#475569;">
                             <div><strong>Fecha:</strong> <span id="ue-print-date">—</span></div>
-                            <div>Umbrella Technology LLC</div>
+                            <div>Umbrella Technology LLC · Dirección General</div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Índice rápido de navegación para reuniones en vivo -->
+                <div id="ue-quick-nav" class="pf-ue-no-print flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-kpis')" class="pf-ue-nav-pill"><i class="fa-solid fa-chart-simple text-emerald-400"></i><span>KPIs en Vivo</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-value')" class="pf-ue-nav-pill"><i class="fa-solid fa-gem text-amber-400"></i><span>Valor Comercial</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-compare')" class="pf-ue-nav-pill"><i class="fa-solid fa-scale-balanced text-cyan-400"></i><span>Comparativa</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-roi')" class="pf-ue-nav-pill"><i class="fa-solid fa-calculator text-emerald-300"></i><span>Proyección ROI</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-roadmap')" class="pf-ue-nav-pill"><i class="fa-solid fa-road text-sky-400"></i><span>Hoja de Ruta 30-60-90</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-ready')" class="pf-ue-nav-pill"><i class="fa-solid fa-clipboard-check text-violet-400"></i><span>Preparación &amp; Riesgos</span></button>
+                    <button type="button" onclick="pfScrollUeSection('ue-sec-decision')" class="pf-ue-nav-pill"><i class="fa-solid fa-signature text-emerald-400"></i><span>Decisión</span></button>
+                </div>
+
+                <!-- Hero Ejecutivo de Resumen -->
+                <section class="pf-ue-hero rounded-2xl p-5 md:p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-950/80 text-emerald-300 border border-emerald-500/40"><i class="fa-solid fa-rocket mr-1"></i>Producto Comercializable · Modelo SaaS B2B</span>
+                        <span class="text-[11px] font-semibold text-slate-300">Umbrella Technology LLC · Arquitectura Modular</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug max-w-4xl">Unificar la atención omnicanal con IA y la gestión administrativa convierte dos desarrollos internos en <span class="text-emerald-400">una sola plataforma SaaS vendible de extremo a extremo</span>.</h3>
+                    <p class="text-xs sm:text-[12.5px] text-slate-300 leading-relaxed max-w-4xl">En lugar de competir con herramientas aisladas, el cliente final contrata un único ecosistema: <strong>captación y soporte por WhatsApp/IG/Telegram/Gmail con IA</strong> conectado directamente a <strong>cotización PDF en USD/EUR/BCV, facturación, cobranza y archivo automático en Google Drive</strong>.</p>
+                </section>
+
                 <!-- 1. KPIs Reales en Vivo de PulseFlow -->
-                <section class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
+                <section id="ue-sec-kpis" class="space-y-2.5 scroll-mt-20">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-chart-simple text-emerald-400"></i>1. Situación Actual de PulseFlow (Datos Reales en Vivo)</h3>
-                        <span class="text-[10.5px] text-slate-400">Calculado directamente desde tu espacio activo</span>
+                        <span class="text-[10.5px] text-slate-400">Leído en tiempo real desde la empresa seleccionada</span>
                     </div>
                     <div id="ue-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3"></div>
                     <div id="ue-channels-list" class="pf-admin-card p-3.5 flex flex-wrap items-center gap-2 text-[11px]"></div>
                 </section>
 
-                <!-- 2. Comparativa Funcional: PulseFlow vs CRM del Compañero -->
-                <section class="pf-admin-card p-5 space-y-3.5">
+                <!-- 2. Valor Comercial (Por qué venderlo unificado) -->
+                <section id="ue-sec-value" class="pf-admin-card p-5 space-y-3.5 scroll-mt-20">
+                    <div>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-gem text-amber-400 mr-1.5"></i>2. Ventaja Competitiva: Por Qué Vender Ambas Aplicaciones Unidas</h3>
+                        <p class="text-[11px] text-slate-400">Impacto directo en ingresos, retención de clientes y eficiencia operativa frente a operar sistemas separados.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="pf-ue-val-card p-3.5 rounded-xl space-y-1.5">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-500/35 text-emerald-300 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                            <strong class="text-white text-xs block">Mayor Ticket Mensual (ARPU)</strong>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Un CRM de atención se vende por separado; una suite con atención IA + facturación + cobranza justifica planes superiores y adiciones.</p>
+                        </div>
+                        <div class="pf-ue-val-card p-3.5 rounded-xl space-y-1.5">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-500/35 text-cyan-300 flex items-center justify-center"><i class="fa-solid fa-link"></i></span>
+                            <strong class="text-white text-xs block">Cero Doble Carga de Datos</strong>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">El cliente registrado en WhatsApp pasa automáticamente a cotización, cobranza y expediente Drive con un único ID compartido.</p>
+                        </div>
+                        <div class="pf-ue-val-card p-3.5 rounded-xl space-y-1.5">
+                            <span class="w-8 h-8 rounded-lg bg-violet-950 border border-violet-500/35 text-violet-300 flex items-center justify-center"><i class="fa-solid fa-shield-heart"></i></span>
+                            <strong class="text-white text-xs block">Menor Cancelación (Churn)</strong>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Cuando ventas, soporte y administración operan bajo el mismo techo, la retención anual aumenta y el costo de soporte baja.</p>
+                        </div>
+                        <div class="pf-ue-val-card p-3.5 rounded-xl space-y-1.5">
+                            <span class="w-8 h-8 rounded-lg bg-amber-950 border border-amber-500/35 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-tags"></i></span>
+                            <strong class="text-white text-xs block">Marca Blanca Lista</strong>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Permite revender la suite bajo el logo, colores y dominio de cada empresa cliente desde el módulo SaaS sin crear copias nuevas.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Comparativa Funcional: Front-Office vs Back-Office -->
+                <section id="ue-sec-compare" class="pf-admin-card p-5 space-y-3.5 scroll-mt-20">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
                         <div>
-                            <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-scale-balanced text-cyan-400 mr-1.5"></i>2. Qué Aporta Cada Aplicación y Qué Se Unifica</h3>
-                            <p class="text-[11px] text-slate-400">Compara la cobertura comercial y de atención de PulseFlow frente al alcance administrativo y de cobranza que desarrolla tu compañero.</p>
+                            <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-scale-balanced text-cyan-400 mr-1.5"></i>3. Alcance Funcional: Qué Aporta Cada Plataforma</h3>
+                            <p class="text-[11px] text-slate-400">Complementariedad clara sin duplicar esfuerzos entre el área comercial/atención y el área administrativa/cobranza.</p>
                         </div>
                     </div>
                     <div id="ue-split-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -11561,24 +11858,24 @@
                                 <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/35">Operativo hoy</span>
                             </div>
                             <ul class="space-y-1.5 text-[11px] text-slate-200 list-disc list-inside leading-snug">
-                                <li><strong>Bandeja Omnicanal:</strong> WhatsApp Business API, Telegram, Instagram y Gmail en un solo lugar.</li>
+                                <li><strong>Bandeja Omnicanal:</strong> WhatsApp Business API, Telegram, Instagram y Gmail centralizados.</li>
                                 <li><strong>Asistente IA (Gemini):</strong> atención automática, base de conocimiento (RAG), transcripción de voz y lectura de comprobantes.</li>
-                                <li><strong>Centro de Incidencias:</strong> tablero Kanban, prioridades, asignación a administradores y seguimiento.</li>
-                                <li><strong>Catálogo &amp; Cotizador PDF:</strong> precios USD/EUR/BCV en vivo, generación PDF y enlaces clicables a Google Reviews / TripAdvisor.</li>
-                                <li><strong>Comercial &amp; Registro:</strong> pipeline de ventas, campañas, registro de datos generales del cliente desde el chat.</li>
-                                <li><strong>Documentación Google Drive:</strong> estructura ordenada en 5 carpetas (Entrenamiento IA, Datos Clientes, Catálogos, Cotizaciones PDF y Reseñas).</li>
+                                <li><strong>Centro de Incidencias:</strong> tablero Kanban, SLA, prioridades y asignación automática.</li>
+                                <li><strong>Catálogo &amp; Cotizador PDF:</strong> precios USD/EUR/BCV en vivo, cotización PDF y enlaces a Google Reviews / TripAdvisor.</li>
+                                <li><strong>Comercial &amp; Registro:</strong> pipeline de ventas, campañas segmentadas y captura de ficha fiscal desde el chat.</li>
+                                <li><strong>Google Drive Estructurado:</strong> 5 carpetas organizadas (Entrenamiento IA, Clientes, Catálogos, Cotizaciones PDF y Reseñas).</li>
                             </ul>
                         </div>
                         <div class="p-4 rounded-xl bg-[#0d1110] border border-sky-500/30 space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
-                                <strong class="text-sky-300 text-xs uppercase tracking-wider">Umbrella CRM (Compañero) · Back-Office</strong>
-                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/35">Editable en reunión</span>
+                                <strong class="text-sky-300 text-xs uppercase tracking-wider">Umbrella CRM · Back-Office</strong>
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/35">Editable en sesión</span>
                             </div>
-                            <p class="text-[10.5px] text-slate-400 leading-snug">Marca los módulos que ya están confirmados en el desarrollo de tu compañero para presentar el alcance real:</p>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Marca los módulos administrativos confirmados en el desarrollo paralelo para consolidar el alcance total:</p>
                             <div id="ue-coworker-modules" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-200"></div>
                             <div>
-                                <label for="ue-coworker-notes" class="block text-[10px] font-semibold text-slate-400 mb-1">Notas sobre arquitectura o avance del CRM del compañero</label>
-                                <textarea id="ue-coworker-notes" rows="2" placeholder="Ej. Stack usado, base de datos actual, qué módulos faltan por terminar..." class="w-full rounded-xl p-2 border text-[11px]"></textarea>
+                                <label for="ue-coworker-notes" class="block text-[10px] font-semibold text-slate-400 mb-1">Notas de arquitectura / avance del Back-Office</label>
+                                <textarea id="ue-coworker-notes" rows="2" placeholder="Ej. Tecnología, base de datos actual, entregables listos y fechas estimadas..." class="w-full rounded-xl p-2 border text-[11px]"></textarea>
                             </div>
                         </div>
                     </div>
@@ -11589,7 +11886,7 @@
                                 <tr>
                                     <th class="p-2.5">Área / Entidad compartida</th>
                                     <th class="p-2.5">Estado en PulseFlow</th>
-                                    <th class="p-2.5">Rol en la integración con Umbrella</th>
+                                    <th class="p-2.5">Rol en la plataforma unificada</th>
                                 </tr>
                             </thead>
                             <tbody id="ue-overlap-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -11597,11 +11894,137 @@
                     </div>
                 </section>
 
-                <!-- 3. Las 3 Opciones para la Decisión de Dirección -->
-                <section class="space-y-3">
+                <!-- 4. Calculadora Interactiva de Proyección Comercial & ROI SaaS -->
+                <section id="ue-sec-roi" class="pf-admin-card p-5 space-y-4 scroll-mt-20 border-emerald-500/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                        <div>
+                            <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-calculator text-emerald-400 mr-1.5"></i>4. Calculadora de Proyección Comercial SaaS (Escenario de Venta)</h3>
+                            <p class="text-[11px] text-slate-400">Simula en vivo el potencial de ingresos al comercializar la suite unificada. <em>Valores proyectados configurables, no son ventas históricas.</em></p>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/35">En vivo</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div class="lg:col-span-5 space-y-3.5 bg-[#0d1110] border border-slate-800 rounded-xl p-4">
+                            <div>
+                                <div class="flex justify-between items-center text-[11px] mb-1">
+                                    <label for="ue-roi-clients" class="font-semibold text-slate-300">Empresas cliente objetivo</label>
+                                    <strong id="ue-roi-clients-lbl" class="font-mono text-emerald-400">25 empresas</strong>
+                                </div>
+                                <input id="ue-roi-clients" type="range" min="5" max="200" step="5" value="25" oninput="pfUpdateExecRoi()" class="w-full accent-emerald-500">
+                            </div>
+                            <div>
+                                <label for="ue-roi-plan" class="block font-semibold text-slate-300 text-[11px] mb-1">Plan base promedio</label>
+                                <select id="ue-roi-plan" onchange="pfUpdateExecRoi()" class="w-full rounded-xl px-3 py-2 border font-bold text-xs">
+                                    <option value="49">Plan Básico ($49/mes)</option>
+                                    <option value="99" selected>Plan Pro ($99/mes · Recomendado)</option>
+                                    <option value="199">Plan Enterprise ($199/mes)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center text-[11px] mb-1">
+                                    <label for="ue-roi-addon" class="font-semibold text-slate-300">Adicional Suite Unificada (Admin/Cobranza)</label>
+                                    <strong id="ue-roi-addon-lbl" class="font-mono text-cyan-300">+$40/mes</strong>
+                                </div>
+                                <input id="ue-roi-addon" type="range" min="0" max="120" step="5" value="40" oninput="pfUpdateExecRoi()" class="w-full accent-cyan-400">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between items-center text-[10.5px] mb-1">
+                                        <label for="ue-roi-setup" class="font-semibold text-slate-300">Setup único</label>
+                                        <strong id="ue-roi-setup-lbl" class="font-mono text-amber-300">$250</strong>
+                                    </div>
+                                    <input id="ue-roi-setup" type="range" min="0" max="1000" step="50" value="250" oninput="pfUpdateExecRoi()" class="w-full accent-amber-400">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center text-[10.5px] mb-1">
+                                        <label for="ue-roi-margin" class="font-semibold text-slate-300">Margen bruto</label>
+                                        <strong id="ue-roi-margin-lbl" class="font-mono text-sky-300">75%</strong>
+                                    </div>
+                                    <input id="ue-roi-margin" type="range" min="40" max="90" step="5" value="75" oninput="pfUpdateExecRoi()" class="w-full accent-sky-400">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3.5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="pf-admin-kpi p-3.5">
+                                    <span class="text-[10.5px] font-semibold text-slate-400 block">MRR Proyectado (Mensual)</span>
+                                    <strong id="ue-roi-mrr" class="text-2xl font-extrabold font-mono text-emerald-400 block mt-0.5">$3,475</strong>
+                                    <span class="text-[10px] text-slate-500">Ingreso recurrente estimado / mes</span>
+                                </div>
+                                <div class="pf-admin-kpi p-3.5">
+                                    <span class="text-[10.5px] font-semibold text-slate-400 block">ARR Proyectado (Anual)</span>
+                                    <strong id="ue-roi-arr" class="text-2xl font-extrabold font-mono text-sky-300 block mt-0.5">$41,700</strong>
+                                    <span class="text-[10px] text-slate-500">MRR × 12 meses</span>
+                                </div>
+                                <div class="pf-admin-kpi p-3.5">
+                                    <span class="text-[10.5px] font-semibold text-slate-400 block">Ingreso Total Año 1 (incl. Setup)</span>
+                                    <strong id="ue-roi-y1" class="text-xl font-extrabold font-mono text-amber-300 block mt-0.5">$47,950</strong>
+                                    <span class="text-[10px] text-slate-500">Suscripciones + implementación</span>
+                                </div>
+                                <div class="pf-admin-kpi p-3.5">
+                                    <span class="text-[10.5px] font-semibold text-slate-400 block">Utilidad Bruta Estimada (Año 1)</span>
+                                    <strong id="ue-roi-gross" class="text-xl font-extrabold font-mono text-white block mt-0.5">$35,963</strong>
+                                    <span class="text-[10px] text-slate-500">Antes de ventas/impuestos</span>
+                                </div>
+                            </div>
+                            <div id="ue-roi-bars" class="p-3.5 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2.5"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Hoja de Ruta 30 / 60 / 90 días -->
+                <section id="ue-sec-roadmap" class="pf-admin-card p-5 space-y-3.5 scroll-mt-20">
                     <div>
-                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-code-branch text-amber-400 mr-1.5"></i>3. Opciones de Integración para Decisión de Dirección</h3>
-                        <p class="text-[11px] text-slate-400">Haz clic en una alternativa para preseleccionarla en el registro de decisión.</p>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-road text-sky-400 mr-1.5"></i>5. Hoja de Ruta de Unificación y Salida Comercial (30 / 60 / 90 Días)</h3>
+                        <p class="text-[11px] text-slate-400">Plan incremental de bajo riesgo para pasar de proyectos separados a ingresos recurrentes.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-xl bg-[#0d1110] border border-emerald-500/35 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-500/40">Fase 1 · Días 1–30</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">Piloto</span>
+                            </div>
+                            <strong class="text-white text-xs block">Conectar &amp; Validar Piloto</strong>
+                            <ul class="space-y-1 text-[10.5px] text-slate-300 list-disc list-inside leading-snug">
+                                <li>Acordar endpoint receptor y clave API entre PulseFlow y Umbrella CRM.</li>
+                                <li>Habilitar subcarpetas reales en Drive desde el servidor.</li>
+                                <li>Lanzar piloto controlado con 1–2 empresas reales.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#0d1110] border border-sky-500/35 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-sky-950 text-sky-300 border border-sky-500/40">Fase 2 · Días 31–60</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">Comercialización</span>
+                            </div>
+                            <strong class="text-white text-xs block">Centralizar Datos &amp; Vender Planes</strong>
+                            <ul class="space-y-1 text-[10.5px] text-slate-300 list-disc list-inside leading-snug">
+                                <li>Migrar módulos locales (catálogo, cobros, tareas) a base de datos compartida.</li>
+                                <li>Activar onboarding estandarizado y facturación recurrente SaaS.</li>
+                                <li>Definir acuerdos de soporte (SLA) y documentación comercial.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#0d1110] border border-violet-500/35 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-violet-950 text-violet-300 border border-violet-500/40">Fase 3 · Días 61–90</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">Escalamiento</span>
+                            </div>
+                            <strong class="text-white text-xs block">Escala Multi-Empresa &amp; Marca Blanca</strong>
+                            <ul class="space-y-1 text-[10.5px] text-slate-300 list-disc list-inside leading-snug">
+                                <li>Evaluar inicio de sesión único (SSO) si Dirección aprueba Opción B.</li>
+                                <li>Desplegar clientes bajo Marca Blanca y dominios propios.</li>
+                                <li>Automatizar flujos de posventa, reseñas y renovaciones.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Opciones de Integración + Transparencia + Checklist Go-To-Market -->
+                <section id="ue-sec-ready" class="space-y-4 scroll-mt-20">
+                    <div>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-code-branch text-amber-400 mr-1.5"></i>6. Alternativas de Integración y Estado Real de Preparación</h3>
+                        <p class="text-[11px] text-slate-400">Haz clic en la opción deseada para reflejarla automáticamente en el acta de decisión.</p>
                     </div>
                     <div id="ue-options-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
                         <button type="button" id="ue-opt-card-a" onclick="pfSelectExecOption('A')" class="pf-ue-opt-card">
@@ -11609,10 +12032,10 @@
                                 <strong class="text-white text-xs sm:text-sm">Opción A · Integración Modular (API)</strong>
                                 <span class="pf-ue-badge-rec px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0">Recomendada</span>
                             </div>
-                            <p class="text-[11px] text-slate-300 leading-relaxed">Cada aplicación mantiene su propio despliegue, pero intercambian clientes, cobros, cotizaciones, catálogo y reseñas en formato normalizado vía API / Webhooks.</p>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Cada plataforma conserva su despliegue independiente, intercambiando clientes, cobros, cotizaciones, catálogo y reseñas en esquema normalizado vía API / Webhooks.</p>
                             <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
-                                <div><strong class="text-emerald-400">Ventaja:</strong> bajo riesgo, despliegue rápido, sin reescribir código.</div>
-                                <div><strong class="text-amber-300">Requisito:</strong> acordar un endpoint receptor y API key entre ambos sistemas.</div>
+                                <div><strong class="text-emerald-400">Ventaja:</strong> salida comercial rápida, bajo riesgo y sin reescribir código.</div>
+                                <div><strong class="text-amber-300">Requisito:</strong> endpoint receptor y clave API acordados entre ambos equipos.</div>
                             </div>
                         </button>
                         <button type="button" id="ue-opt-card-b" onclick="pfSelectExecOption('B')" class="pf-ue-opt-card">
@@ -11620,10 +12043,10 @@
                                 <strong class="text-white text-xs sm:text-sm">Opción B · Fusión Total en 1 Plataforma</strong>
                                 <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/35 shrink-0">Mediano plazo</span>
                             </div>
-                            <p class="text-[11px] text-slate-300 leading-relaxed">Unificar base de datos central compartida, inicio de sesión único (SSO) y menú único con todos los módulos comerciales y administrativos juntos.</p>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Base de datos central única, inicio de sesión único (SSO) y menú integrado con operación comercial, IA y administración en una sola aplicación.</p>
                             <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
-                                <div><strong class="text-emerald-400">Ventaja:</strong> una sola aplicación, una sola base de usuarios y datos maestros.</div>
-                                <div><strong class="text-amber-300">Requisito:</strong> planificar migración de datos locales y unificación del stack.</div>
+                                <div><strong class="text-emerald-400">Ventaja:</strong> experiencia completamente unificada y gobierno único de datos.</div>
+                                <div><strong class="text-amber-300">Requisito:</strong> planificar migración de datos locales y convergencia técnica.</div>
                             </div>
                         </button>
                         <button type="button" id="ue-opt-card-c" onclick="pfSelectExecOption('C')" class="pf-ue-opt-card">
@@ -11631,49 +12054,62 @@
                                 <strong class="text-white text-xs sm:text-sm">Opción C · Mantener Separados</strong>
                                 <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0">Actual</span>
                             </div>
-                            <p class="text-[11px] text-slate-300 leading-relaxed">Operar PulseFlow y el CRM de tu compañero de forma independiente, trasladando información manualmente mediante archivos JSON o CSV cuando se requiera.</p>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Operar ambos sistemas por separado, trasladando información manualmente mediante archivos exportados JSON / CSV cuando se necesite.</p>
                             <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
                                 <div><strong class="text-emerald-400">Ventaja:</strong> cero esfuerzo técnico inmediato.</div>
-                                <div><strong class="text-rose-300">Riesgo:</strong> doble carga de datos, clientes desactualizados y errores manuales.</div>
+                                <div><strong class="text-rose-300">Riesgo:</strong> doble carga operativa, datos desfasados y menor valor de venta.</div>
                             </div>
                         </button>
                     </div>
+
+                    <!-- Checklist interactivo de salida al mercado (Go-To-Market) -->
+                    <div class="pf-admin-card p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-white text-sm"><i class="fa-solid fa-flag-checkered text-emerald-400 mr-1.5"></i>Checklist de Salida al Mercado (Go-To-Market)</h4>
+                                <p class="text-[11px] text-slate-400">Seguimiento ejecutivo para confirmar cuándo el producto unificado está listo para facturar a clientes.</p>
+                            </div>
+                            <span id="ue-gtm-pct" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-500/40">0%</span>
+                        </div>
+                        <div class="pf-progress-track"><div id="ue-gtm-bar" class="pf-progress-fill bg-emerald-500" style="width: 0%;"></div></div>
+                        <div id="ue-gtm-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+                    </div>
+
+                    <!-- Transparencia Técnica -->
+                    <div class="pf-admin-card p-5 space-y-3.5">
+                        <div>
+                            <h4 class="font-extrabold text-white text-sm"><i class="fa-solid fa-clipboard-check text-emerald-400 mr-1.5"></i>Diagnóstico Transparente de Madurez y Persistencia</h4>
+                            <p class="text-[11px] text-slate-400">Visibilidad clara sobre qué ya opera hoy en servidor y qué debe consolidarse antes de escalar ventas.</p>
+                        </div>
+                        <div id="ue-readiness-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
+                                <strong class="text-emerald-300 text-xs block"><i class="fa-solid fa-circle-check mr-1"></i>Ya operativo y normalizado</strong>
+                                <ul id="ue-readiness-ready-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                                <strong class="text-amber-300 text-xs block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Pendiente antes de producción masiva / fusión</strong>
+                                <ul id="ue-readiness-pending-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto pt-1">
+                            <table class="w-full text-left text-[11px] border-collapse">
+                                <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]">
+                                    <tr>
+                                        <th class="p-2.5">Módulo / Datos</th>
+                                        <th class="p-2.5">Almacenamiento actual</th>
+                                        <th class="p-2.5">Acción recomendada al unificar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ue-data-storage-table" class="divide-y divide-slate-800/80"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </section>
 
-                <!-- 4. Transparencia Técnica: Qué está listo vs Qué falta -->
-                <section class="pf-admin-card p-5 space-y-3.5">
-                    <div>
-                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-clipboard-check text-emerald-400 mr-1.5"></i>4. Estado Real de Madurez y Persistencia de Datos</h3>
-                        <p class="text-[11px] text-slate-400">Diagnóstico transparente para evitar sorpresas antes de aprobar la integración o fusión.</p>
-                    </div>
-                    <div id="ue-readiness-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
-                            <strong class="text-emerald-300 text-xs block"><i class="fa-solid fa-circle-check mr-1"></i>Ya listo y normalizado hoy</strong>
-                            <ul id="ue-readiness-ready-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
-                            <strong class="text-amber-300 text-xs block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Pendiente antes de fusión / producción total</strong>
-                            <ul id="ue-readiness-pending-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
-                        </div>
-                    </div>
-                    <div class="overflow-x-auto pt-1">
-                        <table class="w-full text-left text-[11px] border-collapse">
-                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]">
-                                <tr>
-                                    <th class="p-2.5">Módulo / Datos</th>
-                                    <th class="p-2.5">Dónde se guarda hoy</th>
-                                    <th class="p-2.5">Acción recomendada si se unen</th>
-                                </tr>
-                            </thead>
-                            <tbody id="ue-data-storage-table" class="divide-y divide-slate-800/80"></tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <!-- 5. Registro de Decisión de Dirección -->
-                <section class="pf-admin-card p-5 space-y-3 border-cyan-500/35">
+                <!-- 7. Registro de Decisión de Dirección -->
+                <section id="ue-sec-decision" class="pf-admin-card p-5 space-y-3 border-cyan-500/35 scroll-mt-20">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-signature text-cyan-400 mr-1.5"></i>5. Registro de Decisión de Dirección</h3>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-signature text-cyan-400 mr-1.5"></i>7. Registro de Decisión de Dirección General</h3>
                         <span id="ue-decision-saved-msg" class="text-[10.5px] font-semibold text-emerald-400 hidden">Decisión guardada ✓</span>
                     </div>
                     <form onsubmit="pfSaveExecutiveDecision(event)" class="space-y-3">
@@ -11692,8 +12128,8 @@
                                 <input id="ue-decision-by" type="text" placeholder="Ej. Dirección General" class="w-full rounded-xl px-3 py-2 border">
                             </div>
                             <div>
-                                <label for="ue-decision-owner" class="block font-semibold text-slate-300 mb-1">Responsable próximo paso</label>
-                                <input id="ue-decision-owner" type="text" placeholder="Equipo técnico / ambos devs" class="w-full rounded-xl px-3 py-2 border">
+                                <label for="ue-decision-owner" class="block font-semibold text-slate-300 mb-1">Responsable siguiente fase</label>
+                                <input id="ue-decision-owner" type="text" placeholder="Ej. Líderes de Ingeniería" class="w-full rounded-xl px-3 py-2 border">
                             </div>
                             <div>
                                 <label for="ue-decision-date" class="block font-semibold text-slate-300 mb-1">Fecha de revisión</label>
@@ -11701,8 +12137,8 @@
                             </div>
                         </div>
                         <div>
-                            <label for="ue-decision-notes" class="block font-semibold text-slate-300 mb-1">Acuerdos y observaciones de la reunión</label>
-                            <textarea id="ue-decision-notes" rows="3" placeholder="Escribe los criterios definidos con tu jefe y compañero (ej. fecha piloto, campos fiscales requeridos, prioridad de módulos)..." class="w-full rounded-xl p-2.5 border"></textarea>
+                            <label for="ue-decision-notes" class="block font-semibold text-slate-300 mb-1">Acuerdos, presupuesto y prioridades de lanzamiento</label>
+                            <textarea id="ue-decision-notes" rows="3" placeholder="Documenta los acuerdos definidos con Dirección (ej. fecha de piloto pagado, módulos prioritarios, metas de venta primer trimestre)..." class="w-full rounded-xl p-2.5 border"></textarea>
                         </div>
                         <div class="pf-ue-no-print flex flex-wrap items-center justify-end gap-2 pt-1">
                             <button type="button" onclick="pfCopyExecutiveSummary()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar acta para WhatsApp / Correo</span></button>
@@ -16747,6 +17183,7 @@
                 if (mb) mb.classList.toggle('pf-mbn-active', k === view);
             });
             if (view !== 'inbox') document.body.classList.remove('pf-mobile-chat-open');
+            if (view !== 'umbrella-eval') document.body.classList.remove('pf-present-mode');
         }
 
         // =====================================================================
@@ -30563,7 +31000,8 @@
                 mrr += Number(p.priceUsd || 0);
                 return `<tr class="border-b border-slate-800/80"><td class="p-2.5 font-bold text-white">${escapeHtml(tn.name)}</td><td class="p-2.5 text-emerald-300">${escapeHtml(p.name)}</td><td class="p-2.5 font-mono">${p.maxUsers} usr · ${p.maxChannels} ch</td><td class="p-2.5 font-mono text-right text-emerald-400">$${p.priceUsd}</td></tr>`;
             }).join('');
-            const mrrEl = document.getElementById('saas-mrr-total'); if (mrrEl) mrrEl.textContent = `$${mrr}/mes`;
+            const mrrEl = document.getElementById('saas-mrr-total'); if (mrrEl) mrrEl.textContent = `$${mrr.toLocaleString('en-US')}/mes`;
+            const arrEl = document.getElementById('saas-arr-total'); if (arrEl) arrEl.textContent = `$${(mrr * 12).toLocaleString('en-US')}/año`;
             const tbl = document.getElementById('saas-tenants-table');
             if (tbl) tbl.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]"><tr><th class="p-2.5">Empresa</th><th class="p-2.5">Plan</th><th class="p-2.5">Límites</th><th class="p-2.5 text-right">Mensualidad</th></tr></thead><tbody>${rows}</tbody></table>`;
             if (typeof pfRenderReviewsFeedbackPanel === 'function') pfRenderReviewsFeedbackPanel();
@@ -31807,7 +32245,9 @@
                 date: String(saved.date || new Date().toISOString().slice(0, 10)),
                 notes: String(saved.notes || ''),
                 coworkerNotes: String(saved.coworkerNotes || ''),
-                coworkerMods: (saved.coworkerMods && typeof saved.coworkerMods === 'object') ? saved.coworkerMods : null
+                coworkerMods: (saved.coworkerMods && typeof saved.coworkerMods === 'object') ? saved.coworkerMods : null,
+                roi: (saved.roi && typeof saved.roi === 'object') ? saved.roi : null,
+                gtm: (saved.gtm && typeof saved.gtm === 'object') ? saved.gtm : null
             };
         }
 
@@ -31955,7 +32395,7 @@
             if (pendUl) {
                 pendUl.innerHTML = [
                     'Migrar a base de datos central compartida los módulos que hoy guardan datos en el navegador (localStorage).',
-                    'Confirmar el endpoint receptor y la autenticación en el CRM de tu compañero (Umbrella).',
+                    'Confirmar el endpoint receptor y la clave de autenticación en Umbrella CRM (Back-Office).',
                     'Actualizar el archivo api/drive-bridge.js en el servidor para crear subcarpetas reales por parentId.',
                     'Si se aprueba Fusión Total (Opción B): definir inicio de sesión único (SSO) y base de datos única.',
                     'Verificar en Meta Developers el permiso whatsapp_business_management y META_APP_ID si falta publicar foto.'
@@ -31981,6 +32421,9 @@
             setV('ue-decision-date', d.date);
             setV('ue-decision-notes', d.notes);
             pfSyncExecOptionCards(d.decision);
+            if (typeof pfHydrateExecRoiInputs === 'function') pfHydrateExecRoiInputs(d.roi);
+            if (typeof pfUpdateExecRoi === 'function') pfUpdateExecRoi();
+            if (typeof pfRenderGtmChecklist === 'function') pfRenderGtmChecklist(d.gtm);
         }
         window.pfRenderExecutiveEvalView = pfRenderExecutiveEvalView;
 
@@ -31998,6 +32441,8 @@
                 notes: (document.getElementById('ue-decision-notes')?.value || '').trim(),
                 coworkerNotes: (document.getElementById('ue-coworker-notes')?.value || '').trim(),
                 coworkerMods: cwMods,
+                roi: pfReadExecRoiInputs(),
+                gtm: pfReadGtmCheckedMap(),
                 savedAt: new Date().toISOString()
             };
             try { localStorage.setItem(PF_EXEC_DECISION_KEY, JSON.stringify(data)); } catch (_) {}
@@ -32019,7 +32464,7 @@
                 .filter(m => d.coworkerMods ? Boolean(d.coworkerMods[m.id]) : m.checked)
                 .map(m => m.label);
             return [
-                'EVALUACIÓN EJECUTIVA · PULSEFLOW ENTERPRISE × UMBRELLA CRM',
+                'PROPUESTA EJECUTIVA & PLAN DE FUSIÓN · PULSEFLOW × UMBRELLA CRM',
                 `Fecha: ${d.date || new Date().toISOString().slice(0, 10)} | Empresa: ${s.tenantName}`,
                 `Estado: ${pfDecisionBadgeInfo(d.decision).text}`,
                 '',
@@ -32029,7 +32474,7 @@
                 `- Catálogo: ${s.catalog} SKUs | Cotizaciones PDF: ${s.quotes} | Cobros: ${s.payments}`,
                 `- Entradas KB/IA: ${s.kb} | Reseñas: ${s.reviews} (Promedio ★ ${s.avgStars})`,
                 '',
-                '2. MÓDULOS CONFIRMADOS DEL CRM COMPAÑERO (UMBRELLA):',
+                '2. MÓDULOS CONFIRMADOS DEL BACK-OFFICE (UMBRELLA CRM):',
                 cwLabels.length ? cwLabels.map(x => `- ${x}`).join('\n') : '- Por confirmar en reunión',
                 d.coworkerNotes ? `Notas: ${d.coworkerNotes}` : '',
                 '',
@@ -32038,7 +32483,7 @@
                 '- Opción B: Fusión total en una sola plataforma con base de datos y login único (SSO).',
                 '- Opción C: Mantener separados con carga manual JSON/CSV.',
                 '',
-                '4. PENDIENTES CLAVE:',
+                pfBuildRoiSummaryLines() + '\n\n4. PENDIENTES CLAVE:',
                 '- Centralizar módulos que hoy usan almacenamiento local del navegador.',
                 '- Definir endpoint receptor y API key en Umbrella CRM.',
                 '- Validar subcarpetas Drive en backend (api/drive-bridge.js).',
@@ -32057,6 +32502,183 @@
             setTimeout(() => { window.print(); }, 120);
         }
         window.pfPrintExecutiveEval = pfPrintExecutiveEval;
+
+
+        // =====================================================================
+        // v69 · COMERCIALIZACIÓN SAAS, ROI INTERACTIVO, GTM & MODO PRESENTACIÓN
+        // =====================================================================
+        const PF_GTM_ITEMS = [
+            { id: 'gtm_brand', label: 'Marca Blanca, colores y dominio definidos', defaultOk: true },
+            { id: 'gtm_plans', label: 'Planes comerciales ($49 / $99 / $199) validados', defaultOk: true },
+            { id: 'gtm_channels', label: 'Canales omnicanal (WA, TG, IG, Gmail, IA) operativos', defaultOk: true },
+            { id: 'gtm_pdf_bcv', label: 'Cotizador PDF (USD/EUR/BCV) + enlaces reseñas', defaultOk: true },
+            { id: 'gtm_api', label: 'Endpoint receptor y API Key acordados con Umbrella CRM', defaultOk: false },
+            { id: 'gtm_db', label: 'Migración de módulos locales a BD central compartida', defaultOk: false },
+            { id: 'gtm_pilot', label: 'Piloto pagado activo con 1–2 empresas cliente', defaultOk: false },
+            { id: 'gtm_sla', label: 'Contrato de servicio (SLA), soporte y onboarding listos', defaultOk: false }
+        ];
+
+        function pfSetSaasBillingView(mode) {
+            const annual = mode === 'annual';
+            const bM = document.getElementById('saas-bill-monthly');
+            const bA = document.getElementById('saas-bill-annual');
+            if (bM) bM.className = annual
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition';
+            if (bA) bA.className = annual
+                ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition'
+                : 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition';
+            const rows = [
+                ['basic', 49, 'Facturación mensual · sin permanencia'],
+                ['pro', 99, 'Facturación mensual · ahorro anual disponible'],
+                ['ent', 199, 'Facturación mensual · listo para integración ERP']
+            ];
+            rows.forEach(([k, base, mSub]) => {
+                const pEl = document.getElementById(`saas-price-${k}`);
+                const sEl = document.getElementById(`saas-sub-${k}`);
+                const discMo = Math.round(base * 0.85);
+                if (pEl) pEl.textContent = annual ? `$${discMo}` : `$${base}`;
+                if (sEl) sEl.textContent = annual
+                    ? `Pago anual: $${(discMo * 12).toLocaleString('en-US')}/año (ahorras $${((base - discMo) * 12).toLocaleString('en-US')})`
+                    : mSub;
+            });
+        }
+        window.pfSetSaasBillingView = pfSetSaasBillingView;
+
+        function pfTogglePresentMode(force) {
+            const next = typeof force === 'boolean' ? force : !document.body.classList.contains('pf-present-mode');
+            document.body.classList.toggle('pf-present-mode', next);
+            const btn = document.getElementById('ue-btn-present');
+            if (btn) btn.innerHTML = next
+                ? '<i class="fa-solid fa-compress"></i><span>Salir</span>'
+                : '<i class="fa-solid fa-expand"></i><span>Presentar</span>';
+            if (next) {
+                const el = document.getElementById('view-umbrella-eval');
+                if (el) el.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        window.pfTogglePresentMode = pfTogglePresentMode;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('pf-present-mode')) {
+                pfTogglePresentMode(false);
+            }
+        });
+
+        function pfScrollUeSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.pfScrollUeSection = pfScrollUeSection;
+
+        function pfReadExecRoiInputs() {
+            return {
+                clients: Number(document.getElementById('ue-roi-clients')?.value || 25),
+                plan: Number(document.getElementById('ue-roi-plan')?.value || 99),
+                addon: Number(document.getElementById('ue-roi-addon')?.value || 40),
+                setup: Number(document.getElementById('ue-roi-setup')?.value || 250),
+                margin: Number(document.getElementById('ue-roi-margin')?.value || 75)
+            };
+        }
+
+        function pfHydrateExecRoiInputs(roi) {
+            if (!roi || typeof roi !== 'object') return;
+            const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.value = String(val); };
+            set('ue-roi-clients', roi.clients);
+            set('ue-roi-plan', roi.plan);
+            set('ue-roi-addon', roi.addon);
+            set('ue-roi-setup', roi.setup);
+            set('ue-roi-margin', roi.margin);
+        }
+
+        function pfUpdateExecRoi() {
+            const r = pfReadExecRoiInputs();
+            const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+            const arpu = r.plan + r.addon;
+            const mrr = r.clients * arpu;
+            const arr = mrr * 12;
+            const y1 = arr + (r.clients * r.setup);
+            const gross = y1 * (r.margin / 100);
+
+            const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setT('ue-roi-clients-lbl', `${r.clients} empresas`);
+            setT('ue-roi-addon-lbl', `+$${r.addon}/mes`);
+            setT('ue-roi-setup-lbl', `$${r.setup}`);
+            setT('ue-roi-margin-lbl', `${r.margin}%`);
+            setT('ue-roi-mrr', fmt(mrr));
+            setT('ue-roi-arr', fmt(arr));
+            setT('ue-roi-y1', fmt(y1));
+            setT('ue-roi-gross', fmt(gross));
+
+            const bars = document.getElementById('ue-roi-bars');
+            if (bars) {
+                const maxArr = Math.max(1, arr * 1.5);
+                const row = (lbl, factor, color) => {
+                    const c = Math.max(1, Math.round(r.clients * factor));
+                    const a = c * arpu * 12;
+                    const w = Math.min(100, Math.round((a / maxArr) * 100));
+                    return `<div><div class="flex justify-between items-center text-[10.5px] mb-1"><span class="text-slate-300 font-semibold">${lbl} (${c} empresas · $${arpu}/mes)</span><strong class="font-mono text-white">${fmt(a)}/año</strong></div><div class="pf-progress-track"><div class="pf-progress-fill ${color}" style="width:${w}%"></div></div></div>`;
+                };
+                bars.innerHTML = `<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Comparativa de Escenarios (ARR Anual Proyectado)</div>` +
+                    row('Conservador (50%)', 0.5, 'bg-amber-400') +
+                    row('Meta Planificada (100%)', 1.0, 'bg-emerald-500') +
+                    row('Expansión Comercial (150%)', 1.5, 'bg-sky-400');
+            }
+        }
+        window.pfUpdateExecRoi = pfUpdateExecRoi;
+
+        function pfReadGtmCheckedMap() {
+            const map = {};
+            document.querySelectorAll('#ue-gtm-list input[data-gtm-id]').forEach(chk => {
+                map[chk.getAttribute('data-gtm-id')] = Boolean(chk.checked);
+            });
+            return map;
+        }
+
+        function pfSyncGtmProgress() {
+            const boxes = Array.from(document.querySelectorAll('#ue-gtm-list input[data-gtm-id]'));
+            const done = boxes.filter(b => b.checked).length;
+            const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+            const pctEl = document.getElementById('ue-gtm-pct');
+            const barEl = document.getElementById('ue-gtm-bar');
+            if (pctEl) pctEl.textContent = `${pct}% (${done}/${boxes.length})`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        }
+
+        function pfToggleGtmItem() {
+            pfSyncGtmProgress();
+            const d = pfLoadExecDecision();
+            d.gtm = pfReadGtmCheckedMap();
+            try { localStorage.setItem(PF_EXEC_DECISION_KEY, JSON.stringify(d)); } catch (_) {}
+        }
+        window.pfToggleGtmItem = pfToggleGtmItem;
+
+        function pfRenderGtmChecklist(savedMap) {
+            const box = document.getElementById('ue-gtm-list');
+            if (!box) return;
+            box.innerHTML = PF_GTM_ITEMS.map(item => {
+                const checked = savedMap ? Boolean(savedMap[item.id]) : item.defaultOk;
+                return `<label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#0d1110] border border-slate-800/90 hover:border-emerald-500/40 cursor-pointer text-[11px] text-slate-200 transition"><input type="checkbox" data-gtm-id="${item.id}" ${checked ? 'checked' : ''} onchange="pfToggleGtmItem()" class="accent-emerald-500 w-3.5 h-3.5 shrink-0"><span>${escapeHtml(item.label)}</span></label>`;
+            }).join('');
+            pfSyncGtmProgress();
+        }
+        window.pfRenderGtmChecklist = pfRenderGtmChecklist;
+
+        function pfBuildRoiSummaryLines() {
+            const r = pfReadExecRoiInputs();
+            const arpu = r.plan + r.addon;
+            const mrr = r.clients * arpu;
+            const arr = mrr * 12;
+            const gtmBoxes = Array.from(document.querySelectorAll('#ue-gtm-list input[data-gtm-id]'));
+            const gtmDone = gtmBoxes.filter(b => b.checked).length;
+            const gtmTxt = gtmBoxes.length ? `${Math.round((gtmDone / gtmBoxes.length) * 100)}% (${gtmDone}/${gtmBoxes.length})` : '—';
+            return [
+                'PROYECCIÓN COMERCIAL SAAS (ESTIMADA):',
+                `- Meta: ${r.clients} empresas | Ticket promedio: $${arpu}/mes (Base $${r.plan} + Suite +$${r.addon})`,
+                `- MRR proyectado: $${Math.round(mrr).toLocaleString('en-US')}/mes | ARR proyectado: $${Math.round(arr).toLocaleString('en-US')}/año`,
+                `- Preparación Go-To-Market: ${gtmTxt}`
+            ].join('\n');
+        }
 
         function pfBootPulseFlow() {
             if (window.__pfBootDone) return;
@@ -53292,7 +53914,7 @@
           ['audit', 'Historial Auditoría (Admin)', 'Registro de seguridad', 'fa-shield-halved text-amber-400'],
           ['reports', 'Reportes por Área (Admin)', 'Métricas ejecutivas', 'fa-chart-column text-violet-400'],
           ['saas', 'Administración SaaS (Admin)', 'Marca, pagos, webhooks e integración', 'fa-cubes text-cyan-400'],
-          ['umbrella-eval', 'Evaluación Fusión · Umbrella CRM (Admin)', 'Resumen ejecutivo y decisión para dirección', 'fa-briefcase text-cyan-400']
+          ['umbrella-eval', 'Plan de Fusión & ROI · Dirección (Admin)', 'Caso de negocio, calculadora MRR/ARR y hoja de ruta', 'fa-briefcase text-cyan-400']
         ];
         views.forEach(([vid, title, sub, icon]) => {
           if (can(vid)) list.push({ group: 'Módulos', label: title, sub, icon, run: () => switchView(vid) });
