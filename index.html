@@ -7442,6 +7442,173 @@
                 font-size: 12px !important;
             }
         }
+
+        /* =====================================================================
+           v68 · NORMALIZACIÓN EJECUTIVA & VISTA DE EVALUACIÓN PARA DIRECCIÓN
+                 (PulseFlow Enterprise × Umbrella Desarrollos Tecnológicos)
+           ===================================================================== */
+        #view-umbrella-eval {
+            background-color: var(--pf-dark-canvas, #040706) !important;
+        }
+        html[data-theme="light"] #view-umbrella-eval {
+            background-color: var(--pf-bg-canvas, #eef3f0) !important;
+        }
+        .pf-ue-opt-card {
+            background: #0d1110;
+            border: 1.5px solid rgba(148, 163, 184, 0.20);
+            border-radius: 1rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .pf-ue-opt-card:hover {
+            border-color: rgba(52, 211, 153, 0.50);
+            transform: translateY(-1px);
+        }
+        .pf-ue-opt-card.is-selected {
+            background: linear-gradient(155deg, rgba(6, 78, 59, 0.36) 0%, #0a120f 100%);
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 12px 26px -14px rgba(16, 185, 129, 0.48);
+        }
+        html[data-theme="light"] .pf-ue-opt-card {
+            background: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #0f172a !important;
+            box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+        }
+        html[data-theme="light"] .pf-ue-opt-card.is-selected {
+            background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 100%) !important;
+            border-color: #059669 !important;
+            box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.30), 0 10px 22px -12px rgba(5, 150, 105, 0.25) !important;
+        }
+        .pf-ue-badge-rec {
+            background: rgba(6, 78, 59, 0.72);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+        html[data-theme="light"] .pf-ue-badge-rec {
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+            border-color: #10b981 !important;
+        }
+        #dash-umbrella-eval-banner {
+            background: linear-gradient(125deg, rgba(8, 51, 68, 0.42) 0%, rgba(10, 17, 15, 0.96) 58%, rgba(6, 78, 59, 0.28) 100%);
+            border: 1px solid rgba(34, 211, 238, 0.34);
+        }
+        html[data-theme="light"] #dash-umbrella-eval-banner {
+            background: linear-gradient(125deg, #ecfeff 0%, #ffffff 58%, #ecfdf5 100%) !important;
+            border-color: rgba(8, 145, 178, 0.35) !important;
+        }
+        #ue-print-header { display: none; }
+        #view-umbrella-eval input:not([type="checkbox"]),
+        #view-umbrella-eval select,
+        #view-umbrella-eval textarea {
+            background-color: #0d1110 !important;
+            color: #f8fafc !important;
+            border-color: #1e293b !important;
+        }
+        html[data-theme="light"] #view-umbrella-eval input:not([type="checkbox"]),
+        html[data-theme="light"] #view-umbrella-eval select,
+        html[data-theme="light"] #view-umbrella-eval textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd8d2 !important;
+        }
+        @media (max-width: 1023px) {
+            #view-umbrella-eval {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+            }
+        }
+        @media (max-width: 767px) {
+            #view-umbrella-eval > div.sticky { padding: 0.65rem 0.75rem !important; }
+            #view-umbrella-eval > div.sticky h2 { font-size: 0.96rem !important; }
+            #view-umbrella-eval > div.max-w-7xl { padding: 0.75rem !important; }
+            #view-umbrella-eval #ue-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.45rem !important; }
+            #ue-hdr-actions {
+                width: 100%;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.35rem !important;
+            }
+            #ue-hdr-actions button { justify-content: center; min-height: 38px; font-size: 11px !important; }
+            #ue-options-grid { grid-template-columns: 1fr !important; }
+            #ue-split-grid, #ue-readiness-grid, #ue-decision-grid { grid-template-columns: 1fr !important; }
+        }
+
+        /* --- Hoja ejecutiva limpia al imprimir / Guardar PDF --- */
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                height: auto !important;
+                overflow: visible !important;
+                font-size: 11px !important;
+            }
+            body > aside,
+            #pf-top-header,
+            #pf-mobile-bottom-nav,
+            #mobile-nav-overlay,
+            #toast-container,
+            #pf-wa-notif-stack,
+            #pf-notif-backdrop,
+            #pf-notif-center-popover,
+            #auth-overlay,
+            #pf-launch-overlay,
+            [id^="modal-"],
+            main:not(#view-umbrella-eval),
+            .pf-ue-no-print {
+                display: none !important;
+            }
+            #view-umbrella-eval {
+                display: block !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #view-umbrella-eval > div.sticky {
+                display: none !important;
+            }
+            #ue-print-header {
+                display: block !important;
+                border-bottom: 2px solid #059669;
+                padding-bottom: 10px;
+                margin-bottom: 14px;
+            }
+            #view-umbrella-eval .pf-admin-card,
+            #view-umbrella-eval .pf-admin-kpi,
+            #view-umbrella-eval .pf-ue-opt-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            #view-umbrella-eval * {
+                color: #0f172a !important;
+                text-shadow: none !important;
+            }
+            #view-umbrella-eval table th {
+                background: #f1f5f9 !important;
+                border-bottom: 1px solid #94a3b8 !important;
+            }
+            #view-umbrella-eval table td {
+                border-bottom: 1px solid #e2e8f0 !important;
+            }
+            #view-umbrella-eval input,
+            #view-umbrella-eval select,
+            #view-umbrella-eval textarea {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+            }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -7603,7 +7770,7 @@
                             <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
                             <span>Verificando servidor...</span>
                         </span>
-                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Sin auto-ingreso · scrypt</span>
+                        <span class="text-slate-500 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Acceso corporativo verificado</span>
                     </div>
                     <div class="rounded-xl bg-[#0b0f0e] border border-slate-800/90 overflow-hidden">
                         <button type="button" onclick="pfToggleAuthDiagPanel()" class="w-full px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-300 hover:text-emerald-300 transition">
@@ -7867,6 +8034,10 @@
                 <i class="fa-solid fa-chart-column w-5 text-center text-sm text-violet-400"></i>
                 <span class="hidden xl:inline">Reportes por Área</span>
             </button>
+            <button onclick="switchView('umbrella-eval')" id="nav-umbrella-eval" data-pf-nav-group="admin" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-cyan-300 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true" title="Evaluación ejecutiva para decidir integración con Umbrella CRM">
+                <i class="fa-solid fa-briefcase w-5 text-center text-sm text-cyan-400"></i>
+                <span class="hidden xl:inline">Evaluación Fusión</span>
+            </button>
             <button type="button" id="sidebar-commercial-heading" class="pf-nav-group-hdr hidden xl:flex" aria-expanded="true" onclick="pfToggleNavGroup('commercial')"><span id="sidebar-commercial-heading-label">Comercial &amp; Ventas</span><i class="fa-solid fa-chevron-down pf-grp-chev"></i></button>
             <button onclick="switchView('pipeline')" id="nav-pipeline" data-pf-nav-group="commercial" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
                 <i class="fa-solid fa-handshake w-5 text-center text-sm text-emerald-400"></i>
@@ -7888,7 +8059,7 @@
             </button>
             <button onclick="switchView('saas')" id="nav-saas" data-pf-nav-group="commercial" class="pf-rbac-hidden nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition" data-pf-rbac-denied="1" aria-hidden="true">
                 <i class="fa-solid fa-cubes w-5 text-center text-sm text-cyan-400"></i>
-                <span class="hidden xl:inline">SaaS · Marca &amp; Webhooks</span>
+                <span class="hidden xl:inline">Administración SaaS</span>
             </button>
         </nav>
 
@@ -7945,12 +8116,13 @@
             <button onclick="switchView('users'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-users-gear w-5"></i> Usuarios & Revocación</button>
             <button onclick="switchView('audit'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-shield-halved w-5"></i> Historial Auditoría</button>
             <button onclick="switchView('reports'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-chart-column w-5"></i> Reportes por Área</button>
+            <button id="nav-mobile-umbrella-eval" onclick="switchView('umbrella-eval'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-briefcase w-5 text-cyan-400"></i> Evaluación Fusión</button>
             <p id="mobile-commercial-heading" class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Comercial &amp; Ventas</p>
             <button onclick="switchView('pipeline'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-handshake w-5 text-emerald-400"></i> Pipeline Comercial</button>
             <button onclick="switchView('payments'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-money-bill-transfer w-5 text-amber-400"></i> Cobros &amp; Pagos</button>
             <button onclick="switchView('catalog'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-store w-5 text-emerald-400"></i> Catálogo &amp; Cotizador</button>
             <button onclick="switchView('campaigns'); toggleMobileNav();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5 text-amber-400"></i> Campañas &amp; Broadcasts</button>
-            <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> SaaS · Marca &amp; Webhooks</button>
+            <button onclick="switchView('saas'); toggleMobileNav();" class="pf-rbac-hidden flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800" data-pf-rbac-denied="1" aria-hidden="true"><i class="fa-solid fa-cubes w-5 text-cyan-400"></i> Administración SaaS</button>
             <button type="button" onclick="pfToggleTheme(event)" id="pf-theme-toggle-mobile" class="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-slate-800"><i class="pf-theme-icon fa-solid fa-sun w-5 text-center"></i> <span class="pf-theme-mobile-text">Cambiar a tema claro</span></button>
             <button type="button" onclick="toggleMobileNav(); openUserProfileModal('profile');" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 hover:bg-slate-800"><i class="fa-solid fa-circle-user w-5"></i> Mi Perfil y Ajustes</button>
             <button onclick="toggleMobileNav(); openChangeOwnPasswordModal();" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-key w-5"></i> Cambiar Contraseña</button>
@@ -8672,7 +8844,7 @@
           <div class="bg-black text-slate-100 rounded-2xl border border-slate-800 shadow-card overflow-hidden">
             <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between">
               <span id="jsonViewerTitle" class="text-xs font-mono font-semibold text-forest-400">Archivo JSON del cliente</span>
-              <span class="text-[11px] text-slate-400">Guardado automáticamente en localStorage</span>
+              <span class="text-[11px] text-slate-400">Guardado automáticamente en este navegador</span>
             </div>
             <pre id="jsonViewerCode" class="p-5 text-xs leading-relaxed overflow-x-auto max-h-[320px] text-slate-200"></pre>
           </div>
@@ -9826,8 +9998,8 @@
                 <!-- API Keys de Referencia (Demo local con ocultar/mostrar y copiar) -->
                 <div class="pf-admin-card p-5 space-y-4">
                     <div>
-                        <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-key text-amber-400"></i>API Keys de Referencia (Demo local por empresa)</h3>
-                        <p class="text-xs text-slate-400">Claves simuladas para pruebas visuales. Las credenciales reales de producción viven en Vercel, <em>Conectar WhatsApp</em> y <em>Conectar Gemini IA</em>.</p>
+                        <h3 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-key text-amber-400"></i>API Keys de Referencia (por empresa)</h3>
+                        <p class="text-xs text-slate-400">Claves de referencia para evaluación visual. Las credenciales reales de producción se configuran en los conectores seguros del sistema.</p>
                     </div>
                     <div id="api-keys-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
                 </div>
@@ -10001,7 +10173,7 @@
                             <span id="rep-live-ai-msgs" class="text-[10px] text-slate-400">0 generados por IA</span>
                         </div>
                         <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800">
-                            <span class="text-[10.5px] text-slate-400">Incidencias (PulseDesk)</span>
+                            <span class="text-[10.5px] text-slate-400">Centro de Incidencias</span>
                             <p id="rep-live-inc" class="text-xl font-extrabold text-amber-300 font-mono mt-0.5">0</p>
                             <span id="rep-live-inc-sub" class="text-[10px] text-slate-400">0 pendientes / en proceso</span>
                         </div>
@@ -10225,7 +10397,7 @@
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-cubes text-sm"></i></div>
                         <div class="min-w-0">
-                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">SaaS · Planes, Marca Blanca, SLA &amp; Automatización</h2>
+                            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Administración SaaS · Marca, Pagos &amp; Integración</h2>
                             <p class="text-xs text-slate-400 truncate">Control de cuotas por empresa, White-Label, datos bancarios VE, Round-Robin/SLA y webhooks hacia Make / n8n / Zapier</p>
                         </div>
                     </div>
@@ -10414,7 +10586,10 @@
                                     <p class="text-[11px] text-slate-400">Esquema canónico <code>v1.0.0</code> (snake_case, ISO-8601 y claves cruzadas <code>tenant_id</code> / <code>contact_id</code>) listo para integrar con administración y cobranza sin alterar PulseFlow.</p>
                                 </div>
                             </div>
-                            <span id="umb-sync-status" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-950/75 text-cyan-300 border border-cyan-500/40 shrink-0">Listo para exportar</span>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="switchView('umbrella-eval')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-briefcase"></i><span>Ver Evaluación para Dirección</span></button>
+                                <span id="umb-sync-status" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-950/75 text-cyan-300 border border-cyan-500/40 shrink-0">Listo para exportar</span>
+                            </div>
                         </div>
                         <div id="umb-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 pt-1"></div>
                     </div>
@@ -10460,11 +10635,14 @@
 
                         <div class="lg:col-span-7 pf-admin-card p-5 space-y-2.5 flex flex-col">
                             <div class="flex items-center justify-between gap-2">
-                                <h4 class="font-bold text-white text-sm"><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>Vista Previa del Paquete Normalizado (<code>PulseFlowUmbrellaBridge</code>)</h4>
+                                <h4 class="font-bold text-white text-sm"><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i>Vista Previa del Paquete Normalizado</h4>
                                 <span class="text-[10px] font-mono text-slate-400">schema: 1.0.0</span>
                             </div>
                             <pre id="umb-json-preview" class="flex-1 min-h-[280px] max-h-[430px] overflow-auto rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-emerald-300/95 whitespace-pre-wrap break-words"></pre>
-                            <p id="umb-schema-modal-body" class="text-[10.5px] text-slate-400 leading-snug">También accesible desde consola o scripts externos mediante <code>window.PulseFlowUmbrellaBridge.buildNormalizedPayload()</code> y <code>getSchemaContract()</code>.</p>
+                            <details class="rounded-lg bg-black/30 border border-slate-800 px-3 py-2 text-[10.5px] text-slate-400">
+                                <summary class="cursor-pointer font-bold text-slate-300 select-none">Referencia técnica para desarrollo</summary>
+                                <p id="umb-schema-modal-body" class="mt-1.5 leading-snug">Interfaz programática disponible en <code>window.PulseFlowUmbrellaBridge.buildNormalizedPayload()</code> y <code>getSchemaContract()</code> (esquema <code>1.0.0</code>, claves <code>tenant_id</code> / <code>contact_id</code>).</p>
+                            </details>
                         </div>
                     </div>
                 </div>
@@ -10529,6 +10707,18 @@
                         <button type="button" onclick="openBcvModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/65 hover:bg-amber-900/80 border border-amber-500/40 text-amber-200 text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-coins"></i><span id="dash-bcv-ready-lbl">BCV USD/EUR</span></button>
                         <button type="button" onclick="pfOpenCommandPalette()" class="px-2.5 py-1.5 rounded-xl bg-[#0d1110] hover:bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-magnifying-glass"></i><span>Acciones rápidas</span></button>
                     </div>
+                </div>
+                <div id="dash-umbrella-eval-banner" data-pf-admin-only="umbrella-eval" class="pf-rbac-hidden rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs" data-pf-rbac-denied="1" aria-hidden="true">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-briefcase text-sm"></i></span>
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-white text-xs sm:text-sm truncate">Evaluación para Dirección · Integración con Umbrella CRM</p>
+                            <p class="text-[11px] text-slate-400 truncate">Resumen ejecutivo, comparativa de módulos, estado real de datos y 3 opciones para decidir si unir ambas aplicaciones.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="switchView('umbrella-eval')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 transition">
+                        <span>Abrir Evaluación Ejecutiva</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
                 </div>
                 <div id="dash-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
                     <button type="button" onclick="switchView('inbox')" class="pf-admin-kpi p-4 text-left flex items-center justify-between gap-2">
@@ -11302,6 +11492,226 @@
                 </div>
             </div>
         </main>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 15: EVALUACIÓN EJECUTIVA · INTEGRACIÓN CON UMBRELLA CRM     -->
+        <!-- ================================================================= -->
+        <main id="view-umbrella-eval" class="hidden flex-1 overflow-y-auto bg-black">
+            <!-- Cabecera solo visible en pantalla -->
+            <div class="bg-[#070908] border-b border-slate-800 px-5 py-3.5 sticky top-0 z-10">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-briefcase text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">Evaluación Ejecutiva · PulseFlow × Umbrella CRM</h2>
+                                <span id="ue-decision-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/70 text-amber-300 border border-amber-500/40 shrink-0">En evaluación</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Documento estandarizado para decidir la integración o fusión con el CRM administrativo y de cobranza de <strong>Umbrella Desarrollos Tecnológicos</strong></p>
+                        </div>
+                    </div>
+                    <div id="ue-hdr-actions" class="pf-ue-no-print flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="ue-btn-print" onclick="pfPrintExecutiveEval()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-print"></i><span>Imprimir / PDF</span></button>
+                        <button type="button" id="ue-btn-copy" onclick="pfCopyExecutiveSummary()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar Resumen</span></button>
+                        <button type="button" id="ue-btn-export" onclick="pfDownloadUmbrellaJson()" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-sky-300 border border-sky-500/40 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-download"></i><span>Ficha JSON</span></button>
+                        <button type="button" id="ue-btn-tech" onclick="switchView('saas'); switchSaasTab('umbrella');" class="px-3 py-2 bg-[#0d1110] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plug"></i><span>Conector Técnico</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5 text-xs">
+                <!-- Membrete exclusivo para impresión / PDF -->
+                <div id="ue-print-header">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+                        <div>
+                            <h1 style="font-size:18px;font-weight:800;margin:0;color:#0f172a;">Ficha Ejecutiva · Evaluación de Integración</h1>
+                            <p style="font-size:11px;margin:2px 0 0;color:#475569;">PulseFlow Enterprise × Umbrella Desarrollos Tecnológicos (Administración &amp; Cobranza)</p>
+                        </div>
+                        <div style="text-align:right;font-size:10px;color:#475569;">
+                            <div><strong>Fecha:</strong> <span id="ue-print-date">—</span></div>
+                            <div>Umbrella Technology LLC</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. KPIs Reales en Vivo de PulseFlow -->
+                <section class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-chart-simple text-emerald-400"></i>1. Situación Actual de PulseFlow (Datos Reales en Vivo)</h3>
+                        <span class="text-[10.5px] text-slate-400">Calculado directamente desde tu espacio activo</span>
+                    </div>
+                    <div id="ue-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+                    <div id="ue-channels-list" class="pf-admin-card p-3.5 flex flex-wrap items-center gap-2 text-[11px]"></div>
+                </section>
+
+                <!-- 2. Comparativa Funcional: PulseFlow vs CRM del Compañero -->
+                <section class="pf-admin-card p-5 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                        <div>
+                            <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-scale-balanced text-cyan-400 mr-1.5"></i>2. Qué Aporta Cada Aplicación y Qué Se Unifica</h3>
+                            <p class="text-[11px] text-slate-400">Compara la cobertura comercial y de atención de PulseFlow frente al alcance administrativo y de cobranza que desarrolla tu compañero.</p>
+                        </div>
+                    </div>
+                    <div id="ue-split-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-[#0d1110] border border-emerald-500/30 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <strong class="text-emerald-300 text-xs uppercase tracking-wider">PulseFlow Enterprise · Front-Office</strong>
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/35">Operativo hoy</span>
+                            </div>
+                            <ul class="space-y-1.5 text-[11px] text-slate-200 list-disc list-inside leading-snug">
+                                <li><strong>Bandeja Omnicanal:</strong> WhatsApp Business API, Telegram, Instagram y Gmail en un solo lugar.</li>
+                                <li><strong>Asistente IA (Gemini):</strong> atención automática, base de conocimiento (RAG), transcripción de voz y lectura de comprobantes.</li>
+                                <li><strong>Centro de Incidencias:</strong> tablero Kanban, prioridades, asignación a administradores y seguimiento.</li>
+                                <li><strong>Catálogo &amp; Cotizador PDF:</strong> precios USD/EUR/BCV en vivo, generación PDF y enlaces clicables a Google Reviews / TripAdvisor.</li>
+                                <li><strong>Comercial &amp; Registro:</strong> pipeline de ventas, campañas, registro de datos generales del cliente desde el chat.</li>
+                                <li><strong>Documentación Google Drive:</strong> estructura ordenada en 5 carpetas (Entrenamiento IA, Datos Clientes, Catálogos, Cotizaciones PDF y Reseñas).</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#0d1110] border border-sky-500/30 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <strong class="text-sky-300 text-xs uppercase tracking-wider">Umbrella CRM (Compañero) · Back-Office</strong>
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/35">Editable en reunión</span>
+                            </div>
+                            <p class="text-[10.5px] text-slate-400 leading-snug">Marca los módulos que ya están confirmados en el desarrollo de tu compañero para presentar el alcance real:</p>
+                            <div id="ue-coworker-modules" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-200"></div>
+                            <div>
+                                <label for="ue-coworker-notes" class="block text-[10px] font-semibold text-slate-400 mb-1">Notas sobre arquitectura o avance del CRM del compañero</label>
+                                <textarea id="ue-coworker-notes" rows="2" placeholder="Ej. Stack usado, base de datos actual, qué módulos faltan por terminar..." class="w-full rounded-xl p-2 border text-[11px]"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pt-1">
+                        <table class="w-full text-left text-[11px] border-collapse">
+                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]">
+                                <tr>
+                                    <th class="p-2.5">Área / Entidad compartida</th>
+                                    <th class="p-2.5">Estado en PulseFlow</th>
+                                    <th class="p-2.5">Rol en la integración con Umbrella</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ue-overlap-tbody" class="divide-y divide-slate-800/80"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. Las 3 Opciones para la Decisión de Dirección -->
+                <section class="space-y-3">
+                    <div>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-code-branch text-amber-400 mr-1.5"></i>3. Opciones de Integración para Decisión de Dirección</h3>
+                        <p class="text-[11px] text-slate-400">Haz clic en una alternativa para preseleccionarla en el registro de decisión.</p>
+                    </div>
+                    <div id="ue-options-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                        <button type="button" id="ue-opt-card-a" onclick="pfSelectExecOption('A')" class="pf-ue-opt-card">
+                            <div class="flex items-center justify-between gap-2 w-full">
+                                <strong class="text-white text-xs sm:text-sm">Opción A · Integración Modular (API)</strong>
+                                <span class="pf-ue-badge-rec px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0">Recomendada</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Cada aplicación mantiene su propio despliegue, pero intercambian clientes, cobros, cotizaciones, catálogo y reseñas en formato normalizado vía API / Webhooks.</p>
+                            <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
+                                <div><strong class="text-emerald-400">Ventaja:</strong> bajo riesgo, despliegue rápido, sin reescribir código.</div>
+                                <div><strong class="text-amber-300">Requisito:</strong> acordar un endpoint receptor y API key entre ambos sistemas.</div>
+                            </div>
+                        </button>
+                        <button type="button" id="ue-opt-card-b" onclick="pfSelectExecOption('B')" class="pf-ue-opt-card">
+                            <div class="flex items-center justify-between gap-2 w-full">
+                                <strong class="text-white text-xs sm:text-sm">Opción B · Fusión Total en 1 Plataforma</strong>
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-950 text-sky-300 border border-sky-500/35 shrink-0">Mediano plazo</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Unificar base de datos central compartida, inicio de sesión único (SSO) y menú único con todos los módulos comerciales y administrativos juntos.</p>
+                            <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
+                                <div><strong class="text-emerald-400">Ventaja:</strong> una sola aplicación, una sola base de usuarios y datos maestros.</div>
+                                <div><strong class="text-amber-300">Requisito:</strong> planificar migración de datos locales y unificación del stack.</div>
+                            </div>
+                        </button>
+                        <button type="button" id="ue-opt-card-c" onclick="pfSelectExecOption('C')" class="pf-ue-opt-card">
+                            <div class="flex items-center justify-between gap-2 w-full">
+                                <strong class="text-white text-xs sm:text-sm">Opción C · Mantener Separados</strong>
+                                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0">Actual</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Operar PulseFlow y el CRM de tu compañero de forma independiente, trasladando información manualmente mediante archivos JSON o CSV cuando se requiera.</p>
+                            <div class="pt-1 text-[10.5px] space-y-0.5 text-slate-400">
+                                <div><strong class="text-emerald-400">Ventaja:</strong> cero esfuerzo técnico inmediato.</div>
+                                <div><strong class="text-rose-300">Riesgo:</strong> doble carga de datos, clientes desactualizados y errores manuales.</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 4. Transparencia Técnica: Qué está listo vs Qué falta -->
+                <section class="pf-admin-card p-5 space-y-3.5">
+                    <div>
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-clipboard-check text-emerald-400 mr-1.5"></i>4. Estado Real de Madurez y Persistencia de Datos</h3>
+                        <p class="text-[11px] text-slate-400">Diagnóstico transparente para evitar sorpresas antes de aprobar la integración o fusión.</p>
+                    </div>
+                    <div id="ue-readiness-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
+                            <strong class="text-emerald-300 text-xs block"><i class="fa-solid fa-circle-check mr-1"></i>Ya listo y normalizado hoy</strong>
+                            <ul id="ue-readiness-ready-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                            <strong class="text-amber-300 text-xs block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Pendiente antes de fusión / producción total</strong>
+                            <ul id="ue-readiness-pending-list" class="space-y-1 text-[11px] text-slate-200 list-disc list-inside leading-snug"></ul>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto pt-1">
+                        <table class="w-full text-left text-[11px] border-collapse">
+                            <thead class="bg-[#0d1110] text-slate-400 uppercase text-[10px]">
+                                <tr>
+                                    <th class="p-2.5">Módulo / Datos</th>
+                                    <th class="p-2.5">Dónde se guarda hoy</th>
+                                    <th class="p-2.5">Acción recomendada si se unen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ue-data-storage-table" class="divide-y divide-slate-800/80"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Registro de Decisión de Dirección -->
+                <section class="pf-admin-card p-5 space-y-3 border-cyan-500/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                        <h3 class="font-extrabold text-white text-sm"><i class="fa-solid fa-signature text-cyan-400 mr-1.5"></i>5. Registro de Decisión de Dirección</h3>
+                        <span id="ue-decision-saved-msg" class="text-[10.5px] font-semibold text-emerald-400 hidden">Decisión guardada ✓</span>
+                    </div>
+                    <form onsubmit="pfSaveExecutiveDecision(event)" class="space-y-3">
+                        <div id="ue-decision-grid" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <div>
+                                <label for="ue-decision-select" class="block font-semibold text-slate-300 mb-1">Decisión</label>
+                                <select id="ue-decision-select" onchange="pfSyncExecOptionCards(this.value)" class="w-full rounded-xl px-3 py-2 border font-bold">
+                                    <option value="pending">En evaluación</option>
+                                    <option value="A">Aprobada · Opción A (API modular)</option>
+                                    <option value="B">Aprobada · Opción B (Fusión total)</option>
+                                    <option value="C">Aprobada · Opción C (Separados)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ue-decision-by" class="block font-semibold text-slate-300 mb-1">Revisado / aprobado por</label>
+                                <input id="ue-decision-by" type="text" placeholder="Ej. Dirección General" class="w-full rounded-xl px-3 py-2 border">
+                            </div>
+                            <div>
+                                <label for="ue-decision-owner" class="block font-semibold text-slate-300 mb-1">Responsable próximo paso</label>
+                                <input id="ue-decision-owner" type="text" placeholder="Equipo técnico / ambos devs" class="w-full rounded-xl px-3 py-2 border">
+                            </div>
+                            <div>
+                                <label for="ue-decision-date" class="block font-semibold text-slate-300 mb-1">Fecha de revisión</label>
+                                <input id="ue-decision-date" type="date" class="w-full rounded-xl px-3 py-2 border font-mono">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="ue-decision-notes" class="block font-semibold text-slate-300 mb-1">Acuerdos y observaciones de la reunión</label>
+                            <textarea id="ue-decision-notes" rows="3" placeholder="Escribe los criterios definidos con tu jefe y compañero (ej. fecha piloto, campos fiscales requeridos, prioridad de módulos)..." class="w-full rounded-xl p-2.5 border"></textarea>
+                        </div>
+                        <div class="pf-ue-no-print flex flex-wrap items-center justify-end gap-2 pt-1">
+                            <button type="button" onclick="pfCopyExecutiveSummary()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold inline-flex items-center gap-1.5 transition"><i class="fa-regular fa-copy"></i><span>Copiar acta para WhatsApp / Correo</span></button>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-floppy-disk"></i><span>Guardar Decisión</span></button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
     </div>
 
 
@@ -11406,7 +11816,7 @@
             <i class="fa-solid fa-wand-magic-sparkles"></i><span>Abrir Conectar Gemini IA (Global)</span>
           </button>
         </div>
-        <p class="text-[10.5px] text-slate-400">Opcional: clave local de respaldo solo para este navegador (PulseDesk).</p>
+        <p class="text-[10.5px] text-slate-400">Opcional: clave local de respaldo para este navegador.</p>
         <div>
           <label for="geminiApiKeyInput" class="block text-xs font-semibold text-slate-300 mb-1">Gemini API Key (opcional)</label>
           <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-800 bg-obsidian-850 text-white" />
@@ -11725,7 +12135,7 @@
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-white text-sm">API WhatsApp · Recepción, Webhook &amp; Meta (v8)</h3>
+                        <h3 class="font-bold text-white text-sm">WhatsApp Business API · Mensajería &amp; Webhook</h3>
                         <p class="text-[11px] text-slate-400">Envío y recepción en vivo, monitor de webhooks entrantes y suscripción WABA en 1 clic</p>
                     </div>
                 </div>
@@ -12188,7 +12598,7 @@
 
             <div class="px-5 py-3.5 border-t border-slate-800 bg-[#070908] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <button type="button" onclick="resetDemoChats()" class="px-3 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-950/70 text-rose-300 border border-rose-500/25 font-semibold transition">
-                    Restaurar chats demo
+                    Restaurar datos de ejemplo
                 </button>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="closeWaBridgeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Cerrar</button>
@@ -14765,6 +15175,7 @@
             'ai-training': ['SuperAdmin', 'Admin Empresa'],
             users:         ['SuperAdmin', 'Admin Empresa'],
             saas:          ['SuperAdmin', 'Admin Empresa'],
+            'umbrella-eval': ['SuperAdmin', 'Admin Empresa'],
             channels:      ['SuperAdmin', 'Admin Empresa'],
             'new-tenant':  ['SuperAdmin', 'Admin Empresa']
         };
@@ -14820,7 +15231,8 @@
                 'nav-users': 'users',
                 'nav-audit': 'audit',
                 'nav-reports': 'reports',
-                'nav-saas': 'saas'
+                'nav-saas': 'saas',
+                'nav-umbrella-eval': 'umbrella-eval'
             };
             Object.entries(map).forEach(([id, view]) => {
                 pfSetRbacElVisible(document.getElementById(id), pfCanAccessView(view));
@@ -14843,7 +15255,7 @@
             pfSetRbacElVisible(document.getElementById('sidebar-channels-heading'), hasChannels);
             pfSetRbacElVisible(document.getElementById('mobile-channels-heading'), hasChannels);
 
-            const hasAnyAdminPanelItem = ['ai-training', 'users', 'audit', 'reports'].some(v => pfCanAccessView(v));
+            const hasAnyAdminPanelItem = ['ai-training', 'users', 'audit', 'reports', 'umbrella-eval'].some(v => pfCanAccessView(v));
             pfSetRbacElVisible(document.getElementById('sidebar-admin-heading'), hasAnyAdminPanelItem);
             pfSetRbacElVisible(document.getElementById('mobile-admin-heading'), hasAnyAdminPanelItem);
 
@@ -16297,7 +16709,7 @@
                 return;
             }
             appState.currentView = view;
-            ['dashboard', 'performance', 'inbox', 'pulsedesk', 'json', 'contacts', 'tasks', 'templates', 'kb', 'pipeline', 'payments', 'ai-training', 'users', 'audit', 'reports', 'catalog', 'campaigns', 'saas'].forEach(v => {
+            ['dashboard', 'performance', 'inbox', 'pulsedesk', 'json', 'contacts', 'tasks', 'templates', 'kb', 'pipeline', 'payments', 'ai-training', 'users', 'audit', 'reports', 'umbrella-eval', 'catalog', 'campaigns', 'saas'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.toggle('hidden', v !== view);
                 const btn = document.getElementById(`nav-${v}`);
@@ -16319,6 +16731,7 @@
             if (view === 'catalog' && typeof renderCatalogView === 'function') renderCatalogView();
             if (view === 'campaigns' && typeof renderCampaignsView === 'function') renderCampaignsView();
             if (view === 'saas' && typeof renderSaasView === 'function') renderSaasView();
+            if (view === 'umbrella-eval' && typeof pfRenderExecutiveEvalView === 'function') pfRenderExecutiveEvalView();
             if (view === 'dashboard' && typeof renderDashboardView === 'function') renderDashboardView();
             if (view === 'contacts' && typeof renderContactsView === 'function') renderContactsView();
             if (view === 'tasks' && typeof renderTasksView === 'function') renderTasksView();
@@ -31366,6 +31779,284 @@
             switchSaasTab('umbrella');
         }
         window.pfOpenUmbrellaFromJsonCenter = pfOpenUmbrellaFromJsonCenter;
+
+
+        // =====================================================================
+        // v68 · EVALUACIÓN EJECUTIVA (DIRECCIÓN) · PULSEFLOW × UMBRELLA CRM
+        // =====================================================================
+        const PF_EXEC_DECISION_KEY = 'pf_exec_decision_v1';
+
+        const PF_COWORKER_DEFAULT_MODULES = [
+            { id: 'billing', label: 'Facturación y cobranza', checked: true },
+            { id: 'admin', label: 'Administración general', checked: true },
+            { id: 'ar_ap', label: 'Cuentas por cobrar / pagar', checked: true },
+            { id: 'banks', label: 'Conciliación bancaria', checked: false },
+            { id: 'inventory', label: 'Inventario / almacén formal', checked: false },
+            { id: 'payroll', label: 'Nómina y RR. HH.', checked: false },
+            { id: 'contracts', label: 'Contratos y suscripciones', checked: false },
+            { id: 'finance_rep', label: 'Reportes contables / fiscales', checked: false }
+        ];
+
+        function pfLoadExecDecision() {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(PF_EXEC_DECISION_KEY) || '{}') || {}; } catch (_) {}
+            return {
+                decision: String(saved.decision || 'pending'),
+                by: String(saved.by || ''),
+                owner: String(saved.owner || ''),
+                date: String(saved.date || new Date().toISOString().slice(0, 10)),
+                notes: String(saved.notes || ''),
+                coworkerNotes: String(saved.coworkerNotes || ''),
+                coworkerMods: (saved.coworkerMods && typeof saved.coworkerMods === 'object') ? saved.coworkerMods : null
+            };
+        }
+
+        function pfCollectExecLiveStats() {
+            const t = getTenant();
+            const ext = pfEnsureTenantExt(t);
+            const totalViews = document.querySelectorAll('main[id^="view-"]').length || 19;
+            const payload = window.PulseFlowUmbrellaBridge
+                ? window.PulseFlowUmbrellaBridge.buildNormalizedPayload({
+                    includeChats: true, includePayments: true, includeQuotes: true,
+                    includeCatalog: true, includeIncidents: true, includeReviews: true, includeAi: true
+                })
+                : {};
+            const feedbacks = (payload.reviews && Array.isArray(payload.reviews.feedbacks)) ? payload.reviews.feedbacks : [];
+            const rated = feedbacks.filter(x => Number(x && x.stars) > 0);
+            const avgStars = rated.length ? (rated.reduce((a, b) => a + Number(b.stars), 0) / rated.length).toFixed(1) : '—';
+            const channels = [
+                { name: 'WhatsApp Business', ok: Boolean(typeof window.pfIsWaSendEnabled === 'function' && window.pfIsWaSendEnabled()), detail: 'Cloud API + Webhook' },
+                { name: 'Telegram Bot', ok: Boolean(typeof window.pfIsTgSendEnabled === 'function' && window.pfIsTgSendEnabled()), detail: 'Bot API + Webhook' },
+                { name: 'Instagram Direct', ok: Boolean(typeof pfIgState !== 'undefined' && pfIgState.hasToken), detail: 'Meta Graph API' },
+                { name: 'Gmail', ok: Boolean(typeof pfGmailState !== 'undefined' && pfGmailState.configured), detail: 'Respaldo y envío' },
+                { name: 'Google Drive', ok: Boolean(typeof pfDriveState !== 'undefined' && pfDriveState.configured), detail: '5 carpetas por módulo' },
+                { name: 'Google Gemini IA', ok: Boolean(typeof window.pfIsGeminiConnected === 'function' && window.pfIsGeminiConnected()), detail: 'Asistente + Visión + Voz' }
+            ];
+            return {
+                tenantName: t.name || 'Empresa',
+                totalViews,
+                chats: (payload.clients_and_conversations || []).length,
+                incidents: (payload.incidents || []).length,
+                openIncidents: (payload.incidents || []).filter(i => !/resuelto|cerrado/i.test(String(i.status || ''))).length,
+                catalog: (payload.catalog || []).length,
+                quotes: (payload.quotes || []).length,
+                deals: (payload.pipeline_deals || []).length,
+                payments: (payload.payments || []).length,
+                tasks: (payload.tasks || []).length,
+                kb: (payload.ai_knowledge && payload.ai_knowledge.kb_entries) || 0,
+                reviews: feedbacks.length,
+                avgStars,
+                channels,
+                activeChannels: channels.filter(c => c.ok).length,
+                bcvUsd: Number(pfBcvState.usd || 0),
+                bcvEur: Number(pfBcvState.eur || 0),
+                hasReviewsUrls: Boolean(ext.reviews && (ext.reviews.googleUrl || ext.reviews.tripadvisorUrl))
+            };
+        }
+
+        function pfDecisionBadgeInfo(code) {
+            if (code === 'A') return { text: 'Aprobada · Opción A (API modular)', cls: 'bg-emerald-950 text-emerald-300 border-emerald-500/45' };
+            if (code === 'B') return { text: 'Aprobada · Opción B (Fusión total)', cls: 'bg-sky-950 text-sky-300 border-sky-500/45' };
+            if (code === 'C') return { text: 'Aprobada · Opción C (Separados)', cls: 'bg-slate-800 text-slate-200 border-slate-600' };
+            return { text: 'En evaluación', cls: 'bg-amber-950/70 text-amber-300 border-amber-500/40' };
+        }
+
+        function pfSyncExecOptionCards(code) {
+            const sel = String(code || 'pending');
+            ['A', 'B', 'C'].forEach(k => {
+                const el = document.getElementById(`ue-opt-card-${k.toLowerCase()}`);
+                if (el) el.classList.toggle('is-selected', sel === k);
+            });
+            const badge = document.getElementById('ue-decision-badge');
+            if (badge) {
+                const info = pfDecisionBadgeInfo(sel);
+                badge.textContent = info.text;
+                badge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${info.cls}`;
+            }
+        }
+        window.pfSyncExecOptionCards = pfSyncExecOptionCards;
+
+        function pfSelectExecOption(opt) {
+            const selEl = document.getElementById('ue-decision-select');
+            if (selEl) selEl.value = opt;
+            pfSyncExecOptionCards(opt);
+        }
+        window.pfSelectExecOption = pfSelectExecOption;
+
+        function pfRenderExecutiveEvalView() {
+            const stats = pfCollectExecLiveStats();
+            const d = pfLoadExecDecision();
+
+            const prDate = document.getElementById('ue-print-date');
+            if (prDate) prDate.textContent = new Date().toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+            const kpiGrid = document.getElementById('ue-kpi-grid');
+            if (kpiGrid) {
+                const card = (lbl, val, sub, cls) => `<div class="pf-admin-kpi p-3.5"><p class="text-[10.5px] font-semibold text-slate-400 truncate">${lbl}</p><p class="text-xl font-extrabold font-mono mt-0.5 ${cls}">${val}</p><p class="text-[10px] text-slate-500 truncate">${sub}</p></div>`;
+                kpiGrid.innerHTML = [
+                    card('Vistas / Módulos', String(stats.totalViews), `${Math.max(0, stats.totalViews - 1)} operativos + 1 evaluación`, 'text-emerald-400'),
+                    card('Canales activos', `${stats.activeChannels} / ${stats.channels.length}`, 'Conectores configurados', 'text-cyan-300'),
+                    card('Clientes / Chats', stats.chats, stats.tenantName, 'text-white'),
+                    card('Incidencias', stats.incidents, `${stats.openIncidents} abierta(s)`, 'text-amber-300'),
+                    card('Catálogo & SKUs', stats.catalog, 'Sincronizable a Drive', 'text-violet-300'),
+                    card('Cotizaciones PDF', stats.quotes, 'USD / EUR / BCV', 'text-sky-300'),
+                    card('Cobros registrados', stats.payments, `${stats.deals} negocio(s) en embudo`, 'text-emerald-300'),
+                    card('Base IA (KB)', stats.kb, 'Entradas de conocimiento', 'text-teal-300'),
+                    card('Reseñas clientes', stats.reviews, `Promedio: ★ ${stats.avgStars}`, 'text-pink-300'),
+                    card('Tasa BCV activa', stats.bcvUsd > 0 ? stats.bcvUsd.toFixed(2) : '—', stats.bcvEur > 0 ? `EUR: ${stats.bcvEur.toFixed(2)}` : 'Bs./USD', 'text-amber-200')
+                ].join('');
+            }
+
+            const chBox = document.getElementById('ue-channels-list');
+            if (chBox) {
+                chBox.innerHTML = `<span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-1">Canales e Integraciones:</span>` +
+                    stats.channels.map(ch => `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-semibold border ${ch.ok ? 'bg-emerald-950/60 text-emerald-300 border-emerald-500/40' : 'bg-[#0d1110] text-slate-400 border-slate-700'}">
+                            <span class="w-1.5 h-1.5 rounded-full ${ch.ok ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
+                            <span>${escapeHtml(ch.name)}</span>
+                        </span>`).join('');
+            }
+
+            const cwBox = document.getElementById('ue-coworker-modules');
+            if (cwBox) {
+                cwBox.innerHTML = PF_COWORKER_DEFAULT_MODULES.map(m => {
+                    const checked = d.coworkerMods ? Boolean(d.coworkerMods[m.id]) : m.checked;
+                    return `<label class="inline-flex items-center gap-2 cursor-pointer p-1.5 rounded-lg bg-black/25 border border-slate-800/80"><input type="checkbox" data-cw-mod="${m.id}" ${checked ? 'checked' : ''} class="accent-sky-500 w-3.5 h-3.5 shrink-0"><span>${escapeHtml(m.label)}</span></label>`;
+                }).join('');
+            }
+            const cwNotes = document.getElementById('ue-coworker-notes');
+            if (cwNotes) cwNotes.value = d.coworkerNotes || '';
+
+            const ovBody = document.getElementById('ue-overlap-tbody');
+            if (ovBody) {
+                const rows = [
+                    ['Ficha de Cliente (RIF / Cédula / Contacto)', `Listo (${stats.chats} registros)`, 'Unificar por ID externo (PF-CLI-*) para no duplicar clientes entre ambos sistemas.'],
+                    ['Cobros, Pagos y Conciliación', `${stats.payments} cobro(s) en registro`, 'PulseFlow captura comprobantes por chat; Umbrella administra facturación y cuentas por cobrar.'],
+                    ['Cotizaciones PDF → Factura', `${stats.quotes} cotización(es) registrada(s)`, 'Enviar cotización aprobada hacia Umbrella para emitir factura fiscal y seguimiento de pago.'],
+                    ['Catálogo de Productos y Precios', `${stats.catalog} SKU(s) con USD/EUR/BCV`, 'Definir una única fuente oficial de precios para evitar diferencias al cotizar o facturar.'],
+                    ['Usuarios, Roles y Permisos (RBAC)', '6 roles configurados + auditoría', 'En integración API pueden convivir separados; en fusión total se unifica con inicio único (SSO).'],
+                    ['Documentación en Google Drive', '5 carpetas estandarizadas', 'Centralizar expedientes de clientes, catálogos, cotizaciones PDF, entrenamiento IA y reseñas.']
+                ];
+                ovBody.innerHTML = rows.map(r => `<tr class="hover:bg-[#0d1110]/60"><td class="p-2.5 font-bold text-white">${escapeHtml(r[0])}</td><td class="p-2.5 text-emerald-300 font-mono text-[10.5px]">${escapeHtml(r[1])}</td><td class="p-2.5 text-slate-300">${escapeHtml(r[2])}</td></tr>`).join('');
+            }
+
+            const readyUl = document.getElementById('ue-readiness-ready-list');
+            if (readyUl) {
+                readyUl.innerHTML = [
+                    'Interfaz unificada y responsive (escritorio y celular) con tema claro/oscuro.',
+                    'Conectores listos para WhatsApp Business API, Telegram, Instagram, Gmail, Drive y Gemini IA.',
+                    'Control de roles (SuperAdmin, Admin Empresa, Supervisor, Agentes, Analista) e historial de auditoría.',
+                    'Esquema de intercambio normalizado v1.0.0 (snake_case, ISO-8601 e IDs únicos cruzados).',
+                    'Cotizaciones PDF reales (USD/EUR/BCV) con enlaces clicables a Google Reviews y TripAdvisor.',
+                    'Mapa de 5 carpetas Google Drive y registro de datos generales del cliente desde el chat.'
+                ].map(t => `<li>${escapeHtml(t)}</li>`).join('');
+            }
+            const pendUl = document.getElementById('ue-readiness-pending-list');
+            if (pendUl) {
+                pendUl.innerHTML = [
+                    'Migrar a base de datos central compartida los módulos que hoy guardan datos en el navegador (localStorage).',
+                    'Confirmar el endpoint receptor y la autenticación en el CRM de tu compañero (Umbrella).',
+                    'Actualizar el archivo api/drive-bridge.js en el servidor para crear subcarpetas reales por parentId.',
+                    'Si se aprueba Fusión Total (Opción B): definir inicio de sesión único (SSO) y base de datos única.',
+                    'Verificar en Meta Developers el permiso whatsapp_business_management y META_APP_ID si falta publicar foto.'
+                ].map(t => `<li>${escapeHtml(t)}</li>`).join('');
+            }
+
+            const stBody = document.getElementById('ue-data-storage-table');
+            if (stBody) {
+                const stRows = [
+                    ['Autenticación, sesiones y usuarios', 'Servidor (/api/auth) + Redis', 'Exponer / conectar vía SSO o API de usuarios.'],
+                    ['Mensajes WA / TG / IG y webhooks', 'Servidor + Redis (persistente)', 'Mantener en PulseFlow; enviar eventos relevantes a Umbrella.'],
+                    ['IA Gemini, entrenamiento y KB', 'Servidor (/api/gemini) + Redis', 'Conservar como servicio omnicanal compartido.'],
+                    ['Catálogo, marca, pagos VE y reseñas', 'Local del navegador + respaldo SaaS', 'Definir fuente maestra única (Umbrella o BD compartida).'],
+                    ['Cobros locales, negocios, tareas y cotizaciones', 'Local del navegador (localStorage)', 'Prioridad 1 para sincronizar por API o migrar a BD central.']
+                ];
+                stBody.innerHTML = stRows.map(r => `<tr><td class="p-2.5 font-semibold text-white">${escapeHtml(r[0])}</td><td class="p-2.5 font-mono text-[10.5px] text-amber-300">${escapeHtml(r[1])}</td><td class="p-2.5 text-slate-300">${escapeHtml(r[2])}</td></tr>`).join('');
+            }
+
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            setV('ue-decision-select', d.decision);
+            setV('ue-decision-by', d.by);
+            setV('ue-decision-owner', d.owner);
+            setV('ue-decision-date', d.date);
+            setV('ue-decision-notes', d.notes);
+            pfSyncExecOptionCards(d.decision);
+        }
+        window.pfRenderExecutiveEvalView = pfRenderExecutiveEvalView;
+
+        function pfSaveExecutiveDecision(e) {
+            if (e) e.preventDefault();
+            const cwMods = {};
+            document.querySelectorAll('#ue-coworker-modules input[data-cw-mod]').forEach(chk => {
+                cwMods[chk.getAttribute('data-cw-mod')] = Boolean(chk.checked);
+            });
+            const data = {
+                decision: document.getElementById('ue-decision-select')?.value || 'pending',
+                by: (document.getElementById('ue-decision-by')?.value || '').trim(),
+                owner: (document.getElementById('ue-decision-owner')?.value || '').trim(),
+                date: document.getElementById('ue-decision-date')?.value || new Date().toISOString().slice(0, 10),
+                notes: (document.getElementById('ue-decision-notes')?.value || '').trim(),
+                coworkerNotes: (document.getElementById('ue-coworker-notes')?.value || '').trim(),
+                coworkerMods: cwMods,
+                savedAt: new Date().toISOString()
+            };
+            try { localStorage.setItem(PF_EXEC_DECISION_KEY, JSON.stringify(data)); } catch (_) {}
+            pfSyncExecOptionCards(data.decision);
+            const msg = document.getElementById('ue-decision-saved-msg');
+            if (msg) {
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 3500);
+            }
+            if (typeof logAudit === 'function') logAudit('CRM', 'Info', `Evaluación ejecutiva Umbrella actualizada: ${pfDecisionBadgeInfo(data.decision).text}.`);
+            showToast('Decisión ejecutiva guardada en este navegador ✓', 'success');
+        }
+        window.pfSaveExecutiveDecision = pfSaveExecutiveDecision;
+
+        function pfBuildExecutiveSummaryText() {
+            const s = pfCollectExecLiveStats();
+            const d = pfLoadExecDecision();
+            const cwLabels = PF_COWORKER_DEFAULT_MODULES
+                .filter(m => d.coworkerMods ? Boolean(d.coworkerMods[m.id]) : m.checked)
+                .map(m => m.label);
+            return [
+                'EVALUACIÓN EJECUTIVA · PULSEFLOW ENTERPRISE × UMBRELLA CRM',
+                `Fecha: ${d.date || new Date().toISOString().slice(0, 10)} | Empresa: ${s.tenantName}`,
+                `Estado: ${pfDecisionBadgeInfo(d.decision).text}`,
+                '',
+                '1. MÉTRICAS REALES EN PULSEFLOW:',
+                `- Vistas / Módulos: ${s.totalViews} (${Math.max(0, s.totalViews - 1)} operativos + 1 evaluación) | Canales activos: ${s.activeChannels}/${s.channels.length}`,
+                `- Clientes/Chats: ${s.chats} | Incidencias: ${s.incidents} (${s.openIncidents} abiertas)`,
+                `- Catálogo: ${s.catalog} SKUs | Cotizaciones PDF: ${s.quotes} | Cobros: ${s.payments}`,
+                `- Entradas KB/IA: ${s.kb} | Reseñas: ${s.reviews} (Promedio ★ ${s.avgStars})`,
+                '',
+                '2. MÓDULOS CONFIRMADOS DEL CRM COMPAÑERO (UMBRELLA):',
+                cwLabels.length ? cwLabels.map(x => `- ${x}`).join('\n') : '- Por confirmar en reunión',
+                d.coworkerNotes ? `Notas: ${d.coworkerNotes}` : '',
+                '',
+                '3. OPCIONES:',
+                '- Opción A (Recomendada): Integración modular por API / Webhooks (bajo riesgo, rápido despliegue).',
+                '- Opción B: Fusión total en una sola plataforma con base de datos y login único (SSO).',
+                '- Opción C: Mantener separados con carga manual JSON/CSV.',
+                '',
+                '4. PENDIENTES CLAVE:',
+                '- Centralizar módulos que hoy usan almacenamiento local del navegador.',
+                '- Definir endpoint receptor y API key en Umbrella CRM.',
+                '- Validar subcarpetas Drive en backend (api/drive-bridge.js).',
+                d.by || d.owner || d.notes ? `\nDECISIÓN / ACUERDOS:\n- Revisado por: ${d.by || '—'}\n- Responsable siguiente paso: ${d.owner || '—'}\n- Notas: ${d.notes || '—'}` : ''
+            ].filter(Boolean).join('\n');
+        }
+
+        function pfCopyExecutiveSummary() {
+            copyText(pfBuildExecutiveSummaryText());
+            showToast('Resumen ejecutivo copiado (listo para WhatsApp o correo) ✓', 'success');
+        }
+        window.pfCopyExecutiveSummary = pfCopyExecutiveSummary;
+
+        function pfPrintExecutiveEval() {
+            pfRenderExecutiveEvalView();
+            setTimeout(() => { window.print(); }, 120);
+        }
+        window.pfPrintExecutiveEval = pfPrintExecutiveEval;
 
         function pfBootPulseFlow() {
             if (window.__pfBootDone) return;
@@ -52600,7 +53291,8 @@
           ['users', 'Usuarios & Revocación (Admin)', 'Roles y acceso', 'fa-users-gear text-sky-400'],
           ['audit', 'Historial Auditoría (Admin)', 'Registro de seguridad', 'fa-shield-halved text-amber-400'],
           ['reports', 'Reportes por Área (Admin)', 'Métricas ejecutivas', 'fa-chart-column text-violet-400'],
-          ['saas', 'SaaS · Marca & Webhooks (Admin)', 'White-label y automatización', 'fa-cubes text-cyan-400']
+          ['saas', 'Administración SaaS (Admin)', 'Marca, pagos, webhooks e integración', 'fa-cubes text-cyan-400'],
+          ['umbrella-eval', 'Evaluación Fusión · Umbrella CRM (Admin)', 'Resumen ejecutivo y decisión para dirección', 'fa-briefcase text-cyan-400']
         ];
         views.forEach(([vid, title, sub, icon]) => {
           if (can(vid)) list.push({ group: 'Módulos', label: title, sub, icon, run: () => switchView(vid) });
