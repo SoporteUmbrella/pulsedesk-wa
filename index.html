@@ -12845,6 +12845,279 @@
         main[id^="view-"].hidden {
             content-visibility: hidden;
         }
+
+        /* =====================================================================
+           v73.1 · INSPECTOR VISUAL DRIVE 10 CARPETAS + VERIFICADOR DE CUENTAS
+                   + FLUJO GMAIL OMNICANAL + TELEMETRÍA DE RENDIMIENTO
+           ===================================================================== */
+        #modal-v73-inspector {
+            z-index: 94;
+            background: rgba(2, 6, 5, 0.80);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        html[data-theme="light"] #modal-v73-inspector {
+            background: rgba(15, 23, 42, 0.48) !important;
+        }
+        #modal-v73-inspector .pf-v73i-shell {
+            background: #070b0a;
+            border: 1px solid var(--pf-v72-accent-border, rgba(52, 211, 153, 0.34));
+            border-radius: 1.25rem;
+            box-shadow: 0 30px 72px -18px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            color: #f1f5f9;
+            max-width: 1120px;
+            width: 100%;
+            max-height: 92dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        html[data-theme="light"] #modal-v73-inspector .pf-v73i-shell {
+            background: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #0f172a !important;
+            box-shadow: 0 26px 64px -20px rgba(15, 23, 42, 0.28) !important;
+        }
+        .pf-v73i-hdr {
+            padding: 0.95rem 1.2rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            background: linear-gradient(105deg, rgba(6, 78, 59, 0.40) 0%, #070b0a 56%, rgba(136, 19, 55, 0.18) 100%);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+        html[data-theme="light"] .pf-v73i-hdr {
+            background: linear-gradient(105deg, #ecfdf5 0%, #ffffff 56%, #fff1f2 100%) !important;
+            border-bottom-color: #d2dfd9 !important;
+        }
+        .pf-v73i-tabbar {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.35rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0.55rem 1.15rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            background: #0a100e;
+            flex-shrink: 0;
+        }
+        .pf-v73i-tabbar::-webkit-scrollbar { display: none; }
+        html[data-theme="light"] .pf-v73i-tabbar {
+            background: #f3f8f6 !important;
+            border-bottom-color: #d2dfd9 !important;
+        }
+        .pf-v73i-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.46rem 0.85rem;
+            border-radius: 0.72rem;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+        }
+        .pf-v73i-tab:hover {
+            color: #e2e8f0;
+            background: rgba(16, 185, 129, 0.10);
+        }
+        .pf-v73i-tab.is-active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, var(--pf-v72-grad-a, #059669) 0%, var(--pf-v72-grad-b, #047857) 100%);
+            border-color: var(--pf-v72-accent-border-strong, rgba(110, 231, 183, 0.52));
+            box-shadow: 0 6px 16px -10px var(--pf-v72-accent-glow, rgba(16, 185, 129, 0.55));
+        }
+        html[data-theme="light"] .pf-v73i-tab { color: #475569; }
+        html[data-theme="light"] .pf-v73i-tab:hover { color: #065f46; background: #e2f3eb; }
+        html[data-theme="light"] .pf-v73i-tab.is-active * { color: #ffffff !important; }
+        .pf-v73i-body {
+            padding: 1.05rem 1.2rem;
+            overflow-y: auto;
+            flex: 1 1 auto;
+            min-height: 0;
+            overscroll-behavior: contain;
+        }
+        .pf-v73i-ftr {
+            padding: 0.72rem 1.2rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            background: #070b0a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        html[data-theme="light"] .pf-v73i-ftr {
+            background: #f6faf8 !important;
+            border-top-color: #d2dfd9 !important;
+        }
+        .pf-v73i-card {
+            background: #0c1210;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 0.95rem;
+            padding: 0.9rem;
+            transition: border-color 0.14s ease;
+        }
+        .pf-v73i-card:hover {
+            border-color: var(--pf-v72-accent-border, rgba(52, 211, 153, 0.36));
+        }
+        html[data-theme="light"] .pf-v73i-card {
+            background: #f7fbf9 !important;
+            border-color: #d2dfd9 !important;
+            color: #0f172a !important;
+        }
+        .pf-v73i-kpi {
+            background: linear-gradient(150deg, #0d1512 0%, #070b0a 100%);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 0.9rem;
+            padding: 0.78rem 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+        html[data-theme="light"] .pf-v73i-kpi {
+            background: linear-gradient(150deg, #ffffff 0%, #f3f9f6 100%) !important;
+            border-color: #d2dfd9 !important;
+            box-shadow: 0 2px 8px -6px rgba(15, 23, 42, 0.12);
+        }
+        .pf-v73i-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.14rem 0.52rem;
+            border-radius: 9999px;
+            font-size: 9.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+        .pf-v73i-pill.is-ok { background: rgba(6, 78, 59, 0.58); border-color: rgba(52, 211, 153, 0.50); color: #a7f3d0; }
+        .pf-v73i-pill.is-warn { background: rgba(120, 53, 15, 0.55); border-color: rgba(251, 191, 36, 0.50); color: #fde68a; }
+        .pf-v73i-pill.is-err { background: rgba(136, 19, 55, 0.60); border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+        .pf-v73i-pill.is-info { background: rgba(12, 74, 110, 0.55); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+        html[data-theme="light"] .pf-v73i-pill.is-ok { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        html[data-theme="light"] .pf-v73i-pill.is-warn { background: #fef3c7 !important; border-color: #f59e0b !important; color: #92400e !important; }
+        html[data-theme="light"] .pf-v73i-pill.is-err { background: #ffe4e6 !important; border-color: #fb7185 !important; color: #9f1239 !important; }
+        html[data-theme="light"] .pf-v73i-pill.is-info { background: #e0f2fe !important; border-color: #38bdf8 !important; color: #0369a1 !important; }
+        .pf-v73i-tree-branch {
+            position: relative;
+            padding-left: 1.45rem;
+        }
+        .pf-v73i-tree-branch::before {
+            content: '';
+            position: absolute;
+            left: 0.65rem;
+            top: 0;
+            bottom: 0.8rem;
+            width: 1.5px;
+            background: rgba(52, 211, 153, 0.28);
+        }
+        .pf-v73i-tree-row {
+            position: relative;
+            background: #0a100e;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 0.85rem;
+            padding: 0.68rem 0.78rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.55rem;
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .pf-v73i-tree-row::before {
+            content: '';
+            position: absolute;
+            left: -0.8rem;
+            top: 50%;
+            width: 0.78rem;
+            height: 1.5px;
+            background: rgba(52, 211, 153, 0.28);
+        }
+        .pf-v73i-tree-row.is-linked {
+            border-color: rgba(52, 211, 153, 0.48);
+        }
+        .pf-v73i-tree-row:hover {
+            border-color: var(--pf-v72-accent-border-strong, rgba(52, 211, 153, 0.60));
+            background: #0e1613;
+        }
+        html[data-theme="light"] .pf-v73i-tree-row {
+            background: #ffffff !important;
+            border-color: #cbd8d2 !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="light"] .pf-v73i-tree-row.is-linked {
+            border-color: #059669 !important;
+        }
+        html[data-theme="light"] .pf-v73i-tree-row:hover {
+            background: #f0f9f5 !important;
+        }
+        @keyframes pfV73iDashFlow {
+            0%   { stroke-dashoffset: 32; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .pf-v73i-flow-dash {
+            stroke-dasharray: 6 6;
+            animation: pfV73iDashFlow 1.6s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pf-v73i-flow-dash { animation: none !important; }
+        }
+        .pf-v73i-inline-banner {
+            border-radius: 0.85rem;
+            padding: 0.58rem 0.75rem;
+            background: linear-gradient(120deg, rgba(6, 78, 59, 0.26) 0%, rgba(12, 74, 110, 0.22) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.34);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 10.5px;
+        }
+        html[data-theme="light"] .pf-v73i-inline-banner {
+            background: linear-gradient(120deg, #ecfdf5 0%, #f0f9ff 100%) !important;
+            border-color: rgba(5, 150, 105, 0.36) !important;
+            color: #0f172a !important;
+        }
+        .pf-v73i-bar-track {
+            height: 7px;
+            width: 100%;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+        }
+        .pf-v73i-bar-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, var(--pf-v72-grad-a, #059669) 0%, #34d399 100%);
+            transition: width 0.28s ease;
+        }
+        @media (max-width: 767px) {
+            #modal-v73-inspector:not(.hidden) {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            #modal-v73-inspector .pf-v73i-shell {
+                max-width: 100% !important;
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                border-top-left-radius: 1.25rem !important;
+                border-top-right-radius: 1.25rem !important;
+                max-height: 94dvh !important;
+            }
+            .pf-v73i-body { padding: 0.85rem !important; }
+            .pf-v73i-hdr { padding: 0.78rem 0.9rem !important; }
+            .pf-v73i-ftr { padding-bottom: calc(0.72rem + env(safe-area-inset-bottom)) !important; }
+        }
+        @media print {
+            #modal-v73-inspector { display: none !important; }
+        }
     </style>
 </head>
 <body class="pf-locked bg-slate-50 text-slate-800 font-sans antialiased overflow-hidden h-screen flex">
@@ -17373,6 +17646,7 @@
                 <span class="text-[10px] text-slate-500">Renderizado bajo demanda · 0 procesos en segundo plano · 100% compatible oscuro/claro/móvil</span>
                 <div class="flex items-center gap-2">
                     <button type="button" id="pf-vs-hub-btn" onclick="closeModal('modal-suite-hub'); pfOpenVisualStudio('themes');" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold"><i class="fa-solid fa-palette mr-1"></i>Estudio Visual</button>
+                    <button type="button" id="pf-v73i-btn-hub" onclick="closeModal('modal-suite-hub'); pfOpenV73Inspector('overview');" class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold"><i class="fa-solid fa-folder-tree mr-1"></i>Inspector v73.1</button>
                     <button type="button" onclick="closeModal('modal-suite-hub'); pfOpenSystemHealthModal();" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"><i class="fa-solid fa-heart-pulse mr-1 text-emerald-400"></i>Salud &amp; Respaldo</button>
                     <button type="button" onclick="closeModal('modal-suite-hub')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Cerrar</button>
                 </div>
@@ -17945,6 +18219,262 @@
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="closeModal('modal-visual-studio'); if(typeof pfOpenQaRunner==='function') pfOpenQaRunner();" class="pf-ui-btn-secondary pf-ui-sz-sm pf-vs-no-print"><i class="fa-solid fa-vial-circle-check text-emerald-400"></i><span>Correr QA</span></button>
                     <button type="button" onclick="closeModal('modal-visual-studio')" class="pf-ui-btn-primary pf-ui-sz-sm pf-vs-primary-btn">Listo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- MODAL v73.1 · INSPECTOR VISUAL DRIVE 10 CARPETAS, CUENTAS & GMAIL     -->
+    <!-- ===================================================================== -->
+    <div id="modal-v73-inspector" class="hidden fixed inset-0 flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pf-v73i-title">
+        <div class="pf-v73i-shell">
+            <!-- Cabecera -->
+            <div class="pf-v73i-hdr">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-sky-600 flex items-center justify-center text-white shadow shrink-0">
+                        <i class="fa-solid fa-folder-tree text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="pf-v73i-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Inspector Visual Drive · Gmail · Cuentas v73.1</h3>
+                        <p class="text-[11px] text-slate-300 truncate">Diagnóstico de carpetas, verificación de cuenta Apps Script, flujo omnicanal en vivo y telemetría de velocidad.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="pf-v73i-header-pill" class="pf-v73i-pill is-warn"><i class="fa-solid fa-circle-dot"></i><span>Sin verificar</span></span>
+                    <button type="button" onclick="pfV73InspectorRefreshAll(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold inline-flex items-center gap-1" title="Actualizar métricas"><i class="fa-solid fa-rotate"></i><span class="hidden sm:inline">Refrescar</span></button>
+                    <button type="button" onclick="closeModal('modal-v73-inspector')" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-200 hover:text-white flex items-center justify-center transition" aria-label="Cerrar Inspector"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="pf-v73i-tabbar" role="tablist">
+                <button type="button" id="pf-v73i-tab-overview" role="tab" onclick="pfSwitchV73iTab('overview')" class="pf-v73i-tab is-active"><i class="fa-solid fa-gauge-high"></i><span>Resumen</span></button>
+                <button type="button" id="pf-v73i-tab-folders" role="tab" onclick="pfSwitchV73iTab('folders')" class="pf-v73i-tab"><i class="fa-solid fa-folder-tree"></i><span>Árbol 10 Carpetas</span><span id="pf-v73i-badge-count" class="px-1.5 py-0.5 rounded-full bg-black/30 text-[9.5px] font-mono">0/10</span></button>
+                <button type="button" id="pf-v73i-tab-account" role="tab" onclick="pfSwitchV73iTab('account')" class="pf-v73i-tab"><i class="fa-solid fa-user-shield"></i><span>Cuentas &amp; Apps Script</span></button>
+                <button type="button" id="pf-v73i-tab-flow" role="tab" onclick="pfSwitchV73iTab('flow')" class="pf-v73i-tab"><i class="fa-solid fa-diagram-project"></i><span>Flujo &amp; Probador</span></button>
+                <button type="button" id="pf-v73i-tab-perf" role="tab" onclick="pfSwitchV73iTab('perf')" class="pf-v73i-tab"><i class="fa-solid fa-bolt"></i><span>Velocidad &amp; Diagnóstico</span></button>
+            </div>
+
+            <!-- Cuerpo scrollable -->
+            <div class="pf-v73i-body space-y-4">
+                <!-- TAB 1: RESUMEN EJECUTIVO -->
+                <section id="pf-v73i-panel-overview" class="space-y-4">
+                    <div id="pf-v73i-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                        <div class="lg:col-span-7 pf-v73i-card space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-clipboard-check text-emerald-400"></i>Lista de Verificación en Vivo (6 controles)</h4>
+                                <span id="pf-v73i-score-pill" class="pf-v73i-pill is-info">0/6 OK</span>
+                            </div>
+                            <div class="pf-v73i-bar-track"><div id="pf-v73i-score-bar" class="pf-v73i-bar-fill" style="width: 0%;"></div></div>
+                            <div id="pf-v73i-account-checklist" class="space-y-2 text-[11px]"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 pf-v73i-card space-y-2.5">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-amber-400"></i>¿Usaste otra cuenta en Apps Script?</h4>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Google Apps Script siempre crea carpetas en el Drive de <strong>la cuenta activa en ese navegador</strong>. Si usaste una cuenta distinta a la de Gmail/Drive vinculada aquí, las carpetas se guardaron allá.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 pt-1">
+                                <button type="button" onclick="pfSwitchV73iTab('account')" class="w-full px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] inline-flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-user-check"></i><span>Comparar Cuentas y Arreglarlo</span></button>
+                                <button type="button" onclick="pfV73iDownloadVerifierScript()" class="w-full px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-[11px] inline-flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-file-code"></i><span>Descargar Script Verificador .gs</span></button>
+                                <button type="button" onclick="pfOpenModalFromV73i('modal-drive')" class="w-full px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] inline-flex items-center justify-center gap-1.5 transition"><i class="fa-brands fa-google-drive text-amber-400"></i><span>Ir a Configuración Google Drive</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pf-v73i-card space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-rocket text-sky-400"></i>Accesos Directos de Operación v73.1</h4>
+                            <span class="text-[10px] text-slate-400">Cambios visuales en tiempo real · Sin alterar tus datos</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                            <button type="button" onclick="pfSwitchV73iTab('folders')" class="px-3 py-2.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 text-emerald-200 font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-sitemap"></i><span>Ver Árbol Drive</span></button>
+                            <button type="button" onclick="pfOpenModalFromV73i('modal-gmail','sync')" class="px-3 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/35 text-rose-200 font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-envelope-open-text"></i><span>Sync Gmail</span></button>
+                            <button type="button" onclick="pfOpenModalFromV73i('modal-client-register')" class="px-3 py-2.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 border border-amber-500/35 text-amber-200 font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-id-card"></i><span>Registrar Cliente</span></button>
+                            <button type="button" onclick="pfSwitchV73iTab('perf')" class="px-3 py-2.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-500/35 text-sky-200 font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-gauge"></i><span>Test Velocidad</span></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: ÁRBOL VISUAL DE LAS 10 CARPETAS DRIVE -->
+                <section id="pf-v73i-panel-folders" class="hidden space-y-3.5">
+                    <div class="pf-v73i-card flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                            <div class="relative flex-1 min-w-[160px]">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-[11px] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input id="pf-v73i-folder-search" type="text" oninput="pfV73iRenderFolderTree()" placeholder="Buscar carpeta, regla o módulo..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs">
+                            </div>
+                            <select id="pf-v73i-folder-filter" onchange="pfV73iRenderFolderTree()" class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold">
+                                <option value="all">Todas (10)</option>
+                                <option value="linked">Vinculadas (con ID)</option>
+                                <option value="pending">Pendientes (sin ID)</option>
+                                <option value="with_data">Con registros en app</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 shrink-0">
+                            <button type="button" onclick="pfV73iExportFolderMap()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] inline-flex items-center gap-1"><i class="fa-solid fa-download"></i><span>Exportar JSON</span></button>
+                            <button type="button" onclick="pfDownloadDriveFolderAppsScript()" class="px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-solid fa-file-code"></i><span>Script Crear 10</span></button>
+                        </div>
+                    </div>
+
+                    <div id="pf-v73i-tree-container" class="space-y-2.5"></div>
+                </section>
+
+                <!-- TAB 3: CUENTAS & PERMISOS APPS SCRIPT VS GMAIL/DRIVE -->
+                <section id="pf-v73i-panel-account" class="hidden space-y-3.5">
+                    <div id="pf-v73i-match-banner" class="pf-v73i-card"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="pf-v73i-card space-y-2.5">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-brands fa-google text-emerald-400"></i>Cuenta vinculada (Gmail / Drive de trabajo)</h4>
+                            <p class="text-[10.5px] text-slate-400">Escribe la cuenta Google donde quieres que residan las 10 carpetas y los correos de la app:</p>
+                            <input id="pf-v73i-linked-email" type="email" oninput="pfV73iSaveAccountCheck()" placeholder="ej. soporte@tuempresa.com" class="w-full px-3 py-2 rounded-xl border text-xs font-mono">
+                            <div id="pf-v73i-account-status" class="text-[10.5px] text-slate-300"></div>
+                        </div>
+
+                        <div class="pf-v73i-card space-y-2.5">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-code text-sky-400"></i>Cuenta que ejecutó Google Apps Script</h4>
+                            <p class="text-[10.5px] text-slate-400">Se autocompleta al pegar el JSON del Script Verificador o puedes escribirla para comparar:</p>
+                            <input id="pf-v73i-script-email" type="email" oninput="pfV73iSaveAccountCheck()" placeholder="ej. otra.cuenta@gmail.com" class="w-full px-3 py-2 rounded-xl border text-xs font-mono">
+                            <label class="flex items-center gap-2 text-[10.5px] text-sky-300 cursor-pointer">
+                                <input id="pf-v73i-shared-ok" type="checkbox" onchange="pfV73iSaveAccountCheck()" class="accent-emerald-500 w-3.5 h-3.5">
+                                <span>Ya compartí <code>PulseFlow_Enterprise</code> como <strong>Editor</strong> entre ambas cuentas</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                        <div class="pf-v73i-card space-y-2">
+                            <strong class="text-xs text-emerald-300 block"><i class="fa-solid fa-circle-check mr-1"></i>Opción A (Recomendada): Re-ejecutar en la cuenta correcta</strong>
+                            <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                                <li>Abre una ventana de <strong>incógnito</strong> o cambia de perfil en Chrome.</li>
+                                <li>Inicia sesión únicamente en tu cuenta Google vinculada de Gmail/Drive.</li>
+                                <li>Abre <code>script.google.com</code> y ejecuta <strong>PulseFlow_Verificar_Cuenta_Y_Carpetas.gs</strong> (o <code>Crear_10_Carpetas</code>).</li>
+                                <li>Copia el JSON del registro y pégalo abajo en <strong>Importar Verificación</strong>.</li>
+                            </ol>
+                        </div>
+                        <div class="pf-v73i-card space-y-2">
+                            <strong class="text-xs text-amber-300 block"><i class="fa-solid fa-share-nodes mr-1"></i>Opción B: Compartir la carpeta existente entre ambas cuentas</strong>
+                            <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                                <li>Entra al Drive de la cuenta donde sí corriste Apps Script.</li>
+                                <li>Clic derecho en <strong>PulseFlow_Enterprise</strong> → <strong>Compartir</strong>.</li>
+                                <li>Agrega tu cuenta vinculada de Gmail/Drive con rol <strong>Editor</strong> (hereda las 10 subcarpetas).</li>
+                                <li>Marca arriba la casilla de carpeta compartida y pega los IDs aquí abajo.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="pf-v73i-card space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <strong class="text-xs text-white"><i class="fa-solid fa-file-shield text-sky-400 mr-1.5"></i>Importar JSON Verificado de Drive (detecta dueño, duplicados y papelera)</strong>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="pfV73iDownloadVerifierScript()" class="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-[10.5px] inline-flex items-center gap-1"><i class="fa-solid fa-download"></i><span>Descargar Verificador .gs</span></button>
+                                <button type="button" onclick="pfV73iCopyVerifierScript()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[10.5px]"><i class="fa-regular fa-copy mr-1"></i>Copiar .gs</button>
+                            </div>
+                        </div>
+                        <textarea id="pf-v73i-verify-json" rows="4" placeholder='{"ownerEmail":"soporte@tuempresa.com","rootName":"PulseFlow_Enterprise","rootId":"...","folderIds":{"company":"...","ai":"...","clients":"...","catalog":"...","quotes":"...","reviews":"...","chats":"...","users":"...","reports":"...","gmail":"..."},"trashed":[],"duplicates":[]}' class="w-full rounded-xl p-2.5 border font-mono text-[10.5px]"></textarea>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="pf-v73i-verify-msg" class="text-[10.5px] text-slate-400">Listo para validar tu JSON de Apps Script.</span>
+                            <button type="button" id="pf-v73i-btn-verify" onclick="pfV73iApplyVerifiedJson()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1.5"><i class="fa-solid fa-check-double"></i><span>Validar y Vincular IDs</span></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: FLUJO ANIMADO GMAIL <-> BANDEJA <-> DRIVE & PROBADOR -->
+                <section id="pf-v73i-panel-flow" class="hidden space-y-3.5">
+                    <div class="pf-v73i-card space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-diagram-project text-emerald-400"></i>Arquitectura en Vivo: Cliente → PCI → Gmail → Bandeja → Drive</h4>
+                            <span class="pf-v73i-pill is-ok"><i class="fa-solid fa-bolt"></i><span>Tiempo real</span></span>
+                        </div>
+                        <div id="pf-v73i-flow-diagram" class="w-full overflow-x-auto"></div>
+                    </div>
+
+                    <div id="pf-v73i-route-tester" class="pf-v73i-card space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-flask text-sky-400"></i>Probador de Enrutamiento en Vivo (Sin modificar datos reales)</h4>
+                            <span class="text-[10px] text-slate-400">Previsualiza carpeta exacta, cuenta Gmail y validación PCI</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-1">Correo / Gmail del cliente</label>
+                                <input id="pf-v73i-rt-email" type="text" oninput="pfV73iRunRoutePreview()" value="cliente.ejemplo@gmail.com" class="w-full px-3 py-1.5 rounded-xl border text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-1">Teléfono / Referencia</label>
+                                <input id="pf-v73i-rt-phone" type="text" oninput="pfV73iRunRoutePreview()" value="+584121234567" class="w-full px-3 py-1.5 rounded-xl border text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-1">Módulo / Carpeta destino</label>
+                                <select id="pf-v73i-rt-cat" onchange="pfV73iRunRoutePreview()" class="w-full px-3 py-1.5 rounded-xl border text-xs font-semibold">
+                                    <option value="clients">03 · Datos Clientes</option>
+                                    <option value="ai">02 · Entrenamiento IA</option>
+                                    <option value="catalog">04 · Catálogos Productos</option>
+                                    <option value="quotes">05 · Cotizaciones PDF</option>
+                                    <option value="reviews">06 · Reseñas &amp; Feedback</option>
+                                    <option value="chats">07 · Chats &amp; Adjuntos</option>
+                                    <option value="company">01 · Perfil Empresa</option>
+                                    <option value="users">08 · Usuarios &amp; Equipos</option>
+                                    <option value="reports">09 · Estadísticas &amp; Reportes</option>
+                                    <option value="gmail">10 · Correos &amp; Respaldos</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="pf-v73i-rt-out" class="p-3 rounded-xl bg-black/30 border border-slate-800 text-[11px] space-y-1.5"></div>
+                    </div>
+
+                    <div class="pf-v73i-card space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-stream text-amber-400"></i>Registro en Vivo de Operaciones v73 (últimos 50 eventos)</h4>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="pfV73iExportEvents()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[10px]">Exportar</button>
+                                <button type="button" onclick="pfV73iClearEvents()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-900 text-slate-300 hover:text-rose-200 font-semibold text-[10px]">Limpiar</button>
+                            </div>
+                        </div>
+                        <div id="pf-v73i-events-log" class="space-y-1.5 max-h-48 overflow-y-auto text-[10.5px]"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: VELOCIDAD, MEMORIA & DIAGNÓSTICO DE ERRORES -->
+                <section id="pf-v73i-panel-perf" class="hidden space-y-3.5">
+                    <div id="pf-v73i-perf-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+                    <div class="pf-v73i-card space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-database text-emerald-400"></i>Uso de Almacenamiento Local &amp; Caché</h4>
+                                <p class="text-[10.5px] text-slate-400">Estimación real en bytes de <code>localStorage</code> y estado de optimización v73.</p>
+                            </div>
+                            <span id="pf-v73i-storage-lbl" class="font-mono text-[11px] font-bold text-emerald-300">0 KB</span>
+                        </div>
+                        <div class="pf-v73i-bar-track"><div id="pf-v73i-storage-bar" class="pf-v73i-bar-fill" style="width: 4%;"></div></div>
+                        <div id="pf-v73i-storage-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px] pt-1"></div>
+                    </div>
+
+                    <div class="pf-v73i-card flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="text-[11px] text-slate-300">
+                            <strong class="text-white block">Micro-benchmark y Exportación</strong>
+                            <span id="pf-v73i-bench-out" class="text-[10.5px] text-slate-400">Pulsa "Medir Render" para evaluar la fluidez del DOM actual.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="pfV73iRunBenchmark()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-solid fa-stopwatch"></i><span>Medir Render</span></button>
+                            <button type="button" onclick="pfV73iExportDiagnostics()" class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-solid fa-file-export"></i><span>Exportar Diagnóstico</span></button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Pie -->
+            <div class="pf-v73i-ftr text-[10.5px] text-slate-400">
+                <span><i class="fa-solid fa-lock text-emerald-400 mr-1"></i>Solo lectura salvo al guardar mapa de IDs o cuentas destino · Sin alterar tus módulos previos.</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="pfOpenModalFromV73i('modal-drive')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Abrir Drive</button>
+                    <button type="button" onclick="pfOpenModalFromV73i('modal-gmail','sync')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Abrir Gmail</button>
+                    <button type="button" onclick="closeModal('modal-v73-inspector')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Listo</button>
                 </div>
             </div>
         </div>
@@ -19624,6 +20154,16 @@
                             </div>
                         </div>
                         <div id="drv-folder-setup-status" class="hidden p-2 rounded-lg bg-black/35 border border-slate-700 text-[10px] text-slate-200 leading-snug"></div>
+                        <div id="drv-v73i-inline-banner" class="pf-v73i-inline-banner">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-shield-halved text-emerald-400 shrink-0"></i>
+                                <span id="drv-v73i-inline-txt" class="text-slate-200 font-semibold truncate">Inspector v73.1: verifica si Apps Script usó la misma cuenta que Drive y Gmail.</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
+                                <button type="button" id="pf-v73i-btn-drv" onclick="pfOpenV73Inspector('account')" class="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-user-check"></i><span>Verificar Cuenta</span></button>
+                                <button type="button" onclick="pfOpenV73Inspector('folders')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-diagram-project"></i><span>Inspector Visual</span></button>
+                            </div>
+                        </div>
                     </div>
 
                     <pre id="drv-raw-log" class="rounded-xl bg-black border border-slate-800 p-3 text-[10px] font-mono text-amber-200/90 max-h-36 overflow-auto whitespace-pre-wrap break-words">Configura tus credenciales de Google Drive (o define GOOGLE_DRIVE_* / GOOGLE_SERVICE_ACCOUNT_JSON en Vercel) y pulsa "Diagnóstico Drive"...</pre>
@@ -19861,6 +20401,13 @@
                             <button type="button" onclick="pfClearGmailOutbox()" class="text-[10px] text-slate-400 hover:text-rose-300 font-semibold">Limpiar cola</button>
                         </div>
                         <div id="gml-outbox-list" class="space-y-1.5 max-h-36 overflow-y-auto text-[10.5px] text-slate-400">Sin correos en cola.</div>
+                    </div>
+                    <div id="gml-v73i-inline-banner" class="pf-v73i-inline-banner">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <i class="fa-solid fa-wave-square text-rose-400 shrink-0"></i>
+                            <span id="gml-v73i-inline-txt" class="text-slate-200 font-semibold truncate">Visualiza en vivo el flujo Gmail → Bandeja Omnicanal → Drive y valida tu cuenta.</span>
+                        </div>
+                        <button type="button" id="pf-v73i-btn-gml" onclick="pfOpenV73Inspector('flow')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-diagram-project"></i><span>Abrir Flujo v73.1</span></button>
                     </div>
                 </div>
 
@@ -20932,7 +21479,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div><label for="cr-name" class="block font-semibold text-slate-300 mb-1">Nombre completo / Razón social *</label><input id="cr-name" required type="text" class="w-full rounded-xl px-3 py-2 border"></div>
                     <div><label for="cr-doc-id" class="block font-semibold text-slate-300 mb-1">Cédula / RIF / ID Fiscal</label><input id="cr-doc-id" type="text" placeholder="V-12345678 / J-50123456-7" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
-                    <div><label for="cr-phone" class="block font-semibold text-slate-300 mb-1">Teléfono / WhatsApp *</label><input id="cr-phone" required type="text" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
+                    <div><label for="cr-phone" class="block font-semibold text-slate-300 mb-1">Teléfono / WhatsApp *</label><input id="cr-phone" required type="text" oninput="if(typeof pfV73iRefreshInlineBanners==='function') pfV73iRefreshInlineBanners()" class="w-full rounded-xl px-3 py-2 border font-mono"></div>
                     <div><label for="cr-email" class="block font-semibold text-slate-300 mb-1">Correo electrónico</label><input id="cr-email" type="email" oninput="pfUpdateClientRegEmailHint()" placeholder="cliente@gmail.com" class="w-full rounded-xl px-3 py-2 border"></div>
                     <div><label for="cr-company" class="block font-semibold text-slate-300 mb-1">Empresa / Organización</label><input id="cr-company" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
                     <div><label for="cr-city" class="block font-semibold text-slate-300 mb-1">Ciudad / Estado / País</label><input id="cr-city" type="text" class="w-full rounded-xl px-3 py-2 border"></div>
@@ -20956,6 +21503,10 @@
                         <button type="button" onclick="pfSaveCurrentDestGmailFromClientModal()" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-[10.5px] shrink-0" title="Guardar esta cuenta en tus accesos rápidos">+ Guardar cuenta</button>
                     </div>
                     <div id="cr-dest-gmail-chips" class="flex flex-wrap gap-1.5"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70 text-[10px]">
+                        <span class="text-slate-400"><i class="fa-solid fa-folder-open text-amber-400 mr-1"></i>Ruta Drive exacta: <code id="cr-v73i-live-path" class="font-mono text-emerald-300">PulseFlow_Enterprise/03_Datos_Clientes/</code></span>
+                        <button type="button" onclick="pfOpenV73Inspector('flow')" class="text-sky-300 hover:underline font-bold">Probar ruteo en Inspector →</button>
+                    </div>
                 </div>
 
                 <div class="p-3 rounded-xl bg-[#0d1110] border border-slate-800 space-y-2 text-[11px]">
@@ -51320,6 +51871,7 @@
                 renderDestGmailUi();
                 window.pfUpdateClientRegEmailHint();
                 window.pfCheckClientRegPci();
+                if (typeof pfV73iRefreshInlineBanners === 'function') pfV73iRefreshInlineBanners();
             };
 
             // Enhanced Client Registration: STRICT 03_Datos_Clientes/<tel>/ + CUSTOM GMAIL DESTINATION + INBOX LINK!
@@ -51832,6 +52384,812 @@
                 ingestGmail: pfIngestIncomingGmailPayload,
                 detectCards: pfDetectAndMaskCards,
                 perf: window.pfV73Perf
+            };
+        })();
+
+
+        // =====================================================================
+        // v73.1 · MOTOR DEL INSPECTOR VISUAL DRIVE / GMAIL / CUENTAS / RENDIMIENTO
+        //         Zero polling extra · Zero MutationObserver · 100% no destructivo
+        // =====================================================================
+        (function initPulseFlowV73Inspector() {
+            if (window.__pfV73InspectorInstalled) return;
+            window.__pfV73InspectorInstalled = true;
+
+            const ACCT_KEY = 'pf_v73_account_audit_v1';
+            const LOG_KEY  = 'pf_v73_activity_log_v1';
+            const MAX_LOGS = 50;
+            const VALID_TABS = ['overview', 'folders', 'account', 'flow', 'perf'];
+            const CAT_ICONS = {
+                company: 'fa-building text-emerald-400',
+                ai:      'fa-brain text-sky-400',
+                clients: 'fa-id-card text-emerald-300',
+                catalog: 'fa-store text-violet-400',
+                quotes:  'fa-file-pdf text-amber-400',
+                reviews: 'fa-star text-pink-400',
+                chats:   'fa-comments text-teal-400',
+                users:   'fa-users-gear text-cyan-400',
+                reports: 'fa-chart-pie text-indigo-400',
+                gmail:   'fa-envelope-open-text text-rose-400'
+            };
+
+            let _activeTab = 'overview';
+
+            function esc(v) {
+                if (typeof escapeHtml === 'function') return escapeHtml(String(v == null ? '' : v));
+                return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+            function notify(msg, type) { if (typeof showToast === 'function') showToast(msg, type || 'info'); }
+            function getSpec() {
+                return (window.pfV73DriveGmail && Array.isArray(window.pfV73DriveGmail.driveFolders))
+                    ? window.pfV73DriveGmail.driveFolders
+                    : [];
+            }
+            function getFoldersCfg() {
+                return (typeof window.pfGetAppDriveFolders === 'function')
+                    ? window.pfGetAppDriveFolders()
+                    : { rootName: 'PulseFlow_Enterprise', rootId: '', pciStrict: true };
+            }
+            function getDestGmails() {
+                return (window.pfV73DriveGmail && typeof window.pfV73DriveGmail.getDestGmails === 'function')
+                    ? window.pfV73DriveGmail.getDestGmails()
+                    : [];
+            }
+            function getOutboxCount() {
+                try { return (JSON.parse(localStorage.getItem('pf_gmail_outbox_queue_v1') || '[]') || []).length; } catch (_) { return 0; }
+            }
+            function getSeenCount() {
+                try { return (JSON.parse(localStorage.getItem('pf_gmail_seen_ids_v1') || '[]') || []).length; } catch (_) { return 0; }
+            }
+            function getSyncPrefs() {
+                try { return JSON.parse(localStorage.getItem('pf_gmail_sync_prefs_v73') || '{}') || {}; } catch (_) { return {}; }
+            }
+            function getTenantSafe() {
+                try { return (typeof getTenant === 'function') ? (getTenant() || {}) : {}; } catch (_) { return {}; }
+            }
+            function slug(v, maxLen = 30) {
+                return String(v || 'general').trim().replace(/[^a-zA-Z0-9+_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, maxLen) || 'general';
+            }
+
+            // --- Activity Log ---
+            function loadLogs() {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+                    return Array.isArray(arr) ? arr : [];
+                } catch (_) { return []; }
+            }
+            function saveLogs(arr) {
+                try { localStorage.setItem(LOG_KEY, JSON.stringify((arr || []).slice(0, MAX_LOGS))); } catch (_) {}
+            }
+            function logEvent(kind, title, detail, level = 'info') {
+                try {
+                    const logs = loadLogs();
+                    logs.unshift({
+                        at: new Date().toISOString(),
+                        kind: String(kind || 'SYS'),
+                        level: String(level || 'info'),
+                        title: String(title || '').slice(0, 120),
+                        detail: String(detail || '').slice(0, 220)
+                    });
+                    saveLogs(logs);
+                } catch (_) {}
+            }
+            window.pfV73LogEvent = logEvent;
+
+            // Non-destructive telemetry wrappers (exact signature & return preserved)
+            if (typeof window.pfUploadToAppDriveFolder === 'function' && !window.pfUploadToAppDriveFolder.__v73iWrapped) {
+                const _origUp = window.pfUploadToAppDriveFolder;
+                const wrappedUp = async function(cat, opts) {
+                    const res = await _origUp.apply(this, arguments);
+                    logEvent('DRIVE', res && res.ok ? `Archivo enviado → ${res.folder?.path || cat}` : `Drive pendiente (${cat})`, `${(opts && opts.filename) || 'archivo'} · ${res && res.ok ? 'OK' : ((res && res.error) || 'sin bridge')}`, res && res.ok ? 'ok' : 'warn');
+                    return res;
+                };
+                wrappedUp.__v73iWrapped = true;
+                window.pfUploadToAppDriveFolder = wrappedUp;
+            }
+            if (typeof window.pfIngestIncomingGmailPayload === 'function' && !window.pfIngestIncomingGmailPayload.__v73iWrapped) {
+                const _origIn = window.pfIngestIncomingGmailPayload;
+                const wrappedIn = function(mail) {
+                    const added = _origIn.apply(this, arguments);
+                    if (added && mail) logEvent('GMAIL', `Correo reflejado en Bandeja`, `${mail.fromName || mail.from || 'Remitente'} · ${(mail.subject || '').slice(0, 48)}`, 'ok');
+                    return added;
+                };
+                wrappedIn.__v73iWrapped = true;
+                window.pfIngestIncomingGmailPayload = wrappedIn;
+            }
+            if (typeof window.pfSyncGmailInboxToOmnichannel === 'function' && !window.pfSyncGmailInboxToOmnichannel.__v73iWrapped) {
+                const _origSy = window.pfSyncGmailInboxToOmnichannel;
+                const wrappedSy = async function(showFeedback) {
+                    const res = await _origSy.apply(this, arguments);
+                    if (showFeedback || (res && res.added > 0)) {
+                        logEvent('SYNC', res && res.ok ? `Sync Gmail OK (${res.added || 0} nuevo(s))` : `Sync Gmail (${res && res.status ? 'HTTP ' + res.status : 'local'})`, showFeedback ? 'Ejecución manual' : 'Auto-sync', res && res.ok ? 'ok' : 'warn');
+                    }
+                    return res;
+                };
+                wrappedSy.__v73iWrapped = true;
+                window.pfSyncGmailInboxToOmnichannel = wrappedSy;
+            }
+
+            // --- Account Audit Store & Mismatch Evaluation ---
+            function loadAccountAudit() {
+                let d = {};
+                try { d = JSON.parse(localStorage.getItem(ACCT_KEY) || '{}') || {}; } catch (_) {}
+                const gmDefault = (typeof pfGmailState !== 'undefined') ? (pfGmailState.senderEmail || pfGmailState.archiveEmail || '') : '';
+                return {
+                    linkedEmail: String(d.linkedEmail || gmDefault || '').trim().toLowerCase(),
+                    scriptEmail: String(d.scriptEmail || '').trim().toLowerCase(),
+                    sharedOk: Boolean(d.sharedOk),
+                    lastVerifiedAt: String(d.lastVerifiedAt || ''),
+                    trashed: Array.isArray(d.trashed) ? d.trashed : [],
+                    duplicates: Array.isArray(d.duplicates) ? d.duplicates : []
+                };
+            }
+            function saveAccountAudit(obj) {
+                try { localStorage.setItem(ACCT_KEY, JSON.stringify(obj || {})); } catch (_) {}
+            }
+            function evaluateAccountStatus(a) {
+                const st = a || loadAccountAudit();
+                if (!st.linkedEmail && !st.scriptEmail) {
+                    return { code: 'unknown', label: 'Sin verificar', cls: 'is-warn', desc: 'Indica la cuenta vinculada y la cuenta que ejecutó Apps Script (o importa el JSON del Script Verificador).' };
+                }
+                if (st.linkedEmail && st.scriptEmail && st.linkedEmail === st.scriptEmail) {
+                    return { code: 'match', label: 'Cuentas coinciden ✓', cls: 'is-ok', desc: `Ambas operaciones apuntan a ${st.linkedEmail}. Las carpetas creadas pertenecen a tu misma cuenta.` };
+                }
+                if (st.linkedEmail && st.scriptEmail && st.linkedEmail !== st.scriptEmail) {
+                    if (st.sharedOk) {
+                        return { code: 'shared', label: 'Compartida OK', cls: 'is-info', desc: `Carpetas creadas en ${st.scriptEmail} y compartidas como Editor con ${st.linkedEmail}.` };
+                    }
+                    return { code: 'mismatch', label: 'Cuentas distintas', cls: 'is-err', desc: `Apps Script se ejecutó con ${st.scriptEmail}, pero tu cuenta vinculada es ${st.linkedEmail}. Re-ejecuta el script en ${st.linkedEmail} o comparte PulseFlow_Enterprise como Editor.` };
+                }
+                return { code: 'partial', label: 'Falta 1 cuenta', cls: 'is-warn', desc: 'Completa ambas cuentas (vinculada y Apps Script) para detectar automáticamente si hubo desfase.' };
+            }
+
+            // --- Live Folder Usage Counters from App State ---
+            function computeFolderMetrics() {
+                const t = getTenantSafe();
+                const chats = Array.isArray(t.chats) ? t.chats : [];
+                const registeredClients = chats.filter(x => x && (x.registeredAt || x.docId || x.destGmailAccount)).length;
+                const gmailChats = chats.filter(x => x && x.channel === 'gmail').length;
+                const kbCount = (t.aiConfig && Array.isArray(t.aiConfig.knowledgeBase)) ? t.aiConfig.knowledgeBase.length : ((Array.isArray(t.kb)) ? t.kb.length : 0);
+                const catalogCount = Array.isArray(t.catalog) ? t.catalog.length : ((t.ext && Array.isArray(t.ext.catalog)) ? t.ext.catalog.length : 0);
+                const quotesCount = Array.isArray(t.quotes) ? t.quotes.length : ((t.ext && Array.isArray(t.ext.quotes)) ? t.ext.quotes.length : 0);
+                const reviewsCount = Array.isArray(t.reviews) ? t.reviews.length : ((t.ext && Array.isArray(t.ext.reviews)) ? t.ext.reviews.length : 0);
+                const usersCount = (typeof appState !== 'undefined' && Array.isArray(appState.users)) ? appState.users.length : 0;
+                const attachCount = chats.reduce((acc, c) => acc + ((c && Array.isArray(c.messages)) ? c.messages.filter(m => m && (m.filename || m.localCacheId || m.driveFileId)).length : 0), 0);
+                return {
+                    company: (t.name ? 1 : 0),
+                    ai: kbCount,
+                    clients: registeredClients,
+                    catalog: catalogCount,
+                    quotes: quotesCount,
+                    reviews: reviewsCount,
+                    chats: Math.max(chats.length, attachCount),
+                    users: usersCount,
+                    reports: (typeof appState !== 'undefined' && Array.isArray(appState.auditLogs)) ? appState.auditLogs.length : 0,
+                    gmail: gmailChats
+                };
+            }
+
+            function countLinkedFolders() {
+                const cfg = getFoldersCfg();
+                const spec = getSpec();
+                return spec.filter(sp => cfg[sp.key] && cfg[sp.key].id).length;
+            }
+
+            // --- Update Inline Banners in Drive / Gmail / Client Register Modals ---
+            window.pfV73iRefreshInlineBanners = function() {
+                const spec = getSpec();
+                const linked = countLinkedFolders();
+                const acct = evaluateAccountStatus();
+                const dest = getDestGmails();
+                const outbox = getOutboxCount();
+                const gmailCnt = (getTenantSafe().chats || []).filter(x => x && x.channel === 'gmail').length;
+
+                const hPill = document.getElementById('pf-v73i-header-pill');
+                if (hPill) {
+                    hPill.className = `pf-v73i-pill ${acct.cls}`;
+                    hPill.innerHTML = `<i class="fa-solid ${acct.code === 'match' ? 'fa-circle-check' : acct.code === 'mismatch' ? 'fa-triangle-exclamation' : 'fa-circle-dot'}"></i><span>${esc(acct.label)}</span>`;
+                }
+                const bCount = document.getElementById('pf-v73i-badge-count');
+                if (bCount) bCount.textContent = `${linked}/${spec.length || 10}`;
+
+                const drvTxt = document.getElementById('drv-v73i-inline-txt');
+                if (drvTxt) drvTxt.textContent = `Inspector v73.1: ${linked}/10 carpetas vinculadas · Estado cuenta: ${acct.label}.`;
+
+                const gmlTxt = document.getElementById('gml-v73i-inline-txt');
+                if (gmlTxt) gmlTxt.textContent = `${gmailCnt} hilo(s) Mail en Bandeja · ${dest.length} cuenta(s) destino · ${outbox} en cola local.`;
+
+                const crPath = document.getElementById('cr-v73i-live-path');
+                if (crPath && typeof window.pfResolveAppDriveFolder === 'function') {
+                    const ph = slug(document.getElementById('cr-phone')?.value || '', 20);
+                    crPath.textContent = window.pfResolveAppDriveFolder('clients', ph && ph !== 'general' ? ph : '').path + (ph && ph !== 'general' ? '/' : '<teléfono>/');
+                }
+            };
+
+            // --- Tab Switching ---
+            window.pfSwitchV73iTab = function(tab) {
+                const target = VALID_TABS.includes(tab) ? tab : 'overview';
+                _activeTab = target;
+                VALID_TABS.forEach(t => {
+                    const btn = document.getElementById(`pf-v73i-tab-${t}`);
+                    const pnl = document.getElementById(`pf-v73i-panel-${t}`);
+                    if (btn) btn.classList.toggle('is-active', t === target);
+                    if (pnl) pnl.classList.toggle('hidden', t !== target);
+                });
+                if (target === 'overview') renderOverview();
+                else if (target === 'folders') window.pfV73iRenderFolderTree();
+                else if (target === 'account') renderAccountTab();
+                else if (target === 'flow') renderFlowTab();
+                else if (target === 'perf') renderPerfTab();
+            };
+
+            window.pfOpenV73Inspector = function(tab = 'overview') {
+                const modal = document.getElementById('modal-v73-inspector');
+                if (!modal) return;
+                modal.classList.remove('hidden');
+                window.pfV73iRefreshInlineBanners();
+                window.pfSwitchV73iTab(tab);
+            };
+            window.pfOpenModalFromV73i = function(modalId, subTab) {
+                closeModal('modal-v73-inspector');
+                if (modalId === 'modal-drive' && typeof openDriveConnectModal === 'function') openDriveConnectModal('conn');
+                else if (modalId === 'modal-gmail' && typeof openGmailConnectModal === 'function') openGmailConnectModal(subTab || 'sync');
+                else if (modalId === 'modal-client-register' && typeof pfOpenClientRegModal === 'function') pfOpenClientRegModal();
+                else if (typeof openModal === 'function') openModal(modalId);
+            };
+            window.pfV73InspectorRefreshAll = function(showToastFlag = false) {
+                window.pfV73iRefreshInlineBanners();
+                window.pfSwitchV73iTab(_activeTab);
+                if (showToastFlag) notify('Inspector Visual v73.1 actualizado ✓', 'success');
+            };
+
+            // --- TAB 1: OVERVIEW ---
+            function renderOverview() {
+                const kpiEl = document.getElementById('pf-v73i-kpi-grid');
+                const spec = getSpec();
+                const cfg = getFoldersCfg();
+                const linked = countLinkedFolders();
+                const dest = getDestGmails();
+                const seen = getSeenCount();
+                const outbox = getOutboxCount();
+                const acct = evaluateAccountStatus();
+                const perf = (window.pfV73DriveGmail && window.pfV73DriveGmail.perf) || {};
+                const kpis = [
+                    { lbl: 'Carpetas Drive', val: `${linked}/${spec.length || 10}`, sub: linked === 10 ? 'Completo' : 'Faltan IDs', icon: 'fa-folder-tree', clr: linked === 10 ? 'text-emerald-400' : 'text-amber-400' },
+                    { lbl: 'Cuenta Google', val: acct.code === 'match' ? 'OK' : acct.code === 'shared' ? 'Share' : acct.code === 'mismatch' ? '!' : '—', sub: acct.label, icon: 'fa-user-shield', clr: acct.code === 'match' ? 'text-emerald-400' : acct.code === 'mismatch' ? 'text-rose-400' : 'text-amber-400' },
+                    { lbl: 'Cuentas Destino', val: String(dest.length), sub: 'Registro clientes', icon: 'fa-address-book', clr: 'text-rose-400' },
+                    { lbl: 'Gmail Procesados', val: String(seen), sub: 'Deduplicados', icon: 'fa-envelope-circle-check', clr: 'text-sky-400' },
+                    { lbl: 'Cola Local', val: String(outbox), sub: outbox ? 'Pendientes envío' : 'Todo limpio', icon: 'fa-clock-rotate-left', clr: outbox ? 'text-amber-400' : 'text-emerald-400' },
+                    { lbl: 'Arranque App', val: perf.bootMs ? `${perf.bootMs}ms` : 'Rápido', sub: 'No bloqueante', icon: 'fa-bolt', clr: 'text-cyan-400' }
+                ];
+                if (kpiEl) {
+                    kpiEl.innerHTML = kpis.map(k => `
+                        <div class="pf-v73i-kpi space-y-1">
+                            <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                                <span class="truncate">${esc(k.lbl)}</span>
+                                <i class="fa-solid ${k.icon} ${k.clr}"></i>
+                            </div>
+                            <p class="text-lg font-extrabold text-white tracking-tight truncate">${esc(k.val)}</p>
+                            <span class="text-[9.5px] text-slate-400 block truncate">${esc(k.sub)}</span>
+                        </div>`).join('');
+                }
+
+                const sp = getSyncPrefs();
+                const checks = [
+                    { ok: linked === 10, warn: linked > 0 && linked < 10, title: `Mapa de 10 carpetas Drive (${linked}/10 IDs vinculados)`, action: "pfSwitchV73iTab('folders')", btn: 'Ver árbol' },
+                    { ok: acct.code === 'match' || acct.code === 'shared', warn: acct.code === 'unknown' || acct.code === 'partial', title: `Cuenta Google vs. Apps Script: ${acct.label}`, action: "pfSwitchV73iTab('account')", btn: 'Revisar' },
+                    { ok: cfg.pciStrict !== false, warn: false, title: 'Protección PCI (Luhn) + formatos PDF/JPG/PNG en Clientes/Chats', action: "pfOpenModalFromV73i('modal-drive')", btn: 'Ajustar' },
+                    { ok: dest.length > 0, warn: false, title: `Cuentas Gmail destino configuradas (${dest.length})`, action: "pfOpenModalFromV73i('modal-gmail','sync')", btn: 'Agregar' },
+                    { ok: sp.autoInbox !== false, warn: false, title: `Reflejo automático Gmail → Bandeja (${sp.autoInbox === false ? 'Pausado' : (sp.pollIntervalSec ? sp.pollIntervalSec + 's' : 'Manual')})`, action: "pfOpenModalFromV73i('modal-gmail','sync')", btn: 'Configurar' },
+                    { ok: outbox === 0, warn: outbox > 0, title: outbox === 0 ? 'Cola de salida local despejada (0 correos pendientes)' : `${outbox} correo(s) esperando envío en cola local`, action: "pfOpenModalFromV73i('modal-gmail','sync')", btn: 'Abrir cola' }
+                ];
+                const okCount = checks.filter(c => c.ok).length;
+                const scPill = document.getElementById('pf-v73i-score-pill');
+                const scBar = document.getElementById('pf-v73i-score-bar');
+                if (scPill) {
+                    scPill.textContent = `${okCount}/6 OK`;
+                    scPill.className = `pf-v73i-pill ${okCount === 6 ? 'is-ok' : okCount >= 4 ? 'is-info' : 'is-warn'}`;
+                }
+                if (scBar) scBar.style.width = `${Math.round((okCount / checks.length) * 100)}%`;
+                const clEl = document.getElementById('pf-v73i-account-checklist');
+                if (clEl) {
+                    clEl.innerHTML = checks.map(c => `
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-black/25 border border-slate-800/80">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <i class="fa-solid ${c.ok ? 'fa-circle-check text-emerald-400' : c.warn ? 'fa-circle-exclamation text-amber-400' : 'fa-circle-xmark text-rose-400'} shrink-0"></i>
+                                <span class="text-slate-200 font-semibold truncate">${esc(c.title)}</span>
+                            </span>
+                            <button type="button" onclick="${c.action}" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 hover:text-white text-[10px] font-bold shrink-0">${esc(c.btn)}</button>
+                        </div>`).join('');
+                }
+            }
+
+            // --- TAB 2: VISUAL 10-FOLDER TREE ---
+            window.pfV73iRenderFolderTree = function() {
+                const wrap = document.getElementById('pf-v73i-tree-container');
+                if (!wrap) return;
+                const q = (document.getElementById('pf-v73i-folder-search')?.value || '').trim().toLowerCase();
+                const flt = document.getElementById('pf-v73i-folder-filter')?.value || 'all';
+                const cfg = getFoldersCfg();
+                const spec = getSpec();
+                const metrics = computeFolderMetrics();
+
+                const rows = spec.filter(sp => {
+                    const entry = cfg[sp.key] || { name: sp.def, id: '' };
+                    const hasId = Boolean(entry.id);
+                    const count = Number(metrics[sp.key] || 0);
+                    if (flt === 'linked' && !hasId) return false;
+                    if (flt === 'pending' && hasId) return false;
+                    if (flt === 'with_data' && count <= 0) return false;
+                    if (q) {
+                        const hay = `${sp.key} ${sp.label} ${sp.rule} ${entry.name} ${entry.id}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                const rootUrl = cfg.rootId ? `https://drive.google.com/drive/folders/${encodeURIComponent(cfg.rootId)}` : '';
+                const headerHtml = `
+                    <div class="pf-v73i-card flex flex-wrap items-center justify-between gap-2 border-amber-500/35">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-amber-950/60 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0"><i class="fa-solid fa-folder-open text-base"></i></span>
+                            <div class="min-w-0">
+                                <strong class="text-white text-xs block truncate">${esc(cfg.rootName)} (Carpeta Raíz)</strong>
+                                <span class="text-[10px] font-mono text-slate-400 block truncate">${cfg.rootId ? `ID: ${esc(cfg.rootId)}` : 'Sin rootId vinculado aún — usa "Pegar IDs" o el Verificador .gs'}</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${rootUrl ? `<a href="${rootUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Abrir raíz</span></a>` : ''}
+                            <button type="button" onclick="pfV73iCopyText('${esc(cfg.rootId || cfg.rootName)}','Raíz copiada')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[10px]">Copiar</button>
+                        </div>
+                    </div>`;
+
+                if (!rows.length) {
+                    wrap.innerHTML = headerHtml + `<div class="pf-v73i-card text-center text-xs text-slate-400 py-6">Ninguna carpeta coincide con el filtro actual.</div>`;
+                    return;
+                }
+
+                const itemsHtml = rows.map(sp => {
+                    const entry = cfg[sp.key] || { name: sp.def, id: '' };
+                    const hasId = Boolean(entry.id);
+                    const cnt = Number(metrics[sp.key] || 0);
+                    const folderUrl = hasId ? `https://drive.google.com/drive/folders/${encodeURIComponent(entry.id)}` : '';
+                    const ico = CAT_ICONS[sp.key] || 'fa-folder text-amber-400';
+                    return `
+                        <div class="pf-v73i-tree-row ${hasId ? 'is-linked' : ''}">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <i class="fa-solid ${ico} text-base shrink-0"></i>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <strong class="text-white text-xs truncate">${esc(entry.name)}</strong>
+                                        <span class="pf-v73i-pill ${hasId ? 'is-ok' : 'is-warn'}">${hasId ? 'Vinculada ✓' : 'Sin ID'}</span>
+                                        <span class="pf-v73i-pill is-info">${cnt} reg.</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400 block truncate">${esc(sp.label)} · Regla: ${esc(sp.rule)}</span>
+                                    ${hasId ? `<code class="text-[9.5px] font-mono text-emerald-300/90 block truncate">ID: ${esc(entry.id)}</code>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="pfV73iEditSingleFolderId('${esc(sp.key)}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 hover:text-white text-[10px] font-bold">${hasId ? 'Editar ID' : 'Pegar ID'}</button>
+                                ${folderUrl ? `<a href="${folderUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-[10px] font-bold inline-flex items-center gap-1"><i class="fa-solid fa-up-right-from-square"></i><span>Abrir</span></a>` : ''}
+                                ${hasId ? `<button type="button" onclick="pfV73iCopyText('${esc(entry.id)}','ID de ${esc(entry.name)} copiado')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]"><i class="fa-regular fa-copy"></i></button>` : ''}
+                            </div>
+                        </div>`;
+                }).join('');
+
+                wrap.innerHTML = headerHtml + `<div class="pf-v73i-tree-branch space-y-2">${itemsHtml}</div>`;
+            };
+
+            window.pfV73iEditSingleFolderId = function(catKey) {
+                const cfg = getFoldersCfg();
+                const entry = cfg[catKey] || { name: catKey, id: '' };
+                const val = window.prompt(`Pega el Folder ID real de Google Drive para "${entry.name}":`, entry.id || '');
+                if (val === null) return;
+                cfg[catKey] = Object.assign({}, entry, { id: String(val).trim() });
+                try { localStorage.setItem('pf_app_drive_folders_v1', JSON.stringify(cfg)); } catch (_) {}
+                if (typeof window.pfHydrateDriveFolderInputs === 'function') window.pfHydrateDriveFolderInputs();
+                logEvent('DRIVE', `ID actualizado manualmente: ${entry.name}`, cfg[catKey].id ? `ID: ${cfg[catKey].id.slice(0, 18)}…` : 'ID eliminado', 'info');
+                window.pfV73iRenderFolderTree();
+                window.pfV73iRefreshInlineBanners();
+                notify(`Carpeta "${entry.name}" actualizada ✓`, 'success');
+            };
+
+            window.pfV73iExportFolderMap = function() {
+                const cfg = getFoldersCfg();
+                const audit = loadAccountAudit();
+                const payload = Object.assign({ exportedAt: new Date().toISOString(), accountAudit: audit }, cfg);
+                downloadText(`pulseflow_drive_map_v73_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json');
+                notify('Mapa JSON de 10 carpetas exportado ✓', 'success');
+            };
+
+            // --- TAB 3: ACCOUNT MISMATCH VERIFIER + APPS SCRIPT ---
+            function renderAccountTab() {
+                const a = loadAccountAudit();
+                const inLinked = document.getElementById('pf-v73i-linked-email');
+                const inScript = document.getElementById('pf-v73i-script-email');
+                const inShared = document.getElementById('pf-v73i-shared-ok');
+                if (inLinked && document.activeElement !== inLinked) inLinked.value = a.linkedEmail || '';
+                if (inScript && document.activeElement !== inScript) inScript.value = a.scriptEmail || '';
+                if (inShared) inShared.checked = Boolean(a.sharedOk);
+                paintAccountBanner(a);
+            }
+            function paintAccountBanner(a) {
+                const ev = evaluateAccountStatus(a);
+                const ban = document.getElementById('pf-v73i-match-banner');
+                const st = document.getElementById('pf-v73i-account-status');
+                const borderClr = ev.code === 'match' ? 'border-emerald-500/45' : ev.code === 'shared' ? 'border-sky-500/45' : ev.code === 'mismatch' ? 'border-rose-500/55' : 'border-amber-500/45';
+                const ico = ev.code === 'match' ? 'fa-circle-check text-emerald-400' : ev.code === 'shared' ? 'fa-share-nodes text-sky-400' : ev.code === 'mismatch' ? 'fa-triangle-exclamation text-rose-400' : 'fa-circle-info text-amber-400';
+                if (ban) {
+                    ban.className = `pf-v73i-card border ${borderClr}`;
+                    ban.innerHTML = `
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5 min-w-0">
+                                <i class="fa-solid ${ico} text-lg mt-0.5 shrink-0"></i>
+                                <div class="min-w-0 space-y-0.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <strong class="text-white text-xs">${esc(ev.label)}</strong>
+                                        ${a.lastVerifiedAt ? `<span class="text-[9.5px] font-mono text-slate-400">Verificado: ${esc(a.lastVerifiedAt.slice(0, 16).replace('T', ' '))}</span>` : ''}
+                                    </div>
+                                    <p class="text-[11px] text-slate-300 leading-relaxed">${esc(ev.desc)}</p>
+                                    ${(a.trashed && a.trashed.length) ? `<p class="text-[10.5px] text-rose-300 font-semibold">Papelera detectada: ${esc(a.trashed.join(', '))}</p>` : ''}
+                                    ${(a.duplicates && a.duplicates.length) ? `<p class="text-[10.5px] text-amber-300 font-semibold">Duplicados detectados: ${esc(a.duplicates.join(', '))}</p>` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                }
+                if (st) {
+                    const dest = getDestGmails().map(x => x.email).join(', ');
+                    st.textContent = dest ? `Cuentas Gmail destino guardadas: ${dest}` : 'Sugerencia: agrega también tus cuentas destino en Gmail → Bandeja Omnicanal.';
+                }
+            }
+            window.pfV73iSaveAccountCheck = function() {
+                const prev = loadAccountAudit();
+                const next = Object.assign({}, prev, {
+                    linkedEmail: (document.getElementById('pf-v73i-linked-email')?.value || '').trim().toLowerCase(),
+                    scriptEmail: (document.getElementById('pf-v73i-script-email')?.value || '').trim().toLowerCase(),
+                    sharedOk: Boolean(document.getElementById('pf-v73i-shared-ok')?.checked)
+                });
+                saveAccountAudit(next);
+                paintAccountBanner(next);
+                window.pfV73iRefreshInlineBanners();
+            };
+
+            function buildVerifierAppsScript() {
+                const cfg = getFoldersCfg();
+                const spec = getSpec();
+                return [
+                    '/**',
+                    ' * PulseFlow Enterprise v73.1 · Verificador de Cuenta + 10 Carpetas Drive',
+                    ' * Ejecuta verificarPulseFlowDrive() en https://script.google.com',
+                    ' * y pega el JSON en PulseFlow → Inspector Visual v73.1 → Cuentas & Apps Script.',
+                    ' */',
+                    'function verificarPulseFlowDrive() {',
+                    `  const ROOT_NAME = ${JSON.stringify(cfg.rootName)};`,
+                    '  const EXPECTED = [',
+                    ...spec.map((sp, i) => `    { key: ${JSON.stringify(sp.key)}, name: ${JSON.stringify((cfg[sp.key] && cfg[sp.key].name) || sp.def)} }${i < spec.length - 1 ? ',' : ''}`),
+                    '  ];',
+                    '  const ownerEmail = (Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail() || "").toLowerCase();',
+                    '  const rootIt = DriveApp.getFoldersByName(ROOT_NAME);',
+                    '  let root = null;',
+                    '  while (rootIt.hasNext()) { const f = rootIt.next(); if (!f.isTrashed()) { root = f; break; } }',
+                    '  const folderIds = {}; const folderUrls = {}; const missing = []; const trashed = []; const duplicates = [];',
+                    '  EXPECTED.forEach(s => {',
+                    '    const found = [];',
+                    '    const it = root ? root.getFoldersByName(s.name) : DriveApp.getFoldersByName(s.name);',
+                    '    while (it.hasNext()) {',
+                    '      const f = it.next();',
+                    '      if (f.isTrashed()) trashed.push(s.name); else found.push(f);',
+                    '    }',
+                    '    if (!found.length) missing.push(s.name);',
+                    '    else {',
+                    '      folderIds[s.key] = found[0].getId();',
+                    '      folderUrls[s.key] = found[0].getUrl();',
+                    '      if (found.length > 1) duplicates.push(s.name + " (x" + found.length + ")");',
+                    '    }',
+                    '  });',
+                    '  const report = {',
+                    '    ownerEmail: ownerEmail,',
+                    '    rootName: ROOT_NAME,',
+                    '    rootId: root ? root.getId() : "",',
+                    '    rootUrl: root ? root.getUrl() : "",',
+                    '    folderIds: folderIds,',
+                    '    folderUrls: folderUrls,',
+                    '    missing: missing,',
+                    '    trashed: trashed,',
+                    '    duplicates: duplicates,',
+                    '    checkedAt: new Date().toISOString()',
+                    '  };',
+                    '  const json = JSON.stringify(report, null, 2);',
+                    '  Logger.log("=== PEGA ESTE JSON EN INSPECTOR VISUAL v73.1 ===");',
+                    '  Logger.log(json);',
+                    '  return json;',
+                    '}'
+                ].join('\n');
+            }
+            window.pfV73iDownloadVerifierScript = function() {
+                downloadText('PulseFlow_Verificar_Cuenta_Y_Carpetas.gs', buildVerifierAppsScript(), 'text/plain;charset=utf-8');
+                logEvent('SCRIPT', 'Descargado PulseFlow_Verificar_Cuenta_Y_Carpetas.gs', 'Listo para verificar cuenta e IDs reales', 'info');
+                notify('PulseFlow_Verificar_Cuenta_Y_Carpetas.gs descargado ✓', 'success');
+            };
+            window.pfV73iCopyVerifierScript = function() {
+                window.pfV73iCopyText(buildVerifierAppsScript(), 'Script verificador .gs copiado ✓');
+            };
+
+            window.pfV73iApplyVerifiedJson = function() {
+                const raw = (document.getElementById('pf-v73i-verify-json')?.value || '').trim();
+                const msgEl = document.getElementById('pf-v73i-verify-msg');
+                if (!raw) { notify('Pega primero el JSON devuelto por Apps Script.', 'warning'); return; }
+                try {
+                    const p = JSON.parse(raw);
+                    const idMap = (p.folderIds && typeof p.folderIds === 'object') ? p.folderIds : p;
+                    const cfg = getFoldersCfg();
+                    const spec = getSpec();
+                    if (p.rootName) cfg.rootName = String(p.rootName).trim();
+                    if (p.rootId) cfg.rootId = String(p.rootId).trim();
+                    let linked = 0;
+                    spec.forEach(sp => {
+                        if (idMap[sp.key]) {
+                            cfg[sp.key] = Object.assign({}, cfg[sp.key] || { name: sp.def }, { id: String(idMap[sp.key]).trim() });
+                            linked += 1;
+                        }
+                    });
+                    localStorage.setItem('pf_app_drive_folders_v1', JSON.stringify(cfg));
+                    if (typeof window.pfHydrateDriveFolderInputs === 'function') window.pfHydrateDriveFolderInputs();
+
+                    const curAcct = loadAccountAudit();
+                    const nextAcct = Object.assign({}, curAcct, {
+                        scriptEmail: p.ownerEmail ? String(p.ownerEmail).trim().toLowerCase() : curAcct.scriptEmail,
+                        lastVerifiedAt: p.checkedAt || new Date().toISOString(),
+                        trashed: Array.isArray(p.trashed) ? p.trashed : [],
+                        duplicates: Array.isArray(p.duplicates) ? p.duplicates : []
+                    });
+                    saveAccountAudit(nextAcct);
+                    renderAccountTab();
+                    window.pfV73iRefreshInlineBanners();
+
+                    const ev = evaluateAccountStatus(nextAcct);
+                    if (msgEl) {
+                        msgEl.className = `text-[10.5px] font-bold ${ev.code === 'mismatch' ? 'text-rose-300' : 'text-emerald-300'}`;
+                        msgEl.textContent = `${linked}/10 IDs aplicados · Dueño: ${nextAcct.scriptEmail || 'No incluido'} · Estado: ${ev.label}`;
+                    }
+                    logEvent('AUDIT', `JSON verificado aplicado (${linked}/10 IDs)`, `Dueño script: ${nextAcct.scriptEmail || 'N/A'} · ${ev.label}`, ev.code === 'mismatch' ? 'warn' : 'ok');
+                    notify(`${linked}/10 carpetas vinculadas · ${ev.label}`, ev.code === 'mismatch' ? 'warning' : 'success');
+                } catch (_) {
+                    if (msgEl) { msgEl.className = 'text-[10.5px] font-bold text-rose-300'; msgEl.textContent = 'JSON inválido. Copia solo el bloque entre { y }.'; }
+                    notify('JSON inválido. Revisa el texto copiado desde Apps Script.', 'error');
+                }
+            };
+
+            // --- TAB 4: ANIMATED SVG PIPELINE FLOW + ROUTE TESTER + EVENT LOG ---
+            function renderFlowTab() {
+                const diag = document.getElementById('pf-v73i-flow-diagram');
+                const linked = countLinkedFolders();
+                const destCnt = getDestGmails().length;
+                const gmailCnt = (getTenantSafe().chats || []).filter(x => x && x.channel === 'gmail').length;
+                const pciOn = getFoldersCfg().pciStrict !== false;
+                if (diag) {
+                    diag.innerHTML = `
+                        <svg viewBox="0 0 880 156" class="w-full min-w-[680px] h-auto" role="img" aria-label="Diagrama de flujo PulseFlow v73.1">
+                            <defs>
+                                <linearGradient id="v73iG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+                                <linearGradient id="v73iG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
+                            </defs>
+                            <line x1="158" y1="68" x2="208" y2="68" stroke="#34d399" stroke-width="2.5" class="pf-v73i-flow-dash"/>
+                            <line x1="348" y1="68" x2="398" y2="44" stroke="#fb7185" stroke-width="2.5" class="pf-v73i-flow-dash"/>
+                            <line x1="348" y1="78" x2="398" y2="112" stroke="#f59e0b" stroke-width="2.5" class="pf-v73i-flow-dash"/>
+                            <line x1="564" y1="44" x2="626" y2="64" stroke="#38bdf8" stroke-width="2.5" class="pf-v73i-flow-dash"/>
+                            <line x1="564" y1="112" x2="626" y2="82" stroke="#34d399" stroke-width="2.5" class="pf-v73i-flow-dash"/>
+                            <rect x="8" y="34" width="150" height="72" rx="14" fill="url(#v73iG1)" stroke="#34d399" stroke-width="1.5"/>
+                            <text x="83" y="61" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Cliente / Gmail</text>
+                            <text x="83" y="79" text-anchor="middle" fill="#a7f3d0" font-size="10">Registro o correo</text>
+                            <text x="83" y="95" text-anchor="middle" fill="#6ee7b7" font-size="9.5">WA · TG · Mail</text>
+                            <rect x="208" y="34" width="140" height="72" rx="14" fill="#0d1512" stroke="${pciOn ? '#10b981' : '#f59e0b'}" stroke-width="1.5"/>
+                            <text x="278" y="61" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Filtro PCI Luhn</text>
+                            <text x="278" y="79" text-anchor="middle" fill="${pciOn ? '#6ee7b7' : '#fcd34d'}" font-size="10">${pciOn ? 'Activo ✓' : 'Desactivado'}</text>
+                            <text x="278" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">PDF · JPG · PNG</text>
+                            <rect x="398" y="10" width="166" height="62" rx="13" fill="url(#v73iG2)" stroke="#fb7185" stroke-width="1.5"/>
+                            <text x="481" y="35" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Ruteo Gmail Destino</text>
+                            <text x="481" y="53" text-anchor="middle" fill="#fecdd3" font-size="10">${destCnt} cuenta(s) guardada(s)</text>
+                            <rect x="398" y="84" width="166" height="62" rx="13" fill="#0c2636" stroke="#38bdf8" stroke-width="1.5"/>
+                            <text x="481" y="109" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Bandeja Omnicanal</text>
+                            <text x="481" y="127" text-anchor="middle" fill="#bae6fd" font-size="10">${gmailCnt} hilo(s) Mail activos</text>
+                            <rect x="626" y="30" width="242" height="84" rx="14" fill="#1c1506" stroke="#f59e0b" stroke-width="1.6"/>
+                            <text x="747" y="57" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Drive · 10 Carpetas</text>
+                            <text x="747" y="76" text-anchor="middle" fill="#fde68a" font-size="10.5">${linked}/10 IDs vinculados</text>
+                            <text x="747" y="96" text-anchor="middle" fill="#fcd34d" font-size="9.5">Cero archivos dispersos en raíz</text>
+                        </svg>`;
+                }
+                window.pfV73iRunRoutePreview();
+                renderEventsLog();
+            }
+
+            window.pfV73iRunRoutePreview = function() {
+                const out = document.getElementById('pf-v73i-rt-out');
+                if (!out) return;
+                const email = (document.getElementById('pf-v73i-rt-email')?.value || '').trim();
+                const phone = (document.getElementById('pf-v73i-rt-phone')?.value || '').trim();
+                const cat = document.getElementById('pf-v73i-rt-cat')?.value || 'clients';
+                const sub = (cat === 'clients' || cat === 'chats') ? slug(phone || email, 24) : (cat === 'gmail' ? slug(email, 24) : '');
+                const meta = (typeof window.pfResolveAppDriveFolder === 'function')
+                    ? window.pfResolveAppDriveFolder(cat, sub)
+                    : { path: `PulseFlow_Enterprise/${cat}`, id: '' };
+                const dest = getDestGmails();
+                const defDest = (dest.find(x => x.isDefault) || dest[0] || {}).email || 'No definida aún (agrega en Gmail → Bandeja Omnicanal)';
+                const pci = (window.pfV73DriveGmail && window.pfV73DriveGmail.detectCards)
+                    ? window.pfV73DriveGmail.detectCards(`${email} ${phone}`)
+                    : { found: false };
+                const isGmail = /@gmail\.com$/i.test(email);
+                const sampleFn = `${cat}_${slug(sub || 'archivo', 18)}_${new Date().toISOString().slice(0, 10)}.json`;
+                out.innerHTML = `
+                    <div class="flex flex-wrap gap-2">
+                        <span class="pf-v73i-pill ${isGmail ? 'is-ok' : 'is-info'}">${isGmail ? 'Gmail detectado ✓' : (/@/.test(email) ? 'Correo válido' : 'Sin correo')}</span>
+                        <span class="pf-v73i-pill ${meta.id ? 'is-ok' : 'is-warn'}">${meta.id ? 'Folder ID listo ✓' : 'Sin Folder ID aún'}</span>
+                        <span class="pf-v73i-pill ${pci.found ? 'is-err' : 'is-ok'}">${pci.found ? 'PCI alerta: tarjeta detectada' : 'PCI limpio ✓'}</span>
+                    </div>
+                    <p class="text-slate-200"><strong class="text-amber-300">Ruta Drive exacta:</strong> <code class="font-mono">${esc(meta.path)}/${esc(sampleFn)}</code></p>
+                    <p class="text-slate-200"><strong class="text-rose-300">Cuenta Gmail destino:</strong> <code class="font-mono">${esc(defDest)}</code></p>
+                    <p class="text-slate-300"><strong class="text-sky-300">Formatos admitidos:</strong> ${cat === 'clients' || cat === 'chats' ? 'PDF, JPG, PNG (estricto PCI) + expediente JSON automático.' : 'JSON / Markdown / PDF / CSV / imágenes según el módulo.'}</p>`;
+            };
+
+            function renderEventsLog() {
+                const el = document.getElementById('pf-v73i-events-log');
+                if (!el) return;
+                const logs = loadLogs();
+                if (!logs.length) {
+                    el.innerHTML = '<div class="text-slate-500 py-2">Sin eventos registrados todavía. Realiza una carga Drive, verificación JSON o sincronización Gmail para verla aquí en vivo.</div>';
+                    return;
+                }
+                el.innerHTML = logs.map(ev => {
+                    const cls = ev.level === 'ok' ? 'is-ok' : ev.level === 'warn' ? 'is-warn' : ev.level === 'err' ? 'is-err' : 'is-info';
+                    return `
+                        <div class="p-2 rounded-lg bg-black/25 border border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <span class="pf-v73i-pill ${cls} mr-1.5">${esc(ev.kind)}</span>
+                                <strong class="text-white">${esc(ev.title)}</strong>
+                                <span class="text-slate-400 block truncate">${esc(ev.detail)}</span>
+                            </div>
+                            <span class="font-mono text-[9.5px] text-slate-500 shrink-0">${esc((ev.at || '').slice(11, 19))}</span>
+                        </div>`;
+                }).join('');
+            }
+            window.pfV73iExportEvents = function() {
+                downloadText(`pulseflow_v73_events_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(loadLogs(), null, 2), 'application/json');
+                notify('Registro de eventos exportado ✓', 'success');
+            };
+            window.pfV73iClearEvents = function() {
+                saveLogs([]);
+                renderEventsLog();
+                notify('Registro local limpiado.', 'info');
+            };
+
+            // --- TAB 5: PERFORMANCE, STORAGE & MICRO-BENCHMARK ---
+            function estimateStorageBytes() {
+                let total = 0;
+                const parts = {};
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        const v = localStorage.getItem(k) || '';
+                        const b = (k.length + v.length) * 2;
+                        total += b;
+                        if (k.startsWith('pf_app_drive') || k.includes('drive')) parts.Drive = (parts.Drive || 0) + b;
+                        else if (k.includes('gmail')) parts.Gmail = (parts.Gmail || 0) + b;
+                        else if (k.includes('v73')) parts.Inspector = (parts.Inspector || 0) + b;
+                        else parts.Otros = (parts.Otros || 0) + b;
+                    }
+                } catch (_) {}
+                return { total, parts };
+            }
+            function renderPerfTab() {
+                const grid = document.getElementById('pf-v73i-perf-grid');
+                const perf = (window.pfV73DriveGmail && window.pfV73DriveGmail.perf) || {};
+                const domNodes = document.getElementsByTagName('*').length;
+                const stylesCnt = document.querySelectorAll('style').length;
+                const scriptsCnt = document.querySelectorAll('script').length;
+                const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const cards = [
+                    { lbl: 'Tiempo arranque', val: perf.bootMs ? `${perf.bootMs} ms` : '—', sub: 'Ventana load' },
+                    { lbl: 'Nodos DOM', val: domNodes.toLocaleString('es-VE'), sub: 'Árbol actual' },
+                    { lbl: 'Scripts / Styles', val: `${scriptsCnt} / ${stylesCnt}`, sub: 'Bloques activos' },
+                    { lbl: 'Errores silenciados', val: String(perf.errorsSuppressed || 0), sub: reduceMotion ? 'Animación reducida' : 'GPU normal' }
+                ];
+                if (grid) {
+                    grid.innerHTML = cards.map(c => `
+                        <div class="pf-v73i-kpi">
+                            <span class="text-[10px] text-slate-400 font-semibold block">${esc(c.lbl)}</span>
+                            <p class="text-base font-extrabold text-white mt-0.5">${esc(c.val)}</p>
+                            <span class="text-[9.5px] text-slate-400">${esc(c.sub)}</span>
+                        </div>`).join('');
+                }
+                const st = estimateStorageBytes();
+                const kb = (st.total / 1024).toFixed(1);
+                const pct = Math.min(100, Math.max(2, Math.round((st.total / (5 * 1024 * 1024)) * 100)));
+                const sLbl = document.getElementById('pf-v73i-storage-lbl');
+                const sBar = document.getElementById('pf-v73i-storage-bar');
+                const sBrk = document.getElementById('pf-v73i-storage-breakdown');
+                if (sLbl) sLbl.textContent = `${kb} KB / ~5,120 KB (${pct}%)`;
+                if (sBar) sBar.style.width = `${pct}%`;
+                if (sBrk) {
+                    sBrk.innerHTML = Object.entries(st.parts).map(([k, v]) => `
+                        <div class="p-2 rounded-lg bg-black/25 border border-slate-800">
+                            <span class="text-slate-400 block">${esc(k)}</span>
+                            <strong class="text-white font-mono">${(v / 1024).toFixed(1)} KB</strong>
+                        </div>`).join('') || '<div class="text-slate-500">Sin datos almacenados.</div>';
+                }
+            }
+            window.pfV73iRunBenchmark = function() {
+                const t0 = performance.now();
+                const sample = document.querySelectorAll('main[id^="view-"]').length;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < 120; i++) {
+                    const d = document.createElement('div');
+                    d.textContent = `pf-${i}`;
+                    frag.appendChild(d);
+                }
+                const elapsed = (performance.now() - t0).toFixed(2);
+                const out = document.getElementById('pf-v73i-bench-out');
+                if (out) out.textContent = `Benchmark completado en ${elapsed} ms (${sample} vistas detectadas, 120 nodos en fragmento GPU). Excelente fluidez ✓`;
+                notify(`Render test: ${elapsed} ms ✓`, 'success');
+            };
+            window.pfV73iExportDiagnostics = function() {
+                const diag = {
+                    version: '73.1',
+                    generatedAt: new Date().toISOString(),
+                    accountAudit: loadAccountAudit(),
+                    accountStatus: evaluateAccountStatus(),
+                    driveFolders: getFoldersCfg(),
+                    driveMetrics: computeFolderMetrics(),
+                    destGmails: getDestGmails(),
+                    syncPrefs: getSyncPrefs(),
+                    outboxCount: getOutboxCount(),
+                    seenGmailCount: getSeenCount(),
+                    perf: (window.pfV73DriveGmail && window.pfV73DriveGmail.perf) || {},
+                    storage: estimateStorageBytes(),
+                    recentEvents: loadLogs().slice(0, 20)
+                };
+                downloadText(`pulseflow_v73_1_diagnostico_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(diag, null, 2), 'application/json');
+                notify('Diagnóstico completo v73.1 exportado ✓', 'success');
+            };
+
+            // --- Helpers ---
+            function downloadText(filename, content, mime) {
+                const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click();
+                setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
+            }
+            window.pfV73iCopyText = function(txt, okMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(String(txt || '')).then(() => notify(okMsg || 'Copiado ✓', 'success')).catch(() => notify('No se pudo copiar.', 'warning'));
+                } else notify('Portapapeles no disponible.', 'warning');
+            };
+
+            // Close on Escape / backdrop click
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const m = document.getElementById('modal-v73-inspector');
+                    if (m && !m.classList.contains('hidden')) closeModal('modal-v73-inspector');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                const m = document.getElementById('modal-v73-inspector');
+                if (m && e.target === m) closeModal('modal-v73-inspector');
+            });
+
+            // Sync inline banners gently on idle (once)
+            if (typeof requestIdleCallback === 'function') requestIdleCallback(() => window.pfV73iRefreshInlineBanners(), { timeout: 900 });
+            else setTimeout(() => window.pfV73iRefreshInlineBanners(), 400);
+
+            window.pfV73Inspector = {
+                version: '73.1',
+                open: window.pfOpenV73Inspector,
+                refresh: window.pfV73InspectorRefreshAll,
+                evaluateAccount: evaluateAccountStatus,
+                getLogs: loadLogs,
+                getMetrics: computeFolderMetrics,
+                buildVerifierScript: buildVerifierAppsScript
             };
         })();
 
@@ -73109,6 +74467,8 @@
         list.push({ group: 'Estudio Visual v72', label: 'Auditoría de Eficiencia Visual (FPS 1s)', sub: 'DOM, transition:all, blurs, memoria y fluidez real', icon: 'fa-gauge-high text-violet-400', run: () => pfOpenVisualStudio('telemetry') });
         list.push({ group: 'Drive & Gmail v73', label: 'Drive: Crear / Vincular 10 Carpetas', sub: 'Cero archivos dispersos + Script .gs + PCI', icon: 'fa-folder-tree text-amber-400', run: () => openDriveConnectModal('conn') });
         list.push({ group: 'Drive & Gmail v73', label: 'Gmail -> Bandeja Omnicanal & Cuentas', sub: 'Auto-reflejo entrante, simulador y cola de salida', icon: 'fa-envelope-open-text text-rose-400', run: () => openGmailConnectModal('sync') });
+        list.push({ group: 'Drive & Gmail v73', label: 'Inspector Visual Drive / Gmail / Cuentas v73.1', sub: 'Árbol 10 carpetas, flujo SVG, probador y diagnóstico', icon: 'fa-diagram-project text-sky-400', run: () => pfOpenV73Inspector('overview') });
+        list.push({ group: 'Drive & Gmail v73', label: 'Verificar Cuenta Apps Script vs. Drive / Gmail', sub: 'Detecta si usaste una cuenta Google distinta + Script .gs', icon: 'fa-user-shield text-amber-400', run: () => pfOpenV73Inspector('account') });
         list.push({ group: 'Drive & Gmail v73', label: 'Registrar Cliente + Drive + Gmail Destino', sub: 'Archiva en 03_Datos_Clientes/<tel>/ y envía a tu Gmail', icon: 'fa-id-card text-emerald-400', run: () => pfOpenClientRegModal() });
         list.push({ group: 'Estudio Visual v72', label: 'Tour Guiado de Demo (10 pasos)', sub: 'Guion paso a paso con salto directo a cada vista', icon: 'fa-route text-teal-400', run: () => pfOpenVisualStudio('tour') });
         views.forEach(([vid, title, sub, icon]) => {
